@@ -33,6 +33,9 @@ export function Lab() {
         </p>
       </div>
 
+      <Link to="/gpu" className="panel flex items-center justify-between gap-4 p-5">
+        <div><div className="mono text-xs text-[var(--green)]">GPU GLOSSARY · INTERACTIVE WORKBENCH</div><h2 className="mt-2 text-xl font-bold">走进 GPU：85 篇中文词条与 12 个核心交互实验</h2><p className="mt-2 text-sm text-[var(--muted)]">从芯片架构、线程执行到内存访问和 Roofline，调整参数，逐步观察，理解底层机制。</p></div><span className="shrink-0 text-sm text-[var(--green)]">进入工作台</span>
+      </Link>
       <div className="panel p-4">
         <input
           value={query}

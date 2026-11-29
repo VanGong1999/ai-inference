@@ -9,9 +9,9 @@
 | 内容 | 说明 |
 |---|---|
 | 本目录（`llm-notes/`） | 《Efficient LLM Inference》中文全译本，按章分文件，**面试导向** |
-| [`../book.zh.html`](../book.zh.html) | 《Inference Engineering》（Vizuara）中文书，27 章，**系统学习导向** |
-| [`../guides/README.md`](../guides/README.md) | 中文导读层（学习路径、术语表、每讲导读） |
-| [`../lecture-notes/l13-production-inference-systems/README.md`](../lecture-notes/l13-production-inference-systems/README.md) | 生产系统笔记（含 `.zh.md` 中文翻译） |
+| [`../book.zh.html`](../vizuara/book.zh.html) | 《Inference Engineering》（Vizuara）中文书，27 章，**系统学习导向** |
+| [`../guides/README.md`](../vizuara/guides/README.md) | 中文导读层（学习路径、术语表、每讲导读） |
+| [`../lecture-notes/l13-production-inference-systems/README.md`](../vizuara/lecture-notes/l13-production-inference-systems/README.md) | 生产系统笔记（含 `.zh.md` 中文翻译） |
 | [`../inference-engineering/README.md`](../inference-engineering/README.md) | Philip Kiely《Inference Engineering》中文译本 |
 
 两本书主题高度重叠（KV Cache、注意力变体、FlashAttention、量化、投机解码、并行等），但侧重不同：`book.zh.html` 讲「**为什么**」（从 roofline 出发的系统性推导），本目录讲「**怎么答**」（面试可直接用的精炼问答 + 数字 + 公式）。建议两本对照阅读。
@@ -38,7 +38,7 @@
 
 ## 翻译约定
 
-- 关键术语统一采用「**中文（English）**」格式，与仓库内其它中文文档一致；完整中英对照见 [`../guides/00-术语表.md`](../guides/00-术语表.md)。
+- 关键术语统一采用「**中文（English）**」格式，与仓库内其它中文文档一致；完整中英对照见 [`../guides/00-术语表.md`](../vizuara/guides/00-术语表.md)。
 - 公式、代码、数字、硬件规格原样保留；公式用行内代码 / LaTeX 风格书写。
 - 每章末尾的「面试准备 · 模拟问答」按 **QX.Y** 编号，一问一答。
 - 原书英文版为本地 PDF（`llm.pdf`，因体积未入库，见 `.gitignore`），本目录仅保留中文译本。

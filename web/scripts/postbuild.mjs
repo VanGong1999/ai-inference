@@ -20,6 +20,17 @@ const referenced = new Set(
   [...html.matchAll(/portal-assets\/([^"'?\s]+)/g)].map((m) => m[1]),
 )
 
+// Preserve lazy route chunks, fonts and CSS listed by the Vite manifest.
+const manifestPath = path.join(docs, 'portal-assets/manifest.json')
+if (fs.existsSync(manifestPath)) {
+  referenced.add('manifest.json')
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+  for (const entry of Object.values(manifest)) {
+    for (const asset of [entry.file, ...(entry.css || []), ...(entry.assets || [])]) {
+      if (asset?.startsWith('portal-assets/')) referenced.add(asset.slice('portal-assets/'.length))
+    }
+  }
+}
 if (fs.existsSync(assetsDir)) {
   for (const name of fs.readdirSync(assetsDir)) {
     if (!referenced.has(name)) {

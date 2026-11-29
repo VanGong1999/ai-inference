@@ -1,0 +1,142 @@
+import data from "./content.json";
+export type Document = (typeof data.documents)[number];
+export const documents = data.documents;
+export const groups = data.groups;
+export const byId = Object.fromEntries(documents.map((d) => [d.id, d]));
+export const prerequisites: Record<string, string[]> = {
+  warp: ["thread", "thread-block"],
+  "warp-scheduler": ["warp", "streaming-multiprocessor"],
+  "latency-hiding": ["warp-scheduler", "warp-execution-state"],
+  occupancy: ["thread-block", "register-file", "shared-memory"],
+  "register-pressure": ["register-file", "occupancy"],
+  "roofline-model": [
+    "arithmetic-intensity",
+    "memory-bandwidth",
+    "arithmetic-bandwidth",
+  ],
+  "memory-coalescing": ["warp", "global-memory"],
+  "bank-conflict": ["warp", "shared-memory"],
+  "tensor-core": ["core", "kernel"],
+  "tensor-memory": ["tensor-core", "shared-memory"],
+  "tensor-memory-accelerator": ["global-memory", "shared-memory"],
+  "warp-divergence": ["warp", "thread"],
+  nvcc: ["cuda-c", "parallel-thread-execution"],
+  "cuda-graph": ["kernel", "overhead"],
+  "cute-dsl": ["cute", "kernel"],
+  cute: ["thread-hierarchy", "memory-hierarchy"],
+  cutlass: ["tensor-core", "cute"],
+  "compute-bound": ["roofline-model"],
+  "memory-bound": ["roofline-model"],
+  "scoreboard-stall": ["registers", "warp-execution-state"],
+};
+export const semanticEdges = [
+  [
+    "device-hardware",
+    "graphics-processing-cluster",
+    "包含",
+    "GPU 的组织层级包含 GPC",
+  ],
+  [
+    "graphics-processing-cluster",
+    "texture-processing-cluster",
+    "包含",
+    "GPC 组织多个 TPC",
+  ],
+  [
+    "texture-processing-cluster",
+    "streaming-multiprocessor",
+    "包含",
+    "本文语境中的 TPC 组织相邻的一对 SM",
+  ],
+  [
+    "streaming-multiprocessor",
+    "warp-scheduler",
+    "包含",
+    "SM 内有 warp 调度单元",
+  ],
+  [
+    "streaming-multiprocessor",
+    "register-file",
+    "包含",
+    "SM 的物理寄存器堆保存线程状态",
+  ],
+  [
+    "streaming-multiprocessor",
+    "tensor-core",
+    "包含",
+    "支持 Tensor Core 的 SM 内包含矩阵执行管线",
+  ],
+  [
+    "streaming-multiprocessor",
+    "cuda-core",
+    "包含",
+    "CUDA Core 属于 SM 内执行单元",
+  ],
+  ["kernel", "thread-block-grid", "启动", "一次 kernel launch 定义一个 grid"],
+  [
+    "thread-block-grid",
+    "thread-block",
+    "包含",
+    "Grid 由可独立调度的 blocks 组成",
+  ],
+  ["thread-block", "warp", "组成", "Block 线程按线性编号划分为 warps"],
+  ["warp", "thread", "组成", "本文讨论的 NVIDIA warp 大小为 32 个逻辑线程"],
+  [
+    "warp-scheduler",
+    "warp",
+    "调度",
+    "调度器从 eligible warps 中选择并发射指令",
+  ],
+  [
+    "thread-block",
+    "streaming-multiprocessor",
+    "映射",
+    "一个 block 的线程驻留在同一个 SM 上，不是永久绑定",
+  ],
+  ["shared-memory", "thread-block", "作用域", "Shared memory 提供块内协作存储"],
+  [
+    "register-pressure",
+    "occupancy",
+    "性能影响",
+    "寄存器需求可能减少可驻留块数，降低理论 occupancy",
+  ],
+  [
+    "occupancy",
+    "latency-hiding",
+    "性能影响",
+    "更多并发可能增加可用工作，但不保证更高吞吐",
+  ],
+  ["nvcc", "parallel-thread-execution", "编译", "设备前端可生成 PTX 中间表示"],
+  [
+    "parallel-thread-execution",
+    "streaming-assembler",
+    "编译",
+    "离线或 JIT 将 PTX 转为目标机器代码，SASS 是其可读表示",
+  ],
+  [
+    "cuda-runtime-api",
+    "cuda-driver-api",
+    "调用",
+    "Runtime 使用 Driver 服务，也可直接调用 Driver API",
+  ],
+  ["nvidia-smi", "nvml", "调用", "nvidia-smi 使用 NVML 读取或管理设备状态"],
+  [
+    "cupti",
+    "nsight-systems",
+    "观测",
+    "Nsight Systems 使用活动跟踪关联 CPU 和 GPU 时序",
+  ],
+  [
+    "memory-coalescing",
+    "memory-bandwidth",
+    "优化",
+    "合并访问提高传输中有用数据的比例",
+  ],
+  ["cuda-graph", "overhead", "优化", "重放已实例化图可减少重复主机提交开销"],
+  [
+    "arithmetic-intensity",
+    "roofline-model",
+    "建模",
+    "算术强度决定 kernel 在 roofline 中的横坐标",
+  ],
+].map(([from, to, type, description]) => ({ from, to, type, description }));

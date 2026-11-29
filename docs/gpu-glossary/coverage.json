@@ -1,0 +1,2516 @@
+{
+  "schemaVersion": 1,
+  "source": "https://github.com/modal-labs/gpu-glossary",
+  "translation": "https://github.com/miter6/gpu-glossary-zh",
+  "scope": "All original Markdown documents in docs/gpu-glossary; assets, license notices and generated files excluded from document count.",
+  "contentLicense": "CC-BY-4.0",
+  "documents": [
+    {
+      "id": "contributors",
+      "source": "contributors.md",
+      "sha256": "452f0987f50447777441707af9c88f7c9dc763d0905df70eb5ffa0af3cef9c30",
+      "page": "/gpu?topic=contributors",
+      "knowledgePoints": [
+        "贡献者",
+        "作者",
+        "设计",
+        "审阅",
+        "致谢",
+        "勘误"
+      ],
+      "visualization": "architecture",
+      "related": [
+        "perf",
+        "cublas",
+        "cudnn",
+        "cute-dsl",
+        "memory-coalescing",
+        "warpgroup",
+        "scoreboard-stall"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "device-hardware",
+      "source": "device-hardware.md",
+      "sha256": "a596f819a1d0f3bca82fea81ff46bf4a4a5c7f1469388cb41e94fc19a037d071",
+      "page": "/gpu?topic=device-hardware",
+      "knowledgePoints": [
+        "设备硬件"
+      ],
+      "visualization": "architecture",
+      "related": [],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "core",
+      "source": "device-hardware/core.md",
+      "sha256": "3bc5e2fe5fb8e3d25561b97f7b48e1221d90c337cb036f319bdac574300861d8",
+      "page": "/gpu?topic=core",
+      "knowledgePoints": [
+        " GPU 核心"
+      ],
+      "visualization": "architecture",
+      "related": [
+        "streaming-multiprocessor",
+        "cuda-core",
+        "tensor-core",
+        "streaming-assembler",
+        "register-file",
+        "warp-scheduler"
+      ],
+      "images": [
+        "gh100-sm.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "cuda-core",
+      "source": "device-hardware/cuda-core.md",
+      "sha256": "d3ef441402c117b4fe4c14af982481ee4af3afae8cf29d2952515d0729037837",
+      "page": "/gpu?topic=cuda-core",
+      "knowledgePoints": [
+        " CUDA 核心"
+      ],
+      "visualization": "architecture",
+      "related": [
+        "core",
+        "tensor-core",
+        "warp-scheduler",
+        "registers",
+        "warp",
+        "streaming-multiprocessor-architecture",
+        "cuda-device-architecture",
+        "streaming-multiprocessor"
+      ],
+      "images": [
+        "gh100-sm.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "cuda-device-architecture",
+      "source": "device-hardware/cuda-device-architecture.md",
+      "sha256": "e578653cae25b292590a98957e2d3b8cb3d5db2fbde1f0360956cb92e5a9bb7a",
+      "page": "/gpu?topic=cuda-device-architecture",
+      "knowledgePoints": [
+        " CUDA 设备架构"
+      ],
+      "visualization": "architecture",
+      "related": [
+        "cuda-programming-model",
+        "cuda-software-platform",
+        "streaming-multiprocessor",
+        "cuda-core",
+        "tensor-core",
+        "gpu-ram"
+      ],
+      "images": [
+        "fixed-pipeline-g71.svg",
+        "cuda-g80.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "gpu-ram",
+      "source": "device-hardware/gpu-ram.md",
+      "sha256": "05ed34788496681324515a5d9c750889f232e077178761c2a12beeb240a3dfdb",
+      "page": "/gpu?topic=gpu-ram",
+      "knowledgePoints": [
+        " GPU 内存"
+      ],
+      "visualization": "memory",
+      "related": [
+        "streaming-multiprocessor",
+        "register-file",
+        "l1-data-cache",
+        "memory-bandwidth",
+        "cuda-programming-model",
+        "global-memory",
+        "registers"
+      ],
+      "images": [
+        "hbm-schematic.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "graphics-processing-cluster",
+      "source": "device-hardware/graphics-processing-cluster.md",
+      "sha256": "496730d33f7fe99a89c64550a2c0ff384f6aa7f876b8e848785bc449824aebe0",
+      "page": "/gpu?topic=graphics-processing-cluster",
+      "knowledgePoints": [
+        "图形/GPU 处理簇"
+      ],
+      "visualization": "architecture",
+      "related": [
+        "texture-processing-cluster",
+        "streaming-multiprocessor",
+        "compute-capability",
+        "cuda-programming-model",
+        "thread-hierarchy",
+        "thread-block",
+        "memory-hierarchy"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "l1-data-cache",
+      "source": "device-hardware/l1-data-cache.md",
+      "sha256": "9513056d53aed1b35743c830b0ab2eaabb0e41d622eb21b0b0263f2633a31abf",
+      "page": "/gpu?topic=l1-data-cache",
+      "knowledgePoints": [
+        " L1 数据缓存"
+      ],
+      "visualization": "memory",
+      "related": [
+        "streaming-multiprocessor",
+        "thread-block",
+        "cuda-core",
+        "load-store-unit",
+        "cuda-c"
+      ],
+      "images": [
+        "gh100-sm.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "load-store-unit",
+      "source": "device-hardware/load-store-unit.md",
+      "sha256": "dd077897683f22940bea9cf9879972ddd26a92656a75b7a42449cabb162b277c",
+      "page": "/gpu?topic=load-store-unit",
+      "knowledgePoints": [
+        "加载/存储单元"
+      ],
+      "visualization": "memory",
+      "related": [
+        "special-function-unit",
+        "cuda-software-platform",
+        "streaming-multiprocessor",
+        "l1-data-cache",
+        "gpu-ram",
+        "cuda-programming-model",
+        "memory-hierarchy"
+      ],
+      "images": [
+        "gh100-sm.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "register-file",
+      "source": "device-hardware/register-file.md",
+      "sha256": "d69c1107b7a28c4c88a66b310d8e5afd249dedd6a1b412f69e9dbd2d85c919f0",
+      "page": "/gpu?topic=register-file",
+      "knowledgePoints": [
+        "寄存器堆"
+      ],
+      "visualization": "memory",
+      "related": [
+        "streaming-multiprocessor",
+        "core",
+        "l1-data-cache",
+        "parallel-thread-execution",
+        "registers",
+        "streaming-assembler",
+        "thread",
+        "thread-block",
+        "register-pressure",
+        "occupancy",
+        "latency-hiding"
+      ],
+      "images": [
+        "gh100-sm.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "special-function-unit",
+      "source": "device-hardware/special-function-unit.md",
+      "sha256": "a02a8b1b5457ee3456526ed26d17f43eedb693a4249ab62b40908831a670ac1a",
+      "page": "/gpu?topic=special-function-unit",
+      "knowledgePoints": [
+        "特殊功能单元"
+      ],
+      "visualization": "architecture",
+      "related": [
+        "streaming-multiprocessor",
+        "load-store-unit",
+        "streaming-assembler",
+        "cuda-c"
+      ],
+      "images": [
+        "gh100-sm.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "streaming-multiprocessor-architecture",
+      "source": "device-hardware/streaming-multiprocessor-architecture.md",
+      "sha256": "95394f296f4ec54c5b1624f2b7bdbc52e8d2e7bdf4b25d1e2866fd265088db24",
+      "page": "/gpu?topic=streaming-multiprocessor-architecture",
+      "knowledgePoints": [
+        "流多处理器架构"
+      ],
+      "visualization": "architecture",
+      "related": [
+        "streaming-multiprocessor",
+        "streaming-assembler",
+        "nvcc"
+      ],
+      "images": [
+        "gh100-sm.svg",
+        "tesla-sm.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "streaming-multiprocessor",
+      "source": "device-hardware/streaming-multiprocessor.md",
+      "sha256": "24addbf59da93d5664a3e98876e9822db8e032af32a3b0a77e8598c087d0b88e",
+      "page": "/gpu?topic=streaming-multiprocessor",
+      "knowledgePoints": [
+        "流多处理器"
+      ],
+      "visualization": "architecture",
+      "related": [
+        "cuda-software-platform",
+        "streaming-assembler",
+        "thread",
+        "warp-scheduler",
+        "warp",
+        "latency-hiding",
+        "cuda-core",
+        "tensor-core",
+        "arithmetic-bandwidth",
+        "cuda-programming-model",
+        "l1-data-cache"
+      ],
+      "images": [
+        "gh100-sm.svg",
+        "cpu-vs-gpu.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "tensor-core",
+      "source": "device-hardware/tensor-core.md",
+      "sha256": "737cf3c9bbeb709a4c961af5c5bf3daa9d5333c3949fc85ad7b746ed9b9dc170",
+      "page": "/gpu?topic=tensor-core",
+      "knowledgePoints": [
+        " Tensor Core"
+      ],
+      "visualization": "tensor",
+      "related": [
+        "core",
+        "streaming-multiprocessor-architecture",
+        "arithmetic-bandwidth",
+        "cuda-core",
+        "streaming-assembler",
+        "parallel-thread-execution",
+        "thread",
+        "warp",
+        "warp-scheduler",
+        "cuda-c",
+        "nvcc",
+        "register-file",
+        "cublas",
+        "cutlass",
+        "cute-dsl",
+        "streaming-multiprocessor",
+        "tensor-memory"
+      ],
+      "images": [
+        "gh100-sm.svg",
+        "tensor-core-mma.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "cpp",
+        "ptx",
+        "sass"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "tensor-memory-accelerator",
+      "source": "device-hardware/tensor-memory-accelerator.md",
+      "sha256": "666c13b19a591736d413a7abefe16c1c9f60c7f5a4702829114821a2fa9aea2b",
+      "page": "/gpu?topic=tensor-memory-accelerator",
+      "knowledgePoints": [
+        " Tensor 内存加速器"
+      ],
+      "visualization": "memory",
+      "related": [
+        "streaming-multiprocessor-architecture",
+        "gpu-ram",
+        "streaming-multiprocessor",
+        "global-memory",
+        "shared-memory",
+        "l1-data-cache",
+        "registers",
+        "register-file",
+        "register-pressure",
+        "cuda-core",
+        "arithmetic-bandwidth",
+        "thread",
+        "warp",
+        "thread-block",
+        "tensor-memory"
+      ],
+      "images": [
+        "gh100-sm.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "tensor-memory",
+      "source": "device-hardware/tensor-memory.md",
+      "sha256": "498b40f3aa1ad87725d5185d7dfc68a131b2c335988bdc1ceb6e6894338c2206",
+      "page": "/gpu?topic=tensor-memory",
+      "knowledgePoints": [
+        " Tensor 内存"
+      ],
+      "visualization": "tensor",
+      "related": [
+        "streaming-multiprocessor",
+        "tensor-core",
+        "warpgroup",
+        "warp",
+        "registers",
+        "shared-memory",
+        "cuda-device-architecture",
+        "parallel-thread-execution",
+        "tensor-memory-accelerator",
+        "l1-data-cache"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "texture-processing-cluster",
+      "source": "device-hardware/texture-processing-cluster.md",
+      "sha256": "559d1954debe60de2329485f8e825cf86c9d411a9fb35484e13c05525dce372c",
+      "page": "/gpu?topic=texture-processing-cluster",
+      "knowledgePoints": [
+        "纹理处理簇"
+      ],
+      "visualization": "architecture",
+      "related": [
+        "streaming-multiprocessor",
+        "streaming-multiprocessor-architecture",
+        "cuda-programming-model",
+        "memory-hierarchy",
+        "thread-hierarchy",
+        "tensor-core",
+        "parallel-thread-execution",
+        "streaming-assembler"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "warp-scheduler",
+      "source": "device-hardware/warp-scheduler.md",
+      "sha256": "2868458156bd55926623fe2cf407090a0ae87262f82121aa63d892b4e0f5c49c",
+      "page": "/gpu?topic=warp-scheduler",
+      "knowledgePoints": [
+        " warp 调度器"
+      ],
+      "visualization": "scheduling",
+      "related": [
+        "streaming-multiprocessor",
+        "thread",
+        "warp",
+        "latency-hiding",
+        "registers",
+        "register-file",
+        "l1-data-cache",
+        "shared-memory",
+        "cooperative-thread-array",
+        "warp-execution-state"
+      ],
+      "images": [
+        "gh100-sm.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "device-software",
+      "source": "device-software.md",
+      "sha256": "168b4054a14279443fdfb5c8d061f7126ad91f786c3b4da4ffcbacf0fd8d0f34",
+      "page": "/gpu?topic=device-software",
+      "knowledgePoints": [
+        "设备软件"
+      ],
+      "visualization": "kernel",
+      "related": [],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "compute-capability",
+      "source": "device-software/compute-capability.md",
+      "sha256": "a8a01b27088814a197ab9c76465eeab5dcbdbc23cd30b794845fb5ce880457bc",
+      "page": "/gpu?topic=compute-capability",
+      "knowledgePoints": [
+        "计算能力"
+      ],
+      "visualization": "compilation",
+      "related": [
+        "parallel-thread-execution",
+        "nvcc",
+        "streaming-multiprocessor-architecture",
+        "streaming-assembler",
+        "streaming-multiprocessor"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "cooperative-thread-array",
+      "source": "device-software/cooperative-thread-array.md",
+      "sha256": "9388a78cfbcca4f4e8e0a59c84746fd11580dd66b795c0548e4cec5e938d0633",
+      "page": "/gpu?topic=cooperative-thread-array",
+      "knowledgePoints": [
+        "协作线程数组"
+      ],
+      "visualization": "kernel",
+      "related": [
+        "cuda-programming-model",
+        "thread-block",
+        "streaming-multiprocessor",
+        "parallel-thread-execution",
+        "streaming-assembler",
+        "warp",
+        "thread",
+        "shared-memory",
+        "l1-data-cache",
+        "global-memory",
+        "occupancy",
+        "register-file",
+        "nvcc"
+      ],
+      "images": [
+        "cuda-programming-model.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "cuda-programming-model",
+      "source": "device-software/cuda-programming-model.md",
+      "sha256": "fee58bf762a96a795c4e0b97c0cdbb715b8fb49fb14f27bb6db84c70a1fa3e7c",
+      "page": "/gpu?topic=cuda-programming-model",
+      "knowledgePoints": [
+        " CUDA 编程模型"
+      ],
+      "visualization": "kernel",
+      "related": [
+        "cuda-device-architecture",
+        "cuda-software-platform",
+        "thread-hierarchy",
+        "thread-block",
+        "thread-block-grid",
+        "memory-hierarchy",
+        "shared-memory",
+        "l1-data-cache",
+        "device-hardware",
+        "streaming-multiprocessor",
+        "cuda-c",
+        "parallel-thread-execution",
+        "streaming-assembler",
+        "cooperative-thread-array"
+      ],
+      "images": [
+        "cuda-programming-model.svg",
+        "wave-scheduling.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "cuda-tile-programming-model",
+      "source": "device-software/cuda-tile-programming-model.md",
+      "sha256": "1df12d261b0a997aee2792d12050fa1fa5cc3563bae609a5ed01fde008341343",
+      "page": "/gpu?topic=cuda-tile-programming-model",
+      "knowledgePoints": [
+        " CUDA Tile 编程模型"
+      ],
+      "visualization": "tensor",
+      "related": [
+        "cuda-programming-model",
+        "thread-hierarchy",
+        "memory-hierarchy",
+        "thread",
+        "cuda-c",
+        "parallel-thread-execution",
+        "cuda-device-architecture",
+        "streaming-multiprocessor",
+        "cuda-core",
+        "streaming-multiprocessor-architecture",
+        "arithmetic-bandwidth",
+        "tensor-core",
+        "warp",
+        "cute",
+        "cutile-basic"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "global-memory",
+      "source": "device-software/global-memory.md",
+      "sha256": "c4a47d273a6b2729c3d85329fd79ac691857d9b357f84103cb871877c0ac00c1",
+      "page": "/gpu?topic=global-memory",
+      "knowledgePoints": [
+        "全局内存"
+      ],
+      "visualization": "memory",
+      "related": [
+        "cuda-programming-model",
+        "memory-hierarchy",
+        "gpu-ram",
+        "thread-hierarchy",
+        "thread-block-grid",
+        "thread",
+        "cooperative-thread-array",
+        "cuda-driver-api",
+        "cuda-runtime-api",
+        "cuda-c",
+        "kernel"
+      ],
+      "images": [
+        "cuda-programming-model.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "kernel",
+      "source": "device-software/kernel.md",
+      "sha256": "67dc7122869c9c920e6fdb745bc6b32e36aa845b245976d748cf76067dac293c",
+      "page": "/gpu?topic=kernel",
+      "knowledgePoints": [
+        " CUDA 内核"
+      ],
+      "visualization": "kernel",
+      "related": [
+        "cuda-programming-model",
+        "thread-block-grid",
+        "thread",
+        "thread-hierarchy",
+        "streaming-multiprocessor",
+        "memory-hierarchy",
+        "global-memory",
+        "cuda-c",
+        "registers",
+        "cuda-core",
+        "arithmetic-bandwidth",
+        "gpu-ram",
+        "memory-bandwidth",
+        "arithmetic-intensity",
+        "shared-memory",
+        "thread-block",
+        "tensor-core"
+      ],
+      "images": [
+        "cuda-programming-model.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "cpp",
+        "cpp"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "memory-hierarchy",
+      "source": "device-software/memory-hierarchy.md",
+      "sha256": "63a7f66593855fda23921da359d93c4ad7c4037fbdf6497ccc39890d0322a1f3",
+      "page": "/gpu?topic=memory-hierarchy",
+      "knowledgePoints": [
+        " CUDA 内存层级结构"
+      ],
+      "visualization": "memory",
+      "related": [
+        "cuda-programming-model",
+        "shared-memory",
+        "global-memory",
+        "l1-data-cache",
+        "gpu-ram",
+        "thread-hierarchy",
+        "thread",
+        "thread-block-grid",
+        "thread-block",
+        "streaming-multiprocessor",
+        "register-file",
+        "tensor-core",
+        "parallel-thread-execution",
+        "streaming-assembler",
+        "arithmetic-intensity",
+        "perf",
+        "kernel"
+      ],
+      "images": [
+        "cuda-programming-model.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "parallel-thread-execution",
+      "source": "device-software/parallel-thread-execution.md",
+      "sha256": "4d5e8e3b2d8d579e7e4f3dbfda18da9cc5ca9d919e6a498911db9a9fb9d8d693",
+      "page": "/gpu?topic=parallel-thread-execution",
+      "knowledgePoints": [
+        "并行线程执行"
+      ],
+      "visualization": "compilation",
+      "related": [
+        "nvcc",
+        "cuda-binary-utilities",
+        "nvidia-gpu-drivers",
+        "streaming-assembler",
+        "compute-capability",
+        "registers",
+        "streaming-multiprocessor",
+        "register-file",
+        "thread",
+        "warp",
+        "shared-memory",
+        "streaming-multiprocessor-architecture",
+        "cuda-c"
+      ],
+      "images": [
+        "ptx-machine-model.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "ptx",
+        "ptx",
+        "ptx"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "registers",
+      "source": "device-software/registers.md",
+      "sha256": "27b1a5dab6259d53c9d1568f8e2220bfe52bb300755e80b00cb89f017872e1a8",
+      "page": "/gpu?topic=registers",
+      "knowledgePoints": [
+        "寄存器"
+      ],
+      "visualization": "memory",
+      "related": [
+        "memory-hierarchy",
+        "thread",
+        "streaming-multiprocessor",
+        "register-file",
+        "gpu-ram",
+        "global-memory",
+        "cuda-c",
+        "parallel-thread-execution",
+        "thread-block",
+        "occupancy",
+        "streaming-assembler"
+      ],
+      "images": [
+        "cuda-programming-model.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "shared-memory",
+      "source": "device-software/shared-memory.md",
+      "sha256": "e9ba4a0c3faa7ea003743c43e427ca4ab226719b9b6df959f6568cb1ad4fb583",
+      "page": "/gpu?topic=shared-memory",
+      "knowledgePoints": [
+        "共享内存"
+      ],
+      "visualization": "memory",
+      "related": [
+        "thread-block",
+        "memory-hierarchy",
+        "cuda-programming-model",
+        "thread-hierarchy",
+        "global-memory",
+        "kernel",
+        "cuda-core",
+        "tensor-core",
+        "thread",
+        "streaming-multiprocessor",
+        "l1-data-cache"
+      ],
+      "images": [
+        "cuda-programming-model.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "streaming-assembler",
+      "source": "device-software/streaming-assembler.md",
+      "sha256": "bc9ecb998739be8d1fd5f53177608eb552621623f26384a959ae12db79a241f3",
+      "page": "/gpu?topic=streaming-assembler",
+      "knowledgePoints": [
+        "流汇编器"
+      ],
+      "visualization": "compilation",
+      "related": [
+        "nvcc",
+        "parallel-thread-execution",
+        "streaming-multiprocessor",
+        "streaming-multiprocessor-architecture",
+        "compute-capability",
+        "cooperative-thread-array",
+        "cuda-c"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "thread-block-grid",
+      "source": "device-software/thread-block-grid.md",
+      "sha256": "7c06a238e1b5d7c5d75011930d42fa7efda6291f94b067f874f06cfc525612c9",
+      "page": "/gpu?topic=thread-block-grid",
+      "knowledgePoints": [
+        "线程块网格"
+      ],
+      "visualization": "kernel",
+      "related": [
+        "cuda-programming-model",
+        "streaming-multiprocessor",
+        "kernel",
+        "thread",
+        "thread-block",
+        "memory-hierarchy",
+        "global-memory"
+      ],
+      "images": [
+        "cuda-programming-model.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "thread-block",
+      "source": "device-software/thread-block.md",
+      "sha256": "de5b266099bdd0a421dd74aedcc4812020da4643a6197c6651d5b89fff9418bc",
+      "page": "/gpu?topic=thread-block",
+      "knowledgePoints": [
+        " CUDA 线程块"
+      ],
+      "visualization": "kernel",
+      "related": [
+        "cuda-programming-model",
+        "streaming-multiprocessor",
+        "thread-hierarchy",
+        "thread-block-grid",
+        "thread",
+        "parallel-thread-execution",
+        "streaming-assembler",
+        "cooperative-thread-array",
+        "kernel",
+        "warp"
+      ],
+      "images": [
+        "cuda-programming-model.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "thread-hierarchy",
+      "source": "device-software/thread-hierarchy.md",
+      "sha256": "f5b9f88b726506ea4dd874bfcb234b622de89219857f1b46068b8749441dd70b",
+      "page": "/gpu?topic=thread-hierarchy",
+      "knowledgePoints": [
+        " CUDA 线程层级结构"
+      ],
+      "visualization": "kernel",
+      "related": [
+        "cuda-programming-model",
+        "thread",
+        "thread-block",
+        "thread-block-grid",
+        "cuda-core",
+        "streaming-multiprocessor",
+        "memory-hierarchy",
+        "core",
+        "warp-scheduler",
+        "parallel-thread-execution",
+        "streaming-assembler",
+        "cooperative-thread-array",
+        "shared-memory",
+        "device-hardware"
+      ],
+      "images": [
+        "cuda-programming-model.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "thread",
+      "source": "device-software/thread.md",
+      "sha256": "9a6dbbd6b4ba647dec52bb420db4d004de3cbca3249e70c974cb689b3daf8a5e",
+      "page": "/gpu?topic=thread",
+      "knowledgePoints": [
+        " CUDA 线程"
+      ],
+      "visualization": "kernel",
+      "related": [
+        "streaming-multiprocessor",
+        "core",
+        "cuda-programming-model",
+        "thread-hierarchy",
+        "registers",
+        "streaming-assembler",
+        "parallel-thread-execution",
+        "warp",
+        "warp-scheduler",
+        "gpu-ram",
+        "kernel",
+        "cuda-core"
+      ],
+      "images": [
+        "cuda-programming-model.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "warp",
+      "source": "device-software/warp.md",
+      "sha256": "3c04e020e709f07b8061fdb06d26681f37073d7c7f8e956155fcbe68401f8a27",
+      "page": "/gpu?topic=warp",
+      "knowledgePoints": [
+        " warp"
+      ],
+      "visualization": "scheduling",
+      "related": [
+        "thread",
+        "streaming-multiprocessor",
+        "cooperative-thread-array",
+        "thread-block",
+        "warp-divergence",
+        "global-memory",
+        "gpu-ram",
+        "warp-execution-state",
+        "warp-scheduler",
+        "latency-hiding",
+        "issue-efficiency",
+        "occupancy",
+        "cuda-programming-model",
+        "thread-hierarchy",
+        "perf"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "warpgroup",
+      "source": "device-software/warpgroup.md",
+      "sha256": "cdfa71a113d78adae3717c883a2b54956539d59f45f220bd8388c5047f42b0e9",
+      "page": "/gpu?topic=warpgroup",
+      "knowledgePoints": [
+        " warpgroup"
+      ],
+      "visualization": "tensor",
+      "related": [
+        "warp",
+        "thread",
+        "tensor-core",
+        "arithmetic-bandwidth",
+        "streaming-multiprocessor-architecture",
+        "kernel",
+        "parallel-thread-execution",
+        "registers",
+        "streaming-multiprocessor",
+        "warp-scheduler"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "cpp"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "host-software",
+      "source": "host-software.md",
+      "sha256": "966c25b0837a4033e5e4c378a1ae0a75948b89bf28872ab100f117307e4c47b0",
+      "page": "/gpu?topic=host-software",
+      "knowledgePoints": [
+        "主机软件"
+      ],
+      "visualization": "host",
+      "related": [],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "cublas",
+      "source": "host-software/cublas.md",
+      "sha256": "e94c03647a162e1a2440852c57831d452c53ce34d7116e9c3e0423097d36c6e3",
+      "page": "/gpu?topic=cublas",
+      "knowledgePoints": [
+        " cuBLAS"
+      ],
+      "visualization": "tensor",
+      "related": [
+        "kernel",
+        "streaming-multiprocessor-architecture",
+        "perf",
+        "cudnn",
+        "nvcc"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "cpp"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "cuda-binary-utilities",
+      "source": "host-software/cuda-binary-utilities.md",
+      "sha256": "5ff264a442173756d202d1bd550e45aa0cede1809c34d02a9122435074fca427",
+      "page": "/gpu?topic=cuda-binary-utilities",
+      "knowledgePoints": [
+        " CUDA 二进制工具"
+      ],
+      "visualization": "compilation",
+      "related": [
+        "nvcc",
+        "streaming-assembler"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "cuda-c",
+      "source": "host-software/cuda-c.md",
+      "sha256": "eeeda453b76a9904cddcb3205f7d2109222b7ab5c2a690e2c9536bc4866741d1",
+      "page": "/gpu?topic=cuda-c",
+      "knowledgePoints": [
+        " CUDA C++ 编程语言"
+      ],
+      "visualization": "host",
+      "related": [
+        "cuda-programming-model",
+        "kernel",
+        "thread-block-grid",
+        "shared-memory",
+        "thread-block",
+        "thread",
+        "nvcc"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "cuda-driver-api",
+      "source": "host-software/cuda-driver-api.md",
+      "sha256": "7dba438b2e0727b74f33b8ed89c16f669ddeeb7b353a880b445601abac3a684c",
+      "page": "/gpu?topic=cuda-driver-api",
+      "knowledgePoints": [
+        " CUDA 驱动 API"
+      ],
+      "visualization": "host",
+      "related": [
+        "global-memory",
+        "cuda-runtime-api",
+        "libcuda",
+        "cuda-c"
+      ],
+      "images": [
+        "cuda-toolkit.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "cuda-graph",
+      "source": "host-software/cuda-graph.md",
+      "sha256": "97b023cb725789d29fc8093646b859b62c8ce47f22232f7c18a6250eb55e4fb1",
+      "page": "/gpu?topic=cuda-graph",
+      "knowledgePoints": [
+        " CUDA Graph"
+      ],
+      "visualization": "graphs",
+      "related": [
+        "kernel",
+        "overhead",
+        "cuda-runtime-api"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "cpp",
+        "text"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "cuda-runtime-api",
+      "source": "host-software/cuda-runtime-api.md",
+      "sha256": "8364ce15ee2980b4dd2a33c8e9e2be3936c616493ce3f7bcda513031c91b7a58",
+      "page": "/gpu?topic=cuda-runtime-api",
+      "knowledgePoints": [
+        " CUDA Runtime API"
+      ],
+      "visualization": "host",
+      "related": [
+        "cuda-driver-api",
+        "libcudart"
+      ],
+      "images": [
+        "cuda-toolkit.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "cuda-software-platform",
+      "source": "host-software/cuda-software-platform.md",
+      "sha256": "9b7c9736762b92240aae24015218897655f8270278ec0809b5e33c27e1e5cf54",
+      "page": "/gpu?topic=cuda-software-platform",
+      "knowledgePoints": [
+        " CUDA 软件平台"
+      ],
+      "visualization": "host",
+      "related": [
+        "cuda-device-architecture",
+        "cuda-programming-model",
+        "cutile-basic",
+        "cuda-c",
+        "nvcc",
+        "cuda-driver-api",
+        "cuda-runtime-api",
+        "kernel",
+        "cublas",
+        "cudnn",
+        "cutlass",
+        "cute-dsl"
+      ],
+      "images": [
+        "cuda-toolkit.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "cudnn",
+      "source": "host-software/cudnn.md",
+      "sha256": "d0e8a495f6ddb2ac0d53bdc38e483227f0b620e1b0ce59215e9bd3cdcb18cfd8",
+      "page": "/gpu?topic=cudnn",
+      "knowledgePoints": [
+        " cuDNN"
+      ],
+      "visualization": "tensor",
+      "related": [
+        "kernel",
+        "cuda-software-platform",
+        "cublas",
+        "cuda-graph",
+        "shared-memory",
+        "memory-bandwidth",
+        "streaming-multiprocessor-architecture",
+        "cutlass"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "cupti",
+      "source": "host-software/cupti.md",
+      "sha256": "e39046814e37d17771e82f68a70a8baf9a3b777c63ee4b26c01512592d32f7f4",
+      "page": "/gpu?topic=cupti",
+      "knowledgePoints": [
+        " NVIDIA CUDA 性能分析工具接口"
+      ],
+      "visualization": "host",
+      "related": [
+        "cuda-c",
+        "parallel-thread-execution",
+        "streaming-assembler",
+        "nsight-systems"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "cute-dsl",
+      "source": "host-software/cute-dsl.md",
+      "sha256": "ba7b56a2f0a0c28e5998470c2ee6566f765fa472feee9b045a1de78f63c1c925",
+      "page": "/gpu?topic=cute-dsl",
+      "knowledgePoints": [
+        " CuTe DSL"
+      ],
+      "visualization": "tensor",
+      "related": [
+        "kernel",
+        "cutlass",
+        "cuda-c",
+        "cublas",
+        "cudnn",
+        "thread-block",
+        "warp",
+        "cute",
+        "cuda-programming-model",
+        "thread",
+        "thread-block-grid",
+        "global-memory",
+        "memory-coalescing",
+        "perf",
+        "streaming-multiprocessor-architecture",
+        "parallel-thread-execution",
+        "streaming-assembler",
+        "tensor-core",
+        "tensor-memory",
+        "tensor-memory-accelerator"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "python",
+        "python"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "cute",
+      "source": "host-software/cute.md",
+      "sha256": "0875bc68e6f4910cacf665e211d31cd073303c893ed07e698257bde7b9c71b93",
+      "page": "/gpu?topic=cute",
+      "knowledgePoints": [
+        " CuTe"
+      ],
+      "visualization": "tensor",
+      "related": [
+        "cutlass",
+        "cuda-c",
+        "memory-hierarchy",
+        "thread-hierarchy",
+        "cute-dsl",
+        "nvcc",
+        "kernel",
+        "streaming-multiprocessor-architecture",
+        "memory-bound",
+        "perf"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "cpp"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "cutile-basic",
+      "source": "host-software/cutile-basic.md",
+      "sha256": "09bc20717114716b52ce744102de692969884a034ca5ec9ff1e2d4c1aa281a5f",
+      "page": "/gpu?topic=cutile-basic",
+      "knowledgePoints": [
+        " cuTile BASIC"
+      ],
+      "visualization": "tensor",
+      "related": [
+        "cuda-tile-programming-model"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "basic"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "cutlass",
+      "source": "host-software/cutlass.md",
+      "sha256": "8fee07773930d4e9e0c25f6c10115b168954cd549567dda95a510bcd391ad660",
+      "page": "/gpu?topic=cutlass",
+      "knowledgePoints": [
+        " CUTLASS"
+      ],
+      "visualization": "tensor",
+      "related": [
+        "cuda-programming-model",
+        "kernel",
+        "cublas",
+        "cuda-c",
+        "cute",
+        "memory-hierarchy",
+        "thread-hierarchy",
+        "cute-dsl",
+        "thread",
+        "thread-block",
+        "streaming-multiprocessor-architecture",
+        "perf",
+        "tensor-core"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "libcuda",
+      "source": "host-software/libcuda.md",
+      "sha256": "2731beb31d1a180e481f14d1059d7354c97b3431be5cadb87b51a090e22d59d9",
+      "page": "/gpu?topic=libcuda",
+      "knowledgePoints": [
+        " libcuda.so"
+      ],
+      "visualization": "host",
+      "related": [
+        "cuda-driver-api"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "libcudart",
+      "source": "host-software/libcudart.md",
+      "sha256": "7dd095c2f5f1c25a4529c9d681ccc98f837af78c8d2cfb6b44dee5ace59aeb78",
+      "page": "/gpu?topic=libcudart",
+      "knowledgePoints": [
+        " libcudart.so"
+      ],
+      "visualization": "host",
+      "related": [
+        "cuda-runtime-api"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "libnvml",
+      "source": "host-software/libnvml.md",
+      "sha256": "a268ce11a44c117965308975a4a3909d6a0ef16415053b1eb26193c209717fe5",
+      "page": "/gpu?topic=libnvml",
+      "knowledgePoints": [
+        " libnvml.so"
+      ],
+      "visualization": "host",
+      "related": [
+        "nvml"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "nsight-systems",
+      "source": "host-software/nsight-systems.md",
+      "sha256": "c1f7ce61e8e92cc9d4f5ffaf3c10e8f2e571d44d035191a2300a0de7924e91a5",
+      "page": "/gpu?topic=nsight-systems",
+      "knowledgePoints": [
+        " NVIDIA Nsight Systems"
+      ],
+      "visualization": "host",
+      "related": [
+        "cuda-c",
+        "perf",
+        "cupti"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "nvcc",
+      "source": "host-software/nvcc.md",
+      "sha256": "6ff3b8fe9559239a0039e47d5777b976f1fba1cf41e02848a1c5f3446567ff9a",
+      "page": "/gpu?topic=nvcc",
+      "knowledgePoints": [
+        " NVIDIA CUDA 编译器驱动"
+      ],
+      "visualization": "compilation",
+      "related": [
+        "cuda-c",
+        "parallel-thread-execution",
+        "streaming-assembler",
+        "cuda-binary-utilities",
+        "compute-capability",
+        "streaming-multiprocessor-architecture",
+        "nvidia-gpu-drivers"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "nvidia-gpu-drivers",
+      "source": "host-software/nvidia-gpu-drivers.md",
+      "sha256": "2feec8fb5978843362b5fbc7331105854db2d2826c2ba53b236f407f2af00bce",
+      "page": "/gpu?topic=nvidia-gpu-drivers",
+      "knowledgePoints": [
+        " NVIDIA GPU 驱动"
+      ],
+      "visualization": "host",
+      "related": [
+        "cuda-runtime-api",
+        "cuda-driver-api",
+        "nvidia-ko"
+      ],
+      "images": [
+        "cuda-toolkit.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "nvidia-ko",
+      "source": "host-software/nvidia-ko.md",
+      "sha256": "9395f6445fc7f8f3bef1a826d1e7c90cead10d5fa2d8c036feb21afcd3c64a1c",
+      "page": "/gpu?topic=nvidia-ko",
+      "knowledgePoints": [
+        " nvidia.ko"
+      ],
+      "visualization": "host",
+      "related": [
+        "nvidia-gpu-drivers"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "nvidia-smi",
+      "source": "host-software/nvidia-smi.md",
+      "sha256": "3fb0791cc160a62a9ed2b0821eae2b0f3a35c7378b0202e1075754305b3724ad",
+      "page": "/gpu?topic=nvidia-smi",
+      "knowledgePoints": [
+        " nvidia-smi"
+      ],
+      "visualization": "host",
+      "related": [
+        "nvml"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "text"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "nvml",
+      "source": "host-software/nvml.md",
+      "sha256": "db4baf5ef7b0186e4aa87674a568869ed6963e3e02c034fc7de339f7f82b6f71",
+      "page": "/gpu?topic=nvml",
+      "knowledgePoints": [
+        " NVIDIA 管理库"
+      ],
+      "visualization": "host",
+      "related": [
+        "nvidia-smi"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "nvrtc",
+      "source": "host-software/nvrtc.md",
+      "sha256": "909cd461ac0742f53166f646291927c0397cdd92410c3cc55bd2a648ae2f5f93",
+      "page": "/gpu?topic=nvrtc",
+      "knowledgePoints": [
+        " NVIDIA 运行时编译器"
+      ],
+      "visualization": "compilation",
+      "related": [
+        "cuda-c",
+        "parallel-thread-execution",
+        "nvcc",
+        "streaming-assembler",
+        "nvidia-gpu-drivers"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "perf",
+      "source": "perf.md",
+      "sha256": "6ea9b3400f0dc686f70536bc056aa4223a83704068eda14ab24d9dfee821b1df",
+      "page": "/gpu?topic=perf",
+      "knowledgePoints": [
+        "性能"
+      ],
+      "visualization": "roofline",
+      "related": [
+        "kernel"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "active-cycle",
+      "source": "perf/active-cycle.md",
+      "sha256": "e0056e6f263fa6b49e28ef5f008058938d868c70d25ad7e7fe21047853a05b23",
+      "page": "/gpu?topic=active-cycle",
+      "knowledgePoints": [
+        "有效周期"
+      ],
+      "visualization": "scheduling",
+      "related": [
+        "streaming-multiprocessor",
+        "warp-execution-state",
+        "warp"
+      ],
+      "images": [
+        "cycles.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "arithmetic-bandwidth",
+      "source": "perf/arithmetic-bandwidth.md",
+      "sha256": "24a9e2d20cc0fbbac6ed7881f2177b409af189d683289b40ce2f84bdcc7d579a",
+      "page": "/gpu?topic=arithmetic-bandwidth",
+      "knowledgePoints": [
+        "算术带宽"
+      ],
+      "visualization": "roofline",
+      "related": [
+        "peak-rate",
+        "roofline-model",
+        "cuda-core",
+        "cuda-device-architecture",
+        "tensor-core",
+        "kernel",
+        "streaming-multiprocessor-architecture",
+        "memory-bandwidth"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "arithmetic-intensity",
+      "source": "perf/arithmetic-intensity.md",
+      "sha256": "26d9ab14d3cf93c6986659c4fdd7192bf4807f7d84f034c4a6f95f88e3f5fbb1",
+      "page": "/gpu?topic=arithmetic-intensity",
+      "knowledgePoints": [
+        "算术强度"
+      ],
+      "visualization": "roofline",
+      "related": [
+        "kernel",
+        "roofline-model",
+        "arithmetic-bandwidth",
+        "memory-bandwidth",
+        "performance-bottleneck",
+        "global-memory",
+        "compute-bound",
+        "streaming-multiprocessor-architecture"
+      ],
+      "images": [
+        "roofline-model.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "bank-conflict",
+      "source": "perf/bank-conflict.md",
+      "sha256": "0b406088b4ab54ad0f28149f53275c8d173f30769b55ed57ca3f3ce987ac9b1b",
+      "page": "/gpu?topic=bank-conflict",
+      "knowledgePoints": [
+        " bank 冲突"
+      ],
+      "visualization": "banks",
+      "related": [
+        "warp",
+        "thread",
+        "shared-memory",
+        "memory-bandwidth",
+        "streaming-multiprocessor"
+      ],
+      "images": [
+        "bank-conflict.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "text",
+        "cpp",
+        "cpp"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "branch-efficiency",
+      "source": "perf/branch-efficiency.md",
+      "sha256": "d0869a56bfcba0a852f825c53b65942ca171107438a39358f9a6b1a12957e5d6",
+      "page": "/gpu?topic=branch-efficiency",
+      "knowledgePoints": [
+        "分支效率"
+      ],
+      "visualization": "divergence",
+      "related": [
+        "warp",
+        "thread",
+        "warp-divergence"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "cpp"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "compute-bound",
+      "source": "perf/compute-bound.md",
+      "sha256": "30b83a6ececeb1572b2e71c4be4bb1242a828b394b87800596e2cfbf0fa33cf3",
+      "page": "/gpu?topic=compute-bound",
+      "knowledgePoints": [
+        "计算受限"
+      ],
+      "visualization": "roofline",
+      "related": [
+        "kernel",
+        "cuda-core",
+        "tensor-core",
+        "arithmetic-bandwidth",
+        "roofline-model",
+        "arithmetic-intensity",
+        "pipe-utilization",
+        "shared-memory",
+        "memory-bandwidth"
+      ],
+      "images": [
+        "roofline-model.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "issue-efficiency",
+      "source": "perf/issue-efficiency.md",
+      "sha256": "4da76a1584a115c10bded137643eb145c6fdf929c32030e6cf339acce8c85e7c",
+      "page": "/gpu?topic=issue-efficiency",
+      "knowledgePoints": [
+        "发射效率"
+      ],
+      "visualization": "scheduling",
+      "related": [
+        "warp-scheduler",
+        "warp-execution-state"
+      ],
+      "images": [
+        "cycles.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "latency-hiding",
+      "source": "perf/latency-hiding.md",
+      "sha256": "9ca71ca26ce86d0da0819969e829b38c68272d41e05e1e12df9c9ad54b1e4ded",
+      "page": "/gpu?topic=latency-hiding",
+      "knowledgePoints": [
+        "延迟隐藏"
+      ],
+      "visualization": "scheduling",
+      "related": [
+        "littles-law",
+        "thread",
+        "warp-execution-state",
+        "warp",
+        "tensor-core",
+        "cuda-core",
+        "load-store-unit",
+        "streaming-assembler"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "nasm"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "littles-law",
+      "source": "perf/littles-law.md",
+      "sha256": "4c6db0e1fcd2ed9da3d9d3807ff7e42191b4eb8d3fb344f20e1b28fb22765281",
+      "page": "/gpu?topic=littles-law",
+      "knowledgePoints": [
+        "利特尔法则（Little's Law）"
+      ],
+      "visualization": "scheduling",
+      "related": [
+        "latency-hiding",
+        "warp-scheduler",
+        "warp",
+        "warp-execution-state",
+        "memory-bandwidth",
+        "arithmetic-bandwidth"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "text"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "memory-bandwidth",
+      "source": "perf/memory-bandwidth.md",
+      "sha256": "a2d0c39c5d7af8483df0f74dff6562fc52a39e5e96d95079f23095e5babd98f0",
+      "page": "/gpu?topic=memory-bandwidth",
+      "knowledgePoints": [
+        "内存带宽"
+      ],
+      "visualization": "roofline",
+      "related": [
+        "memory-hierarchy",
+        "roofline-model",
+        "gpu-ram",
+        "streaming-multiprocessor",
+        "register-file",
+        "kernel",
+        "tensor-core",
+        "arithmetic-bandwidth",
+        "arithmetic-intensity",
+        "streaming-multiprocessor-architecture"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "memory-bound",
+      "source": "perf/memory-bound.md",
+      "sha256": "1eaa23feb57aae02572898bc9988dee36c1f61009c8f5a35b2c841048ac6cbba",
+      "page": "/gpu?topic=memory-bound",
+      "knowledgePoints": [
+        "访存受限"
+      ],
+      "visualization": "roofline",
+      "related": [
+        "kernel",
+        "memory-bandwidth",
+        "gpu-ram",
+        "streaming-multiprocessor",
+        "l1-data-cache",
+        "memory-hierarchy",
+        "roofline-model",
+        "arithmetic-intensity",
+        "compute-bound"
+      ],
+      "images": [
+        "roofline-model.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "memory-coalescing",
+      "source": "perf/memory-coalescing.md",
+      "sha256": "b24072b5e1c47fd5f2934d9248636b7b8ce00046587fe1d510e2250690d8dee6",
+      "page": "/gpu?topic=memory-coalescing",
+      "knowledgePoints": [
+        "内存合并访问",
+        "设备：Tesla T4 (SM 75)",
+        "N = 67108864 个浮点数 (256.0 MB)，迭代次数 = 10"
+      ],
+      "visualization": "coalescing",
+      "related": [
+        "memory-bandwidth",
+        "global-memory",
+        "shared-memory",
+        "bank-conflict",
+        "cuda-device-architecture",
+        "gpu-ram",
+        "parallel-thread-execution",
+        "warp",
+        "thread",
+        "cuda-programming-model",
+        "kernel"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "cpp",
+        "text"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "occupancy",
+      "source": "perf/occupancy.md",
+      "sha256": "4afdb99d4b2aa48d4aa611d5347c80bec07e2a633a90fa8c5260e2e6fa8f7e83",
+      "page": "/gpu?topic=occupancy",
+      "knowledgePoints": [
+        "占用率"
+      ],
+      "visualization": "occupancy",
+      "related": [
+        "warp-execution-state",
+        "kernel",
+        "active-cycle",
+        "cuda-programming-model",
+        "thread-block",
+        "thread",
+        "streaming-multiprocessor",
+        "shared-memory",
+        "registers",
+        "register-file",
+        "warp",
+        "latency-hiding",
+        "issue-efficiency",
+        "pipe-utilization",
+        "register-pressure",
+        "arithmetic-intensity",
+        "compute-bound",
+        "memory-bound",
+        "streaming-multiprocessor-architecture",
+        "tensor-core"
+      ],
+      "images": [
+        "cycles.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "text",
+        "text"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "overhead",
+      "source": "perf/overhead.md",
+      "sha256": "710a38e7a1c058741b3b5b4d05dfb2b1db1718d6b2d2c310a85983fb5a56a88d",
+      "page": "/gpu?topic=overhead",
+      "knowledgePoints": [
+        "开销"
+      ],
+      "visualization": "graphs",
+      "related": [
+        "performance-bottleneck",
+        "compute-bound",
+        "memory-bound",
+        "kernel",
+        "cuda-graph"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "peak-rate",
+      "source": "perf/peak-rate.md",
+      "sha256": "eca26b2a4ff445464c0334b30481ccbd75e09d0e444bd067395069050c5bf7c5",
+      "page": "/gpu?topic=peak-rate",
+      "knowledgePoints": [
+        "峰值速率"
+      ],
+      "visualization": "roofline",
+      "related": [
+        "registers",
+        "memory-bandwidth",
+        "performance-bottleneck",
+        "roofline-model",
+        "compute-bound",
+        "pipe-utilization"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "performance-bottleneck",
+      "source": "perf/performance-bottleneck.md",
+      "sha256": "db6f268db2a3eec9ed6f78f620a390ad49b13c900857b34e884d120eba2c0f2e",
+      "page": "/gpu?topic=performance-bottleneck",
+      "knowledgePoints": [
+        "性能瓶颈"
+      ],
+      "visualization": "roofline",
+      "related": [
+        "roofline-model",
+        "kernel",
+        "cuda-core",
+        "tensor-core",
+        "memory-hierarchy",
+        "compute-bound",
+        "arithmetic-bandwidth",
+        "memory-bound",
+        "memory-bandwidth",
+        "overhead",
+        "streaming-multiprocessor"
+      ],
+      "images": [
+        "roofline-model.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "pipe-utilization",
+      "source": "perf/pipe-utilization.md",
+      "sha256": "84d7c79639f66383b1d0807f11fd124d17a9aaac7521ce5983658736d1479cb3",
+      "page": "/gpu?topic=pipe-utilization",
+      "knowledgePoints": [
+        "流水线利用率"
+      ],
+      "visualization": "scheduling",
+      "related": [
+        "kernel",
+        "streaming-multiprocessor",
+        "cuda-core",
+        "tensor-core",
+        "load-store-unit",
+        "warp",
+        "peak-rate",
+        "streaming-multiprocessor-utilization"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "register-pressure",
+      "source": "perf/register-pressure.md",
+      "sha256": "44a7f76bdc6a66f110e8ae47beb914e97d0218899566bf868c90229c7fa2029f",
+      "page": "/gpu?topic=register-pressure",
+      "knowledgePoints": [
+        "寄存器压力"
+      ],
+      "visualization": "occupancy",
+      "related": [
+        "register-file",
+        "performance-bottleneck",
+        "parallel-thread-execution",
+        "registers",
+        "streaming-multiprocessor",
+        "thread",
+        "kernel",
+        "streaming-assembler",
+        "thread-block",
+        "occupancy",
+        "latency-hiding",
+        "streaming-multiprocessor-architecture",
+        "tensor-memory-accelerator",
+        "tensor-memory"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "roofline-model",
+      "source": "perf/roofline-model.md",
+      "sha256": "e7b0a2b29ce31d8c22ed15e30035c98a79758e9bab7edbb996250b7aa189c870",
+      "page": "/gpu?topic=roofline-model",
+      "knowledgePoints": [
+        " Roofline 模型"
+      ],
+      "visualization": "roofline",
+      "related": [
+        "memory-bandwidth",
+        "arithmetic-bandwidth",
+        "kernel",
+        "memory-bound",
+        "compute-bound",
+        "cuda-core",
+        "tensor-core",
+        "peak-rate",
+        "arithmetic-intensity",
+        "overhead",
+        "performance-bottleneck",
+        "l1-data-cache",
+        "gpu-ram"
+      ],
+      "images": [
+        "roofline-model.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "scoreboard-stall",
+      "source": "perf/scoreboard-stall.md",
+      "sha256": "1d4b7cf28ec1ec5c0d5418cfe08e1dc4910e58aa44d5703a311f420e7241b04b",
+      "page": "/gpu?topic=scoreboard-stall",
+      "knowledgePoints": [
+        "记分板停顿"
+      ],
+      "visualization": "scheduling",
+      "related": [
+        "registers",
+        "warp",
+        "warp-execution-state",
+        "streaming-multiprocessor",
+        "shared-memory",
+        "special-function-unit",
+        "global-memory",
+        "memory-bound",
+        "streaming-assembler",
+        "thread"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "nasm"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "streaming-multiprocessor-utilization",
+      "source": "perf/streaming-multiprocessor-utilization.md",
+      "sha256": "d9cb12738b045f80644ecd7afc58b1c8be47e8ee33dce04bf4e5d8859d35155f",
+      "page": "/gpu?topic=streaming-multiprocessor-utilization",
+      "knowledgePoints": [
+        " SM 利用率"
+      ],
+      "visualization": "scheduling",
+      "related": [
+        "streaming-multiprocessor",
+        "nvidia-smi",
+        "kernel",
+        "thread-block",
+        "pipe-utilization"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "warp-divergence",
+      "source": "perf/warp-divergence.md",
+      "sha256": "43437d584fc2175b075b850aeeb1f57b99ffad7a9d96d516e09944c0e2df6df0",
+      "page": "/gpu?topic=warp-divergence",
+      "knowledgePoints": [
+        " warp 分歧"
+      ],
+      "visualization": "divergence",
+      "related": [
+        "warp",
+        "kernel",
+        "thread",
+        "cuda-programming-model",
+        "parallel-thread-execution",
+        "warp-scheduler",
+        "registers",
+        "streaming-assembler",
+        "nvcc",
+        "cuda-core"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [
+        "cpp",
+        "nasm"
+      ],
+      "formulaCount": 0
+    },
+    {
+      "id": "warp-execution-state",
+      "source": "perf/warp-execution-state.md",
+      "sha256": "0364d92200cd9c5627013acd023880b95420066200e43b58de0d58d7e88b3c55",
+      "page": "/gpu?topic=warp-execution-state",
+      "knowledgePoints": [
+        " warp 执行状态"
+      ],
+      "visualization": "scheduling",
+      "related": [
+        "kernel",
+        "warp",
+        "thread",
+        "warp-scheduler",
+        "streaming-multiprocessor",
+        "streaming-multiprocessor-architecture",
+        "compute-capability",
+        "occupancy",
+        "cuda-core",
+        "scoreboard-stall",
+        "latency-hiding",
+        "tensor-core",
+        "active-cycle",
+        "issue-efficiency"
+      ],
+      "images": [
+        "cycles.svg"
+      ],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    },
+    {
+      "id": "readme",
+      "source": "readme.md",
+      "sha256": "cf16301d3b593504b95478528c44c150da5373021a23bdb3591a52577989a347",
+      "page": "/gpu?topic=readme",
+      "knowledgePoints": [
+        "README"
+      ],
+      "visualization": "architecture",
+      "related": [
+        "streaming-multiprocessor-architecture",
+        "compute-capability",
+        "host-software",
+        "warp-scheduler",
+        "cuda-c",
+        "thread"
+      ],
+      "images": [],
+      "status": {
+        "originalText": "integrated-verbatim",
+        "explanation": "integrated",
+        "visualization": "shared-interactive-scene"
+      },
+      "codeExamples": [],
+      "formulaCount": 0
+    }
+  ],
+  "summary": {
+    "documents": 85,
+    "originalCharacters": 147042,
+    "individualLessons": 79,
+    "experiments": 12,
+    "additionalScene": "host software stack",
+    "imageReferences": 14
+  }
+}

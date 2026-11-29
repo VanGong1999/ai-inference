@@ -9,10 +9,10 @@
 | 内容 | 说明 |
 |---|---|
 | 本目录（`modelplane-inference-guide-zh/`） | Modelplane 开放指南中文译本，**平台工程 / 生产运维 / 职业路径**导向 |
-| [`../book.zh.html`](../book.zh.html) | Vizuara《Inference Engineering》中文书（系统推导） |
+| [`../book.zh.html`](../vizuara/book.zh.html) | Vizuara《Inference Engineering》中文书（系统推导） |
 | [`../llm-notes/README.md`](../llm-notes/README.md) | 《Efficient LLM Inference》面试口袋笔记 |
 | [`../inference-engineering/README.md`](../inference-engineering/README.md) | Philip Kiely《Inference Engineering》（产品 / 生产 / 多模态） |
-| [`../guides/README.md`](../guides/README.md) | 中文导读层（学习路径、术语表、每讲导读） |
+| [`../guides/README.md`](../vizuara/guides/README.md) | 中文导读层（学习路径、术语表、每讲导读） |
 
 本指南偏「**平台工程师如何入门并落地推理**」：为什么现在要做、基础概念、生产取舍、技术栈与工具、案例与职业路径；与 Kiely 书的生产全景、Vizuara 的系统推导互补。
 

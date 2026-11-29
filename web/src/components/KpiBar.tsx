@@ -3,7 +3,7 @@ import { catalog, totalChapters } from '../lib/catalog'
 export function KpiBar() {
   const items = [
     { label: 'BOOKS', value: String(catalog.books.length).padStart(2, '0') },
-    { label: 'CHAPTERS', value: String(totalChapters()) },
+    { label: 'LEARNING ENTRIES', value: String(totalChapters()) },
     { label: 'VISUAL LABS', value: String(catalog.labs.length) },
     { label: 'CATALOG', value: `v${catalog.meta.version}` },
   ]

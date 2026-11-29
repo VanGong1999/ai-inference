@@ -73,13 +73,14 @@ function serveDocsStatic(): Plugin {
   }
 }
 
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ command, isPreview }) => ({
   plugins: [react(), tailwindcss(), serveDocsStatic()],
-  base: command === 'build' ? '/ai-inference/' : '/',
+  base: command === 'build' || isPreview ? '/ai-inference/' : '/',
   build: {
     outDir: '../docs',
     emptyOutDir: false,
     assetsDir: 'portal-assets',
+    manifest: 'portal-assets/manifest.json',
   },
   server: {
     fs: {

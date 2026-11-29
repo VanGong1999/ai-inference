@@ -18,13 +18,13 @@ export function BookStats() {
               <div className="mono text-[0.65rem] text-[var(--muted)]">{book.focus}</div>
             </div>
             <div className="mono shrink-0 text-sm font-bold" style={{ color: book.color }}>
-              {book.chapters.length} ch
+              {book.chapters.length} {book.format === 'interactive' ? 'terms' : 'ch'}
             </div>
           </div>
         ))}
       </div>
       <div className="mt-3 mono text-[0.7rem] text-[var(--muted)]">
-        Σ {totalChapters()} chapters · {catalog.labs.length} labs
+        Σ {totalChapters()} learning entries · {catalog.labs.length} labs
       </div>
     </div>
   )

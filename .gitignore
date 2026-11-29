@@ -22,6 +22,11 @@ Inference Engineering.pdf
 Inference Engineering.epub
 
 # Temporary book translation scratch (rebuild via rebuild_part02.py)
-docs/_translate/*.en.html
-docs/_translate/*.zh.html
-docs/_translate/ids.txt
+docs/vizuara/_translate/*.en.html
+docs/vizuara/_translate/*.zh.html
+docs/vizuara/_translate/ids.txt
+# Browser QA artifacts
+.playwright-cli/
+output/playwright/
+cuda-programming-guide.pdf
+Andrej-Karpathy-Small-LLMs-Setup.pdf

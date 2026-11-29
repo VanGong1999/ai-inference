@@ -92,7 +92,7 @@ export function ForceGraphPanel({ selectedId, onSelect }: Props) {
     >
       {!reduced && <div className="scan-line" />}
       <div className="pointer-events-none absolute left-3 top-3 z-10 mono text-[0.65rem] tracking-[0.14em] text-[var(--cyan)]">
-        LIBRARY GRAPH // 4 BOOK SILOS
+        LIBRARY GRAPH // {catalog.books.length} BOOK SILOS
       </div>
       <ForceGraph2D
         ref={fgRef}
