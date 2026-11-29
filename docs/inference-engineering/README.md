@@ -9,10 +9,10 @@
 | 内容 | 说明 |
 |---|---|
 | 本目录（`inference-engineering/`） | Philip Kiely《Inference Engineering》中文全译本，**系统、产品与生产导向** |
-| [`../book.zh.html`](../book.zh.html) | Vizuara 版《Inference Engineering》中文书（同名异书，课程导向） |
+| [`../book.zh.html`](../vizuara/book.zh.html) | Vizuara 版《Inference Engineering》中文书（同名异书，课程导向） |
 | [`../llm-notes/README.md`](../llm-notes/README.md) | 《Efficient LLM Inference — Interview Pocket Notes》中文译本（面试导向） |
-| [`../guides/README.md`](../guides/README.md) | 中文导读层（学习路径、术语表） |
-| [`../lecture-notes/l13-production-inference-systems/README.md`](../lecture-notes/l13-production-inference-systems/README.md) | 生产系统笔记（含 `.zh.md` 中文翻译） |
+| [`../guides/README.md`](../vizuara/guides/README.md) | 中文导读层（学习路径、术语表） |
+| [`../lecture-notes/l13-production-inference-systems/README.md`](../vizuara/lecture-notes/l13-production-inference-systems/README.md) | 生产系统笔记（含 `.zh.md` 中文翻译） |
 
 > ⚠️ 注意：本目录与 `book.zh.html` 是**两本同名不同作者**的书。本书（Philip Kiely）侧重「产品 + 生产工程 + 多模态」全景；`book.zh.html`（Vizuara）侧重「roofline 出发的系统性推导」。
 
@@ -34,7 +34,7 @@
 
 ## 翻译约定
 
-- 关键术语统一采用「**中文（English）**」格式；完整中英对照见 [`../guides/00-术语表.md`](../guides/00-术语表.md)。
+- 关键术语统一采用「**中文（English）**」格式；完整中英对照见 [`../guides/00-术语表.md`](../vizuara/guides/00-术语表.md)。
 - 原书插图已从 PDF 裁切并放入 [`figures/`](figures/)，各章在对应图注上方用相对路径引用（共 89 张；原书有两处均标为 Figure 3.1，第二张存为 `3.1b.png`）。
 - 章节编号沿用原书的 Chapter 0–7。
 - 原书英文版为本地 `Inference Engineering.pdf` / `.epub`（体积较大，未入库，见 `.gitignore`），本目录仅保留中文译本与插图。

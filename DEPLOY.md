@@ -47,8 +47,8 @@ npm run preview
 ```bash
 cd docs
 python3 -m http.server 8000
-# http://localhost:8000/book.zh.html
-# http://localhost:8000/md.html?src=guides/README.md
+# http://localhost:8000/vizuara/book.zh.html
+# http://localhost:8000/md.html?src=vizuara/guides/README.md
 ```
 
 > 注意：用 Python 直接开 `docs/` 根路径时，SPA 的 `/ai-inference/...` 资源路径会对不上；看总控台请用 `npm run preview` 或线上 Pages。
@@ -89,9 +89,10 @@ https://vanguong1999.github.io/ai-inference/
 | 总控台（SPA） | `/` |
 | 资源库 | `/library` |
 | 实验室 | `/lab` |
+| GPU Glossary 工作台 | `/gpu`（可带 `?topic=...` / `?view=graph`） |
 | 正文阅读壳 | `/read?src=...` |
 | 中文书籍（直链） | `/book.zh.html` |
-| Markdown 渲染（直链） | `/md.html?src=guides/README.md` |
+| Markdown 渲染（直链） | `/md.html?src=vizuara/guides/README.md` |
 | 旧 walkthrough 索引 | `/visual-walkthroughs.html` |
 
 ## 6. 验证清单
@@ -110,5 +111,5 @@ https://vanguong1999.github.io/ai-inference/
 | 首页空白 / JS 404 | 确认已 `npm run build` 且 `docs/portal-assets/` 已推送 |
 | `/library` 刷新 404 且无壳 | 确认存在 `docs/404.html`（与 index 同内容） |
 | iframe 打不开正文 | 开发用 `npm run dev`；线上确认 `src` 相对 `docs/` 路径正确 |
-| 插图不显示 | 确认 `docs/figures/` 已提交 |
+| 插图不显示 | 确认 `docs/vizuara/figures/` 已提交 |
 | 本地 Python 打开首页资源 404 | 改用 `cd web && npm run preview` |

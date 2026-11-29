@@ -1,0 +1,61 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { canonicalDocsPath } from "../src/lib/docs-paths.ts";
+
+test("old book links preserve fragments and Markdown source queries", () => {
+  assert.equal(
+    canonicalDocsPath("book.zh.html#ch03-the-roofline"),
+    "vizuara/book.zh.html#ch03-the-roofline",
+  );
+  assert.equal(canonicalDocsPath("figures/a.png"), "vizuara/figures/a.png");
+  assert.equal(
+    canonicalDocsPath("md.html?src=guides%2FREADME.md"),
+    "md.html?src=vizuara%2Fguides%2FREADME.md",
+  );
+  assert.equal(
+    canonicalDocsPath("md.html?src=llm-notes%2FREADME.md"),
+    "md.html?src=llm-notes%2FREADME.md",
+  );
+  assert.equal(
+    canonicalDocsPath("https://example.com/book.zh.html"),
+    "https://example.com/book.zh.html",
+  );
+  assert.equal(canonicalDocsPath("gpu?topic=warp"), "gpu?topic=warp");
+});
+test("seven separate book directories own all learning content", () => {
+  const root = new URL("../../docs/", import.meta.url);
+  for (const name of [
+    "vizuara",
+    "inference-engineering",
+    "llm-notes",
+    "modelplane-inference-guide-zh",
+    "gpu-glossary",
+    "small-llms-2026-zh",
+    "cuda-programming-guide-zh",
+  ])
+    assert.ok(fs.statSync(new URL(name, root)).isDirectory());
+  assert.ok(!fs.existsSync(new URL("book.zh.html", root)));
+  assert.ok(!fs.existsSync(new URL("guides", root)));
+  const catalog = JSON.parse(
+    fs.readFileSync(new URL("../src/data/catalog.json", import.meta.url)),
+  );
+  assert.equal(catalog.books.length, 7);
+  for (const book of catalog.books)
+    for (const chapter of book.chapters) {
+      if (chapter.kind === "route") continue;
+      const url = new URL(chapter.href, "https://local/");
+      const source = url.pathname.endsWith("md.html")
+        ? url.searchParams.get("src")
+        : url.pathname.slice(1);
+      assert.ok(
+        fs.existsSync(new URL(source, root)),
+        `${book.id}: ${chapter.href}`,
+      );
+    }
+});
+
+test('legacy source paths accept slash and dot prefixes before directory mapping',()=>{
+ assert.equal(canonicalDocsPath('/guides/README.md'),'vizuara/guides/README.md');
+ assert.equal(canonicalDocsPath('./guides/README.md'),'vizuara/guides/README.md');
+})

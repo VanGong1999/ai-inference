@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Inference Control Room",
-    "version": "2.1",
+    "version": "3.0",
     "github": "https://github.com/VanGong1999/ai-inference"
   },
   "books": [
@@ -15,14 +15,14 @@
       "color": "#00f0ff",
       "tag": "BOOK / VIZUARA",
       "format": "html",
-      "rootHref": "book.zh.html",
+      "rootHref": "vizuara/book.zh.html",
       "chapters": [
         {
           "id": "viz-ch00-inference-engineers-world",
           "no": "0",
           "title": "推理工程师的世界",
           "summary": "推理工程师的世界",
-          "href": "book.zh.html#ch00-inference-engineers-world",
+          "href": "vizuara/book.zh.html#ch00-inference-engineers-world",
           "kind": "html"
         },
         {
@@ -30,7 +30,7 @@
           "no": "1",
           "title": "三层架构",
           "summary": "三层架构",
-          "href": "book.zh.html#ch01-three-layers",
+          "href": "vizuara/book.zh.html#ch01-three-layers",
           "kind": "html"
         },
         {
@@ -38,7 +38,7 @@
           "no": "2",
           "title": "你将赖以生存的五个数字",
           "summary": "你将赖以生存的五个数字",
-          "href": "book.zh.html#ch02-five-numbers",
+          "href": "vizuara/book.zh.html#ch02-five-numbers",
           "kind": "html"
         },
         {
@@ -46,7 +46,7 @@
           "no": "3",
           "title": "Roofline 是我们的北极星",
           "summary": "Roofline 是我们的北极星",
-          "href": "book.zh.html#ch03-the-roofline",
+          "href": "vizuara/book.zh.html#ch03-the-roofline",
           "kind": "html"
         },
         {
@@ -54,7 +54,7 @@
           "no": "4",
           "title": "一页讲完预训练",
           "summary": "一页讲完预训练",
-          "href": "book.zh.html#ch04-pretraining-in-one-page",
+          "href": "vizuara/book.zh.html#ch04-pretraining-in-one-page",
           "kind": "html"
         },
         {
@@ -62,7 +62,7 @@
           "no": "5",
           "title": "朴素推理及其冗余",
           "summary": "朴素推理及其冗余",
-          "href": "book.zh.html#ch05-naive-inference-and-redundancy",
+          "href": "vizuara/book.zh.html#ch05-naive-inference-and-redundancy",
           "kind": "html"
         },
         {
@@ -70,7 +70,7 @@
           "no": "6",
           "title": "机器（一台 GPU）",
           "summary": "机器（一台 GPU）",
-          "href": "book.zh.html#ch06-the-machine",
+          "href": "vizuara/book.zh.html#ch06-the-machine",
           "kind": "html"
         },
         {
@@ -78,7 +78,7 @@
           "no": "7",
           "title": "KV Cache 的善与恶",
           "summary": "KV Cache 的善与恶",
-          "href": "book.zh.html#ch07-good-and-evil-of-kv-cache",
+          "href": "vizuara/book.zh.html#ch07-good-and-evil-of-kv-cache",
           "kind": "html"
         },
         {
@@ -86,7 +86,7 @@
           "no": "8",
           "title": "跨头压缩",
           "summary": "跨头压缩",
-          "href": "book.zh.html#ch08-compress-across-heads",
+          "href": "vizuara/book.zh.html#ch08-compress-across-heads",
           "kind": "html"
         },
         {
@@ -94,7 +94,7 @@
           "no": "9",
           "title": "跨 token 压缩",
           "summary": "跨 token 压缩",
-          "href": "book.zh.html#ch09-compress-across-tokens",
+          "href": "vizuara/book.zh.html#ch09-compress-across-tokens",
           "kind": "html"
         },
         {
@@ -102,7 +102,7 @@
           "no": "10",
           "title": "FlashAttention",
           "summary": "FlashAttention",
-          "href": "book.zh.html#ch10-flash-attention",
+          "href": "vizuara/book.zh.html#ch10-flash-attention",
           "kind": "html"
         },
         {
@@ -110,7 +110,7 @@
           "no": "11",
           "title": "PagedAttention",
           "summary": "PagedAttention",
-          "href": "book.zh.html#ch11-paged-attention",
+          "href": "vizuara/book.zh.html#ch11-paged-attention",
           "kind": "html"
         },
         {
@@ -118,7 +118,7 @@
           "no": "12",
           "title": "前缀缓存 + 分块预填充",
           "summary": "前缀缓存 + 分块预填充",
-          "href": "book.zh.html#ch12-prefix-caching-chunked-prefill",
+          "href": "vizuara/book.zh.html#ch12-prefix-caching-chunked-prefill",
           "kind": "html"
         },
         {
@@ -126,7 +126,7 @@
           "no": "13",
           "title": "量化",
           "summary": "量化",
-          "href": "book.zh.html#ch13-quantization",
+          "href": "vizuara/book.zh.html#ch13-quantization",
           "kind": "html"
         },
         {
@@ -134,7 +134,7 @@
           "no": "14",
           "title": "连续批处理",
           "summary": "连续批处理",
-          "href": "book.zh.html#ch14-continuous-batching",
+          "href": "vizuara/book.zh.html#ch14-continuous-batching",
           "kind": "html"
         },
         {
@@ -142,7 +142,7 @@
           "no": "15",
           "title": "投机解码",
           "summary": "投机解码",
-          "href": "book.zh.html#ch15-speculative-decoding",
+          "href": "vizuara/book.zh.html#ch15-speculative-decoding",
           "kind": "html"
         },
         {
@@ -150,7 +150,7 @@
           "no": "16",
           "title": "Roofline 上的并行",
           "summary": "Roofline 上的并行",
-          "href": "book.zh.html#ch16-parallelism",
+          "href": "vizuara/book.zh.html#ch16-parallelism",
           "kind": "html"
         },
         {
@@ -158,7 +158,7 @@
           "no": "17",
           "title": "分离式预填充/解码",
           "summary": "分离式预填充/解码",
-          "href": "book.zh.html#ch17-disaggregated-prefill-decode",
+          "href": "vizuara/book.zh.html#ch17-disaggregated-prefill-decode",
           "kind": "html"
         },
         {
@@ -166,7 +166,7 @@
           "no": "18",
           "title": "复制、路由与多区域",
           "summary": "复制、路由与多区域",
-          "href": "book.zh.html#ch18-replication-routing-multiregion",
+          "href": "vizuara/book.zh.html#ch18-replication-routing-multiregion",
           "kind": "html"
         },
         {
@@ -174,7 +174,7 @@
           "no": "19",
           "title": "vLLM 一步的解剖",
           "summary": "vLLM 一步的解剖",
-          "href": "book.zh.html#ch19-anatomy-of-vllm",
+          "href": "vizuara/book.zh.html#ch19-anatomy-of-vllm",
           "kind": "html"
         },
         {
@@ -182,7 +182,7 @@
           "no": "20",
           "title": "推理引擎全景（2026）",
           "summary": "推理引擎全景（2026）",
-          "href": "book.zh.html#ch20-engine-landscape",
+          "href": "vizuara/book.zh.html#ch20-engine-landscape",
           "kind": "html"
         },
         {
@@ -190,7 +190,7 @@
           "no": "21",
           "title": "推理探索（Inference Quest）",
           "summary": "推理探索（Inference Quest）",
-          "href": "book.zh.html#ch21-inference-quest",
+          "href": "vizuara/book.zh.html#ch21-inference-quest",
           "kind": "html"
         },
         {
@@ -198,7 +198,7 @@
           "no": "22",
           "title": "微调、蒸馏与潜意识学习",
           "summary": "微调、蒸馏与潜意识学习",
-          "href": "book.zh.html#ch22-finetuning-distillation-subliminal",
+          "href": "vizuara/book.zh.html#ch22-finetuning-distillation-subliminal",
           "kind": "html"
         },
         {
@@ -206,7 +206,7 @@
           "no": "23",
           "title": "前沿——多模态与具身推理",
           "summary": "前沿——多模态与具身推理",
-          "href": "book.zh.html#ch23-multimodal-and-embodied",
+          "href": "vizuara/book.zh.html#ch23-multimodal-and-embodied",
           "kind": "html"
         },
         {
@@ -214,7 +214,7 @@
           "no": "24",
           "title": "Capstone 1——速度优化服务器",
           "summary": "Capstone 1——速度优化服务器",
-          "href": "book.zh.html#ch24-capstone1-speed-optimized-server",
+          "href": "vizuara/book.zh.html#ch24-capstone1-speed-optimized-server",
           "kind": "html"
         },
         {
@@ -222,7 +222,7 @@
           "no": "25",
           "title": "Capstone 2——扩展到百万用户",
           "summary": "Capstone 2——扩展到百万用户",
-          "href": "book.zh.html#ch25-capstone2-scale-to-a-million",
+          "href": "vizuara/book.zh.html#ch25-capstone2-scale-to-a-million",
           "kind": "html"
         },
         {
@@ -230,7 +230,7 @@
           "no": "26",
           "title": "Capstone 3——OpenClaw-RL",
           "summary": "Capstone 3——OpenClaw-RL",
-          "href": "book.zh.html#ch26-capstone3-openclaw-rl",
+          "href": "vizuara/book.zh.html#ch26-capstone3-openclaw-rl",
           "kind": "html"
         },
         {
@@ -238,7 +238,7 @@
           "no": "27",
           "title": "推理工程之美",
           "summary": "推理工程之美",
-          "href": "book.zh.html#ch27-conclusion",
+          "href": "vizuara/book.zh.html#ch27-conclusion",
           "kind": "html"
         }
       ]
@@ -253,14 +253,14 @@
       "color": "#bd00ff",
       "tag": "BOOK / KIELY",
       "format": "md",
-      "rootHref": "md.html?src=inference-engineering/README.md",
+      "rootHref": "md.html?src=inference-engineering%2FREADME.md",
       "chapters": [
         {
           "id": "kiely-00-前言",
           "no": "00",
           "title": "前言",
           "summary": "为什么推理是 AI 行业最有价值的领域",
-          "href": "md.html?src=inference-engineering/00-前言.md",
+          "href": "md.html?src=inference-engineering%2F00-%E5%89%8D%E8%A8%80.md",
           "kind": "md"
         },
         {
@@ -268,7 +268,7 @@
           "no": "0",
           "title": "推理",
           "summary": "三层：运行时/基础设施/工具",
-          "href": "md.html?src=inference-engineering/01-推理.md",
+          "href": "md.html?src=inference-engineering%2F01-%E6%8E%A8%E7%90%86.md",
           "kind": "md"
         },
         {
@@ -276,7 +276,7 @@
           "no": "1",
           "title": "先决条件",
           "summary": "规模/应用/模型选择/延迟吞吐",
-          "href": "md.html?src=inference-engineering/02-先决条件.md",
+          "href": "md.html?src=inference-engineering%2F02-%E5%85%88%E5%86%B3%E6%9D%A1%E4%BB%B6.md",
           "kind": "md"
         },
         {
@@ -284,7 +284,7 @@
           "no": "2",
           "title": "模型",
           "summary": "神经网络、LLM/图像生成机制、瓶颈",
-          "href": "md.html?src=inference-engineering/03-模型.md",
+          "href": "md.html?src=inference-engineering%2F03-%E6%A8%A1%E5%9E%8B.md",
           "kind": "md"
         },
         {
@@ -292,7 +292,7 @@
           "no": "3",
           "title": "硬件",
           "summary": "GPU 架构、世代、实例、本地推理",
-          "href": "md.html?src=inference-engineering/04-硬件.md",
+          "href": "md.html?src=inference-engineering%2F04-%E7%A1%AC%E4%BB%B6.md",
           "kind": "md"
         },
         {
@@ -300,7 +300,7 @@
           "no": "4",
           "title": "软件",
           "summary": "CUDA、框架、推理引擎、Dynamo",
-          "href": "md.html?src=inference-engineering/05-软件.md",
+          "href": "md.html?src=inference-engineering%2F05-%E8%BD%AF%E4%BB%B6.md",
           "kind": "md"
         },
         {
@@ -308,7 +308,7 @@
           "no": "5",
           "title": "技术",
           "summary": "量化、投机解码、缓存、并行、分离式",
-          "href": "md.html?src=inference-engineering/06-技术.md",
+          "href": "md.html?src=inference-engineering%2F06-%E6%8A%80%E6%9C%AF.md",
           "kind": "md"
         },
         {
@@ -316,7 +316,7 @@
           "no": "6",
           "title": "多模态",
           "summary": "VLM/Embedding/ASR/TTS/图像/视频",
-          "href": "md.html?src=inference-engineering/07-多模态.md",
+          "href": "md.html?src=inference-engineering%2F07-%E5%A4%9A%E6%A8%A1%E6%80%81.md",
           "kind": "md"
         },
         {
@@ -324,7 +324,7 @@
           "no": "7",
           "title": "生产",
           "summary": "容器化、自动扩缩、多云、部署",
-          "href": "md.html?src=inference-engineering/08-生产.md",
+          "href": "md.html?src=inference-engineering%2F08-%E7%94%9F%E4%BA%A7.md",
           "kind": "md"
         },
         {
@@ -332,7 +332,7 @@
           "no": "A",
           "title": "附录 A · 术语表",
           "summary": "推理术语表",
-          "href": "md.html?src=inference-engineering/附录A-术语表.md",
+          "href": "md.html?src=inference-engineering%2F%E9%99%84%E5%BD%95A-%E6%9C%AF%E8%AF%AD%E8%A1%A8.md",
           "kind": "md"
         },
         {
@@ -340,7 +340,7 @@
           "no": "B",
           "title": "附录 B · 推荐阅读",
           "summary": "推荐阅读",
-          "href": "md.html?src=inference-engineering/附录B-推荐阅读.md",
+          "href": "md.html?src=inference-engineering%2F%E9%99%84%E5%BD%95B-%E6%8E%A8%E8%8D%90%E9%98%85%E8%AF%BB.md",
           "kind": "md"
         }
       ]
@@ -355,14 +355,14 @@
       "color": "#f0ff00",
       "tag": "BOOK / INTERVIEW",
       "format": "md",
-      "rootHref": "md.html?src=llm-notes/README.md",
+      "rootHref": "md.html?src=llm-notes%2FREADME.md",
       "chapters": [
         {
           "id": "llm-01-推理问题",
           "no": "1",
           "title": "推理问题",
           "summary": "训练 vs 推理、铁三角、内存带宽、Roofline",
-          "href": "md.html?src=llm-notes/01-推理问题.md",
+          "href": "md.html?src=llm-notes%2F01-%E6%8E%A8%E7%90%86%E9%97%AE%E9%A2%98.md",
           "kind": "md"
         },
         {
@@ -370,7 +370,7 @@
           "no": "2",
           "title": "硬件基础",
           "summary": "GPU 架构、Tensor Core、内存层级",
-          "href": "md.html?src=llm-notes/02-硬件基础.md",
+          "href": "md.html?src=llm-notes%2F02-%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80.md",
           "kind": "md"
         },
         {
@@ -378,7 +378,7 @@
           "no": "3",
           "title": "Transformer 推理机制",
           "summary": "KV Cache、prefill/decode、注意力变体",
-          "href": "md.html?src=llm-notes/03-Transformer推理机制.md",
+          "href": "md.html?src=llm-notes%2F03-Transformer%E6%8E%A8%E7%90%86%E6%9C%BA%E5%88%B6.md",
           "kind": "md"
         },
         {
@@ -386,7 +386,7 @@
           "no": "4",
           "title": "量化",
           "summary": "GPTQ、AWQ、QuIP#、AQLM、QAT",
-          "href": "md.html?src=llm-notes/04-量化.md",
+          "href": "md.html?src=llm-notes%2F04-%E9%87%8F%E5%8C%96.md",
           "kind": "md"
         },
         {
@@ -394,7 +394,7 @@
           "no": "5",
           "title": "投机解码",
           "summary": "draft/verify、树验证、Medusa、EAGLE",
-          "href": "md.html?src=llm-notes/05-投机解码.md",
+          "href": "md.html?src=llm-notes%2F05-%E6%8A%95%E6%9C%BA%E8%A7%A3%E7%A0%81.md",
           "kind": "md"
         },
         {
@@ -402,7 +402,7 @@
           "no": "6",
           "title": "KV Cache 优化",
           "summary": "PagedAttention、前缀缓存、StreamingLLM",
-          "href": "md.html?src=llm-notes/06-KV-Cache优化.md",
+          "href": "md.html?src=llm-notes%2F06-KV-Cache%E4%BC%98%E5%8C%96.md",
           "kind": "md"
         },
         {
@@ -410,7 +410,7 @@
           "no": "7",
           "title": "内核工程与 FlashAttention",
           "summary": "内核融合、online softmax、Triton",
-          "href": "md.html?src=llm-notes/07-内核工程与FlashAttention.md",
+          "href": "md.html?src=llm-notes%2F07-%E5%86%85%E6%A0%B8%E5%B7%A5%E7%A8%8B%E4%B8%8EFlashAttention.md",
           "kind": "md"
         },
         {
@@ -418,7 +418,7 @@
           "no": "8",
           "title": "服务系统架构",
           "summary": "批处理、分离式服务、SLO 调度",
-          "href": "md.html?src=llm-notes/08-服务系统架构.md",
+          "href": "md.html?src=llm-notes%2F08-%E6%9C%8D%E5%8A%A1%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84.md",
           "kind": "md"
         },
         {
@@ -426,7 +426,7 @@
           "no": "9",
           "title": "并行",
           "summary": "张量/流水线/专家并行、MoE",
-          "href": "md.html?src=llm-notes/09-并行.md",
+          "href": "md.html?src=llm-notes%2F09-%E5%B9%B6%E8%A1%8C.md",
           "kind": "md"
         },
         {
@@ -434,7 +434,7 @@
           "no": "10",
           "title": "长上下文与内存管理",
           "summary": "Ring Attention、上下文压缩、SSM",
-          "href": "md.html?src=llm-notes/10-长上下文与内存管理.md",
+          "href": "md.html?src=llm-notes%2F10-%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87%E4%B8%8E%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86.md",
           "kind": "md"
         },
         {
@@ -442,7 +442,7 @@
           "no": "11",
           "title": "边缘与端侧推理",
           "summary": "llama.cpp、MLX、ONNX、NAS",
-          "href": "md.html?src=llm-notes/11-边缘与端侧推理.md",
+          "href": "md.html?src=llm-notes%2F11-%E8%BE%B9%E7%BC%98%E4%B8%8E%E7%AB%AF%E4%BE%A7%E6%8E%A8%E7%90%86.md",
           "kind": "md"
         },
         {
@@ -450,7 +450,7 @@
           "no": "12",
           "title": "推理时计算扩展",
           "summary": "CoT、PRM、搜索、R1/o1、GRPO",
-          "href": "md.html?src=llm-notes/12-推理时计算扩展.md",
+          "href": "md.html?src=llm-notes%2F12-%E6%8E%A8%E7%90%86%E6%97%B6%E8%AE%A1%E7%AE%97%E6%89%A9%E5%B1%95.md",
           "kind": "md"
         },
         {
@@ -458,7 +458,7 @@
           "no": "13",
           "title": "可观测性与生产工程",
           "summary": "指标、故障排查、成本建模",
-          "href": "md.html?src=llm-notes/13-可观测性与生产工程.md",
+          "href": "md.html?src=llm-notes%2F13-%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7%E4%B8%8E%E7%94%9F%E4%BA%A7%E5%B7%A5%E7%A8%8B.md",
           "kind": "md"
         },
         {
@@ -466,7 +466,7 @@
           "no": "14",
           "title": "推理的未来",
           "summary": "扩散、多 token 预测、光计算",
-          "href": "md.html?src=llm-notes/14-推理的未来.md",
+          "href": "md.html?src=llm-notes%2F14-%E6%8E%A8%E7%90%86%E7%9A%84%E6%9C%AA%E6%9D%A5.md",
           "kind": "md"
         },
         {
@@ -474,7 +474,7 @@
           "no": "附",
           "title": "附录",
           "summary": "公式速查 / 论文清单 / 术语表 / 硬件对比",
-          "href": "md.html?src=llm-notes/附录.md",
+          "href": "md.html?src=llm-notes%2F%E9%99%84%E5%BD%95.md",
           "kind": "md"
         }
       ]
@@ -489,14 +489,14 @@
       "color": "#00ff9d",
       "tag": "BOOK / PLATFORM",
       "format": "md",
-      "rootHref": "md.html?src=modelplane-inference-guide-zh/README.md",
+      "rootHref": "md.html?src=modelplane-inference-guide-zh%2FREADME.md",
       "chapters": [
         {
           "id": "mp-01-为什么是现在",
           "no": "1",
           "title": "为什么是现在",
           "summary": "平台 → 推理、可迁移技能",
-          "href": "md.html?src=modelplane-inference-guide-zh/01-为什么是现在.md",
+          "href": "md.html?src=modelplane-inference-guide-zh%2F01-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E7%8E%B0%E5%9C%A8.md",
           "kind": "md"
         },
         {
@@ -504,7 +504,7 @@
           "no": "2",
           "title": "推理基础",
           "summary": "GPU 内存、引擎、速度上限",
-          "href": "md.html?src=modelplane-inference-guide-zh/02-推理基础.md",
+          "href": "md.html?src=modelplane-inference-guide-zh%2F02-%E6%8E%A8%E7%90%86%E5%9F%BA%E7%A1%80.md",
           "kind": "md"
         },
         {
@@ -512,7 +512,7 @@
           "no": "3",
           "title": "生产环境中的推理",
           "summary": "场景优先、延迟/吞吐/成本",
-          "href": "md.html?src=modelplane-inference-guide-zh/03-生产环境中的推理.md",
+          "href": "md.html?src=modelplane-inference-guide-zh%2F03-%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83%E4%B8%AD%E7%9A%84%E6%8E%A8%E7%90%86.md",
           "kind": "md"
         },
         {
@@ -520,7 +520,7 @@
           "no": "4",
           "title": "技术栈与工具",
           "summary": "引擎、K8s、网关、可观测性",
-          "href": "md.html?src=modelplane-inference-guide-zh/04-技术栈与工具.md",
+          "href": "md.html?src=modelplane-inference-guide-zh%2F04-%E6%8A%80%E6%9C%AF%E6%A0%88%E4%B8%8E%E5%B7%A5%E5%85%B7.md",
           "kind": "md"
         },
         {
@@ -528,7 +528,7 @@
           "no": "5",
           "title": "案例与团队经验",
           "summary": "案例与团队经验",
-          "href": "md.html?src=modelplane-inference-guide-zh/05-案例与团队经验.md",
+          "href": "md.html?src=modelplane-inference-guide-zh%2F05-%E6%A1%88%E4%BE%8B%E4%B8%8E%E5%9B%A2%E9%98%9F%E7%BB%8F%E9%AA%8C.md",
           "kind": "md"
         },
         {
@@ -536,7 +536,7 @@
           "no": "6",
           "title": "职业发展",
           "summary": "职业发展",
-          "href": "md.html?src=modelplane-inference-guide-zh/06-职业发展.md",
+          "href": "md.html?src=modelplane-inference-guide-zh%2F06-%E8%81%8C%E4%B8%9A%E5%8F%91%E5%B1%95.md",
           "kind": "md"
         },
         {
@@ -544,8 +544,750 @@
           "no": "7",
           "title": "来源与延伸阅读",
           "summary": "来源与延伸阅读",
-          "href": "md.html?src=modelplane-inference-guide-zh/07-来源与延伸阅读.md",
+          "href": "md.html?src=modelplane-inference-guide-zh%2F07-%E6%9D%A5%E6%BA%90%E4%B8%8E%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB.md",
           "kind": "md"
+        }
+      ]
+    },
+    {
+      "id": "small-llms-2026-zh",
+      "title": "小语言模型工程 2026（中文译本）",
+      "short": "小模型训练与系统",
+      "author": "Andrej Karpathy 相关公开材料",
+      "focus": "训练 · 蒸馏 · 成本 · 智能体",
+      "summary": "围绕小模型训练、计算最优、蒸馏、内存账、成本阶梯与智能体落地的中文综述。",
+      "color": "#ffb000",
+      "tag": "BOOK / SMALL LLMS",
+      "format": "md",
+      "rootHref": "md.html?src=small-llms-2026-zh%2FREADME.md",
+      "chapters": [
+        { "id": "slm-01", "no": "1", "title": "摘要与引言", "summary": "从 micrograd 到 autoresearch", "href": "md.html?src=small-llms-2026-zh%2F01-摘要与引言.md", "kind": "md" },
+        { "id": "slm-02", "no": "2", "title": "一个旋钮取代一次扫参", "summary": "只调一个整数，其余全部推导", "href": "md.html?src=small-llms-2026-zh%2F02-一个旋钮取代一次扫参.md", "kind": "md" },
+        { "id": "slm-03", "no": "3", "title": "四个阶段", "summary": "预训练、中期训练、SFT 与 RL", "href": "md.html?src=small-llms-2026-zh%2F03-四个阶段.md", "kind": "md" },
+        { "id": "slm-04", "no": "4", "title": "百美元运行", "summary": "完整账单与成绩单", "href": "md.html?src=small-llms-2026-zh%2F04-百美元运行.md", "kind": "md" },
+        { "id": "slm-05", "no": "5", "title": "计算最优与正确度量", "summary": "8:1、20:1 与 CORE", "href": "md.html?src=small-llms-2026-zh%2F05-计算最优与正确度量.md", "kind": "md" },
+        { "id": "slm-06", "no": "6", "title": "阶梯与自动化", "summary": "成本阶梯与 autoresearch 闭环", "href": "md.html?src=small-llms-2026-zh%2F06-阶梯与自动化.md", "kind": "md" },
+        { "id": "slm-07", "no": "7", "title": "小模型的真正用途与获取路径", "summary": "小模型场景与开源模型货架", "href": "md.html?src=small-llms-2026-zh%2F07-小模型的真正用途与获取路径.md", "kind": "md" },
+        { "id": "slm-08", "no": "8", "title": "蒸馏与内存账", "summary": "五步蒸馏闭环与参数内存算术", "href": "md.html?src=small-llms-2026-zh%2F08-蒸馏与内存账.md", "kind": "md" },
+        { "id": "slm-09", "no": "9", "title": "替代成本与小模型遇上智能体", "summary": "替换账目与智能体场景", "href": "md.html?src=small-llms-2026-zh%2F09-替代成本与小模型遇上智能体.md", "kind": "md" },
+        { "id": "slm-10", "no": "10", "title": "反模式与构建计划", "summary": "失败方式、学习路线与交付路线", "href": "md.html?src=small-llms-2026-zh%2F10-反模式与构建计划.md", "kind": "md" },
+        { "id": "slm-11", "no": "11", "title": "局限与结论", "summary": "方法边界与结论", "href": "md.html?src=small-llms-2026-zh%2F11-局限与结论.md", "kind": "md" },
+        { "id": "slm-12", "no": "12", "title": "致谢与参考资料", "summary": "来源与图表出处", "href": "md.html?src=small-llms-2026-zh%2F12-致谢与参考资料.md", "kind": "md" },
+        { "id": "slm-13", "no": "13", "title": "附录", "summary": "术语表、检查清单与阅读顺序", "href": "md.html?src=small-llms-2026-zh%2F13-附录.md", "kind": "md" }
+      ]
+    },
+    {
+      "id": "cuda-programming-guide-zh",
+      "title": "CUDA 编程指南 13.5（中文译本）",
+      "short": "CUDA 全栈参考",
+      "author": "NVIDIA Corporation",
+      "focus": "CUDA C++ · GPU 编程 · API · 执行模型",
+      "summary": "NVIDIA CUDA Programming Guide Release 13.5 的完整中文译本，保留章节、代码、表格、脚注与 57 张插图。",
+      "color": "#76b900",
+      "tag": "BOOK / CUDA GUIDE",
+      "format": "md",
+      "rootHref": "md.html?src=cuda-programming-guide-zh%2FREADME.md",
+      "chapters": [
+        { "id": "cuda-00", "no": "0", "title": "前言与导读", "summary": "指南结构与五个部分", "href": "md.html?src=cuda-programming-guide-zh%2F00-前言与导读.md", "kind": "md" },
+        { "id": "cuda-01", "no": "1", "title": "引言", "summary": "编程模型与 CUDA 平台", "href": "md.html?src=cuda-programming-guide-zh%2F01-引言.md", "kind": "md" },
+        { "id": "cuda-02", "no": "2", "title": "在 CUDA 中编程 GPU", "summary": "CUDA C++、CUDA Python、SIMT 与 NVCC", "href": "md.html?src=cuda-programming-guide-zh%2F02-在-CUDA-中编程-GPU.md", "kind": "md" },
+        { "id": "cuda-03", "no": "3", "title": "高级 CUDA", "summary": "高级 API、特性与多 GPU 编程", "href": "md.html?src=cuda-programming-guide-zh%2F03-高级-CUDA.md", "kind": "md" },
+        { "id": "cuda-04", "no": "4", "title": "CUDA 特性", "summary": "内存、Graph、同步、异步与虚拟内存", "href": "md.html?src=cuda-programming-guide-zh%2F04-CUDA-特性.md", "kind": "md" },
+        { "id": "cuda-05", "no": "5", "title": "技术附录", "summary": "计算能力、语言支持与执行模型", "href": "md.html?src=cuda-programming-guide-zh%2F05-技术附录.md", "kind": "md" },
+        { "id": "cuda-06", "no": "6", "title": "声明", "summary": "声明、OpenCL 与商标", "href": "md.html?src=cuda-programming-guide-zh%2F06-声明.md", "kind": "md" }
+      ]
+    },
+    {
+      "id": "gpu-glossary",
+      "title": "GPU Glossary 中文图解",
+      "short": "GPU 架构与性能",
+      "author": "Modal Labs · Charles Frye 等",
+      "focus": "硬件 · 编程模型 · 软件栈 · 性能",
+      "summary": "85 篇完整中文词条与逐词条补充讲解，配套 12 个核心交互实验、主机软件栈和全知识图谱。",
+      "color": "#a5c4b6",
+      "tag": "BOOK / GPU GLOSSARY",
+      "format": "interactive",
+      "rootHref": "/gpu?topic=readme",
+      "chapters": [
+        {
+          "id": "gpu-contributors",
+          "no": "1",
+          "title": "贡献者",
+          "summary": "Contributors",
+          "href": "/gpu?topic=contributors",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-device-hardware",
+          "no": "2",
+          "title": "设备硬件",
+          "summary": "硬件构成",
+          "href": "/gpu?topic=device-hardware",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-core",
+          "no": "3",
+          "title": " GPU 核心",
+          "summary": "GPU Core",
+          "href": "/gpu?topic=core",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cuda-core",
+          "no": "4",
+          "title": " CUDA 核心",
+          "summary": "CUDA Core",
+          "href": "/gpu?topic=cuda-core",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cuda-device-architecture",
+          "no": "5",
+          "title": " CUDA 设备架构",
+          "summary": "CUDA Device Architecture",
+          "href": "/gpu?topic=cuda-device-architecture",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-gpu-ram",
+          "no": "6",
+          "title": " GPU 内存",
+          "summary": "GPU RAM / HBM",
+          "href": "/gpu?topic=gpu-ram",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-graphics-processing-cluster",
+          "no": "7",
+          "title": "图形/GPU 处理簇",
+          "summary": "GPC",
+          "href": "/gpu?topic=graphics-processing-cluster",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-l1-data-cache",
+          "no": "8",
+          "title": " L1 数据缓存",
+          "summary": "L1 Data Cache",
+          "href": "/gpu?topic=l1-data-cache",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-load-store-unit",
+          "no": "9",
+          "title": "加载/存储单元",
+          "summary": "Load / Store Unit",
+          "href": "/gpu?topic=load-store-unit",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-register-file",
+          "no": "10",
+          "title": "寄存器堆",
+          "summary": "Register File",
+          "href": "/gpu?topic=register-file",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-special-function-unit",
+          "no": "11",
+          "title": "特殊功能单元",
+          "summary": "Special Function Unit · SFU",
+          "href": "/gpu?topic=special-function-unit",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-streaming-multiprocessor-architecture",
+          "no": "12",
+          "title": "流多处理器架构",
+          "summary": "SM Architecture",
+          "href": "/gpu?topic=streaming-multiprocessor-architecture",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-streaming-multiprocessor",
+          "no": "13",
+          "title": "流多处理器",
+          "summary": "Streaming Multiprocessor · SM",
+          "href": "/gpu?topic=streaming-multiprocessor",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-tensor-core",
+          "no": "14",
+          "title": " Tensor Core",
+          "summary": "Tensor Core",
+          "href": "/gpu?topic=tensor-core",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-tensor-memory-accelerator",
+          "no": "15",
+          "title": " Tensor 内存加速器",
+          "summary": "Tensor Memory Accelerator · TMA",
+          "href": "/gpu?topic=tensor-memory-accelerator",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-tensor-memory",
+          "no": "16",
+          "title": " Tensor 内存",
+          "summary": "Tensor Memory · TMEM",
+          "href": "/gpu?topic=tensor-memory",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-texture-processing-cluster",
+          "no": "17",
+          "title": "纹理处理簇",
+          "summary": "Texture Processing Cluster · TPC",
+          "href": "/gpu?topic=texture-processing-cluster",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-warp-scheduler",
+          "no": "18",
+          "title": " warp 调度器",
+          "summary": "Warp Scheduler",
+          "href": "/gpu?topic=warp-scheduler",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-device-software",
+          "no": "19",
+          "title": "设备软件",
+          "summary": "编程与执行",
+          "href": "/gpu?topic=device-software",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-compute-capability",
+          "no": "20",
+          "title": "计算能力",
+          "summary": "Compute Capability",
+          "href": "/gpu?topic=compute-capability",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cooperative-thread-array",
+          "no": "21",
+          "title": "协作线程数组",
+          "summary": "Cooperative Thread Array · CTA",
+          "href": "/gpu?topic=cooperative-thread-array",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cuda-programming-model",
+          "no": "22",
+          "title": " CUDA 编程模型",
+          "summary": "CUDA Programming Model",
+          "href": "/gpu?topic=cuda-programming-model",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cuda-tile-programming-model",
+          "no": "23",
+          "title": " CUDA Tile 编程模型",
+          "summary": "CUDA Tile Programming Model",
+          "href": "/gpu?topic=cuda-tile-programming-model",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-global-memory",
+          "no": "24",
+          "title": "全局内存",
+          "summary": "Global Memory",
+          "href": "/gpu?topic=global-memory",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-kernel",
+          "no": "25",
+          "title": " CUDA 内核",
+          "summary": "CUDA Kernel",
+          "href": "/gpu?topic=kernel",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-memory-hierarchy",
+          "no": "26",
+          "title": " CUDA 内存层级结构",
+          "summary": "CUDA Memory Hierarchy",
+          "href": "/gpu?topic=memory-hierarchy",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-parallel-thread-execution",
+          "no": "27",
+          "title": "并行线程执行",
+          "summary": "Parallel Thread Execution · PTX",
+          "href": "/gpu?topic=parallel-thread-execution",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-registers",
+          "no": "28",
+          "title": "寄存器",
+          "summary": "Registers",
+          "href": "/gpu?topic=registers",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-shared-memory",
+          "no": "29",
+          "title": "共享内存",
+          "summary": "Shared Memory",
+          "href": "/gpu?topic=shared-memory",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-streaming-assembler",
+          "no": "30",
+          "title": "流汇编器",
+          "summary": "Streaming Assembler · SASS",
+          "href": "/gpu?topic=streaming-assembler",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-thread-block-grid",
+          "no": "31",
+          "title": "线程块网格",
+          "summary": "Thread Block Grid",
+          "href": "/gpu?topic=thread-block-grid",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-thread-block",
+          "no": "32",
+          "title": " CUDA 线程块",
+          "summary": "Thread Block",
+          "href": "/gpu?topic=thread-block",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-thread-hierarchy",
+          "no": "33",
+          "title": " CUDA 线程层级结构",
+          "summary": "Thread Hierarchy",
+          "href": "/gpu?topic=thread-hierarchy",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-thread",
+          "no": "34",
+          "title": " CUDA 线程",
+          "summary": "CUDA Thread",
+          "href": "/gpu?topic=thread",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-warp",
+          "no": "35",
+          "title": " warp",
+          "summary": "Warp",
+          "href": "/gpu?topic=warp",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-warpgroup",
+          "no": "36",
+          "title": " warpgroup",
+          "summary": "Warpgroup",
+          "href": "/gpu?topic=warpgroup",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-host-software",
+          "no": "37",
+          "title": "主机软件",
+          "summary": "工具与软件栈",
+          "href": "/gpu?topic=host-software",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cublas",
+          "no": "38",
+          "title": " cuBLAS",
+          "summary": "cuBLAS",
+          "href": "/gpu?topic=cublas",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cuda-binary-utilities",
+          "no": "39",
+          "title": " CUDA 二进制工具",
+          "summary": "CUDA Binary Utilities",
+          "href": "/gpu?topic=cuda-binary-utilities",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cuda-c",
+          "no": "40",
+          "title": " CUDA C++ 编程语言",
+          "summary": "CUDA C++",
+          "href": "/gpu?topic=cuda-c",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cuda-driver-api",
+          "no": "41",
+          "title": " CUDA 驱动 API",
+          "summary": "CUDA Driver API",
+          "href": "/gpu?topic=cuda-driver-api",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cuda-graph",
+          "no": "42",
+          "title": " CUDA Graph",
+          "summary": "CUDA Graphs",
+          "href": "/gpu?topic=cuda-graph",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cuda-runtime-api",
+          "no": "43",
+          "title": " CUDA Runtime API",
+          "summary": "CUDA Runtime API",
+          "href": "/gpu?topic=cuda-runtime-api",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cuda-software-platform",
+          "no": "44",
+          "title": " CUDA 软件平台",
+          "summary": "CUDA Software Platform",
+          "href": "/gpu?topic=cuda-software-platform",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cudnn",
+          "no": "45",
+          "title": " cuDNN",
+          "summary": "cuDNN",
+          "href": "/gpu?topic=cudnn",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cupti",
+          "no": "46",
+          "title": " NVIDIA CUDA 性能分析工具接口",
+          "summary": "CUDA Profiling Tools Interface · CUPTI",
+          "href": "/gpu?topic=cupti",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cute-dsl",
+          "no": "47",
+          "title": " CuTe DSL",
+          "summary": "CuTe DSL",
+          "href": "/gpu?topic=cute-dsl",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cute",
+          "no": "48",
+          "title": " CuTe",
+          "summary": "CuTe",
+          "href": "/gpu?topic=cute",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cutile-basic",
+          "no": "49",
+          "title": " cuTile BASIC",
+          "summary": "cuTile BASIC",
+          "href": "/gpu?topic=cutile-basic",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-cutlass",
+          "no": "50",
+          "title": " CUTLASS",
+          "summary": "CUTLASS",
+          "href": "/gpu?topic=cutlass",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-libcuda",
+          "no": "51",
+          "title": " libcuda.so",
+          "summary": "libcuda.so",
+          "href": "/gpu?topic=libcuda",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-libcudart",
+          "no": "52",
+          "title": " libcudart.so",
+          "summary": "libcudart.so",
+          "href": "/gpu?topic=libcudart",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-libnvml",
+          "no": "53",
+          "title": " libnvml.so",
+          "summary": "libnvml.so",
+          "href": "/gpu?topic=libnvml",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-nsight-systems",
+          "no": "54",
+          "title": " NVIDIA Nsight Systems",
+          "summary": "NVIDIA Nsight Systems",
+          "href": "/gpu?topic=nsight-systems",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-nvcc",
+          "no": "55",
+          "title": " NVIDIA CUDA 编译器驱动",
+          "summary": "NVIDIA CUDA Compiler Driver · nvcc",
+          "href": "/gpu?topic=nvcc",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-nvidia-gpu-drivers",
+          "no": "56",
+          "title": " NVIDIA GPU 驱动",
+          "summary": "NVIDIA GPU Driver",
+          "href": "/gpu?topic=nvidia-gpu-drivers",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-nvidia-ko",
+          "no": "57",
+          "title": " nvidia.ko",
+          "summary": "nvidia.ko",
+          "href": "/gpu?topic=nvidia-ko",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-nvidia-smi",
+          "no": "58",
+          "title": " nvidia-smi",
+          "summary": "nvidia-smi",
+          "href": "/gpu?topic=nvidia-smi",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-nvml",
+          "no": "59",
+          "title": " NVIDIA 管理库",
+          "summary": "NVIDIA Management Library · NVML",
+          "href": "/gpu?topic=nvml",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-nvrtc",
+          "no": "60",
+          "title": " NVIDIA 运行时编译器",
+          "summary": "NVIDIA Runtime Compilation · NVRTC",
+          "href": "/gpu?topic=nvrtc",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-perf",
+          "no": "61",
+          "title": "性能",
+          "summary": "瓶颈与吞吐",
+          "href": "/gpu?topic=perf",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-active-cycle",
+          "no": "62",
+          "title": "有效周期",
+          "summary": "Active Cycle",
+          "href": "/gpu?topic=active-cycle",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-arithmetic-bandwidth",
+          "no": "63",
+          "title": "算术带宽",
+          "summary": "Arithmetic Bandwidth",
+          "href": "/gpu?topic=arithmetic-bandwidth",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-arithmetic-intensity",
+          "no": "64",
+          "title": "算术强度",
+          "summary": "Arithmetic Intensity",
+          "href": "/gpu?topic=arithmetic-intensity",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-bank-conflict",
+          "no": "65",
+          "title": " bank 冲突",
+          "summary": "Shared Memory Bank Conflict",
+          "href": "/gpu?topic=bank-conflict",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-branch-efficiency",
+          "no": "66",
+          "title": "分支效率",
+          "summary": "Branch Efficiency",
+          "href": "/gpu?topic=branch-efficiency",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-compute-bound",
+          "no": "67",
+          "title": "计算受限",
+          "summary": "Compute Bound",
+          "href": "/gpu?topic=compute-bound",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-issue-efficiency",
+          "no": "68",
+          "title": "发射效率",
+          "summary": "Issue Efficiency",
+          "href": "/gpu?topic=issue-efficiency",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-latency-hiding",
+          "no": "69",
+          "title": "延迟隐藏",
+          "summary": "Latency Hiding",
+          "href": "/gpu?topic=latency-hiding",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-littles-law",
+          "no": "70",
+          "title": "利特尔法则（Little's Law）",
+          "summary": "Little’s Law",
+          "href": "/gpu?topic=littles-law",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-memory-bandwidth",
+          "no": "71",
+          "title": "内存带宽",
+          "summary": "Memory Bandwidth",
+          "href": "/gpu?topic=memory-bandwidth",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-memory-bound",
+          "no": "72",
+          "title": "访存受限",
+          "summary": "Memory Bound",
+          "href": "/gpu?topic=memory-bound",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-memory-coalescing",
+          "no": "73",
+          "title": "内存合并访问",
+          "summary": "Memory Coalescing",
+          "href": "/gpu?topic=memory-coalescing",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-occupancy",
+          "no": "74",
+          "title": "占用率",
+          "summary": "Occupancy",
+          "href": "/gpu?topic=occupancy",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-overhead",
+          "no": "75",
+          "title": "开销",
+          "summary": "Overhead",
+          "href": "/gpu?topic=overhead",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-peak-rate",
+          "no": "76",
+          "title": "峰值速率",
+          "summary": "Peak Rate",
+          "href": "/gpu?topic=peak-rate",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-performance-bottleneck",
+          "no": "77",
+          "title": "性能瓶颈",
+          "summary": "Performance Bottleneck",
+          "href": "/gpu?topic=performance-bottleneck",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-pipe-utilization",
+          "no": "78",
+          "title": "流水线利用率",
+          "summary": "Pipe Utilization",
+          "href": "/gpu?topic=pipe-utilization",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-register-pressure",
+          "no": "79",
+          "title": "寄存器压力",
+          "summary": "Register Pressure",
+          "href": "/gpu?topic=register-pressure",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-roofline-model",
+          "no": "80",
+          "title": " Roofline 模型",
+          "summary": "Roofline Model",
+          "href": "/gpu?topic=roofline-model",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-scoreboard-stall",
+          "no": "81",
+          "title": "记分板停顿",
+          "summary": "Scoreboard Stall",
+          "href": "/gpu?topic=scoreboard-stall",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-streaming-multiprocessor-utilization",
+          "no": "82",
+          "title": " SM 利用率",
+          "summary": "SM Utilization",
+          "href": "/gpu?topic=streaming-multiprocessor-utilization",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-warp-divergence",
+          "no": "83",
+          "title": " warp 分歧",
+          "summary": "Warp Divergence",
+          "href": "/gpu?topic=warp-divergence",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-warp-execution-state",
+          "no": "84",
+          "title": " warp 执行状态",
+          "summary": "Warp Execution State",
+          "href": "/gpu?topic=warp-execution-state",
+          "kind": "route"
+        },
+        {
+          "id": "gpu-readme",
+          "no": "85",
+          "title": "README",
+          "summary": "GPU Glossary",
+          "href": "/gpu?topic=readme",
+          "kind": "route"
         }
       ]
     }
@@ -560,7 +1302,7 @@
         "LLMs",
         "损失"
       ],
-      "href": "perplexity-anatomy.html",
+      "href": "vizuara/perplexity-anatomy.html",
       "kind": "html"
     },
     {
@@ -571,7 +1313,7 @@
       "tags": [
         "transformer"
       ],
-      "href": "dna-of-a-transformer/index.zh.html",
+      "href": "vizuara/dna-of-a-transformer/index.zh.html",
       "kind": "html"
     },
     {
@@ -583,7 +1325,7 @@
         "芯片",
         "硬件"
       ],
-      "href": "ai-chip-ideas-guide/index.zh.html",
+      "href": "vizuara/ai-chip-ideas-guide/index.zh.html",
       "kind": "html"
     },
     {
@@ -594,7 +1336,7 @@
       "tags": [
         "KV 缓存"
       ],
-      "href": "kv-cache-token-reduction-walkthrough/visual-walkthroughs/kv-cache-token-reduction-visual-walkthrough.zh.html",
+      "href": "vizuara/kv-cache-token-reduction-walkthrough/visual-walkthroughs/kv-cache-token-reduction-visual-walkthrough.zh.html",
       "kind": "html"
     },
     {
@@ -605,7 +1347,7 @@
       "tags": [
         "FFT"
       ],
-      "href": "fft-visual-walkthrough.html",
+      "href": "vizuara/fft-visual-walkthrough.html",
       "kind": "html"
     },
     {
@@ -616,7 +1358,7 @@
       "tags": [
         "滑动窗口"
       ],
-      "href": "receptive-field-sliding-window-walkthrough.html",
+      "href": "vizuara/receptive-field-sliding-window-walkthrough.html",
       "kind": "html"
     },
     {
@@ -627,7 +1369,7 @@
       "tags": [
         "Mamba"
       ],
-      "href": "mamba-why-selectivity-matters.html",
+      "href": "vizuara/mamba-why-selectivity-matters.html",
       "kind": "html"
     },
     {
@@ -638,7 +1380,7 @@
       "tags": [
         "Mamba"
       ],
-      "href": "mamba-architecture-step-by-step.html",
+      "href": "vizuara/mamba-architecture-step-by-step.html",
       "kind": "html"
     },
     {
@@ -650,7 +1392,7 @@
         "KV 缓存",
         "驱逐"
       ],
-      "href": "kv-cache-eviction-walkthrough.html",
+      "href": "vizuara/kv-cache-eviction-walkthrough.html",
       "kind": "html"
     },
     {
@@ -661,7 +1403,7 @@
       "tags": [
         "量化"
       ],
-      "href": "quantization-visual-walkthrough/index.html",
+      "href": "vizuara/quantization-visual-walkthrough/index.html",
       "kind": "html"
     },
     {
@@ -673,7 +1415,7 @@
         "量化",
         "旋转"
       ],
-      "href": "turboquant-rotation-visual-guide/index.zh.html",
+      "href": "vizuara/turboquant-rotation-visual-guide/index.zh.html",
       "kind": "html"
     },
     {
@@ -684,7 +1426,7 @@
       "tags": [
         "DeepSeek"
       ],
-      "href": "DeepSeek-Sparse/index.zh.html",
+      "href": "vizuara/DeepSeek-Sparse/index.zh.html",
       "kind": "html"
     },
     {
@@ -696,7 +1438,7 @@
         "DeepSeek",
         "KV"
       ],
-      "href": "deepseek-v4-kv-cache-walkthrough/index.zh.html",
+      "href": "vizuara/deepseek-v4-kv-cache-walkthrough/index.zh.html",
       "kind": "html"
     },
     {
@@ -707,7 +1449,7 @@
       "tags": [
         "缓存"
       ],
-      "href": "radix-and-semantic-caching.html",
+      "href": "vizuara/radix-and-semantic-caching.html",
       "kind": "html"
     },
     {
@@ -718,7 +1460,7 @@
       "tags": [
         "生产"
       ],
-      "href": "production-inference-systems.html",
+      "href": "vizuara/production-inference-systems.html",
       "kind": "html"
     },
     {
@@ -729,7 +1471,7 @@
       "tags": [
         "评测"
       ],
-      "href": "structured-output-evals.html",
+      "href": "vizuara/structured-output-evals.html",
       "kind": "html"
     },
     {
@@ -740,7 +1482,7 @@
       "tags": [
         "分离式"
       ],
-      "href": "disaggregated-serving-visual-walkthrough.html",
+      "href": "vizuara/disaggregated-serving-visual-walkthrough.html",
       "kind": "html"
     },
     {
@@ -751,7 +1493,7 @@
       "tags": [
         "系统设计"
       ],
-      "href": "million-request-llm-system-design.html",
+      "href": "vizuara/million-request-llm-system-design.html",
       "kind": "html"
     },
     {
@@ -762,7 +1504,7 @@
       "tags": [
         "FlashAttention"
       ],
-      "href": "flashattention-1-2.html",
+      "href": "vizuara/flashattention-1-2.html",
       "kind": "html"
     },
     {
@@ -774,7 +1516,7 @@
         "FlashAttention",
         "Hopper"
       ],
-      "href": "flashattention-3.html",
+      "href": "vizuara/flashattention-3.html",
       "kind": "html"
     },
     {
@@ -785,7 +1527,7 @@
       "tags": [
         "注意力"
       ],
-      "href": "attention-variants-inference-comparison.html",
+      "href": "vizuara/attention-variants-inference-comparison.html",
       "kind": "html"
     },
     {
@@ -797,7 +1539,7 @@
         "Roofline",
         "vLLM"
       ],
-      "href": "roofline-to-vllm.html",
+      "href": "vizuara/roofline-to-vllm.html",
       "kind": "html"
     },
     {
@@ -809,7 +1551,7 @@
         "注意力",
         "重训"
       ],
-      "href": "attention-variants-retraining.html",
+      "href": "vizuara/attention-variants-retraining.html",
       "kind": "html"
     }
   ],
@@ -820,7 +1562,7 @@
         "label": "知识库",
         "category": "hub",
         "val": 30,
-        "desc": "四本独立书舱 + Vizuara 可视化实验室"
+        "desc": "七本独立书舱 + 可视化实验室"
       },
       {
         "id": "book-vizuara",
@@ -861,6 +1603,30 @@
         "val": 15,
         "desc": "Vizuara 可视化 walkthrough",
         "route": "/lab"
+      },
+      {
+        "id": "book-gpu",
+        "label": "GPU 图解",
+        "category": "gpu-glossary",
+        "val": 20,
+        "desc": "85 篇 GPU 词条 · 12 个核心实验",
+        "bookId": "gpu-glossary"
+      },
+      {
+        "id": "book-small-llms-2026-zh",
+        "label": "小语言模型",
+        "category": "small-llms-2026-zh",
+        "val": 16,
+        "desc": "13 章小模型训练与系统",
+        "bookId": "small-llms-2026-zh"
+      },
+      {
+        "id": "book-cuda-programming-guide-zh",
+        "label": "CUDA 指南",
+        "category": "cuda-programming-guide-zh",
+        "val": 18,
+        "desc": "CUDA 13.5 中文全书 · 57 张插图",
+        "bookId": "cuda-programming-guide-zh"
       }
     ],
     "links": [
@@ -886,6 +1652,22 @@
       },
       {
         "source": "book-vizuara",
+        "target": "lab-hub"
+      },
+      {
+        "source": "hub",
+        "target": "book-gpu"
+      },
+      {
+        "source": "hub",
+        "target": "book-small-llms-2026-zh"
+      },
+      {
+        "source": "hub",
+        "target": "book-cuda-programming-guide-zh"
+      },
+      {
+        "source": "book-gpu",
         "target": "lab-hub"
       }
     ]
@@ -914,6 +1696,18 @@
     "visual": {
       "label": "实验室",
       "color": "#ff2d95"
+    },
+    "gpu-glossary": {
+      "label": "GPU Glossary",
+      "color": "#a5c4b6"
+    },
+    "small-llms-2026-zh": {
+      "label": "Small LLMs",
+      "color": "#ffb000"
+    },
+    "cuda-programming-guide-zh": {
+      "label": "CUDA Guide",
+      "color": "#76b900"
     }
   }
 }

@@ -8,7 +8,7 @@ export function BooksIndex() {
         <div className="mono text-[0.7rem] tracking-[0.14em] text-[var(--violet)]">
           BOOKS // SILOS
         </div>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">四本书舱</h1>
+        <h1 className="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">七本书舱</h1>
         <p className="mt-2 max-w-2xl text-[var(--muted)]">
           每本书独立目录与章节，不混排。点进书舱查看全部章节并跳转阅读。
         </p>
@@ -27,7 +27,7 @@ export function BooksIndex() {
                 {book.tag}
               </span>
               <span className="mono rounded bg-black/30 px-2 py-0.5 text-[0.7rem]" style={{ color: book.color }}>
-                {book.chapters.length} 章
+                {book.chapters.length} {book.format === 'interactive' ? '词条' : '章'}
               </span>
             </div>
             <h2 className="mt-4 text-xl font-extrabold leading-snug">{book.title}</h2>

@@ -6,6 +6,7 @@ const nav = [
   { to: '/', label: '总控', end: true },
   { to: '/books', label: '书舱' },
   { to: '/lab', label: '实验室' },
+  { to: '/gpu', label: 'GPU 图解' },
 ]
 
 export function Shell() {
@@ -76,7 +77,7 @@ export function Shell() {
 
       {!isReader ? (
         <footer className="mt-10 flex flex-wrap justify-between gap-3 border-t border-[var(--line)] pt-5 text-sm text-[var(--muted)]">
-          <p>AI 推理工程 · 四书分舱 · React Control Shell v{catalog.meta.version}</p>
+          <p>AI 推理工程 · 七书分舱 · React Control Shell v{catalog.meta.version}</p>
           <a href={catalog.meta.github} target="_blank" rel="noreferrer">
             GitHub 仓库 ↗
           </a>

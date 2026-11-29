@@ -1,0 +1,555 @@
+{
+  "core": {
+    "english": "GPU Core",
+    "intuition": "想象一条只负责某类加工的流水线：输入数字，输出变换后的数字。GPU 核心首先是算术执行资源。",
+    "mechanism": "SM 提供状态存储和调度，CUDA Core 与 Tensor Core 执行不同种类的指令。调度、计算与存储共同决定吞吐。",
+    "pitfall": "GPU 核心数不能直接与 CPU 核心数比较；更接近 CPU 核心角色的是 SM。",
+    "practice": "先确定指令类别和数据类型，再比较该执行管线的峰值吞吐。"
+  },
+  "cuda-core": {
+    "english": "CUDA Core",
+    "intuition": "把相同的算术操作施加到很多不同的数据上，就可以分摊控制电路的成本。",
+    "mechanism": "调度器向 warp 发射指令，各活跃线程操作自己的寄存器。FP32、INT32、FP64 单元的组织依架构而异。",
+    "pitfall": "一个线程不是永久占用一个物理核心；核心数也不能代表所有精度的吞吐。",
+    "practice": "检查算子主要用 FP32、整数还是矩阵指令，避免拿不匹配的峰值比较。"
+  },
+  "cuda-device-architecture": {
+    "english": "CUDA Device Architecture",
+    "intuition": "固定分工的生产线会出现一边排队一边闲置；统一架构让相似的 SM 接手不同任务。",
+    "mechanism": "早期顶点和片元阶段使用不同硬件；统一架构将计算工作分发给同构 SM，再由 SM 内的不同执行管线处理。",
+    "pitfall": "统一不代表每个执行单元都能做所有运算，Tensor Core 等仍具有专门用途。",
+    "practice": "沿 GPU、GPC、TPC、SM 的组织路径，分清硬件组织和软件分组。"
+  },
+  "gpu-ram": {
+    "english": "GPU RAM / HBM",
+    "intuition": "计算区的桌面放不下整个模型，所以需要容量更大的外部仓库。HBM 是靠近芯片封装的高带宽仓库。",
+    "mechanism": "DRAM 用更紧凑的存储单元换取容量，HBM 通过宽接口和堆叠提供带宽；数据经过内存子系统送到 SM。",
+    "pitfall": "H100 的 HBM 与计算裸片通常在同一封装中，不在同一裸片上；容量与带宽是两个指标。",
+    "practice": "估算权重、KV Cache、激活及工作空间的容量，再估算一次迭代需要搬运的字节数。"
+  },
+  "graphics-processing-cluster": {
+    "english": "GPC",
+    "intuition": "把多个车间编成工厂分区，有助于组织计算和图形工作。GPC 是比 SM 更高一层的硬件集合。",
+    "mechanism": "GPC 包含 TPC 和图形相关部件。Hopper 起线程块簇可以被协同调度到同一 GPC，使用分布式共享内存。",
+    "pitfall": "GPC 不是线程块；线程块簇与硬件 GPC 也不是一一固定对应的同义词。",
+    "practice": "为使用 cluster 的内核核实架构、可移植簇尺寸与 CUDA 集群占用率接口。"
+  },
+  "l1-data-cache": {
+    "english": "L1 Data Cache",
+    "intuition": "离工作台近的小仓库能减少重复跑远路；L1 缓存自动保留近期访问的数据。",
+    "mechanism": "SM 的片上存储资源在部分架构中由 L1 与 shared memory 共享物理资源；L1 缓存策略与显式 shared memory 管理有区别。",
+    "pitfall": "程序员显式管理的是 shared memory；不能把整个 L1 缓存描述成由程序员管理。",
+    "practice": "先观察复用距离与缓存命中率，再决定调整 shared memory carveout 是否有益。"
+  },
+  "load-store-unit": {
+    "english": "Load / Store Unit",
+    "intuition": "算术单元会算，但需要搬运工把数据请求送给内存系统。LSU 承担加载与存储指令的执行工作。",
+    "mechanism": "LSU 处理地址与访存操作，连接寄存器和相应的内存路径。全局访存可以利用缓存，也可能到达设备 DRAM。",
+    "pitfall": "LSU 不是 HBM 本身；加载一条指令也不等于发出一个 DRAM 事务。",
+    "practice": "结合访问地址、合并访问与 LSU 管线指标排查访存吞吐。"
+  },
+  "register-file": {
+    "english": "Register File",
+    "intuition": "每位工人的私人便签都放在车间的高速存储柜里；便签属于线程，柜子是 SM 的物理资源。",
+    "mechanism": "编译器把虚拟变量映射到有限的物理寄存器。驻留线程块需要预留寄存器，使用量大就减少并发块数。",
+    "pitfall": "PTX 的虚拟寄存器数量不等于最终 SASS 的物理寄存器数量。",
+    "practice": "用 ptxas 的资源报告核实寄存器数，检查 spill 与 occupancy 的共同变化。"
+  },
+  "special-function-unit": {
+    "english": "Special Function Unit · SFU",
+    "intuition": "指数和三角函数比普通加法复杂，为常用近似操作设置专用管线能减少通用计算。",
+    "mechanism": "SFU 处理特定特殊数学指令，例如某些架构的 MUFU 系列；高层 expf 可能还需要范围缩放和修正步骤。",
+    "pitfall": "不是所有数学函数都只用一条 SFU 指令，精度和吞吐也取决于具体实现。",
+    "practice": "在 softmax 等指数密集算子中检查生成代码和特殊函数管线压力。"
+  },
+  "streaming-multiprocessor-architecture": {
+    "english": "SM Architecture",
+    "intuition": "指令需要与机器会做的事情相匹配，SM 版本就是硬件执行能力的标识。",
+    "mechanism": "nvcc 的 sm_XX 目标选择实际机器架构，compute_XX 选择虚拟架构；不同主版本间的 SASS 兼容性不能默认成立。",
+    "pitfall": "架构家族名称、SM 版本、PTX ISA 版本和 CUDA Toolkit 版本不是同一套编号。",
+    "practice": "打包所需的 cubin 与 PTX 后备代码，并验证带 a/f 后缀目标的兼容限制。"
+  },
+  "streaming-multiprocessor": {
+    "english": "Streaming Multiprocessor · SM",
+    "intuition": "SM 像一个有工人、工具、工作台和派工员的车间，能够在许多任务间迅速切换。",
+    "mechanism": "一个 SM 容纳多个驻留 warp，其寄存器保存线程上下文。调度器从就绪 warp 发射指令到 CUDA、Tensor、LSU 等管线。",
+    "pitfall": "驻留 2048 个线程不表示这 2048 个线程每周期都执行一条指令。",
+    "practice": "从活跃 warp、就绪 warp、发射效率和管线吞吐逐层判断 SM 是否有效工作。"
+  },
+  "tensor-core": {
+    "english": "Tensor Core",
+    "intuition": "将一整块矩阵乘加作为合作任务，能够把取指与控制成本分摊到更多乘加运算上。",
+    "mechanism": "逻辑操作为 D=A×B+C。线程协作持有矩阵片段，PTX 的矩阵操作再映射到特定架构的机器指令。",
+    "pitfall": "不要把教学中的逐元素累加当成真实 Tensor Core 内部电路；其内部结构不能随意认定为脉动阵列。",
+    "practice": "优先使用 cuBLAS、CUTLASS 等经过调优的实现，并核实输入精度、布局和对齐。"
+  },
+  "tensor-memory": {
+    "english": "Tensor Memory · TMEM",
+    "intuition": "矩阵累加器被反复读写，给它一块专用的近距离存储，可以减轻通用寄存器的负担。",
+    "mechanism": "Blackwell 的 tcgen05 指令使用受限的 Tensor Memory 访问模式，累加器位置和 A/B 操作数位置有专门约束。",
+    "pitfall": "TMEM 是 Blackwell 相关的专用存储，不是 Hopper TMA，也不是所有 GPU 都有。",
+    "practice": "设计 Blackwell GEMM 时分别规划 shared memory、TMEM 和寄存器生命周期。"
+  },
+  "tensor-memory-accelerator": {
+    "english": "Tensor Memory Accelerator · TMA",
+    "intuition": "搬一整箱货物时，让专用搬运器算地址，比每个工人各自搬一个元素更省事。",
+    "mechanism": "Hopper 起 TMA 可异步搬运多维 tensor，global 与 shared 之间的传输绕过寄存器；完成后通过相应同步机制消费数据。",
+    "pitfall": "TMA 不等于 Tensor Memory；发出异步复制不代表数据已经可以使用。",
+    "practice": "用生产者消费者流水线重叠搬运和计算，并正确配置 tensor map 与完成屏障。"
+  },
+  "texture-processing-cluster": {
+    "english": "Texture Processing Cluster · TPC",
+    "intuition": "相邻 SM 还会组成更高层的硬件分组，TPC 在本文语境中组织一对 SM。",
+    "mechanism": "Blackwell 的部分 tcgen05 操作可以选择 cta_group::1 或 ::2，对应单 SM 或配对 SM 的协作范围。",
+    "pitfall": "不能把任意两个线程块都视为合法 CTA 对，也不能将此特性外推到旧架构。",
+    "practice": "使用 2SM 矩阵指令前核实 CTA 配对、同步和集群启动约束。"
+  },
+  "compute-capability": {
+    "english": "Compute Capability",
+    "intuition": "软件需要一份机器能力清单，来判断哪些指令可以使用，以及能否在后续 GPU 上编译执行。",
+    "mechanism": "虚拟目标描述 PTX 所需能力，驱动根据实际 GPU 生成机器代码；a 与 f 后缀具有不同的兼容范围。",
+    "pitfall": "计算能力不是 GPU 跑分；PTX 前向兼容也不意味着所有特殊后缀都保证未来兼容。",
+    "practice": "部署时同时检查驱动支持的 PTX 版本、目标计算能力及架构专属特性。"
+  },
+  "cooperative-thread-array": {
+    "english": "Cooperative Thread Array · CTA",
+    "intuition": "必须共享工作台和等待彼此的工人，要放在同一个车间；CTA 是这种协作线程集合。",
+    "mechanism": "CTA 对应编程模型中的 thread block，驻留在一个 SM，内部可共享内存并进行块内屏障同步。",
+    "pitfall": "普通线程块之间不能用 __syncthreads 同步；自旋等待其他块可能死锁。",
+    "practice": "把紧密协作的数据分块放在 CTA 内，跨块阶段通过 kernel 边界或合法同步协议协调。"
+  },
+  "cuda-programming-model": {
+    "english": "CUDA Programming Model",
+    "intuition": "将大任务拆成彼此独立的小组，每组内部协作，就能在不同规模 GPU 上运行同一程序。",
+    "mechanism": "三个核心抽象是线程层级、内存层级和屏障同步。程序声明并行性，由运行时与硬件映射到 SM。",
+    "pitfall": "软件层级不是物理芯片结构，线程不固定绑定 CUDA Core。",
+    "practice": "保证线程块顺序任意时结果依然正确，再增加共享内存复用。"
+  },
+  "cuda-tile-programming-model": {
+    "english": "CUDA Tile Programming Model",
+    "intuition": "如果真正关心的是一块张量的变换，直接描述 tile 比逐个安排线程更接近问题本身。",
+    "mechanism": "tile-kernel 操作结构化张量及 shape、stride 等信息，编译器再决定更底层的线程、访存和指令映射。",
+    "pitfall": "Tile 编程模型与 CuTe DSL 有相似抽象，但它们不是同一个 API 或同一种 IR。",
+    "practice": "核实所用编程工具的后端和硬件支持，保留必要的布局与边界信息。"
+  },
+  "global-memory": {
+    "english": "Global Memory",
+    "intuition": "所有工作组都能访问的大仓库，提供跨线程块的数据交换和较长的存储生命周期。",
+    "mechanism": "全局地址空间通常由设备 DRAM 支撑，通过主机 API 分配。并发访问的可见性和顺序要由正确的同步协议保证。",
+    "pitfall": "__global__ 标记 kernel，不是全局内存变量；可访问不等于无竞争。",
+    "practice": "合并访问权重和 KV 数据，使用原子或独立阶段处理共享输出。"
+  },
+  "kernel": {
+    "english": "CUDA Kernel",
+    "intuition": "一次派工发出同一个程序，由许多拥有不同编号的线程分别处理不同数据。",
+    "mechanism": "主机启动 kernel 得到 grid，grid 内含 blocks，block 内线程组成 warp。启动通常异步，结果写回设备内存。",
+    "pitfall": "Kernel 是 GPU 函数，不是 Linux 内核；完成启动 API 不代表 GPU 已完成。",
+    "practice": "通过全局索引与边界检查正确处理任意 N，并使用事件测量设备执行时间。"
+  },
+  "memory-hierarchy": {
+    "english": "CUDA Memory Hierarchy",
+    "intuition": "容量、速度和共享范围无法同时无限大，因而需要私人便签、组内工作台和公共仓库。",
+    "mechanism": "寄存器通常线程私有，shared memory 按 block 协作，global memory 可跨 grid 访问；硬件缓存是另一维度的组织。",
+    "pitfall": "L1/shared 常共享物理资源，但不是同一个逻辑地址空间；shared 访问不必经过 L2。",
+    "practice": "按数据生命周期选择存储位置，显式管理复用与同步。"
+  },
+  "parallel-thread-execution": {
+    "english": "Parallel Thread Execution · PTX",
+    "intuition": "PTX 像机器之间的共同中间语言，保留程序语义，再翻译成目标设备的真实机器代码。",
+    "mechanism": "nvcc 等前端生成 PTX，ptxas 离线编译或驱动 JIT 编译生成 cubin 中的机器指令。",
+    "pitfall": "PTX 通常不是 GPU 直接执行的机器码；PTX ISA 版本也不等同计算能力版本。",
+    "practice": "用 PTX 检查低层语义，用 SASS 核实实际寄存器、指令和调度开销。"
+  },
+  "registers": {
+    "english": "Registers",
+    "intuition": "线程需要保存局部数值，寄存器给它一个极快的私人工作区。",
+    "mechanism": "PTX 声明的是虚拟寄存器，编译器分配物理寄存器；放不下的值可能溢出到由设备内存支撑的 local memory。",
+    "pitfall": "local memory 的 local 表示线程私有，物理上并不保证在片上。",
+    "practice": "关注局部数组和展开循环的资源消耗，避免为追求占用率强制压低寄存器导致 spill。"
+  },
+  "shared-memory": {
+    "english": "Shared Memory",
+    "intuition": "一组线程反复用同一批数据时，先共同搬到近处，再反复计算能减少远程搬运。",
+    "mechanism": "__shared__ 分配 block 内可见的存储，线程合作加载后用合适屏障确保可见，再消费；下一轮覆盖前还要保护读者。",
+    "pitfall": "共享数据不自动同步；所有线程必须满足所用块级屏障的合法参与条件。",
+    "practice": "矩阵分块和转置中同时考虑复用、bank conflict 与容量。"
+  },
+  "streaming-assembler": {
+    "english": "Streaming Assembler · SASS",
+    "intuition": "最终的机器指令决定硬件真正执行了什么，SASS 是观察这些指令的人类可读形式。",
+    "mechanism": "cubin 含面向具体 SM 的机器代码，cuobjdump/nvdisasm 可以反汇编。PTX 到 SASS 之间还会分配寄存器和做优化。",
+    "pitfall": "SASS 不是要再经过一层通用 PTX JIT 的虚拟 ISA；具体指令语义依架构而异。",
+    "practice": "优化时对照 CUDA、PTX 和 SASS，看源码变化是否真正改变机器行为。"
+  },
+  "thread-block-grid": {
+    "english": "Thread Block Grid",
+    "intuition": "一次任务可能远大于 GPU 当下能容纳的工作量，grid 把全部工作描述成一组 blocks。",
+    "mechanism": "blockIdx 定位块，blockDim 描述块形状，threadIdx 定位块内线程。资源不足时 blocks 分波次驻留。",
+    "pitfall": "grid 内所有块不保证同时运行，也不保证块编号顺序就是执行顺序。",
+    "practice": "用向上取整覆盖问题规模，允许尾部线程被边界条件屏蔽。"
+  },
+  "thread-block": {
+    "english": "Thread Block",
+    "intuition": "需要共享数据和相互等待的线程组成小队，块是 CUDA 编程模型的协作单位。",
+    "mechanism": "一个 block 只驻留在一个 SM；SM 可驻留多个块。每个块消耗 warp 槽位、寄存器、shared memory 等资源。",
+    "pitfall": "块越大不一定越快；blockDim 是软件配置，不是 SM 的物理核心数。",
+    "practice": "用 32 的倍数起步，再通过资源与吞吐测量比较不同块形状。"
+  },
+  "thread-hierarchy": {
+    "english": "Thread Hierarchy",
+    "intuition": "给并行工作分层编号，可以从一个输出元素追踪到线程、块以及整个任务。",
+    "mechanism": "一维索引常写为 blockIdx.x*blockDim.x+threadIdx.x；多维线程线性化以 x 为最快变化维。",
+    "pitfall": "warp 形成依线性线程索引；不能随意把二维矩阵的一列当成一个 warp。",
+    "practice": "设计二维 tile 时同时检查线程线性顺序与内存布局。"
+  },
+  "thread": {
+    "english": "CUDA Thread",
+    "intuition": "每个线程都是运行同一段程序的一份执行实例，编号和私有状态让它处理不同的数据。",
+    "mechanism": "线程具有寄存器和控制状态，通常在 warp 中共享指令发射，对各自数据执行相同操作。",
+    "pitfall": "逻辑线程不等于物理 CUDA Core，线程数量远大于核心数量也可以运行。",
+    "practice": "让相邻线程优先处理相邻数据，使用索引边界避免越界。"
+  },
+  "warp": {
+    "english": "Warp",
+    "intuition": "把 32 个执行实例编成一队，共享指令发射，就能减少控制成本。",
+    "mechanism": "warp 内活跃线程执行同一条被发射指令。多个驻留 warp 在操作数就绪时被调度器选择，等待不等于占着执行单元。",
+    "pitfall": "warp 不是永久物理核心组；分歧与独立线程调度也不允许忽略同步规则。",
+    "practice": "理解 active mask，使用正确的 warp 同步与 shuffle 参与掩码。"
+  },
+  "warpgroup": {
+    "english": "Warpgroup",
+    "intuition": "更大的矩阵操作需要更多线程合作，四个连续 warp 可组成 128 线程的协作范围。",
+    "mechanism": "Hopper 的 wgmma 指令采用 warpgroup 协作，第一个 warp 的 rank 要按 4 对齐；异步发出后还需要合法的提交和等待。",
+    "pitfall": "任意四个 warp 不是合法 warpgroup；warpgroup 也不是 thread block 的同义词。",
+    "practice": "设计 producer/consumer warp specialization 时明确每组角色和同步协议。"
+  },
+  "cublas": {
+    "english": "cuBLAS",
+    "intuition": "常见矩阵运算已经有人为不同形状和精度优化过，调用库能直接使用这些实现。",
+    "mechanism": "经典 BLAS 接口默认列主序，leading dimension 表示列间跨度。行主序 GEMM 可以利用转置恒等式交换操作数和维度。",
+    "pitfall": "lda 不是永远等于子矩阵行数；cuBLASLt 等接口的布局能力也不同于经典接口。",
+    "practice": "先建立 cuBLAS 基线，检查布局、尺寸、流与所选计算精度。"
+  },
+  "cuda-binary-utilities": {
+    "english": "CUDA Binary Utilities",
+    "intuition": "程序运行慢时，查看编译产物比只看源码更接近真正原因。",
+    "mechanism": "cuobjdump 检查 fatbin、PTX 和 cubin；nvdisasm 分析 cubin，显示 SASS、控制流和行号映射。",
+    "pitfall": "上游中文稿中的 nvidisasm 是笔误，工具名是 nvdisasm。",
+    "practice": "以 -lineinfo 构建，结合资源报告和反汇编定位热点。"
+  },
+  "cuda-c": {
+    "english": "CUDA C++",
+    "intuition": "在熟悉的 C++ 上添加线程编号、共享内存和启动语法，就能表达设备并行工作。",
+    "mechanism": "__global__ 定义 kernel，<<<grid,block>>> 启动，__shared__ 声明共享内存，__syncthreads() 做块内同步。",
+    "pitfall": "shared 不是正确的 CUDA C++ 声明关键字，必须写 __shared__；kernel 异步启动后还需检查错误。",
+    "practice": "从向量加法开始，核实设备指针、边界、同步和错误返回。"
+  },
+  "cuda-driver-api": {
+    "english": "CUDA Driver API",
+    "intuition": "更底层的控制接口让程序明确管理设备上下文、模块、函数与启动参数。",
+    "mechanism": "用户态驱动通过 libcuda 提供 cuInit、cuMemAlloc、cuLaunchKernel 等接口，向内核驱动提交任务。",
+    "pitfall": "驱动 API 的分配函数是 cuMemAlloc；cudaMalloc 属于 Runtime API，cuMalloc 是原文笔误。",
+    "practice": "需要模块加载或精细上下文控制时使用 Driver API，并核实生命周期。"
+  },
+  "cuda-graph": {
+    "english": "CUDA Graphs",
+    "intuition": "反复派发相同小任务时，先记录依赖关系，再一次提交整张任务表，可以减少逐次派工成本。",
+    "mechanism": "先创建或捕获 DAG，实例化 executable graph，再反复 launch；节点仍遵守数据和执行依赖。",
+    "pitfall": "Graphs 不提高单个 kernel 的算术峰值；首次构建和实例化成本不属于免费操作。",
+    "practice": "Decode 的固定工作流可复用 graph，但需处理形状、指针地址和捕获限制。"
+  },
+  "cuda-runtime-api": {
+    "english": "CUDA Runtime API",
+    "intuition": "大多数应用希望直接分配内存、拷贝和启动内核，不必显式管理所有上下文细节。",
+    "mechanism": "Runtime API 是更高层接口，通常由 libcudart 实现并使用 Driver API，负责便利的初始化和 kernel 启动支持。",
+    "pitfall": "安装 runtime 不等于安装完整驱动；cuda 与 cu 前缀分别属于不同层接口。",
+    "practice": "框架部署时核对 runtime 依赖、驱动兼容性和流的使用方式。"
+  },
+  "cuda-software-platform": {
+    "english": "CUDA Software Platform",
+    "intuition": "一个 GPU 程序既需要建造工具，也需要运行时的执行服务，两者共同形成软件平台。",
+    "mechanism": "编译侧包括 nvcc、ptxas 和链接器；运行侧包括库、Runtime API、Driver API 及驱动；管理与分析走旁路。",
+    "pitfall": "CUDA 既可指架构、模型也可指工具平台，沟通时先明确所指。",
+    "practice": "定位报错时先问是编译、链接、加载、启动还是执行阶段。"
+  },
+  "cudnn": {
+    "english": "cuDNN",
+    "intuition": "神经网络中常见的卷积、归一化和注意力可以由专门的库实现并组合优化。",
+    "mechanism": "cuDNN 前端以运算图描述任务，后端选择实现，可能把相邻运算融合以减少中间内存流量。",
+    "pitfall": "cuDNN Graph API 与 CUDA Graphs 是不同层次的概念；融合也不保证中间值只存在 shared memory。",
+    "practice": "验证算子、形状、精度与支持引擎，测量融合前后的整体时间。"
+  },
+  "cupti": {
+    "english": "CUDA Profiling Tools Interface · CUPTI",
+    "intuition": "解释性能要把主机提交和设备执行放到同一个可比较的时间轴上。",
+    "mechanism": "CUPTI 提供活动跟踪、回调和性能数据等接口，被系统级分析工具使用以关联 CPU/GPU 事件。",
+    "pitfall": "采集会引入开销，采样窗口和关联 ID 也不能忽略。",
+    "practice": "先用系统时间线定位空隙，再深入 kernel 指标与 SASS。"
+  },
+  "cute-dsl": {
+    "english": "CuTe DSL",
+    "intuition": "用 Python 描述布局和硬件操作，再即时编译，兼顾开发便利和明确的硬件映射。",
+    "mechanism": "@cute.jit 定义主机侧编译入口，@cute.kernel 描述设备 kernel，布局和 tile 操作映射到目标架构指令。",
+    "pitfall": "Python 语法只是前端，不代表设备上用 Python 解释器逐行执行。",
+    "practice": "把编译预热与稳态计时分开，并验证线程和 tensor 的映射关系。"
+  },
+  "cute": {
+    "english": "CuTe",
+    "intuition": "形状和步幅决定每个逻辑坐标落在哪个内存地址，布局代数让这些映射可以组合。",
+    "mechanism": "Layout 由 shape 和 stride 等组成，Tensor 将指针与 Layout 结合；编译期信息帮助生成高效访问。",
+    "pitfall": "逻辑转置视图并不总等于实际内存搬运，布局组合也必须匹配有效范围。",
+    "practice": "用小尺寸索引手算核实布局，再扩展到线程分片和矩阵分块。"
+  },
+  "cutile-basic": {
+    "english": "cuTile BASIC",
+    "intuition": "同一种 tile 模型也可以用不同语言表达，BASIC 玩具实现展示的是模型的通用性。",
+    "mechanism": "示例声明 tile 并以块级编号处理向量元素，后端将描述转换为 GPU 工作。",
+    "pitfall": "这是愚人节背景下的玩具实现，不应当作生产 CUDA 开发的标准路线。",
+    "practice": "把它用于理解语言前端与编程模型的区别，实际工程核实工具成熟度。"
+  },
+  "cutlass": {
+    "english": "CUTLASS",
+    "intuition": "造高性能矩阵内核需要能组合分块、搬运、矩阵原子与后处理的积木。",
+    "mechanism": "CUTLASS 在 device、kernel、collective 等层级组合算法；mainloop 做核心乘加，epilogue 做缩放、偏置等后处理。",
+    "pitfall": "CUTLASS 不是像 cuBLAS 那样仅提供固定调用接口的闭源库，模板选择仍需要专业调优。",
+    "practice": "以官方示例为起点，核实目标 SM、精度、布局、tile 及资源需求。"
+  },
+  "libcuda": {
+    "english": "libcuda.so",
+    "intuition": "应用需要找到用户态驱动的动态库，才能进入 CUDA Driver API。",
+    "mechanism": "Linux 动态加载器解析 libcuda.so，库再与实际内核驱动协作。Toolkit 的 stub 仅用于链接场景。",
+    "pitfall": "把 stub 库放进运行搜索路径不能替代真正的驱动库。",
+    "practice": "容器中检查驱动库挂载与动态库搜索路径，不要随意覆盖宿主驱动。"
+  },
+  "libcudart": {
+    "english": "libcudart.so",
+    "intuition": "Runtime API 的函数也需要具体实现，libcudart 就是常见的实现库名称。",
+    "mechanism": "程序可以静态或动态链接 CUDA Runtime，框架部署往往需要匹配其打包和加载策略。",
+    "pitfall": "libcudart、libcuda 和 NVIDIA 内核驱动不是可互换的文件。",
+    "practice": "排查库缺失时检查 ldd、运行搜索路径和框架安装方式。"
+  },
+  "libnvml": {
+    "english": "libnvml.so",
+    "intuition": "设备监控也有自己的共享库实现，不必通过解析命令行表格获取数据。",
+    "mechanism": "Linux 上 NVML 管理接口通常由名为 libnvidia-ml.so 的共享库暴露，供 nvidia-smi 和监控程序调用。",
+    "pitfall": "词条标题 libnvml.so 是概念性名称；实际常见文件名是 libnvidia-ml.so.1。",
+    "practice": "监控容器需要可见的 NVML 驱动库与设备权限。"
+  },
+  "nsight-systems": {
+    "english": "NVIDIA Nsight Systems",
+    "intuition": "先看全局时间线，才能判断 GPU 是在算、在搬，还是在等主机。",
+    "mechanism": "系统级跟踪把 CUDA API、kernel、内存拷贝和 CPU 事件放在时间轴上，揭示启动间隙、串行化和同步。",
+    "pitfall": "Nsight Systems 偏重系统级时序，Nsight Compute 偏重单 kernel 的硬件指标。",
+    "practice": "先定位端到端热点，再对目标 kernel 做深入采集。"
+  },
+  "nvcc": {
+    "english": "NVIDIA CUDA Compiler Driver · nvcc",
+    "intuition": "一份 CUDA 源码里同时有 CPU 和 GPU 代码，需要工具链分开编译后再装进同一程序。",
+    "mechanism": "主机代码交给主机编译器，device 代码生成 PTX，再经 ptxas 生成目标 cubin；fatbin 可包含多个目标及 PTX 后备。",
+    "pitfall": "nvcc 是编译器驱动程序，不是控制硬件的 GPU 驱动。",
+    "practice": "显式指定 -gencode，检查生成目标，避免把兼容性寄托在默认值上。"
+  },
+  "nvidia-gpu-drivers": {
+    "english": "NVIDIA GPU Driver",
+    "intuition": "操作系统需要受控地分配设备资源、建立地址空间和提交任务，驱动提供这条通道。",
+    "mechanism": "用户态库与内核组件共同提供服务，应用通常经 Runtime 或 Driver API 进入。",
+    "pitfall": "能看到 nvidia-smi 不代表所有 CUDA 应用依赖都正确安装。",
+    "practice": "按驱动、runtime、库和应用分层核查版本与设备可见性。"
+  },
+  "nvidia-ko": {
+    "english": "nvidia.ko",
+    "intuition": "直接操作硬件需要操作系统的特权服务，Linux 内核模块承担相关职责。",
+    "mechanism": "nvidia.ko 属于 NVIDIA 驱动的内核侧组件，与用户态库协作管理设备；实际驱动还包括其他模块。",
+    "pitfall": "Linux kernel module 与 CUDA kernel 只是名字相同，执行位置和职责完全不同。",
+    "practice": "排查模块加载、内核版本匹配和设备节点，不把编译问题误判成模块问题。"
+  },
+  "nvidia-smi": {
+    "english": "nvidia-smi",
+    "intuition": "仪表盘告诉你设备是否忙、占了多少显存、消耗多少功率，但不直接告诉你每个执行管线有多高效。",
+    "mechanism": "nvidia-smi 基于 NVML 查询设备、进程和管理信息。GPU-Util 是采样窗口内执行活动的时间比例。",
+    "pitfall": "100% GPU-Util 不等于达到 100% FLOPS；表头 CUDA Version 通常表示驱动支持能力。",
+    "practice": "自动监控用稳定的 NVML 或查询格式，性能优化进一步看 SM 和管线指标。"
+  },
+  "nvml": {
+    "english": "NVIDIA Management Library · NVML",
+    "intuition": "长期服务需要温度、功率、显存等运行状态，管理接口让监控系统直接读取这些数据。",
+    "mechanism": "NVML 提供设备身份、健康、利用率和管理操作，nvidia-smi 和各语言包装器建立在其上。",
+    "pitfall": "已分配显存与正在使用的显存带宽不是同一个维度。",
+    "practice": "把 GPU 状态指标与请求延迟、吞吐和 profiling 数据关联分析。"
+  },
+  "nvrtc": {
+    "english": "NVIDIA Runtime Compilation · NVRTC",
+    "intuition": "程序运行时才知道算子形状，可以现场生成源码并编译，而不必为每种组合提前打包。",
+    "mechanism": "NVRTC 将 CUDA C++ 设备代码编译为 PTX 等产物；驱动还可把 PTX 编译成针对设备的机器代码。",
+    "pitfall": "NVRTC 编译与驱动 PTX JIT 是两个阶段；首次执行计时容易把二者成本混在一起。",
+    "practice": "缓存编译结果、预热常见形状，分别记录编译和稳态执行时间。"
+  },
+  "active-cycle": {
+    "english": "Active Cycle",
+    "intuition": "车间里有已登记的任务就算有效周期，即使这些任务眼下都在等材料。",
+    "mechanism": "有效周期要求 SM 中存在活跃驻留 warp；就绪和发射是更严格的状态，不能由有效直接推出。",
+    "pitfall": "active 不等于有指令发射；指标分母是全部周期还是有效周期会改变解读。",
+    "practice": "对照 occupancy、issue efficiency 与全局时间窗口分析指标。"
+  },
+  "arithmetic-bandwidth": {
+    "english": "Arithmetic Bandwidth",
+    "intuition": "每种执行管线每秒能处理的运算数有限，这个上限是计算屋顶。",
+    "mechanism": "必须指定架构、数据类型、操作类别和稀疏条件；FP32 CUDA Core 与低精度 Tensor Core 的峰值不可混用。",
+    "pitfall": "peta 是 10^15，tera 是 10^12；原文中文数量级翻译存在容易混淆之处。",
+    "practice": "为目标算子选匹配的有效峰值，再与实测 FLOP/s 比较。"
+  },
+  "arithmetic-intensity": {
+    "english": "Arithmetic Intensity",
+    "intuition": "每搬来一字节数据能做多少工作，决定搬运是否容易拖累计算。",
+    "mechanism": "I=FLOPs/Bytes。改变复用、融合、压缩或重算策略，可以改变所选内存层级的流量和算术强度。",
+    "pitfall": "必须明确 Bytes 属于 HBM、L2 还是其他层级；算法理想流量不等于实测硬件流量。",
+    "practice": "用分块与批处理增加权重复用，再检查瓶颈是否移向计算。"
+  },
+  "bank-conflict": {
+    "english": "Shared Memory Bank Conflict",
+    "intuition": "32 个窗口可同时服务不同客户，但同一窗口的不同地址请求要排队；同一地址可以广播。",
+    "mechanism": "32-bit 字连续映射到 32 个 bank，bank=(byteAddress/4) mod 32。同 bank 的不同 word 增加服务轮次。",
+    "pitfall": "广播不是冲突；本实验只模拟单 warp 的标量 32-bit 读取，不直接外推到向量或 64-bit 操作。",
+    "practice": "矩阵转置将 tile[32][32] 改成 tile[32][33]，观察列访问映射变化。"
+  },
+  "branch-efficiency": {
+    "english": "Branch Efficiency",
+    "intuition": "一队线程若总能选择相同分支，指令发射就更容易让所有线程做有用工作。",
+    "mechanism": "分支效率按统一的分支决策数占总分支决策数度量，区别于一次发射的活跃 lane 比例。",
+    "pitfall": "本实验的有效 lane 利用率不是 Nsight 中 branch efficiency 指标的直接复现。",
+    "practice": "把相似控制路径的数据组织在相邻线程中，并测量重排成本。"
+  },
+  "compute-bound": {
+    "english": "Compute Bound",
+    "intuition": "材料供应已经足够快时，继续加快搬运也不能超过计算流水线的处理能力。",
+    "mechanism": "Roofline 的带宽×算术强度超过计算峰值时，计算上限更低；实际性能还受指令、依赖和开销影响。",
+    "pitfall": "位于脊点右侧只表示理想上限由计算决定，不证明真实运行已跑满计算管线。",
+    "practice": "匹配矩阵精度和硬件指令，查看 Tensor 或算术管线吞吐。"
+  },
+  "issue-efficiency": {
+    "english": "Issue Efficiency",
+    "intuition": "派工员每周期能否找到可执行任务，决定执行流水线有没有持续得到指令。",
+    "mechanism": "在本教学模型中，有发射的有效周期/有效周期数即发射效率。数据未就绪、屏障和资源冲突会产生空档。",
+    "pitfall": "100% 发射效率不表示每条指令都使用了全部 lanes，也不表示所有管线峰值都达到。",
+    "practice": "结合就绪 warp 数和 stall 原因分析发射空隙。"
+  },
+  "latency-hiding": {
+    "english": "Latency Hiding",
+    "intuition": "等待快递期间处理其他订单，能提高总吞吐，但并不会让那件快递更早到达。",
+    "mechanism": "调度器切换到操作数就绪的 warp；并行在途工作填满管线，隐藏部分等待时间。",
+    "pitfall": "不能把 400 个周期机械除以 32 推出所需 warp；并发单位必须与吞吐单位一致。",
+    "practice": "用独立工作、异步流水线和适当并发填充空档，避免盲目提高 occupancy。"
+  },
+  "littles-law": {
+    "english": "Little’s Law",
+    "intuition": "稳定系统里，平均在途任务数等于到达或完成速率乘以平均停留时间。",
+    "mechanism": "L=λW。用 ops、ops/s 和 s，或用 warp 指令、warp 指令/cycle 和 cycle，单位要一致。",
+    "pitfall": "Little 定律给出平均并发需求，不保证具体调度、依赖和资源限制一定能实现目标。",
+    "practice": "估算所需在途访存数量，再核实硬件队列和可用并行性。"
+  },
+  "memory-bandwidth": {
+    "english": "Memory Bandwidth",
+    "intuition": "一条道路每秒能送来的字节数有上限，这个输送速率与单车到达所需时间不同。",
+    "mechanism": "带宽按 bytes/s 度量，每个内存层级各有带宽。Roofline 选择哪一层，就要计算对应流量。",
+    "pitfall": "带宽不是容量，也不是单次访问延迟；峰值未必能被当前访问模式达到。",
+    "practice": "测量实际流量、合并程度、复用和可用并发，定位有效带宽不足原因。"
+  },
+  "memory-bound": {
+    "english": "Memory Bound",
+    "intuition": "计算单元能够更快处理数据，但供数速度有限；继续堆算力未必缩短耗时。",
+    "mechanism": "内存屋顶 B×I 低于计算屋顶时，理想吞吐受内存带宽约束。小 batch Decode 的权重复用较低，常出现这种情况。",
+    "pitfall": "理论下界不包含通信、KV 读取、调度及容量限制，不能当作端到端承诺。",
+    "practice": "减少权重和 KV 的流量，尝试量化、融合或批处理，并检查计算瓶颈转移。"
+  },
+  "memory-coalescing": {
+    "english": "Memory Coalescing",
+    "intuition": "相邻线程如果一起读取相邻地址，一次搬运就能服务更多有用请求。",
+    "mechanism": "CC 6.0+ 的教学模型以 32B sector 统计 warp 所覆盖地址段；32 个线程各读 4B 且对齐时需要 4 个 sector。",
+    "pitfall": "sector 不是必然一一对应最终 DRAM burst；缓存、ECC、重放和跨 warp 复用会影响实测。",
+    "practice": "先连续访问，再改变 stride 和 offset，看独立 sector 数如何增加。"
+  },
+  "occupancy": {
+    "english": "Occupancy",
+    "intuition": "车间可同时容纳的任务受到桌面、便签和工位共同限制，最紧的资源决定驻留上限。",
+    "mechanism": "理论 occupancy=驻留 warp/最大 warp。块需求按 warp 和资源分配粒度取整，再取各资源可容纳块数的最小值。",
+    "pitfall": "占用率高不保证性能高；本计算器忽略部分硬件分区限制，最终以 CUDA occupancy API 为准。",
+    "practice": "调整 block、寄存器和 shared memory 后，同时测量 spill、吞吐和延迟。"
+  },
+  "overhead": {
+    "english": "Overhead",
+    "intuition": "任务本身只需很短时间时，准备和派发的时间就可能占据主要部分。",
+    "mechanism": "CPU 框架调度、API 调用、同步与多次启动可造成设备空档。Graphs 可以减少重复提交，但不能消除所有成本。",
+    "pitfall": "不能简单把每个 launch 的耗时都与 kernel 时间相加，CPU 与 GPU 常可重叠。",
+    "practice": "从 Nsight Systems 时间线识别真实空隙，再评估 graph replay 与算子融合。"
+  },
+  "peak-rate": {
+    "english": "Peak Rate",
+    "intuition": "理论峰值回答所有目标单元按理想节奏工作时的最大速率，是衡量实际性能的参照。",
+    "mechanism": "普通 FMA 按一次乘法加一次加法计为 2 FLOPs，峰值由单元数、每周期操作数和频率等决定。",
+    "pitfall": "FLOPs 不是指令数；标称频率、精度和稀疏性条件必须一致。",
+    "practice": "报告性能时同时列出运算量定义、数据类型、时钟和稀疏假设。"
+  },
+  "performance-bottleneck": {
+    "english": "Performance Bottleneck",
+    "intuition": "最慢的一环决定总速度，优化非瓶颈资源往往看不出端到端收益。",
+    "mechanism": "先区分计算、内存与主机开销，再深入具体管线、依赖、布局和资源限制。优化后瓶颈可能转移。",
+    "pitfall": "Roofline 只建模两类吞吐上限，不能单独解释所有小算子和同步问题。",
+    "practice": "以测量定位、提出可验证假设、改动并复测的循环优化。"
+  },
+  "pipe-utilization": {
+    "english": "Pipe Utilization",
+    "intuition": "车间有工作不代表每台机器都忙，要看真正执行目标操作的那条流水线。",
+    "mechanism": "SM 内 CUDA、Tensor、LSU 等管线各有吞吐与资源约束，profiling 指标需明确峰值和时间分母。",
+    "pitfall": "SM utilization、occupancy 和 pipe utilization 是三个不同维度。",
+    "practice": "先定位热点，再选择与指令类型对应的 Nsight Compute 管线指标。"
+  },
+  "register-pressure": {
+    "english": "Register Pressure",
+    "intuition": "每个线程需要更多便签时，总柜子容量不变，可容纳的并发线程就会减少。",
+    "mechanism": "寄存器资源按块预留，需求增加可能降低驻留块数；编译器也可能产生 spill，让数据落到 local memory。",
+    "pitfall": "减少寄存器数不必然更快，spill 与指令重算可能抵消 occupancy 收益。",
+    "practice": "比较编译资源报告、local 访存和设备耗时，评估展开与 tile 大小。"
+  },
+  "roofline-model": {
+    "english": "Roofline Model",
+    "intuition": "一项工作既要算，也要搬；完成时间至少不能小于这两项各自的理想耗时。",
+    "mechanism": "t≥max(F/P,Q/B)，因此 F/t≤min(P,B×F/Q)。交点 I*=P/B 把两种理想瓶颈区域分开。",
+    "pitfall": "图上的屋顶是上界，不是预测值；未填满管线、同步和启动成本会让点落在屋顶下方。",
+    "practice": "选择同一精度、同一内存层级的 P、B 和流量，避免单位混用。"
+  },
+  "scoreboard-stall": {
+    "english": "Scoreboard Stall",
+    "intuition": "下一道工序需要上一道结果，记分板记录哪些寄存器还没准备好，防止读取未完成的数据。",
+    "mechanism": "依赖未满足时 warp 不能发射该指令。短/长记分板停顿通常对应不同路径的变延迟操作，细节依架构和分析工具而异。",
+    "pitfall": "大量 stalled warp 不一定有问题，只要还有足够 eligible warp 维持有效发射。",
+    "practice": "区分数据依赖与带宽饱和，尝试重排独立工作和改进数据复用。"
+  },
+  "streaming-multiprocessor-utilization": {
+    "english": "SM Utilization",
+    "intuition": "只让一个车间开工，工厂虽然显示正在生产，大部分设备仍可能闲置。",
+    "mechanism": "SM 级指标把观察范围细化到各 SM；kernel 块数量、波次尾部和负载分布影响覆盖程度。",
+    "pitfall": "nvidia-smi 的 GPU-Util 高，不代表所有 SM 都繁忙，也不代表目标管线满载。",
+    "practice": "检查 grid 是否有足够块，以及不同 SM 或不同阶段的工作量是否均衡。"
+  },
+  "warp-divergence": {
+    "english": "Warp Divergence",
+    "intuition": "同一队线程分成两组走不同路径，某条指令就可能只有部分线程做有效工作。",
+    "mechanism": "教学模型分别激活 A/B 路径的 lane mask，再在共同代码汇合；相同路径内线程仍共享指令发射。",
+    "pitfall": "现代独立线程调度与编译器谓词化会改变实际行为，不能用两条路径简单相加预测所有硬件。",
+    "practice": "把同分支数据分组，比较控制流成本与重排成本，检查实际 SASS。"
+  },
+  "warp-execution-state": {
+    "english": "Warp Execution State",
+    "intuition": "任务已登记、材料已齐、被派工和已经做完，是不同的状态。",
+    "mechanism": "活跃驻留 warp 中，依赖和资源满足者 eligible；调度器选中者 issued；未就绪者 stalled。",
+    "pitfall": "active、eligible 和 selected 不是彼此等价；等待的 warp 仍占用驻留资源。",
+    "practice": "用调度时间线同时观察活跃数、就绪数、发射与空闲周期。"
+  },
+  "warp-scheduler": {
+    "english": "Warp Scheduler",
+    "intuition": "一个任务等材料时，派工员立即给另一个准备好的任务发指令，让执行单元继续工作。",
+    "mechanism": "调度器从驻留 warp 中筛出操作数、屏障及执行资源均满足条件的 eligible warp，再选择其中的 warp 发射指令。线程上下文已保留在寄存器中，无需做 CPU 式上下文搬运。",
+    "pitfall": "驻留不代表就绪，就绪也不保证当前周期被选中；教学单发射模型不等于 H100 的完整四调度器结构。",
+    "practice": "比较不同 warp 数与等待周期下的发射空档，区分延迟隐藏和真正降低访问延迟。"
+  }
+}

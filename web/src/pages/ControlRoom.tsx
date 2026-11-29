@@ -11,6 +11,9 @@ export function ControlRoom() {
 
   return (
     <div className="space-y-5">
+      <Link to="/gpu" className="panel flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+        <div><span className="mono text-xs text-[var(--green)]">GPU GLOSSARY LAB</span><h2 className="mt-1 text-lg font-bold">走进 GPU 内部：从第一性原理理解计算、调度与内存</h2><p className="mt-1 text-sm text-[var(--muted)]">85 篇完整中文词条 · 12 个核心交互实验 · 单步动画 · 全知识图谱</p></div><span className="rounded-lg border border-[var(--line)] px-4 py-2 text-sm font-bold">打开 GPU 工作台</span>
+      </Link>
       <section className="grid gap-5 lg:grid-cols-[1.35fr_0.65fr]">
         <div>
           <div className="mb-3">
@@ -18,7 +21,7 @@ export function ControlRoom() {
               SYSTEM 01 // CONTROL ROOM
             </div>
             <h1 className="mt-2 max-w-3xl text-3xl font-extrabold tracking-tight md:text-5xl md:leading-[1.05]">
-              四本书舱，
+              七本书舱，
               <span className="bg-gradient-to-r from-[var(--cyan)] via-[var(--violet)] to-[var(--pink)] bg-clip-text text-transparent">
                 各自独立可读。
               </span>
@@ -48,7 +51,7 @@ export function ControlRoom() {
                 {selectedBook ? (
                   <>
                     <p className="mt-2 mono text-[0.72rem] text-[var(--muted)]">
-                      {selectedBook.chapters.length} 章 · {selectedBook.author}
+                      {selectedBook.chapters.length} {selectedBook.format === 'interactive' ? '词条' : '章'} · {selectedBook.author}
                     </p>
                     <Link
                       to={`/books/${selectedBook.id}`}
@@ -103,7 +106,7 @@ export function ControlRoom() {
               <h3 className="mt-2 font-bold">{book.short}</h3>
               <p className="mt-1 text-[0.8rem] text-[var(--muted)]">{book.focus}</p>
               <p className="mt-2 mono text-[0.72rem]" style={{ color: book.color }}>
-                {book.chapters.length} chapters
+                {book.chapters.length} {book.format === 'interactive' ? 'terms' : 'chapters'}
               </p>
             </Link>
           ))}

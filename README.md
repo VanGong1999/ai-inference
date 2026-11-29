@@ -8,18 +8,39 @@
 
 | 内容 | 位置 | 说明 |
 |---|---|---|
-| 📖 推理工程书籍（中文） | [`docs/book.zh.html`](docs/book.zh.html) | 中文译本（由 `_part_01`–`_part_07` 拼合）；第 0–26 章均为中文 |
-| 📖 推理工程书籍（英文） | [`docs/book.html`](docs/book.html) | 27 章英文原著 + 4 个 Breadcrumb |
+| 📖 推理工程书籍（中文） | [`docs/vizuara/book.zh.html`](docs/vizuara/book.zh.html) | 中文译本（由 `_part_01`–`_part_07` 拼合）；第 0–26 章均为中文 |
+| 📖 推理工程书籍（英文） | [`docs/vizuara/book.html`](docs/vizuara/book.html) | 27 章英文原著 + 4 个 Breadcrumb |
 | 📖 高效 LLM 推理（面试口袋笔记） | [`docs/llm-notes/README.md`](docs/llm-notes/README.md) · [站点](https://vanguong1999.github.io/ai-inference/md.html?src=llm-notes/README.md) | 《Efficient LLM Inference》中文全译本（14 章 + 4 附录 + 约 70 道面试问答） |
 | 📖 推理工程（Philip Kiely） | [`docs/inference-engineering/README.md`](docs/inference-engineering/README.md) · [站点](https://vanguong1999.github.io/ai-inference/md.html?src=inference-engineering/README.md) | 《Inference Engineering》中文全译本（8 章 + 2 附录，含多模态与生产工程） |
 | 📖 Modelplane 开放指南 | [`docs/modelplane-inference-guide-zh/README.md`](docs/modelplane-inference-guide-zh/README.md) · [站点](https://vanguong1999.github.io/ai-inference/md.html?src=modelplane-inference-guide-zh/README.md) | 面向平台工程师的推理落地指南（7 章：概念 / 生产 / 工具 / 职业） |
-| 🎬 可视化 Walkthrough | [`docs/visual-walkthroughs.html`](docs/visual-walkthroughs.html) | 全部交互式可视化讲解索引（FFT、Mamba、FlashAttention 等 20+ 篇） |
-| 🗺️ 中文学习路径 | [`docs/guides/README.md`](docs/guides/README.md) | 学习路线总览 + 章节对照表（站点内用 [`md.html`](docs/md.html?src=guides/README.md) 渲染） |
-| 📚 中英术语表 | [`docs/guides/00-术语表.md`](docs/guides/00-术语表.md) | KV Cache、PagedAttention、roofline 等关键术语 |
-| 🛠️ 环境搭建 | [`docs/guides/00-环境搭建.md`](docs/guides/00-环境搭建.md) | notebook、benchmark、Capstone、本地预览 |
-| 📝 每讲中文导读 | [`docs/guides/lectures/`](docs/guides/lectures/) | 11 讲中文导读（本讲讲了什么 + 资源 + 作业） |
-| 📄 生产系统笔记 | [`docs/lecture-notes/`](docs/lecture-notes/) | 4 篇生产推理笔记 + 中文翻译 |
+| 📖 小语言模型工程 2026 | [`docs/small-llms-2026-zh/README.md`](docs/small-llms-2026-zh/README.md) · [站点](https://vanguong1999.github.io/ai-inference/md.html?src=small-llms-2026-zh/README.md) | Andrej Karpathy 相关材料的中文综述（13 章，含训练、蒸馏、成本与智能体） |
+| 📖 CUDA 编程指南 13.5 | [`docs/cuda-programming-guide-zh/README.md`](docs/cuda-programming-guide-zh/README.md) · [站点](https://vanguong1999.github.io/ai-inference/md.html?src=cuda-programming-guide-zh/README.md) | NVIDIA CUDA Programming Guide Release 13.5 中文译本（6 章、57 张插图，含中英对照素材） |
+| 🧩 GPU Glossary 可视化工作台 | [`/gpu`](https://vanguong1999.github.io/ai-inference/gpu) · [`原文与覆盖清单`](docs/gpu-glossary/coverage.json) | 85 篇完整中文词条、79 个逐词条补充讲解、12 个核心实验与软件栈、知识图谱、11 组 AI Infra 扩展 |
+| 🎬 可视化 Walkthrough | [`docs/vizuara/visual-walkthroughs.html`](docs/vizuara/visual-walkthroughs.html) | 全部交互式可视化讲解索引（FFT、Mamba、FlashAttention 等 20+ 篇） |
+| 🗺️ 中文学习路径 | [`docs/vizuara/guides/README.md`](docs/vizuara/guides/README.md) | 学习路线总览 + 章节对照表（站点内用 [`md.html`](docs/md.html?src=vizuara/guides/README.md) 渲染） |
+| 📚 中英术语表 | [`docs/vizuara/guides/00-术语表.md`](docs/vizuara/guides/00-术语表.md) | KV Cache、PagedAttention、roofline 等关键术语 |
+| 🛠️ 环境搭建 | [`docs/vizuara/guides/00-环境搭建.md`](docs/vizuara/guides/00-环境搭建.md) | notebook、benchmark、Capstone、本地预览 |
+| 📝 每讲中文导读 | [`docs/vizuara/guides/lectures/`](docs/vizuara/guides/lectures/) | 11 讲中文导读（本讲讲了什么 + 资源 + 作业） |
+| 📄 生产系统笔记 | [`docs/vizuara/lecture-notes/`](docs/vizuara/lecture-notes/) | 4 篇生产推理笔记 + 中文翻译 |
 | 🗂 原始讲座资料 | [`lectures/`](lectures/) | 13 个原始讲座目录（PDF、notebook、代码，原样保留） |
+
+## GPU Glossary 交互式学习
+
+从门户的「GPU 图解」或首页入口进入 `/gpu`。左侧可以搜索全部中文/英文词条、收藏和最近记录；右侧「完整原文」保留原始正文、代码、表格、图片、引用和作者署名。「我已理解」显式记录掌握进度，保存在本地浏览器。
+
+12 个核心实验覆盖架构逐层探索、Kernel、Warp 分歧、内存层级、合并访存、Bank Conflict、调度与延迟隐藏、Occupancy、Roofline、矩阵乘加、CUDA 编译和 CUDA Graphs，另有主机软件栈。支持参数调节、播放/暂停、前后单步、重放、时间轴、速度、缩放/平移/全屏、亮暗主题与移动端分区。
+
+每个场景都标注适用架构和简化假设。数值是教学模型的计算结果，不是实时 GPU 性能采集，也不能替代 CUDA occupancy API 或 profiler。AI Infra 扩展与原始词条分开标记，并链接一手来源和仓库相关文章。
+
+```bash
+cd web
+npm install
+npm run dev          # http://localhost:5173/gpu
+npm test             # 内容覆盖与模拟模型回归测试
+npm run build        # 自动重建全文索引和 coverage.json，写入 docs/
+```
+
+原始知识内容采用 CC BY 4.0，上游其余基础软件采用 MIT，作者和中文翻译来源见 [`署名与修改说明`](docs/gpu-glossary/ATTRIBUTION.txt)。`coverage.json` 记录每篇原文的 SHA-256、页面、子标题、代码示例和共享交互场景，原文文件保持不变。
 
 ## 姊妹知识库
 
@@ -33,7 +54,7 @@
 
 ## 快速开始
 
-**在线阅读（推荐）**：直接打开 [站点门户](https://vanguong1999.github.io/ai-inference/)（部署后生效），或先阅读 [中文学习路径](https://vanguong1999.github.io/ai-inference/md.html?src=guides/README.md)。
+**在线阅读（推荐）**：直接打开 [站点门户](https://vanguong1999.github.io/ai-inference/)（部署后生效），或先阅读 [中文学习路径](https://vanguong1999.github.io/ai-inference/md.html?src=vizuara/guides/README.md)。
 
 **本地预览**：
 
@@ -49,8 +70,8 @@ npm run preview      # 带 /ai-inference/ 前缀的生产预览
 # 仅静态正文（书籍 / md / walkthrough）
 cd docs
 python3 -m http.server 8000
-# 中文书：http://localhost:8000/book.zh.html
-# 导读：http://localhost:8000/md.html?src=guides/lectures/06-vLLM-Step-的解剖.md
+# 中文书：http://localhost:8000/vizuara/book.zh.html
+# 导读：http://localhost:8000/md.html?src=vizuara/guides/lectures/06-vLLM-Step-的解剖.md
 ```
 
 部署细节见 [`DEPLOY.md`](DEPLOY.md)。
@@ -59,52 +80,33 @@ python3 -m http.server 8000
 
 ```
 ai-inference/
-├── README.md            # 本文件（中文总入口）
-├── DEPLOY.md            # 部署 / 发布说明
-├── web/                 # Vite + React 总控壳源码
-│   ├── src/             # 路由页、Force Graph、霓虹组件、catalog.json
-│   └── scripts/         # postbuild（404.html + 清理旧 assets）
-├── docs/                # GitHub Pages 根目录（serve from /docs）
-│   ├── index.html       # SPA 门户入口（由 web 构建生成）
-│   ├── 404.html         # SPA 深链回退（与 index 同内容）
-│   ├── portal-assets/   # SPA 打包资源
-│   ├── book.zh.html     # 推理工程书籍（中文拼合版）
-│   ├── book.html        # 推理工程书籍（英文原文）
-│   ├── md.html          # Markdown 渲染页（站点内排版显示导读）
-│   ├── _part_01.html … _part_07.html  # 中文译本分卷（拼合源）
-│   ├── visual-walkthroughs.html
-│   ├── *.html           # 所有可视化 walkthrough（英文原文）
-│   ├── figures/         # 书籍插图（约 250+ 张）
-│   ├── assets/
-│   ├── lecture-notes/   # 生产系统笔记（含 *.zh.md 中文翻译）
-│   ├── llm-notes/       # 《Efficient LLM Inference》中文全译本（分章 Markdown）
-│   ├── inference-engineering/  # Philip Kiely《Inference Engineering》中文全译本（分章 Markdown）
-│   ├── modelplane-inference-guide-zh/  # Modelplane 推理工程开放指南中文译本（7 章）
-│   ├── quantization-visual-walkthrough/
-│   ├── dna-of-a-transformer/ … turboquant-… / deepseek-…  # 原外链 walkthrough 本地拷贝
-│   └── guides/          # 中文导读层
-│       ├── README.md    # 学习路径总览
-│       ├── 00-学习路径.md
-│       ├── 00-术语表.md
-│       ├── 00-环境搭建.md
-│       └── lectures/    # 11 篇中文导读
-└── lectures/            # 原始讲座资料（原样保留）
-    ├── 05-…/flash-attention-main/          # 本地依赖（gitignore，不入库）
-    ├── 08-…/DeepSeek-From-Scratch-main/    # MTP 从零实现本地拷贝
-    ├── 10-…/infertutor-arena-capstone-main/ # Capstone 代码；*.pdf 本地不入库
-    └── 01-… … 11-capstone-project/
+├── README.md / DEPLOY.md
+├── web/                         # React/Vite 应用与构建脚本
+│   ├── src/gpu/                 # GPU 教学内容、实验与数值模型
+│   └── docs/development/        # 开发设计与实现记录
+├── docs/                        # GitHub Pages 根目录
+│   ├── vizuara/                 # 第一本：Vizuara 全书、配图、导读与 walkthrough
+│   ├── inference-engineering/   # 第二本：Philip Kiely
+│   ├── llm-notes/               # 第三本：Efficient LLM Inference
+│   ├── modelplane-inference-guide-zh/ # 第四本：Modelplane
+│   ├── gpu-glossary/            # 第五本：GPU Glossary 全文、图像与覆盖清单
+│   ├── small-llms-2026-zh/      # 第六本：小语言模型工程 2026
+│   ├── cuda-programming-guide-zh/ # 第七本：CUDA 编程指南 13.5
+│   ├── portal-assets/           # 七书共用的自动构建资源
+│   └── index.html / 404.html / md.html # 站点与 Markdown 阅读器
+└── lectures/                    # 原始讲座资料
 ```
 
 ## 学习路线（简版）
 
-1. **打基础**：读 [`00-学习路径.md`](docs/guides/00-学习路径.md) 与 [`00-术语表.md`](docs/guides/00-术语表.md)，然后读书籍 ch0–ch4（推理工程师的世界、三层架构、五个关键指标、Roofline、预训练一页）。
+1. **打基础**：读 [`00-学习路径.md`](docs/vizuara/guides/00-学习路径.md) 与 [`00-术语表.md`](docs/vizuara/guides/00-术语表.md)，然后读书籍 ch0–ch4（推理工程师的世界、三层架构、五个关键指标、Roofline、预训练一页）。
 2. **KV Cache 与注意力**：书籍 ch5–ch9 + 讲座 02/03/04 导读。
 3. **FlashAttention 与 PagedAttention**：书籍 ch10–ch12 + 讲座 05/06 导读。
 4. **服务优化**：量化、连续批处理、投机解码、并行（书籍 ch13–ch16 + 讲座 07/08）。
 5. **生产与系统设计**：书籍 ch17–ch20 + 生产系统笔记。
 6. **前沿与实战**：书籍 ch21–ch26 + 讲座 10/11（硬件实验、Capstone）。
 
-完整对照表见 [`docs/guides/00-学习路径.md`](docs/guides/00-学习路径.md)。
+完整对照表见 [`docs/vizuara/guides/00-学习路径.md`](docs/vizuara/guides/00-学习路径.md)。
 
 ## 部署
 

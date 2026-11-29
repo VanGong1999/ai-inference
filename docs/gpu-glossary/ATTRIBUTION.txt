@@ -1,0 +1,29 @@
+GPU Glossary 中文可视化工作台 — 来源与修改说明
+
+原始内容：Modal GPU Glossary
+https://github.com/modal-labs/gpu-glossary
+https://modal.com/gpu-glossary
+
+主要作者：Charles Frye；初稿：Matthew Nappo。
+共同作者、设计者及审阅者的完整署名保留在 contributors.md 和平台的对应词条中。
+中文翻译来源：https://github.com/miter6/gpu-glossary-zh
+本次提供的中文 Markdown 原样保留，未覆盖其内容。
+
+内容许可证：gpu-glossary 目录内上游知识内容采用 CC BY 4.0。
+完整文本见 LICENSE-CC-BY-4.0.txt。
+https://creativecommons.org/licenses/by/4.0/
+上游其余基础软件代码采用 MIT；完整文本见 LICENSE-UPSTREAM-MIT.txt。
+两者不互相替代，也不代表 NVIDIA 白皮书或其他被引用外部作品改换许可证。
+
+本次修改：新增中文第一性原理讲解、纠错注释、交互实验、知识关系图、全文排版与导航。
+补充讲解和交互模型是教学性改编，原文的技术假设及对应架构信息应结合原始引用阅读。
+原图的 13 个 light SVG 从中文翻译仓库 source/gpu-glossary 下恢复，保留原始图内文字。
+tensor-core-mma.svg 在输入文件和上述公开图像目录均缺失，本次新增逻辑分块示意代替，
+明确标记为本站教学重绘，不主张它复现原作者图像或真实硬件内部结构。
+
+可靠的教学补充来源：
+NVIDIA CUDA Best Practices Guide: https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html
+NVIDIA Hopper Tuning Guide: https://docs.nvidia.com/cuda/hopper-tuning-guide/index.html
+NVIDIA CUDA Binary Utilities: https://docs.nvidia.com/cuda/cuda-binary-utilities/index.html
+NVIDIA NVML: https://docs.nvidia.com/deploy/nvml-api/index.html
+扩展 AI Infra 内容在平台内单独标记，并链接至对应论文或官方文档。
