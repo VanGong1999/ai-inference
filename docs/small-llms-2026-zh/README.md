@@ -7,6 +7,8 @@
 
 **原文**：`Andrej-Karpathy-Small-LLMs-Setup.pdf`（19 页，14 张插图、12 张表格、3 个附录）
 
+14 张插图已从原始 PDF 高分辨率裁切，保存在 [`figures/`](figures/) 目录，并在对应章节中直接引用。
+
 **译自**：Andrej Karpathy 的开源仓库、仓库讨论区、演讲与公开发布的帖子（原文自述基于公有领域材料）。
 
 ---
