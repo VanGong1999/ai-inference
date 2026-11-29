@@ -1,46 +1,91 @@
-import { Link } from 'react-router-dom'
-import { catalog } from '../lib/catalog'
-
+import { useMemo, useState } from "react";
+import { catalog } from "../lib/catalog";
+import { BookCard } from "../components/library/BookCard";
+import { Icon } from "../components/library/Icons";
 export function BooksIndex() {
+  const [query, setQuery] = useState(""),
+    [format, setFormat] = useState("all");
+  const books = useMemo(
+    () =>
+      catalog.books.filter(
+        (b) =>
+          (format === "all" ||
+            (format === "interactive"
+              ? b.format === "interactive"
+              : b.format !== "interactive")) &&
+          `${b.title} ${b.author} ${b.focus} ${b.summary}`
+            .toLocaleLowerCase()
+            .includes(query.trim().toLocaleLowerCase()),
+      ),
+    [query, format],
+  );
   return (
-    <div className="space-y-5">
-      <div>
-        <div className="mono text-[0.7rem] tracking-[0.14em] text-[var(--violet)]">
-          BOOKS // SILOS
-        </div>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">七本书舱</h1>
-        <p className="mt-2 max-w-2xl text-[var(--muted)]">
-          每本书独立目录与章节，不混排。点进书舱查看全部章节并跳转阅读。
+    <div className="books-page">
+      <div className="page-heading">
+        <div className="eyebrow">THE COMPLETE COLLECTION</div>
+        <h1>找到你的下一本。</h1>
+        <p>
+          从硬件原理到生产实践，{catalog.books.length}{" "}
+          本资料，各自独立、彼此相连。
         </p>
       </div>
-
-      <div className="grid gap-3 md:grid-cols-2">
-        {catalog.books.map((book) => (
-          <Link
-            key={book.id}
-            to={`/books/${book.id}`}
-            className="panel neon-border flex min-h-[220px] flex-col p-5 transition hover:-translate-y-0.5"
-            style={{ boxShadow: `0 0 28px ${book.color}22` }}
-          >
-            <div className="flex items-start justify-between gap-3">
-              <span className="mono text-[0.68rem] tracking-[0.1em]" style={{ color: book.color }}>
-                {book.tag}
-              </span>
-              <span className="mono rounded bg-black/30 px-2 py-0.5 text-[0.7rem]" style={{ color: book.color }}>
-                {book.chapters.length} {book.format === 'interactive' ? '词条' : '章'}
-              </span>
-            </div>
-            <h2 className="mt-4 text-xl font-extrabold leading-snug">{book.title}</h2>
-            <p className="mt-1 mono text-[0.75rem] text-[var(--muted)]">
-              {book.author} · {book.focus}
-            </p>
-            <p className="mt-3 flex-1 text-sm text-[var(--muted)]">{book.summary}</p>
-            <div className="mt-4 text-sm font-extrabold" style={{ color: book.color }}>
-              打开目录 →
-            </div>
-          </Link>
+      <div className="collection-toolbar">
+        <div className="filter-tabs" aria-label="书籍类型">
+          {[
+            ["all", "全部资料"],
+            ["books", "书籍与指南"],
+            ["interactive", "交互图解"],
+          ].map(([id, title]) => (
+            <button
+              key={id}
+              aria-pressed={format === id}
+              onClick={() => setFormat(id)}
+            >
+              {title}
+            </button>
+          ))}
+        </div>
+        <label className="library-search">
+          <Icon name="search" size={18} />
+          <input
+            aria-label="搜索书籍"
+            placeholder="搜索书名、作者或学习方向"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          {query && (
+            <button onClick={() => setQuery("")} aria-label="清空书籍搜索">
+              <Icon name="close" size={15} />
+            </button>
+          )}
+        </label>
+      </div>
+      <div className="collection-count">
+        {query
+          ? `找到 ${books.length} 本相关资料`
+          : `共 ${books.length} 本学习资料`}
+      </div>
+      <div className="book-card-grid">
+        {books.map((b) => (
+          <BookCard key={b.id} book={b} />
         ))}
       </div>
+      {!books.length && (
+        <div className="library-empty">
+          <Icon name="search" size={32} />
+          <h2>换个关键词试试</h2>
+          <p>可以搜索 GPU、CUDA、推理、生产，或作者名字。</p>
+          <button
+            className="button button-secondary"
+            onClick={() => {
+              setQuery("");
+              setFormat("all");
+            }}
+          >
+            查看全部资料
+          </button>
+        </div>
+      )}
     </div>
-  )
+  );
 }

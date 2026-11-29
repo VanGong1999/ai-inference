@@ -1,112 +1,127 @@
+import { useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { getBook } from "../lib/catalog";
 import { readerPath } from "../lib/paths";
-
+import { BookCover, bookStyle } from "../components/library/BookCard";
+import { Icon } from "../components/library/Icons";
 export function BookToc() {
-  const { bookId = "" } = useParams();
-  const book = getBook(bookId);
-
-  if (!book) {
-    return <Navigate to="/books" replace />;
-  }
-
+  const { bookId = "" } = useParams(),
+    book = getBook(bookId),
+    [query, setQuery] = useState("");
+  const chapters = useMemo(
+    () =>
+      book?.chapters.filter((c) =>
+        `${c.no} ${c.title} ${c.summary}`
+          .toLocaleLowerCase()
+          .includes(query.trim().toLocaleLowerCase()),
+      ) ?? [],
+    [book, query],
+  );
+  if (!book) return <Navigate to="/books" replace />;
+  const root =
+    book.format === "interactive"
+      ? book.rootHref
+      : readerPath({
+          src: book.rootHref,
+          kind: book.format === "html" ? "html" : "md",
+          title: book.title,
+        });
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <Link
-            to="/books"
-            className="mono text-[0.7rem] text-[var(--muted)] hover:text-[var(--text)]"
-          >
-            ← 全部书舱
-          </Link>
-          <div
-            className="mt-2 mono text-[0.7rem] tracking-[0.14em]"
-            style={{ color: book.color }}
-          >
-            {book.tag}
+    <div className="book-toc-page" style={bookStyle(book.id)}>
+      <Link to="/books" className="breadcrumb-link">
+        <Icon name="back" size={15} />
+        全部书籍
+      </Link>
+      <div className="book-toc-layout">
+        <aside className="book-about">
+          <BookCover book={book} large />
+          <div className="book-about-meta">
+            <span className="eyebrow">
+              {book.format === "interactive"
+                ? "INTERACTIVE KNOWLEDGE BASE"
+                : "READ AT YOUR OWN PACE"}
+            </span>
+            <h1>{book.title}</h1>
+            <p className="book-author">{book.author}</p>
+            <div className="book-about-badges">
+              <span>
+                {book.chapters.length}{" "}
+                {book.format === "interactive" ? "个词条" : "个章节"}
+              </span>
+              <span>中文阅读</span>
+            </div>
+            <p className="book-description">{book.summary}</p>
+            <Link to={root} className="button button-primary">
+              <Icon name="book" size={17} />
+              {book.format === "interactive" ? "进入交互工作台" : "打开全书"}
+            </Link>
+            <p className="book-focus">
+              <Icon name="layers" size={15} />
+              {book.focus}
+            </p>
           </div>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">
-            {book.title}
-          </h1>
-          <p className="mt-2 mono text-sm text-[var(--muted)]">
-            {book.author} · {book.focus} · {book.chapters.length}{" "}
-            {book.format === "interactive" ? "词条" : "章"}
-          </p>
-          <p className="mt-3 max-w-3xl text-[var(--muted)]">{book.summary}</p>
-        </div>
-        <Link
-          to={
-            book.format === "interactive"
-              ? book.rootHref
-              : readerPath({
-                  src: book.rootHref,
-                  kind: book.format === "html" ? "html" : "md",
-                  title: book.title,
-                })
-          }
-          className="rounded-xl border px-4 py-2 text-sm font-extrabold"
-          style={{
-            borderColor: book.color,
-            color: book.color,
-            boxShadow: `0 0 20px ${book.color}33`,
-          }}
-        >
-          打开总目录 / 全书 →
-        </Link>
-      </div>
-
-      <div className="panel overflow-hidden">
-        <div
-          className="flex items-center justify-between border-b border-[var(--line)] px-4 py-3"
-          style={{ background: `${book.color}12` }}
-        >
-          <span
-            className="mono text-[0.7rem] tracking-[0.14em]"
-            style={{ color: book.color }}
-          >
-            TABLE OF CONTENTS
-          </span>
-          <span className="mono text-[0.7rem] text-[var(--muted)]">
-            {book.format.toUpperCase()}
-          </span>
-        </div>
-        <ol className="divide-y divide-[var(--line)]">
-          {book.chapters.map((ch) => (
-            <li key={ch.id}>
-              <Link
-                to={
-                  ch.kind === "route"
-                    ? ch.href
-                    : readerPath({
-                        src: ch.href,
-                        kind: ch.kind,
-                        title: `${ch.no} · ${ch.title}`,
-                      })
-                }
-                className="group flex items-start gap-3 px-4 py-3.5 transition hover:bg-[rgba(255,255,255,0.03)]"
-              >
-                <span
-                  className="mono mt-0.5 w-10 shrink-0 text-sm font-bold"
-                  style={{ color: book.color }}
+        </aside>
+        <section className="chapter-collection">
+          <div className="chapter-collection-heading">
+            <div>
+              <span className="eyebrow">TABLE OF CONTENTS</span>
+              <h2>
+                {book.format === "interactive"
+                  ? "探索每个概念"
+                  : "从这里，开始阅读。"}
+              </h2>
+            </div>
+            <span>
+              {book.chapters.length}{" "}
+              {book.format === "interactive" ? "词条" : "章节"}
+            </span>
+          </div>
+          <label className="library-search chapter-search">
+            <Icon name="search" size={18} />
+            <input
+              aria-label="搜索本书章节"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={
+                book.format === "interactive"
+                  ? "搜索 SM、Warp、Tensor Core…"
+                  : "搜索章节名称或关键词…"
+              }
+            />
+          </label>
+          <ol className="chapter-list">
+            {chapters.map((ch) => (
+              <li key={ch.id}>
+                <Link
+                  to={
+                    ch.kind === "route"
+                      ? ch.href
+                      : readerPath({
+                          src: ch.href,
+                          kind: ch.kind,
+                          title: `${ch.no} · ${ch.title}`,
+                        })
+                  }
                 >
-                  {ch.no}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="font-bold group-hover:underline">
-                    {ch.title}
+                  <span className="chapter-number">{ch.no}</span>
+                  <div>
+                    <h3>{ch.title}</h3>
+                    <p>{ch.summary}</p>
                   </div>
-                  <div className="mt-1 text-sm text-[var(--muted)]">
-                    {ch.summary}
-                  </div>
-                </div>
-                <span className="mono shrink-0 text-sm text-[var(--muted)] group-hover:text-[var(--cyan)]">
-                  READ →
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
+                  <span className="chapter-open">
+                    <Icon name="book" size={17} />
+                    <span>阅读</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          {!chapters.length && (
+            <div className="library-empty">
+              <p>没有找到相关章节，请试试更短的关键词。</p>
+            </div>
+          )}
+        </section>
       </div>
     </div>
   );

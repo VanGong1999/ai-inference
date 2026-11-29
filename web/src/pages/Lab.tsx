@@ -1,104 +1,115 @@
-import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { catalog } from '../lib/catalog'
-import { readerPath } from '../lib/paths'
-
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { catalog } from "../lib/catalog";
+import { readerPath } from "../lib/paths";
+import { Icon } from "../components/library/Icons";
 export function Lab() {
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(""),
+    [track, setTrack] = useState("全部");
   const tracks = useMemo(
     () => Array.from(new Set(catalog.labs.map((l) => l.track))),
     [],
-  )
-  const [track, setTrack] = useState<string>('全部')
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLocaleLowerCase()
-    return catalog.labs.filter((lab) => {
-      if (track !== '全部' && lab.track !== track) return false
-      if (!q) return true
-      const hay = `${lab.title} ${lab.summary} ${lab.tags.join(' ')} ${lab.track}`.toLocaleLowerCase()
-      return hay.includes(q)
-    })
-  }, [query, track])
-
+  );
+  const labs = useMemo(
+    () =>
+      catalog.labs.filter(
+        (l) =>
+          (track === "全部" || l.track === track) &&
+          `${l.title} ${l.summary} ${l.tags.join(" ")} ${l.track}`
+            .toLocaleLowerCase()
+            .includes(query.trim().toLocaleLowerCase()),
+      ),
+    [query, track],
+  );
   return (
-    <div className="space-y-5">
-      <div>
-        <div className="mono text-[0.7rem] tracking-[0.14em] text-[var(--pink)]">
-          05 // VISUAL LAB
-        </div>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">可视化实验室</h1>
-        <p className="mt-2 max-w-2xl text-[var(--muted)]">
-          从 KV Cache 到分离式 Serving，沿着数据流看系统。共 {catalog.labs.length} 个 walkthrough。
+    <div className="labs-page">
+      <div className="page-heading">
+        <div className="eyebrow">EXPLORE THE MECHANISMS</div>
+        <h1>让抽象的原理，变得可见。</h1>
+        <p>
+          从 KV Cache 到推理服务，沿着数据流理解系统。{catalog.labs.length}{" "}
+          个配套可视化，随时进入探索。
         </p>
       </div>
-
-      <Link to="/gpu" className="panel flex items-center justify-between gap-4 p-5">
-        <div><div className="mono text-xs text-[var(--green)]">GPU GLOSSARY · INTERACTIVE WORKBENCH</div><h2 className="mt-2 text-xl font-bold">走进 GPU：85 篇中文词条与 12 个核心交互实验</h2><p className="mt-2 text-sm text-[var(--muted)]">从芯片架构、线程执行到内存访问和 Roofline，调整参数，逐步观察，理解底层机制。</p></div><span className="shrink-0 text-sm text-[var(--green)]">进入工作台</span>
-      </Link>
-      <div className="panel p-4">
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="搜索 FlashAttention、Mamba、量化…"
-          aria-label="搜索实验室"
-          className="w-full rounded-xl border border-[var(--line)] bg-[rgba(0,0,0,0.28)] px-4 py-3 outline-none focus:border-[var(--pink)]"
-        />
-        <div className="mt-3 flex flex-wrap gap-2">
-          {['全部', ...tracks].map((t) => {
-            const pressed = track === t
-            return (
-              <button
-                key={t}
-                type="button"
-                aria-pressed={pressed}
-                onClick={() => setTrack(t)}
-                className={[
-                  'rounded-full border px-3 py-1.5 text-sm font-bold transition',
-                  pressed
-                    ? 'border-[var(--pink)] bg-[var(--pink)] text-[#1a0510]'
-                    : 'border-[var(--line)] text-[var(--muted)] hover:text-[var(--text)]',
-                ].join(' ')}
-              >
-                {t}
-              </button>
-            )
-          })}
+      <Link to="/gpu" className="lab-feature">
+        <span className="lab-feature-icon">
+          <Icon name="chip" size={38} />
+        </span>
+        <div>
+          <span className="eyebrow">GPU GLOSSARY LAB</span>
+          <h2>走进 GPU 内部，亲手做一次实验。</h2>
+          <p>85 篇中文词条 · 12 个核心交互实验 · 参数调节与单步动画</p>
         </div>
+        <span className="button button-primary">进入工作台</span>
+      </Link>
+      <div className="collection-toolbar">
+        <div className="filter-tabs lab-track-filters" aria-label="实验主题">
+          {["全部", ...tracks].map((t) => (
+            <button
+              key={t}
+              aria-pressed={track === t}
+              onClick={() => setTrack(t)}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+        <label className="library-search">
+          <Icon name="search" size={18} />
+          <input
+            aria-label="搜索实验室"
+            placeholder="搜索 FlashAttention、Mamba、量化…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </label>
       </div>
-
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-        {filtered.map((lab) => (
+      <div className="collection-count">{labs.length} 个可视化讲解</div>
+      <div className="lab-card-grid">
+        {labs.map((lab, i) => (
           <Link
             key={lab.id}
             to={readerPath({ src: lab.href, kind: lab.kind, title: lab.title })}
-            className="panel flex min-h-[180px] flex-col p-4 transition hover:-translate-y-0.5 hover:border-[var(--line-strong)]"
+            className={`library-lab-card tone-${i % 4}`}
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="mono text-[0.68rem] tracking-wider text-[var(--pink)]">
-                {lab.track}
+            <div className="lab-card-visual">
+              <span className="lab-track-label">{lab.track}</span>
+              <svg viewBox="0 0 360 100" aria-hidden="true">
+                <g fill="none" stroke="currentColor" strokeWidth="1.25">
+                  <rect x="35" y="25" width="66" height="48" rx="7" />
+                  <rect x="147" y="25" width="66" height="48" rx="7" />
+                  <rect x="260" y="25" width="66" height="48" rx="7" />
+                  <path d="M101 49h46m66 0h47" />
+                  <circle cx="68" cy="49" r="10" />
+                  <path d="M164 40h31m-31 9h31m-31 9h31M275 57l9-15 9 10 15-15" />
+                </g>
+              </svg>
+              <span className="lab-visual-caption">
+                INTERACTIVE WALKTHROUGH
               </span>
-              <div className="flex flex-wrap gap-1">
-                {lab.tags.slice(0, 2).map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded bg-[rgba(255,45,149,0.1)] px-1.5 py-0.5 mono text-[0.62rem] text-[var(--pink)]"
-                  >
-                    {tag}
-                  </span>
+            </div>
+            <div className="lab-card-body">
+              <div className="lab-tags">
+                {lab.tags.slice(0, 3).map((t) => (
+                  <span key={t}>{t}</span>
                 ))}
               </div>
+              <h3>{lab.title}</h3>
+              <p>{lab.summary}</p>
+              <span className="lab-card-open">
+                <Icon name="lab" size={16} />
+                打开可视化讲解
+              </span>
             </div>
-            <h3 className="mt-3 text-lg font-bold leading-snug">{lab.title}</h3>
-            <p className="mt-2 flex-1 text-sm text-[var(--muted)]">{lab.summary}</p>
-            <div className="mt-3 text-sm font-extrabold text-[var(--cyan)]">打开 walkthrough →</div>
           </Link>
         ))}
       </div>
-
-      {filtered.length === 0 ? (
-        <div className="panel p-6 text-center text-[var(--muted)]">没有匹配的 walkthrough。</div>
-      ) : null}
+      {!labs.length && (
+        <div className="library-empty">
+          <Icon name="search" size={30} />
+          <p>没有匹配的实验，换个关键词试试。</p>
+        </div>
+      )}
     </div>
-  )
+  );
 }

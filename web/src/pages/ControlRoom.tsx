@@ -1,117 +1,194 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { BookIndexPanel } from '../components/BookIndexPanel'
-import { BookStats } from '../components/BookStats'
-import { ForceGraphPanel } from '../components/ForceGraphPanel'
-import { catalog, categoryColor, getBook, type GraphNode } from '../lib/catalog'
-
+import { lazy, Suspense, useState } from "react";
+import { Link } from "react-router-dom";
+import { catalog, totalChapters } from "../lib/catalog";
+import { BookCard } from "../components/library/BookCard";
+import { Icon } from "../components/library/Icons";
+const ForceGraphPanel = lazy(() =>
+  import("../components/ForceGraphPanel").then((module) => ({
+    default: module.ForceGraphPanel,
+  })),
+);
+import type { GraphNode } from "../lib/catalog";
 export function ControlRoom() {
-  const [selected, setSelected] = useState<GraphNode | null>(null)
-  const selectedBook = selected?.bookId ? getBook(selected.bookId) : undefined
-
+  const [showMap, setShowMap] = useState(false),
+    [selected, setSelected] = useState<GraphNode | null>(null);
   return (
-    <div className="space-y-5">
-      <Link to="/gpu" className="panel flex flex-wrap items-center justify-between gap-3 px-5 py-4">
-        <div><span className="mono text-xs text-[var(--green)]">GPU GLOSSARY LAB</span><h2 className="mt-1 text-lg font-bold">走进 GPU 内部：从第一性原理理解计算、调度与内存</h2><p className="mt-1 text-sm text-[var(--muted)]">85 篇完整中文词条 · 12 个核心交互实验 · 单步动画 · 全知识图谱</p></div><span className="rounded-lg border border-[var(--line)] px-4 py-2 text-sm font-bold">打开 GPU 工作台</span>
-      </Link>
-      <section className="grid gap-5 lg:grid-cols-[1.35fr_0.65fr]">
-        <div>
-          <div className="mb-3">
-            <div className="mono text-[0.7rem] tracking-[0.14em] text-[var(--cyan)]">
-              SYSTEM 01 // CONTROL ROOM
-            </div>
-            <h1 className="mt-2 max-w-3xl text-3xl font-extrabold tracking-tight md:text-5xl md:leading-[1.05]">
-              七本书舱，
-              <span className="bg-gradient-to-r from-[var(--cyan)] via-[var(--violet)] to-[var(--pink)] bg-clip-text text-transparent">
-                各自独立可读。
-              </span>
-            </h1>
-            <p className="mt-3 max-w-2xl text-[var(--muted)]">
-              知识图谱只展示书舱与实验室入口；章节目录在各书页内，不互相混排。指标均来自真实目录数据。
-            </p>
+    <div className="home-page">
+      <section className="library-hero">
+        <div className="hero-copy">
+          <div className="eyebrow">
+            <span className="eyebrow-rule" />A FIELD GUIDE TO AI INFERENCE
           </div>
-          <ForceGraphPanel selectedId={selected?.id ?? null} onSelect={setSelected} />
+          <h1>
+            读懂推理，
+            <br />
+            看见它如何运行。
+          </h1>
+          <p>
+            从 GPU 架构到大模型服务，把系统阅读、交互实验与工程实践连接起来。
+          </p>
+          <div className="hero-actions">
+            <Link to="/books" className="button button-primary">
+              <Icon name="book" size={18} />
+              开始阅读
+            </Link>
+            <Link to="/lab" className="button button-secondary">
+              <Icon name="lab" size={18} />
+              探索可视化
+            </Link>
+          </div>
+          <div className="hero-stats">
+            <div>
+              <strong>
+                {catalog.books.length.toString().padStart(2, "0")}
+              </strong>
+              <span>本精选学习资料</span>
+            </div>
+            <div>
+              <strong>{totalChapters()}</strong>
+              <span>章节与知识词条</span>
+            </div>
+            <div>
+              <strong>{catalog.labs.length}</strong>
+              <span>配套可视化讲解</span>
+            </div>
+          </div>
         </div>
-
-        <aside className="flex flex-col gap-3">
-          <div className="panel p-3">
-            <div className="mono mb-2 text-[0.65rem] tracking-[0.14em] text-[var(--violet)]">
-              NODE DETAIL
-            </div>
-            {selected ? (
-              <>
-                <div
-                  className="mono text-[0.7rem] tracking-wider"
-                  style={{ color: categoryColor(selected.category) }}
-                >
-                  {selected.category.toUpperCase()}
-                </div>
-                <h2 className="mt-1 text-xl font-bold">{selected.label}</h2>
-                <p className="mt-2 text-sm text-[var(--muted)]">{selected.desc}</p>
-                {selectedBook ? (
-                  <>
-                    <p className="mt-2 mono text-[0.72rem] text-[var(--muted)]">
-                      {selectedBook.chapters.length} {selectedBook.format === 'interactive' ? '词条' : '章'} · {selectedBook.author}
-                    </p>
-                    <Link
-                      to={`/books/${selectedBook.id}`}
-                      className="mt-3 inline-flex text-sm font-bold"
-                      style={{ color: selectedBook.color }}
-                    >
-                      打开本书目录 →
-                    </Link>
-                  </>
-                ) : null}
-                {selected.route ? (
-                  <Link
-                    to={selected.route}
-                    className="mt-3 inline-flex text-sm font-bold text-[var(--cyan)]"
-                  >
-                    进入路由 →
-                  </Link>
-                ) : null}
-              </>
-            ) : (
-              <p className="text-sm text-[var(--muted)]">悬停或点击书舱节点，进入独立目录。</p>
-            )}
+        <div className="hero-visual">
+          <div className="visual-topline">
+            <span>FROM SILICON TO SYSTEMS</span>
+            <Icon name="chip" size={17} />
           </div>
-
-          <BookStats />
-          <BookIndexPanel />
-        </aside>
+          <div className="inference-stack">
+            <Link
+              to="/gpu?topic=streaming-multiprocessor"
+              className="stack-row"
+            >
+              <span className="stack-icon">
+                <Icon name="chip" size={24} />
+              </span>
+              <div>
+                <small>HARDWARE</small>
+                <b>理解 GPU 如何工作</b>
+              </div>
+              <span className="stack-tag">SM · WARP · MEMORY</span>
+            </Link>
+            <div className="stack-connector" />
+            <Link to="/books/llm-notes" className="stack-row">
+              <span className="stack-icon">
+                <Icon name="layers" size={24} />
+              </span>
+              <div>
+                <small>MODELS & KERNELS</small>
+                <b>看见计算与数据流动</b>
+              </div>
+              <span className="stack-tag">ATTENTION · KV CACHE</span>
+            </Link>
+            <div className="stack-connector" />
+            <Link to="/books/kiely" className="stack-row">
+              <span className="stack-icon">
+                <Icon name="code" size={24} />
+              </span>
+              <div>
+                <small>PRODUCTION</small>
+                <b>走向真实的推理系统</b>
+              </div>
+              <span className="stack-tag">SERVING · PROFILING</span>
+            </Link>
+          </div>
+          <div className="visual-bottomline">
+            <span>从底层机制，建立系统视角。</span>
+            <span className="visual-coordinate">GPU / LLM / INFRA</span>
+          </div>
+        </div>
       </section>
-
-      <section>
-        <div className="mb-3 flex items-end justify-between gap-3">
+      <section className="library-shelf">
+        <div className="section-heading">
           <div>
-            <div className="mono text-[0.7rem] tracking-[0.14em] text-[var(--violet)]">
-              QUICK SILOS
-            </div>
-            <h2 className="mt-1 text-2xl font-extrabold tracking-tight">进入书舱</h2>
+            <div className="eyebrow">YOUR LEARNING SHELF</div>
+            <h2>一座书架，系统地学。</h2>
+            <p>每本资料都有独立目录，按自己的节奏深入。</p>
           </div>
-          <Link to="/books" className="text-sm font-bold text-[var(--cyan)]">
-            全部书舱 →
+          <Link to="/books" className="text-link">
+            浏览全部 {catalog.books.length} 本<Icon name="grid" size={16} />
           </Link>
         </div>
-        <div className="grid gap-2 md:grid-cols-4">
+        <div className="book-card-grid">
           {catalog.books.map((book) => (
-            <Link
-              key={book.id}
-              to={`/books/${book.id}`}
-              className="panel p-3 transition hover:-translate-y-0.5 hover:border-[var(--line-strong)]"
-            >
-              <div className="mono text-[0.68rem]" style={{ color: book.color }}>
-                {book.tag}
-              </div>
-              <h3 className="mt-2 font-bold">{book.short}</h3>
-              <p className="mt-1 text-[0.8rem] text-[var(--muted)]">{book.focus}</p>
-              <p className="mt-2 mono text-[0.72rem]" style={{ color: book.color }}>
-                {book.chapters.length} {book.format === 'interactive' ? 'terms' : 'chapters'}
-              </p>
-            </Link>
+            <BookCard key={book.id} book={book} />
           ))}
         </div>
       </section>
+      <section className="gpu-feature">
+        <div className="gpu-feature-art" aria-hidden="true">
+          <div className="feature-chip">
+            <Icon name="chip" size={58} />
+            <span>GPU</span>
+          </div>
+          <span className="chip-line line-a" />
+          <span className="chip-line line-b" />
+          <span className="chip-line line-c" />
+          <span className="feature-memory">MEMORY</span>
+          <span className="feature-warp">WARP 0 · 1 · 2 · 3</span>
+        </div>
+        <div>
+          <div className="eyebrow">LEARN BY EXPLORING</div>
+          <h2>不只读概念，亲手让它运行。</h2>
+          <p>
+            在 GPU
+            交互工作台中调整参数、单步执行，看懂线程调度、内存访问与性能瓶颈。
+          </p>
+          <div className="feature-tags">
+            <span>85 篇完整词条</span>
+            <span>12 个核心交互实验</span>
+            <span>第一性原理讲解</span>
+          </div>
+          <Link to="/gpu" className="button button-primary">
+            <Icon name="chip" size={18} />
+            进入 GPU 工作台
+          </Link>
+        </div>
+      </section>
+      <section className="library-map">
+        <button
+          className="map-toggle"
+          aria-expanded={showMap}
+          onClick={() => setShowMap((v) => !v)}
+        >
+          <span className="map-toggle-icon">
+            <Icon name="map" size={23} />
+          </span>
+          <span>
+            <b>换个角度，看看知识之间的联系</b>
+            <small>书籍、实验与学习方向的交互式地图</small>
+          </span>
+          <Icon name={showMap ? "close" : "grid"} size={19} />
+        </button>
+        {showMap && (
+          <div className="map-content">
+            <Suspense
+              fallback={<div className="library-empty">正在载入知识地图…</div>}
+            >
+              <ForceGraphPanel
+                selectedId={selected?.id ?? null}
+                onSelect={setSelected}
+              />
+            </Suspense>
+            <div className="map-detail">
+              <b>{selected?.label ?? "选择一个节点"}</b>
+              <p>
+                {selected?.desc ??
+                  "拖动节点探索关系，点击书籍或实验节点进入对应内容。"}
+              </p>
+              {selected?.bookId && (
+                <Link to={`/books/${selected.bookId}`} className="text-link">
+                  打开本书目录
+                </Link>
+              )}
+            </div>
+          </div>
+        )}
+      </section>
     </div>
-  )
+  );
 }

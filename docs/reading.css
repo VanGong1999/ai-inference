@@ -1,0 +1,431 @@
+/* Shared reading presentation. Source articles, formulas and examples remain unchanged. */
+:root {
+  --reader-paper: #fff;
+  --reader-ink: #25362e;
+  --reader-muted: #748177;
+  --reader-rule: #e4e9e5;
+  --reader-accent: #267565;
+  --reader-soft: #f0f5f1;
+  --reader-code-bg: #f2f5f3;
+  --reader-max-width: 1360px;
+  --reader-font-size: 18px;
+  --content-width: var(--reader-max-width) !important;
+  --ink: var(--reader-ink) !important;
+  --ink-soft: var(--reader-ink) !important;
+  --muted: var(--reader-muted) !important;
+  --paper: var(--reader-paper) !important;
+  --bg: var(--reader-paper) !important;
+  --bg-warm: var(--reader-paper) !important;
+  --line: var(--reader-rule) !important;
+  --rule: var(--reader-rule) !important;
+  --surface: var(--reader-paper) !important;
+  --accent: var(--reader-accent) !important;
+  --accent-soft: var(--reader-soft) !important;
+  --code-bg: var(--reader-code-bg) !important;
+  --cyan: var(--reader-accent) !important;
+  --vizuara: var(--reader-accent) !important;
+}
+html[data-reader-theme="dark"] {
+  color-scheme: dark;
+  --reader-paper: #19221e;
+  --reader-ink: #dce6dc;
+  --reader-muted: #a0b0a4;
+  --reader-rule: #35463a;
+  --reader-accent: #98c8a8;
+  --reader-soft: #26372b;
+  --reader-code-bg: #243129;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--reader-rule) var(--reader-paper);
+  scroll-padding-top: 24px;
+}
+body {
+  background: var(--reader-paper) !important;
+  color: var(--reader-ink) !important;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    sans-serif !important;
+  font-size: var(--reader-font-size) !important;
+  font-weight: 400 !important;
+  line-height: 1.95 !important;
+  letter-spacing: 0.015em !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+body > .shell,
+body > .page {
+  width: min(var(--reader-max-width), calc(100% - 80px)) !important;
+  max-width: var(--reader-max-width) !important;
+  margin: 0 auto !important;
+  padding: 42px 0 100px !important;
+  min-width: 0 !important;
+}
+.reading {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+}
+html[data-reader-embedded] body > .shell,
+html[data-reader-embedded] body > .page {
+  padding-top: 32px !important;
+}
+html[data-reader-embedded] .nav,
+html[data-reader-embedded] .top-nav,
+html[data-reader-embedded] #chapter-nav-top,
+html[data-reader-embedded] #chapter-nav-bottom,
+html[data-reader-embedded] #series-bar {
+  display: none !important;
+}
+.nav,
+.top-nav {
+  border: 1px solid var(--reader-rule) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  background: var(--reader-paper) !important;
+  margin-bottom: 32px !important;
+  position: relative !important;
+  top: auto !important;
+  padding: 12px 15px !important;
+}
+.nav a,
+.top-nav a {
+  color: var(--reader-muted) !important;
+}
+.nav a:hover,
+.top-nav a:hover {
+  background: var(--reader-soft) !important;
+  color: var(--reader-accent) !important;
+}
+.top-nav:before {
+  display: none !important;
+}
+#content,
+.chapter {
+  font-size: inherit !important;
+  line-height: inherit !important;
+  max-width: none !important;
+  min-width: 0;
+}
+.page .chapter {
+  margin-top: 55px !important;
+  padding-top: 24px !important;
+}
+#content h1,
+.page h1 {
+  font-family: inherit !important;
+  font-size: clamp(29px, 2.9vw, 42px) !important;
+  font-weight: 650 !important;
+  line-height: 1.5 !important;
+  letter-spacing: -0.035em !important;
+  color: var(--reader-ink) !important;
+  -webkit-text-fill-color: var(--reader-ink) !important;
+  background: none !important;
+  margin: 0 0 24px !important;
+}
+#content h1:after {
+  display: none !important;
+}
+#content h2,
+.page h2 {
+  font-family: inherit !important;
+  font-size: 1.42em !important;
+  font-weight: 600 !important;
+  line-height: 1.65 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--reader-ink) !important;
+  -webkit-text-fill-color: var(--reader-ink) !important;
+  background: none !important;
+  margin: 2.1em 0 0.85em !important;
+  padding-bottom: 0.35em !important;
+  border-bottom: 1px solid var(--reader-rule) !important;
+}
+#content h3,
+.page h3 {
+  font-family: inherit !important;
+  font-size: 1.13em !important;
+  font-weight: 600 !important;
+  line-height: 1.7 !important;
+  color: var(--reader-ink) !important;
+  -webkit-text-fill-color: var(--reader-ink) !important;
+  background: none !important;
+  margin: 1.8em 0 0.7em !important;
+}
+#content h4,
+.page h4 {
+  font-size: 1em !important;
+  color: var(--reader-ink) !important;
+  font-weight: 600 !important;
+}
+#content p,
+.page p {
+  font-size: inherit !important;
+  line-height: 1.95 !important;
+  color: var(--reader-ink) !important;
+  margin: 0.9em 0 1.1em !important;
+  max-width: none !important;
+}
+#content strong,
+.page strong {
+  color: var(--reader-ink) !important;
+  font-weight: 650 !important;
+}
+#content a,
+.page a {
+  color: var(--reader-accent) !important;
+  text-decoration: underline !important;
+  text-decoration-color: color-mix(
+    in srgb,
+    var(--reader-accent) 35%,
+    transparent
+  ) !important;
+  text-underline-offset: 4px !important;
+}
+#content a:hover,
+.page a:hover {
+  text-decoration-color: var(--reader-accent) !important;
+}
+#content ul,
+#content ol,
+.page ul,
+.page ol {
+  padding-left: 1.55em !important;
+  margin: 1em 0 1.2em !important;
+}
+#content li,
+.page li {
+  font-size: inherit !important;
+  line-height: 1.9 !important;
+  color: var(--reader-ink) !important;
+  margin: 0.5em 0 !important;
+}
+#content li::marker,
+.page li::marker {
+  color: var(--reader-accent) !important;
+}
+#content blockquote,
+.page blockquote {
+  border: 0 !important;
+  border-left: 3px solid var(--reader-accent) !important;
+  border-radius: 0 8px 8px 0 !important;
+  background: var(--reader-soft) !important;
+  padding: 15px 23px !important;
+  box-shadow: none !important;
+  margin: 1.5em 0 !important;
+}
+#content blockquote p,
+.page blockquote p {
+  margin: 0.3em 0 !important;
+}
+#content code,
+.page code {
+  font-family:
+    "SFMono-Regular", Consolas, "Liberation Mono", monospace !important;
+  font-size: 0.84em !important;
+  border-color: var(--reader-rule) !important;
+  color: var(--reader-accent) !important;
+  background: var(--reader-code-bg) !important;
+  padding: 0.12em 0.35em !important;
+  border-radius: 4px !important;
+}
+#content pre,
+.page pre {
+  font-family:
+    "SFMono-Regular", Consolas, "Liberation Mono", monospace !important;
+  background: #1d2b24 !important;
+  color: #e0eae2 !important;
+  border: 1px solid #2a3d30 !important;
+  border-radius: 8px !important;
+  padding: 21px 24px !important;
+  box-shadow: none !important;
+  max-width: 100% !important;
+  overflow: auto !important;
+  font-size: 0.79em !important;
+  line-height: 1.85 !important;
+  white-space: pre !important;
+  margin: 1.6em 0 !important;
+}
+#content pre code,
+.page pre code {
+  color: inherit !important;
+  background: none !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-size: 1em !important;
+  line-height: inherit !important;
+  white-space: pre !important;
+}
+#content table,
+.page table {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: block !important;
+  overflow: auto !important;
+  border-collapse: collapse !important;
+  font-size: 0.85em !important;
+  line-height: 1.8 !important;
+  border-radius: 0 !important;
+  margin: 1.6em 0 !important;
+  border-color: var(--reader-rule) !important;
+}
+#content th,
+.page th {
+  background: var(--reader-soft) !important;
+  color: var(--reader-ink) !important;
+  font-weight: 600 !important;
+}
+#content td,
+.page td {
+  color: var(--reader-ink) !important;
+  background: transparent !important;
+}
+#content th,
+#content td,
+.page th,
+.page td {
+  border: 1px solid var(--reader-rule) !important;
+  padding: 11px 15px !important;
+}
+#content img,
+.page img {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 6px !important;
+}
+.figure,
+.figure-wide,
+.page figure {
+  max-width: 100% !important;
+  margin: 32px 0 !important;
+}
+.figure-caption,
+.page figcaption {
+  color: var(--reader-muted) !important;
+  font-size: 0.8em !important;
+  line-height: 1.8 !important;
+}
+.callout,
+.note,
+.intuition,
+.key-idea {
+  border-color: var(--reader-rule) !important;
+  box-shadow: none !important;
+}
+hr {
+  border: 0 !important;
+  border-top: 1px solid var(--reader-rule) !important;
+  margin: 2.4em 0 !important;
+}
+.katex-display,
+.MathJax_Display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 6px 0;
+}
+h1[id],
+h2[id],
+h3[id],
+section[id] {
+  scroll-margin-top: 25px;
+}
+::selection {
+  background: #bcd9c7;
+  color: #153c29;
+}
+@media (min-width: 1800px) {
+  body > .shell,
+  body > .page {
+    width: min(var(--reader-max-width), calc(100% - 112px)) !important;
+  }
+}
+@media (max-width: 700px) {
+  body > .shell,
+  body > .page {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 28px 22px 70px !important;
+  }
+  html[data-reader-embedded] body > .shell,
+  html[data-reader-embedded] body > .page {
+    padding-top: 25px !important;
+  }
+  body {
+    line-height: 1.9 !important;
+    letter-spacing: 0 !important;
+  }
+  #content h1,
+  .page h1 {
+    font-size: 1.65em !important;
+    line-height: 1.55 !important;
+    margin-bottom: 20px !important;
+  }
+  #content h2,
+  .page h2 {
+    font-size: 1.3em !important;
+    margin-top: 1.9em !important;
+  }
+  #content h3,
+  .page h3 {
+    font-size: 1.1em !important;
+  }
+  #content p,
+  .page p {
+    line-height: 1.9 !important;
+  }
+  #content pre,
+  .page pre {
+    padding: 17px !important;
+    border-radius: 6px !important;
+    font-size: 0.74em !important;
+  }
+  #content table,
+  .page table {
+    font-size: 0.78em !important;
+  }
+  #content th,
+  #content td,
+  .page th,
+  .page td {
+    padding: 8px 10px !important;
+  }
+  #content blockquote,
+  .page blockquote {
+    padding: 12px 15px !important;
+  }
+  .nav,
+  .top-nav {
+    border-radius: 7px !important;
+    padding: 8px !important;
+    font-size: 12px !important;
+  }
+  .nav .src {
+    display: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Override the source book's white table and alternating cell fills in both themes. */
+#content table,
+.page table {
+  background: var(--reader-paper) !important;
+}
+#content tr:nth-child(even) td,
+.page tr:nth-child(even) td {
+  background: var(--reader-soft) !important;
+}
