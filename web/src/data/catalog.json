@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Inference Control Room",
-    "version": "3.0",
+    "version": "3.1",
     "github": "https://github.com/VanGong1999/ai-inference"
   },
   "books": [
@@ -595,6 +595,60 @@
         { "id": "cuda-04", "no": "4", "title": "CUDA 特性", "summary": "内存、Graph、同步、异步与虚拟内存", "href": "md.html?src=cuda-programming-guide-zh%2F04-CUDA-特性.md", "kind": "md" },
         { "id": "cuda-05", "no": "5", "title": "技术附录", "summary": "计算能力、语言支持与执行模型", "href": "md.html?src=cuda-programming-guide-zh%2F05-技术附录.md", "kind": "md" },
         { "id": "cuda-06", "no": "6", "title": "声明", "summary": "声明、OpenCL 与商标", "href": "md.html?src=cuda-programming-guide-zh%2F06-声明.md", "kind": "md" }
+      ]
+    },
+    {
+      "id": "cuda-programming-course",
+      "title": "CUDA 编程课程完整学习笔记",
+      "short": "CUDA 高性能编程课",
+      "author": "Elliot Arledge · freeCodeCamp",
+      "focus": "CUDA C++ · Kernel · Triton · PyTorch",
+      "summary": "对应 11 小时 55 分钟 YouTube 课程的完整中文学习笔记，保留原始章节与全部课堂截图。",
+      "color": "#00a8e8",
+      "tag": "COURSE / CUDA",
+      "format": "md",
+      "rootHref": "md.html?src=courses%2Fcuda-programming%2Fnotes.md",
+      "chapters": [
+        { "id": "cuda-course-intro", "no": "0", "title": "引言：这门课要学什么", "summary": "课程目标、环境前提与学习方式", "href": "md.html?src=courses%2Fcuda-programming%2Fnotes.md%23引言这门课要学什么-00000--01652", "kind": "md" },
+        { "id": "cuda-course-01", "no": "1", "title": "深度学习生态", "summary": "框架、生产、CUDA 与编译器", "href": "md.html?src=courses%2Fcuda-programming%2Fnotes.md%23第-1-章-深度学习生态-01652--03743", "kind": "md" },
+        { "id": "cuda-course-02", "no": "2", "title": "CUDA 环境配置", "summary": "WSL、CUDA Toolkit 与最小测试", "href": "md.html?src=courses%2Fcuda-programming%2Fnotes.md%23第-2-章-cuda-环境配置-03743--04703", "kind": "md" },
+        { "id": "cuda-course-03", "no": "3", "title": "C/C++ 复习", "summary": "指针、类型、Makefile 与 GDB", "href": "md.html?src=courses%2Fcuda-programming%2Fnotes.md%23第-3-章-cc-复习-04703--13547", "kind": "md" },
+        { "id": "cuda-course-04", "no": "4", "title": "GPU 入门", "summary": "GPU、Host/Device 与 CUDA 术语", "href": "md.html?src=courses%2Fcuda-programming%2Fnotes.md%23第-4-章-gpu-入门-13547--15140", "kind": "md" },
+        { "id": "cuda-course-05", "no": "5", "title": "编写你的第一个 Kernel", "summary": "线程层次、矩阵乘、性能分析与 Streams", "href": "md.html?src=courses%2Fcuda-programming%2Fnotes.md%23第-5-章-编写你的第一个-kernel-15140--35526", "kind": "md" },
+        { "id": "cuda-course-06", "no": "6", "title": "CUDA API", "summary": "cuBLAS、cuDNN、NCCL 与多 GPU", "href": "md.html?src=courses%2Fcuda-programming%2Fnotes.md%23第-6-章-cuda-api-35526--53522", "kind": "md" },
+        { "id": "cuda-course-07", "no": "7", "title": "更快的矩阵乘法", "summary": "访存合并、Blocking、Tiling 与 Tensor Core", "href": "md.html?src=courses%2Fcuda-programming%2Fnotes.md%23第-7-章-更快的矩阵乘法-53522--82236", "kind": "md" },
+        { "id": "cuda-course-08", "no": "8", "title": "Triton", "summary": "从 CUDA 到 Triton kernel", "href": "md.html?src=courses%2Fcuda-programming%2Fnotes.md%23第-8-章-triton-82236--90443", "kind": "md" },
+        { "id": "cuda-course-09", "no": "9", "title": "PyTorch 扩展", "summary": "CUDA、pybind11 与 autograd", "href": "md.html?src=courses%2Fcuda-programming%2Fnotes.md%23第-9-章-pytorch-扩展-90443--91810", "kind": "md" },
+        { "id": "cuda-course-10", "no": "10", "title": "MNIST 多层感知机", "summary": "从 PyTorch 到 C/CUDA 的期末项目", "href": "md.html?src=courses%2Fcuda-programming%2Fnotes.md%23第-10-章-mnist-多层感知机期末项目-91810--114113", "kind": "md" },
+        { "id": "cuda-course-11", "no": "11", "title": "下一步与结尾", "summary": "量化、稀疏性、社区与后续方向", "href": "md.html?src=courses%2Fcuda-programming%2Fnotes.md%23第-11-章-下一步-114113--115438", "kind": "md" },
+        { "id": "cuda-course-summary", "no": "Σ", "title": "工程经验汇总与重点回顾", "summary": "课程方法、正确性、性能与工程结构", "href": "md.html?src=courses%2Fcuda-programming%2Fnotes.md%23工程经验汇总", "kind": "md" }
+      ]
+    },
+    {
+      "id": "stanford-mlsys-88",
+      "title": "Notes on AI Hardware · Stanford MLSys #88",
+      "short": "Stanford AI 硬件",
+      "author": "Benjamin Spector · Stanford MLSys",
+      "focus": "H100 · Roofline · 芯片 · 制造",
+      "summary": "Stanford MLSys #88 关于 AI 硬件的完整中文学习笔记，保留 1 小时 16 分钟研讨课的全部截图。",
+      "color": "#ff7a59",
+      "tag": "COURSE / STANFORD MLSYS",
+      "format": "md",
+      "rootHref": "md.html?src=courses%2Fstanford-mlsys-88%2Fnotes.md",
+      "chapters": [
+        { "id": "mlsys-00", "no": "0", "title": "开场与课程目标", "summary": "Why / What / How 与学习边界", "href": "md.html?src=courses%2Fstanford-mlsys-88%2Fnotes.md%23开场与课程目标-00000--00215", "kind": "md" },
+        { "id": "mlsys-01", "no": "1", "title": "为什么要理解 AI 硬件", "summary": "算力、精度与功耗", "href": "md.html?src=courses%2Fstanford-mlsys-88%2Fnotes.md%23第-1-章-为什么要理解-ai-硬件-00215--00909", "kind": "md" },
+        { "id": "mlsys-02", "no": "2", "title": "H100 是什么", "summary": "从芯片照片读架构", "href": "md.html?src=courses%2Fstanford-mlsys-88%2Fnotes.md%23第-2-章-h100-是什么从芯片照片读架构-00909--01557", "kind": "md" },
+        { "id": "mlsys-03", "no": "3", "title": "深入单个 SM 与内存层次", "summary": "SM、L2、HBM 与 Tensor Core", "href": "md.html?src=courses%2Fstanford-mlsys-88%2Fnotes.md%23第-3-章-深入单个-sm-与内存层次-01557--02306", "kind": "md" },
+        { "id": "mlsys-04", "no": "4", "title": "带宽数字、Roofline 与大矩阵练习", "summary": "规格、屋顶线与算力估算", "href": "md.html?src=courses%2Fstanford-mlsys-88%2Fnotes.md%23第-4-章-带宽数字roofline-与大矩阵练习-02306--03225", "kind": "md" },
+        { "id": "mlsys-05", "no": "5", "title": "硬件思维：互连、CMOS 与功耗", "summary": "互连、CMOS 与能耗", "href": "md.html?src=courses%2Fstanford-mlsys-88%2Fnotes.md%23第-5-章-硬件思维互连cmos-与功耗-03225--03947", "kind": "md" },
+        { "id": "mlsys-06", "no": "6", "title": "脉动阵列与运算能耗", "summary": "数据移动与矩阵乘", "href": "md.html?src=courses%2Fstanford-mlsys-88%2Fnotes.md%23第-6-章-脉动阵列与运算能耗-03947--04510", "kind": "md" },
+        { "id": "mlsys-07", "no": "7", "title": "芯片间网络", "summary": "互连带宽与扩展", "href": "md.html?src=courses%2Fstanford-mlsys-88%2Fnotes.md%23第-7-章-芯片间网络-04510--05009", "kind": "md" },
+        { "id": "mlsys-08", "no": "8", "title": "芯片设计流程", "summary": "从架构到物理实现", "href": "md.html?src=courses%2Fstanford-mlsys-88%2Fnotes.md%23第-8-章-芯片设计流程-05009--05611", "kind": "md" },
+        { "id": "mlsys-09", "no": "9", "title": "FinFET、晶圆与制造工艺概览", "summary": "晶体管、晶圆与制造步骤", "href": "md.html?src=courses%2Fstanford-mlsys-88%2Fnotes.md%23第-9-章-finfet晶圆与制造工艺概览-05611--10334", "kind": "md" },
+        { "id": "mlsys-10", "no": "10", "title": "光刻、EUV 与供应链", "summary": "光刻流程与 ASML", "href": "md.html?src=courses%2Fstanford-mlsys-88%2Fnotes.md%23第-10-章-光刻euv-与供应链-10334--11000", "kind": "md" },
+        { "id": "mlsys-11", "no": "11", "title": "逆光刻、临界尺寸与 H100 经济账", "summary": "ILT、制造经济与未来方向", "href": "md.html?src=courses%2Fstanford-mlsys-88%2Fnotes.md%23第-11-章-逆光刻临界尺寸与-h100-经济账-11000--11648", "kind": "md" },
+        { "id": "mlsys-summary", "no": "Σ", "title": "工程经验汇总与重点回顾", "summary": "硬件学习的工程化总结", "href": "md.html?src=courses%2Fstanford-mlsys-88%2Fnotes.md%23工程经验汇总", "kind": "md" }
       ]
     },
     {
@@ -1562,7 +1616,7 @@
         "label": "知识库",
         "category": "hub",
         "val": 30,
-        "desc": "七本独立书舱 + 可视化实验室"
+        "desc": "九本独立书舱 + 可视化实验室"
       },
       {
         "id": "book-vizuara",
@@ -1627,6 +1681,22 @@
         "val": 18,
         "desc": "CUDA 13.5 中文全书 · 57 张插图",
         "bookId": "cuda-programming-guide-zh"
+      },
+      {
+        "id": "book-cuda-programming-course",
+        "label": "CUDA 课程",
+        "category": "cuda-programming-course",
+        "val": 19,
+        "desc": "11 小时 55 分钟课程 · 全部课堂截图",
+        "bookId": "cuda-programming-course"
+      },
+      {
+        "id": "book-stanford-mlsys-88",
+        "label": "Stanford AI 硬件",
+        "category": "stanford-mlsys-88",
+        "val": 17,
+        "desc": "Stanford MLSys #88 · H100 与芯片制造",
+        "bookId": "stanford-mlsys-88"
       }
     ],
     "links": [
@@ -1665,6 +1735,14 @@
       {
         "source": "hub",
         "target": "book-cuda-programming-guide-zh"
+      },
+      {
+        "source": "hub",
+        "target": "book-cuda-programming-course"
+      },
+      {
+        "source": "hub",
+        "target": "book-stanford-mlsys-88"
       },
       {
         "source": "book-gpu",
@@ -1708,6 +1786,14 @@
     "cuda-programming-guide-zh": {
       "label": "CUDA Guide",
       "color": "#76b900"
+    },
+    "cuda-programming-course": {
+      "label": "CUDA Course",
+      "color": "#00a8e8"
+    },
+    "stanford-mlsys-88": {
+      "label": "Stanford MLSys",
+      "color": "#ff7a59"
     }
   }
 }

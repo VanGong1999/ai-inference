@@ -1,0 +1,6 @@
+使用说明
+
+请解压后，用 VS Code、Typora、Obsidian 或其他 Markdown 编辑器打开 notes.md。
+截图会按相对路径 slides/文件名.jpg 显示在对应章节里。
+
+视频：https://www.youtube.com/live/PlraH57ey4k

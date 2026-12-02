@@ -9,6 +9,8 @@ const palettes: Record<string, [string, string, string]> = {
   modelplane: ["#477b98", "#e8eff3", "#305970"],
   "small-llms-2026-zh": ["#94705f", "#f2e9e3", "#684d42"],
   "cuda-programming-guide-zh": ["#6d8552", "#ecf0e4", "#4b6137"],
+  "cuda-programming-course": ["#2a6f97", "#e3f2fb", "#15516f"],
+  "stanford-mlsys-88": ["#a85f49", "#faece7", "#783d2e"],
   "gpu-glossary": ["#476b61", "#e6eee9", "#274e43"],
 };
 export const bookAccent = (id: string) => (palettes[id] ?? palettes.vizuara)[0];

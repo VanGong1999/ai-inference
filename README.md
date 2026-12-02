@@ -23,6 +23,8 @@
 | 📝 每讲中文导读 | [`docs/vizuara/guides/lectures/`](docs/vizuara/guides/lectures/) | 11 讲中文导读（本讲讲了什么 + 资源 + 作业） |
 | 📄 生产系统笔记 | [`docs/vizuara/lecture-notes/`](docs/vizuara/lecture-notes/) | 4 篇生产推理笔记 + 中文翻译 |
 | 🗂 原始讲座资料 | [`lectures/`](lectures/) | 13 个原始讲座目录（PDF、notebook、代码，原样保留） |
+| 🎬 CUDA 编程课程笔记 | [`docs/courses/cuda-programming/`](docs/courses/cuda-programming/) · [YouTube](https://www.youtube.com/watch?v=86FAWCzIe_4) | 11 小时 55 分钟完整中文笔记与全部课堂截图 |
+| 🎬 Stanford MLSys #88 AI 硬件 | [`docs/courses/stanford-mlsys-88/`](docs/courses/stanford-mlsys-88/) · [YouTube](https://www.youtube.com/live/PlraH57ey4k) | H100、Roofline、芯片设计与制造的完整中文笔记 |
 
 ## GPU Glossary 交互式学习
 
@@ -92,7 +94,9 @@ ai-inference/
 │   ├── gpu-glossary/            # 第五本：GPU Glossary 全文、图像与覆盖清单
 │   ├── small-llms-2026-zh/      # 第六本：小语言模型工程 2026
 │   ├── cuda-programming-guide-zh/ # 第七本：CUDA 编程指南 13.5
-│   ├── portal-assets/           # 七书共用的自动构建资源
+│   ├── courses/cuda-programming/ # YouTube：CUDA 编程课程完整笔记与截图
+│   ├── courses/stanford-mlsys-88/ # YouTube：Stanford MLSys #88 AI 硬件
+│   ├── portal-assets/           # 九本资料共用的自动构建资源
 │   └── index.html / 404.html / md.html # 站点与 Markdown 阅读器
 └── lectures/                    # 原始讲座资料
 ```

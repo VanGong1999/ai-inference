@@ -1,0 +1,13 @@
+使用说明
+
+请把全部 4 个压缩包解压到同一个文件夹，让 slides 目录合并在一起。
+然后用 VS Code、Typora、Obsidian 或其他 Markdown 编辑器打开 notes.md。
+截图会按相对路径 slides/文件名.jpg 显示在对应章节里。
+
+分卷内容：
+1. 完整 notes.md + 引言到第 5 章截图
+2. 第 6 章截图
+3. 第 7 章截图
+4. 第 8–11 章及结尾截图
+
+视频：https://www.youtube.com/watch?v=86FAWCzIe_4

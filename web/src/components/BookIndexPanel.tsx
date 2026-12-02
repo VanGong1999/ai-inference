@@ -8,7 +8,7 @@ export function BookIndexPanel() {
         <span className="mono text-[0.65rem] tracking-[0.14em] text-[var(--pink)]">
           BOOK INDEX
         </span>
-        <span className="mono text-[0.65rem] text-[var(--muted)]">4 silos</span>
+        <span className="mono text-[0.65rem] text-[var(--muted)]">{catalog.books.length} silos</span>
       </div>
       <div className="space-y-1.5">
         {catalog.books.map((book) => (
