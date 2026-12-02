@@ -26,6 +26,7 @@
 | 🎬 CUDA 编程课程笔记 | [`docs/courses/cuda-programming/`](docs/courses/cuda-programming/) · [YouTube](https://www.youtube.com/watch?v=86FAWCzIe_4) | 11 小时 55 分钟完整中文笔记与全部课堂截图 |
 | 🎬 Stanford MLSys #88 AI 硬件 | [`docs/courses/stanford-mlsys-88/`](docs/courses/stanford-mlsys-88/) · [YouTube](https://www.youtube.com/live/PlraH57ey4k) | H100、Roofline、芯片设计与制造的完整中文笔记 |
 | 🎬 PyTorch 101 速成课 | [`docs/courses/pytorch101/`](docs/courses/pytorch101/) · [YouTube](https://www.youtube.com/watch?v=LyJtbe__2i0) | 27 小时 23 分钟完整中文笔记、8 个章节与 355 张课堂截图 |
+| 🎬 vLLM 小课堂学习笔记合集 | [`docs/courses/vllm-class/`](docs/courses/vllm-class/) · [Bilibili](https://space.bilibili.com/189708420) | 27 期 vLLM 学习笔记、29 个章节与 591 张课堂截图 |
 
 ## GPU Glossary 交互式学习
 
@@ -98,6 +99,7 @@ ai-inference/
 │   ├── courses/cuda-programming/ # YouTube：CUDA 编程课程完整笔记与截图
 │   ├── courses/stanford-mlsys-88/ # YouTube：Stanford MLSys #88 AI 硬件
 │   ├── courses/pytorch101/      # YouTube：PyTorch 101 完整学习笔记与截图
+│   ├── courses/vllm-class/      # Bilibili：vLLM 小课堂学习笔记与截图
 │   ├── portal-assets/           # 十本资料共用的自动构建资源
 │   └── index.html / 404.html / md.html # 站点与 Markdown 阅读器
 └── lectures/                    # 原始讲座资料

@@ -674,6 +674,49 @@
       ]
     },
     {
+      "id": "vllm-class-notes",
+      "title": "vLLM 小课堂学习笔记合集",
+      "short": "vLLM 小课堂",
+      "author": "vLLM 社区 · Bilibili",
+      "focus": "vLLM · 推理系统 · 多模态 · RL",
+      "summary": "27 期 vLLM 小课堂学习笔记，保留 29 个章节文件与 591 张课堂截图，覆盖模型接入、推理架构、Omni、RL 和生产实践。",
+      "color": "#6e56cf",
+      "tag": "COURSE / VLLM CLASS",
+      "format": "md",
+      "rootHref": "md.html?src=courses%2Fvllm-class%2Fnotes.md",
+      "chapters": [
+        { "id": "vllm-01", "no": "1", "title": "如何在 vLLM 中接入一个模型", "summary": "模型接入与服务化基础", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F01_access_model.md", "kind": "md" },
+        { "id": "vllm-02", "no": "2", "title": "大家一起来学 DeepSeek-v4", "summary": "DeepSeek-v4 系统与推理", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F02_deepseek_v4.md", "kind": "md" },
+        { "id": "vllm-03", "no": "3", "title": "一个 Request 的完整旅程", "summary": "请求在 vLLM 中的生命周期", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F03_request_journey.md", "kind": "md" },
+        { "id": "vllm-04", "no": "4", "title": "PCP 与 DCP 详解", "summary": "并行上下文与解码并行", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F04_pcp_dcp.md", "kind": "md" },
+        { "id": "vllm-05", "no": "5", "title": "Rust 前端重构", "summary": "Rust 前端与工程重构", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F05_rust_frontend.md", "kind": "md" },
+        { "id": "vllm-06", "no": "6", "title": "昇腾部署 GLM5 指南", "summary": "昇腾平台上的模型部署", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F06_ascend_glm5.md", "kind": "md" },
+        { "id": "vllm-07", "no": "7", "title": "Auto Round 加速低比特量化部署", "summary": "LLM/VLM 低比特量化", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F07_auto_round.md", "kind": "md" },
+        { "id": "vllm-08", "no": "8", "title": "veRL-Omni：多模态大语言模型强化学习", "summary": "Omni 模型与强化学习", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F08_verl_omni.md", "kind": "md" },
+        { "id": "vllm-09", "no": "9", "title": "当 vLLM 遇见 slime", "summary": "vLLM 与 slime 训练系统", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F09_vllm_slime.md", "kind": "md" },
+        { "id": "vllm-10", "no": "10", "title": "KV Connector 的前世今生", "summary": "KV 传输与连接器", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F10_kv_connector.md", "kind": "md" },
+        { "id": "vllm-11", "no": "11", "title": "让长序列 MoE RL 训练更好调", "summary": "长序列 MoE 与 RL 训练", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F11_long_seq_moe_rl.md", "kind": "md" },
+        { "id": "vllm-12", "no": "12", "title": "DSpark：当下最强投机解码详解", "summary": "投机解码与推理加速", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F12_dspark.md", "kind": "md" },
+        { "id": "vllm-13", "no": "13", "title": "Attention FFN 分离详解", "summary": "将系统效率推向极致", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F13_attention_ffn.md", "kind": "md" },
+        { "id": "vllm-14", "no": "14", "title": "Diffusion CB：vLLM-Omni 中的 Diffusion Continuous Batching", "summary": "扩散模型与连续批处理", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F14_diffusion_cb.md", "kind": "md" },
+        { "id": "vllm-15", "no": "15", "title": "基于 vLLM 的 Kimi K3 智能体生产级推理服务", "summary": "智能体推理服务", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F15_kimi_k3_serving.md", "kind": "md" },
+        { "id": "vllm-16", "no": "16", "title": "基于 VeRL-Omni 的 MiniMax-H3 RL 后训练实践", "summary": "多模态 RL 后训练", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F16_minimax_h3_rl.md", "kind": "md" },
+        { "id": "vllm-17", "no": "17", "title": "vLLM 语义路由器", "summary": "多模型系统智能路由", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F17_semantic_router.md", "kind": "md" },
+        { "id": "vllm-18", "no": "18", "title": "RL-Kernel：训推一致性实践", "summary": "大模型 RL 后训练基础设施", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F18_rl_kernel.md", "kind": "md" },
+        { "id": "vllm-19", "no": "19", "title": "让 MiniMax H3 又快又强", "summary": "MiniMax H3 推理优化", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F19_minimax_h3_fast.md", "kind": "md" },
+        { "id": "vllm-20", "no": "20", "title": "vLLM-Omni 如何让模型边听边说", "summary": "全双工多模态推理", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F20_omni_full_duplex.md", "kind": "md" },
+        { "id": "vllm-21", "no": "21", "title": "拆解 DeepSeek 生产推理架构", "summary": "从 DeepInfer 源码到技术报告", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F21_deepseek_prod_infer.md", "kind": "md" },
+        { "id": "vllm-22", "no": "22", "title": "loader / offloader / HWR 重构", "summary": "显存不足时的模型加载", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F22_loader_offloader_hwr.md", "kind": "md" },
+        { "id": "vllm-23", "no": "23", "title": "InferRSI × vLLM-Omni", "summary": "Agent App 加速模型接入与性能优化", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F23_inferrsi_omni.md", "kind": "md" },
+        { "id": "vllm-24", "no": "24", "title": "vLLM-GR：低时延生成式推荐系统", "summary": "生成式推荐系统实践", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F24_vllm_gr.md", "kind": "md" },
+        { "id": "vllm-a", "no": "A", "title": "AI Infra 新手答疑", "summary": "vLLM 从入门到精通", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2FA_beginner_qa.md", "kind": "md" },
+        { "id": "vllm-b", "no": "B", "title": "vLLM-Omni day-0 MiniMax H3 支持", "summary": "视频生成模型推理", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2FB_omni_minimax_h3.md", "kind": "md" },
+        { "id": "vllm-c", "no": "C", "title": "vLLM day-0 Kimi K3 支持", "summary": "智能推理边界探索", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2FC_day0_kimi_k3.md", "kind": "md" },
+        { "id": "vllm-tips", "no": "Σ", "title": "工程经验汇总", "summary": "系列课程工程经验", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F98_engineering_tips.md", "kind": "md" },
+        { "id": "vllm-review", "no": "Σ", "title": "重点回顾", "summary": "vLLM 小课堂学习回顾", "href": "md.html?src=courses%2Fvllm-class%2Fnotes_parts%2F99_review.md", "kind": "md" }
+      ]
+    },
+    {
       "id": "gpu-glossary",
       "title": "GPU Glossary 中文图解",
       "short": "GPU 架构与性能",
@@ -1638,7 +1681,7 @@
         "label": "知识库",
         "category": "hub",
         "val": 30,
-        "desc": "十本独立书舱 + 可视化实验室"
+        "desc": "十一本独立书舱 + 可视化实验室"
       },
       {
         "id": "book-vizuara",
@@ -1727,6 +1770,14 @@
         "val": 18,
         "desc": "27 小时 PyTorch 课程 · 355 张课堂截图",
         "bookId": "pytorch101-course"
+      },
+      {
+        "id": "book-vllm-class-notes",
+        "label": "vLLM 小课堂",
+        "category": "vllm-class-notes",
+        "val": 20,
+        "desc": "27 期课程 · 591 张课堂截图",
+        "bookId": "vllm-class-notes"
       }
     ],
     "links": [
@@ -1777,6 +1828,10 @@
       {
         "source": "hub",
         "target": "book-pytorch101-course"
+      },
+      {
+        "source": "hub",
+        "target": "book-vllm-class-notes"
       },
       {
         "source": "book-gpu",
@@ -1832,6 +1887,10 @@
     "pytorch101-course": {
       "label": "PyTorch 101",
       "color": "#ee4c2c"
+    },
+    "vllm-class-notes": {
+      "label": "vLLM 小课堂",
+      "color": "#6e56cf"
     }
   }
 }
