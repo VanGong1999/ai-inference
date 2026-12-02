@@ -11,6 +11,7 @@ const palettes: Record<string, [string, string, string]> = {
   "cuda-programming-guide-zh": ["#6d8552", "#ecf0e4", "#4b6137"],
   "cuda-programming-course": ["#2a6f97", "#e3f2fb", "#15516f"],
   "stanford-mlsys-88": ["#a85f49", "#faece7", "#783d2e"],
+  "pytorch101-course": ["#ee4c2c", "#fff0ec", "#a52e1e"],
   "gpu-glossary": ["#476b61", "#e6eee9", "#274e43"],
 };
 export const bookAccent = (id: string) => (palettes[id] ?? palettes.vizuara)[0];

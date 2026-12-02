@@ -1,0 +1,17 @@
+使用说明
+
+请把全部 6 个压缩包解压到同一个文件夹，让 notes.md、notes_parts/ 和 slides/ 合并在一起。
+然后用 VS Code、Typora、Obsidian 或其他 Markdown 编辑器打开 notes.md，再从目录进入各章。
+截图已经嵌在对应讲解旁边，会按相对路径 ../slides/文件名.jpg 显示。
+
+分卷内容：
+1. 完整笔记（notes.md + 各章 Markdown）+ 第 0 章截图
+2. 第 1 章截图
+3. 第 2 章截图
+4. 第 3 章截图
+5. 第 4 章截图
+6. 第 5 章截图
+
+视频：https://www.youtube.com/watch?v=LyJtbe__2i0
+配套代码：https://github.com/mrdbourke/pytorch-deep-learning
+在线材料：https://www.learnpytorch.io/

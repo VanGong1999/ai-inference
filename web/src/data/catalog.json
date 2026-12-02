@@ -652,6 +652,28 @@
       ]
     },
     {
+      "id": "pytorch101-course",
+      "title": "PyTorch 101 速成课（2026）学习笔记",
+      "short": "PyTorch 101 课程",
+      "author": "mrdbourke · learnpytorch.io",
+      "focus": "PyTorch · 张量 · 训练 · 计算机视觉",
+      "summary": "27 小时 23 分钟 PyTorch 101 完整中文学习笔记，保留 8 个章节文件与 355 张课堂截图。",
+      "color": "#ee4c2c",
+      "tag": "COURSE / PYTORCH",
+      "format": "md",
+      "rootHref": "md.html?src=courses%2Fpytorch101%2Fnotes.md",
+      "chapters": [
+        { "id": "pytorch101-00", "no": "0", "title": "基础（Fundamentals）", "summary": "张量、数据类型、运算与 GPU", "href": "md.html?src=courses%2Fpytorch101%2Fnotes_parts%2F00_fundamentals.md", "kind": "md" },
+        { "id": "pytorch101-01", "no": "1", "title": "PyTorch 工作流（Workflow）", "summary": "数据、模型、训练、测试与保存", "href": "md.html?src=courses%2Fpytorch101%2Fnotes_parts%2F01_workflow.md", "kind": "md" },
+        { "id": "pytorch101-02", "no": "2", "title": "神经网络分类（Neural Network Classification）", "summary": "分类模型与训练实践", "href": "md.html?src=courses%2Fpytorch101%2Fnotes_parts%2F02_classification.md", "kind": "md" },
+        { "id": "pytorch101-03", "no": "3", "title": "计算机视觉（Computer Vision）", "summary": "CNN 与视觉分类", "href": "md.html?src=courses%2Fpytorch101%2Fnotes_parts%2F03_computer_vision.md", "kind": "md" },
+        { "id": "pytorch101-04", "no": "4", "title": "自定义数据集（Custom Datasets）", "summary": "数据集、数据加载与项目结构", "href": "md.html?src=courses%2Fpytorch101%2Fnotes_parts%2F04_custom_datasets.md", "kind": "md" },
+        { "id": "pytorch101-05", "no": "5", "title": "走向模块化（Going Modular）", "summary": "把实验代码组织成可复用模块", "href": "md.html?src=courses%2Fpytorch101%2Fnotes_parts%2F05_going_modular.md", "kind": "md" },
+        { "id": "pytorch101-06", "no": "Σ", "title": "工程经验汇总", "summary": "PyTorch 工程实践要点", "href": "md.html?src=courses%2Fpytorch101%2Fnotes_parts%2F06_engineering_tips.md", "kind": "md" },
+        { "id": "pytorch101-07", "no": "Σ", "title": "重点回顾", "summary": "课程复盘与继续学习", "href": "md.html?src=courses%2Fpytorch101%2Fnotes_parts%2F07_review.md", "kind": "md" }
+      ]
+    },
+    {
       "id": "gpu-glossary",
       "title": "GPU Glossary 中文图解",
       "short": "GPU 架构与性能",
@@ -1616,7 +1638,7 @@
         "label": "知识库",
         "category": "hub",
         "val": 30,
-        "desc": "九本独立书舱 + 可视化实验室"
+        "desc": "十本独立书舱 + 可视化实验室"
       },
       {
         "id": "book-vizuara",
@@ -1697,6 +1719,14 @@
         "val": 17,
         "desc": "Stanford MLSys #88 · H100 与芯片制造",
         "bookId": "stanford-mlsys-88"
+      },
+      {
+        "id": "book-pytorch101-course",
+        "label": "PyTorch 101",
+        "category": "pytorch101-course",
+        "val": 18,
+        "desc": "27 小时 PyTorch 课程 · 355 张课堂截图",
+        "bookId": "pytorch101-course"
       }
     ],
     "links": [
@@ -1743,6 +1773,10 @@
       {
         "source": "hub",
         "target": "book-stanford-mlsys-88"
+      },
+      {
+        "source": "hub",
+        "target": "book-pytorch101-course"
       },
       {
         "source": "book-gpu",
@@ -1794,6 +1828,10 @@
     "stanford-mlsys-88": {
       "label": "Stanford MLSys",
       "color": "#ff7a59"
+    },
+    "pytorch101-course": {
+      "label": "PyTorch 101",
+      "color": "#ee4c2c"
     }
   }
 }
