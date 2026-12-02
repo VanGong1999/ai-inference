@@ -81,7 +81,7 @@ git push origin main
 ## 5. 访问
 
 ```text
-https://vanguong1999.github.io/ai-inference/
+https://vangong1999.github.io/ai-inference/
 ```
 
 | 入口 | URL |

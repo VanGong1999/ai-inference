@@ -10,12 +10,12 @@
 |---|---|---|
 | 📖 推理工程书籍（中文） | [`docs/vizuara/book.zh.html`](docs/vizuara/book.zh.html) | 中文译本（由 `_part_01`–`_part_07` 拼合）；第 0–26 章均为中文 |
 | 📖 推理工程书籍（英文） | [`docs/vizuara/book.html`](docs/vizuara/book.html) | 27 章英文原著 + 4 个 Breadcrumb |
-| 📖 高效 LLM 推理（面试口袋笔记） | [`docs/llm-notes/README.md`](docs/llm-notes/README.md) · [站点](https://vanguong1999.github.io/ai-inference/md.html?src=llm-notes/README.md) | 《Efficient LLM Inference》中文全译本（14 章 + 4 附录 + 约 70 道面试问答） |
-| 📖 推理工程（Philip Kiely） | [`docs/inference-engineering/README.md`](docs/inference-engineering/README.md) · [站点](https://vanguong1999.github.io/ai-inference/md.html?src=inference-engineering/README.md) | 《Inference Engineering》中文全译本（8 章 + 2 附录，含多模态与生产工程） |
-| 📖 Modelplane 开放指南 | [`docs/modelplane-inference-guide-zh/README.md`](docs/modelplane-inference-guide-zh/README.md) · [站点](https://vanguong1999.github.io/ai-inference/md.html?src=modelplane-inference-guide-zh/README.md) | 面向平台工程师的推理落地指南（7 章：概念 / 生产 / 工具 / 职业） |
-| 📖 小语言模型工程 2026 | [`docs/small-llms-2026-zh/README.md`](docs/small-llms-2026-zh/README.md) · [站点](https://vanguong1999.github.io/ai-inference/md.html?src=small-llms-2026-zh/README.md) | Andrej Karpathy 相关材料的中文综述（13 章，含训练、蒸馏、成本与智能体） |
-| 📖 CUDA 编程指南 13.5 | [`docs/cuda-programming-guide-zh/README.md`](docs/cuda-programming-guide-zh/README.md) · [站点](https://vanguong1999.github.io/ai-inference/md.html?src=cuda-programming-guide-zh/README.md) | NVIDIA CUDA Programming Guide Release 13.5 中文译本（6 章、57 张插图，含中英对照素材） |
-| 🧩 GPU Glossary 可视化工作台 | [`/gpu`](https://vanguong1999.github.io/ai-inference/gpu) · [`原文与覆盖清单`](docs/gpu-glossary/coverage.json) | 85 篇完整中文词条、79 个逐词条补充讲解、12 个核心实验与软件栈、知识图谱、11 组 AI Infra 扩展 |
+| 📖 高效 LLM 推理（面试口袋笔记） | [`docs/llm-notes/README.md`](docs/llm-notes/README.md) · [站点](https://vangong1999.github.io/ai-inference/md.html?src=llm-notes/README.md) | 《Efficient LLM Inference》中文全译本（14 章 + 4 附录 + 约 70 道面试问答） |
+| 📖 推理工程（Philip Kiely） | [`docs/inference-engineering/README.md`](docs/inference-engineering/README.md) · [站点](https://vangong1999.github.io/ai-inference/md.html?src=inference-engineering/README.md) | 《Inference Engineering》中文全译本（8 章 + 2 附录，含多模态与生产工程） |
+| 📖 Modelplane 开放指南 | [`docs/modelplane-inference-guide-zh/README.md`](docs/modelplane-inference-guide-zh/README.md) · [站点](https://vangong1999.github.io/ai-inference/md.html?src=modelplane-inference-guide-zh/README.md) | 面向平台工程师的推理落地指南（7 章：概念 / 生产 / 工具 / 职业） |
+| 📖 小语言模型工程 2026 | [`docs/small-llms-2026-zh/README.md`](docs/small-llms-2026-zh/README.md) · [站点](https://vangong1999.github.io/ai-inference/md.html?src=small-llms-2026-zh/README.md) | Andrej Karpathy 相关材料的中文综述（13 章，含训练、蒸馏、成本与智能体） |
+| 📖 CUDA 编程指南 13.5 | [`docs/cuda-programming-guide-zh/README.md`](docs/cuda-programming-guide-zh/README.md) · [站点](https://vangong1999.github.io/ai-inference/md.html?src=cuda-programming-guide-zh/README.md) | NVIDIA CUDA Programming Guide Release 13.5 中文译本（6 章、57 张插图，含中英对照素材） |
+| 🧩 GPU Glossary 可视化工作台 | [`/gpu`](https://vangong1999.github.io/ai-inference/gpu) · [`原文与覆盖清单`](docs/gpu-glossary/coverage.json) | 85 篇完整中文词条、79 个逐词条补充讲解、12 个核心实验与软件栈、知识图谱、11 组 AI Infra 扩展 |
 | 🎬 可视化 Walkthrough | [`docs/vizuara/visual-walkthroughs.html`](docs/vizuara/visual-walkthroughs.html) | 全部交互式可视化讲解索引（FFT、Mamba、FlashAttention 等 20+ 篇） |
 | 🗺️ 中文学习路径 | [`docs/vizuara/guides/README.md`](docs/vizuara/guides/README.md) | 学习路线总览 + 章节对照表（站点内用 [`md.html`](docs/md.html?src=vizuara/guides/README.md) 渲染） |
 | 📚 中英术语表 | [`docs/vizuara/guides/00-术语表.md`](docs/vizuara/guides/00-术语表.md) | KV Cache、PagedAttention、roofline 等关键术语 |
@@ -56,7 +56,7 @@ npm run build        # 自动重建全文索引和 coverage.json，写入 docs/
 
 ## 快速开始
 
-**在线阅读（推荐）**：直接打开 [站点门户](https://vanguong1999.github.io/ai-inference/)（部署后生效），或先阅读 [中文学习路径](https://vanguong1999.github.io/ai-inference/md.html?src=vizuara/guides/README.md)。
+**在线阅读（推荐）**：直接打开 [站点门户](https://vangong1999.github.io/ai-inference/)（部署后生效），或先阅读 [中文学习路径](https://vangong1999.github.io/ai-inference/md.html?src=vizuara/guides/README.md)。
 
 **本地预览**：
 
