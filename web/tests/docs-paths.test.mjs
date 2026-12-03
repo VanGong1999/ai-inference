@@ -23,7 +23,7 @@ test("old book links preserve fragments and Markdown source queries", () => {
   );
   assert.equal(canonicalDocsPath("gpu?topic=warp"), "gpu?topic=warp");
 });
-test("eleven separate book directories own all learning content", () => {
+test("thirteen separate book directories own all learning content", () => {
   const root = new URL("../../docs/", import.meta.url);
   for (const name of [
     "vizuara",
@@ -37,6 +37,11 @@ test("eleven separate book directories own all learning content", () => {
     "courses/stanford-mlsys-88",
     "courses/pytorch101",
     "courses/vllm-class",
+    "courses/moon-uncle/ep00",
+    "courses/moon-uncle/ep03",
+    "courses/moon-uncle/ep04",
+    "courses/moon-uncle/ep05",
+    "courses/build-reasoning-model",
   ])
     assert.ok(fs.statSync(new URL(name, root)).isDirectory());
   assert.ok(!fs.existsSync(new URL("book.zh.html", root)));
@@ -44,7 +49,7 @@ test("eleven separate book directories own all learning content", () => {
   const catalog = JSON.parse(
     fs.readFileSync(new URL("../src/data/catalog.json", import.meta.url)),
   );
-  assert.equal(catalog.books.length, 11);
+  assert.equal(catalog.books.length, 13);
   for (const book of catalog.books)
     for (const chapter of book.chapters) {
       if (chapter.kind === "route") continue;

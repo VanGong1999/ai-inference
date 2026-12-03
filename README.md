@@ -27,6 +27,8 @@
 | 🎬 Stanford MLSys #88 AI 硬件 | [`docs/courses/stanford-mlsys-88/`](docs/courses/stanford-mlsys-88/) · [YouTube](https://www.youtube.com/live/PlraH57ey4k) | H100、Roofline、芯片设计与制造的完整中文笔记 |
 | 🎬 PyTorch 101 速成课 | [`docs/courses/pytorch101/`](docs/courses/pytorch101/) · [YouTube](https://www.youtube.com/watch?v=LyJtbe__2i0) | 27 小时 23 分钟完整中文笔记、8 个章节与 355 张课堂截图 |
 | 🎬 vLLM 小课堂学习笔记合集 | [`docs/courses/vllm-class/`](docs/courses/vllm-class/) · [Bilibili](https://space.bilibili.com/189708420) | 27 期 vLLM 学习笔记、29 个章节与 591 张课堂截图 |
+| 🎬 月亮大叔 vLLM 学习笔记 | [`docs/courses/moon-uncle/`](docs/courses/moon-uncle/) · [YouTube](https://www.youtube.com/@uncle_moon_x) | 4 期 vLLM 部署、PD 分离、源码与 Prefix Caching 笔记 |
+| 🎬 Build A Reasoning Model | [`docs/courses/build-reasoning-model/`](docs/courses/build-reasoning-model/) · [YouTube 播放列表](https://www.youtube.com/playlist?list=PLfrHAQCRxtUs) | 8 集推理模型、RLVR、GRPO 与蒸馏学习笔记 |
 
 ## GPU Glossary 交互式学习
 
@@ -100,6 +102,8 @@ ai-inference/
 │   ├── courses/stanford-mlsys-88/ # YouTube：Stanford MLSys #88 AI 硬件
 │   ├── courses/pytorch101/      # YouTube：PyTorch 101 完整学习笔记与截图
 │   ├── courses/vllm-class/      # Bilibili：vLLM 小课堂学习笔记与截图
+│   ├── courses/moon-uncle/      # YouTube：月亮大叔 vLLM 学习笔记
+│   ├── courses/build-reasoning-model/ # YouTube：从零构建推理模型
 │   ├── portal-assets/           # 十本资料共用的自动构建资源
 │   └── index.html / 404.html / md.html # 站点与 Markdown 阅读器
 └── lectures/                    # 原始讲座资料

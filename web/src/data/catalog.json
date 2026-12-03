@@ -717,6 +717,46 @@
       ]
     },
     {
+      "id": "moon-uncle-notes",
+      "title": "月亮大叔 vLLM 学习笔记合集",
+      "short": "月亮大叔",
+      "author": "月球大叔 · Yihua Cheng · Kaz",
+      "focus": "vLLM · 部署 · PD 分离 · Prefix Caching",
+      "summary": "4 期月亮大叔 vLLM 精剪版学习笔记，保留每期独立正文与全部 83 张课堂截图。",
+      "color": "#e07a5f",
+      "tag": "COURSE / MOON UNCLE",
+      "format": "md",
+      "rootHref": "md.html?src=courses%2Fmoon-uncle%2Fep00%2Fnotes.md",
+      "chapters": [
+        { "id": "moon-ep00", "no": "00", "title": "vLLM 大模型部署、工业界岗位与开源", "summary": "从单机部署到生产系统与开源贡献", "href": "md.html?src=courses%2Fmoon-uncle%2Fep00%2Fnotes.md", "kind": "md" },
+        { "id": "moon-ep03", "no": "03", "title": "从 vLLM 看 PD 分离", "summary": "Prefill、Decode、KV 传输与调度", "href": "md.html?src=courses%2Fmoon-uncle%2Fep03%2Fnotes.md", "kind": "md" },
+        { "id": "moon-ep04", "no": "04", "title": "vLLM 从源码到部署与 Speculative Decoding", "summary": "源码走读、部署与投机解码", "href": "md.html?src=courses%2Fmoon-uncle%2Fep04%2Fnotes.md", "kind": "md" },
+        { "id": "moon-ep05", "no": "05", "title": "Prefix Caching 和开源答疑", "summary": "KV Cache、前缀匹配与 vLLM 源码", "href": "md.html?src=courses%2Fmoon-uncle%2Fep05%2Fnotes.md", "kind": "md" }
+      ]
+    },
+    {
+      "id": "build-reasoning-model",
+      "title": "Build A Reasoning Model (From Scratch)",
+      "short": "Reasoning Model",
+      "author": "Sebastian Raschka",
+      "focus": "LLM · Verifier · RLVR · GRPO · Distillation",
+      "summary": "8 集完整中文学习笔记，循序实现推理模型：从生成与 KV Cache、验证器、推理期缩放，到 GRPO、RLVR 与蒸馏，保留 139 张课堂截图。",
+      "color": "#3a86ff",
+      "tag": "COURSE / REASONING MODEL",
+      "format": "md",
+      "rootHref": "md.html?src=courses%2Fbuild-reasoning-model%2Fnotes.md",
+      "chapters": [
+        { "id": "reasoning-01", "no": "1", "title": "Motivation & Code Setup", "summary": "动机、环境与代码准备", "href": "md.html?src=courses%2Fbuild-reasoning-model%2Fnotes_parts%2F01_motivation_setup.md", "kind": "md" },
+        { "id": "reasoning-02", "no": "2", "title": "Loading a Base Model, Text Generation, and KV Caching", "summary": "加载基座模型、生成与 KV Cache", "href": "md.html?src=courses%2Fbuild-reasoning-model%2Fnotes_parts%2F02_loading_generation_kvcache.md", "kind": "md" },
+        { "id": "reasoning-03", "no": "3", "title": "The Verifier for Evaluation and RL with Verifiable Rewards", "summary": "验证器、评估与 RLVR", "href": "md.html?src=courses%2Fbuild-reasoning-model%2Fnotes_parts%2F03_verifier_evaluation_rlvr.md", "kind": "md" },
+        { "id": "reasoning-04", "no": "4", "title": "Inference Scaling 1", "summary": "温度、Top-p 与 Self-Consistency", "href": "md.html?src=courses%2Fbuild-reasoning-model%2Fnotes_parts%2F04_temperature_topp_self_consistency.md", "kind": "md" },
+        { "id": "reasoning-05", "no": "5", "title": "Inference Scaling 2", "summary": "Logprob 打分与 Self-Refinement", "href": "md.html?src=courses%2Fbuild-reasoning-model%2Fnotes_parts%2F05_logprob_self_refinement.md", "kind": "md" },
+        { "id": "reasoning-06", "no": "6", "title": "Reinforcement Learning 1", "summary": "实现 GRPO 与 RLVR", "href": "md.html?src=courses%2Fbuild-reasoning-model%2Fnotes_parts%2F06_grpo_rlvr.md", "kind": "md" },
+        { "id": "reasoning-07", "no": "7", "title": "Reinforcement Learning 2", "summary": "训练跟踪、KL 项与稳定性", "href": "md.html?src=courses%2Fbuild-reasoning-model%2Fnotes_parts%2F07_rl_tracking_kl.md", "kind": "md" },
+        { "id": "reasoning-08", "no": "8", "title": "Distillation", "summary": "用教师轨迹蒸馏推理能力", "href": "md.html?src=courses%2Fbuild-reasoning-model%2Fnotes_parts%2F08_distillation.md", "kind": "md" }
+      ]
+    },
+    {
       "id": "gpu-glossary",
       "title": "GPU Glossary 中文图解",
       "short": "GPU 架构与性能",
@@ -1681,7 +1721,7 @@
         "label": "知识库",
         "category": "hub",
         "val": 30,
-        "desc": "十一本独立书舱 + 可视化实验室"
+        "desc": "十三本独立书舱 + 可视化实验室"
       },
       {
         "id": "book-vizuara",
@@ -1778,6 +1818,22 @@
         "val": 20,
         "desc": "27 期课程 · 591 张课堂截图",
         "bookId": "vllm-class-notes"
+      },
+      {
+        "id": "book-moon-uncle-notes",
+        "label": "月亮大叔",
+        "category": "moon-uncle-notes",
+        "val": 17,
+        "desc": "4 期 vLLM 课程 · 83 张课堂截图",
+        "bookId": "moon-uncle-notes"
+      },
+      {
+        "id": "book-build-reasoning-model",
+        "label": "Reasoning Model",
+        "category": "build-reasoning-model",
+        "val": 18,
+        "desc": "8 集推理模型课程 · 139 张课堂截图",
+        "bookId": "build-reasoning-model"
       }
     ],
     "links": [
@@ -1832,6 +1888,14 @@
       {
         "source": "hub",
         "target": "book-vllm-class-notes"
+      },
+      {
+        "source": "hub",
+        "target": "book-moon-uncle-notes"
+      },
+      {
+        "source": "hub",
+        "target": "book-build-reasoning-model"
       },
       {
         "source": "book-gpu",
@@ -1891,6 +1955,14 @@
     "vllm-class-notes": {
       "label": "vLLM 小课堂",
       "color": "#6e56cf"
+    },
+    "moon-uncle-notes": {
+      "label": "月亮大叔",
+      "color": "#e07a5f"
+    },
+    "build-reasoning-model": {
+      "label": "Reasoning Model",
+      "color": "#3a86ff"
     }
   }
 }
