@@ -29,6 +29,7 @@
 | 🎬 vLLM 小课堂学习笔记合集 | [`docs/courses/vllm-class/`](docs/courses/vllm-class/) · [Bilibili](https://space.bilibili.com/189708420) | 27 期 vLLM 学习笔记、29 个章节与 591 张课堂截图 |
 | 🎬 月亮大叔 vLLM 学习笔记 | [`docs/courses/moon-uncle/`](docs/courses/moon-uncle/) · [YouTube](https://www.youtube.com/@uncle_moon_x) | 4 期 vLLM 部署、PD 分离、源码与 Prefix Caching 笔记 |
 | 🎬 Build A Reasoning Model | [`docs/courses/build-reasoning-model/`](docs/courses/build-reasoning-model/) · [YouTube 播放列表](https://www.youtube.com/playlist?list=PLfrHAQCRxtUs) | 8 集推理模型、RLVR、GRPO 与蒸馏学习笔记 |
+| 🎬 Stanford CS336 | [`docs/courses/cs336/`](docs/courses/cs336/) · [YouTube 播放列表](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) | 18 讲从零构建语言模型的完整中文学习笔记与 514 张课堂截图 |
 
 ## GPU Glossary 交互式学习
 
@@ -104,6 +105,7 @@ ai-inference/
 │   ├── courses/vllm-class/      # Bilibili：vLLM 小课堂学习笔记与截图
 │   ├── courses/moon-uncle/      # YouTube：月亮大叔 vLLM 学习笔记
 │   ├── courses/build-reasoning-model/ # YouTube：从零构建推理模型
+│   ├── courses/cs336/           # YouTube：Stanford CS336 完整笔记与截图
 │   ├── portal-assets/           # 十本资料共用的自动构建资源
 │   └── index.html / 404.html / md.html # 站点与 Markdown 阅读器
 └── lectures/                    # 原始讲座资料

@@ -15,6 +15,7 @@ const palettes: Record<string, [string, string, string]> = {
   "vllm-class-notes": ["#6e56cf", "#f0edff", "#4a3b9a"],
   "moon-uncle-notes": ["#e07a5f", "#fff0eb", "#a84e38"],
   "build-reasoning-model": ["#3a86ff", "#eaf2ff", "#2457a6"],
+  "cs336-course": ["#2f80ed", "#edf4ff", "#1f57a8"],
   "gpu-glossary": ["#476b61", "#e6eee9", "#274e43"],
 };
 export const bookAccent = (id: string) => (palettes[id] ?? palettes.vizuara)[0];

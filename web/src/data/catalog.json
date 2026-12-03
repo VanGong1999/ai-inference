@@ -757,6 +757,38 @@
       ]
     },
     {
+      "id": "cs336-course",
+      "title": "Stanford CS336: Language Modeling from Scratch",
+      "short": "Stanford CS336",
+      "author": "Stanford Online · Percy Liang · Tatsunori Hashimoto",
+      "focus": "Transformer · Systems · Scaling Laws · RLHF",
+      "summary": "Stanford CS336 Spring 2026 18 讲完整中文学习笔记，保留五个分卷与 514 张课堂截图，覆盖从分词、架构、GPU/TPU、并行到数据、RLVR、对齐和多模态。",
+      "color": "#2f80ed",
+      "tag": "COURSE / CS336",
+      "format": "md",
+      "rootHref": "md.html?src=courses%2Fcs336%2Fnotes.md",
+      "chapters": [
+        { "id": "cs336-01", "no": "1", "title": "Overview, Tokenization", "summary": "课程总览与分词", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F01_overview_tokenization.md", "kind": "md" },
+        { "id": "cs336-02", "no": "2", "title": "PyTorch (einops)", "summary": "PyTorch 与 einops", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F02_pytorch_einops.md", "kind": "md" },
+        { "id": "cs336-03", "no": "3", "title": "Architectures", "summary": "语言模型架构", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F03_architectures.md", "kind": "md" },
+        { "id": "cs336-04", "no": "4", "title": "Attention Alternatives", "summary": "注意力机制的替代方案", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F04_attention_alternatives.md", "kind": "md" },
+        { "id": "cs336-05", "no": "5", "title": "GPUs, TPUs", "summary": "GPU 与 TPU", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F05_gpus_tpus.md", "kind": "md" },
+        { "id": "cs336-06", "no": "6", "title": "Kernels, Triton, XLA", "summary": "Kernel、Triton 与 XLA", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F06_kernels_triton_xla.md", "kind": "md" },
+        { "id": "cs336-07", "no": "7", "title": "Parallelism", "summary": "并行训练基础", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F07_parallelism.md", "kind": "md" },
+        { "id": "cs336-08", "no": "8", "title": "Parallelism", "summary": "并行训练进阶", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F08_parallelism.md", "kind": "md" },
+        { "id": "cs336-09", "no": "9", "title": "Scaling Laws", "summary": "规模定律基础", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F09_scaling_laws.md", "kind": "md" },
+        { "id": "cs336-10", "no": "10", "title": "Inference", "summary": "模型推理", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F10_inference.md", "kind": "md" },
+        { "id": "cs336-11", "no": "11", "title": "Scaling Laws", "summary": "规模定律实践", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F11_scaling_laws.md", "kind": "md" },
+        { "id": "cs336-12", "no": "12", "title": "Evaluation", "summary": "模型评估", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F12_evaluation.md", "kind": "md" },
+        { "id": "cs336-13", "no": "13", "title": "Data (Sources, Datasets)", "summary": "数据来源与数据集", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F13_data_sources_datasets.md", "kind": "md" },
+        { "id": "cs336-14", "no": "14", "title": "Data", "summary": "数据工程", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F14_data.md", "kind": "md" },
+        { "id": "cs336-15", "no": "15", "title": "Mid/Post-Training", "summary": "中训练与后训练", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F15_mid_post_training.md", "kind": "md" },
+        { "id": "cs336-16", "no": "16", "title": "Post-Training — RLVR", "summary": "后训练与 RLVR", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F16_post_training_rlvr.md", "kind": "md" },
+        { "id": "cs336-17", "no": "17", "title": "Alignment — Multimodality", "summary": "对齐与多模态", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F17_alignment_multimodality.md", "kind": "md" },
+        { "id": "cs336-18", "no": "18", "title": "Guest Lecture: Dan Fu", "summary": "Dan Fu 嘉宾讲座", "href": "md.html?src=courses%2Fcs336%2Fnotes_parts%2F18_guest_dan_fu.md", "kind": "md" }
+      ]
+    },
+    {
       "id": "gpu-glossary",
       "title": "GPU Glossary 中文图解",
       "short": "GPU 架构与性能",
@@ -1721,7 +1753,7 @@
         "label": "知识库",
         "category": "hub",
         "val": 30,
-        "desc": "十三本独立书舱 + 可视化实验室"
+        "desc": "十四本独立书舱 + 可视化实验室"
       },
       {
         "id": "book-vizuara",
@@ -1834,6 +1866,14 @@
         "val": 18,
         "desc": "8 集推理模型课程 · 139 张课堂截图",
         "bookId": "build-reasoning-model"
+      },
+      {
+        "id": "book-cs336-course",
+        "label": "Stanford CS336",
+        "category": "cs336-course",
+        "val": 20,
+        "desc": "18 讲语言模型从零构建 · 514 张课堂截图",
+        "bookId": "cs336-course"
       }
     ],
     "links": [
@@ -1896,6 +1936,10 @@
       {
         "source": "hub",
         "target": "book-build-reasoning-model"
+      },
+      {
+        "source": "hub",
+        "target": "book-cs336-course"
       },
       {
         "source": "book-gpu",
@@ -1963,6 +2007,10 @@
     "build-reasoning-model": {
       "label": "Reasoning Model",
       "color": "#3a86ff"
+    },
+    "cs336-course": {
+      "label": "Stanford CS336",
+      "color": "#2f80ed"
     }
   }
 }
