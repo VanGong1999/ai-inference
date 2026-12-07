@@ -777,6 +777,42 @@
       ]
     },
     {
+      "id": "vllm-office-hours",
+      "title": "vLLM Office Hours",
+      "short": "vLLM 社区 Office Hours",
+      "author": "vLLM 社区 · Neural Magic · Anyscale",
+      "focus": "vLLM · 量化 · FP8 · 推理工程",
+      "summary": "vLLM Office Hours 系列中文学习笔记，收录社区更新、多模态、硬件、量化、FP8、Prefix Caching 与现场问答；后续可持续追加更多场次。",
+      "color": "#14b8a6",
+      "tag": "COURSE / VLLM OFFICE HOURS",
+      "format": "md",
+      "rootHref": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-06-05-Neural-Magic-notes%2Fnotes.md",
+      "chapters": [
+        { "id": "vllm-office-hours-2024-06-05", "no": "2024-06-05", "title": "vLLM and Neural Magic Office Hours", "summary": "vLLM v0.4.3、Prefix Caching 与社区贡献", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-06-05-Neural-Magic-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-2024-06-20", "no": "2024-06-20", "title": "vLLM Office Hours：v0.5.0 与 FP8", "summary": "vLLM 一周年、FP8 与社区问答", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-06-20-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-2024-07-09", "no": "2024-07-09", "title": "FP8 Quantization Deep Dive", "summary": "FP8 动机、格式、实现与性能", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-07-09-FP8-Quantization-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-2024-07-25", "no": "2024-07-25", "title": "Model Quantization for Efficient vLLM Inference", "summary": "模型量化方法、选型与 benchmark", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-07-25-Model-Quantization-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-2024-08-08", "no": "2024-08-08", "title": "Multimodal Models in vLLM with Roblox", "summary": "多模态模型、动态 embedding 与 vLLM API", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-08-08-Multimodal-Roblox-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-2024-08-21", "no": "2024-08-21", "title": "vLLM on AMD GPUs and Google TPUs", "summary": "AMD ROCm、MI300X、Google TPU 与硬件抽象", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-08-21-AMD-TPU-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-2024-09-05", "no": "2024-09-05", "title": "Using NVIDIA CUTLASS for High-Performance Inference", "summary": "CUTLASS、W8A8、Roofline 与高性能推理", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-09-05-CUTLASS-notes%2Fnotes.md", "kind": "md" }
+      ]
+    },
+    {
+      "id": "post-training-research-directions",
+      "title": "Most Impactful Post-Training Research Directions",
+      "short": "后训练研究方向",
+      "author": "Nathan Lambert · Trillium Labs",
+      "focus": "Post-Training · RL · Reasoning · Multi-Agent",
+      "summary": "Nathan Lambert 关于后训练研究方向的专题讲座笔记，覆盖后训练演进、开放问题、推理效率、多智能体与研究自动化。",
+      "color": "#f97316",
+      "tag": "TALK / POST-TRAINING",
+      "format": "md",
+      "rootHref": "md.html?src=courses%2Fpost-training%2Fmost-impactful-research-directions%2Fnotes.md",
+      "chapters": [
+        { "id": "post-training-research-directions-01", "no": "1", "title": "Today's Most Impactful Post-Training Research Directions", "summary": "后训练历史、开放问题与研究前沿", "href": "md.html?src=courses%2Fpost-training%2Fmost-impactful-research-directions%2Fnotes.md", "kind": "md" }
+      ]
+    },
+    {
       "id": "moon-uncle-notes",
       "title": "月亮大叔 vLLM 学习笔记合集",
       "short": "月亮大叔",

@@ -23,7 +23,7 @@ test("old book links preserve fragments and Markdown source queries", () => {
   );
   assert.equal(canonicalDocsPath("gpu?topic=warp"), "gpu?topic=warp");
 });
-test("seventeen separate book directories own all learning content", () => {
+test("nineteen separate book directories own all learning content", () => {
   const root = new URL("../../docs/", import.meta.url);
   for (const name of [
     "vizuara",
@@ -38,6 +38,8 @@ test("seventeen separate book directories own all learning content", () => {
     "courses/hung-yi-lee/speed-up-llm-generation/01-flash-attention",
     "courses/hung-yi-lee/speed-up-llm-generation/02-kv-cache",
     "courses/hung-yi-lee/generative-ai-ml-2025",
+    "courses/vllm-office-hours",
+    "courses/post-training/most-impactful-research-directions",
     "courses/stanford-mlsys-88",
     "courses/pytorch101",
     "courses/vllm-class",
@@ -55,7 +57,7 @@ test("seventeen separate book directories own all learning content", () => {
   const catalog = JSON.parse(
     fs.readFileSync(new URL("../src/data/catalog.json", import.meta.url)),
   );
-  assert.equal(catalog.books.length, 17);
+  assert.equal(catalog.books.length, 19);
   for (const book of catalog.books)
     for (const chapter of book.chapters) {
       if (chapter.kind === "route") continue;
@@ -95,4 +97,14 @@ test('standalone Markdown reader registers KaTeX for inline and block math', () 
   assert.match(reader, /name: 'mathBlock'/);
   assert.match(reader, /name: 'mathInline'/);
   assert.match(reader, /katex\.renderToString/);
+});
+
+test('vLLM Office Hours catalog includes all seven imported sessions', () => {
+  const catalog = JSON.parse(
+    fs.readFileSync(new URL("../src/data/catalog.json", import.meta.url)),
+  );
+  const officeHours = catalog.books.find((book) => book.id === "vllm-office-hours");
+  assert.ok(officeHours);
+  assert.equal(officeHours.chapters.length, 7);
+  assert.ok(officeHours.chapters.every((chapter) => chapter.href.includes("courses%2Fvllm-office-hours%2F")));
 });
