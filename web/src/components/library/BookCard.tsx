@@ -10,6 +10,7 @@ const palettes: Record<string, [string, string, string]> = {
   "small-llms-2026-zh": ["#94705f", "#f2e9e3", "#684d42"],
   "cuda-programming-guide-zh": ["#6d8552", "#ecf0e4", "#4b6137"],
   "cuda-programming-course": ["#2a6f97", "#e3f2fb", "#15516f"],
+  "mxmaca-training": ["#2a9d8f", "#e5f5f2", "#17665c"],
   "stanford-mlsys-88": ["#a85f49", "#faece7", "#783d2e"],
   "pytorch101-course": ["#ee4c2c", "#fff0ec", "#a52e1e"],
   "vllm-class-notes": ["#6e56cf", "#f0edff", "#4a3b9a"],

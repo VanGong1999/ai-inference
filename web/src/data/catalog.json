@@ -652,6 +652,25 @@
       ]
     },
     {
+      "id": "mxmaca-training",
+      "title": "沐曦 GPU 编程与性能优化",
+      "short": "沐曦 GPU 课程",
+      "author": "沐曦 · 启悟微课程",
+      "focus": "MXMACA · GPU 编程 · 性能优化",
+      "summary": "5 讲 MXMACA GPU 编程、Kernel 优化与 GPU 系统调优的中文课堂笔记，含 235 张课堂截图。",
+      "color": "#2a9d8f",
+      "tag": "COURSE / MXMACA",
+      "format": "md",
+      "rootHref": "md.html?src=courses%2Fmxmaca-training%2Fnotes.md",
+      "chapters": [
+        { "id": "mxmaca-01", "no": "1", "title": "GPU 编程入门", "summary": "MXMACA 编程模型、线程与第一个 Kernel", "href": "md.html?src=courses%2Fmxmaca-training%2Fnotes_parts%2F01_gpu_programming_intro.md", "kind": "md" },
+        { "id": "mxmaca-02", "no": "2", "title": "GPU 编程进阶", "summary": "线程块、内存模型与常用编程接口", "href": "md.html?src=courses%2Fmxmaca-training%2Fnotes_parts%2F02_gpu_programming_advanced.md", "kind": "md" },
+        { "id": "mxmaca-03", "no": "3", "title": "GPU 性能优化（上）", "summary": "执行模型、Roofline 与 Kernel 优化方法", "href": "md.html?src=courses%2Fmxmaca-training%2Fnotes_parts%2F03_gpu_performance_optimization_part1.md", "kind": "md" },
+        { "id": "mxmaca-04", "no": "4", "title": "GPU 性能优化（下）", "summary": "访存合并、共享内存、规约与占用率", "href": "md.html?src=courses%2Fmxmaca-training%2Fnotes_parts%2F04_gpu_performance_optimization_part2.md", "kind": "md" },
+        { "id": "mxmaca-05", "no": "5", "title": "GPU 系统调优", "summary": "PyTorch、算子性能与系统级调优策略", "href": "md.html?src=courses%2Fmxmaca-training%2Fnotes_parts%2F05_gpu_system_tuning.md", "kind": "md" }
+      ]
+    },
+    {
       "id": "pytorch101-course",
       "title": "PyTorch 101 速成课（2026）学习笔记",
       "short": "PyTorch 101 课程",
@@ -1987,6 +2006,10 @@
     "cuda-programming-course": {
       "label": "CUDA Course",
       "color": "#00a8e8"
+    },
+    "mxmaca-training": {
+      "label": "沐曦 GPU 课程",
+      "color": "#2a9d8f"
     },
     "stanford-mlsys-88": {
       "label": "Stanford MLSys",
