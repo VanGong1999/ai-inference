@@ -43,6 +43,7 @@
 | [CUDA 编程课程](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fcuda-programming%2FREADME.md) | 从 CUDA 基础到 Kernel、内存、并行与性能分析的完整课程笔记 |
 | [沐曦 GPU 编程与性能优化](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fmxmaca-training%2Fnotes.md) | 5 讲 MXMACA GPU 编程、Kernel 优化与系统调优，含 235 张课堂截图 |
 | [李宏毅：加快语言模型生成速度](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fhung-yi-lee%2Fspeed-up-llm-generation%2F01-flash-attention%2Fnotes.md) | Flash Attention 与 KV Cache 两讲，覆盖推理加速、注意力变体、长上下文与 Prompt Caching，含 101 张课堂截图 |
+| [李宏毅：生成式人工智能与机器学习导论（2025）](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fhung-yi-lee%2Fgenerative-ai-ml-2025%2FGenAI-ML-2025-Lecture-00-Intro-notes%2Fnotes.md) | 11 讲生成式 AI、机器学习、LLM、多模态与语音课程笔记 |
 | [Build A Reasoning Model](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fbuild-reasoning-model%2Fnotes.md) | 从生成、KV Cache、Verifier 到 GRPO、RLVR 与蒸馏的 8 集课程 |
 | [Vizuara Inference Engineering](https://vangong1999.github.io/ai-inference/vizuara/book.zh.html) | 从 Roofline、注意力变体、FlashAttention、PagedAttention，一路到 vLLM 与生产推理系统 |
 
@@ -101,6 +102,7 @@
 | CUDA 编程课程 | [`docs/courses/cuda-programming/`](docs/courses/cuda-programming/) | [YouTube](https://www.youtube.com/watch?v=86FAWCzIe_4) · 11 小时 55 分钟 |
 | 沐曦 GPU 编程与性能优化 | [`docs/courses/mxmaca-training/`](docs/courses/mxmaca-training/) | [启悟微课程](https://course.qiwoo.edu.cn/ui/course/bdf0b948-9f43-4e6c-b4c7-c4314edbae0b) · 5 讲 · 235 张课堂截图 |
 | 李宏毅：加快语言模型生成速度 | [`docs/courses/hung-yi-lee/`](docs/courses/hung-yi-lee/) | [NTU ML 2026 Spring](https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php) · Flash Attention / KV Cache · 101 张课堂截图 |
+| 李宏毅：生成式人工智能与机器学习导论（2025） | [`docs/courses/hung-yi-lee/generative-ai-ml-2025/`](docs/courses/hung-yi-lee/generative-ai-ml-2025/) | [NTU GenAI-ML 2025 Fall](https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php) · 11 讲中文笔记 |
 | Stanford MLSys #88 | [`docs/courses/stanford-mlsys-88/`](docs/courses/stanford-mlsys-88/) | [YouTube](https://www.youtube.com/live/PlraH57ey4k) · H100、Roofline、芯片设计与制造 |
 | PyTorch 101 | [`docs/courses/pytorch101/`](docs/courses/pytorch101/) | [YouTube](https://www.youtube.com/watch?v=LyJtbe__2i0) · 27 小时 23 分钟 · 355 张课堂截图 |
 | vLLM 小课堂 | [`docs/courses/vllm-class/`](docs/courses/vllm-class/) | [Bilibili](https://space.bilibili.com/189708420) · 27 期 · 591 张课堂截图 |

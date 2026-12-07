@@ -687,6 +687,31 @@
       ]
     },
     {
+      "id": "hung-yi-lee-genai-ml-2025",
+      "title": "李宏毅：生成式人工智能与机器学习导论（2025）",
+      "short": "李宏毅生成式 AI 课程",
+      "author": "Hung-yi Lee · NTU GenAI-ML",
+      "focus": "生成式 AI · 机器学习 · LLM · 多模态",
+      "summary": "李宏毅 2025 秋季生成式人工智能与机器学习导论的 11 讲中文笔记，覆盖生成式 AI 原理、Context Engineering、LLM 训练、终身学习、图像与语音生成。",
+      "color": "#ec4899",
+      "tag": "COURSE / HUNG-YI LEE",
+      "format": "md",
+      "rootHref": "md.html?src=courses%2Fhung-yi-lee%2Fgenerative-ai-ml-2025%2FGenAI-ML-2025-Lecture-00-Intro-notes%2Fnotes.md",
+      "chapters": [
+        { "id": "hung-yi-lee-genai-00", "no": "0", "title": "课程简介", "summary": "课程目标、安排与学习方式", "href": "md.html?src=courses%2Fhung-yi-lee%2Fgenerative-ai-ml-2025%2FGenAI-ML-2025-Lecture-00-Intro-notes%2Fnotes.md", "kind": "md" },
+        { "id": "hung-yi-lee-genai-01", "no": "1", "title": "生成式人工智能原理", "summary": "生成模型、文字接龙与基本原理", "href": "md.html?src=courses%2Fhung-yi-lee%2Fgenerative-ai-ml-2025%2FGenAI-ML-2025-Lecture-01-Generative-AI-Principles-notes%2Fnotes.md", "kind": "md" },
+        { "id": "hung-yi-lee-genai-02", "no": "2", "title": "Context Engineering", "summary": "AI Agent 背后的上下文工程", "href": "md.html?src=courses%2Fhung-yi-lee%2Fgenerative-ai-ml-2025%2FGenAI-ML-2025-Lecture-02-Context-Engineering-notes%2Fnotes.md", "kind": "md" },
+        { "id": "hung-yi-lee-genai-03", "no": "3", "title": "解剖大型语言模型", "summary": "Transformer、Attention 与 LLM 内部结构", "href": "md.html?src=courses%2Fhung-yi-lee%2Fgenerative-ai-ml-2025%2FGenAI-ML-2025-Lecture-03-Anatomy-of-LLM-notes%2Fnotes.md", "kind": "md" },
+        { "id": "hung-yi-lee-genai-04", "no": "4", "title": "生成式 AI 评估陷阱", "summary": "评估生成式人工智能能力时的常见问题", "href": "md.html?src=courses%2Fhung-yi-lee%2Fgenerative-ai-ml-2025%2FGenAI-ML-2025-Lecture-04-Evaluation-Pitfalls-notes%2Fnotes.md", "kind": "md" },
+        { "id": "hung-yi-lee-genai-05", "no": "5", "title": "机器学习与深度学习基础", "summary": "从数据到函数的机器学习基本原理", "href": "md.html?src=courses%2Fhung-yi-lee%2Fgenerative-ai-ml-2025%2FGenAI-ML-2025-Lecture-05-ML-DL-Fundamentals-notes%2Fnotes.md", "kind": "md" },
+        { "id": "hung-yi-lee-genai-06", "no": "6", "title": "训练神经网络的诀窍", "summary": "Optimization、Generalization 与训练技巧", "href": "md.html?src=courses%2Fhung-yi-lee%2Fgenerative-ai-ml-2025%2FGenAI-ML-2025-Lecture-06-Training-Neural-Nets-Tips-notes%2Fnotes.md", "kind": "md" },
+        { "id": "hung-yi-lee-genai-07", "no": "7", "title": "大型语言模型的学习历程", "summary": "Pre-training、SFT 与 RLHF", "href": "md.html?src=courses%2Fhung-yi-lee%2Fgenerative-ai-ml-2025%2FGenAI-ML-2025-Lecture-07-LLM-Learning-Process-notes%2Fnotes.md", "kind": "md" },
+        { "id": "hung-yi-lee-genai-08", "no": "8", "title": "通用模型的终身学习", "summary": "Fine-tuning、Model Editing、Model Merging 与 TTT", "href": "md.html?src=courses%2Fhung-yi-lee%2Fgenerative-ai-ml-2025%2FGenAI-ML-2025-Lecture-08-Lifelong-Learning-notes%2Fnotes.md", "kind": "md" },
+        { "id": "hung-yi-lee-genai-09", "no": "9", "title": "影像和声音上的生成策略", "summary": "Diffusion、Flow Matching 与 Autoregressive", "href": "md.html?src=courses%2Fhung-yi-lee%2Fgenerative-ai-ml-2025%2FGenAI-ML-2025-Lecture-09-Diffusion-and-Autoregressive-notes%2Fnotes.md", "kind": "md" },
+        { "id": "hung-yi-lee-genai-10", "no": "10", "title": "语音语言模型发展史", "summary": "Speech LM 的演进与 2025 技术", "href": "md.html?src=courses%2Fhung-yi-lee%2Fgenerative-ai-ml-2025%2FGenAI-ML-2025-Lecture-10-Speech-LM-History-notes%2Fnotes.md", "kind": "md" }
+      ]
+    },
+    {
       "id": "pytorch101-course",
       "title": "PyTorch 101 速成课（2026）学习笔记",
       "short": "PyTorch 101 课程",
