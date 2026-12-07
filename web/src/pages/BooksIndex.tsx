@@ -12,7 +12,9 @@ export function BooksIndex() {
           (format === "all" ||
             (format === "interactive"
               ? b.format === "interactive"
-              : b.format !== "interactive")) &&
+              : format === "hung-yi-lee"
+                ? b.id.startsWith("hung-yi-lee-")
+                : b.format !== "interactive")) &&
           `${b.title} ${b.author} ${b.focus} ${b.summary}`
             .toLocaleLowerCase()
             .includes(query.trim().toLocaleLowerCase()),
@@ -34,6 +36,7 @@ export function BooksIndex() {
           {[
             ["all", "全部资料"],
             ["books", "书籍与指南"],
+            ["hung-yi-lee", "李宏毅课程"],
             ["interactive", "交互图解"],
           ].map(([id, title]) => (
             <button
