@@ -23,7 +23,7 @@ test("old book links preserve fragments and Markdown source queries", () => {
   );
   assert.equal(canonicalDocsPath("gpu?topic=warp"), "gpu?topic=warp");
 });
-test("fifteen separate book directories own all learning content", () => {
+test("sixteen separate book directories own all learning content", () => {
   const root = new URL("../../docs/", import.meta.url);
   for (const name of [
     "vizuara",
@@ -35,6 +35,8 @@ test("fifteen separate book directories own all learning content", () => {
     "cuda-programming-guide-zh",
     "courses/cuda-programming",
     "courses/mxmaca-training",
+    "courses/hung-yi-lee/speed-up-llm-generation/01-flash-attention",
+    "courses/hung-yi-lee/speed-up-llm-generation/02-kv-cache",
     "courses/stanford-mlsys-88",
     "courses/pytorch101",
     "courses/vllm-class",
@@ -52,7 +54,7 @@ test("fifteen separate book directories own all learning content", () => {
   const catalog = JSON.parse(
     fs.readFileSync(new URL("../src/data/catalog.json", import.meta.url)),
   );
-  assert.equal(catalog.books.length, 15);
+  assert.equal(catalog.books.length, 16);
   for (const book of catalog.books)
     for (const chapter of book.chapters) {
       if (chapter.kind === "route") continue;
@@ -71,3 +73,25 @@ test('legacy source paths accept slash and dot prefixes before directory mapping
  assert.equal(canonicalDocsPath('/guides/README.md'),'vizuara/guides/README.md');
  assert.equal(canonicalDocsPath('./guides/README.md'),'vizuara/guides/README.md');
 })
+
+test('Hung-yi Lee notes are simplified Chinese and retain TeX delimiters', () => {
+  const files = [
+    new URL('../../docs/courses/hung-yi-lee/speed-up-llm-generation/01-flash-attention/notes.md', import.meta.url),
+    new URL('../../docs/courses/hung-yi-lee/speed-up-llm-generation/02-kv-cache/notes.md', import.meta.url),
+  ];
+  for (const file of files) {
+    const markdown = fs.readFileSync(file, 'utf8');
+    assert.doesNotMatch(markdown, /講|課堂|這些|為例|顯示|範圍|與/);
+    assert.match(markdown, /\\\(/);
+    assert.match(markdown, /\\\[/);
+  }
+});
+
+test('standalone Markdown reader registers KaTeX for inline and block math', () => {
+  const reader = fs.readFileSync(new URL('../../docs/md.html', import.meta.url), 'utf8');
+  assert.match(reader, /katex@0\.16\.9\/dist\/katex\.min\.css/);
+  assert.match(reader, /katex@0\.16\.9\/dist\/katex\.min\.js/);
+  assert.match(reader, /name: 'mathBlock'/);
+  assert.match(reader, /name: 'mathInline'/);
+  assert.match(reader, /katex\.renderToString/);
+});

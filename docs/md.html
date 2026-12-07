@@ -349,6 +349,11 @@ body {
 }
 </style>
 <link rel="stylesheet" href="reading.css" data-library-reading="true">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<style>
+#content .math-block { margin: 1.35em 0; overflow-x: auto; text-align: center; }
+#content .katex { font-size: 1.05em; }
+</style>
 </head>
 <body>
 <div class="shell">
@@ -381,6 +386,7 @@ body {
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script>
 (function () {
   const DOC_MOVES = {"DeepSeek-Sparse": "vizuara/DeepSeek-Sparse", "_part_01.html": "vizuara/_part_01.html", "_part_02.html": "vizuara/_part_02.html", "_part_03.html": "vizuara/_part_03.html", "_part_04.html": "vizuara/_part_04.html", "_part_05.html": "vizuara/_part_05.html", "_part_06.html": "vizuara/_part_06.html", "_part_07.html": "vizuara/_part_07.html", "_translate": "vizuara/_translate", "ai-chip-ideas-guide": "vizuara/ai-chip-ideas-guide", "assets": "vizuara/assets", "attention-variants-inference-comparison.html": "vizuara/attention-variants-inference-comparison.html", "attention-variants-retraining.html": "vizuara/attention-variants-retraining.html", "book.html": "vizuara/book.html", "book.zh.html": "vizuara/book.zh.html", "deepseek-v4-kv-cache-walkthrough": "vizuara/deepseek-v4-kv-cache-walkthrough", "disaggregated-serving-visual-walkthrough.html": "vizuara/disaggregated-serving-visual-walkthrough.html", "dna-of-a-transformer": "vizuara/dna-of-a-transformer", "fft-visual-walkthrough.html": "vizuara/fft-visual-walkthrough.html", "figures": "vizuara/figures", "flashattention-1-2.html": "vizuara/flashattention-1-2.html", "flashattention-3.html": "vizuara/flashattention-3.html", "guides": "vizuara/guides", "kv-cache-eviction-walkthrough.html": "vizuara/kv-cache-eviction-walkthrough.html", "kv-cache-token-reduction-walkthrough": "vizuara/kv-cache-token-reduction-walkthrough", "lecture-notes": "vizuara/lecture-notes", "mamba-architecture-step-by-step.html": "vizuara/mamba-architecture-step-by-step.html", "mamba-why-selectivity-matters.html": "vizuara/mamba-why-selectivity-matters.html", "million-request-llm-system-design.html": "vizuara/million-request-llm-system-design.html", "perplexity-anatomy.html": "vizuara/perplexity-anatomy.html", "production-inference-systems.html": "vizuara/production-inference-systems.html", "quantization-visual-walkthrough": "vizuara/quantization-visual-walkthrough", "radix-and-semantic-caching.html": "vizuara/radix-and-semantic-caching.html", "receptive-field-sliding-window-walkthrough.html": "vizuara/receptive-field-sliding-window-walkthrough.html", "receptive-field-sliding-window.html": "vizuara/receptive-field-sliding-window.html", "roofline-to-vllm.html": "vizuara/roofline-to-vllm.html", "structured-output-evals.html": "vizuara/structured-output-evals.html", "turboquant-rotation-visual-guide": "vizuara/turboquant-rotation-visual-guide", "visual-walkthroughs.html": "vizuara/visual-walkthroughs.html"};
@@ -403,6 +409,58 @@ body {
   const seriesBar = document.getElementById('series-bar');
   const navTop = document.getElementById('chapter-nav-top');
   const navBottom = document.getElementById('chapter-nav-bottom');
+
+  function firstDelimiterIndex(source, delimiters) {
+    const indexes = delimiters
+      .map((delimiter) => source.indexOf(delimiter))
+      .filter((index) => index >= 0);
+    return indexes.length ? Math.min(...indexes) : -1;
+  }
+
+  // Marked does not parse TeX delimiters by itself. Register both the
+  // delimiters used by these notes and the conventional dollar delimiters
+  // so future course notes render consistently too.
+  marked.use({
+    extensions: [
+      {
+        name: 'mathBlock',
+        level: 'block',
+        start: (source) => firstDelimiterIndex(source, ['\\[', '$$']),
+        tokenizer(source) {
+          let match = /^\\\[\s*\n?([\s\S]+?)\n?\\\](?:\n|$)/.exec(source);
+          if (!match) {
+            match = /^\$\$\s*\n?([\s\S]+?)\n?\$\$(?:\n|$)/.exec(source);
+          }
+          if (match) {
+            return { type: 'mathBlock', raw: match[0], text: match[1] };
+          }
+        },
+        renderer(token) {
+          return '<div class="math-block">' + katex.renderToString(token.text.trim(), {
+            displayMode: true,
+            throwOnError: false
+          }) + '</div>';
+        }
+      },
+      {
+        name: 'mathInline',
+        level: 'inline',
+        start: (source) => firstDelimiterIndex(source, ['\\(', '$']),
+        tokenizer(source) {
+          let match = /^\\\(([\s\S]+?)\\\)/.exec(source);
+          if (!match) {
+            match = /^\$([^\n$]+?)\$(?!\d)/.exec(source);
+          }
+          if (match) {
+            return { type: 'mathInline', raw: match[0], text: match[1] };
+          }
+        },
+        renderer(token) {
+          return katex.renderToString(token.text, { throwOnError: false });
+        }
+      }
+    ]
+  });
 
   // Reading sequences: README/index first, then chapters in order.
   const SERIES = [

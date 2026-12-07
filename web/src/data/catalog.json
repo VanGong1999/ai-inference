@@ -671,6 +671,22 @@
       ]
     },
     {
+      "id": "hung-yi-lee-speed-up",
+      "title": "李宏毅：加快语言模型生成速度",
+      "short": "李宏毅推理加速",
+      "author": "Hung-yi Lee · NTU ML",
+      "focus": "Flash Attention · KV Cache · LLM 推理",
+      "summary": "李宏毅 2026 春季课程中关于语言模型生成加速的两讲笔记，覆盖 Flash Attention、KV Cache、MQA/GQA、MLA、Sliding Window 与 Prompt Caching。",
+      "color": "#8b5cf6",
+      "tag": "COURSE / HUNG-YI LEE",
+      "format": "md",
+      "rootHref": "md.html?src=courses%2Fhung-yi-lee%2Fspeed-up-llm-generation%2F01-flash-attention%2Fnotes.md",
+      "chapters": [
+        { "id": "hung-yi-lee-flash-attention", "no": "1", "title": "Flash Attention", "summary": "用分块与 Online Softmax 减少 HBM 读写", "href": "md.html?src=courses%2Fhung-yi-lee%2Fspeed-up-llm-generation%2F01-flash-attention%2Fnotes.md", "kind": "md" },
+        { "id": "hung-yi-lee-kv-cache", "no": "2", "title": "KV Cache", "summary": "KV 缓存、MQA/GQA、MLA 与长上下文缓存", "href": "md.html?src=courses%2Fhung-yi-lee%2Fspeed-up-llm-generation%2F02-kv-cache%2Fnotes.md", "kind": "md" }
+      ]
+    },
+    {
       "id": "pytorch101-course",
       "title": "PyTorch 101 速成课（2026）学习笔记",
       "short": "PyTorch 101 课程",
@@ -2010,6 +2026,10 @@
     "mxmaca-training": {
       "label": "沐曦 GPU 课程",
       "color": "#2a9d8f"
+    },
+    "hung-yi-lee-speed-up": {
+      "label": "李宏毅推理加速",
+      "color": "#8b5cf6"
     },
     "stanford-mlsys-88": {
       "label": "Stanford MLSys",

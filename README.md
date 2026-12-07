@@ -42,6 +42,7 @@
 | [vLLM 小课堂](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fvllm-class%2FREADME.md) | 27 期中文学习笔记，覆盖 KV Cache、PagedAttention、调度、量化和推理部署，含 591 张课堂截图 |
 | [CUDA 编程课程](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fcuda-programming%2FREADME.md) | 从 CUDA 基础到 Kernel、内存、并行与性能分析的完整课程笔记 |
 | [沐曦 GPU 编程与性能优化](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fmxmaca-training%2Fnotes.md) | 5 讲 MXMACA GPU 编程、Kernel 优化与系统调优，含 235 张课堂截图 |
+| [李宏毅：加快语言模型生成速度](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fhung-yi-lee%2Fspeed-up-llm-generation%2F01-flash-attention%2Fnotes.md) | Flash Attention 与 KV Cache 两讲，覆盖推理加速、注意力变体、长上下文与 Prompt Caching，含 101 张课堂截图 |
 | [Build A Reasoning Model](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fbuild-reasoning-model%2Fnotes.md) | 从生成、KV Cache、Verifier 到 GRPO、RLVR 与蒸馏的 8 集课程 |
 | [Vizuara Inference Engineering](https://vangong1999.github.io/ai-inference/vizuara/book.zh.html) | 从 Roofline、注意力变体、FlashAttention、PagedAttention，一路到 vLLM 与生产推理系统 |
 
@@ -99,6 +100,7 @@
 | Stanford CS336 | [`docs/courses/cs336/`](docs/courses/cs336/) | [YouTube 播放列表](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) · 18 讲 · 514 张课堂截图 |
 | CUDA 编程课程 | [`docs/courses/cuda-programming/`](docs/courses/cuda-programming/) | [YouTube](https://www.youtube.com/watch?v=86FAWCzIe_4) · 11 小时 55 分钟 |
 | 沐曦 GPU 编程与性能优化 | [`docs/courses/mxmaca-training/`](docs/courses/mxmaca-training/) | [启悟微课程](https://course.qiwoo.edu.cn/ui/course/bdf0b948-9f43-4e6c-b4c7-c4314edbae0b) · 5 讲 · 235 张课堂截图 |
+| 李宏毅：加快语言模型生成速度 | [`docs/courses/hung-yi-lee/`](docs/courses/hung-yi-lee/) | [NTU ML 2026 Spring](https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php) · Flash Attention / KV Cache · 101 张课堂截图 |
 | Stanford MLSys #88 | [`docs/courses/stanford-mlsys-88/`](docs/courses/stanford-mlsys-88/) | [YouTube](https://www.youtube.com/live/PlraH57ey4k) · H100、Roofline、芯片设计与制造 |
 | PyTorch 101 | [`docs/courses/pytorch101/`](docs/courses/pytorch101/) | [YouTube](https://www.youtube.com/watch?v=LyJtbe__2i0) · 27 小时 23 分钟 · 355 张课堂截图 |
 | vLLM 小课堂 | [`docs/courses/vllm-class/`](docs/courses/vllm-class/) | [Bilibili](https://space.bilibili.com/189708420) · 27 期 · 591 张课堂截图 |
@@ -162,7 +164,7 @@ ai-inference/
 ├── docs/                        # GitHub Pages 根目录
 │   ├── vizuara/                 # Vizuara 全书、导读与 walkthrough
 │   ├── gpu-glossary/            # GPU Glossary 原文、清单与实验内容
-│   ├── courses/                 # CS336、vLLM、CUDA、PyTorch 等课程笔记
+│   ├── courses/                 # CS336、vLLM、CUDA、PyTorch、李宏毅等课程笔记
 │   ├── llm-notes/               # Efficient LLM Inference 面试笔记
 │   ├── inference-engineering/   # Philip Kiely 生产推理工程
 │   └── portal-assets/           # 门户共用构建资源
