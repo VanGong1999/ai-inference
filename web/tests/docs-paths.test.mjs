@@ -23,7 +23,7 @@ test("old book links preserve fragments and Markdown source queries", () => {
   );
   assert.equal(canonicalDocsPath("gpu?topic=warp"), "gpu?topic=warp");
 });
-test("nineteen separate book directories own all learning content", () => {
+test("twenty separate book directories own all learning content", () => {
   const root = new URL("../../docs/", import.meta.url);
   for (const name of [
     "vizuara",
@@ -40,6 +40,7 @@ test("nineteen separate book directories own all learning content", () => {
     "courses/hung-yi-lee/generative-ai-ml-2025",
     "courses/vllm-office-hours",
     "courses/post-training/most-impactful-research-directions",
+    "courses/post-training/post-training-course",
     "courses/stanford-mlsys-88",
     "courses/pytorch101",
     "courses/vllm-class",
@@ -57,7 +58,7 @@ test("nineteen separate book directories own all learning content", () => {
   const catalog = JSON.parse(
     fs.readFileSync(new URL("../src/data/catalog.json", import.meta.url)),
   );
-  assert.equal(catalog.books.length, 19);
+  assert.equal(catalog.books.length, 20);
   for (const book of catalog.books)
     for (const chapter of book.chapters) {
       if (chapter.kind === "route") continue;
@@ -107,4 +108,14 @@ test('vLLM Office Hours catalog includes all seven imported sessions', () => {
   assert.ok(officeHours);
   assert.equal(officeHours.chapters.length, 7);
   assert.ok(officeHours.chapters.every((chapter) => chapter.href.includes("courses%2Fvllm-office-hours%2F")));
+});
+
+test('Post-Training Course catalog includes all twenty-one imported lessons', () => {
+  const catalog = JSON.parse(
+    fs.readFileSync(new URL("../src/data/catalog.json", import.meta.url)),
+  );
+  const course = catalog.books.find((book) => book.id === "post-training-course");
+  assert.ok(course);
+  assert.equal(course.chapters.length, 21);
+  assert.ok(course.chapters.every((chapter) => chapter.href.includes("courses%2Fpost-training%2Fpost-training-course%2F")));
 });
