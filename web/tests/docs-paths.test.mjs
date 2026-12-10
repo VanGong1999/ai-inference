@@ -100,14 +100,37 @@ test('standalone Markdown reader registers KaTeX for inline and block math', () 
   assert.match(reader, /katex\.renderToString/);
 });
 
-test('vLLM Office Hours catalog includes all seven imported sessions', () => {
+test('vLLM Office Hours catalog includes all imported sessions', () => {
   const catalog = JSON.parse(
     fs.readFileSync(new URL("../src/data/catalog.json", import.meta.url)),
   );
   const officeHours = catalog.books.find((book) => book.id === "vllm-office-hours");
   assert.ok(officeHours);
-  assert.equal(officeHours.chapters.length, 7);
+  assert.equal(officeHours.chapters.length, 44);
+  assert.ok(
+    officeHours.chapters.every((chapter) => /^\d{4}-\d{2}-\d{2}(\/\d{2})?$/.test(chapter.no)),
+    'Office Hours catalog should display publication dates, not session numbers',
+  );
   assert.ok(officeHours.chapters.every((chapter) => chapter.href.includes("courses%2Fvllm-office-hours%2F")));
+  for (const chapter of officeHours.chapters) {
+    const url = new URL(chapter.href, "https://local/");
+    const source = url.searchParams.get("src");
+    assert.ok(source);
+    assert.ok(
+      fs.existsSync(new URL(source, new URL("../../docs/", import.meta.url))),
+      `${chapter.id}: ${source}`,
+    );
+  }
+  assert.ok(
+    catalog.graph.nodes.some(
+      (node) => node.id === "book-vllm-office-hours" && node.bookId === "vllm-office-hours",
+    ),
+  );
+  assert.ok(
+    catalog.graph.links.some(
+      (link) => link.source === "hub" && link.target === "book-vllm-office-hours",
+    ),
+  );
 });
 
 test('Post-Training Course catalog includes all twenty-one imported lessons', () => {

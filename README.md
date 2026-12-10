@@ -40,7 +40,7 @@
 | [GPU Glossary](https://vangong1999.github.io/ai-inference/gpu) | 85 篇中文 GPU 词条、79 篇补充讲解、12 个可调参数实验、知识图谱与主机软件栈 |
 | [Stanford CS336](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fcs336%2Fnotes.md) | 18 讲 Language Modeling from Scratch，覆盖分词、架构、GPU/TPU、并行、Scaling Laws、数据、RLVR、对齐与多模态，含 514 张课堂截图 |
 | [vLLM 小课堂](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fvllm-class%2FREADME.md) | 27 期中文学习笔记，覆盖 KV Cache、PagedAttention、调度、量化和推理部署，含 591 张课堂截图 |
-| [vLLM Office Hours](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-06-05-Neural-Magic-notes%2Fnotes.md) | vLLM 社区 Office Hours，覆盖多模态、硬件、量化、FP8、Prefix Caching 与现场问答，已收录 7 场并可继续追加 |
+| [vLLM Office Hours](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-06-05-Neural-Magic-notes%2Fnotes.md) | vLLM 社区 Office Hours，覆盖多模态、硬件、量化、FP8、Prefix Caching、推理系统与现场问答，已收录 44 场 |
 | [Post-Training Research Directions](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fpost-training%2Fmost-impactful-research-directions%2Fnotes.md) | Nathan Lambert 后训练研究方向专题，覆盖 RL、推理效率、多智能体与研究自动化 |
 | [Post-Training Course（RLHF Book）](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fpost-training%2Fpost-training-course%2FPost-Training-Course-01-Welcome-notes%2Fnotes.md) | 21 讲后训练课程，覆盖 RLHF、DPO、RLVR、推理模型、工具与 Agent、评测与角色训练，含 721 张课堂截图 |
 | [CUDA 编程课程](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fcuda-programming%2FREADME.md) | 从 CUDA 基础到 Kernel、内存、并行与性能分析的完整课程笔记 |
@@ -109,7 +109,7 @@
 | Stanford MLSys #88 | [`docs/courses/stanford-mlsys-88/`](docs/courses/stanford-mlsys-88/) | [YouTube](https://www.youtube.com/live/PlraH57ey4k) · H100、Roofline、芯片设计与制造 |
 | PyTorch 101 | [`docs/courses/pytorch101/`](docs/courses/pytorch101/) | [YouTube](https://www.youtube.com/watch?v=LyJtbe__2i0) · 27 小时 23 分钟 · 355 张课堂截图 |
 | vLLM 小课堂 | [`docs/courses/vllm-class/`](docs/courses/vllm-class/) | [Bilibili](https://space.bilibili.com/189708420) · 27 期 · 591 张课堂截图 |
-| vLLM Office Hours | [`docs/courses/vllm-office-hours/`](docs/courses/vllm-office-hours/) | [vLLM Office Hours](https://vllm.ai/office-hours) · 7 场 · 可持续追加 |
+| vLLM Office Hours | [`docs/courses/vllm-office-hours/`](docs/courses/vllm-office-hours/) | [vLLM Office Hours](https://vllm.ai/office-hours) · 44 场 |
 | Post-Training Research Directions | [`docs/courses/post-training/`](docs/courses/post-training/) | [Nathan Lambert](https://natolambert.com/cornell-2026) · 1 场专题讲座 |
 | Post-Training Course（RLHF Book） | [`docs/courses/post-training/post-training-course/`](docs/courses/post-training/post-training-course/) | [RLHF Book Course](https://rlhfbook.com/course) · 21 讲 · 721 张课堂截图 |
 | 月亮大叔 vLLM | [`docs/courses/moon-uncle/`](docs/courses/moon-uncle/) | [YouTube](https://www.youtube.com/@uncle_moon_x) · 部署、PD 分离、源码与 Prefix Caching |

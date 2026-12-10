@@ -782,7 +782,7 @@
       "short": "vLLM 社区 Office Hours",
       "author": "vLLM 社区 · Neural Magic · Anyscale",
       "focus": "vLLM · 量化 · FP8 · 推理工程",
-      "summary": "vLLM Office Hours 系列中文学习笔记，收录社区更新、多模态、硬件、量化、FP8、Prefix Caching 与现场问答；后续可持续追加更多场次。",
+      "summary": "vLLM Office Hours 系列中文学习笔记，收录 44 场社区更新、多模态、硬件、量化、推理系统与现场问答。",
       "color": "#14b8a6",
       "tag": "COURSE / VLLM OFFICE HOURS",
       "format": "md",
@@ -794,7 +794,44 @@
         { "id": "vllm-office-hours-2024-07-25", "no": "2024-07-25", "title": "Model Quantization for Efficient vLLM Inference", "summary": "模型量化方法、选型与 benchmark", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-07-25-Model-Quantization-notes%2Fnotes.md", "kind": "md" },
         { "id": "vllm-office-hours-2024-08-08", "no": "2024-08-08", "title": "Multimodal Models in vLLM with Roblox", "summary": "多模态模型、动态 embedding 与 vLLM API", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-08-08-Multimodal-Roblox-notes%2Fnotes.md", "kind": "md" },
         { "id": "vllm-office-hours-2024-08-21", "no": "2024-08-21", "title": "vLLM on AMD GPUs and Google TPUs", "summary": "AMD ROCm、MI300X、Google TPU 与硬件抽象", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-08-21-AMD-TPU-notes%2Fnotes.md", "kind": "md" },
-        { "id": "vllm-office-hours-2024-09-05", "no": "2024-09-05", "title": "Using NVIDIA CUTLASS for High-Performance Inference", "summary": "CUTLASS、W8A8、Roofline 与高性能推理", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-09-05-CUTLASS-notes%2Fnotes.md", "kind": "md" }
+        { "id": "vllm-office-hours-2024-09-05", "no": "2024-09-05", "title": "Using NVIDIA CUTLASS for High-Performance Inference", "summary": "CUTLASS、W8A8、Roofline 与高性能推理", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-09-05-CUTLASS-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-24", "no": "2025-04-24", "title": "Performance Optimization of vLLM on Google TPUs", "summary": "Google TPU 上的 vLLM 性能优化", "href": "md.html?src=courses%2Fvllm-office-hours%2Fvllm-office-hours-24-tpus-_XADZ-uK0qI%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-25", "no": "2025-05-08", "title": "Structured Outputs in vLLM", "summary": "vLLM 结构化输出与约束解码", "href": "md.html?src=courses%2Fvllm-office-hours%2Fvllm-office-hours-25-structured-outputs-CGEkEwg0V9U%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-26", "no": "2025-05-29", "title": "Intro to torch.compile and how it works with vLLM", "summary": "torch.compile 原理与 vLLM 集成", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-26-torch-compile-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-27", "no": "2025-06-12", "title": "Intro to llm-d for Distributed LLM Inference", "summary": "llm-d 分布式大模型推理", "href": "md.html?src=courses%2Fvllm-office-hours%2Fvllm-office-hours-27-llmd-pYujrc3rGjk%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-28", "no": "2025-06-27", "title": "GuideLLM：Evaluate your LLM Deployments for Real-World Inference", "summary": "GuideLLM 与真实推理部署评测", "href": "md.html?src=courses%2Fvllm-office-hours%2Fvllm-office-hours-28-guidellm-crwoAti-mOI%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-29", "no": "2025-07-31", "title": "Scaling MoE with llm-d", "summary": "使用 llm-d 扩展 MoE 推理", "href": "md.html?src=courses%2Fvllm-office-hours%2Fvllm-office-hours-29-moe-llmd-0Ec2dBUbrjY%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-30", "no": "2025-08-14", "title": "Hybrid Memory Allocator Architecture", "summary": "混合内存分配器架构", "href": "md.html?src=courses%2Fvllm-office-hours%2Fvllm-office-hours-30-hma-0cUFUtNW_S8%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-31", "no": "2025-08-28", "title": "vLLM and LLM Compressor Update", "summary": "vLLM 与 LLM Compressor 更新", "href": "md.html?src=courses%2Fvllm-office-hours%2Fvllm-office-hours-31-compressor-WVenRmF4dPY%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-32", "no": "2025-09-11", "title": "Intelligent Inference Scheduling with vLLM and llm-d", "summary": "vLLM 与 llm-d 智能推理调度", "href": "md.html?src=courses%2Fvllm-office-hours%2Fvllm-office-hours-32-scheduling-gaoNMdsfOPg%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-33", "no": "2025-09-25", "title": "Hybrid Models as First-Class Citizens", "summary": "让混合模型成为一等公民", "href": "md.html?src=courses%2Fvllm-office-hours%2Fvllm-office-hours-33-hybrid-uWQ489ONvng%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-34", "no": "2025-10-09", "title": "AI-Powered vLLM Semantic Router", "summary": "AI 驱动的 vLLM 语义路由器", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-34-Semantic-Router-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-35", "no": "2025-10-23", "title": "How to Build and Contribute", "summary": "vLLM 构建与贡献指南", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-35-How-to-Build-and-Contribute-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-36", "no": "2025-11-06", "title": "Zürich vLLM Meetup Live", "summary": "Zürich vLLM Meetup 现场分享", "href": "md.html?src=courses%2Fvllm-office-hours%2Fvllm-office-hours-36-zurich-meetup%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-37", "no": "2025-11-13", "title": "InferenceMAX & vLLM", "summary": "InferenceMAX 与 vLLM", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-37-InferenceMAX-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-38", "no": "2025-12-18", "title": "vLLM 2025 Retrospective & 2026 Roadmap", "summary": "2025 回顾与 2026 路线图", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-38-2025-Retrospective-2026-Roadmap-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-39", "no": "2026-01-08", "title": "Intro to batch invariant in vLLM", "summary": "vLLM batch invariant 介绍", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-39-batch-invariant-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-40", "no": "2026-01-15", "title": "Intro to Speculators", "summary": "Speculators 投机解码系统介绍", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-40-Speculators-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-41", "no": "2026-01-22", "title": "LLM Compressor Update & Case Study", "summary": "LLM Compressor 更新与案例", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-41-LLM-Compressor-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-42", "no": "2026-01-29", "title": "CPU Offloading Connector 深潜", "summary": "CPU Offloading Connector 深入解析", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-42-CPU-Offloading-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-43", "no": "2026-02-12", "title": "vLLM Triton Backend Deep Dive", "summary": "vLLM Triton Backend 深入解析", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-43-Triton-Backend-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-44", "no": "2026-02-26", "title": "vLLM v0.16.0 Release Update and Open Discussion", "summary": "v0.16.0 发布更新与开放讨论", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-44-v0.16.0-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-45", "no": "2026-03-11/12", "title": "Vienna vLLM Meetup Live Stream", "summary": "Vienna vLLM Meetup 现场直播", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-45-Vienna-Meetup-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-46", "no": "2026-04-09", "title": "Intro to vLLM-Omni", "summary": "vLLM-Omni 项目介绍", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-46-vLLM-Omni-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-47", "no": "2026-04-16", "title": "LLM Compressor Update：DDP 与增强 Offloading", "summary": "LLM Compressor 的 DDP 与 Offloading 更新", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-47-LLM-Compressor-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-48", "no": "2026-04-30", "title": "vLLM 项目更新与 Tool Calling", "summary": "vLLM 项目更新与工具调用", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-48-Tool-Calling-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-49", "no": "2026-05-18", "title": "Latest Trends in AI Agent Applications and vLLM", "summary": "AI Agent 应用趋势与 vLLM", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-49-Agent-Applications-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-50", "no": "2026-05-28", "title": "GenAI with vLLM on Intel CPUs", "summary": "Intel CPU 上的 GenAI 与 vLLM", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-50-Intel-CPUs-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-51", "no": "2026-06-11", "title": "vLLM v0.22、Speculators 更新与加速 Sparse MLA", "summary": "v0.22、Speculators 与 Sparse MLA", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-51-v0.22-Speculators-Sparse-MLA-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-52", "no": "2026-06-25", "title": "vLLM Semantic Router: Safer, Faster, Multi-Model Inference", "summary": "更安全、更快的多模型语义路由", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-52-Semantic-Router-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-53", "no": "2026-07-09", "title": "llm-d Project Update and Wide EP for Agentic Workloads", "summary": "llm-d 更新与 Agent 工作负载 Wide EP", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-53-llm-d-Wide-EP-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-55", "no": "2026-08-06", "title": "Mooncake + vLLM/llm-d Deep Dive", "summary": "Mooncake、vLLM 与 llm-d 深入解析", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-55-Mooncake-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-56", "no": "2026-08-20", "title": "GuideLLM v0.7：Benchmarking Reasoning and Agentic Traces", "summary": "GuideLLM v0.7 与推理/Agent trace benchmark", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-56-GuideLLM-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-57", "no": "2026-09-03", "title": "vLLM Omni Project Update & Demos", "summary": "vLLM Omni 项目更新与演示", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-57-Omni-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-58", "no": "2026-10-01", "title": "Intro to llm-d Semantic Classifier", "summary": "llm-d Semantic Classifier 介绍", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-58-Semantic-Classifier-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-59", "no": "2026-10-22", "title": "Advanced Techniques for Model Compression", "summary": "模型压缩高级技术", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-59-Model-Compression-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-60", "no": "2026-11-12", "title": "Tenstorrent plugin: vLLM on a traced device mesh", "summary": "Tenstorrent 插件与 traced device mesh", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-60-Tenstorrent-notes%2Fnotes.md", "kind": "md" },
+        { "id": "vllm-office-hours-61", "no": "2026-11-19", "title": "Advanced tips and tricks for speculator training", "summary": "Speculator 训练高级技巧", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-61-Speculator-Training-notes%2Fnotes.md", "kind": "md" }
       ]
     },
     {
@@ -1983,6 +2020,14 @@
         "bookId": "vllm-class-notes"
       },
       {
+        "id": "book-vllm-office-hours",
+        "label": "vLLM Office Hours",
+        "category": "vllm-office-hours",
+        "val": 22,
+        "desc": "44 场社区 Office Hours",
+        "bookId": "vllm-office-hours"
+      },
+      {
         "id": "book-moon-uncle-notes",
         "label": "月亮大叔",
         "category": "moon-uncle-notes",
@@ -2062,6 +2107,10 @@
       },
       {
         "source": "hub",
+        "target": "book-vllm-office-hours"
+      },
+      {
+        "source": "hub",
         "target": "book-moon-uncle-notes"
       },
       {
@@ -2138,6 +2187,10 @@
     "vllm-class-notes": {
       "label": "vLLM 小课堂",
       "color": "#6e56cf"
+    },
+    "vllm-office-hours": {
+      "label": "vLLM Office Hours",
+      "color": "#14b8a6"
     },
     "moon-uncle-notes": {
       "label": "月亮大叔",

@@ -15,6 +15,7 @@ const palettes: Record<string, [string, string, string]> = {
   "stanford-mlsys-88": ["#a85f49", "#faece7", "#783d2e"],
   "pytorch101-course": ["#ee4c2c", "#fff0ec", "#a52e1e"],
   "vllm-class-notes": ["#6e56cf", "#f0edff", "#4a3b9a"],
+  "vllm-office-hours": ["#14b8a6", "#e4f8f5", "#0f766e"],
   "moon-uncle-notes": ["#e07a5f", "#fff0eb", "#a84e38"],
   "build-reasoning-model": ["#3a86ff", "#eaf2ff", "#2457a6"],
   "cs336-course": ["#2f80ed", "#edf4ff", "#1f57a8"],
