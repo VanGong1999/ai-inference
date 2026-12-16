@@ -17,7 +17,7 @@
 ![GitHub last commit](https://img.shields.io/github/last-commit/VanGong1999/ai-inference?style=flat-square)
 ![License](https://img.shields.io/github/license/VanGong1999/ai-inference?style=flat-square)
 
-关注 [**X @huahua11022**](https://x.com/huahua11022)，一起读懂 KV Cache、用 vLLM 部署模型、排查推理延迟。
+我在 [**X @huahua11022**](https://x.com/huahua11022) 分享 AI 前沿资讯、AI Agent 开发和 AI Infra 实践，也聊大模型实测和推理优化。欢迎关注！
 
 **适合谁：** 想系统学习 LLM 推理、GPU 性能、Serving、vLLM、CUDA 和大模型系统设计的人。
 **一句话概括：** 一套可以在线阅读、可以动手实验、也可以用于面试复习的 AI Inference Engineering 中文知识库。
