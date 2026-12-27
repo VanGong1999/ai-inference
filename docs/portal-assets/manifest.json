@@ -1,13 +1,13 @@
 {
-  "_usePrefersReducedMotion-sZRlarnO.js": {
-    "file": "portal-assets/usePrefersReducedMotion-sZRlarnO.js",
+  "_usePrefersReducedMotion-Dsrv8SlR.js": {
+    "file": "portal-assets/usePrefersReducedMotion-Dsrv8SlR.js",
     "name": "usePrefersReducedMotion",
     "imports": [
       "index.html"
     ]
   },
   "index.html": {
-    "file": "portal-assets/index-CD2iLlgi.js",
+    "file": "portal-assets/index-GFoQ71g9.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -256,23 +256,23 @@
     "src": "node_modules/katex/dist/fonts/KaTeX_Typewriter-Regular.woff2"
   },
   "src/components/ForceGraphPanel.tsx": {
-    "file": "portal-assets/ForceGraphPanel-DFzgfu_r.js",
+    "file": "portal-assets/ForceGraphPanel-D55ua9TE.js",
     "name": "ForceGraphPanel",
     "src": "src/components/ForceGraphPanel.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_usePrefersReducedMotion-sZRlarnO.js"
+      "_usePrefersReducedMotion-Dsrv8SlR.js"
     ]
   },
   "src/pages/GpuGlossary.tsx": {
-    "file": "portal-assets/GpuGlossary-CFzw1hQr.js",
+    "file": "portal-assets/GpuGlossary-DjGPD0nX.js",
     "name": "GpuGlossary",
     "src": "src/pages/GpuGlossary.tsx",
     "isDynamicEntry": true,
     "imports": [
       "index.html",
-      "_usePrefersReducedMotion-sZRlarnO.js"
+      "_usePrefersReducedMotion-Dsrv8SlR.js"
     ],
     "css": [
       "portal-assets/GpuGlossary-CgvaTe4Y.css"

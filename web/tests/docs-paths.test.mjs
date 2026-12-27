@@ -23,7 +23,7 @@ test("old book links preserve fragments and Markdown source queries", () => {
   );
   assert.equal(canonicalDocsPath("gpu?topic=warp"), "gpu?topic=warp");
 });
-test("twenty separate book directories own all learning content", () => {
+test("twenty-four separate book directories own all learning content", () => {
   const root = new URL("../../docs/", import.meta.url);
   for (const name of [
     "vizuara",
@@ -58,7 +58,7 @@ test("twenty separate book directories own all learning content", () => {
   const catalog = JSON.parse(
     fs.readFileSync(new URL("../src/data/catalog.json", import.meta.url)),
   );
-  assert.equal(catalog.books.length, 20);
+  assert.equal(catalog.books.length, 24);
   for (const book of catalog.books)
     for (const chapter of book.chapters) {
       if (chapter.kind === "route") continue;

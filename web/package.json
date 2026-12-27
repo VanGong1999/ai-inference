@@ -9,9 +9,10 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "gpu:content": "node scripts/build-gpu-content.mjs",
-    "predev": "npm run gpu:content",
-    "prebuild": "npm run gpu:content",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+    "predev": "npm run courses:content && npm run gpu:content",
+    "prebuild": "npm run courses:content && npm run gpu:content",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "courses:content": "node scripts/sync-imported-courses.mjs"
   },
   "dependencies": {
     "dompurify": "^3.5.0",
