@@ -42,11 +42,15 @@
 | [GPU Glossary](https://vangong1999.github.io/ai-inference/gpu) | 85 篇中文 GPU 词条、79 篇补充讲解、12 个可调参数实验、知识图谱与主机软件栈 |
 | [Stanford CS336](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fcs336%2Fnotes.md) | 18 讲 Language Modeling from Scratch，覆盖分词、架构、GPU/TPU、并行、Scaling Laws、数据、RLVR、对齐与多模态，含 514 张课堂截图 |
 | [vLLM 小课堂](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fvllm-class%2FREADME.md) | 27 期中文学习笔记，覆盖 KV Cache、PagedAttention、调度、量化和推理部署，含 591 张课堂截图 |
-| [vLLM Office Hours](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-06-05-Neural-Magic-notes%2Fnotes.md) | vLLM 社区 Office Hours，覆盖多模态、硬件、量化、FP8、Prefix Caching、推理系统与现场问答，已收录 44 场 |
+| [vLLM Office Hours](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-06-05-Neural-Magic-notes%2Fnotes.md) | vLLM 社区 Office Hours，覆盖多模态、硬件、量化、FP8、Prefix Caching、推理系统与现场问答，已收录 48 场 |
 | [Post-Training Research Directions](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fpost-training%2Fmost-impactful-research-directions%2Fnotes.md) | Nathan Lambert 后训练研究方向专题，覆盖 RL、推理效率、多智能体与研究自动化 |
 | [Post-Training Course（RLHF Book）](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fpost-training%2Fpost-training-course%2FPost-Training-Course-01-Welcome-notes%2Fnotes.md) | 21 讲后训练课程，覆盖 RLHF、DPO、RLVR、推理模型、工具与 Agent、评测与角色训练，含 721 张课堂截图 |
 | [CUDA 编程课程](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fcuda-programming%2FREADME.md) | 从 CUDA 基础到 Kernel、内存、并行与性能分析的完整课程笔记 |
 | [沐曦 GPU 编程与性能优化](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fmxmaca-training%2Fnotes.md) | 5 讲 MXMACA GPU 编程、Kernel 优化与系统调优，含 235 张课堂截图 |
+| [Full Stack Deep Learning 2022](https://vangong1999.github.io/ai-inference/books/fsdl-2022) | 9 讲课程与 9 个实验，跟着手写文本识别应用学习如何训练、测试、部署和监控模型。 |
+| [李宏毅 · 深度强化学习 DRL](https://vangong1999.github.io/ai-inference/books/hung-yi-lee-drl) | 从策略梯度和价值估计出发，学习连续动作控制、稀疏奖励与模仿学习。 |
+| [李宏毅 · 机器学习进阶 ML Next Step](https://vangong1999.github.io/ai-inference/books/hung-yi-lee-ml-next) | 13 个专题，从识别异常、解释模型预测到网络压缩、生成模型和预训练语言模型。 |
+| [李宏毅 · 扩散模型 Diffusion Model](https://vangong1999.github.io/ai-inference/books/hung-yi-lee-diffusion) | 先对照三种文生图系统，再分四讲推导 DDPM 的训练目标与采样过程。 |
 | [李宏毅：加快语言模型生成速度](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fhung-yi-lee%2Fspeed-up-llm-generation%2F01-flash-attention%2Fnotes.md) | Flash Attention 与 KV Cache 两讲，覆盖推理加速、注意力变体、长上下文与 Prompt Caching，含 101 张课堂截图 |
 | [李宏毅：生成式人工智能与机器学习导论（2025）](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fhung-yi-lee%2Fgenerative-ai-ml-2025%2FGenAI-ML-2025-Lecture-00-Intro-notes%2Fnotes.md) | 11 讲生成式 AI、机器学习、LLM、多模态与语音课程笔记 |
 | [Build A Reasoning Model](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fbuild-reasoning-model%2Fnotes.md) | 从生成、KV Cache、Verifier 到 GRPO、RLVR 与蒸馏的 8 集课程 |
@@ -106,12 +110,16 @@
 | Stanford CS336 | [`docs/courses/cs336/`](docs/courses/cs336/) | [YouTube 播放列表](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) · 18 讲 · 514 张课堂截图 |
 | CUDA 编程课程 | [`docs/courses/cuda-programming/`](docs/courses/cuda-programming/) | [YouTube](https://www.youtube.com/watch?v=86FAWCzIe_4) · 11 小时 55 分钟 |
 | 沐曦 GPU 编程与性能优化 | [`docs/courses/mxmaca-training/`](docs/courses/mxmaca-training/) | [启悟微课程](https://course.qiwoo.edu.cn/ui/course/bdf0b948-9f43-4e6c-b4c7-c4314edbae0b) · 5 讲 · 235 张课堂截图 |
+| Full Stack Deep Learning 2022 | [`docs/courses/fsdl-2022/`](docs/courses/fsdl-2022/) | 18 篇 · ML 工程 · PyTorch · 部署与监控 |
+| 李宏毅 · 深度强化学习 DRL | [`docs/courses/hung-yi-lee/drl/`](docs/courses/hung-yi-lee/drl/) | 8 篇 · 策略梯度 · PPO · Q-learning |
+| 李宏毅 · 机器学习进阶 ML Next Step | [`docs/courses/hung-yi-lee/ml-next-step/`](docs/courses/hung-yi-lee/ml-next-step/) | 13 篇 · 元学习 · 模型压缩 · 生成模型 |
+| 李宏毅 · 扩散模型 Diffusion Model | [`docs/courses/hung-yi-lee/diffusion/`](docs/courses/hung-yi-lee/diffusion/) | 6 篇 · 图像生成 · DDPM · 概率推导 |
 | 李宏毅：加快语言模型生成速度 | [`docs/courses/hung-yi-lee/`](docs/courses/hung-yi-lee/) | [NTU ML 2026 Spring](https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php) · Flash Attention / KV Cache · 101 张课堂截图 |
 | 李宏毅：生成式人工智能与机器学习导论（2025） | [`docs/courses/hung-yi-lee/generative-ai-ml-2025/`](docs/courses/hung-yi-lee/generative-ai-ml-2025/) | [NTU GenAI-ML 2025 Fall](https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php) · 11 讲中文笔记 |
 | Stanford MLSys #88 | [`docs/courses/stanford-mlsys-88/`](docs/courses/stanford-mlsys-88/) | [YouTube](https://www.youtube.com/live/PlraH57ey4k) · H100、Roofline、芯片设计与制造 |
 | PyTorch 101 | [`docs/courses/pytorch101/`](docs/courses/pytorch101/) | [YouTube](https://www.youtube.com/watch?v=LyJtbe__2i0) · 27 小时 23 分钟 · 355 张课堂截图 |
 | vLLM 小课堂 | [`docs/courses/vllm-class/`](docs/courses/vllm-class/) | [Bilibili](https://space.bilibili.com/189708420) · 27 期 · 591 张课堂截图 |
-| vLLM Office Hours | [`docs/courses/vllm-office-hours/`](docs/courses/vllm-office-hours/) | [vLLM Office Hours](https://vllm.ai/office-hours) · 44 场 |
+| vLLM Office Hours | [`docs/courses/vllm-office-hours/`](docs/courses/vllm-office-hours/) | [vLLM Office Hours](https://vllm.ai/office-hours) · 48 场 |
 | Post-Training Research Directions | [`docs/courses/post-training/`](docs/courses/post-training/) | [Nathan Lambert](https://natolambert.com/cornell-2026) · 1 场专题讲座 |
 | Post-Training Course（RLHF Book） | [`docs/courses/post-training/post-training-course/`](docs/courses/post-training/post-training-course/) | [RLHF Book Course](https://rlhfbook.com/course) · 21 讲 · 721 张课堂截图 |
 | 月亮大叔 vLLM | [`docs/courses/moon-uncle/`](docs/courses/moon-uncle/) | [YouTube](https://www.youtube.com/@uncle_moon_x) · 部署、PD 分离、源码与 Prefix Caching |

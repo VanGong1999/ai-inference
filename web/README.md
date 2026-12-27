@@ -13,7 +13,7 @@ npm run preview   # 生产预览：/ai-inference/
 
 数据入口：[`src/data/catalog.json`](src/data/catalog.json)。
 
-- 24 套学习资料（独立目录）：`/books`、`/books/:bookId`
+- 28 套学习资料（独立目录）：`/books`、`/books/:bookId`
 - Vizuara 可视化 walkthrough：`/lab`
 - KPI / 面板只反映目录真实统计，无假实时数据；后续接真数据时扩 catalog 或 API 即可。
 

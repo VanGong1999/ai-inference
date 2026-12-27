@@ -6,6 +6,107 @@
   },
   "books": [
     {
+      "id": "fsdl-2022",
+      "title": "Full Stack Deep Learning 2022",
+      "short": "FSDL 2022",
+      "author": "Full Stack Deep Learning",
+      "focus": "ML 工程 · PyTorch · 部署与监控",
+      "summary": "9 讲课程与 9 个实验，跟着手写文本识别应用学习如何训练、测试、部署和监控模型。",
+      "color": "#32755d",
+      "tag": "COURSE / FSDL-2022",
+      "format": "md",
+      "rootHref": "md.html?src=courses%2Ffsdl-2022%2FREADME.md",
+      "chapters": [
+        {"id": "fsdl-2022-01", "no": "1", "title": "何时使用机器学习", "summary": "讲座 01 · 项目选择与课程目标", "href": "md.html?src=courses%2Ffsdl-2022%2F01-lecture01-when-to-use-ml%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-02", "no": "2", "title": "文本识别应用全览", "summary": "实验 00 · 从数据集到用户界面", "href": "md.html?src=courses%2Ffsdl-2022%2F02-lab-intro%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-03", "no": "3", "title": "用 PyTorch 构建神经网络", "summary": "实验 01 · 手写字符分类", "href": "md.html?src=courses%2Ffsdl-2022%2F03-lab01-pytorch%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-04", "no": "4", "title": "PyTorch Lightning 与卷积网络", "summary": "实验 02 · 组织训练流程", "href": "md.html?src=courses%2Ffsdl-2022%2F04-lab02-lightning%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-05", "no": "5", "title": "用 Transformer 识别段落", "summary": "实验 03 · 自回归解码", "href": "md.html?src=courses%2Ffsdl-2022%2F05-lab03-transformers%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-06", "no": "6", "title": "开发基础设施与工具", "summary": "讲座 02 · 训练环境与开发流程", "href": "md.html?src=courses%2Ffsdl-2022%2F06-lecture02-infra%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-07", "no": "7", "title": "实验管理", "summary": "实验 04 · 记录参数、指标与产物", "href": "md.html?src=courses%2Ffsdl-2022%2F07-lab04-experiment%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-08", "no": "8", "title": "故障排查与测试", "summary": "讲座 03 · 软件测试与模型调试", "href": "md.html?src=courses%2Ffsdl-2022%2F08-lecture03-troubleshooting%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-09", "no": "9", "title": "定位训练问题", "summary": "实验 05 · 自动检查、测试与性能分析", "href": "md.html?src=courses%2Ffsdl-2022%2F09-lab05-troubleshooting%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-10", "no": "10", "title": "数据管理", "summary": "讲座 04 · 数据采集、存储与版本管理", "href": "md.html?src=courses%2Ffsdl-2022%2F10-lecture04-data%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-11", "no": "11", "title": "数据标注", "summary": "实验 06 · 手写样本与合成数据", "href": "md.html?src=courses%2Ffsdl-2022%2F11-lab06-annotation%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-12", "no": "12", "title": "模型部署", "summary": "讲座 05 · 从交互原型到推理服务", "href": "md.html?src=courses%2Ffsdl-2022%2F12-lecture05-deployment%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-13", "no": "13", "title": "部署 Web 应用", "summary": "实验 07 · TorchScript 与模型服务", "href": "md.html?src=courses%2Ffsdl-2022%2F13-lab07-web-deployment%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-14", "no": "14", "title": "持续学习", "summary": "讲座 06 · 反馈数据与重训练策略", "href": "md.html?src=courses%2Ffsdl-2022%2F14-lecture06-continual-learning%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-15", "no": "15", "title": "线上监控", "summary": "实验 08 · 收集反馈与识别模型变化", "href": "md.html?src=courses%2Ffsdl-2022%2F15-lab08-monitoring%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-16", "no": "16", "title": "基础模型", "summary": "讲座 07 · 迁移学习与微调", "href": "md.html?src=courses%2Ffsdl-2022%2F16-lecture07-foundation%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-17", "no": "17", "title": "机器学习团队与项目管理", "summary": "讲座 08 · 角色分工与项目推进", "href": "md.html?src=courses%2Ffsdl-2022%2F17-lecture08-teams%2Fnotes.md", "kind": "md"},
+        {"id": "fsdl-2022-18", "no": "18", "title": "机器学习伦理", "summary": "讲座 09 · 技术决策的社会影响", "href": "md.html?src=courses%2Ffsdl-2022%2F18-lecture09-ethics%2Fnotes.md", "kind": "md"}
+      ]
+    },
+    {
+      "id": "hung-yi-lee-drl",
+      "title": "李宏毅 · 深度强化学习 DRL",
+      "short": "深度强化学习",
+      "author": "李宏毅 · Hung-yi Lee",
+      "focus": "策略梯度 · PPO · Q-learning",
+      "summary": "从策略梯度和价值估计出发，学习连续动作控制、稀疏奖励与模仿学习。",
+      "color": "#7556aa",
+      "tag": "COURSE / HUNG-YI-LEE-DRL",
+      "format": "md",
+      "rootHref": "md.html?src=courses%2Fhung-yi-lee%2Fdrl%2FREADME.md",
+      "chapters": [
+        {"id": "hung-yi-lee-drl-01", "no": "1", "title": "策略梯度回顾", "summary": "Policy Gradient 与策略更新", "href": "md.html?src=courses%2Fhung-yi-lee%2Fdrl%2F01-policy-gradient%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-drl-02", "no": "2", "title": "近端策略优化 PPO", "summary": "限制策略更新的幅度", "href": "md.html?src=courses%2Fhung-yi-lee%2Fdrl%2F02-ppo%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-drl-03", "no": "3", "title": "Q-learning 基础", "summary": "从动作价值函数选择动作", "href": "md.html?src=courses%2Fhung-yi-lee%2Fdrl%2F03-q-learning-basic%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-drl-04", "no": "4", "title": "Q-learning 进阶", "summary": "改进价值估计与训练过程", "href": "md.html?src=courses%2Fhung-yi-lee%2Fdrl%2F04-q-learning-advanced%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-drl-05", "no": "5", "title": "连续动作空间", "summary": "连续控制中的 Q-learning", "href": "md.html?src=courses%2Fhung-yi-lee%2Fdrl%2F05-continuous-action%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-drl-06", "no": "6", "title": "Actor-Critic", "summary": "让策略和价值函数协同学习", "href": "md.html?src=courses%2Fhung-yi-lee%2Fdrl%2F06-actor-critic%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-drl-07", "no": "7", "title": "稀疏奖励", "summary": "探索与奖励信号", "href": "md.html?src=courses%2Fhung-yi-lee%2Fdrl%2F07-sparse-reward%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-drl-08", "no": "8", "title": "模仿学习", "summary": "从专家示范学习策略", "href": "md.html?src=courses%2Fhung-yi-lee%2Fdrl%2F08-imitation-learning%2Fnotes.md", "kind": "md"}
+      ]
+    },
+    {
+      "id": "hung-yi-lee-ml-next",
+      "title": "李宏毅 · 机器学习进阶 ML Next Step",
+      "short": "机器学习进阶",
+      "author": "李宏毅 · Hung-yi Lee",
+      "focus": "元学习 · 模型压缩 · 生成模型",
+      "summary": "13 个专题，从识别异常、解释模型预测到网络压缩、生成模型和预训练语言模型。",
+      "color": "#306c9c",
+      "tag": "COURSE / HUNG-YI-LEE-ML-NEXT",
+      "format": "md",
+      "rootHref": "md.html?src=courses%2Fhung-yi-lee%2Fml-next-step%2FREADME.md",
+      "chapters": [
+        {"id": "hung-yi-lee-ml-next-01", "no": "1", "title": "机器学习的下一步", "summary": "进阶专题概览", "href": "md.html?src=courses%2Fhung-yi-lee%2Fml-next-step%2F01-overview%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-ml-next-02", "no": "2", "title": "异常检测", "summary": "分类置信度与评估方法", "href": "md.html?src=courses%2Fhung-yi-lee%2Fml-next-step%2F02-anomaly-detection%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-ml-next-03", "no": "3", "title": "对抗样本与模型鲁棒性", "summary": "Attack ML Models", "href": "md.html?src=courses%2Fhung-yi-lee%2Fml-next-step%2F03-attack-ml%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-ml-next-04", "no": "4", "title": "可解释机器学习", "summary": "局部解释与全局解释", "href": "md.html?src=courses%2Fhung-yi-lee%2Fml-next-step%2F04-explainable-ml%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-ml-next-05", "no": "5", "title": "终身学习", "summary": "灾难性遗忘、EWC 与记忆回放", "href": "md.html?src=courses%2Fhung-yi-lee%2Fml-next-step%2F05-lifelong-learning%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-ml-next-06", "no": "6", "title": "元学习与 MAML", "summary": "少样本学习与参数初始化", "href": "md.html?src=courses%2Fhung-yi-lee%2Fml-next-step%2F06-meta-maml%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-ml-next-07", "no": "7", "title": "元学习的其他方法", "summary": "LSTM、度量学习与 RNN", "href": "md.html?src=courses%2Fhung-yi-lee%2Fml-next-step%2F07-meta-other%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-ml-next-08", "no": "8", "title": "自编码器", "summary": "序列编码、特征解耦与离散表示", "href": "md.html?src=courses%2Fhung-yi-lee%2Fml-next-step%2F08-autoencoder%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-ml-next-09", "no": "9", "title": "网络压缩", "summary": "剪枝、知识蒸馏与量化", "href": "md.html?src=courses%2Fhung-yi-lee%2Fml-next-step%2F09-network-compression%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-ml-next-10", "no": "10", "title": "生成对抗网络 GAN", "summary": "生成器与判别器", "href": "md.html?src=courses%2Fhung-yi-lee%2Fml-next-step%2F10-gan%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-ml-next-11", "no": "11", "title": "基于流的生成模型", "summary": "可逆变换与耦合层", "href": "md.html?src=courses%2Fhung-yi-lee%2Fml-next-step%2F11-flow%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-ml-next-12", "no": "12", "title": "Transformer", "summary": "自注意力与序列建模", "href": "md.html?src=courses%2Fhung-yi-lee%2Fml-next-step%2F12-transformer%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-ml-next-13", "no": "13", "title": "ELMo、BERT 与 GPT", "summary": "上下文表示与语言模型预训练", "href": "md.html?src=courses%2Fhung-yi-lee%2Fml-next-step%2F13-elmo-bert-gpt%2Fnotes.md", "kind": "md"}
+      ]
+    },
+    {
+      "id": "hung-yi-lee-diffusion",
+      "title": "李宏毅 · 扩散模型 Diffusion Model",
+      "short": "扩散模型",
+      "author": "李宏毅 · Hung-yi Lee",
+      "focus": "图像生成 · DDPM · 概率推导",
+      "summary": "先对照三种文生图系统，再分四讲推导 DDPM 的训练目标与采样过程。",
+      "color": "#aa5d3c",
+      "tag": "COURSE / HUNG-YI-LEE-DIFFUSION",
+      "format": "md",
+      "rootHref": "md.html?src=courses%2Fhung-yi-lee%2Fdiffusion%2FREADME.md",
+      "chapters": [
+        {"id": "hung-yi-lee-diffusion-01", "no": "1", "title": "扩散模型如何生成图像", "summary": "逐步去噪与噪声预测", "href": "md.html?src=courses%2Fhung-yi-lee%2Fdiffusion%2F01-intro%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-diffusion-02", "no": "2", "title": "文生图的共同框架", "summary": "Stable Diffusion、DALL-E 与 Imagen", "href": "md.html?src=courses%2Fhung-yi-lee%2Fdiffusion%2F02-common-framework%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-diffusion-03", "no": "3", "title": "DDPM 的训练与生成", "summary": "原理 1/4 · 从 VAE 到扩散模型", "href": "md.html?src=courses%2Fhung-yi-lee%2Fdiffusion%2F03-math-part1%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-diffusion-04", "no": "4", "title": "最大似然与变分下界", "summary": "原理 2/4 · KL 散度与 ELBO", "href": "md.html?src=courses%2Fhung-yi-lee%2Fdiffusion%2F04-math-part2%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-diffusion-05", "no": "5", "title": "前向加噪与反向去噪", "summary": "原理 3/4 · 高斯后验与损失函数", "href": "md.html?src=courses%2Fhung-yi-lee%2Fdiffusion%2F05-math-part3%2Fnotes.md", "kind": "md"},
+        {"id": "hung-yi-lee-diffusion-06", "no": "6", "title": "采样时为什么还要加噪声", "summary": "原理 4/4 · 随机性与生成结果", "href": "md.html?src=courses%2Fhung-yi-lee%2Fdiffusion%2F06-math-part4%2Fnotes.md", "kind": "md"}
+      ]
+    },
+    {
       "id": "rl-infra",
       "title": "RL Infra：大模型强化学习系统",
       "short": "RL Infra 系统",
@@ -1318,7 +1419,7 @@
       "short": "vLLM 社区 Office Hours",
       "author": "vLLM 社区 · Neural Magic · Anyscale",
       "focus": "vLLM · 量化 · FP8 · 推理工程",
-      "summary": "vLLM Office Hours 系列中文学习笔记，收录 44 场社区更新、多模态、硬件、量化、推理系统与现场问答。",
+      "summary": "vLLM Office Hours 系列中文学习笔记，收录 48 场社区更新、多模态、硬件、量化、推理系统与现场问答。",
       "color": "#14b8a6",
       "tag": "COURSE / VLLM OFFICE HOURS",
       "format": "md",
@@ -1331,6 +1432,10 @@
         { "id": "vllm-office-hours-2024-08-08", "no": "2024-08-08", "title": "Multimodal Models in vLLM with Roblox", "summary": "多模态模型、动态 embedding 与 vLLM API", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-08-08-Multimodal-Roblox-notes%2Fnotes.md", "kind": "md" },
         { "id": "vllm-office-hours-2024-08-21", "no": "2024-08-21", "title": "vLLM on AMD GPUs and Google TPUs", "summary": "AMD ROCm、MI300X、Google TPU 与硬件抽象", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-08-21-AMD-TPU-notes%2Fnotes.md", "kind": "md" },
         { "id": "vllm-office-hours-2024-09-05", "no": "2024-09-05", "title": "Using NVIDIA CUTLASS for High-Performance Inference", "summary": "CUTLASS、W8A8、Roofline 与高性能推理", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-2024-09-05-CUTLASS-notes%2Fnotes.md", "kind": "md" },
+        {"id": "vllm-office-hours-2025-02-06", "no": "2025-02-06", "title": "用 vLLM V1 运行多模态模型", "summary": "多模态输入、Roblox 实践与 DeepSeek 优化", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-19-multimodal-v1-notes%2Fnotes.md", "kind": "md"},
+        {"id": "vllm-office-hours-2025-03-06", "no": "2025-03-06", "title": "vLLM Production Stack 深度解析", "summary": "生产部署、请求路由与 LMCache", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-21-production-stack-notes%2Fnotes.md", "kind": "md"},
+        {"id": "vllm-office-hours-2025-03-27", "no": "2025-03-27", "title": "vLLM V1 入门", "summary": "V1 推理引擎与调度架构", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-22-intro-v1-notes%2Fnotes.md", "kind": "md"},
+        {"id": "vllm-office-hours-2025-04-10", "no": "2025-04-10", "title": "深入 LLM Compressor", "summary": "模型压缩、低比特量化与部署", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-23-llm-compressor-notes%2Fnotes.md", "kind": "md"},
         { "id": "vllm-office-hours-24", "no": "2025-04-24", "title": "Performance Optimization of vLLM on Google TPUs", "summary": "Google TPU 上的 vLLM 性能优化", "href": "md.html?src=courses%2Fvllm-office-hours%2Fvllm-office-hours-24-tpus-_XADZ-uK0qI%2Fnotes.md", "kind": "md" },
         { "id": "vllm-office-hours-25", "no": "2025-05-08", "title": "Structured Outputs in vLLM", "summary": "vLLM 结构化输出与约束解码", "href": "md.html?src=courses%2Fvllm-office-hours%2Fvllm-office-hours-25-structured-outputs-CGEkEwg0V9U%2Fnotes.md", "kind": "md" },
         { "id": "vllm-office-hours-26", "no": "2025-05-29", "title": "Intro to torch.compile and how it works with vLLM", "summary": "torch.compile 原理与 vLLM 集成", "href": "md.html?src=courses%2Fvllm-office-hours%2FvLLM-Office-Hours-26-torch-compile-notes%2Fnotes.md", "kind": "md" },
@@ -2452,6 +2557,10 @@
   ],
   "graph": {
     "nodes": [
+      {"id": "book-fsdl-2022", "category": "fsdl-2022", "label": "FSDL 2022", "val": 18, "desc": "ML 工程 · PyTorch · 部署与监控", "bookId": "fsdl-2022"},
+      {"id": "book-hung-yi-lee-drl", "category": "hung-yi-lee-drl", "label": "深度强化学习", "val": 18, "desc": "策略梯度 · PPO · Q-learning", "bookId": "hung-yi-lee-drl"},
+      {"id": "book-hung-yi-lee-ml-next", "category": "hung-yi-lee-ml-next", "label": "机器学习进阶", "val": 18, "desc": "元学习 · 模型压缩 · 生成模型", "bookId": "hung-yi-lee-ml-next"},
+      {"id": "book-hung-yi-lee-diffusion", "category": "hung-yi-lee-diffusion", "label": "扩散模型", "val": 18, "desc": "图像生成 · DDPM · 概率推导", "bookId": "hung-yi-lee-diffusion"},
     {
       "id": "book-rl-infra",
       "label": "RL Infra 系统",
@@ -2489,7 +2598,7 @@
         "label": "知识库",
         "category": "hub",
         "val": 30,
-        "desc": "24 套独立学习资料 + 可视化实验室"
+        "desc": "28 套独立学习资料 + 可视化实验室"
       },
       {
         "id": "book-vizuara",
@@ -2592,7 +2701,7 @@
         "label": "vLLM Office Hours",
         "category": "vllm-office-hours",
         "val": 22,
-        "desc": "44 场社区 Office Hours",
+        "desc": "48 场社区 Office Hours",
         "bookId": "vllm-office-hours"
       },
       {
@@ -2621,6 +2730,10 @@
       }
     ],
     "links": [
+      {"source": "hub", "target": "book-fsdl-2022"},
+      {"source": "hub", "target": "book-hung-yi-lee-drl"},
+      {"source": "hub", "target": "book-hung-yi-lee-ml-next"},
+      {"source": "hub", "target": "book-hung-yi-lee-diffusion"},
     {
       "source": "hub",
       "target": "book-rl-infra"
@@ -2712,6 +2825,10 @@
     ]
   },
   "categories": {
+    "fsdl-2022": {"label": "FSDL 2022", "color": "#32755d"},
+    "hung-yi-lee-drl": {"label": "深度强化学习", "color": "#7556aa"},
+    "hung-yi-lee-ml-next": {"label": "机器学习进阶", "color": "#306c9c"},
+    "hung-yi-lee-diffusion": {"label": "扩散模型", "color": "#aa5d3c"},
     "rl-infra": {"label": "RL Infra 系统", "color": "#b26d45"},
     "mit-65940": {"label": "MIT 高效机器学习", "color": "#427b69"},
     "llm-work": {"label": "LLM 推理工程", "color": "#487da0"},

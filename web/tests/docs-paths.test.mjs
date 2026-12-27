@@ -23,7 +23,7 @@ test("old book links preserve fragments and Markdown source queries", () => {
   );
   assert.equal(canonicalDocsPath("gpu?topic=warp"), "gpu?topic=warp");
 });
-test("twenty-four separate book directories own all learning content", () => {
+test("all book directories and chapter links resolve", () => {
   const root = new URL("../../docs/", import.meta.url);
   for (const name of [
     "vizuara",
@@ -38,6 +38,10 @@ test("twenty-four separate book directories own all learning content", () => {
     "courses/hung-yi-lee/speed-up-llm-generation/01-flash-attention",
     "courses/hung-yi-lee/speed-up-llm-generation/02-kv-cache",
     "courses/hung-yi-lee/generative-ai-ml-2025",
+    "courses/fsdl-2022",
+    "courses/hung-yi-lee/drl",
+    "courses/hung-yi-lee/diffusion",
+    "courses/hung-yi-lee/ml-next-step",
     "courses/vllm-office-hours",
     "courses/post-training/most-impactful-research-directions",
     "courses/post-training/post-training-course",
@@ -58,7 +62,7 @@ test("twenty-four separate book directories own all learning content", () => {
   const catalog = JSON.parse(
     fs.readFileSync(new URL("../src/data/catalog.json", import.meta.url)),
   );
-  assert.equal(catalog.books.length, 24);
+  assert.equal(catalog.books.length, 28);
   for (const book of catalog.books)
     for (const chapter of book.chapters) {
       if (chapter.kind === "route") continue;
@@ -106,7 +110,9 @@ test('vLLM Office Hours catalog includes all imported sessions', () => {
   );
   const officeHours = catalog.books.find((book) => book.id === "vllm-office-hours");
   assert.ok(officeHours);
-  assert.equal(officeHours.chapters.length, 44);
+  assert.equal(officeHours.chapters.length, 48);
+  const dates = officeHours.chapters.map(chapter => chapter.no);
+  assert.deepEqual(dates, [...new Set(dates)].sort());
   assert.ok(
     officeHours.chapters.every((chapter) => /^\d{4}-\d{2}-\d{2}(\/\d{2})?$/.test(chapter.no)),
     'Office Hours catalog should display publication dates, not session numbers',
