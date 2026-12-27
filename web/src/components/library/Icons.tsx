@@ -1,6 +1,11 @@
 import type { CSSProperties } from "react";
 const paths: Record<string, string> = {
-  book: "M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4V4Zm16 0h-4a3 3 0 0 0-3 3m0 14a4 4 0 0 1 4-2h3V4Z",
+  bookmark: "M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z",
+  list: "M8 5h13M8 12h13M8 19h13M3 5h.4M3 12h.4M3 19h.4",
+  down: "m6 9 6 6 6-6",
+  sort: "M4 6h16M4 12h11M4 18h6",
+  arrow: "M4 12h16m-7-7 7 7-7 7",
+  book: "M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v15",
   grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   chip: "M7 7h10v10H7zM9 2v5m6-5v5M9 17v5m6-5v5M2 9h5m-5 6h5M17 9h5m-5 6h5",
   lab: "M9 3h6m-5 0v6L4 19a1.3 1.3 0 0 0 1 2h14a1.3 1.3 0 0 0 1-2L14 9V3M8 14h8",

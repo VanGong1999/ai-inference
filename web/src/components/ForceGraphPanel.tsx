@@ -1,146 +1,127 @@
 import { useLibraryTheme } from "./library/LibraryTheme";
-import { bookAccent } from "./library/BookCard";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import ForceGraph2D, {
-  type ForceGraphMethods,
-  type NodeObject,
-} from "react-force-graph-2d";
+import { bookAccent, topic } from "../lib/editions";
+import { useEffect, useMemo, useRef, useState } from "react";
+import ForceGraph2D, { type NodeObject } from "react-force-graph-2d";
 import { useNavigate } from "react-router-dom";
 import { catalog, type GraphNode } from "../lib/catalog";
-import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
-
-type FgNode = NodeObject & GraphNode;
 
 type Props = {
-  selectedId: string | null;
-  onSelect: (node: GraphNode | null) => void;
+  group: string;
+  selectedId: string;
+  onSelect: (node: GraphNode) => void;
 };
-
-export function ForceGraphPanel({ selectedId, onSelect }: Props) {
+type Point = NodeObject<GraphNode>;
+export function ForceGraphPanel({ group, selectedId, onSelect }: Props) {
   const navigate = useNavigate();
   const { theme } = useLibraryTheme();
-  const reduced = usePrefersReducedMotion();
-  const fgRef = useRef<ForceGraphMethods<FgNode> | undefined>(undefined);
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const [dims, setDims] = useState({ w: 640, h: 420 });
-
-  const data = useMemo(
-    () => ({
-      nodes: catalog.graph.nodes.map((n) => ({ ...n })),
-      links: catalog.graph.links.map((l) => ({ ...l })),
-    }),
-    [],
-  );
-
+  const ref = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ width: 0, height: 0 });
   useEffect(() => {
-    const el = wrapRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver((entries) => {
-      const entry = entries[0];
-      if (!entry) return;
-      const { width, height } = entry.contentRect;
-      setDims({ w: Math.max(280, width), h: Math.max(280, height) });
-    });
-    ro.observe(el);
+    const ro = new ResizeObserver(([e]) =>
+      setSize({ width: e.contentRect.width, height: e.contentRect.height }),
+    );
+    ro.observe(ref.current!);
     return () => ro.disconnect();
   }, []);
-
-  const openNode = useCallback(
-    (node: GraphNode) => {
-      onSelect(node);
-      if (node.route) {
-        navigate(node.route);
-        return;
-      }
-      if (node.bookId) {
-        navigate(`/books/${node.bookId}`);
-      }
-    },
-    [navigate, onSelect],
-  );
-
-  const paintNode = useCallback(
-    (node: FgNode, ctx: CanvasRenderingContext2D, globalScale: number) => {
-      const label = node.label;
-      const fontSize = 12 / globalScale;
-      const r = Math.sqrt(node.val || 8) * 1.6;
-      const color = node.bookId
-        ? bookAccent(node.bookId)
-        : theme === "dark"
-          ? "#9bc9ae"
-          : "#267565";
-      const isSelected = node.id === selectedId;
-
-      ctx.beginPath();
-      ctx.arc(
-        node.x ?? 0,
-        node.y ?? 0,
-        r + (isSelected ? 2.5 : 0),
-        0,
-        2 * Math.PI,
-      );
-      ctx.fillStyle = color;
-      ctx.globalAlpha = isSelected ? 0.95 : 0.78;
-      ctx.shadowColor = color;
-      ctx.shadowBlur = 0;
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.globalAlpha = 1;
-
-      ctx.beginPath();
-      ctx.arc(node.x ?? 0, node.y ?? 0, r * 0.45, 0, 2 * Math.PI);
-      ctx.fillStyle = theme === "dark" ? "#1d2623" : "#f5f8f6";
-      ctx.fill();
-
-      ctx.font = `${fontSize}px JetBrains Mono, monospace`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "top";
-      ctx.fillStyle = theme === "dark" ? "#e6eee8" : "#21342e";
-      ctx.fillText(label, node.x ?? 0, (node.y ?? 0) + r + 2);
-    },
-    [selectedId, theme],
-  );
-
+  const compact = size.width < 540;
+  const data = useMemo(() => {
+    const books = catalog.books.filter((b) => topic(b) === group);
+    const nodes: Point[] = [
+      { id: "hub", label: group, val: 20, category: "hub", fx: 0, fy: 0 },
+    ];
+    // Space the two branches deterministically. The user can still drag any node.
+    books.forEach((b, i) => {
+      const side = i % 2 ? 1 : -1;
+      const count =
+        side === 1 ? Math.floor(books.length / 2) : Math.ceil(books.length / 2);
+      const row = Math.floor(i / 2) - (count - 1) / 2;
+      const y = compact
+        ? side * (67 + Math.floor(i / 4) * 62)
+        : row * Math.min(100, (size.height - 104) / Math.max(1, count - 1));
+      const x = compact
+        ? (Math.floor(i / 2) % 2 ? 1 : -1) * size.width * 0.24
+        : side * size.width * (0.326 - 0.027 * Math.abs(row));
+      nodes.push({
+        id: b.id,
+        bookId: b.id,
+        label: b.short,
+        val: 12,
+        category: group,
+        fx: x,
+        fy: y,
+      });
+    });
+    return {
+      nodes,
+      links: books.map((b) => ({ source: "hub", target: b.id })),
+    };
+  }, [size, compact, group]);
+  const dark = theme === "dark";
+  const width = compact
+    ? Math.min(size.width * 0.44, 152)
+    : Math.min(size.width * 0.29, 196);
+  const box = (n: Point, ctx: CanvasRenderingContext2D) => {
+    const w = n.bookId ? width : 126;
+    ctx.beginPath();
+    ctx.roundRect((n.x ?? 0) - w / 2, (n.y ?? 0) - 20, w, 40, 10);
+  };
   return (
-    <div
-      ref={wrapRef}
-      className="library-force-map relative h-[360px] min-h-[280px] w-full overflow-hidden"
-    >
-      <div className="pointer-events-none absolute left-3 top-3 z-10 mono text-[0.65rem] tracking-[0.14em] text-[var(--cyan)]">
-        LIBRARY GRAPH // {catalog.books.length} BOOK SILOS
-      </div>
-      <ForceGraph2D
-        ref={fgRef}
-        width={dims.w}
-        height={dims.h}
-        graphData={data}
-        nodeId="id"
-        backgroundColor="rgba(0,0,0,0)"
-        linkColor={() => "rgba(89, 136, 111, 0.28)"}
-        linkWidth={1}
-        linkDirectionalParticles={0}
-        linkDirectionalParticleWidth={1.4}
-        linkDirectionalParticleSpeed={0.003}
-        linkDirectionalParticleColor={() => "#00f0ff"}
-        cooldownTicks={reduced ? 40 : 100}
-        enableNodeDrag
-        nodeCanvasObject={paintNode}
-        nodePointerAreaPaint={(node, color, ctx) => {
-          const r = Math.sqrt((node as FgNode).val || 8) * 1.6 + 4;
-          ctx.beginPath();
-          ctx.arc(node.x ?? 0, node.y ?? 0, r, 0, 2 * Math.PI);
-          ctx.fillStyle = color;
-          ctx.fill();
-        }}
-        onNodeClick={(node) => openNode(node as FgNode)}
-        onNodeHover={(node) => {
-          if (wrapRef.current) {
-            wrapRef.current.style.cursor = node ? "pointer" : "grab";
-          }
-          if (node) onSelect(node as FgNode);
-        }}
-        onBackgroundClick={() => onSelect(null)}
-      />
+    <div ref={ref} className="library-force-map">
+      {size.width > 0 && (
+        <ForceGraph2D<GraphNode>
+          key={size.width}
+          width={size.width}
+          height={size.height}
+          graphData={data}
+          minZoom={1}
+          maxZoom={1}
+          enableZoomInteraction={false}
+          enablePanInteraction={false}
+          cooldownTicks={1}
+          enableNodeDrag
+          linkColor={() => (dark ? "#497469" : "#9bc8bc")}
+          linkWidth={1.4}
+          linkCurvature={0.08}
+          nodeCanvasObject={(n, ctx) => {
+            const active = n.id === selectedId;
+            const x = n.x ?? 0,
+              y = n.y ?? 0;
+            box(n, ctx);
+            ctx.fillStyle = n.bookId ? (dark ? "#21332f" : "#fff") : "#08685f";
+            ctx.fill();
+            ctx.strokeStyle = active ? "#159885" : dark ? "#445e54" : "#cadeda";
+            ctx.lineWidth = active ? 2 : 1;
+            ctx.stroke();
+            if (n.bookId) {
+              ctx.beginPath();
+              ctx.arc(x - width / 2 + 14, y, 4, 0, 2 * Math.PI);
+              ctx.fillStyle = bookAccent(n.id);
+              ctx.fill();
+            }
+            ctx.fillStyle = dark || !n.bookId ? "white" : "#15282c";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.font = "600 14px sans-serif";
+            ctx.fillText(
+              n.label,
+              x + (n.bookId ? 6 : 0),
+              y,
+              n.bookId ? width - 34 : 110,
+            );
+          }}
+          nodePointerAreaPaint={(n, color, ctx) => {
+            box(n, ctx);
+            ctx.fillStyle = color;
+            ctx.fill();
+          }}
+          onNodeClick={(n) => {
+            if (n.bookId) navigate("/books/" + n.bookId);
+          }}
+          onNodeHover={(n) => {
+            if (n?.bookId) onSelect(n);
+          }}
+        />
+      )}
     </div>
   );
 }

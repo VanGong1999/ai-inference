@@ -46,6 +46,29 @@ export function Reader() {
   const external = /^https?:\/\//i.test(src),
     isText =
       kind === "md" || !!context || src.split("?")[0].endsWith("md.html");
+  useEffect(() => {
+    if (
+      !loaded ||
+      !context ||
+      context.index < 0 ||
+      initialized.current?.source !== src
+    )
+      return;
+    try {
+      localStorage.setItem(
+        "library-last-" + context.book.id,
+        context.book.chapters[context.index].id,
+      );
+    } catch {
+      /* Storage is optional. */
+    }
+  }, [loaded, context, src]);
+  useEffect(() => {
+    if (sidebarTab === "chapters" && !query)
+      document
+        .querySelector(".reader-chapter-list [aria-current=page]")
+        ?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }, [context, sidebarTab, mobileOpen, preferences.sidebar, query]);
   const labIndex = catalog.labs.findIndex(
     (l) => canonicalDocsPath(l.href) === canonicalDocsPath(src),
   );
@@ -78,7 +101,7 @@ export function Reader() {
         );
         doc.documentElement.style.setProperty(
           "--reader-max-width",
-          preferences.width === "wide" ? "1360px" : "960px",
+          preferences.width === "wide" ? "1200px" : "820px",
         );
         if (!doc.querySelector("link[data-library-reading]")) {
           const link = doc.createElement("link");
@@ -323,10 +346,10 @@ export function Reader() {
     return (
       <div className="reader-empty">
         <Icon name="book" size={44} />
-        <h1>从一本书开始。</h1>
-        <p>选择书籍或可视化内容，进入阅读。</p>
+        <h1>选择学习资料</h1>
+        <p>选择课程或实验开始学习。</p>
         <Link to="/books" className="button button-primary">
-          浏览全部书籍
+          浏览全部资料
         </Link>
       </div>
     );
@@ -441,7 +464,6 @@ export function Reader() {
         {context && (
           <aside className="reading-sidebar">
             <div className="reading-sidebar-heading">
-              <span className="eyebrow">THE READING ROOM</span>
               <h2>{context.book.title}</h2>
               <span>
                 {context.book.chapters.length} 个章节 · {context.book.author}
@@ -452,7 +474,7 @@ export function Reader() {
                 aria-pressed={sidebarTab === "chapters"}
                 onClick={() => setSidebarTab("chapters")}
               >
-                全书章节
+                章节目录
               </button>
               <button
                 aria-pressed={sidebarTab === "sections"}
@@ -486,7 +508,7 @@ export function Reader() {
                     <span className="reader-chapter-no">
                       <Icon name="book" size={14} />
                     </span>
-                    <span>全书总览</span>
+                    <span>内容总览</span>
                   </button>
                   {chapters.map((c) => (
                     <button
@@ -533,7 +555,7 @@ export function Reader() {
             )}
             <Link className="reader-all-books" to="/books">
               <Icon name="grid" size={16} />
-              返回全部书籍
+              返回全部资料
             </Link>
           </aside>
         )}
@@ -578,7 +600,7 @@ export function Reader() {
             {context && context.index >= 0
               ? `第 ${context.index + 1} / ${context.book.chapters.length} 章`
               : isText
-                ? "全书阅读"
+                ? "阅读总览"
                 : "交互式可视化"}
           </span>
           <small>{progress}% 已浏览</small>

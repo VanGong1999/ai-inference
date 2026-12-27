@@ -82,3 +82,15 @@ export function isReadingFrameReady(
     actualUrl === expectedUrl
   );
 }
+
+export function lastChapter<T extends { id: string }>(book: {
+  id: string;
+  chapters: T[];
+}) {
+  try {
+    const id = localStorage.getItem("library-last-" + book.id);
+    return book.chapters.find((chapter) => chapter.id === id);
+  } catch {
+    return undefined;
+  }
+}

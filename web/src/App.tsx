@@ -4,7 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Shell } from "./components/Shell";
 import { BookToc } from "./pages/BookToc";
 import { BooksIndex } from "./pages/BooksIndex";
-import { ControlRoom } from "./pages/ControlRoom";
+import { KnowledgeMap } from "./pages/KnowledgeMap";
 import { Lab } from "./pages/Lab";
 import { Reader } from "./pages/Reader";
 import { LegacyContent } from "./pages/LegacyContent";
@@ -31,7 +31,9 @@ export default function App() {
             }
           />
           <Route element={<Shell />}>
-            <Route index element={<ControlRoom />} />
+            <Route index element={<BooksIndex />} />
+            <Route path="favorites" element={<BooksIndex savedOnly />} />
+            <Route path="map" element={<KnowledgeMap />} />
             <Route path="books" element={<BooksIndex />} />
             <Route path="books/:bookId" element={<BookToc />} />
             <Route path="lab" element={<Lab />} />

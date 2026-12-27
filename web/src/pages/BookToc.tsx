@@ -2,7 +2,9 @@ import { useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { getBook } from "../lib/catalog";
 import { readerPath } from "../lib/paths";
-import { BookCover, bookStyle } from "../components/library/BookCard";
+import { lastChapter } from "../lib/reading";
+import { bookStyle, topic } from "../lib/editions";
+import { BookCover, SaveButton } from "../components/library/BookCard";
 import { Icon } from "../components/library/Icons";
 export function BookToc() {
   const { bookId = "" } = useParams(),
@@ -18,6 +20,7 @@ export function BookToc() {
     [book, query],
   );
   if (!book) return <Navigate to="/books" replace />;
+  const recent = lastChapter(book);
   const root =
     book.format === "interactive"
       ? book.rootHref
@@ -30,17 +33,16 @@ export function BookToc() {
     <div className="book-toc-page" style={bookStyle(book.id)}>
       <Link to="/books" className="breadcrumb-link">
         <Icon name="back" size={15} />
-        全部书籍
+        全部资料
       </Link>
       <div className="book-toc-layout">
         <aside className="book-about">
           <BookCover book={book} large />
           <div className="book-about-meta">
-            <span className="eyebrow">
-              {book.format === "interactive"
-                ? "INTERACTIVE KNOWLEDGE BASE"
-                : "READ AT YOUR OWN PACE"}
-            </span>
+            <div className="toc-type">
+              <span className="topic">{topic(book)}</span>
+              <SaveButton book={book} />
+            </div>
             <h1>{book.title}</h1>
             <p className="book-author">{book.author}</p>
             <div className="book-about-badges">
@@ -51,9 +53,24 @@ export function BookToc() {
               <span>中文阅读</span>
             </div>
             <p className="book-description">{book.summary}</p>
-            <Link to={root} className="button button-primary">
+            <Link
+              to={
+                recent
+                  ? readerPath({
+                      src: recent.href,
+                      kind: recent.kind,
+                      title: recent.title,
+                    })
+                  : root
+              }
+              className="button button-primary"
+            >
               <Icon name="book" size={17} />
-              {book.format === "interactive" ? "进入交互工作台" : "打开全书"}
+              {book.format === "interactive"
+                ? "进入交互工作台"
+                : recent
+                  ? "继续阅读 · " + recent.no
+                  : "开始阅读"}
             </Link>
             <p className="book-focus">
               <Icon name="layers" size={15} />
@@ -64,22 +81,17 @@ export function BookToc() {
         <section className="chapter-collection">
           <div className="chapter-collection-heading">
             <div>
-              <span className="eyebrow">TABLE OF CONTENTS</span>
-              <h2>
-                {book.format === "interactive"
-                  ? "探索每个概念"
-                  : "从这里，开始阅读。"}
-              </h2>
+              <h2>{book.format === "interactive" ? "词条目录" : "章节目录"}</h2>
             </div>
             <span>
-              {book.chapters.length}{" "}
+              {chapters.length}{" "}
               {book.format === "interactive" ? "词条" : "章节"}
             </span>
           </div>
           <label className="library-search chapter-search">
             <Icon name="search" size={18} />
             <input
-              aria-label="搜索本书章节"
+              aria-label="搜索章节"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={
