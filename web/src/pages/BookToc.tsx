@@ -22,7 +22,7 @@ export function BookToc() {
   if (!book) return <Navigate to="/books" replace />;
   const recent = lastChapter(book);
   const root =
-    book.format === "interactive"
+    book.format === "interactive" || book.format === "external"
       ? book.rootHref
       : readerPath({
           src: book.rootHref,
@@ -50,17 +50,21 @@ export function BookToc() {
                 {book.chapters.length}{" "}
                 {book.format === "interactive" ? "个词条" : "个章节"}
               </span>
-              <span>中文阅读</span>
+              <span>
+                {book.format === "external" ? "独立课程站 ↗" : "中文阅读"}
+              </span>
             </div>
             <p className="book-description">{book.summary}</p>
             <Link
               to={
                 recent
-                  ? readerPath({
-                      src: recent.href,
-                      kind: recent.kind,
-                      title: recent.title,
-                    })
+                  ? recent.kind === "route"
+                    ? recent.href
+                    : readerPath({
+                        src: recent.href,
+                        kind: recent.kind,
+                        title: recent.title,
+                      })
                   : root
               }
               className="button button-primary"
@@ -70,7 +74,9 @@ export function BookToc() {
                 ? "进入交互工作台"
                 : recent
                   ? "继续阅读 · " + recent.no
-                  : "开始阅读"}
+                  : book.format === "external"
+                    ? "进入独立课程站 ↗"
+                    : "开始阅读"}
             </Link>
             <p className="book-focus">
               <Icon name="layers" size={15} />

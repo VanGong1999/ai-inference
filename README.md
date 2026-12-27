@@ -7,6 +7,8 @@
 <p>
   <a href="https://vangong1999.github.io/ai-inference/"><strong>🌐 打开在线门户</strong></a>
   ·
+  <a href="https://vangong1999.github.io/hung-yi-lee-learning-notes/">李宏毅课程笔记</a>
+  ·
   <a href="https://vangong1999.github.io/ai-inference/gpu">GPU Glossary 实验室</a>
   ·
   <a href="https://vangong1999.github.io/ai-inference/md.html?src=vizuara%2Fguides%2FREADME.md">中文学习路径</a>
@@ -48,11 +50,11 @@
 | [CUDA 编程课程](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fcuda-programming%2FREADME.md) | 从 CUDA 基础到 Kernel、内存、并行与性能分析的完整课程笔记 |
 | [沐曦 GPU 编程与性能优化](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fmxmaca-training%2Fnotes.md) | 5 讲 MXMACA GPU 编程、Kernel 优化与系统调优，含 235 张课堂截图 |
 | [Full Stack Deep Learning 2022](https://vangong1999.github.io/ai-inference/books/fsdl-2022) | 9 讲课程与 9 个实验，跟着手写文本识别应用学习如何训练、测试、部署和监控模型。 |
-| [李宏毅 · 深度强化学习 DRL](https://vangong1999.github.io/ai-inference/books/hung-yi-lee-drl) | 从策略梯度和价值估计出发，学习连续动作控制、稀疏奖励与模仿学习。 |
-| [李宏毅 · 机器学习进阶 ML Next Step](https://vangong1999.github.io/ai-inference/books/hung-yi-lee-ml-next) | 13 个专题，从识别异常、解释模型预测到网络压缩、生成模型和预训练语言模型。 |
-| [李宏毅 · 扩散模型 Diffusion Model](https://vangong1999.github.io/ai-inference/books/hung-yi-lee-diffusion) | 先对照三种文生图系统，再分四讲推导 DDPM 的训练目标与采样过程。 |
-| [李宏毅：加快语言模型生成速度](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fhung-yi-lee%2Fspeed-up-llm-generation%2F01-flash-attention%2Fnotes.md) | Flash Attention 与 KV Cache 两讲，覆盖推理加速、注意力变体、长上下文与 Prompt Caching，含 101 张课堂截图 |
-| [李宏毅：生成式人工智能与机器学习导论（2025）](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fhung-yi-lee%2Fgenerative-ai-ml-2025%2FGenAI-ML-2025-Lecture-00-Intro-notes%2Fnotes.md) | 11 讲生成式 AI、机器学习、LLM、多模态与语音课程笔记 |
+| [李宏毅 · 深度强化学习 DRL](https://vangong1999.github.io/hung-yi-lee-learning-notes/courses/drl/) | 从策略梯度和价值估计出发，学习连续动作控制、稀疏奖励与模仿学习。 |
+| [李宏毅 · 机器学习进阶 ML Next Step](https://vangong1999.github.io/hung-yi-lee-learning-notes/courses/ml-next-step/) | 13 个专题，从识别异常、解释模型预测到网络压缩、生成模型和预训练语言模型。 |
+| [李宏毅 · 扩散模型 Diffusion Model](https://vangong1999.github.io/hung-yi-lee-learning-notes/courses/diffusion/) | 先对照三种文生图系统，再分四讲推导 DDPM 的训练目标与采样过程。 |
+| [李宏毅：加快语言模型生成速度](https://vangong1999.github.io/hung-yi-lee-learning-notes/courses/speed-up-llm-generation/) | Flash Attention 与 KV Cache 两讲，覆盖推理加速、注意力变体、长上下文与 Prompt Caching，含 101 张课堂截图 |
+| [李宏毅：生成式人工智能与机器学习导论（2025）](https://vangong1999.github.io/hung-yi-lee-learning-notes/courses/generative-ai-ml-2025/) | 11 讲生成式 AI、机器学习、LLM、多模态与语音课程笔记 |
 | [Build A Reasoning Model](https://vangong1999.github.io/ai-inference/md.html?src=courses%2Fbuild-reasoning-model%2Fnotes.md) | 从生成、KV Cache、Verifier 到 GRPO、RLVR 与蒸馏的 8 集课程 |
 | [Vizuara Inference Engineering](https://vangong1999.github.io/ai-inference/vizuara/book.zh.html) | 从 Roofline、注意力变体、FlashAttention、PagedAttention，一路到 vLLM 与生产推理系统 |
 
@@ -111,11 +113,11 @@
 | CUDA 编程课程 | [`docs/courses/cuda-programming/`](docs/courses/cuda-programming/) | [YouTube](https://www.youtube.com/watch?v=86FAWCzIe_4) · 11 小时 55 分钟 |
 | 沐曦 GPU 编程与性能优化 | [`docs/courses/mxmaca-training/`](docs/courses/mxmaca-training/) | [启悟微课程](https://course.qiwoo.edu.cn/ui/course/bdf0b948-9f43-4e6c-b4c7-c4314edbae0b) · 5 讲 · 235 张课堂截图 |
 | Full Stack Deep Learning 2022 | [`docs/courses/fsdl-2022/`](docs/courses/fsdl-2022/) | 18 篇 · ML 工程 · PyTorch · 部署与监控 |
-| 李宏毅 · 深度强化学习 DRL | [`docs/courses/hung-yi-lee/drl/`](docs/courses/hung-yi-lee/drl/) | 8 篇 · 策略梯度 · PPO · Q-learning |
-| 李宏毅 · 机器学习进阶 ML Next Step | [`docs/courses/hung-yi-lee/ml-next-step/`](docs/courses/hung-yi-lee/ml-next-step/) | 13 篇 · 元学习 · 模型压缩 · 生成模型 |
-| 李宏毅 · 扩散模型 Diffusion Model | [`docs/courses/hung-yi-lee/diffusion/`](docs/courses/hung-yi-lee/diffusion/) | 6 篇 · 图像生成 · DDPM · 概率推导 |
-| 李宏毅：加快语言模型生成速度 | [`docs/courses/hung-yi-lee/`](docs/courses/hung-yi-lee/) | [NTU ML 2026 Spring](https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php) · Flash Attention / KV Cache · 101 张课堂截图 |
-| 李宏毅：生成式人工智能与机器学习导论（2025） | [`docs/courses/hung-yi-lee/generative-ai-ml-2025/`](docs/courses/hung-yi-lee/generative-ai-ml-2025/) | [NTU GenAI-ML 2025 Fall](https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php) · 11 讲中文笔记 |
+| 李宏毅 · 深度强化学习 DRL | [独立课程仓库](https://github.com/VanGong1999/hung-yi-lee-learning-notes/tree/main/courses/drl) | 8 篇 · 策略梯度 · PPO · Q-learning |
+| 李宏毅 · 机器学习进阶 ML Next Step | [独立课程仓库](https://github.com/VanGong1999/hung-yi-lee-learning-notes/tree/main/courses/ml-next-step) | 13 篇 · 元学习 · 模型压缩 · 生成模型 |
+| 李宏毅 · 扩散模型 Diffusion Model | [独立课程仓库](https://github.com/VanGong1999/hung-yi-lee-learning-notes/tree/main/courses/diffusion) | 6 篇 · 图像生成 · DDPM · 概率推导 |
+| 李宏毅：加快语言模型生成速度 | [独立课程仓库](https://github.com/VanGong1999/hung-yi-lee-learning-notes/tree/main/courses/speed-up-llm-generation) | [NTU ML 2026 Spring](https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php) · Flash Attention / KV Cache · 101 张课堂截图 |
+| 李宏毅：生成式人工智能与机器学习导论（2025） | [独立课程仓库](https://github.com/VanGong1999/hung-yi-lee-learning-notes/tree/main/courses/generative-ai-ml-2025) | [NTU GenAI-ML 2025 Fall](https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php) · 11 讲中文笔记 |
 | Stanford MLSys #88 | [`docs/courses/stanford-mlsys-88/`](docs/courses/stanford-mlsys-88/) | [YouTube](https://www.youtube.com/live/PlraH57ey4k) · H100、Roofline、芯片设计与制造 |
 | PyTorch 101 | [`docs/courses/pytorch101/`](docs/courses/pytorch101/) | [YouTube](https://www.youtube.com/watch?v=LyJtbe__2i0) · 27 小时 23 分钟 · 355 张课堂截图 |
 | vLLM 小课堂 | [`docs/courses/vllm-class/`](docs/courses/vllm-class/) | [Bilibili](https://space.bilibili.com/189708420) · 27 期 · 591 张课堂截图 |
@@ -182,7 +184,7 @@ ai-inference/
 ├── docs/                        # GitHub Pages 根目录
 │   ├── vizuara/                 # Vizuara 全书、导读与 walkthrough
 │   ├── gpu-glossary/            # GPU Glossary 原文、清单与实验内容
-│   ├── courses/                 # CS336、vLLM、CUDA、PyTorch、李宏毅等课程笔记
+│   ├── courses/                 # CS336、vLLM、CUDA、PyTorch等课程笔记
 │   ├── llm-notes/               # Efficient LLM Inference 面试笔记
 │   ├── inference-engineering/   # Philip Kiely 生产推理工程
 │   └── portal-assets/           # 门户共用构建资源

@@ -401,6 +401,14 @@ body {
     ? rawSrc.slice(embeddedHash + 1)
     : location.hash.slice(1);
   const src = canonicalSource(srcInput);
+  // Keep standalone Markdown bookmarks usable after the course-site migration.
+  if (src.startsWith('courses/hung-yi-lee/')) {
+    const path = src.slice('courses/hung-yi-lee/'.length).replace(/(?:notes|README)\.md$/, '');
+    const target = new URL('https://vangong1999.github.io/hung-yi-lee-learning-notes/courses/' + path);
+    target.hash = requestedHash;
+    location.replace(target.href);
+    return;
+  }
   const loading = document.getElementById('loading');
   const errorEl = document.getElementById('error');
   const content = document.getElementById('content');
@@ -570,23 +578,6 @@ body {
       ]
     },
     {
-      name: '李宏毅：生成式人工智能与机器学习导论（2025）',
-      index: 'courses/hung-yi-lee/generative-ai-ml-2025/GenAI-ML-2025-Lecture-00-Intro-notes/notes.md',
-      files: [
-        'courses/hung-yi-lee/generative-ai-ml-2025/GenAI-ML-2025-Lecture-00-Intro-notes/notes.md',
-        'courses/hung-yi-lee/generative-ai-ml-2025/GenAI-ML-2025-Lecture-01-Generative-AI-Principles-notes/notes.md',
-        'courses/hung-yi-lee/generative-ai-ml-2025/GenAI-ML-2025-Lecture-02-Context-Engineering-notes/notes.md',
-        'courses/hung-yi-lee/generative-ai-ml-2025/GenAI-ML-2025-Lecture-03-Anatomy-of-LLM-notes/notes.md',
-        'courses/hung-yi-lee/generative-ai-ml-2025/GenAI-ML-2025-Lecture-04-Evaluation-Pitfalls-notes/notes.md',
-        'courses/hung-yi-lee/generative-ai-ml-2025/GenAI-ML-2025-Lecture-05-ML-DL-Fundamentals-notes/notes.md',
-        'courses/hung-yi-lee/generative-ai-ml-2025/GenAI-ML-2025-Lecture-06-Training-Neural-Nets-Tips-notes/notes.md',
-        'courses/hung-yi-lee/generative-ai-ml-2025/GenAI-ML-2025-Lecture-07-LLM-Learning-Process-notes/notes.md',
-        'courses/hung-yi-lee/generative-ai-ml-2025/GenAI-ML-2025-Lecture-08-Lifelong-Learning-notes/notes.md',
-        'courses/hung-yi-lee/generative-ai-ml-2025/GenAI-ML-2025-Lecture-09-Diffusion-and-Autoregressive-notes/notes.md',
-        'courses/hung-yi-lee/generative-ai-ml-2025/GenAI-ML-2025-Lecture-10-Speech-LM-History-notes/notes.md'
-      ]
-    },
-    {
       name: 'Full Stack Deep Learning 2022',
       index: 'courses/fsdl-2022/README.md',
       files: [
@@ -609,54 +600,6 @@ body {
         'courses/fsdl-2022/16-lecture07-foundation/notes.md',
         'courses/fsdl-2022/17-lecture08-teams/notes.md',
         'courses/fsdl-2022/18-lecture09-ethics/notes.md'
-      ]
-    },
-    {
-      name: '李宏毅 · 深度强化学习 DRL',
-      index: 'courses/hung-yi-lee/drl/README.md',
-      files: [
-        'courses/hung-yi-lee/drl/README.md',
-        'courses/hung-yi-lee/drl/01-policy-gradient/notes.md',
-        'courses/hung-yi-lee/drl/02-ppo/notes.md',
-        'courses/hung-yi-lee/drl/03-q-learning-basic/notes.md',
-        'courses/hung-yi-lee/drl/04-q-learning-advanced/notes.md',
-        'courses/hung-yi-lee/drl/05-continuous-action/notes.md',
-        'courses/hung-yi-lee/drl/06-actor-critic/notes.md',
-        'courses/hung-yi-lee/drl/07-sparse-reward/notes.md',
-        'courses/hung-yi-lee/drl/08-imitation-learning/notes.md'
-      ]
-    },
-    {
-      name: '李宏毅 · 机器学习进阶 ML Next Step',
-      index: 'courses/hung-yi-lee/ml-next-step/README.md',
-      files: [
-        'courses/hung-yi-lee/ml-next-step/README.md',
-        'courses/hung-yi-lee/ml-next-step/01-overview/notes.md',
-        'courses/hung-yi-lee/ml-next-step/02-anomaly-detection/notes.md',
-        'courses/hung-yi-lee/ml-next-step/03-attack-ml/notes.md',
-        'courses/hung-yi-lee/ml-next-step/04-explainable-ml/notes.md',
-        'courses/hung-yi-lee/ml-next-step/05-lifelong-learning/notes.md',
-        'courses/hung-yi-lee/ml-next-step/06-meta-maml/notes.md',
-        'courses/hung-yi-lee/ml-next-step/07-meta-other/notes.md',
-        'courses/hung-yi-lee/ml-next-step/08-autoencoder/notes.md',
-        'courses/hung-yi-lee/ml-next-step/09-network-compression/notes.md',
-        'courses/hung-yi-lee/ml-next-step/10-gan/notes.md',
-        'courses/hung-yi-lee/ml-next-step/11-flow/notes.md',
-        'courses/hung-yi-lee/ml-next-step/12-transformer/notes.md',
-        'courses/hung-yi-lee/ml-next-step/13-elmo-bert-gpt/notes.md'
-      ]
-    },
-    {
-      name: '李宏毅 · 扩散模型 Diffusion Model',
-      index: 'courses/hung-yi-lee/diffusion/README.md',
-      files: [
-        'courses/hung-yi-lee/diffusion/README.md',
-        'courses/hung-yi-lee/diffusion/01-intro/notes.md',
-        'courses/hung-yi-lee/diffusion/02-common-framework/notes.md',
-        'courses/hung-yi-lee/diffusion/03-math-part1/notes.md',
-        'courses/hung-yi-lee/diffusion/04-math-part2/notes.md',
-        'courses/hung-yi-lee/diffusion/05-math-part3/notes.md',
-        'courses/hung-yi-lee/diffusion/06-math-part4/notes.md'
       ]
     },
     {

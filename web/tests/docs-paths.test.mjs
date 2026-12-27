@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { canonicalDocsPath } from "../src/lib/docs-paths.ts";
+import { canonicalDocsPath, migratedCourseUrl } from "../src/lib/docs-paths.ts";
 
 test("old book links preserve fragments and Markdown source queries", () => {
   assert.equal(
@@ -35,13 +35,7 @@ test("all book directories and chapter links resolve", () => {
     "cuda-programming-guide-zh",
     "courses/cuda-programming",
     "courses/mxmaca-training",
-    "courses/hung-yi-lee/speed-up-llm-generation/01-flash-attention",
-    "courses/hung-yi-lee/speed-up-llm-generation/02-kv-cache",
-    "courses/hung-yi-lee/generative-ai-ml-2025",
     "courses/fsdl-2022",
-    "courses/hung-yi-lee/drl",
-    "courses/hung-yi-lee/diffusion",
-    "courses/hung-yi-lee/ml-next-step",
     "courses/vllm-office-hours",
     "courses/post-training/most-impactful-research-directions",
     "courses/post-training/post-training-course",
@@ -82,17 +76,27 @@ test('legacy source paths accept slash and dot prefixes before directory mapping
  assert.equal(canonicalDocsPath('./guides/README.md'),'vizuara/guides/README.md');
 })
 
-test('Hung-yi Lee notes are simplified Chinese and retain TeX delimiters', () => {
-  const files = [
-    new URL('../../docs/courses/hung-yi-lee/speed-up-llm-generation/01-flash-attention/notes.md', import.meta.url),
-    new URL('../../docs/courses/hung-yi-lee/speed-up-llm-generation/02-kv-cache/notes.md', import.meta.url),
-  ];
-  for (const file of files) {
-    const markdown = fs.readFileSync(file, 'utf8');
-    assert.doesNotMatch(markdown, /講|課堂|這些|為例|顯示|範圍|與/);
-    assert.match(markdown, /\\\(/);
-    assert.match(markdown, /\\\[/);
+test("Lee courses link to their independent site and preserve old bookmarks", () => {
+  const root = "https://vangong1999.github.io/hung-yi-lee-learning-notes/courses/";
+  const {books} = JSON.parse(fs.readFileSync(new URL("../src/data/catalog.json", import.meta.url)));
+  const series = books.filter(b => b.id.startsWith("hung-yi-lee-"));
+  assert.equal(series.length, 5);
+  const links = new Set();
+  for (const book of series) {
+    assert.equal(book.format, "external");
+    assert.ok(book.rootHref.startsWith(root));
+    for (const chapter of book.chapters) {
+      assert.equal(chapter.kind, "route");
+      assert.ok(chapter.href.startsWith(book.rootHref));
+      links.add(chapter.href);
+      const previous = "courses/hung-yi-lee/" + chapter.href.slice(root.length) + "notes.md";
+      const md = "md.html?src=" + encodeURIComponent(previous);
+      assert.equal(migratedCourseUrl(previous), chapter.href);
+      assert.equal(migratedCourseUrl("/ai-inference/read?src=" + encodeURIComponent(md) + "#notes"), chapter.href + "#notes");
+    }
   }
+  assert.equal(links.size,40);
+  assert.equal(migratedCourseUrl("/read?src=courses/rl-infra/index.md"), null);
 });
 
 test('standalone Markdown reader registers KaTeX for inline and block math', () => {

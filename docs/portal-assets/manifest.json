@@ -1,6 +1,6 @@
 {
   "index.html": {
-    "file": "portal-assets/index-DebiPWH3.js",
+    "file": "portal-assets/index-gI1YvGkM.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -249,7 +249,7 @@
     "src": "node_modules/katex/dist/fonts/KaTeX_Typewriter-Regular.woff2"
   },
   "src/components/ForceGraphPanel.tsx": {
-    "file": "portal-assets/ForceGraphPanel-3ssI_H4Q.js",
+    "file": "portal-assets/ForceGraphPanel-B0kGU9tu.js",
     "name": "ForceGraphPanel",
     "src": "src/components/ForceGraphPanel.tsx",
     "isDynamicEntry": true,
@@ -258,7 +258,7 @@
     ]
   },
   "src/pages/GpuGlossary.tsx": {
-    "file": "portal-assets/GpuGlossary-DqaD1WpU.js",
+    "file": "portal-assets/GpuGlossary-tS-Tccaj.js",
     "name": "GpuGlossary",
     "src": "src/pages/GpuGlossary.tsx",
     "isDynamicEntry": true,

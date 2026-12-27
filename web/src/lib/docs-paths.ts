@@ -76,3 +76,41 @@ export function canonicalDocsPath(input: string): string {
   }
   return next + suffix;
 }
+
+/** Old Reader URLs wrap a second, encoded md.html?src= URL. */
+export function migratedCourseUrl(input: string): string | null {
+  if (!input.includes("hung-yi-lee")) return null;
+  try {
+    const url = new URL(input, "https://reader.local/");
+    let path = url.pathname;
+    let hash = url.hash;
+    if (path.endsWith("/read") || path.endsWith("/md.html")) {
+      const inner = new URL(
+        url.searchParams.get("src") || "",
+        "https://reader.local/",
+      );
+      path = inner.pathname;
+      hash = hash || inner.hash;
+      if (path === "/md.html") {
+        const file = new URL(
+          inner.searchParams.get("src") || "",
+          "https://reader.local/",
+        );
+        path = file.pathname;
+        hash = hash || file.hash;
+      }
+    }
+    const match = /^\/(?:ai-inference\/)?courses\/hung-yi-lee\/(.*)$/.exec(
+      path,
+    );
+    if (!match) return null;
+    const relative = match[1].replace(/(?:notes|README)\.md$/, "");
+    return (
+      "https://vangong1999.github.io/hung-yi-lee-learning-notes/courses/" +
+      relative +
+      hash
+    );
+  } catch {
+    return null;
+  }
+}
