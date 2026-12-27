@@ -30,3 +30,6 @@ docs/vizuara/_translate/ids.txt
 output/playwright/
 cuda-programming-guide.pdf
 Andrej-Karpathy-Small-LLMs-Setup.pdf
+
+# Local video exports and production sources
+/llm-work/B站视频/
