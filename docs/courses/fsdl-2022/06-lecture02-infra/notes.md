@@ -81,11 +81,11 @@
 
 ## 1. 开场：机器学习开发的梦想与现实
 
-![标题页：Development Infrastructure & Tooling，Sergey Karayev，AUGUST 15, 2022](slides/01_title.jpg)
+![标题页：Development Infrastructure & Tooling，Sergey Karayev，AUGUST 15, 2022](slides/01_title.webp)
 
 标题页写着 **FSDL 2022**、**Development Infrastructure & Tooling**、**Sergey Karayev**、**AUGUST 15, 2022**。Sergey 欢迎大家来到 Full Stack Deep Learning 2022 的第二周，介绍今天的主题是开发基础设施与工具，并说助手 Mishka 就在旁边。
 
-![梦想与现实：提供项目说明和样本数据，得到持续改进并规模化部署的系统；现实要先处理数据](slides/02_dream_vs_reality.jpg)
+![梦想与现实：提供项目说明和样本数据，得到持续改进并规模化部署的系统；现实要先处理数据](slides/02_dream_vs_reality.webp)
 
 **机器学习开发的梦想**是：你提供一份项目说明（project spec）和一些样本数据，比如“要识别鸟，这些是鸟的样子，这是我想看到的结果”，然后就得到一个**持续改进、并且已经规模化部署**的预测系统。屏幕左侧 **Dream** 只有一条向下的箭头：
 
@@ -98,7 +98,7 @@
 - **Aggregate, process, clean, label, and version data**：不只是给一些样本数据，而是要**找到数据、汇总、处理、清洗、标注，并做版本管理**。
 - **Find model arch and weights / Write and debug model code**：找到模型架构，可能还要找预训练权重，然后看模型代码、修改、调试。
 
-![现实流程：数据（红）→ 开发（黄，带回环）→ 部署与监控（绿，回到数据）](slides/03_reality_flow.jpg)
+![现实流程：数据（红）→ 开发（黄，带回环）→ 部署与监控（绿，回到数据）](slides/03_reality_flow.webp)
 
 完整的现实流程有五个框，并带有回环：
 
@@ -114,7 +114,7 @@ Sergey 总结：这个现实大致有三部分，课程把它们分成**数据�
 
 ## 2. 基础设施全景：本讲只讲开发
 
-![基础设施全景：Data / Development / Deployment 三列上的大量工具 logo](slides/04_landscape_overview.jpg)
+![基础设施全景：Data / Development / Deployment 三列上的大量工具 logo](slides/04_landscape_overview.webp)
 
 基础设施的工具版图非常大，课程用**三讲**来覆盖。这一页把各种工具按三列摆出来，顶部还有 **“All-in-one”** 一类横跨多列的平台（SageMaker、Azure、Paperspace gradient、Domino 等）：
 
@@ -122,22 +122,22 @@ Sergey 总结：这个现实大致有三部分，课程把它们分成**数据�
 - **Development**：Distributed Training、Frameworks & Distributed Training、Resource Management、Experiment and Model Management、Software Engineering。
 - **Deployment**：Edge、Monitoring、Serving、CI / Testing 等。
 
-![高亮 Development 列：今天聚焦中间的开发部分](slides/05_landscape_development.jpg)
+![高亮 Development 列：今天聚焦中间的开发部分](slides/05_landscape_development.webp)
 
 今天集中讲**中间的开发部分**，这大概也是大家在以前的课程里最熟悉的部分：大部分时间都花在模型开发上。不过 Sergey 想**再往前一点**，先讲软件工程。
 
 ## 3. 编程语言与编辑器
 
-![Programming Language：Python；竞争者 Julia (Jupyter)、C/C++](slides/06_programming_language.jpg)
+![Programming Language：Python；竞争者 Julia (Jupyter)、C/C++](slides/06_programming_language.webp)
 
 - **Python, because of the libraries**：机器学习用 Python，原因是围绕它开发出来的各种库，它是**科学计算和数据计算的赢家**。
 - **Contenders**：**Julia (Jupyter)**、**C/C++**。口播补充：**Jupyter 这个名字里的 “Ju” 就来自 Julia**。
 
-![Editors：Vim、Emacs、Jupyter、VS Code、PyCharm](slides/07_editors.jpg)
+![Editors：Vim、Emacs、Jupyter、VS Code、PyCharm](slides/07_editors.webp)
 
 要写 Python 代码，需要一个编辑器。可以老派地用 **Vim** 或 **Emacs**；很多人直接在 **Jupyter Notebook** 或 **JupyterLab** 里写，后者也提供代码编辑窗口；**VS Code** 是非常流行的文本编辑器；专门面向 Python 的 **PyCharm** 也很好。
 
-![VS Code：Built-in git staging and diffing](slides/08_vscode.jpg)
+![VS Code：Built-in git staging and diffing](slides/08_vscode.webp)
 
 **FSDL 推荐 VS Code**，它有很多好用的功能。屏幕上的手写标注 **“Built-in git staging and diffing”** 指向左侧源代码管理面板。口播列出的优点：
 
@@ -148,7 +148,7 @@ Sergey 总结：这个现实大致有三部分，课程把它们分成**数据�
 
 ## 4. Linter 与类型提示
 
-![Linters and Type Hints：代码风格、静态分析、静态类型检查；Problems 面板三条报错](slides/09_linters_type_hints.jpg)
+![Linters and Type Hints：代码风格、静态分析、静态类型检查；Problems 面板三条报错](slides/09_linters_type_hints.webp)
 
 左侧三条要点：
 
@@ -186,11 +186,11 @@ Sergey 说这些都会在实验课里配置好，到时候能看到效果，这�
 
 ## 5. Jupyter Notebook：优点、问题与 nbdev
 
-![Jupyter Notebooks：数据科学的基础，适合项目的 first draft](slides/10_jupyter.jpg)
+![Jupyter Notebooks：数据科学的基础，适合项目的 first draft](slides/10_jupyter.webp)
 
 很多人在 Jupyter Notebook 里开发。Notebook **已经成为数据科学的基础**，而且理由充分：它很适合作为**项目的第一稿（first draft）**。打开 notebook 就可以开始写代码，开始之前几乎不用考虑什么，而且能马上看到输出，这种**快速反馈循环**非常好。右侧截图是 Vega 的示例 notebook **“Faceted Scatter Plot with Linked Brushing”**。口播提到 **Jeremy Howard** 是很好的实践者，看 fast.ai 课程视频就能看到他把 notebook 用到极致。
 
-![Problems with notebooks：编辑器原始、乱序执行、难以版本管理；5 reasons why jupyter notebooks suck](slides/11_notebook_problems.jpg)
+![Problems with notebooks：编辑器原始、乱序执行、难以版本管理；5 reasons why jupyter notebooks suck](slides/11_notebook_problems.webp)
 
 但 notebook 也有问题：
 
@@ -201,13 +201,13 @@ Sergey 说这些都会在实验课里配置好，到时候能看到效果，这�
 
 右侧是一篇文章截图，标题 **“5 reasons why jupyter notebooks suck”**，作者 Alexander Mueller，日期 **Mar 24, 2018**，配图说明 “How it feels like managing jupyter notebooks (Complexity © https://www.flickr.com/photos/bitterjug/7676055210)”。底部链接：https://towardsdatascience.com/5-reasons-why-jupyter-notebooks-suck-4dc201e27086
 
-![Counterpoint: nbdev：一个 notebook 同时产出 GitHub、quarto 文档、conda 包和 pip 包](slides/12_nbdev.jpg)
+![Counterpoint: nbdev：一个 notebook 同时产出 GitHub、quarto 文档、conda 包和 pip 包](slides/12_nbdev.webp)
 
 对上面所有问题的反方观点是：这些其实都可以修好，**Jeremy Howard 正在用 nbdev 做这件事**。nbdev 让你可以**在 notebook 里同时写文档、代码和代码的测试**。图中央是一个 deck of cards 的 notebook，箭头分别指向 GitHub 上的 pages 构建、quarto 文档（Deck.pop）、Anaconda 上的 **fastai / packages / cards-deck 0.0.3**，以及 pip 上的 **cards-deck 0.0.3**。底部链接 https://nbdev.fast.ai
 
 ## 6. FSDL 推荐：VS Code 里的 Notebook、模块化与调试（演示）
 
-![FSDL Recommendation：Write code in modules imported into notebooks](slides/13_fsdl_recommendation.jpg)
+![FSDL Recommendation：Write code in modules imported into notebooks](slides/13_fsdl_recommendation.webp)
 
 **FSDL 的推荐**是：照样使用 notebook，而且使用 **VS Code 内置的 notebook 支持**。Sergey 说他基本不在浏览器里写，一直在 VS Code 里，但以 notebook 的风格编码。同时，他通常**把代码写在模块里，再导入到 notebook 中**（屏幕：**Write code in modules imported into notebooks**）。配合**自动重载（live reload / autoreload）**，修改模块里的代码后重新运行 notebook，就能拿到更新后的代码。另外还有终端、文件浏览等方便的功能。页面顶部链接：https://github.com/full-stack-deep-learning/sample-repo
 
@@ -261,13 +261,13 @@ sc.sample_method()
 
 输出 **42**。底部终端显示 `(base) sample-repo git:(main)`。
 
-![调试：sample_module.py 第 6 行打断点，单元格上的 Debug Cell，输出 42](slides/14_debugging_notebook.jpg)
+![调试：sample_module.py 第 6 行打断点，单元格上的 Debug Cell，输出 42](slides/14_debugging_notebook.webp)
 
 这种做法还能带来**非常好的调试体验**（屏幕：**Enables awesome debugging**）。要调试代码时，在右侧 `sample_module.py` 的 `return self.x` 一行打断点（红色圆点），然后用单元格上的 **Debug Cell** 命令启动，就会在断点处进入调试器。输出仍然是 **42**。Sergey 强调：不用离开编辑器，就能完成很多事情。
 
 ## 7. Streamlit：可分享的交互小应用
 
-![Streamlit：Decorate Python code / Get interactive applets](slides/15_streamlit.jpg)
+![Streamlit：Decorate Python code / Get interactive applets](slides/15_streamlit.webp)
 
 Notebook 很好，但有时你想要更交互的东西，或者想分享给全世界的东西。**Streamlit** 让你**给 Python 代码加“装饰”**：写一个 Python 脚本，加上控件和数据加载之类的组件，就能得到**交互式小应用**。比如某个变量由滑块控制，整个脚本会被高效地重新运行。满意之后可以把应用发布到网上，把 Streamlit 地址分享给受众。
 
@@ -290,7 +290,7 @@ st.line_chart(df)
 
 ## 8. Python 环境管理：conda + pip-tools + Makefile
 
-![Environment：目标与实现方式](slides/16_environment.jpg)
+![Environment：目标与实现方式](slides/16_environment.webp)
 
 搭建 Python 环境其实可能相当麻烦。深度学习通常要用 GPU，GPU 需要 **CUDA** 库；Python 有版本；每个依赖（比如 PyTorch、NumPy）也有自己的特定版本。另外有些依赖是生产用的（比如 **torch**），有些只在开发时用（比如代码格式化工具 **black**，或静态分析工具 **mypy**），最好把两者分开。
 
@@ -312,7 +312,7 @@ st.line_chart(df)
 
 ## 9. Labs 1–3 与软件工程小结
 
-![Go through Labs 1-3!：Labs 1-3: CNNs, Transformers, Pytorch Lightning](slides/17_labs_1_3.jpg)
+![Go through Labs 1-3!：Labs 1-3: CNNs, Transformers, Pytorch Lightning](slides/17_labs_1_3.webp)
 
 Sergey 请大家完成 **Labs 1–3**，它们已经发布了。页面标题是 **Labs 1-3: CNNs, Transformers, Pytorch Lightning**，说明写道：作为 FSDL 2022 的一部分，我们将逐步开发一个完整的深度学习代码库，创建并部署一个能够理解手写段落内容的模型。
 
@@ -332,7 +332,7 @@ Sergey 请大家完成 **Labs 1–3**，它们已经发布了。页面标题是 
 
 ## 10. 为什么需要深度学习框架
 
-![Why do we need frameworks?：Numpy 写的 Linear 类](slides/18_why_frameworks.jpg)
+![Why do we need frameworks?：Numpy 写的 Linear 类](slides/18_why_frameworks.webp)
 
 - **Deep Learning is not lot of code with a matrix math library (Numpy)**：如果有像 NumPy 这样的矩阵数学库，深度学习本身**代码并不多**。fast.ai 课程在这方面做得很好，让你自己从头构建一个深度学习库，你会发现代码量很少。
 - **BUT: auto-differentiation and CUDA are a lot of work**：**但是自动微分和 CUDA 是大量工作**。要把东西部署到 CUDA 上利用 GPU，还要考虑自己写的奇怪层该怎么求导，这些维护起来会很多。再加上文献里发表的各种层（比如卷积层）和各种优化器，代码量就很大了，这时就需要框架。
@@ -365,7 +365,7 @@ class Linear:
 
 ## 11. 选哪个框架：PyTorch 的统治地位
 
-![Which to use?：Josh Tobin 推文 jax for researchers / pytorch for engineers / tensorflow for boomers](slides/19_which_framework_tweet.jpg)
+![Which to use?：Josh Tobin 推文 jax for researchers / pytorch for engineers / tensorflow for boomers](slides/19_which_framework_tweet.webp)
 
 该用哪个框架？Sergey 说 Josh 大约一年前回答得很简洁。推文内容：
 
@@ -377,7 +377,7 @@ class Linear:
 
 作者 **Josh Tobin @josh_tobin_**，时间 **6:24 PM · Mar 11, 2021**，互动数 **263 Retweets、65 Quote Tweets、2,884 Likes**。**PyTorch 是 Full Stack Deep Learning 的选择。**
 
-![But seriously：Hugging Face 模型数量柱状图与论文中 PyTorch 对 TensorFlow 的占比](slides/20_pytorch_dominance.jpg)
+![But seriously：Hugging Face 模型数量柱状图与论文中 PyTorch 对 TensorFlow 的占比](slides/20_pytorch_dominance.webp)
 
 不过认真地说：
 
@@ -397,7 +397,7 @@ class Linear:
 
 ## 12. PyTorch 与 PyTorch Lightning
 
-![PyTorch：Excellent dev experience；FashionMNIST 与 NeuralNetwork 代码](slides/21_pytorch.jpg)
+![PyTorch：Excellent dev experience；FashionMNIST 与 NeuralNetwork 代码](slides/21_pytorch.webp)
 
 - **Excellent dev experience**：**开发体验极好**。
 - **Production-ready as is, and even faster with TorchScript**：**本身就可以用于生产**，用 **TorchScript** 编译模型还能更快。人们以前说它可能有点慢，但它本身已经可以用于生产。
@@ -437,7 +437,7 @@ class NeuralNetwork(nn.Module):
 model = NeuralNetwork()
 ~~~
 
-![+ Pytorch Lightning：LitAutoEncoder 与 Trainer(gpus=4, precision=16)](slides/22_pytorch_lightning.jpg)
+![+ Pytorch Lightning：LitAutoEncoder 与 Trainer(gpus=4, precision=16)](slides/22_pytorch_lightning.webp)
 
 **PyTorch Lightning** 是实验课里使用的框架（底部：**What we use in labs!**）。它给代码提供清晰的结构：模型代码放哪、优化器代码放哪、训练代码和评估代码放哪、数据加载器应该长什么样。只要按 Lightning 期望的方式组织代码，就可以在 CPU、GPU、任意数量的 GPU 或 TPU 上运行，**只需要改几个字符**。
 
@@ -504,7 +504,7 @@ trainer.fit(model, train_loader, val_loader)
 
 ## 13. fastai、TensorFlow 与 JAX
 
-![Another possibility: FastAI：Applications / High level API / Mid level API / Low level API](slides/23_fastai.jpg)
+![Another possibility: FastAI：Applications / High level API / Mid level API / Low level API](slides/23_fastai.webp)
 
 另一个选择是 **fastai** 软件，它和 fast.ai 课程一起开发：
 
@@ -523,7 +523,7 @@ trainer.fit(model, train_loader, val_loader)
 
 Sergey 认为它的主要问题是代码风格很不一样，整体上和主流 PyTorch 有点不同；如果全身心投入，它可以非常强大。**FSDL 推荐 PyTorch Lightning。** 链接 https://docs.fast.ai
 
-![TensorFlow：Keras 的 MNIST 示例](slides/24_tensorflow.jpg)
+![TensorFlow：Keras 的 MNIST 示例](slides/24_tensorflow.webp)
 
 **TensorFlow 不只是给 “boomers” 用的**：
 
@@ -552,7 +552,7 @@ model.fit(x_train, y_train, epochs=5)
 model.evaluate(x_test, y_test)
 ~~~
 
-![Jax：General vectorization, auto-differentiation, and compilation to GPU/TPU code](slides/25_jax.jpg)
+![Jax：General vectorization, auto-differentiation, and compilation to GPU/TPU code](slides/25_jax.webp)
 
 **JAX** 是 Google 较新的项目，屏幕上只有一条：**General vectorization, auto-differentiation, and compilation to GPU/TPU code**。口播解释：它其实**不专门针对深度学习**，而是关于**各种代码的通用向量化和自动微分**，包括物理模拟之类的代码；凡是能用 JAX 表达的，都会被编译成 GPU 或 TPU 代码，而且非常快。做深度学习时，还有单独的框架，比如 **Flax** 或 **Haiku**。FSDL 的态度是：**有特定需求时再用**，比如你在研究某种比较奇怪的东西；或者你在 Google 工作、不允许用 PyTorch，这也是用 JAX 的好理由。
 
@@ -560,18 +560,18 @@ model.evaluate(x_test, y_test)
 
 Sergey 接着讲**元框架和模型库（model zoos）**。模型库的意思是：你当然可以从空白的 PyTorch 开始，但大多数时候你会从别人开发并发布的**模型架构**开始，很多时候还会从**预训练模型**开始。也就是别人在特定数据上训练了这个架构，保存了权重并上传到 hub，你可以下载下来，**不从零开始**，而是从预训练模型开始。
 
-![PYTORCH HUB：预训练模型仓库，分类 All / Audio / Generative / Nlp / Scriptable / Vision](slides/26_pytorch_hub.jpg)
+![PYTORCH HUB：预训练模型仓库，分类 All / Audio / Generative / Nlp / Scriptable / Vision](slides/26_pytorch_hub.webp)
 
 **PyTorch Hub** 页面写着：**Discover and publish models to a pre-trained model repository designed for research exploration. Check out the models for Researchers, or learn How it Works.** 并注明 **This is a beta release**。分类标签有 **All、Audio、Generative、Nlp、Scriptable、Vision**。下方展示 **HybridNets**（296，Reworked - End2End Perception Network）、**3D ResNet**（66，Resnet Style Video classification networks pretrained on the Kinetics 400 dataset）等模型卡片。
 
-![Interoperability ONNX：Open standard for saving deep learning models；Can convert PyTorch → TF](slides/27_onnx.jpg)
+![Interoperability ONNX：Open standard for saving deep learning models；Can convert PyTorch → TF](slides/27_onnx.webp)
 
 - **Open standard for saving deep learning models**：**保存深度学习模型的开放标准**。
 - **Can convert PyTorch -> TF, etc.**
 
 ONNX 的想法是：深度学习模型其实都差不多，我们知道 MLP 层是什么、CNN 层是什么，不管它是用 PyTorch、TensorFlow 还是 Caffe 写的，都应该能在不同代码库之间移植，因为真正关心的是**权重，而权重只是数字**。ONNX 这种格式可以在 PyTorch 和 TensorFlow 之间互相转换。它**可能效果很好，也可能不太好**，会遇到一些边界情况；如果你需要做这件事，值得一试，但不一定对所有类型的模型都有效。右侧 **Frameworks & Converters** 列出 Caffe2、Yandex CatBoost、Chainer、Cognitive Toolkit、CoreML、Transformers、Keras、LibSVM、MATLAB、MindSpore、mxnet、MyCaffe、NCNN、NeoML、PaddlePaddle、PyTorch、SAS、SIEMENS、SciKit Learn、TensorFlow、XGBoost、WOLFRAM 等。
 
-![Hugging Face：60K 预训练模型，7.5K 数据集](slides/28_huggingface.jpg)
+![Hugging Face：60K 预训练模型，7.5K 数据集](slides/28_huggingface.webp)
 
 - **The most popular Model Zoo: 60K pre-trained models**：**最流行的模型库，6 万个预训练模型**。从 NLP 起步，后来扩展到音频分类、图像分类、目标检测等各种任务。
 - **Transformers library that works with PyTorch, TF, Jax**：有一个 Transformers 库，支持 PyTorch、TensorFlow、JAX。
@@ -580,7 +580,7 @@ ONNX 的想法是：深度学习模型其实都差不多，我们知道 MLP 层�
 
 页面顶部的任务及模型数：**Audio Classification 142 models、Image Classification 539 models、Object Detection 31 models、Question Answering 2045 models、Summarization 488 models、Text Classification 8302 models、Translation 1407 models**。Sergey 认为这是很棒的资源，值得去看看。
 
-![TIMM：SOTA 计算机视觉模型集合，作者 Ross Wightman](slides/29_timm.jpg)
+![TIMM：SOTA 计算机视觉模型集合，作者 Ross Wightman](slides/29_timm.webp)
 
 - **Collection of SOTA computer vision models + related code**：**最先进计算机视觉模型及相关代码的集合**。
 - **By Ross Wightman**。
@@ -613,7 +613,7 @@ import torch
 
 ## 15. 分布式训练的场景与平凡并行
 
-![Scenarios：多台机器、每台多张 GPU；数据批和模型参数是否能放进单张 GPU](slides/30_scenarios.jpg)
+![Scenarios：多台机器、每台多张 GPU；数据批和模型参数是否能放进单张 GPU](slides/30_scenarios.webp)
 
 分布式训练的场景：
 
@@ -621,7 +621,7 @@ import torch
 - **Data batch may: Fit on a single GPU / Or not**：**一个数据批**可能放得进单张 GPU，也可能放不进。
 - **Model parameters may: Fit on a single GPU / Or not**：**模型参数**可能放得进单张 GPU，也可能放不进。
 
-![Trivial Parallelism：在其他 GPU 和/或机器上启动更多独立实验](slides/31_trivial_parallelism.jpg)
+![Trivial Parallelism：在其他 GPU 和/或机器上启动更多独立实验](slides/31_trivial_parallelism.webp)
 
 最简单的情况是**数据批和模型参数都能放进单张 GPU**，这叫**平凡并行（Trivial Parallelism）**：
 
@@ -629,7 +629,7 @@ import torch
 
 ## 16. 数据并行：原理、互连与加速比
 
-![Data Parallelism：把一个 batch 分到多张 GPU，再平均梯度；需要 NVLink 等快速互连](slides/32_data_parallelism.jpg)
+![Data Parallelism：把一个 batch 分到多张 GPU，再平均梯度；需要 NVLink 等快速互连](slides/32_data_parallelism.webp)
 
 接下来的情况是：**模型仍然能放进单张 GPU，但数据放不下**。通常的做法是**数据并行（Data Parallelism）**：
 
@@ -638,7 +638,7 @@ import torch
 
 口播解释：GPU 通常通过 **PCI** 接口连到计算机，如果没有其他连接，所有数据都得一直走 PCI 总线；如果 GPU 之间有 **NVLink** 这样更快的互连，数据就可以不走 PCI 总线，直接通过快速互连传输。
 
-![Speedup：服务器卡线性加速；消费级 Titan V 为 1.00、1.62、3.25、5.18](slides/33_speedup.jpg)
+![Speedup：服务器卡线性加速；消费级 Titan V 为 1.00、1.62、3.25、5.18](slides/33_speedup.webp)
 
 - **Expect a linear speedup for server cards**：**服务器卡（A100、A6000、V100）可以期待线性加速**。
 - **But a sublinear speedup for consumer cards (2-3x for 4 GPUs)**：**消费级卡是次线性加速（4 张 GPU 约 2–3 倍）**。
@@ -660,7 +660,7 @@ import torch
 
 ## 17. 数据并行的实现：DDP、Horovod 与 Lightning
 
-![Data Parallelism 实现：Lightning 的 ddp、horovod 启动命令，以及 V100 训练时间表](slides/34_data_parallelism_impl.jpg)
+![Data Parallelism 实现：Lightning 的 ddp、horovod 启动命令，以及 V100 训练时间表](slides/34_data_parallelism_impl.webp)
 
 - **PyTorch has a robust DistributedDataParallel library**：PyTorch 有完善的 **DistributedDataParallel（DDP）** 库。
 - **Horovod is a third-party library for the same (and more)**：**Horovod** 是做同样事情（而且更多）的第三方库。
@@ -703,7 +703,7 @@ horovodrun -np 8 -H hostname1:4,hostname2:4 python train.py
 
 ## 18. 模型放不下一张卡：分片数据并行与 ZeRO
 
-![Going beyond simple data-parallel：Sharded data-parallelism、Pipelined model-parallelism、Tensor-parallelism](slides/35_going_beyond.jpg)
+![Going beyond simple data-parallel：Sharded data-parallelism、Pipelined model-parallelism、Tensor-parallelism](slides/35_going_beyond.webp)
 
 更高级的场景是**模型本身也放不进一张 GPU**：模型有数十亿参数。这时不仅要分散数据，还要把**模型**分散到多张 GPU 上。有三种主要方案：
 
@@ -711,7 +711,7 @@ horovodrun -np 8 -H hostname1:4,hostname2:4 python train.py
 - **Pipelined model-parallelism**（流水线模型并行）
 - **Tensor-parallelism**（张量并行）
 
-![Sharded Data-Parallelism：GPU 显存构成与 ZeRO 各阶段，120GB → 31.4GB → 16.6GB → 1.9GB](slides/36_sharded_memory.jpg)
+![Sharded Data-Parallelism：GPU 显存构成与 ZeRO 各阶段，120GB → 31.4GB → 16.6GB → 1.9GB](slides/36_sharded_memory.webp)
 
 分片数据并行从这个问题开始：**GPU 显存里到底装了什么？** 左侧列出：
 
@@ -735,7 +735,7 @@ horovodrun -np 8 -H hostname1:4,hostname2:4 python train.py
 
 口播：基线是把所有这些都发给每张 GPU，在这个例子里大约占 **129 GB**（屏幕写的是 **120GB**）。**分片（sharding）** 是数据库里的概念：把一个数据源拆成多个分片，分布式系统里每个节点只保存其中一片。第一阶段只分片**优化器状态**；第二阶段同样处理**梯度**，叫 **ZeRO-2**；更进一步，连**模型参数本身**也分片，叫 **ZeRO-3**。这能带来**一个数量级的显存降低**，意味着 **batch size 可以大 10 倍**。
 
-![Sharded Data-Parallelism 动画：GPU2 broadcasts the parameters for M2](slides/37_zero3_video.jpg)
+![Sharded Data-Parallelism 动画：GPU2 broadcasts the parameters for M2](slides/37_zero3_video.webp)
 
 Sergey 推荐观看链接里的讲解视频。动画展示四张 GPU（GPU_0 到 GPU_3），各有一份数据 Data_0 到 Data_3，模型被分成 M_0、M_1、M_2、M_3 等块。这一帧的字幕是 **GPU_2 broadcasts the parameters for M_2**。底部文字：**Literally pass around model params between GPUs as computation is proceeding!** 视频链接：https://www.microsoft.com/en-us/research/blog/zero-deepspeed-new-system-optimizations-enable-training-models-with-over-100-billion-parameters/
 
@@ -743,7 +743,7 @@ Sergey 推荐观看链接里的讲解视频。动画展示四张 GPU（GPU_0 到
 
 ## 19. ZeRO-3 的实现与 ZeRO-Offload
 
-![Sharded Data-Parallel：DeepSpeed、FairScale；trainer = Trainer(strategy="ddp_sharded")](slides/38_sharded_impl.jpg)
+![Sharded Data-Parallel：DeepSpeed、FairScale；trainer = Trainer(strategy="ddp_sharded")](slides/38_sharded_impl.webp)
 
 - **Implemented by Deepspeed library from Microsoft, as well as Fairscale library from Facebook. And recently, natively by PyTorch.**：由微软的 **DeepSpeed**、Facebook 的 **FairScale** 实现，最近 PyTorch 也原生实现了。
   - **ZeRO-3 is called Fully-sharded DataParallel by Fairscale and PyTorch.**：在 FairScale 和 PyTorch 里，ZeRO-3 叫 **Fully-sharded DataParallel（FSDP）**。
@@ -756,7 +756,7 @@ trainer = Trainer(strategy="ddp_sharded")
 
 口播：用 PyTorch Lightning，只需很小的改动就能尝试 sharded DDP；试试看能不能看到大幅显存降低，这可能对应训练加速。
 
-![ZeRO-Offload：只在当下把 GPU 需要的参数发给它；同样的原则可用于单张 GPU](slides/39_zero_offload.jpg)
+![ZeRO-Offload：只在当下把 GPU 需要的参数发给它；同样的原则可用于单张 GPU](slides/39_zero_offload.webp)
 
 - **ZeRO-3 principle: only send the GPU the params it needs in the moment**：**ZeRO-3 的原则是：只在当下把 GPU 需要的参数发给它**。
 - **Same principle can be applied to a single GPU**：**同样的原则可以应用到单张 GPU**。
@@ -765,14 +765,14 @@ trainer = Trainer(strategy="ddp_sharded")
 
 ## 20. 流水线模型并行与张量并行
 
-![Pipelined Model-Parallelism：朴素实现只有一张 GPU 在工作；流水线提高利用率](slides/40_pipelined.jpg)
+![Pipelined Model-Parallelism：朴素实现只有一张 GPU 在工作；流水线提高利用率](slides/40_pipelined.webp)
 
 - **Trivial to implement naively, but results in only one GPU being active at a time**：**朴素实现很简单，但同一时刻只有一张 GPU 在工作**。比如模型有三层、有三张 GPU，可以把每层放到一张 GPU 上，在 PyTorch 里很容易写。
 - **Libraries like DeepSpeed and FairScale (and native PyTorch) make it better.**
 
 右侧图 **Pipeline Parallelism** 把模型的三段放到三张 GPU 上。中间的时间图里，Worker 4 到 Worker 1 依次执行前向 F_0 到 F_3，再反向 B_3 到 B_0，中间有一段 **“Bubble” of idle time**（空闲气泡）。下方的流水线图把 batch 切成多个 micro-batch，让各 Worker 交错执行 F 和 B，大部分时间都在工作。口播：需要**调节流水线程度、batch size，以及如何把模型切到各 GPU 上**，所以它不像分片数据并行那样“设置好就不用管”。
 
-![Tensor Parallelism：矩阵乘法本身可以分布到多张 GPU；NVIDIA Megatron-LM](slides/41_tensor_parallelism.jpg)
+![Tensor Parallelism：矩阵乘法本身可以分布到多张 GPU；NVIDIA Megatron-LM](slides/41_tensor_parallelism.webp)
 
 - **Matrix multiplication itself can be distributed over GPUs**：**矩阵乘法本身就可以分布到多张 GPU 上**，因为矩阵乘法并不要求整个矩阵都在一张 GPU 上。
 - **NVIDIA published Megatron-LM repo which does this for the Transformer**：NVIDIA 发布了 **Megatron-LM** 仓库，为 Transformer 实现了这一点，并且被广泛使用。
@@ -781,7 +781,7 @@ trainer = Trainer(strategy="ddp_sharded")
 
 ## 21. BLOOM 的 3D 并行与分布式训练小结
 
-![BLOOM (GPT-3 sized LM)：组件来自 DeepSpeed 与 Megatron-LM；BUT 段落](slides/42_bloom.jpg)
+![BLOOM (GPT-3 sized LM)：组件来自 DeepSpeed 与 Megatron-LM；BUT 段落](slides/42_bloom.webp)
 
 如果真的需要扩展，可以**把这些方法全部用上**。真正需要扩展的是 GPT-3 规模的语言模型，比如最近训练完成的 **BLOOM**。
 
@@ -804,7 +804,7 @@ trainer = Trainer(strategy="ddp_sharded")
 
 口播：他们也写道，自从开始这项工作以来，**ZeRO stage 3 的性能已经大幅提升**，如果今天重新开始，也许**只用分片数据并行就够了**。
 
-![Conclusion：模型+数据放得进一张 GPU 就很好；否则尝试 DistributedDataParallel](slides/43_conclusion_distributed.jpg)
+![Conclusion：模型+数据放得进一张 GPU 就很好；否则尝试 DistributedDataParallel](slides/43_conclusion_distributed.webp)
 
 屏幕上这一页显示两条：
 
@@ -815,7 +815,7 @@ trainer = Trainer(strategy="ddp_sharded")
 
 ## 22. 其他加速手段：DeepSpeed 技巧、MosaicML Composer、Explorer、FFCV
 
-![Other ways to speed up：DeepSpeed 和 Fairscale 提供的其他技巧](slides/44_other_speedups.jpg)
+![Other ways to speed up：DeepSpeed 和 Fairscale 提供的其他技巧](slides/44_other_speedups.webp)
 
 **DeepSpeed and Fairscale (and Lightning) provide other tricks...** 右侧列表：
 
@@ -827,13 +827,13 @@ trainer = Trainer(strategy="ddp_sharded")
 
 左下角写着 **Speed**。链接 https://www.deepspeed.ai/training/
 
-![Even More Training Tricks：NLP 的 Alibi 与序列长度 warmup；视觉的图像尺寸 warmup](slides/45_even_more_tricks.jpg)
+![Even More Training Tricks：NLP 的 Alibi 与序列长度 warmup；视觉的图像尺寸 warmup](slides/45_even_more_tricks.webp)
 
 - **There are things that can improve convergence speed**：有一些方法能**提高收敛速度**。
 - **For NLP, can use Alibi instead of position encoding and train on shorter sequences, and use sequence length warmup.**：NLP 中可以用 **Alibi** 代替位置编码，它能扩展到几乎任意长度的序列，因此可以**先在较短序列上训练**，再用**序列长度 warmup** 逐步加长，而不会破坏位置信息。
 - **For vision, can use image size warmup, smooth labels, use special optimizer, and more.**：视觉中可以用**图像尺寸 warmup**（逐步增大图像尺寸）、标签平滑、特殊优化器等。
 
-![MosaicML Composer：成本对比 GPT-2 125M $255/$150，ResNet-50 $116/$15，DeepLab-v3 $110/$36](slides/46_mosaic_composer.jpg)
+![MosaicML Composer：成本对比 GPT-2 125M $255/$150，ResNet-50 $116/$15，DeepLab-v3 $110/$36](slides/46_mosaic_composer.webp)
 
 这些技巧由 **MosaicML Composer** 库实现，他们报告了一些很不错的加速，而且实现起来很容易。
 
@@ -878,7 +878,7 @@ my_model = cf.apply_squeeze_excite(my_model)
 
 链接 https://www.mosaicml.com
 
-![MosaicML Explorer：MosaicML Mild，成本 $11.04，top-1 准确率 76.64%，时间 27m 09s](slides/47_mosaic_explorer.jpg)
+![MosaicML Explorer：MosaicML Mild，成本 $11.04，top-1 准确率 76.64%，时间 27m 09s](slides/47_mosaic_explorer.webp)
 
 MosaicML 还有一个网页工具 **MosaicML Explorer**，可以看训练模型在**时间与成本**上的**效率前沿（efficient frontier）**。链接 https://explorer.mosaicml.com
 
@@ -903,7 +903,7 @@ MosaicML 还有一个网页工具 **MosaicML Explorer**，可以看训练模型�
 
 底部选中的 recipe：**MosaicML Mild**，Cost **$11.04**，Top-1 accuracy **76.64%**，Time **27m 09s**。
 
-![FFCV：Loader 代码与 Training Performance 柱状图](slides/48_ffcv.jpg)
+![FFCV：Loader 代码与 Training Performance 柱状图](slides/48_ffcv.webp)
 
 还有一些研究性质的库，比如 **FFCV**，专门优化**数据流**，一些简单的技巧就能大幅加速。这些东西以后可能会进入主流 PyTorch，但值得一试，尤其是训练视觉模型时。链接 https://ffcv.io
 
@@ -938,7 +938,7 @@ FFCV 的一个 epoch 时间被当作基准 1，左边配置下 PyTorch 和 Light
 
 ## 23. 为什么算力重要，以及 GPU 基础
 
-![Why compute matters：AlexNet to AlphaGo Zero: A 300,000x Increase in Compute；大语言模型参数规模](slides/49_why_compute.jpg)
+![Why compute matters：AlexNet to AlphaGo Zero: A 300,000x Increase in Compute；大语言模型参数规模](slides/49_why_compute.webp)
 
 接下来讲深度学习需要的算力。左图来自 OpenAI，标题 **AlexNet to AlphaGo Zero: A 300,000x Increase in Compute**，纵轴 **Petaflop/s-day (Training)** 为对数刻度，从 0.00001 到 10,000，横轴从 2012 年起。图上标出 AlexNet、Dropout、DQN、Visualizing and Understanding Conv Nets、GoogleNet、VGG、Seq2Seq、DeepSpeech2、ResNets、Xception、Neural Architecture Search、Neural Machine Translation、AlphaZero、AlphaGo Zero 等。来源 https://openai.com/blog/ai-and-compute/
 
@@ -946,7 +946,7 @@ FFCV 的一个 epoch 时间被当作基准 1，左边配置下 PyTorch 和 Light
 
 口播：这些图展示了顶级模型所需算力在对数尺度上增长了多少，一直延伸到 2022 年的 GPT-3 等大语言模型，它们非常大，训练需要巨量的 petaflops。
 
-![GPU Basics：NVIDIA 一直是唯一选择；Google TPU 也很好（仅在 GCP 云上）](slides/50_gpu_basics.jpg)
+![GPU Basics：NVIDIA 一直是唯一选择；Google TPU 也很好（仅在 GCP 云上）](slides/50_gpu_basics.webp)
 
 - **NVIDIA has been the only choice for a while**
 - **Google TPUs are also very nice (only in the GCP cloud)**
@@ -959,7 +959,7 @@ FFCV 的一个 epoch 时间被当作基准 1，左边配置下 PyTorch 和 Light
 
 ## 24. GPU 对比表与基准测试
 
-![GPU Comparison：K80 到 A6000 的架构、显存、TFLOPS 与 16bit 支持](slides/51_gpu_comparison.jpg)
+![GPU Comparison：K80 到 A6000 的架构、显存、TFLOPS 与 16bit 支持](slides/51_gpu_comparison.webp)
 
 | Card | Release | Arch | Use-case | RAM (Gb) | 32bit TFlops | Tensor TFlops | 16bit |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -975,7 +975,7 @@ FFCV 的一个 epoch 时间被当作基准 1，左边配置下 PyTorch 和 Light
 
 口播：基本上每隔一两年就有新架构，从 2014 年 Kepler 的 K80、K40 一直到 2020 年起的 Ampere。有些卡用于服务器，有些用于消费级；**如果是商业用途，按规定只能用服务器卡**。显存越大越好。**Tensor TFlops** 一列是 NVIDIA 专门为深度学习设计的 **Tensor Core** 的算力，用于 float32 和 float16 的混合精度，比单纯的 32 位 TFLOPS 高得多。**使用 16 位训练，显存容量实际上大约翻倍。** 这些 TFLOPS 是理论值。
 
-![Benchmarks：Lambda PyTorch Training GPU Benchmarks，相对 1x V100 32GB 的吞吐](slides/52_lambda_benchmarks.jpg)
+![Benchmarks：Lambda PyTorch Training GPU Benchmarks，相对 1x V100 32GB 的吞吐](slides/52_lambda_benchmarks.webp)
 
 - **A100 is >2.5x faster than V100**
 
@@ -983,7 +983,7 @@ FFCV 的一个 epoch 时间被当作基准 1，左边配置下 PyTorch 和 Light
 
 口播：A100 有几种型号，**PCIe 和 SXM4 的区别在于数据送进 GPU 的速度**，**40 GB 和 80 GB 的区别在于 GPU 能装多少数据**。最近的 RTX A4000、A5000、A6000 以及 A40 都比 V100 好。链接 https://lambdalabs.com/gpu-benchmarks
 
-![Benchmarks：AIME，ResNet-50 跑完 1.4M 图像的时间](slides/53_aime_benchmarks.jpg)
+![Benchmarks：AIME，ResNet-50 跑完 1.4M 图像的时间](slides/53_aime_benchmarks.webp)
 
 - **Time for ResNet-50 to go through 1.4M images**
 - **4xA100 vs 4xV100:**
@@ -1008,7 +1008,7 @@ FFCV 的一个 epoch 时间被当作基准 1，左边配置下 PyTorch 和 Light
 
 ## 25. 云厂商与 TPU
 
-![Cloud Providers：AWS、GCP、Microsoft Azure 是重量级厂商](slides/54_cloud_providers.jpg)
+![Cloud Providers：AWS、GCP、Microsoft Azure 是重量级厂商](slides/54_cloud_providers.webp)
 
 我们可以买这些 GPU，也可以在云上使用。屏幕上：**Amazon Web Services, Google Cloud Platform, Microsoft Azure are the heavyweights.**
 
@@ -1017,7 +1017,7 @@ FFCV 的一个 epoch 时间被当作基准 1，左边配置下 PyTorch 和 Light
 - **GCP is special because it also has TPU's**：三家里 GCP 的特别之处是还有 TPU。
 - **Startups are Lambda Labs, Paperspace, Coreweave, and others**：创业公司有 Lambda Labs、Paperspace、CoreWeave 等。口播还提到 Datacrunch、Jarvis 等。
 
-![TPUs：MLPerf 1.0 对比；A100、TPU v2、TPU v3 的 TFLOPS 与价格](slides/55_tpus.jpg)
+![TPUs：MLPerf 1.0 对比；A100、TPU v2、TPU v3 的 TFLOPS 与价格](slides/55_tpus.webp)
 
 - **TPU v4 are fastest, but not quite in GA yet**：**TPU v4 最快，但还没有完全正式发布**。
 - **TPU v3 are quite fast and excel at scaling (fast interconnect)**：**TPU v3 也很快，擅长扩展（快速互连）**。
@@ -1051,7 +1051,7 @@ FFCV 的一个 epoch 时间被当作基准 1，左边配置下 PyTorch 和 Light
 
 ## 26. 云 GPU 价格对比工具（演示）
 
-![Cloud GPUs 网页：筛选 A100 (80 GB) 并按 Per-GPU 排序后的价格表](slides/56_cloud_comparison.jpg)
+![Cloud GPUs 网页：筛选 A100 (80 GB) 并按 Per-GPU 排序后的价格表](slides/56_cloud_comparison.webp)
 
 云很多，比较价格有点让人不知所措，所以课程做了一个**云 GPU 对比工具**。Sergey 在浏览器中打开 https://fullstackdeeplearning.com/cloud-gpus/ 页面 **Cloud GPUs**，署名 **By Sergey Karayev. Updated August 5, 2022**，说明 **All prices are in $/hr.**
 
@@ -1088,7 +1088,7 @@ FFCV 的一个 epoch 时间被当作基准 1，左边配置下 PyTorch 和 Light
 
 ## 27. 每小时贵 ≠ 每次实验贵
 
-![Expensive per-hour ≠ Expensive per-experiment：4xV100 72 小时 $1750；8xA100 8 小时 $250；下方为 CNN 图](slides/57_cost_transformers.jpg)
+![Expensive per-hour ≠ Expensive per-experiment：4xV100 72 小时 $1750；8xA100 8 小时 $250；下方为 CNN 图](slides/57_cost_transformers.webp)
 
 把成本数据和基准数据结合起来，会发现**每小时贵的机器不一定每次实验贵**。
 
@@ -1099,13 +1099,13 @@ FFCV 的一个 epoch 时间被当作基准 1，左边配置下 PyTorch 和 Light
 
 口播：用 Lambda Labs 的基准数据，如果用每小时最便宜的 **4x V100** 机器跑一个需要 **72 小时**的 Transformer 实验，要花 **$1750**；而用 **8x A100** 机器只需要 **8 小时**，只花 **$250**。
 
-![Expensive per-hour ≠ Expensive per-experiment：Similar story for CNN's，下方 CNN 散点图](slides/58_cost_lambda.jpg)
+![Expensive per-hour ≠ Expensive per-experiment：Similar story for CNN's，下方 CNN 散点图](slides/58_cost_lambda.webp)
 
 文件名 `58_cost_lambda.jpg` 对应的画面是同一页加上第三条 **Similar story for CNN's.** 以及下方的 CNN 散点图。CNN 图上三个点：**p4d.24xlarge** 在约 18 小时、约 $570；**p3.16xlarge** 在约 36 小时、约 $890；**p3.8xlarge** 在约 72 小时、约 $880。
 
 口播：CNN 也类似，只是没那么夸张，但 **8x A100 机器既最快又最便宜**。这有点反直觉。课件第 77 页写着：**On Lambda Labs cloud, story is similar；8xV100 takes 2x longer and is 2x more expensive (Transformers)；Similar story for CNN's.**
 
-![MosaicML benchmarking ResNet-50：8xA100 比 8xV100 快 1.5 倍、便宜 15%](slides/59_mosaic_resnet.jpg)
+![MosaicML benchmarking ResNet-50：8xA100 比 8xV100 快 1.5 倍、便宜 15%](slides/59_mosaic_resnet.webp)
 
 Sergey 又找了更多基准。MosaicML 在 AWS 上对 **ResNet-50** 做基准：
 
@@ -1118,7 +1118,7 @@ Sergey 又找了更多基准。MosaicML 在 AWS 上对 **ResNet-50** 做基准�
 
 链接 https://explorer.mosaicml.com
 
-![MosaicML benchmarking GPT-2 (125M)：8xA100 比 8xV100 快约 2 倍、便宜 25%；比 8xT4 快约 3 倍、便宜 30%](slides/60_mosaic_gpt2.jpg)
+![MosaicML benchmarking GPT-2 (125M)：8xA100 比 8xV100 快约 2 倍、便宜 25%；比 8xT4 快约 3 倍、便宜 30%](slides/60_mosaic_gpt2.webp)
 
 Transformer 实验用 **GPT-2 (125M)**：
 
@@ -1133,7 +1133,7 @@ Transformer 实验用 **GPT-2 (125M)**：
 
 口播：T4 是 Turing 一代的 GPU。
 
-![Conclusions：用最贵的按小时 GPU（4x 或 8x A100）放在最便宜的云上；创业公司便宜得多](slides/61_conclusions_cost.jpg)
+![Conclusions：用最贵的按小时 GPU（4x 或 8x A100）放在最便宜的云上；创业公司便宜得多](slides/61_conclusions_cost.webp)
 
 - **Good heuristic: use the most expensive per-hour GPUs (4x or 8x A100's) in the least-expensive cloud**：**好的经验法则：在最便宜的云上，使用每小时最贵的 GPU（4 张或 8 张 A100）**。
 - **The startups are much cheaper than the big boys**：**创业公司比大厂便宜得多**。
@@ -1166,14 +1166,14 @@ Transformer 实验用 **GPT-2 (125M)**：
 
 如果不想用云，有两个选择：**自己组装**（Sergey 认为容易），或者**买预装机器**（肯定更容易）。课件列出：Build your own —— **Up to 4 Turing or 2 Ampere GPUs is easy**；Buy pre-built —— Lambda Labs、NVIDIA，以及 Supermicro、Cirrascale 等整机厂商。
 
-![Building your own：128GB RAM、2x RTX 3090，约 $7000](slides/62_building_own.jpg)
+![Building your own：128GB RAM、2x RTX 3090，约 $7000](slides/62_building_own.webp)
 
 - **Decently quiet PC with 128GB RAM and 2x RTX 3090's: ~$7000**
   - **One day to build and set up**
 
 照片里的机箱装着多张 **GEFORCE GTX** 显卡。口播：可以组装一台相当安静、内存很大的电脑，比如两张 3090 或 2080 Ti，**大约五千到八千美元**，花一天组装和配置，这也许是深度学习从业者的一种“成人礼”。如果超过四张 2000 系列（如 2080）或两张 3000 系列（如 3090），就会比较痛苦，因为功耗大、发热多，这时预装机器可能更好。
 
-![Pre-built: Lambda Labs 工作站：2x RTX A5000，总价 $12,034.00](slides/63_prebuilt_workstation.jpg)
+![Pre-built: Lambda Labs 工作站：2x RTX A5000，总价 $12,034.00](slides/63_prebuilt_workstation.webp)
 
 预装工作站配置：**Ubuntu 20.04**、**Lambda Stack pre-installed**；**Threadripper Pro 3955WX**，**16 cores, 3.90 GHz**；**2x RTX A5000**，**NVLinked, 24 GB VRAM each**；**128 GB System memory**；**1 TB NVMe OS Drive**；**0 TB Extra storage**。总价 **$12,034.00**。
 
@@ -1181,7 +1181,7 @@ Transformer 实验用 **GPT-2 (125M)**：
 
 口播：这是一台 **12,000 美元**的机器，两张 **A5000**，每张 **24 GB** 显存，会非常快。
 
-![Pre-built: Lambda Labs 服务器：8x NVIDIA RTX A6000，总价 $61,121.00](slides/64_prebuilt_server.jpg)
+![Pre-built: Lambda Labs 服务器：8x NVIDIA RTX A6000，总价 $61,121.00](slides/64_prebuilt_server.webp)
 
 预装服务器配置：**Ubuntu 20.04**、Lambda Stack pre-installed；**2x AMD EPYC 7513**，**32 cores, 2.60 GHz**；**8x NVIDIA RTX A6000**，**NVLinked, 48 GB VRAM per GPU**；**512 GB Memory**；**1.92 TB SSD (NVMe) OS Drive**；**0 TB Extra storage**。总价 **$61,121.00**。
 
@@ -1189,7 +1189,7 @@ Transformer 实验用 **GPT-2 (125M)**：
 
 口播：如果想要 8 张 GPU，这台会很吵，需要放在专门的机房（colo），Lambda Labs 也可以帮你托管在他们的 colo；**8 张 A6000 大约六万美元**，是非常快的服务器。Lambda Labs 还提供选择具体 GPU 的实用建议；另外有一篇 **Tim Dettmers** 的知名文章，现在稍微过时了（因为当时还没有 Ampere 卡），但仍然不错，他不仅讲 GPU，也讲 CPU 和内存。
 
-![Recommendations：自己的 GPU 机器值得拥有，因为思维方式会从最小化成本转向最大化利用](slides/65_recommendations.jpg)
+![Recommendations：自己的 GPU 机器值得拥有，因为思维方式会从最小化成本转向最大化利用](slides/65_recommendations.webp)
 
 屏幕上这一页显示：
 
@@ -1205,7 +1205,7 @@ Transformer 实验用 **GPT-2 (125M)**：
 
 ## 29. 计算资源管理：手动、Slurm、Docker、Kubernetes
 
-![Resource Management：每个实验需要机器+GPU、环境、数据；方案有手动、SLURM、Docker+Kubernetes、ML 专用软件](slides/66_resource_management.jpg)
+![Resource Management：每个实验需要机器+GPU、环境、数据；方案有手动、SLURM、Docker+Kubernetes、ML 专用软件](slides/66_resource_management.webp)
 
 - **We want to launch an experiment or set of experiments**
 - **Each experiment needs**
@@ -1218,7 +1218,7 @@ Transformer 实验用 **GPT-2 (125M)**：
   - **Docker + Kubernetes**
   - **Software specialized for ML use cases**（这一行左端被摄像头挡住）
 
-![Manual：conda + pip-tools；conda activate myproject；python run_experiment.py --gpus=0,1,2](slides/67_manual.jpg)
+![Manual：conda + pip-tools；conda activate myproject；python run_experiment.py --gpus=0,1,2](slides/67_manual.webp)
 
 - **Follow best practices for specifying dependencies (e.g. conda + pip-tools)**
 - **Log in to machine, launch experiment**
@@ -1230,7 +1230,7 @@ python run_experiment.py --gpus=0,1,2
 
 口播：如果遵循前面讲的依赖管理最佳实践，你只需要登录机器、激活环境、启动实验，并说明需要多少 GPU。课件还写着 **This works just fine for one machine**。
 
-![Slurm：BigScience 训练 176B 模型的作业脚本](slides/68_slurm.jpg)
+![Slurm：BigScience 训练 176B 模型的作业脚本](slides/68_slurm.webp)
 
 - **What if you have a cluster of machines?**
 - **Slurm is an old-school solution to workload management that is still widely used**：**Slurm 是一种老派但仍被广泛使用的工作负载管理方案**。
@@ -1260,13 +1260,13 @@ python run_experiment.py --gpus=0,1,2
 
 口播：这是 BigScience 训练 GPT-3 规模语言模型的一个作业，他们有 **24 个节点，每个节点 64 个 CPU 和 8 张 GPU**，用 Slurm 在集群上启动。
 
-![Docker：把整个依赖栈打包成比虚拟机更轻的包](slides/69_docker.jpg)
+![Docker：把整个依赖栈打包成比虚拟机更轻的包](slides/69_docker.webp)
 
 - **Docker is a way to package up an entire dependency stack in a lighter-than-a-VM package**
 
 图中对比：左边是多个 **App / Bins/Libs** 叠在 **Docker Engine、Host OS、Server** 上；右边 **Container** 里是多个 App 和 Bins/Libs。口播：还需要安装 **NVIDIA Docker** 才能使用 GPU，实验课里会用到 Docker，之后再详细讲。
 
-![Kubernetes + Kubeflow：在集群上运行大量 Docker 容器；Kubeflow 管理 Notebook 和多步 ML 工作流](slides/70_kubernetes.jpg)
+![Kubernetes + Kubeflow：在集群上运行大量 Docker 容器；Kubeflow 管理 Notebook 和多步 ML 工作流](slides/70_kubernetes.webp)
 
 - **Kubernetes is a way to run many Docker containers on top of a cluster**：**Kubernetes 是在集群上运行大量 Docker 容器的方式**。
 - **Kubeflow is an open source project from Google**
@@ -1278,7 +1278,7 @@ python run_experiment.py --gpus=0,1,2
 
 口播：Slurm 和 Kubeflow 适合你**已经有一个运行中的集群**的情况，但集群一开始是怎么搭起来的？Sergey 说他尽量不提**不公开价格**的 SaaS：网站上写着“联系我们”或“联系我们获取演示”的，不适合 FSDL 社区。他们喜欢开源；如果不是开源，至少要**价格透明**。
 
-![AWS SageMaker：AWS 的 ML 方案集合；Typical SageMaker workflow 五步](slides/71_sagemaker.jpg)
+![AWS SageMaker：AWS 的 ML 方案集合；Typical SageMaker workflow 五步](slides/71_sagemaker.webp)
 
 - **Set of ML-focused solutions from AWS**
 - **Notebooks are a key feature**
@@ -1294,7 +1294,7 @@ python run_experiment.py --gpus=0,1,2
 
 口播：SageMaker 覆盖从数据标注、启动 Notebook、训练、部署到监控的全部环节，Notebook 是核心范式，叫 **SageMaker Studio**。如果你已经在所有事情上都用 AWS，采用它完全合理；如果不是，它并没有好到值得专门采用，但如果是，绝对值得看看。
 
-![AWS SageMaker for Training：PyTorch estimator，instance_type='ml.p4d.24xlarge'，instance_count=1](slides/72_sagemaker_training.jpg)
+![AWS SageMaker for Training：PyTorch estimator，instance_type='ml.p4d.24xlarge'，instance_count=1](slides/72_sagemaker_training.webp)
 
 - **But increasing support for PyTorch**
 
@@ -1325,7 +1325,7 @@ python run_experiment.py --gpus=0,1,2
 
 口播：SageMaker 有一些预置算法，而且相当老派，但也可以接入自己的算法，只是更复杂一些。一开始就要配置很多 **IAM 角色和安全组**之类的东西，如果你只是想训练一个模型，可能会不知所措。不过它对 PyTorch 的支持在增加。用 SageMaker 启动训练，要支付大约 **15% 到 20% 的加价**：有专门的 SageMaker 实例对应普通的 AWS GPU 实例，但更贵。它支持 **spot 实例**，这可能让它变得值得。
 
-![Anyscale：一行代码启动集群；Ray Train 比 SageMaker 快，spot 实例支持更好](slides/73_anyscale.jpg)
+![Anyscale：一行代码启动集群；Ray Train 比 SageMaker 快，spot 实例支持更好](slides/73_anyscale.webp)
 
 屏幕代码：
 
@@ -1341,7 +1341,7 @@ trainer = Trainer(backend="torch", num_workers=100, use_gpu=True)
 
 口播：**Anyscale** 来自 **Ray** 的开发者，Ray 是伯克利的开源项目。Ray Train 声称比 SageMaker 快，同样可以把训练扩展到多节点多 GPU，而且 **spot 实例支持更好**：训练中 spot 实例被回收时能智能恢复。Anyscale 的 SaaS 让配置算力非常简单，**一行代码就能启动任意规模的集群**，但这种易用性相对 AWS 有**明显的加价**。
 
-![Grid.ai：From the makers of PyTorch Lightning；grid run 命令](slides/74_grid.jpg)
+![Grid.ai：From the makers of PyTorch Lightning；grid run 命令](slides/74_grid.webp)
 
 屏幕上的命令：
 
@@ -1354,14 +1354,14 @@ n.py --dataset_cifar10 --lr 0.0002 --dataroot . --ngpu 2 --cuda
 
 口播：如果有一个能在笔记本或本地机器上运行训练的 `main.py`，只要在前面加上 `grid run`，并指定实例类型、GPU 数量、是否用 spot 实例等，就能扩展到一组实例上。可以用他们的实例，也可以在底层用 AWS。它会展示你正在运行的所有实验。Sergey 说他不太确定 Grid.ai 的长期计划，因为 PyTorch Lightning 的开发者也在改名为 **Lightning.ai**，并且有自己的定价；但如果它继续存在，看起来是很酷的方案。
 
-![Non-ML specific solutions：SPOTTY，Simplify training of deep learning models on AWS and GCP](slides/75_non_ml.jpg)
+![Non-ML specific solutions：SPOTTY，Simplify training of deep learning models on AWS and GCP](slides/75_non_ml.webp)
 
 - **You don't need SageMaker to provision training job compute on AWS**
 - **Can write your own scripts, or use some libraries**
 
 图中是 **SPOTTY**，说明 **Simplify training of deep learning models on AWS and GCP**，链接 lamb.com/spotty-cloud/spotty。口播：不需要 SageMaker 也能在 AWS 上配置算力，可以写自己的脚本、用 Kubernetes，或者用一些 spot 实例库，但**没有特别容易用、值得推荐的方案**。
 
-![Determined.ai：开源方案，管理本地或云上的集群；被 HP 收购](slides/76_determined.jpg)
+![Determined.ai：开源方案，管理本地或云上的集群；被 HP 收购](slides/76_determined.webp)
 
 - **Great open-source solution that lets you manage a cluster either on-prem or in the cloud**
 - **Cluster management + distributed training + extra stuff**
@@ -1371,35 +1371,35 @@ n.py --dataset_cifar10 --lr 0.0002 --dataroot . --ngpu 2 --cuda
 
 ## 31. 实验管理：TensorBoard、MLflow、Weights & Biases
 
-![Experiment Management：手工记录的实验表格](slides/77_experiment_management.jpg)
+![Experiment Management：手工记录的实验表格](slides/77_experiment_management.webp)
 
 - **Even running one experiment at a time, can lose track of which code, parameters, and dataset which trained model.**：**即使一次只跑一个实验，也可能搞不清是哪份代码、哪些参数和哪个数据集训练出了哪个模型。**
 - **When running multiple experiments, problem is much worse.**：**同时跑多个实验时，问题会严重得多。**
 
 右侧是一张手工维护的实验表格截图，链接 https://towardsdatascience.com/tracking-ml-experiments-using-mlflow-7910197d51bb 。口播：这时就得开始用电子表格记录所有跑过的实验和结果。
 
-![Tensorboard：来自 Google，但不限于 TensorFlow；适合单个实验](slides/78_tensorboard.jpg)
+![Tensorboard：来自 Google，但不限于 TensorFlow；适合单个实验](slides/78_tensorboard.webp)
 
 - **From Google, but not exclusive to Tensorflow**
 - **A fine solution for single experiments**
 
 截图里有 SCALARS 曲线、runs 列表，以及底部的实验列表（Name、Description、Start Time、Time、Relative）。口播：它提供一组页面，可以跟踪 loss，查看模型保存的位置。进入几十个实验的规模后，管理多个实验就会变得笨重。
 
-![MLFlow tracking：开源的实验与模型管理方案；需要自己托管](slides/79_mlflow.jpg)
+![MLFlow tracking：开源的实验与模型管理方案；需要自己托管](slides/79_mlflow.webp)
 
 - **Open-source solution for experiment and model management**
 - **Need to host yourself**
 
 截图是一次 grid search 的实验列表和指标图表。链接 https://towardsdatascience.com/tracking-ml-experiments-using-mlflow-7910197d51bb 。口播：MLflow 来自 **Databricks**，但不限于 Databricks；它不只做实验管理，也做模型打包等，实验管理部分很完善，但**需要自己托管**。
 
-![Weights & Biases：非常流行、极易使用；公开项目免费托管](slides/80_wandb.jpg)
+![Weights & Biases：非常流行、极易使用；公开项目免费托管](slides/80_wandb.webp)
 
 - **Really popular, super easy-to-use solution**
 - **Hosted free for public projects**
 
 截图左侧是散点图和 parallel coordinates 图，右侧是实验列表。口播：它**对私有项目收费**。它会展示你跑过的所有实验，可以随意切片分析；对每个实验，不仅记录你 log 的 loss，还记录系统信息，比如 **GPU 利用率**，这很重要。使用时只需用实验配置初始化它，然后 log 任何你想记录的东西，包括图片。这些会在本周的 **Lab 4** 中看到。
 
-![Weights & Biases Reports and Tables：分享项目结果；探索数据与预测](slides/81_wandb_reports.jpg)
+![Weights & Biases Reports and Tables：分享项目结果；探索数据与预测](slides/81_wandb_reports.webp)
 
 - **Share results of your project**
 - **Explore data/predictions**
@@ -1410,14 +1410,14 @@ n.py --dataset_cifar10 --lr 0.0002 --dataroot . --ngpu 2 --cuda
 
 ## 32. 超参数优化与 W&B Sweeps
 
-![Hyperparameter Optimization：命令行传入学习率和层宽范围](slides/82_hpo.jpg)
+![Hyperparameter Optimization：命令行传入学习率和层宽范围](slides/82_hpo.webp)
 
 - **Useful to have software that helps you search over hyper parameter settings.**：**有能帮你搜索超参数设置的软件很有用。**
 - **Could be as simple as being able to provide --lr=(0.0001, 0.1) --num_layers=[128, 256, 512] to training script**
 
 口播：我们常常想以编程方式启动实验，这叫**超参数优化**。比如不想固定某个学习率，而是在 **0.0001 到 0.1** 之间搜索。更好的是智能地搜索：多个运行并行时，**表现不好的运行会被提前停止**，从而能搜索更大的超参数空间。
 
-![W&B Sweeps：central sweep server 与 agent；YAML 配置 hyperband；并行坐标图](slides/83_sweeps.jpg)
+![W&B Sweeps：central sweep server 与 agent；YAML 配置 hyperband；并行坐标图](slides/83_sweeps.webp)
 
 Weights & Biases 有一个非常实用、易用的方案，叫 **Sweeps**。左上图：中央 **central sweep server**，下面是 **agent 1、agent 2、agent 3**。
 
@@ -1448,7 +1448,7 @@ parameters:
 
 ## 33. 一体化方案与本讲收尾
 
-![All-in-one Solutions：单一系统覆盖开发与扩展实验](slides/84_all_in_one.jpg)
+![All-in-one Solutions：单一系统覆盖开发与扩展实验](slides/84_all_in_one.webp)
 
 - **Single system for everything**
   - **development (hosted notebook)**
@@ -1456,7 +1456,7 @@ parameters:
 
 口播：最后是**一体化方案**，覆盖从数据、开发到部署的所有环节。开发通常是托管的 Notebook 界面；可以把训练实验扩展到多台机器，有时甚至替你配置算力；还能跟踪实验、给模型做版本管理、部署模型、监控性能、管理数据。
 
-![Amazon SageMaker：Prepare → Build → Train & tune → Deploy & manage，底部 SageMaker Studio](slides/85_sagemaker_allinone.jpg)
+![Amazon SageMaker：Prepare → Build → Train & tune → Deploy & manage，底部 SageMaker Studio](slides/85_sagemaker_allinone.webp)
 
 SageMaker 是这里的典型方案。图中四列：
 
@@ -1467,15 +1467,15 @@ SageMaker 是这里的典型方案。图中四列：
 
 底部：**SageMaker Studio — Integrated development environment (IDE) for ML**。
 
-![gradient by Paperspace：Develop、Train、Deploy、Scale](slides/86_gradient.jpg)
+![gradient by Paperspace：Develop、Train、Deploy、Scale](slides/86_gradient.webp)
 
 **Paperspace Gradient** 页面列出 Notebooks、Experiments、Datasets、Models、Inference，并展示 Develop（Local Jupyter Notebooks and Workflows，Run anywhere）、Train（Run single or multi-node distributed training jobs，Unlimited GPU compute）、Deploy（ML models, APIs）、Scale（Managed Compute，Auto-scaling、Monitoring、CB 标为 Beta，AutoML 标为 Coming soon）、Interface 与 CLI、GitHub。口播：看看这些功能：notebooks、experiments、datasets、models 和 inference。
 
-![DOMINO：One place for your data science tools, apps, results, models, and knowledge.](slides/87_domino.jpg)
+![DOMINO：One place for your data science tools, apps, results, models, and knowledge.](slides/87_domino.webp)
 
 **Domino Data Labs** 页面标语：**One place for your data science tools, apps, results, models, and knowledge.** 页面有 Workspaces、Projects、Provision compute 等区域。口播：可以配置算力、跟踪实验、通过 REST API 部署模型、监控 API 做出的预测、发布类似 Streamlit 的数据小应用，还可以监控花费，在一个地方看到所有项目。Domino 更多面向非深度学习的机器学习，但 Sergey 展示它是因为它很好地体现了一体化功能。
 
-![These could be good! But let's wait to learn more about Data Management and Deployment in the weeks ahead.](slides/88_wait_data_deployment.jpg)
+![These could be good! But let's wait to learn more about Data Management and Deployment in the weeks ahead.](slides/88_wait_data_deployment.webp)
 
 这些一体化方案**可能很好**，但在决定深入使用其中某一个之前，**先等后面几周更多地了解数据管理和部署**。最后 Sergey 说：这就是开发基础设施与工具这一讲的全部内容，谢谢大家。
 

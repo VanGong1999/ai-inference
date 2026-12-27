@@ -26,11 +26,11 @@
 - **Shared / Unshared KV**：历史行为等前缀是所有 beam 共享的；每条 beam 自己生成的序列是 unshared。选完 beam 后要在设备端重排 unshared KV。
 - **时域 PD 分离**：推荐的 Decode 往往一次打完分，或只做很少步 Beam Search，不一定存在空间 PD 分离要解决的显存带宽瓶颈；Prefill 可以和召回 / 粗排在时间上重叠。
 
-![标题](../slides/24_ppt_01.jpg)
+![标题](../slides/24_ppt_01.webp)
 
 *官方社区分享第 1 页。分享人韩鑫明，日期 11.28。*
 
-![特性与挑战](../slides/24_ppt_02.jpg)
+![特性与挑战](../slides/24_ppt_02.webp)
 
 *官方社区分享第 2 页。三件事：计算上要减少 Beam Search 的重复计算和搬运；调度上要压住高并发下的 P99 抖动；缓存上要做用户粒度的 KV 管理与拉取，兼顾大容量和低时延。*
 
@@ -44,7 +44,7 @@
 
 ## 第 1 章 基线在哪，以及 GR-Engine 怎么砍 Decode
 
-![现状与基线](../slides/24_ppt_03.jpg)
+![现状与基线](../slides/24_ppt_03.webp)
 
 *官方社区分享第 3 页。性能基线是优化后的 vLLM 上跑 openPangu-1B-Rec。1K 序列端到端仍是 108～230 ms，高于 **100 ms** 目标。Decode 占端到端约 **68%～87%**，是主要瓶颈。*
 
@@ -57,7 +57,7 @@
 
 10K 序列的 KV 拉取就要 27.2～61.91 ms。高并发下，调度与预处理还会影响 P99。
 
-![Beam Search 的挑战](../slides/24_ppt_04.jpg)
+![Beam Search 的挑战](../slides/24_ppt_04.webp)
 
 *官方社区分享第 4 页。*
 
@@ -69,25 +69,25 @@ vLLM 的 Beam Search 是「CPU 驱动、全序列计算」：选择逻辑在 CPU
 - **cache_unshared_kv + select_unshared_kv**：shared / unshared 分离存储，prompt KV 只存 1 份，decode KV 支持高效重排。
 - **x_attention**：shared / unshared 分离计算，decode attention 按 beam 并行。
 
-![LiteAttention Pipeline](../slides/24_ppt_05.jpg)
+![LiteAttention Pipeline](../slides/24_ppt_05.webp)
 
 *官方社区分享第 5 页。图示来源见 xGR 论文 Figs. 7–8。*
 
 每一步的设备端闭环是：linear 得到 QKV → ① `cache_unshared_kv` 写入当前 KV → ② `x_attention` 用 log-sum-exp 融合两段注意力 → ③ `RecConstrainedTopK` 按受限生成前缀表采样 → ④ `Beam_search_group` 选 beam → ⑤ `Select_unshared_kv` 原地重排 KV。若不重排，按 beam 位置存的 unshared KV 就会和新的 beam 对错位。这样既保持 paged KV 的显存效率，又避免按 beam 冗余分配 block。
 
-![请求合并](../slides/24_ppt_06.jpg)
+![请求合并](../slides/24_ppt_06.webp)
 
 *官方社区分享第 6 页。把 beam width 合并到序列长度维度，不再为每个 beam 独立发起请求。计算时间仍是 43 ms，端到端从 vLLM-GR Baseline 的 **169（括号里的 230）ms 降到 75 ms**。*
 
-![Layer-wise KV 拉取与成整图](../slides/24_ppt_07.jpg)
+![Layer-wise KV 拉取与成整图](../slides/24_ppt_07.webp)
 
 *官方社区分享第 7 页。页上标了 Decode 成整图 / 原子图方案都是 12.3 ms，强调的是整图回放让层间 KV 同步在 Device 侧自动完成，避免 Host 多次介入。传统 PD 分离会在 Decode 启动前一次性加载所有层 KV，这段等待直接叠进端到端。Mooncake + HIXL 的进阶问题是底层传输 API 无法传入 stream 信息，方案是改底层透传 stream，或用 Ascend C 手动构造 wait kernel。*
 
-![Paged HSTU Attention 融合算子](../slides/24_ppt_08.jpg)
+![Paged HSTU Attention 融合算子](../slides/24_ppt_08.webp)
 
 *官方社区分享第 8 页。瓶颈在核间同步：AIC 与 AIV 没重叠好，KV 还要经 Global Memory 绕一圈。五项优化包括手动同步、重排计算顺序、K/V 取值拆开（QK 不必等 V）、连续 KV 直接加载，以及两个 AIV 核沿 K 维交替。表上优化后时延降低约 **7.1%～27.5%**，最大一档是 batch=32、KV 8192+512 时从 15592 μs 降到 11302 μs（−27.5%）。*
 
-![候选集并行](../slides/24_ppt_09.jpg)
+![候选集并行](../slides/24_ppt_09.webp)
 
 *官方社区分享第 9 页。不同候选物品之间无需互相做注意力，可以把超长候选集切到多张 NPU 上独立 Decode。*
 
@@ -110,7 +110,7 @@ vLLM 的 Beam Search 是「CPU 驱动、全序列计算」：选择逻辑在 CPU
 
 ## 第 2 章 GR-Scheduler 和 GR-Cache
 
-![轻量化预处理](../slides/24_ppt_10.jpg)
+![轻量化预处理](../slides/24_ppt_10.webp)
 
 *官方社区分享第 10 页。通用框架里调度和预处理常占端到端 **20%～30%**。这组测量里优化前总计 **5.5 ms**，优化后 **2.5 ms**。*
 
@@ -123,31 +123,31 @@ vLLM 的 Beam Search 是「CPU 驱动、全序列计算」：选择逻辑在 CPU
 
 做法是去掉与生成式推荐无关的逻辑（例如不必压缩、重排「持久化批次」，`_update_states` 只需更新 block table，不必更新 token_ids 表），并在 HSTU 类模型的 Prefill 里拿完历史 KV 后，去掉最后一层 Attention 之后的冗余计算。
 
-![异步调度](../slides/24_ppt_11.jpg)
+![异步调度](../slides/24_ppt_11.webp)
 
 *官方社区分享第 11 页。请求合并后的 Baseline 端到端 75 ms、计算 43 ms；异步调度后再降到 **51 ms**，计算仍是 43 ms。*
 
 HSTU 类模型的 Decode 输入不依赖 Prefill 输出，可以完全解耦地异步调用。OneRec 类模型的 Decode 需要上一轮 Prefill 或 Decode 的输出，要记录新生成的语义 ID、logprob 和序列组合信息，不能照搬 LLM 只记 token id 的方式。
 
-![限核多流并行](../slides/24_ppt_12.jpg)
+![限核多流并行](../slides/24_ppt_12.webp)
 
 *官方社区分享第 12 页。推荐模型往往填不满全部 AI Core。把 AI Core 划成多个分区，每区绑一条推理流，在单卡上并发多个批次。100M 模型在 10 Cube / 20 Vector 下，单层 dense 时延 470 μs，对比不限核基线 460 μs 只差 **2.2%**，但 MatMul Cube 利用率提升 11.8%，Mul Vector 从 1.18% 升到 5.68%（近 5 倍）。页上还有 10M / 100M / 1B 在不同核配置下的完整表。*
 
-![时域 PD 分离与 KV 数据流](../slides/24_ppt_13.jpg)
+![时域 PD 分离与 KV 数据流](../slides/24_ppt_13.webp)
 
 *官方社区分享第 13 页。与空间 PD 分离不同：生成式推荐的 Decode 常常一次输出全部打分，或只做很少步（一般 2 次）Beam Search，访存量不变、算力增加，不一定需要复杂的设备拆分。*
 
 近线路径里，Prefill 的 KV 计算可以和 Decode 前的召回、粗排互相掩盖。离线路径则在低峰期预计算用户 KV：热点高频用户常驻 HBM，全量或大多数用户放进 Mooncake 管理的 DRAM 池，命中后 layer-wise 拉取。
 
-![用户粒度的两级缓存](../slides/24_ppt_14.jpg)
+![用户粒度的两级缓存](../slides/24_ppt_14.webp)
 
 *官方社区分享第 14 页。HBM + DRAM 两级，HBM 用 LRU。新请求的用户既不在 HBM 也不在常驻名单时，从 DRAM 异步换入并把该用户插到 LRU 队首；空间不够就淘汰队尾。注意：按 Block 管理时，如果序列没填满最后一个 Block，尾部通常不会被保存，也不能参与后续前缀匹配。传输上用 MemcpyBatch 代替逐个 page 的 MemcpyAsync。*
 
-![池化、亲和调度与统一淘汰](../slides/24_ppt_15.jpg)
+![池化、亲和调度与统一淘汰](../slides/24_ppt_15.webp)
 
 *官方社区分享第 15 页。过载时把热点 KV 疏散到低负载节点；KV 与 Embedding 统一寻址、动态划界，并做跨类型统一淘汰。Mooncake Conductor 做前缀索引和 cache-aware routing，按 UID 和节点负载，优先把请求送到用户 KV 所在节点。*
 
-![序列更新与 Branch Parallel](../slides/24_ppt_16.jpg)
+![序列更新与 Branch Parallel](../slides/24_ppt_16.webp)
 
 *官方社区分享第 16 页。推荐请求往往是多段子序列（看过的视频、点过的广告、再加任务后缀），不是标准 LLM 那种整段单序列前缀复用。静态段可复用，更新段才重算。Branch Parallel 把长序列拆开，用户粒度的 KV 也拆成 `uid_s1`、`uid_s2` 等，命中从「整个用户」变成「用户的某一分支」；与用户无关的 prefix / postfix 仍可按前缀匹配复用。*
 
@@ -155,7 +155,7 @@ HSTU 类模型的 Decode 输入不依赖 Prefill 输出，可以完全解耦地�
 
 ## 第 3 章 总结果、路线图，以及 37 页配套课件
 
-![当前性能](../slides/24_ppt_17.jpg)
+![当前性能](../slides/24_ppt_17.webp)
 
 *官方社区分享第 17 页。模型都是 openPangu-1B-Rec，Beam Width 128。E2E v3 是当前结果，后面几列是更早版本和 Baseline。*
 
@@ -168,11 +168,11 @@ HSTU 类模型的 Decode 输入不依赖 Prefill 输出，可以完全解耦地�
 
 A2 / 1K 上，端到端从 822 ms 降到 46 ms，降低 **94.4%**（相同硬件与请求条件）。1K 已经低于 100 ms 目标（A2 46 ms，950 27 ms）。
 
-![Roadmap](../slides/24_ppt_18.jpg)
+![Roadmap](../slides/24_ppt_18.webp)
 
 *官方社区分享第 18 页。接下来聚焦全局调度（感知算力、缓存与负载，做跨节点亲和调度）、30A2B 多卡并行（推进 TP / EP，优化通信与负载均衡），以及昇腾 950 的 SIMT / UB 能力；同时探索 MXFP8 等低精度。页上还写了 Mooncake / Memcache。*
 
-![致谢](../slides/24_ppt_19.jpg)
+![致谢](../slides/24_ppt_19.webp)
 
 *官方社区分享第 19 页。*
 

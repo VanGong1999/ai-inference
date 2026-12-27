@@ -67,7 +67,7 @@
 
 ## 1. 开场：维也纳 Meetup、赞助与议程
 
-![Vienna vLLM Meetup 标题页](slides/01_title.jpg)
+![Vienna vLLM Meetup 标题页](slides/01_title.webp)
 
 **Saša Zelenović** 开场：欢迎来到维也纳 **vLLM Meetup**（同时作为 **Office Hours #45** 直播）。他说近一年不到做了约 **40** 场 Meetup，第一场约一年前在 **Boston**；维也纳筹了很久，特别感谢本地的 **Christian**、**Basti**，以及 **Eldar** 推动落地。
 
@@ -84,11 +84,11 @@ Red Hat 侧自我定位：对 vLLM 的活跃贡献约 **25%**；口播核心 com
 
 赞助致谢：**NTS Data**（场地）、**Canva**（末场案例）、**NVIDIA**（工作坊与 MoE 专题）、**Red Hat**。
 
-![Welcome](slides/02_welcome.jpg)
+![Welcome](slides/02_welcome.webp)
 
 暖场互动：多少人坐公共交通来（「很欧洲」）、多少人开车（轻度调侃）、以及「多少人已经在生产用 vLLM」——后半 Q&A 回顾说现场大约一半人还没真正上手。
 
-![Agenda](slides/03_agenda.jpg)
+![Agenda](slides/03_agenda.webp)
 
 屏幕议程（与 Luma 早期稿有差异，**以本页为准**）：
 
@@ -111,11 +111,11 @@ Saša 说明：有一场原定议题改了；直播/录像会发出，幻灯片�
 
 ## 2. Michael：vLLM 是什么与生态
 
-![Michael 专题标题](slides/04_michael_title.jpg)
+![Michael 专题标题](slides/04_michael_title.webp)
 
 **Michael Goin**（GitHub **mgoin**）：做 vLLM **两年多**；背景 **HPC / 性能**；Red Hat Principal Engineer、vLLM core committer。本段覆盖「什么是 vLLM」+「本季度关注点」，鼓励会后提问。
 
-![vLLM’s Goal](slides/05_vllm_goal.jpg)
+![vLLM’s Goal](slides/05_vllm_goal.webp)
 
 目标一句话：**Build the fastest and easiest-to-use open-source LLM inference & serving engine**——也因此成为最流行、使用最广的之一。快速上手尽量保持简单：
 
@@ -124,7 +124,7 @@ uv pip install vllm --torch-backend=auto
 vllm serve deepseek-ai/DeepSeek-V3.1 -tp 8
 ```
 
-![What is vLLM](slides/06_what_is_vllm.jpg)
+![What is vLLM](slides/06_what_is_vllm.webp)
 
 屏幕生态页关键数字（**以屏幕为准**）：
 
@@ -136,15 +136,15 @@ vllm serve deepseek-ai/DeepSeek-V3.1 -tp 8
 - 硬件：CUDA、ROCm、Gaudi/XPU、TPU、Neuron、Ascend、CPU、Metal、MACA、RBLN、Spyre、MLU、Kunlun …  
 - 姊妹项目举例：**LLM Compressor**、**vLLM Semantic Router** 等  
 
-![GitHub Octoverse 2025](slides/07_octoverse.jpg)
+![GitHub Octoverse 2025](slides/07_octoverse.webp)
 
 **GitHub Octoverse 2025**：vLLM 被列为 top open-source project（按贡献者/committers 口径，口播提到甚至排在 VS Code 之上——「维护起来也感觉像真的很忙」）。链接提示：`gh.io/octoverse`。
 
-![vLLM ❤ PyTorch](slides/08_pytorch.jpg)
+![vLLM ❤ PyTorch](slides/08_pytorch.webp)
 
 成功很大程度归功于 **PyTorch** 抽象；与 PyTorch 团队在 `torch.compile`、算子与硬件路径上紧密合作。
 
-![Ecosystem](slides/09_ecosystem.jpg)
+![Ecosystem](slides/09_ecosystem.webp)
 
 vLLM 的目的：把昂贵新硬件上的优化 **广播** 到「过去与未来」大家真正想 serve 的模型；接口要干净、idiomatic，让上层应用只负责「让模型做有用的事」，vLLM 负责 **高效托管**。
 
@@ -154,15 +154,15 @@ vLLM 的目的：把昂贵新硬件上的优化 **广播** 到「过去与未来
 
 ## 3. Core：V0→V1、Hybrid KV、Async Scheduling、MRV2
 
-![Feature Matrix V0 vs V1](slides/10_feature_matrix_v0_v1.jpg)
+![Feature Matrix V0 vs V1](slides/10_feature_matrix_v0_v1.webp)
 
 研究原型时代的引擎扛不住生产交叉功能矩阵，于是在保持前后端兼容的前提下重写引擎核 → **V1**。屏幕矩阵对比（勾选以页为准）：V1 上 **Spec Decoding、FP8 KV Cache、Multi-LoRA、Structured Outputs、Disagg Serving** 等组合远比 V0 完整；并新增 **Cascade Attention、Jump Decoding\*、CPU Offloading\*、Streaming Prefills\*** 等。标注：**v0.10.2 marked end of life for vLLM V0 engine**——此后默认/唯一路径是 **V1**。
 
-![Hybrid KV Cache Manager](slides/11_hybrid_kv_cache.jpg)
+![Hybrid KV Cache Manager](slides/11_hybrid_kv_cache.webp)
 
 长上下文模型常采用 **hybrid architecture**（交错注意力类型）。Hybrid KV Cache Manager 统一管理不同注意力后端的 KV，使前缀缓存、分页等能力在混合结构上仍可用。
 
-![Async Scheduling 机制](slides/86_async_scheduling_mechanism.jpg)
+![Async Scheduling 机制](slides/86_async_scheduling_mechanism.webp)
 
 **Async Scheduling 机制页**（官方 p-014）：
 
@@ -172,7 +172,7 @@ vLLM 的目的：把昂贵新硬件上的优化 **广播** 到「过去与未来
 
 图示时间线：上行 Scheduler 依次 `Schedule step N+1 / N+2 / N+3`；中间 CPU Worker `Prepare step N+1 / N+2 / N+3`；下行 GPU `Execute step N / N+1 / N+2`——CPU 准备与 GPU 执行在时间上错开重叠。
 
-![Async Scheduling 收益](slides/12_async_scheduling.jpg)
+![Async Scheduling 收益](slides/12_async_scheduling.webp)
 
 **Async Scheduling**（自 **v0.14.0** 起默认开启，口播与页一致方向）：
 
@@ -181,9 +181,9 @@ vLLM 的目的：把昂贵新硬件上的优化 **广播** 到「过去与未来
 
 直觉：把调度/准备与 GPU 执行重叠，减少「GPU 等 CPU」气泡。
 
-![Model Runner V2](slides/13_model_runner_v2.jpg)
+![Model Runner V2](slides/13_model_runner_v2.webp)
 
-![MRV2 Persistent Batch](slides/14_mrv2_persistent_batch.jpg)
+![MRV2 Persistent Batch](slides/14_mrv2_persistent_batch.webp)
 
 官方 p-016「What's next: Model Runner V2」屏幕列出的方向：
 
@@ -195,7 +195,7 @@ vLLM 的目的：把昂贵新硬件上的优化 **广播** 到「过去与未来
 
 右侧是 GPU Model Runner V2 的 GitHub PR **#25266** 截图（Woosuk Kwon，Merged，173 commits），Key Changes 包括：Remove persistent batch（无 “reordering” & 复杂簿记、CPU 状态基本是 Numpy 数组）、GPU-persistent block tables、Triton-native sampler、DP 实现、Simple CUDA graphs、structured outputs 支持等。
 
-![MRV2 Async-First](slides/87_mrv2_async_first.jpg)
+![MRV2 Async-First](slides/87_mrv2_async_first.webp)
 
 **Model Runner V2: Async-First**（官方 p-018）：
 
@@ -210,13 +210,13 @@ vLLM 的目的：把昂贵新硬件上的优化 **广播** 到「过去与未来
 
 ## 4. Speed-of-light：精度、性能、投机与 Speculators
 
-![Accuracy priority](slides/15_accuracy_priority.jpg)
+![Accuracy priority](slides/15_accuracy_priority.webp)
 
-![Performance CI](slides/16_performance_ci.jpg)
+![Performance CI](slides/16_performance_ci.webp)
 
 双重承诺：**Accuracy**（数值/功能正确）与 **Performance**（每个 commit 用大量基准压测）。`torch.compile` 自动生成内核、融合是性能主线之一。
 
-![torch.compile 与 vLLM](slides/88_torch_compile_fusions.jpg)
+![torch.compile 与 vLLM](slides/88_torch_compile_fusions.webp)
 
 **torch.compile 🤝 vLLM**（官方 p-022）：
 
@@ -236,7 +236,7 @@ vLLM 的目的：把昂贵新硬件上的优化 **广播** 到「过去与未来
 
 右侧漫画流程图：要为特定模型写「几小时/几天/几周」的优化内核吗？是 → 手写 kernel 比 torch.compile 快吗？是 → Great!；否则 → **Use torch.compile**。
 
-![Continuous improvements](slides/17_perf_improvements.jpg)
+![Continuous improvements](slides/17_perf_improvements.webp)
 
 例：**0.11.0 → 0.11.2**（约一个月）在 **GPT-OSS** 上沿帕累托前沿整体抬升。关键手段：
 
@@ -246,18 +246,18 @@ vLLM 的目的：把昂贵新硬件上的优化 **广播** 到「过去与未来
 
 另一屏示例（官方 p-024，见下图）：
 
-![DeepSeek R1 NVFP4 TPOT 与吞吐](slides/89_deepseek_r1_nvfp4_tpot.jpg)
+![DeepSeek R1 NVFP4 TPOT 与吞吐](slides/89_deepseek_r1_nvfp4_tpot.webp)
 
 - **左图「DeepSeek R1 NVFP4 TPOT」**，副标题 **4xB200 | 5000 ISL | 200 OSL | 32 Concurrency**；纵轴 **TPOT**；横轴 **CLI arguments used**：Default、FI Cutlass MoE、FI Triton MoE、FI Triton MLA、AR Fusion、ROPE、Fp8 KV Cache、EP、MTP。红色箭头从 Default 一路指向 MTP，标注 **1.6x faster DeepSeek perf**——是逐项叠加 CLI 优化后 TPOT 下降。  
 - **右图「DeepSeek-R1 NVFP4 — 8K input / 1K output」**，命令 `vllm serve nvidia/DeepSeek-R1-0528-NVFP4-v2 -tp=4`；纵轴 Output Throughput (tok/s)，横轴 Interactivity (tok/user/s)；两条曲线 **v0.14.1** 与 **v0.17.0**，标注 **2x faster 0.14 → 0.17**。  
 
 这里的 **1.6x / 2x faster** 是延迟（TPOT）/ 吞吐口径的加速，勿与 Acceptance Rate 混淆。
 
-![Unified Parallel Drafting](slides/18_spec_unified.jpg)
+![Unified Parallel Drafting](slides/18_spec_unified.webp)
 
 投机解码在 V1 上做成更统一的并行 drafting 框架，方便接入新研究。
 
-![Speculators v0.3.0](slides/19_speculators.jpg)
+![Speculators v0.3.0](slides/19_speculators.webp)
 
 **Speculators v0.3.0**：用 vLLM 做投机模型训练/导出的工作流；博文：https://blog.vllm.ai/2025/12/13/speculators-v030.html（Eldar 稍后专场展开）。
 
@@ -265,17 +265,17 @@ vLLM 的目的：把昂贵新硬件上的优化 **广播** 到「过去与未来
 
 ## 5. Distribute：并行、Disagg PD、Wide EP
 
-![Forms of Parallelism](slides/20_parallelism_forms.jpg)
+![Forms of Parallelism](slides/20_parallelism_forms.webp)
 
 并行形态：`Tensor Parallelism (TP)`、`Pipeline Parallelism (PP)`、混合并行，以及后文的 **Expert / Data / Context Parallel**。
 
 口播（YouTube 字幕约 **24:22–24:51**）：Michael 说早期只有比较简单的 **TP / PP**——按权重或按层切模型；如今并行类型多了很多，尤其是大 **MoE** 模型，以及大规模生产部署里 **prefill 与 decode 的分离**；团队在 **disaggregated PD** 上花了很多时间。原因是它把 vLLM 中两种规模差异很大的操作——prefill 与 decode——解耦：prefill 处理输入上下文，偏 **compute-bound**，用大批 token 换快的 TTFT；decode 一次一个 token，常是小 batch，受每次都要读的大量权重限制，偏 **memory-bound**。分开后可分别满足 TTFT 与 TPOT 的延迟目标，并按扩展方式选不同并行。
 
-![Disaggregated PD](slides/21_disagg_pd.jpg)
+![Disaggregated PD](slides/21_disagg_pd.webp)
 
 **Disaggregated Prefill/Decode**：大规模真实部署把 prefill 与 decode 拆到不同池，各自按算力/显存特性扩缩。
 
-![Mistral Disaggregated PD](slides/90_mistral_disagg_pd_itl.jpg)
+![Mistral Disaggregated PD](slides/90_mistral_disagg_pd_itl.webp)
 
 **vLLM Disaggregated PD in Production (Mistral)**（官方 p-030）。图标题 **Inter token latency**，图例列为 **Mean / Last**：
 
@@ -290,15 +290,15 @@ vLLM 的目的：把昂贵新硬件上的优化 **广播** 到「过去与未来
 
 图中箭头标注：**P99 ITL on a standard deployment**（上方红线，约 800–950 ms 波动）与 **P99 ITL on a disaggregated deployment**（约 100 ms 一线）。口播：这是 **Mistral** 在去年 **Zurich vLLM Meetup** 分享的生产图，Mistral Medium，**同一 GPU 数量**下标准聚合部署 vs disagg 部署；分开 prefill/decode 节点后，decode 节点很稳定，**P99 延迟好一个数量级**，从而满足客户的延迟 SLO。这些是 **Inter token latency（毫秒）**，不是吞吐或 Acceptance Rate。
 
-![KV Connector](slides/22_kv_connector.jpg)
+![KV Connector](slides/22_kv_connector.webp)
 
 **KV Connector**：与引擎内 KV Cache 交互的柔性接口——**Transfer & Offload**，支撑 disagg、外部存储、多引擎共享等。
 
-![Wide Expert Parallelism](slides/23_wide_ep.jpg)
+![Wide Expert Parallelism](slides/23_wide_ep.webp)
 
 大 MoE 面向 **多节点**；**Wide EP** + DP↔EP 协同是设计意图。
 
-![Wide EP on H200](slides/24_wide_ep_h200.jpg)
+![Wide EP on H200](slides/24_wide_ep_h200.webp)
 
 **H200 集群**（屏幕原文）：
 
@@ -306,7 +306,7 @@ vLLM 的目的：把昂贵新硬件上的优化 **广播** 到「过去与未来
 
 并提到 silu-mul-quant fusion、自定义 CUTLASS、MLA tuning、快速 **EPLB + DBO** 等复合收益。参考：https://llm-d.ai/blog/llm-d-v0.3-expanded-hardware-faster-perf-and-igw-ga
 
-![Wide EP on GB200](slides/25_wide_ep_gb200.jpg)
+![Wide EP on GB200](slides/25_wide_ep_gb200.webp)
 
 **GB200**（屏幕原文，亦出现在 Red Hat AI 推文摘要）：
 
@@ -318,15 +318,15 @@ vLLM 的目的：把昂贵新硬件上的优化 **广播** 到「过去与未来
 
 ## 6. Multimodal / RL / Agents 与收束
 
-![Encoder Disaggregation EPD](slides/26_epd.jpg)
+![Encoder Disaggregation EPD](slides/26_epd.webp)
 
 **EPD（Encoder Prefill/Decode disagg）**：多模态编码器与 LLM 主干解耦部署。博文提示：`vllm.ai/blog/vllm-epd`。
 
-![Streaming / Realtime](slides/27_streaming_realtime.jpg)
+![Streaming / Realtime](slides/27_streaming_realtime.webp)
 
 原生 **streaming / realtime** 输入（ASR 等场景）。博文：`vllm.ai/blog/streaming-realtime`。含 **`/v1/realtime`** 等 API 方向。
 
-![vLLM-Omni](slides/28_vllm_omni.jpg)
+![vLLM-Omni](slides/28_vllm_omni.webp)
 
 **vLLM-Omni**：易用、快、便宜的 omni-modality serving（图像生成等）。示例命令形如：
 
@@ -337,15 +337,15 @@ curl -X POST http://localhost:8091/v1/images/generations ...
 
 仓库：https://github.com/vllm-project/vllm-omni
 
-![Where Does vLLM Fit in RL](slides/29_rl_where.jpg)
+![Where Does vLLM Fit in RL](slides/29_rl_where.webp)
 
 RL / post-training：vLLM 作 **rollout engine**；原生支持多种 RL 相关路径。
 
-![RL 原生支持生态](slides/91_rl_native_support.jpg)
+![RL 原生支持生态](slides/91_rl_native_support.webp)
 
 **vLLM has Native Support for Reinforcement Learning**（官方 p-041）生态 logo：**verl**、**Open Instruct**、**SkyRL**、**unsloth**、**PRIME-RL**、**OPENRLHF**、**Pipeline RL**、**NVIDIA Cosmos**、**TRL**、**AReaL**（Lightning-Fast RL）、**RLInf**、**Nemo RL**、**ROLL**（like a Reinforcement Learning Algorithm Developer）。
 
-![vLLM as Rollout Engine](slides/92_rollout_engine.jpg)
+![vLLM as Rollout Engine](slides/92_rollout_engine.webp)
 
 **vLLM as Rollout Engine — Powering LLM Post-Training**（官方 p-042）：
 
@@ -359,19 +359,19 @@ RL / post-training：vLLM 作 **rollout engine**；原生支持多种 RL 相关�
 
 右侧漫画：左格 vLLM 在睡觉（/sleep），显存条 **10%**，气泡 “Shhh… freeing up **90% VRAM**!”；右格 vLLM 醒来（/wake_up），显存条 **90%**，气泡 “**Ready for the next prompt!**”
 
-![Stateful /v1/responses](slides/30_responses_api.jpg)
+![Stateful /v1/responses](slides/30_responses_api.webp)
 
 面向 Agents：**Stateful `/v1/responses` API**。
 
-![/v1/messages](slides/31_messages_api.jpg)
+![/v1/messages](slides/31_messages_api.webp)
 
 与 **Claude Code** 等生态对接的原生 **`/v1/messages` API**。
 
-![vLLM Recap](slides/32_vllm_recap.jpg)
+![vLLM Recap](slides/32_vllm_recap.webp)
 
 收束五条：及时准确优化的模型支持；连接硬件与模型；**Core**（V0 移除 / V1、Async Scheduling & MRV2）；**Speed-of-light**（CI、Blackwell kernels）；**Distributed**（PD、WideEP、llm-d 编排）；**Multimodal**（realtime、omni、EPD）；**RL**（rollout）。
 
-![Get Involved](slides/33_get_involved.jpg)
+![Get Involved](slides/33_get_involved.webp)
 
 参与：`roadmap.vllm.ai`、Slack SIGs、提 PR。随后把舞台交给量化专题。
 
@@ -379,13 +379,13 @@ RL / post-training：vLLM 作 **rollout engine**；原生支持多种 RL 相关�
 
 ## 7. Dan Alistarh：Transforming LLM Quantization
 
-![Quantization 标题](slides/34_quant_title.jpg)
+![Quantization 标题](slides/34_quant_title.webp)
 
 **Dan Alistarh**：ISTA 教授；Neural Magic 并入后与 **Red Hat AI** 合作。本场讲量化研究如何进入 vLLM，给用户 **真实加速**（而不只是体积变小）。
 
 ### 7.1 基本动机
 
-![Basic Idea](slides/35_quant_basic_idea.jpg)
+![Basic Idea](slides/35_quant_basic_idea.webp)
 
 现代模型 ≈ 大量 **矩阵乘**（注意力公式示意来自 Vaswani et al. 2017）。若在 Tensor Core 上以更低位宽做 matmul：
 
@@ -396,17 +396,17 @@ RL / post-training：vLLM 作 **rollout engine**；原生支持多种 RL 相关�
 **优点**：压缩与分布式等优化大体 **正交**。  
 **难点**：降精度与 **准确率** 的博弈——目标是「速度到手、精度尽量不丢」。
 
-![Compression via Quantization](slides/36_quant_compression.jpg)
+![Compression via Quantization](slides/36_quant_compression.webp)
 
 把权重分布映射到离散量化格；主流路径是 **post-training quantization（PTQ）**——正是 **vLLM / llm-compressor** 所做：对已训练权重用 **GPTQ** 等得到紧凑甚至稀疏表示。另一条 **量化感知训练 / 低精度训练** 本场不展开。
 
 ### 7.2 问题 1：有没有「无损」量化？
 
-![Question 1](slides/37_quant_q1_lossless.jpg)
+![Question 1](slides/37_quant_q1_lossless.webp)
 
 社区常有「给我 bf16 否则免谈」的梗；需要用大规模评测说话。
 
-![Trade-offs 论文](slides/38_quant_tradeoffs.jpg)
+![Trade-offs 论文](slides/38_quant_tradeoffs.webp)
 
 框架来自 **Kurtic et al., ACL 2025 Oral**（https://arxiv.org/pdf/2411.02355）：
 
@@ -417,7 +417,7 @@ RL / post-training：vLLM 作 **rollout engine**；原生支持多种 RL 相关�
 
 口播强调做过 **百万级以上** 单次模型评测（「million+ individual model evaluations」——与 Red Hat AI 推文一致）。
 
-![Findings](slides/39_quant_findings.jpg)
+![Findings](slides/39_quant_findings.webp)
 
 一页三条（屏幕）：
 
@@ -427,7 +427,7 @@ RL / post-training：vLLM 作 **rollout engine**；原生支持多种 RL 相关�
 
 ### 7.3 前沿：W4A4 与微缩放格式
 
-![W4A4 Frontier](slides/40_quant_w4a4_frontier.jpg)
+![W4A4 Frontier](slides/40_quant_w4a4_frontier.webp)
 
 权重+激活都到 **4-bit**，乘法本身可在低精度发生，潜在 **2–4×** 加速。常用「就地变换」：
 
@@ -437,11 +437,11 @@ WX^\top \;\rightarrow\; Q(WR)\,Q(R^{-1}X^\top)
 
 技术谱系：SmoothQuant / BASE-Q（缩放）；QuiP / QuaRot / DuQuant（旋转置换）；SpinQuant / FlatQuant（学习旋转）。
 
-![NVFP4 & MXFP4](slides/41_quant_nvfp4.jpg)
+![NVFP4 & MXFP4](slides/41_quant_nvfp4.webp)
 
 **Microscaling**：**NVFP4**（组大小 16）与 **MXFP4**（组大小 32）；scale 自身也量化；NVFP4 有「约 1/16 outlier 以 FP8 保留」的设计点（以屏幕表述为准）。
 
-![Formats table](slides/42_quant_formats_table.jpg)
+![Formats table](slides/42_quant_formats_table.webp)
 
 **Do These Formats Help?**（现场视频帧）。左侧：Sample initial experiment：**Weights-and-activation quantization**；**NVF4, MXFP4, INT4 (GS32, simulated)**；**Llama-3.1-8B Instruct Model**；Standard evaluations。表注：*Table 1: Unified accuracy comparison of Llama-3.1-8B-Instruct W4A4 under different quantization formats and methods. For each format, top methods within variance are marked in bold.*
 
@@ -469,13 +469,13 @@ WX^\top \;\rightarrow\; Q(WR)\,Q(R^{-1}X^\top)
 - **NVFP4** 是目前可用的 **最佳 4-bit 格式**之一  
 - 朴素旋转等对 MXFP4/NVFP4 的收益 **不对称**——需要新算法  
 
-![Analysis distributions](slides/43_quant_analysis.jpg)
+![Analysis distributions](slides/43_quant_analysis.webp)
 
 分析文：Egiazarian et al. https://www.arxiv.org/pdf/2509.23202（ICLR 2026）。原生权重/激活偏 **Laplace**；旋转后近 **Normal**。MXFP4 掉点很多来自 **scale 量化**；可证明标准旋转对 **NVFP4** 帮助有限、对 **MXFP4** 更有用（Lemma 以论文为准）。
 
 ### 7.4 MR-GPTQ 与 QuTLASS
 
-![MR-GPTQ](slides/44_quant_mr_gptq.jpg)
+![MR-GPTQ](slides/44_quant_mr_gptq.webp)
 
 **Micro-Rotated GPTQ（MR-GPTQ）**：
 
@@ -485,11 +485,11 @@ WX^\top \;\rightarrow\; Q(WR)\,Q(R^{-1}X^\top)
 
 Platinum Bench（Vendrow et al., 2025）等汇总显示 MR-GPTQ 显著更好；推文摘要称 **NVFP4 上 97–99% accuracy recovery（SOTA）**——细表以论文/屏幕为准。
 
-![QuTLASS](slides/45_quant_qutlass.jpg)
+![QuTLASS](slides/45_quant_qutlass.webp)
 
 速度库：**QuTLASS**（https://github.com/IST-DASLab/QuTLASS），已与 vLLM 集成。示意：单层线性随 batch 变化的吞吐，以及端到端；理想「无量化」曲线 vs 实际 QuTLASS。口播：格式带来精度的同时，也要兑现额外加速。
 
-![What’s Next](slides/46_quant_whats_next.jpg)
+![What’s Next](slides/46_quant_whats_next.webp)
 
 下一步：更优变换（口播/页提及 **WUSH** 等）、面向超大模型的更激进压缩、更多内核与 vLLM 默认路径打通。
 
@@ -501,11 +501,11 @@ Platinum Bench（Vendrow et al., 2025）等汇总显示 MR-GPTQ 显著更好；�
 
 ## 8. Eldar Kurtić：投机解码教程
 
-![Speculative Decoding 标题](slides/47_spec_title.jpg)
+![Speculative Decoding 标题](slides/47_spec_title.webp)
 
 **Eldar Kurtić**（Red Hat AI & ISTA）：把投机解码讲成「可上手教程」。
 
-![Lossless speedup](slides/48_spec_lossless.jpg)
+![Lossless speedup](slides/48_spec_lossless.webp)
 
 要点（动画页递进，屏幕条目）：
 
@@ -514,33 +514,33 @@ Platinum Bench（Vendrow et al., 2025）等汇总显示 MR-GPTQ 显著更好；�
 - **Target** 大模型在一次前向中并行验证  
 - 接受的 token **保证**与 target 分布一致  
 
-![Draft vs Target](slides/49_spec_draft_target.jpg)
+![Draft vs Target](slides/49_spec_draft_target.webp)
 
 小而快的 draft vs 大而准的 target。draft 模型通常比 target **小一个数量级**，有时更多。
 
 口播（YouTube 字幕约 **01:04:20–01:04:41**，whisper 此段有空洞）：讲到第一阶段时麦克风有问题，Eldar 确认 “is my microphone working? Okay…”，随后继续：**第一阶段叫 draft generation phase**——不把 prompt 送进原模型，而是送进 draft 模型，像普通自回归 LLM 一样一次生成一个 token；要选的主要超参数是**要投机多少个 token**（示例里选 **4** 个）。第二阶段 **parallel verification**：把 draft 产出的所有 token 在 target 模型的**单次前向**里跑完，得到概率分布；第三阶段 **rejection sampling**：比较 draft 与 target 的概率，按特定方式决定接受/拒绝，从而保证输出分布与 target 一致。
 
-![Parallel verification](slides/50_spec_verify.jpg)
+![Parallel verification](slides/50_spec_verify.webp)
 
 示例句：`the quick brown fox jumps over the tired dog`——draft 提出一串，target 给出各位置概率（示意 `p=0.93 / 0.95 / 0.17 / 0.98`…）。
 
-![Accept / Reject](slides/51_spec_accept_reject.jpg)
+![Accept / Reject](slides/51_spec_accept_reject.webp)
 
 接受规则示意：以 \(\min(1, P_{\text{target}}/P_{\text{draft}})\) 概率接受；拒绝则从 target 重采样，并丢弃其后 draft token。
 
-![Result tokens](slides/52_spec_result_tokens.jpg)
+![Result tokens](slides/52_spec_result_tokens.webp)
 
 一次验证可能一次性得到多个新 token；对比标准自回归逐步生成。
 
-![vs Autoregressive](slides/53_spec_vs_autoregressive.jpg)
+![vs Autoregressive](slides/53_spec_vs_autoregressive.webp)
 
 标准自回归：每步 1 token；投机：验证 **K** tokens——墙钟步数下降，**前提是接受率够高**（接受率本身 **不是**「加速比」）。
 
-![Zero to Hero](slides/54_spec_zero_to_hero.jpg)
+![Zero to Hero](slides/54_spec_zero_to_hero.webp)
 
 资源：https://huggingface.co/collections/RedHatAI/speculator-models ——从零到部署的模型集合与说明。
 
-![Acceptance lengths](slides/93_acceptance_lengths.jpg)
+![Acceptance lengths](slides/93_acceptance_lengths.webp)
 
 **Acceptance lengths**（官方 p-060，页眉是 speculator models 链接）。口播：打开 Red Hat AI 在 Hugging Face 维护的 speculator 模型卡，首先看训练数据/方式，然后看**平均 acceptance length**——在 Coding、Math Reasoning、Text Summarization 三类用例上，按投机 token 数 **k = 1…7** 测量：
 
@@ -552,7 +552,7 @@ Platinum Bench（Vendrow et al., 2025）等汇总显示 MR-GPTQ 显著更好；�
 
 **Acceptance length 是接受长度（平均每步接受的 token 数），不是加速比。** k 越大，接受长度增长逐渐放缓（Coding k=5→7：2.47→2.53）。
 
-![Speculative decoding 延迟-QPS 曲线](slides/94_spec_latency_qps_curves.jpg)
+![Speculative decoding 延迟-QPS 曲线](slides/94_spec_latency_qps_curves.webp)
 
 **真实 vLLM 服务上的测量**（官方 p-061）：三张 **Qwen3-32B** 曲线——**Coding / Math Reasoning / Summarization**；黑线 **No speculative decoding**，绿线 **Speculative decoding**；纵轴 **Latency (s)**，横轴 **Requests per second (RPS)**；右侧 **Speedup** 色条（Coding 约 0.8–1.8，Math Reasoning 约 1.0–2.0，Summarization 约 1.1–1.7）。
 
@@ -561,7 +561,7 @@ Platinum Bench（Vendrow et al., 2025）等汇总显示 MR-GPTQ 显著更好；�
 
 口播：投机解码**不是万能药（not a golden bullet）**，不会总给你 2x/3x；有些场景甚至有害。低请求量时总能从投机获益；一旦推理从 **memory-bandwidth-bound 切换到 compute-bound**（口播举例 token 数到 32/64 时开始看到变慢），draft 与验证的额外开销就变成负担。可以用团队工具按自己的负载、GPU、模型大小、prompt 模拟，判断落在哪个区间。口播还说明曲线是多次重复后拟合的线：先测单请求，再测服务饱和前的最大请求量，在两端之间插值。使用方式：`vllm serve` 加 `--speculative-config` 指向 speculator，唯一要设的超参数是投机 token 数。
 
-![Speculators library](slides/55_speculators_library.jpg)
+![Speculators library](slides/55_speculators_library.webp)
 
 **Speculators**：统一创建、转换、训练投机模型并部署到 vLLM 的库 → https://github.com/vllm-project/speculators
 
@@ -571,7 +571,7 @@ Platinum Bench（Vendrow et al., 2025）等汇总显示 MR-GPTQ 显著更好；�
 
 ## 9. 中场休息提示
 
-![15-Minute Break](slides/56_break.jpg)
+![15-Minute Break](slides/56_break.webp)
 
 议程上的咖啡休息；直播时间线在投机解码之后进入 MoE 专题（与章节时间戳 **01:23:45** 对齐）。
 
@@ -579,51 +579,51 @@ Platinum Bench（Vendrow et al., 2025）等汇总显示 MR-GPTQ 显著更好；�
 
 ## 10. Dan Blanaru：MoE 架构中的通信
 
-![MoE Communications 标题](slides/57_moe_title.jpg)
+![MoE Communications 标题](slides/57_moe_title.webp)
 
 **Dan Blanaru**（NVIDIA AI DevTech）：面向已经在跑大模型、准备上 MoE / 多机的工程师。
 
-![Intro assumptions](slides/58_moe_intro.jpg)
+![Intro assumptions](slides/58_moe_intro.webp)
 
 议程：MoE 复习 → 并行选项 → 通信后端 → Disagg 下的组合爆炸 → **AIConfigurator**。
 
 ### 10.1 Dense → MoE
 
-![Dense model](slides/59_moe_dense.jpg)
+![Dense model](slides/59_moe_dense.webp)
 
 Dense：Attention + FFN，请求在层间流动。
 
-![MoE refresher](slides/60_moe_refresher.jpg)
+![MoE refresher](slides/60_moe_refresher.webp)
 
 MoE：FFN 换成 **Router + Experts**（常含 shared expert）。计算变「稀疏」，但通信模式变复杂。
 
 ### 10.2 为何 Dense TP 用 AllReduce
 
-![TP needs AllReduce](slides/61_moe_tp_allreduce.jpg)
+![TP needs AllReduce](slides/61_moe_tp_allreduce.webp)
 
 TP 切开权重后，各 GPU 只有 **部分和**，需要 **AllReduce** 得到完整副本——这是 Dense TP 的经典故事。
 
 ### 10.3 MoE 上的 EP / Attention DP
 
-![Expert Parallelism](slides/62_moe_expert_parallel.jpg)
+![Expert Parallelism](slides/62_moe_expert_parallel.webp)
 
 **Expert Parallelism**：专家分布在不同 GPU；Attention 与 MoE 是两类负载（KV 重 vs 权重重），目标常冲突：GPU 喜欢大 matmul，用户喜欢交互延迟。
 
-![Attention Data Parallel](slides/63_moe_attention_dp.jpg)
+![Attention Data Parallel](slides/63_moe_attention_dp.webp)
 
 Attention **Data Parallel** 时出现 **AllGather** 等集合通信，把 token/激活凑齐再进 MoE。
 
 ### 10.4 专家不均衡与 All2All
 
-![Expert imbalance 柱状图](slides/95_expert_imbalance_bar.jpg)
+![Expert imbalance 柱状图](slides/95_expert_imbalance_bar.webp)
 
 **Expert Imbalance — Real DeepSeek data**（官方 p-085，单次统计柱状图）：标题 “MoE Expert Load (Expert ID) (Rank 0, Iter 3950, Layer 36)”，纵轴 Count，横轴 Bucket (Rank or Expert ID)。大多数专家计数在约 0–30，少数专家冲到约 **60**、**140**、**150+**；红色 **AllGather** 标注圈出一段**低负载专家**。底部：**On per-expert comparison, some experts are significantly more active than others.**（Image credit: Enwei Zhu, Kaiyu Xie）
 
-![Expert imbalance 热力图](slides/64_moe_expert_imbalance.jpg)
+![Expert imbalance 热力图](slides/64_moe_expert_imbalance.webp)
 
 **Real DeepSeek data**：跨多次迭代，专家负载不均衡 **稳定且可预期**——不是纯噪声。这对容量规划与 EPLB 很重要。
 
-![All2All backends](slides/65_moe_all2all.jpg)
+![All2All backends](slides/65_moe_all2all.webp)
 
 MoE 更自然的通信是 **All2All**（按专家路由发送），而不是处处 AllReduce。屏幕 **All2All options in vLLM — Backends**：
 
@@ -637,13 +637,13 @@ MoE 更自然的通信是 **All2All**（按专家路由发送），而不是处�
 
 ### 10.5 Disagg 与配置爆炸
 
-![Disagg serving](slides/66_moe_disagg.jpg)
+![Disagg serving](slides/66_moe_disagg.webp)
 
 Prefill/Decode 拆分后，并行维度交叉（TP/PP/EP/DP × P/D 池）→ **组合爆炸**。经验法则在此失效。
 
-![Combinatorial explosion](slides/67_moe_combinatorial.jpg)
+![Combinatorial explosion](slides/67_moe_combinatorial.webp)
 
-![AIConfigurator](slides/68_moe_aiconfigurator.jpg)
+![AIConfigurator](slides/68_moe_aiconfigurator.webp)
 
 **AIConfigurator**（NVIDIA Dynamo 团队相关工具，页致谢）：帮助在巨大搜索空间里选部署配置。CLI 示例形如：
 
@@ -651,11 +651,11 @@ Prefill/Decode 拆分后，并行维度交叉（TP/PP/EP/DP × P/D 池）→ **�
 aiconfigurator cli default --model QWEN3_235B ...
 ```
 
-![Summary](slides/69_moe_summary.jpg)
+![Summary](slides/69_moe_summary.webp)
 
 小结：多种并行可组合；需要规则的地方用规则，规则失效处用自动配置与实测。
 
-![Other related work](slides/96_other_related_work.jpg)
+![Other related work](slides/96_other_related_work.webp)
 
 **Other related work — Many flavors of parallelism**（官方 p-101）：There are many other related parallelisms and optimizations
 
@@ -668,11 +668,11 @@ aiconfigurator cli default --model QWEN3_235B ...
 
 ## 11. Canva：2.6 亿月活的生产案例
 
-![Canva 标题](slides/70_canva_title.jpg)
+![Canva 标题](slides/70_canva_title.webp)
 
 **Georg Narodoslawsky**（口播 ASR 常误作 Guillaume…；**以议程/Luma 的 Georg Narodoslawsky 为准**）：Canva AI Platform，侧重推理与训练的性能调优；维也纳有 Canva hub（背景移除等产品故事）。
 
-![Canva at a glance](slides/71_canva_at_glance.jpg)
+![Canva at a glance](slides/71_canva_at_glance.webp)
 
 屏幕「At a glance」（**以屏幕为准**；标题写 260M，本页写 **265M+**）：
 
@@ -685,19 +685,19 @@ aiconfigurator cli default --model QWEN3_235B ...
 
 ### 11.1 为什么选 vLLM
 
-![Why vLLM](slides/72_canva_why_vllm.jpg)
+![Why vLLM](slides/72_canva_why_vllm.webp)
 
 2024 前后从 Transformers 前向不够用，对比新兴引擎：看中 **性能、社区采用、易集成（多 Python、依赖不过分刁钻、发布节奏）、广模型/Day-0 支持**。
 
 ### 11.2 集成方式：AsyncEngine 而非 `vllm serve`
 
-![Integration](slides/73_canva_integration.jpg)
+![Integration](slides/73_canva_integration.webp)
 
 已有 **RPC 层**（feature flags、canary、telemetry、tracing）与统一依赖的大 monorepo / 容器发布——不能简单换 HTTP `vllm serve`。做法：在进程内起 **AsyncLLMEngine**（OpenAI 兼容服务器背后的同一引擎），用与 CLI 相同的参数构造，再 `add_request` / 流式取 token，经原有 RPC 返回。模型 `forward` 被换成「调度器 + model runner」路径。
 
 ### 11.3 大权重：别把 130 GiB 打进镜像
 
-![Large weights](slides/74_canva_large_weights.jpg)
+![Large weights](slides/74_canva_large_weights.webp)
 
 **70B ≈ 130 GiB FP16**。容器镜像烘焙权重的问题：
 
@@ -712,7 +712,7 @@ aiconfigurator cli default --model QWEN3_235B ...
 | **Tensorizer** | `tensorizer` | 流式；需转换；**无 FP8** |
 | **Run:ai Model Streamer** | `runai_streamer` | 流式；**支持 safetensors** |
 
-![Load speed](slides/75_canva_load_speed.jpg)
+![Load speed](slides/75_canva_load_speed.webp)
 
 图中柱状图（纵轴 **Load time (s)**，图例 S3 Download / Tensorizer / Run:ai），柱顶印的数字：
 
@@ -726,7 +726,7 @@ aiconfigurator cli default --model QWEN3_235B ...
 
 ### 11.4 Automatic Prefix Caching
 
-![APC](slides/76_canva_prefix_caching.jpg)
+![APC](slides/76_canva_prefix_caching.webp)
 
 系统提示 / 多轮对话复用 KV：
 
@@ -736,11 +736,11 @@ aiconfigurator cli default --model QWEN3_235B ...
 
 ### 11.5 FP8：理论与生产配方
 
-![FP8 theory](slides/77_canva_fp8_theory.jpg)
+![FP8 theory](slides/77_canva_fp8_theory.webp)
 
 理论（主要作用于 MatMul）：**2×** 权重内存、**2×** 带宽、**2×** tensor core 吞吐；proper scaling 下典型 **<0.1%** 质量退化。
 
-![FP8 practice](slides/78_canva_fp8_practice.jpg)
+![FP8 practice](slides/78_canva_fp8_practice.webp)
 
 实践：
 
@@ -751,15 +751,15 @@ aiconfigurator cli default --model QWEN3_235B ...
 
 ### 11.6 生产里的 n-gram 投机与连续批处理
 
-![N-gram speculative](slides/83_canva_ngram_spec.jpg)
+![N-gram speculative](slides/83_canva_ngram_spec.webp)
 
 不一定上独立 draft 模型：用 **n-gram / prompt lookup**（`prompt_lookup_{min,max}`、`spec_tokens`）从上下文提出候选，再经 target 验证。
 
-![Spec results](slides/84_canva_spec_results.jpg)
+![Spec results](slides/84_canva_spec_results.webp)
 
 屏幕/口播：延迟敏感场景常见约 **2× on TBT**（token 间延迟相关；**是延迟改善，不是 Acceptance Rate**）；参数调好时还有「约 **10%** 更快」一类微调空间（**以屏幕为准**）。
 
-![Continuous batching](slides/85_canva_continuous_batching.jpg)
+![Continuous batching](slides/85_canva_continuous_batching.webp)
 
 **Continuous Batching — Impact of concurrent requests**：纵轴 **Throughput (req/s)**（0.0–2.0），横轴 **p50 Latency per User**（1.8s–2.5s）；彩色圆点 1–5 表示**并发请求数**。箭头旁印了 **3.5x | 1.3x**。
 
@@ -836,17 +836,17 @@ aiconfigurator cli default --model QWEN3_235B ...
 
 ## 13. 社区收束与下场
 
-![Closing Remarks](slides/79_closing.jpg)
+![Closing Remarks](slides/79_closing.webp)
 
-![Bi-weekly Office Hours](slides/80_office_hours_cta.jpg)
+![Bi-weekly Office Hours](slides/80_office_hours_cta.webp)
 
 双周虚拟 Office Hours：**every other Thursday 20:00 CET**；可回看。
 
-![Survey](slides/81_survey.jpg)
+![Survey](slides/81_survey.webp)
 
 问卷：`red.ht/vienna-vllm-meetup-survey`（3 题）。
 
-![Thank you](slides/82_thank_you.jpg)
+![Thank you](slides/82_thank_you.webp)
 
 （收尾页模板日期印成 **24 February 2026**，与本场 **March** Meetup 不一致——**以活动实际日期与标题为准**；本页仅作收束，不用作问答配图。）
 

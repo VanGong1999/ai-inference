@@ -59,7 +59,7 @@
 
 ## 1. 开场：第一场 Q&A 的定位
 
-![标题页（录屏）：Q&A 1: RLHF course student questions，Lambert 1/28](slides/01_title.jpg)
+![标题页（录屏）：Q&A 1: RLHF course student questions，Lambert 1/28](slides/01_title.webp)
 
 Nathan 开场说这是一个**更短、更随意**的视频，不像正课那样完整。他一直鼓励大家**提问**：要么补上他讲漏的重要话题，要么让课程在分批发布期间**更有互动感**。
 
@@ -71,11 +71,11 @@ Nathan 开场说这是一个**更短、更随意**的视频，不像正课那样
 
 ## 2. 课程定位：学这门课需要什么前置知识
 
-![分隔页：Course orientation（Lambert 2/28，官方 PDF）](slides/02_course_orientation.jpg)
+![分隔页：Course orientation（Lambert 2/28，官方 PDF）](slides/02_course_orientation.webp)
 
-![问题页：What prerequisites should a learner cover before this course?（Lambert 3/28）](slides/03_prereq_q.jpg)
+![问题页：What prerequisites should a learner cover before this course?（Lambert 3/28）](slides/03_prereq_q.webp)
 
-![答案页：面向早期 AI 博士 / 硕士生，及推荐的相关课程（Lambert 4/28）](slides/04_prereq_a.jpg)
+![答案页：面向早期 AI 博士 / 硕士生，及推荐的相关课程（Lambert 4/28）](slides/04_prereq_a.webp)
 
 **问题**（来源：YouTube 用户 @subhu2005，出自 Lecture 1）：*What prerequisites should a learner cover before this course?*（学这门课之前应该先掌握哪些前置知识？）
 
@@ -99,11 +99,11 @@ Nathan 开场说这是一个**更短、更随意**的视频，不像正课那样
 
 ## 3. 数据与指令微调：合成 SFT 数据用一个 teacher 还是多个
 
-![分隔页：Data & instruction tuning（Lambert 5/28，官方 PDF）](slides/05_data_section.jpg)
+![分隔页：Data & instruction tuning（Lambert 5/28，官方 PDF）](slides/05_data_section.webp)
 
-![问题页：For synthetic SFT data, is one teacher model better than many?（Lambert 6/28）](slides/06_teacher_q.jpg)
+![问题页：For synthetic SFT data, is one teacher model better than many?（Lambert 6/28）](slides/06_teacher_q.webp)
 
-![答案页：OpenThoughts3 用 QwQ-32B teacher、1.2M 样本等（Lambert 7/28）](slides/07_teacher_a.jpg)
+![答案页：OpenThoughts3 用 QwQ-32B teacher、1.2M 样本等（Lambert 7/28）](slides/07_teacher_a.webp)
 
 **问题**（来源：YouTube 用户 @mufeezamjad790，出自 Lecture 2）：*For synthetic SFT data, is one teacher model better than many?*（做合成 SFT 数据时，用一个 teacher model 比用多个更好吗？）
 
@@ -129,7 +129,7 @@ Nathan 说这是**最有意思的问题之一**，出自 instruction tuning 那�
 
 ## 4. Teacher 分布要不要匹配 base model
 
-![追问：Should the teacher model's distribution match the base model? In practice, yes but also not clear.（Lambert 8/28）](slides/08_teacher_match.jpg)
+![追问：Should the teacher model's distribution match the base model? In practice, yes but also not clear.（Lambert 8/28）](slides/08_teacher_match.webp)
 
 **追问**（仍来自 @mufeezamjad790）：*Should the teacher model’s distribution match the base model?*（teacher model 的分布应该和 base model 匹配吗？）
 
@@ -141,7 +141,7 @@ Nathan 说这是**最有意思的问题之一**，出自 instruction tuning 那�
 
 ## 5. SFT 混合数据里领域平衡有多重要
 
-![追问：How important is balancing domains in an SFT mix? Harder tasks get more tokens.（Lambert 8/28 续）](slides/09_domain_balance.jpg)
+![追问：How important is balancing domains in an SFT mix? Harder tasks get more tokens.（Lambert 8/28 续）](slides/09_domain_balance.webp)
 
 **问题**（来源：YouTube 用户 @jeromeeusebius，出自 Lecture 2）：*How important is balancing domains in an SFT mix?*（SFT 混合数据中，领域平衡有多重要？）
 
@@ -157,11 +157,11 @@ Nathan 说这是**最有意思的问题之一**，出自 instruction tuning 那�
 
 ## 6. Reward models：有没有跨类型的统一 benchmark
 
-![分隔页：Reward models & reward design（Lambert 10/28）](slides/10_rm_section.jpg)
+![分隔页：Reward models & reward design（Lambert 10/28）](slides/10_rm_section.webp)
 
-![问题页：Is there a unified benchmark across pairwise RMs, ORMs, PRMs, and generative RMs?（Lambert 11/28）](slides/11_benchmark_q.jpg)
+![问题页：Is there a unified benchmark across pairwise RMs, ORMs, PRMs, and generative RMs?（Lambert 11/28）](slides/11_benchmark_q.webp)
 
-![答案页：Answer: No. Fragmentation of the community ...（Lambert 12/28）](slides/12_benchmark_a.jpg)
+![答案页：Answer: No. Fragmentation of the community ...（Lambert 12/28）](slides/12_benchmark_a.webp)
 
 **问题**（来源：YouTube 用户 @jeromeeusebius，出自 Lecture 2）：*Is there a unified benchmark across pairwise RMs, ORMs, PRMs, and generative RMs?*（在成对 reward model、结果 reward model（ORM）、过程 reward model（PRM）和生成式 reward model 之间，有没有统一的 benchmark？）
 
@@ -181,9 +181,9 @@ Nathan 说这是**最有意思的问题之一**，出自 instruction tuning 那�
 
 ## 7. 为什么选 token 级奖励而不是序列级奖励
 
-![问题页：Why choose token-level rewards over sequence-level rewards?（Lambert 13/28）](slides/13_token_q.jpg)
+![问题页：Why choose token-level rewards over sequence-level rewards?（Lambert 13/28）](slides/13_token_q.webp)
 
-![答案页：两种粒度、loss 归一化代码、token 级的好处与反例（Lambert 14/28）](slides/14_token_a.jpg)
+![答案页：两种粒度、loss 归一化代码、token 级的好处与反例（Lambert 14/28）](slides/14_token_a.webp)
 
 **问题**（来源：YouTube 用户 @dejavukun，出自 Lecture 3）：*Why choose token-level rewards over sequence-level rewards?*（为什么选择 token 级奖励而不是序列级奖励？）
 
@@ -225,11 +225,11 @@ loss = (pg_loss * mask).sum() / mask.sum()
 
 ## 8. RL 数学：GAE 是 PPO 计算 advantage 的唯一方法吗
 
-![分隔页：RL math & notation（Lambert 15/28，官方 PDF）](slides/15_rl_math.jpg)
+![分隔页：RL math & notation（Lambert 15/28，官方 PDF）](slides/15_rl_math.webp)
 
-![问题页：Is GAE the only way to compute the advantage in PPO?（Lambert 16/28）](slides/16_gae_q.jpg)
+![问题页：Is GAE the only way to compute the advantage in PPO?（Lambert 16/28）](slides/16_gae_q.webp)
 
-![答案页：PPO clipped objective 与 No! ... GAE works.（Lambert 17/28）](slides/17_gae_a.jpg)
+![答案页：PPO clipped objective 与 No! ... GAE works.（Lambert 17/28）](slides/17_gae_a.webp)
 
 **问题**（来源：**GitHub issue #382**）：*Is GAE the only way to compute the advantage in PPO?*（GAE，即 generalized advantage estimation，是 PPO 中计算 advantage 的唯一方法吗？）
 
@@ -252,9 +252,9 @@ $$
 
 ## 9. RL 数学：ρ 的形状是什么
 
-![问题页：What is the shape of ρ? 概率比定义（Lambert 18/28，官方 PDF）](slides/18_rho_q.jpg)
+![问题页：What is the shape of ρ? 概率比定义（Lambert 18/28，官方 PDF）](slides/18_rho_q.webp)
 
-![答案页：张量形状 B、T、V 与 gather 代码（Lambert 19/28）](slides/19_rho_code.jpg)
+![答案页：张量形状 B、T、V 与 gather 代码（Lambert 19/28）](slides/19_rho_code.webp)
 
 **问题**（来源：YouTube 用户 @JGLambourne，出自 Lecture 3）：*What is the shape of ρ?*（ρ 的形状是什么？）
 
@@ -302,9 +302,9 @@ rho = torch.exp(new_logps - old_logps)
 
 ## 10. PPO 实现：为什么 policy 和 value loss 都用 torch.max
 
-![分隔页：PPO implementation & debugging（Lambert 20/28，官方 PDF）](slides/20_ppo_section.jpg)
+![分隔页：PPO implementation & debugging（Lambert 20/28，官方 PDF）](slides/20_ppo_section.webp)
 
-![答案页：policy loss 与 value loss 的 unclipped / clipped 对比，均取 torch.max（Lambert 22/28）](slides/21_torchmax.jpg)
+![答案页：policy loss 与 value loss 的 unclipped / clipped 对比，均取 torch.max（Lambert 22/28）](slides/21_torchmax.webp)
 
 **问题**（来源：YouTube 用户 @jacoboromerodiaz6967，出自 Lecture 4）：*Why does PPO use `torch.max` for both policy and value losses?*（为什么 PPO 在 policy loss 和 value loss 中都用 `torch.max`？）
 
@@ -354,11 +354,11 @@ vf_loss = torch.max(vf_unclipped, vf_clipped)
 
 ## 11. Human feedback operations：合成数据变简单后，标注公司如何保持价值
 
-![分隔页：Human feedback operations（Lambert 23/28，官方 PDF）](slides/22_hf_section.jpg)
+![分隔页：Human feedback operations（Lambert 23/28，官方 PDF）](slides/22_hf_section.webp)
 
-![问题页：How should data-annotation companies stay valuable as synthetic data gets simpler?（Lambert 24/28）](slides/23_annot_q.jpg)
+![问题页：How should data-annotation companies stay valuable as synthetic data gets simpler?（Lambert 24/28）](slides/23_annot_q.webp)
 
-![答案页：从低技能「苦力」工作转向法律、金融、医疗、咨询等专家领域（Lambert 25/28）](slides/24_annot_a.jpg)
+![答案页：从低技能「苦力」工作转向法律、金融、医疗、咨询等专家领域（Lambert 25/28）](slides/24_annot_a.webp)
 
 **问题**（来源：YouTube 用户 @lorenzogaletto4442，出自 Lecture 4）：*How should data-annotation companies stay valuable as synthetic data gets simpler?*（随着合成数据变得越来越简单，数据标注公司该如何保持价值？）
 
@@ -382,9 +382,9 @@ Nathan 说这是一个**行业层面的泛问题**，他乐意放几个这样的
 
 ## 12. 收尾与后续课程
 
-![What comes next? Catch up 与 Upcoming lectures（Lambert 26/28）](slides/25_next.jpg)
+![What comes next? Catch up 与 Upcoming lectures（Lambert 26/28）](slides/25_next.webp)
 
-![Thanks for watching：提问渠道（Lambert 27/28，官方 PDF）](slides/26_thanks.jpg)
+![Thanks for watching：提问渠道（Lambert 27/28，官方 PDF）](slides/26_thanks.webp)
 
 **幻灯片 What comes next?**
 

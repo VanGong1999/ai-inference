@@ -15,7 +15,7 @@
 <h3>0.1：认识 Vizz AI：一个贵得不可持续的实时导师</h3>
 <p>在 Vizuara，我们做了 <strong>Vizz AI</strong>（vizz.vizuara.ai）——一个与学生实时对话的个性化 AI 导师。不是聊天。不是打字提示。而是一场现场口语对话：导师适应学生、记住过去几分钟的上下文，并用自然的声音回应。</p>
 <p>底层上，Vizz AI 跑在 Google 的 <strong>Gemini Live Stream API</strong> 上。流水线如图 0.1 所示。</p>
-<p><img alt="图 0.1：Vizz AI 流水线" src="figures/ch00-fig1-viz-ai-pipeline/final.png">
+<p><img alt="图 0.1：Vizz AI 流水线" src="figures/ch00-fig1-viz-ai-pipeline/final.webp">
 <em>图 0.1。</em> 四个阶段：学生的声音进入 Gemini 的语音转文字端点，转写文本进入我们的 LLM + RAG + 记忆层进行推理，响应文本被送到 Gemini 的文字转语音端点，音频再流回学生。每一轮对话都会对整段累积上下文重新计费。</p>
 <p>图中是一条四阶段的水平流程。首尾两阶段是按 token 计价的 Gemini API（音频输入 $3.00 / 1M tokens，音频输出 $12.00 / 1M）。中间阶段——LLM 加上检索增强生成（RAG）加上记忆——才是<strong>推理工程真正所在之处</strong>，也是我们想自己掌握的那一块。注意流水线上方的横条：<em>每一轮都按完整累积上下文计费</em>，意味着对话越长，成本复合增长得越狠。一个已经聊了 20 分钟的学生，每一轮新请求都在为第 1 到第 19 分钟的上下文付钱。</p>
 <p>系统本身确实很好。学生喜欢它。但上线几周后，我的开发者走进办公室说：</p>
@@ -60,7 +60,7 @@
 </tbody>
 </table>
 <p>每会话一美元听起来还能接受。到 10,000 日活学生时就变成<strong>每天 $10,000</strong>，闭源 API 上最高可达每月 $300,000。那是<em>潜在</em>账单——当每个请求都走 Gemini 或 GPT-5 这类闭源 API 时，团队可能支付的上界。关键在于这个数字不是固定的。把同样的工作负载挪到你自己托管的开源模型上，不是省几美元，而是塌缩一个数量级以上。图 0.2 把对比说具体。</p>
-<p><img alt="图 0.2：闭源 vs. 开源自托管成本" src="figures/ch00-fig2-viz-ai-cost-explosion/final.png">
+<p><img alt="图 0.2：闭源 vs. 开源自托管成本" src="figures/ch00-fig2-viz-ai-cost-explosion/final.webp">
 <em>图 0.2。</em> 同一产品、同一用量，两种服务方式。上行是潜在闭源账单：每会话 $1，10,000 并发学生时每天 $10,000，最高每月 $300,000。下行是同一工作负载在我们自己 GPU 上用开源权重服务：大约每会话 $0.05，每天 $500，GPU 租用约每月 ~$15,000。差别不在模型。在于服务栈（serving stack）。</p>
 <p>图 0.2 里的三根柱不是预测，也不是最坏情况；它们是真实定价乘以真实用户数的简单乘法。「每会话 $1」在「× 10,000 学生」这个乘数落地之前看起来还能撑。「每月 $300,000」才让问题无法忽视。到了这个规模，自托管不是优化，而是生存。而且按政策，Gemini 会看到每个学生每句话。对一家在意数据主权的教育公司来说，单凭这一点就不可接受。</p>
 <p>唯一可持续的动作：<strong>下载一个开源模型，自己托管，用自己的 GPU 去服务它</strong>。</p>
@@ -74,7 +74,7 @@
 <p>他说：<em>「Raj，关键不在模型。在于你怎么服务模型。那是另一门学科。」</em></p>
 <p>那门学科就是本书的主题。Vizz AI 是我们自己的警钟，而我相信，在你正试图交付的任何产品里，也有一个版本的同一故事。</p>
 <p>离开这一节之前，我想回应每个工程师此刻都会提出的那个反驳：<em>「当然，但开源模型比闭源差，对吧？所以你只是用更低质量换省钱？」</em> 这个反驳在 2023 年成立。在 2024 年大体成立。到 2026 年春天，它已经不再成立，而图 0.3 是说明原因最清晰的一张图。最佳闭源前沿（GPT-5、Claude Opus 4.5、Gemini 2.5 Pro）与最佳开源模型（Llama 4、Qwen 3、DeepSeek V3）之间的质量差距，已从 2023 年大约二十个基准分缩小到 2026 年大约三分。除了最狭窄的那类前沿推理工作负载外，你现在可以挑一个足够好的开源模型，瓶颈于是转移到如何服务它。</p>
-<p><img alt="图 0.3：开源模型的崛起" src="figures/ch00-fig5-rise-of-open-source/final.png">
+<p><img alt="图 0.3：开源模型的崛起" src="figures/ch00-fig5-rise-of-open-source/final.webp">
 <em>图 0.3。</em> 左图：2023–2026 年间闭源前沿与最佳开源模型之间不断收窄的质量差距。右图：2026 年春 Hugging Face 下载量前列的开源家族。前六名中现有三个源自中国（Qwen、DeepSeek、GLM），据 <em>State of Open Source on Hugging Face, Spring 2026</em>，中国起源模型约占 Hugging Face 全部下载量的 41%。对推理工程师而言，要点很简单：当模型免费时，产品的竞争优势完全转移到服务栈。这就是为什么作为一门领域的推理工程，在过去十八个月里爆炸式增长。</p>
 <hr>
 <h3>0.2：认识 DynaRoute：为什么不是每个查询都该打到同一个模型</h3>
@@ -84,11 +84,11 @@
 </blockquote>
 <p>一个学生问<em>「2 + 2 等于多少？」</em>不需要 GPT-5。一个学生问<em>「从第一性原理推导 Navier-Stokes 方程」</em>也不该落在 1B 参数模型上。今天，几乎每一个企业 AI 部署都把每个查询——简单、中等、困难——路由到手头最强的模型。账单巨大，而其中大部分浪费在琐碎查询上。</p>
 <p>DynaRoute 在模型池前面插入一个<strong>意图分类器（intent classifier）</strong>。架构如图 0.3 所示。</p>
-<p><img alt="图 0.3：DynaRoute 意图分类器" src="figures/ch00-fig3-dynaroute-intent-classifier/final.png">
+<p><img alt="图 0.3：DynaRoute 意图分类器" src="figures/ch00-fig3-dynaroute-intent-classifier/final.webp">
 <em>图 0.3。</em> 每个入站查询先打到一个微小、快速的分类器（约 20 ms 延迟），标注为简单、中等或困难。分类器再路由到三个体量递增的 Llama 模型之一：1B、8B 或 70B。每个模型有自己的每 token 价格。</p>
 <p>在图 0.3 里，分类器被刻意画得与三个下游模型一样显眼。因为在实践中，分类器必须命中比它路由到的任何模型都更紧的延迟目标。如果分类器用 500 ms 才决定查询去哪，我们就在推理开始前给每个请求加了半秒；而对一个 1B 模型本可在 200 ms 内答完的「简单」查询，整点意义就被抵消了。所以分类器本身就是一个生产推理系统：小模型、激进量化，跑在同一条栈上，用我们即将学会优化的同一套指标。</p>
 <p>如果 70% 的查询可标为简单、20% 中等、10% 困难，经济学就会改写。图 0.4 给出每百万查询的对比。</p>
-<p><img alt="图 0.4：DynaRoute 节省 86%" src="figures/ch00-fig4-dynaroute-86-percent-savings/final.png">
+<p><img alt="图 0.4：DynaRoute 节省 86%" src="figures/ch00-fig4-dynaroute-86-percent-savings/final.webp">
 <em>图 0.4。</em> 把每个查询都路由到 Llama 70B 要花每 1M 查询 $1,500。按意图路由（700K 简单 + 200K 中等 + 100K 困难）只要 $215。那是 86% 的削减，而简单查询上的用户体验没有可测变化。</p>
 <p>图把分解写得很清楚：简单查询只要 $35，中等 $30，困难 $150，合计 $215。那条「全部打到 70B」的 $1,500 基线，几乎全是浪费在 1B 模型本可正确回答的查询上的算力。每一个在 2026 年仍部署「一个模型打天下」策略的企业，都在把大约 80% 的 LLM 预算留在桌上。推理工程师走进任何新产品时的第一个问题是：<em>我们所有的查询真的都需要最大的模型吗？</em></p>
 <table>
@@ -123,7 +123,7 @@
 <hr>
 <h3>0.3：推理谱系：不是一种服务，而是七种</h3>
 <p>推理不在一个地方跑。它跑在一个硬件谱系上，每一层都有自己的墙钟性能与约束。</p>
-<p><img alt="图 0.1：推理谱系" src="figures/ch01-fig6-inference-spectrum/final.png">
+<p><img alt="图 0.1：推理谱系" src="figures/ch01-fig6-inference-spectrum/final.webp">
 <em>图 0.1。</em> 推理跑在六级硬件上：Raspberry Pi、手机、消费级笔记本、消费级 GPU、数据中心 GPU，以及专用推理硅片。云 API（OpenAI、Anthropic、Gemini）抽象掉底层层级。专用硅片（Cerebras、Taalas）在每秒 token 数上自成一类，高于云 API。</p>
 <p>图中按从弱到强排列六级硬件。最左是边缘微控制器或 Raspberry Pi，对 125M 参数模型跑 1–5 tokens/秒的推理引擎，适合低带宽离线应用。最右是专用推理硅片。<strong>Cerebras</strong> 靠把整个模型装进一片晶圆级芯片（900,000 核，无片外内存，没有要对抗的内存层次）达到 1,000–3,000 tokens/秒。<strong>Taalas</strong> 走得更远。Taalas 字面上把<em>训练好的模型烧进硅掩膜</em>：每个权重变成一个晶体管，每个激活变成一根线。得到的 ASIC 只跑那一个模型，但跑到<strong>~17,000 tokens/秒</strong>，在相同模型规模下大约比 Cerebras 快十倍。</p>
 <p>在硬件谱系之上、独自漂浮的是云 API。OpenAI、Anthropic、Google——它们的端点完全抽象掉底层层级。当你调用 GPT-5 时，你不知道它跑在 H100、B200 还是 TPU 集群上。你为 token 付钱，然后收到 token。代价是便利。隐藏代价是：你的延迟、数据隐私、每 token 价格，全由提供商自己的推理栈设定，而<strong>如果他们能改进推理栈，你受益；如果他们不能，你的产品就卡住。</strong></p>
@@ -132,19 +132,19 @@
 <h3>0.4：端侧推进，由 Apple 领衔</h3>
 <p>谱系上有一层值得单独成节，因为它最有可能在未来两年改变行业形态。</p>
 <p>Apple 并不训练前沿大语言模型。它也不想。Apple 想要的——以及它的硬件四年来一直指向的——是让<strong>每一台设备都在本地、在用户已经拥有的硅片上跑推理，完全没有云往返</strong>。</p>
-<p><img alt="图 0.2：Apple 的端侧推理策略" src="figures/ch01-fig7-apple-on-device/final.png">
+<p><img alt="图 0.2：Apple 的端侧推理策略" src="figures/ch01-fig7-apple-on-device/final.webp">
 <em>图 0.2。</em> Apple 的策略：在每台设备（MacBook、Mac mini、iPad、iPhone）上交付具备 LLM 能力的硅片，经由共享统一内存的 CPU/GPU/Neural Engine 在本地跑模型，并在未来预装带 LLM 功能的应用。用户数据永不离开设备；延迟只受硅片约束，不受网络约束。</p>
 <p>图中展示四台 Apple 设备——MacBook Pro、Mac mini、iPad、iPhone——各自连到同一个底层 <strong>Apple Silicon</strong> 块（CPU + GPU + Neural Engine），外包一圈统一内存环。这块硅片的关键属性是<em>统一内存架构（unified memory architecture）</em>：CPU 与 GPU 共享同一块物理 RAM，因此把模型从 CPU 挪到 GPU 不需要内存拷贝。一台带 128 GB 统一内存的 M 系列 Mac，可以完整装下一个 FP8 精度的 70B 参数模型，无需切分，也无需从磁盘流式加载。</p>
 <p>Apple 的赌注是：<strong>未来两年内，每一款在 macOS 与 iOS 上交付的应用都将自带 LLM 驱动功能</strong>——预装、本地运行、对 Apple 零每 token 成本、零数据离开设备。Siri 成为真正的助手。备忘录会摘要。邮件会起草回复。FaceTime 会转写。对 Apple 而言，每设备成本为零。隐私叙事是业内最强的。</p>
 <p>对推理工程师来说，问题随之转移。端侧（on-device）推理必须塞进 4–12 GB 内存（手机）或 16–128 GB（Mac），不能依赖巨大热预算，也不能依赖数据中心溢出。我们将在本书中学习的技术——量化到 FP8 或 INT4、压缩注意力缓存、轻量投机解码——正是让端侧推理可行的技术。Apple 没有取代云；Apple 把端侧层变成了每个想交付消费级 AI 的公司的一等工程目标。</p>
 <p>那今天的 Alexa、Siri 和 Google Assistant 呢？它们都试图做端侧推理，又都败在最难的那一块：延迟。你跟今天的 Alexa 说话时，音频上云、转写、文本路由到住在 AWS 里的 LLM、响应回来、某处跑 TTS、音频再流到你的音箱。往返是 1.5 到 3 秒。原因是推理工程——还没有人交付过一个完整 LLM 住在设备上、并在 300 ms 内响应的消费级语音助手。那是一个开放的工程问题。Apple 最接近。谁先解决，谁就拥有消费级 AI 的下一个十年。</p>
 <p>图 0.4 精确捕捉了这对用户意味着什么。拿一个问题：「什么是黑洞，为什么它们会出现在星系中心附近？」问 Alexa，你会得到检索优先、像网页链接一样的回答，因为 Alexa 背后的服务栈还没升级到实时流式输出现代 LLM。把同一问题丢进任何现代聊天界面，你会得到一段连贯、段落长度、流式输出的答案。能够正确回答它的模型已经存在多年。在 Alexa 或 Siri 内部尚未存在的，是在家居助手音箱上、以 300 毫秒预算实时服务该模型的推理工程栈。这是我所知最干净的演示之一：今天消费级 AI 的瓶颈不是模型质量。是服务。</p>
-<p><img alt="图 0.4：语音助手的推理鸿沟" src="figures/ch00-fig6-alexa-siri-gap/final.png">
+<p><img alt="图 0.4：语音助手的推理鸿沟" src="figures/ch00-fig6-alexa-siri-gap/final.webp">
 <em>图 0.4。</em> 左：遗留语音助手（Alexa、Siri、Google Assistant）对普通用户问题返回不连贯、检索优先的答案。右：现代 LLM 对同一问题返回连贯、流式、段落长度的答案。右栏背后的模型存在。两栏之间的鸿沟，是把它们放进实时语音产品所需的推理工程栈——流式 TTFT 低于 300 ms、纪律严明的 KV cache、仔细的调度。在那条栈装进消费级助手之前，就客厅音箱而言，LLM 热潮其实还没有真正发生。</p>
 <hr>
 <h3>0.5：推理工程师实际在做什么</h3>
 <p>这份工作是一个循环。图 0.5 勾勒了它。</p>
-<p><img alt="图 0.5：推理工程师做什么" src="figures/ch00-fig5-what-an-inference-engineer-does/final.png">
+<p><img alt="图 0.5：推理工程师做什么" src="figures/ch00-fig5-what-an-inference-engineer-does/final.webp">
 <em>图 0.5。</em> 六个站点排成循环：下载模型、测量产品的 SLO、选择运行时优化、选择基础设施布局、通过服务引擎部署、基准测试并迭代。循环大约每六周重启一次，因为前沿开源模型差不多以这个频率刷新。</p>
 <p>图说明了为什么这份工作是一门<em>学科</em>，而不是一次性项目。站点 1——下载模型——是最容易的一步；谁都能做。站点 2 到 6 才是本书全部技术内容所在。站点 2 问产品真正需要什么：语音导师需要 TTFT 低于 300 ms，批摘要器不需要。站点 3 是<strong>运行时层（runtime layer）</strong>——注意力变体、量化、KV cache 技巧，我们会把本书大部分篇幅花在这个内环上。站点 4 是<strong>基础设施层（infrastructure layer）</strong>——如何在多块 GPU 上复制、并行与解耦。站点 5 是<strong>工具层（tooling layer）</strong>——哪个服务引擎（vLLM、SGLang、TensorRT-LLM、Ray Serve）让站点 3 与 4 可部署。站点 6 是基准测试，不可商量：你若没有前后测量，就不知道系统是否改进。</p>
 <p>最后那个回环很重要。大约每六周就会掉落一个新的前沿开源模型。每个新模型有不同的架构选择、不同的头数、不同的量化容忍度、不同的上下文长度——对 Llama-3 最优的栈，对 Llama-4 可能只是尚可，对 DeepSeek-V4 可能很糟。推理工程师不是交付一次；推理工程师持续交付，反复跑这个循环。</p>
@@ -153,7 +153,7 @@
 <hr>
 <h2>你必须按这个顺序学习的三层</h2>
 <p>推理工程中的每一个决策、工具与技术，都住在<strong>三层之一</strong>。把它们想成同心环：内环必须先掌握，外环才有意义。图 0.6 是我想让你在本书剩余部分一直揣在脑子里的那一张图。</p>
-<p><img alt="图 0.6：推理工程的三层" src="figures/ch00-fig7-three-layers-circular/final.png">
+<p><img alt="图 0.6：推理工程的三层" src="figures/ch00-fig7-three-layers-circular/final.webp">
 <em>图 0.6。</em> 三个同心环。最内环是<strong>运行时层（runtime layer）</strong>——一块 GPU 能被推到多快的问题。中环是<strong>基础设施层（infrastructure layer）</strong>——如何通过协调多块 GPU 服务一百万用户的问题。最外环是<strong>工具层（tooling layer）</strong>——哪个服务引擎与编排栈让你真正能交付的问题。顺序是严格的：内环必须先掌握，外环才有意义；全栈推理工程师是那个能坐在中心、同时跨三层推理的人。第 1 章会把这三个环拆成各自的组成技术；这里，先握住地图。</p>
 <h3>0.6：运行时层：「一块 GPU 能跑多快？」</h3>
 <p>最内环。在你考虑如何扩展、挑选服务框架、核算云 GPU 价格之前，你必须理解如何把单个模型在单块 GPU 上跑到它所能达到的最快。</p>
@@ -173,7 +173,7 @@
 <hr>
 <h2>本书如何组织</h2>
 <p>你正在读第 0 章。在接下来的二十六章里，本书会带你从刚读过的动机出发，走过我点名过的每一项技术，顺序正是推理工程师遇见它们的顺序。完整旅程铺在图 0.6 里。</p>
-<p><img alt="图 0.6：本书的旅程地图" src="figures/ch00-fig6-book-journey-map/final.png">
+<p><img alt="图 0.6：本书的旅程地图" src="figures/ch00-fig6-book-journey-map/final.webp">
 <em>图 0.6。</em> 八个部分、二十六章。最宽的那一块——第三部分，运行时层——最大，因为它是本书的心脏：九章讲 KV cache、注意力变体、量化与批处理。你现在在第 0 部分。每四章有一页「面包屑」标记你在地图上的位置。</p>
 <p>第 0 部分（你所在之处）是动机与五个指标。第一部分带一个 token 从嵌入表走过 prefill 与 decode，并引入<strong>GPU roofline</strong>——我们几乎会在后续每一章回来的那一张图。第二部分是一章 GPU 硬件本身，只讲触及推理决策的部分。第三部分——图 0.6 最宽的那块——是本书的心脏：九章运行时层技术。第四部分是基础设施；第五部分是工具；第六部分是微调；第七部分是前沿（多模态与具身推理）；第八部分是三个你将端到端构建的顶点项目。</p>
 <p><strong>第一部分，一个 Token 的旅程。</strong> 当一个 token 进入 transformer 时实际发生了什么，以及为什么推理不同于预训练。第 1 到 5 章。</p>
@@ -217,7 +217,7 @@
 <h2>精确地说：三层</h2>
 <h3>1.2：把整栈看成三个同心环</h3>
 <p>图 1.1 是本书其余部分将要填满的那张地图。</p>
-<p><img alt="图 1.1：推理工程的三层" src="figures/ch01-fig1-three-layers/final.png">
+<p><img alt="图 1.1：推理工程的三层" src="figures/ch01-fig1-three-layers/final.webp">
 <em>图 1.1。</em> 一个纵向栈。底层：<strong>运行时层（runtime layer）</strong>——一块 GPU 能有多快。中层：<strong>基础设施层（infrastructure layer）</strong>——如何服务一百万用户。顶层：<strong>工具层（tooling layer）</strong>——把前两层打包的库。栈下方有一条横轴，从「一块 GPU」到「可交付产品」。</p>
 <p>关于图 1.1 有三点观察：</p>
 <p>第一，这些层是<strong>堆叠的，而不是并行的</strong>。你无法在不理解运行时层的情况下推理基础设施层，因为基础设施层中每一种并行策略都会改变每 GPU 的算术强度（arithmetic intensity）；而你只有知道算术强度<em>是什么</em>——那是运行时层的概念——才能评估这种改变。</p>
@@ -228,7 +228,7 @@
 <h3>1.3：运行时层：「一块 GPU 能有多快？」</h3>
 <p>运行时层只回答一个问题：给定一个已经加载到单块 GPU 上的模型，<strong>我如何让它每秒产出最多的有用 token？</strong> 这就是全部范围。不是「我需要多少块 GPU」——那是下一层。不是「我该用哪个库」——那是上一层。只是：这块 GPU、这个模型，能有多快。</p>
 <p>图 1.2 把运行时层拆成五大技术族。</p>
-<p><img alt="图 1.2：运行时层内部" src="figures/ch01-fig2-runtime-inside/final.png">
+<p><img alt="图 1.2：运行时层内部" src="figures/ch01-fig2-runtime-inside/final.webp">
 <em>图 1.2。</em> 五个技术簇围绕一个中心问题运转：「一块 GPU，更快」。每一个簇都是对 GPU 某一根本约束的一种突围，本书后续会用多章分别讲述。</p>
 <p>图 1.2 展示了五个簇。我先简要描述每一个；完整讨论从第 7 章开始，一直延续到第 15 章。</p>
 <p><strong>簇 1，注意力变体。</strong> 注意力机制，按 2017 年 Transformer 论文的原始定义，使用大量独立的「头（heads）」，每个头维护自己的 key 与 value。这称为<strong>多头注意力（Multi-Head Attention, MHA）</strong>。在推理时它很昂贵，因为每个头的 key 与 value 都必须为每一个历史 token 单独缓存，于是缓存随头数线性增长。推理工程师发明了多种缩小它的方法：<strong>多查询注意力（Multi-Query Attention, MQA）</strong>，所有头共享一套 K 和一套 V；<strong>分组查询注意力（Grouped-Query Attention, GQA）</strong>，把头分组，每组共享一对 K/V；以及<strong>多头潜在注意力（Multi-head Latent Attention, MLA）</strong>，通过更低维的潜在空间压缩 K 与 V。每一个现代前沿开源模型（Llama、Qwen、DeepSeek、Mistral）都使用这三者之一。</p>
@@ -247,7 +247,7 @@
 <p>一旦单块 GPU 已跑到极限——每一项注意力优化都用上了，最佳量化方案就位，连续批处理开着，投机解码在工作——问题就变了。产品的用户比一块 GPU 能吞下的更多。现在怎么办？</p>
 <p>基础设施层是协调多块 GPU、多个节点、多个区域，以满足多用户服务等级目标（SLO）的那套技术。它是中间那一环。</p>
 <p>图 1.3 把它拆开。</p>
-<p><img alt="图 1.3：基础设施层内部" src="figures/ch01-fig3-infrastructure-inside/final.png">
+<p><img alt="图 1.3：基础设施层内部" src="figures/ch01-fig3-infrastructure-inside/final.webp">
 <em>图 1.3。</em> 五项技术围绕一个中心问题运转：「多块 GPU，按规模」。并行把单个模型拆到多块 GPU；解耦把相反的工作负载放到特化的 GPU 上；复制克隆引擎；路由引导流量；多区域把推理放到靠近用户的地方。</p>
 <p>五项技术，每一项解决一个特定的协调问题。</p>
 <p><strong>并行（parallelism）。</strong> 一个以 FP16 存放的 70B 模型是 140 GB，装不进一块 80 GB 的 GPU。于是模型必须拆到多块 GPU 上。有五种正交的拆法，基础设施层工程师的第一项技能是知道哪一种匹配工作负载：</p>
@@ -272,7 +272,7 @@
 <h3>1.5：工具层：「什么让我能交付？」</h3>
 <p>没有人为每个新产品从零写一个 FlashAttention 内核。没有人为每个新模型从第一性原理实现张量并行。工具层是一套<strong>服务引擎（serving engines）</strong>——把下面两层的运行时与基础设施技术打包，并通过生产 API 暴露出来的软件包。</p>
 <p>图 1.4 展示 2026 年要紧的四种引擎。</p>
-<p><img alt="图 1.4：工具层内部" src="figures/ch01-fig4-tooling-inside/final.png">
+<p><img alt="图 1.4：工具层内部" src="figures/ch01-fig4-tooling-inside/final.webp">
 <em>图 1.4。</em> 四种生产服务引擎：vLLM（默认选择）、SGLang（结构化生成与 RadixAttention）、TensorRT-LLM（NVIDIA 的编译内核），以及 Ray Serve（分布式编排）。每一种打包了运行时层与基础设施层的不同子集。</p>
 <p><strong>vLLM</strong> 是 2026 年几乎每一个新部署的默认选择。它是第一个交付 PagedAttention 的生产级引擎（2023），并在特性上持续领先：连续批处理、分块 prefill、前缀缓存、投机解码、多 LoRA 服务、引导式解码。它的调度器开源且被充分理解。社区大；发版节奏快。若你没有强理由用别的，就用 vLLM。</p>
 <p><strong>SGLang</strong> 是当你需要结构化生成——JSON schema、正则，或有限状态机约束输出——时的正确选择。它的<strong>RadixAttention</strong> 把前缀缓存索引成基数树，这意味着它能在无关查询之间找到最大共享前缀（不只是同一对话内）。对思维树（tree-of-thought）提示、智能体循环，以及结构化输出工作流，SGLang 优于 vLLM。</p>
@@ -288,7 +288,7 @@
 <h3>1.6：为什么三层必须同时重要</h3>
 <p>我们现在回到 §1.1 里的那家初创公司——那位工程师选了 vLLM 并寄希望于最好结果。错误不在 vLLM。vLLM 很出色。错误在于把工具层当成了整个栈。</p>
 <p>图 1.5 用几何画出这一点。</p>
-<p><img alt="图 1.5：推理工程师坐在哪里" src="figures/ch01-fig5-engineer-intersection/final.png">
+<p><img alt="图 1.5：推理工程师坐在哪里" src="figures/ch01-fig5-engineer-intersection/final.webp">
 <em>图 1.5。</em> 三个重叠的圆：运行时、基础设施、工具。一位称职的推理工程师活在中心更深薰衣草色的三重交汇处。只懂任意一层或两层都不完整。组合解释了常见的失败模式。</p>
 <p>图中显示三个重叠的圆。每一对两两重叠，以及中心的三重重叠，都对应行业中的真实角色。值得把每一个说清楚。</p>
 <p><strong>仅运行时。</strong> 学术机器学习研究者，深入理解注意力变体与量化算法，却从未部署过模型。他们能写 FlashAttention 内核，却说不出上周部署达到了什么 ITL。对发明新技术有用；对交付产品没用。</p>
@@ -317,7 +317,7 @@
 <h2>为什么指标先于技术</h2>
 <h3>2.1：指标仪表盘，一眼扫过</h3>
 <p>图 2.1 就是那张心智仪表盘。当我在会议上遇见一位推理工程师，问他们“你的部署怎么样？”，我期望的回答就是这五个数字。不是“还行”，不是“能跑”，也不是“挺快”。是这五个，带真实数值。</p>
-<p><img alt="图 2.1：推理的五个数字" src="figures/ch02-fig1-five-metrics-dashboard/final.png">
+<p><img alt="图 2.1：推理的五个数字" src="figures/ch02-fig1-five-metrics-dashboard/final.webp">
 <em>图 2.1。</em> 五张卡片，各自点出一个指标、一行定义、单位，以及典型的“够好”目标。TTFT、ITL、TPS、P99 延迟，以及每百万 token 美元成本。</p>
 <p>把图 2.1 读两遍。第一遍，注意定义：<strong>TTFT</strong>（Time to First Token，首 token 时延）是用户看到任何内容之前要等多久；<strong>ITL</strong>（Inter-Token Latency，token 间时延）是流一旦开始后流动有多快；<strong>TPS</strong>（Tokens Per Second，每秒 token 数）是 ITL 的倒数，也是用户隐约感受到的指标；<strong>P99 延迟</strong>是最慢的百分之一，危险的长尾；而<strong>$/M tokens</strong>（每百万 token 美元）是决定产品能否成立的经济单位。第二遍，注意<em>单位</em>。五个里有四个以毫秒或每秒 token 计量。第五个以美元计量。推理工程师就坐在这两种单位交汇的边界上。</p>
 <p>本章其余部分逐个指标展开，对每一个回答三个问题：它是什么、如何测量、若单独优化它你会错在哪里？最后在 §2.7，我们回到图 2.1，问组织里哪一类利益相关者关心哪个指标。这很重要，因为你的 CFO、产品经理和值班 SRE 会各自告诉你某一个数字才是“那个”数字——就他们自己的关切而言都对，就整个系统而言都错。</p>
@@ -326,7 +326,7 @@
 <h2>五个数字，逐个拆开</h2>
 <h3>2.2：TTFT：首 token 时延</h3>
 <p><strong>TTFT</strong> 是从用户请求到达你的服务器，到屏幕上出现第一个输出 token 的墙钟时间。单位是毫秒。</p>
-<p><img alt="图 2.2：首 token 时延" src="figures/ch02-fig2-ttft-timeline/final.png">
+<p><img alt="图 2.2：首 token 时延" src="figures/ch02-fig2-ttft-timeline/final.webp">
 <em>图 2.2。</em> 一条水平时间线，从 t=0（用户发送提示）开始。阴影块即<strong>prefill 阶段</strong>，从 t=0 跨到 t=T。在 t=T，首个 token 出现，decode 流式输出开始。TTFT = T 毫秒。</p>
 <p>在图 2.2 中，标注为“prefill phase”的阴影区域是理解 TTFT 的关键。用户发送提示时，模型<strong>不会</strong>立刻开始生成输出。它必须先处理提示本身：跑完整的 transformer 前向传播，为每个输入 token 计算 K 和 V 向量，填充 KV 缓存。只有这一阶段完成后，解码——生成新 token——才能开始。</p>
 <p>prefill 阶段的长度大致与提示长度成正比。100 token 的提示在现代 GPU 上 prefill 大约 ~15 ms。10,000 token 的提示大约 ~1,500 ms。若用户在发长对话或长文档（带检索上下文的聊天、粘贴了大文件的代码、法律文书），TTFT 可能主导整段用户体验。在 10,000 token 的提示上，用户要盯着空白屏幕等上一秒半才看到任何东西。按产品标准，那往往是永恒。</p>
@@ -350,7 +350,7 @@
 <pre><code>TPS_per_user = 1000 / ITL_ms
 </code></pre>
 <p>ITL 为 50 ms/token 意味着 20 tokens/sec。ITL 为 25 ms/token 意味着 40 tokens/sec。多数公开基准会引用其中一个——选你的听众觉得更直观的那个。终端用户用 TPS 思考（“这玩意好慢”）；工程师用 ITL 思考（“decode 步要 80 ms”）。</p>
-<p><img alt="图 2.3：Token 间时延与每秒 Token 数" src="figures/ch02-fig3-itl-and-tps/final.png">
+<p><img alt="图 2.3：Token 间时延与每秒 Token 数" src="figures/ch02-fig3-itl-and-tps/final.webp">
 <em>图 2.3。</em> 一串输出 token 沿时间线流动，彼此之间的间隙标注为 ITL。等式 <code>TPS = 1000 / ITL_ms</code> 把关系说具体：ITL = 50 ms 给出 TPS = 20 tokens per second。</p>
 <p>图 2.3 展示了一串 token <code>w_1, w_2, ..., w_6</code>，彼此之间有等长的 ITL 间隙。现实中间隙并不完美相等——GPU 内核定时抖动会带来小方差——但 ITL 测量的是<em>平均值</em>。图中的等式是本书里你会用得最多的那一段算术。把它内化：<strong>TPS 与 ITL 互为倒数</strong>。若有人说他们的部署达到 30 tokens/sec，你可以不查任何东西就说“你的 ITL 是 33 毫秒”。这在对话里很有用。</p>
 <h4>2.3.1：为什么 ITL 是内存带宽受限的</h4>
@@ -372,7 +372,7 @@
 <p>它们之间的权衡是后续一切的核心。增大批量大小（每次前向传播服务更多用户）往往会<em>提高</em>系统 TPS，并<em>降低</em>单用户 TPS，因为每个用户的前向传播现在要与更多邻居共享算力。图 2.4 把这画得很明确。</p>
 <hr>
 <h3>2.4：吞吐 vs 单用户延迟：根本权衡</h3>
-<p><img alt="图 2.4：吞吐 vs 单用户延迟" src="figures/ch02-fig4-throughput-vs-latency/final.png">
+<p><img alt="图 2.4：吞吐 vs 单用户延迟" src="figures/ch02-fig4-throughput-vs-latency/final.webp">
 <em>图 2.4。</em> 两条曲线共享 x 轴（批量大小，近似对数，1 到 64）。一条上升：<strong>系统吞吐</strong>（tokens/sec）随批量增大而增长。另一条也上升：<strong>单用户 ITL</strong>（ms）随批量增大而增长。阴影“甜点区”大约在批量 16–32，标记吞吐已高但 ITL 尚未毁掉用户体验的位置。</p>
 <p>图 2.4 是推理生产中仅次于 roofline 本身最重要的图。仔细看这两条曲线。</p>
 <p>深薰衣草紫曲线（系统吞吐）在小批量处陡升，在大批量处趋于平台。这个形状是<strong>摊销（amortization）</strong>的特征：从 HBM 加载模型权重是每次前向传播支付一次的固定成本；搭上这一次权重加载的 token 越多，系统每秒产出的总 token 就越多。批量从 1 翻到 2，吞吐几乎翻倍。从 16 翻到 32，吞吐可能只增 50%，因为系统正在逼近算力天花板。</p>
@@ -384,7 +384,7 @@
 <h3>2.5：百分位：你负担不起忽视的长尾</h3>
 <p><strong>P50 延迟</strong>是中位数：一半请求比 P50 快，一半更慢。<strong>P90</strong>是第 90 百分位：90% 的请求比 P90 快，最差的 10% 更慢。<strong>P99</strong>是第 99 百分位：99% 的请求更快，最差的 1% 更慢。</p>
 <p>在生产中，<strong>P99 才是真正重要的数字</strong>。不是 P50。不是平均值。是 P99。</p>
-<p><img alt="图 2.5：1000 次请求的 TTFT 分布" src="figures/ch02-fig5-percentile-distribution/final.png">
+<p><img alt="图 2.5：1000 次请求的 TTFT 分布" src="figures/ch02-fig5-percentile-distribution/final.webp">
 <em>图 2.5。</em> 1,000 次请求的 TTFT 直方图，右偏。P50 在 250 ms（“你拿来吹牛的”），P90 在 700 ms（“多数用户实际看到的”），P99 在 2,200 ms（“叫醒值班工程师的”）。长尾很长，P99 几乎是中位数的 9×。</p>
 <p>仔细看图 2.5。这是一张很像真实的 TTFT 分布：中位数附近有一个沉重的峰，右侧有一条长尾。峰是“正常情况”：多数请求落在那个胖中间。尾是危险部分：由争用、GC 停顿、冷启动效应、长提示，或单纯运气不好造成的慢请求。</p>
 <p>三条竖线标出百分位。注意它们相距多远。P50（250 ms）很快，确实令人印象深刻。P90（700 ms）是多数用户在典型会话中实际体验到的数字，因为十次交互里用户通常会撞上一次 P90 或更差的情况。P99（2,200 ms）是每小时打上百次的重度用户一天会撞上多次的数字。P99 到 2.2 秒时，你的产品会定期让人觉得坏了——不是对每个人，而是对最投入的用户。</p>
@@ -412,7 +412,7 @@
 <h3>2.6：每百万 Token 美元：决定可行性的单位</h3>
 <p>第五个指标是经济指标。<strong>$/M tokens</strong> 是产出 100 万个输出 token 的综合成本，计入硬件租赁、电力、摊销的研发时间，以及你为满足 SLO 而运行的闲置容量开销。</p>
 <p>这是你的 CFO 会问的数字。它决定产品的单位经济是否收敛。它也是跨部署策略变化最大的数字——超过三个数量级，如图 2.6 所示。</p>
-<p><img alt="图 2.6：每百万输出 Token 美元成本" src="figures/ch02-fig6-price-per-million-tokens/final.png">
+<p><img alt="图 2.6：每百万输出 Token 美元成本" src="figures/ch02-fig6-price-per-million-tokens/final.webp">
 <em>图 2.6。</em> 七根柱，对数刻度 X 轴。GPT-5 API 约 $30/M，Claude Sonnet 约 $15/M，Gemini Pro 约 $10/M，自托管 Llama-3-70B 约 $2/M，自托管 Llama-3-8B 约 $0.40/M，消费级 RTX 4090 上的 Llama-3-8B 约 $0.10/M，本地 M3 Max 上实质为 $0（仅电力）。</p>
 <p>图 2.6 讲述了应用 AI 中最被低估的一个事实。最便宜的服务路径（跑在你已拥有的硬件上）比最贵的路径（前沿 API）大约便宜<strong>三百倍</strong>。三个数量级。你对部署策略的选择可以把每 token 成本从 $30 移到 $0.10，中间每一个点都是便利、质量与控制之间的真实权衡。</p>
 <p>注意<strong>模型选择只是变量之一</strong>。自托管 Llama-3-70B 成本约 $2/M，不是因为 Llama 天生便宜，而是因为服务效率（连续批处理、PagedAttention、量化）很好。同一模型若朴素服务——每次前向传播一个请求、没有批处理——成本会高 10×。</p>
@@ -444,7 +444,7 @@
 <h2>指标属于利益相关者</h2>
 <h3>2.7：谁关心哪个数字</h3>
 <p>五个指标对组织里每个人并不同等重要。图 2.7 把指标映射到利益相关者。</p>
-<p><img alt="图 2.7：谁关心哪个指标" src="figures/ch02-fig7-metrics-stakeholder-matrix/final.png">
+<p><img alt="图 2.7：谁关心哪个指标" src="figures/ch02-fig7-metrics-stakeholder-matrix/final.webp">
 <em>图 2.7。</em> 一张 5 × 5 矩阵。行是利益相关者（终端用户、产品经理、CFO、DevOps / SRE、研究者）。列是五个指标。实心点标记主要关切；浅色点标记次要关切。</p>
 <p>图 2.7 是多数推理工程政治的源头。矩阵的每一行代表一个会走进你一对一会议、告诉你<em>他们的</em>数字才是真正那个数字的人。就各自的关切而言，他们都对。</p>
 <p><strong>终端用户</strong>首先关心 TTFT（有没有动静？）和 TPS（能不能读？）。他们不知道“P99”是什么意思；他们把 P99 体验成“这工具不靠谱”。他们不关心 $/M tokens，因为他们不是按 token 付费，而是付订阅费。他们的体验是其具体会话上的 TTFT 与 TPS 的函数，而这些会话是从由 P99 定义形状的分布中随机抽取的。</p>
@@ -541,7 +541,7 @@
 <hr>
 <h3>3.4：图本身</h3>
 <p>现在我们可以画它了。</p>
-<p><img alt="图 3.1：GPU Roofline" src="figures/ch03-fig1-roofline-anchor/final.png">
+<p><img alt="图 3.1：GPU Roofline" src="figures/ch03-fig1-roofline-anchor/final.webp">
 <em>图 3.1。</em> 锚定图。X 轴：算术强度（对数刻度，每字节 FLOPs）。Y 轴：达到的每秒 FLOPs（对数刻度）。一条在双对数图上以斜率 1 上升的对角线——<strong>内存带宽天花板（memory bandwidth ceiling）</strong>。一条水平平线——<strong>算力天花板（compute ceiling）</strong>。两者在<strong>脊点（ridge point）</strong>相遇。脊点左侧的阴影区域是内存带宽受限；右侧是算力受限。</p>
 <p>图 3.1 是本书中你会比任何其他图见得更多的那张。仔细看它，因为后续每一个运行时章节中的每一张图，都是它的某种变体。</p>
 <p>左侧的对角线是带宽天花板。它在双对数图上的斜率恰好是 1，因为 <code>achieved_FLOPs = AI × bandwidth</code>，对 AI 是线性的。只要你还在脊点以下，算术强度翻倍，可达到的 FLOP 速率就翻倍。</p>
@@ -551,7 +551,7 @@
 <hr>
 <h3>3.5：Prefill 与 decode 实际坐在哪里</h3>
 <p>Prefill 与 decode 不在 roofline 的同一部分。它们处于完全不同的区间，理解<em>为什么</em>是全部推理工程中最重要的单一洞见。</p>
-<p><img alt="图 3.2：Roofline 上的 Prefill vs Decode" src="figures/ch03-fig2-prefill-vs-decode-on-roofline/final.png">
+<p><img alt="图 3.2：Roofline 上的 Prefill vs Decode" src="figures/ch03-fig2-prefill-vs-decode-on-roofline/final.webp">
 <em>图 3.2。</em> 两个标出的工作点。<strong>Prefill</strong> 坐在靠近平线天花板的算力受限区域，AI ≈ 100。<strong>Decode（batch=1）</strong> 深深坐在内存带宽受限区域，AI ≈ 1。一条弧形箭头连接它们，标注为“它们是根本不同的工作负载。”</p>
 <p>图 3.2 中的两个点不是图形装饰。它们是从第一性原理算出来的，我们现在一起算。</p>
 <h4>3.5.1：Prefill 的算术强度</h4>
@@ -594,7 +594,7 @@ Bytes = 2 × (1 × d) + 2 × (d × d) + 2 × (1 × d)
 <p>图 3.3 一眼展示了每一项运行时层技术做什么。</p>
 <hr>
 <h3>3.6：每一项优化把你移向哪里</h3>
-<p><img alt="图 3.3：每一项优化在 roofline 上把你移向哪里" src="figures/ch03-fig3-optimizations-on-roofline/final.png">
+<p><img alt="图 3.3：每一项优化在 roofline 上把你移向哪里" src="figures/ch03-fig3-optimizations-on-roofline/final.webp">
 <em>图 3.3。</em> 一个基线 decode 点，三支颜色编码的箭头指示移动方向，旁边有一张图例卡。<strong>向右：</strong> FlashAttention、MLA、MQA、GQA、前缀缓存——减少传输字节，提高 AI。<strong>向上：</strong> 量化（FP8、INT4）——量化张量核心上新的更高天花板。<strong>向右上：</strong> 连续批处理——每次 HBM 加载更多 token。</p>
 <p>这就是地图。本书中每一项运行时层技术都沿三个方向之一移动你。</p>
 <p><strong>向右，通过减少每 token 字节数来提高 AI。</strong> 这是最大的一类。FlashAttention 把 N×N 注意力分数矩阵从 HBM 中完全消除，于是每 token 字节下降。MLA/MQA/GQA 收缩 KV 缓存，于是 decode 期间必须从 HBM 读取的字节更少。前缀缓存避免为已被另一用户处理过的提示 token 读取 K 和 V。这些技术中没有一个改变模型<em>计算什么</em>——它改变的是为了计算它必须有<em>多少字节</em>流经 HBM 管道。结果是每步 decode 更高的 AI，把工作点在 roofline 上往右移，更靠近脊点。</p>
@@ -604,14 +604,14 @@ Bytes = 2 × (1 × d) + 2 × (d × d) + 2 × (1 × d)
 <hr>
 <h3>3.7：两道分开的天花板</h3>
 <p>我们在 §3.2 提到过，算力天花板不止一道。H100 至少有四道，取决于精度。图 3.4 把它们叠着展示。</p>
-<p><img alt="图 3.4：两道分开的天花板（FP32、FP16、FP8、INT4）" src="figures/ch03-fig4-two-separate-ceilings/final.png">
+<p><img alt="图 3.4：两道分开的天花板（FP32、FP16、FP8、INT4）" src="figures/ch03-fig4-two-separate-ceilings/final.webp">
 <em>图 3.4。</em> 一层一层升高的阶梯式天花板。FP32 CUDA core 天花板在 67 TFLOPs。FP16 Tensor core 天花板在 989 TFLOPs（高 14×）。FP8 天花板在 1,979 TFLOPs（高 29×）。INT4 天花板在 3,958 TFLOPs（高 59×）。量化把你移到更高的架子上。</p>
 <p>图 3.4 让量化故事变得具体。当有人说“FP8 比 FP16 快两倍”时，他们的意思是：天花板抬升 2×，若你是算力受限的，可达到的吞吐翻倍。若你是内存带宽受限的，你还从减半的每权字节再得 2×。量化是在<em>两个</em>区间都能赢的那一项优化。</p>
 <p>关键是，这些天花板<strong>不是任何内核在软件上都能达到的</strong>。它们只能由专门为每种精度编写的张量核心内核达到。一次朴素的 PyTorch <code>@ W</code> 在 FP16 下到不了 989 TFLOPs；它到大约 40%。到达天花板需要 FlashAttention 风格的手调 CUDA，或 TensorRT-LLM 的编译内核，或像 cuBLAS-Lt 这样的特化库。这就是为什么工具层对实现天花板增益很重要——你不能只是“用 FP8”就期望完整的 2× 加速，除非你的服务引擎支持 FP8 张量核心内核。到 2026 年，vLLM、SGLang 和 TensorRT-LLM 都支持；更老的栈可能不支持。</p>
 <hr>
 <h3>3.8：批处理后的 decode 爬上 Roofline</h3>
 <p>若你从本章只记住一件事，一件机械事实，就让它是这个：<strong>批处理是把 decode 从内存带宽受限移向算力受限的东西。</strong></p>
-<p><img alt="图 3.5：批处理后的 Decode 爬上 Roofline" src="figures/ch03-fig5-batched-decode-climbs/final.png">
+<p><img alt="图 3.5：批处理后的 Decode 爬上 Roofline" src="figures/ch03-fig5-batched-decode-climbs/final.webp">
 <em>图 3.5。</em> 四个由上升箭头连接的工作点。Batch 1：AI ≈ 1。Batch 4：AI ≈ 4。Batch 16：AI ≈ 16。Batch 64：AI ≈ 64，撞上脊点。箭头标注为“每次 HBM 加载更多 token，AI 随批量大小线性增长。”</p>
 <p>在批量大小 1，decode 从 HBM 加载完整模型权重以产生一个 token。AI ≈ 1。</p>
 <p>在批量大小 32，decode 从 HBM 加载完整模型权重以产生 32 个 token（每个活跃用户一个，全部在同一次前向传播中）。AI ≈ 32。</p>
@@ -622,7 +622,7 @@ Bytes = 2 × (1 × d) + 2 × (d × d) + 2 × (1 × d)
 <hr>
 <h3>3.9：显式推导注意力的算术强度</h3>
 <p>我们一直有点在挥手。让我们显式推导注意力内核的 AI，这样你就能对任何新技术自己做这个计算。</p>
-<p><img alt="图 3.6：推导注意力的算术强度" src="figures/ch03-fig6-arithmetic-intensity-derivation/final.png">
+<p><img alt="图 3.6：推导注意力的算术强度" src="figures/ch03-fig6-arithmetic-intensity-derivation/final.webp">
 <em>图 3.6。</em> 左列：五步数学推导。右列：Q、K、V、softmax、输出矩阵的标注示意。最终公式：对一次有 <code>N</code> 个 token、<code>d</code> 模型维度、<code>H</code> 个头、<code>D</code> 头维度的注意力前向传播，<code>AI = N × d / (H × D)</code>。</p>
 <p>图 3.6 中的推导遵循任何内核的标准模式：</p>
 <p><strong>步骤 1。</strong> 识别运算。注意力前向是 <code>softmax(Q · Kᵀ / √d) · V</code>。我们关心主导的矩阵乘法：<code>Q · Kᵀ</code>（分数）和 <code>weights · V</code>（上下文）。</p>
@@ -642,7 +642,7 @@ Bytes = 2 × (1 × d) + 2 × (d × d) + 2 × (1 × d)
 <hr>
 <h3>3.10：厨师与送货卡车：粘得住的类比</h3>
 <p>若上面一切都很数学密集，这一节是让 roofline 粘住的人类隐喻。</p>
-<p><img alt="图 3.7：厨师与送货卡车" src="figures/ch03-fig7-chef-truck-analogy/final.png">
+<p><img alt="图 3.7：厨师与送货卡车" src="figures/ch03-fig7-chef-truck-analogy/final.webp">
 <em>图 3.7。</em> 两个面板。左侧，一位站在炉灶旁的厨师，标注为“COMPUTE，无限烹饪能力，若食材到达。”右侧，一辆小卡车，标注为“MEMORY BANDWIDTH，有限的补给路，每秒只能运这么多食材。”两者之间的箭头显示食材沿路流动。底部标注：“Decode = 一位快厨师等一辆慢卡车。Prefill = 一群厨师处理刚到达的大批货。”</p>
 <p>隐喻是这样的。GPU 有两种资源：很多厨师（计算单元），和一条窄送货路（HBM 带宽）。厨师做的每一道菜都需要食材。食材必须沿路运输。</p>
 <p><strong>内存带宽受限的内核</strong>是厨师比路更快的时候。他们大部分时间闲站着，等食材到达。你雇多少厨师都无所谓——若路很窄，你按路的速度烹饪，而不是厨房的速度。</p>
@@ -709,7 +709,7 @@ Bytes = 2 × (1 × d) + 2 × (d × d) + 2 × (1 × d)
 <h2>预训练循环，逐步拆解</h2>
 <h3>4.2：一张图看完整个循环</h3>
 <p>图 4.1 就是全部内容。</p>
-<p><img alt="图 4.1：预训练循环" src="figures/ch04-fig1-pretraining-loop/final.png">
+<p><img alt="图 4.1：预训练循环" src="figures/ch04-fig1-pretraining-loop/final.webp">
 <em>图 4.1.</em> 一张含八个阶段的流程图：训练语料（tokens）、分词器（tokenizer）、批次（B 条长度为 N 的序列）、transformer 前向传播（L 层）、logits（B × N × V）、相对移位目标的交叉熵损失、反向传播（autograd）、AdamW 优化器步进。一条回路从优化器步进回到前向传播。回路上的标注：“对万亿级 token 重复。”</p>
 <p>图 4.1 中的循环在整个预训练期间持续运行。到 2026 年，预训练一个 700 亿参数的前沿模型大约需要 200 万 GPU 小时，分布在由 4,000 到 16,000 块 H100 级 GPU 组成的集群上，挂钟时间大约 2–3 个月。循环迭代数十亿次。每一次迭代消耗一个<em>批次（batch）</em>——合计通常为 200 万到 1600 万个 token——并根据模型在每个位置预测下一个 token 的好坏，对权重做一次极小的调整。</p>
 <p>注意图 4.1 里有什么、没有什么。<em>前向传播</em>在其中（第 4 阶段），而这正是推理将使用的同一次前向传播。<em>反向传播（backward pass）</em>和<em>优化器步进（optimizer step）</em>也在其中（第 7、8 阶段），正是它们把训练与推理区分开——它们计算梯度并更新权重。<em>数据流水线（data pipeline）</em>在其中（第 1–3 阶段），它负责喂养 GPU。循环中的任何一点都不存在“服务用户”或“流式输出响应”的概念。训练是一个闭环。没有人在听。</p>
@@ -719,7 +719,7 @@ Bytes = 2 × (1 × d) + 2 × (d × d) + 2 × (1 × d)
 <h3>4.3：模型实际在预测什么：左移一位</h3>
 <p>在谈论前向传播本身之前，我们需要精确说明模型被训练去做<em>什么</em>。有且仅有一个目标：<strong>预测下一个 token</strong>。给定句子的任意前缀，预测下一个词是什么。</p>
 <p>图 4.2 展示了这一点如何实现。</p>
-<p><img alt="图 4.2：下一 token 预测 = 左移一位" src="figures/ch04-fig2-next-token-shift/final.png">
+<p><img alt="图 4.2：下一 token 预测 = 左移一位" src="figures/ch04-fig2-next-token-shift/final.webp">
 <em>图 4.2.</em> 两条水平的 token 条带。输入 X：[The, cat, sat, on, the]。目标 Y（输入左移一位）：[cat, sat, on, the, mat]。从每个输入 token 向下指向对应目标的浅色箭头。右侧：对于位置 i=2（输入为“sat”），模型看到 [The, cat, sat]，必须预测“on”。</p>
 <p>图 4.2 中的技巧很简单。如果训练语料是句子“The cat sat on the mat”，你构造两条 token 序列：输入 X = [The, cat, sat, on, the]，目标 Y = [cat, sat, on, the, mat]。目标就是 X 左移一个位置。</p>
 <p>模型随后并行处理 X（一次处理全部 5 个位置，这正是 transformer 架构的要点），并产生 5 个预测，每个位置一个。在位置 0，它看到 [The]，被要求预测“cat”。在位置 1，它看到 [The, cat]，被要求预测“sat”。在位置 2，它看到 [The, cat, sat]，被要求预测“on”。在位置 3，[The, cat, sat, on] → “the”。在位置 4，[The, cat, sat, on, the] → “mat”。</p>
@@ -728,7 +728,7 @@ Bytes = 2 × (1 × d) + 2 × (d × d) + 2 × (1 × d)
 <hr>
 <h3>4.4：训练与推理中的批处理</h3>
 <p>训练以非常大的批量运行。推理以非常小的批量运行。图 4.3 说明了这种不对称为何存在。</p>
-<p><img alt="图 4.3：训练与 decode 中的批处理" src="figures/ch04-fig3-batching-training/final.png">
+<p><img alt="图 4.3：训练与 decode 中的批处理" src="figures/ch04-fig3-batching-training/final.webp">
 <em>图 4.3.</em> 左半：八条序列（batch = 8）送入同一次 transformer 前向传播，所有序列并行处理。标注：“TRAINING，大批量摊销前向/反向成本。”右半：单个 token（典型 batch = 1）送入一次前向传播，产生一个输出 token。标注：“INFERENCE DECODE，微小批量，内存带宽受限。”</p>
 <p>图 4.3 的左半展示了训练前向传播的样子。例如一个含 8 条序列、每条 2048 个 token 的批次，被组装成形状为 <code>(8, 2048, d)</code> 的单个张量。该张量被推过 transformer。每条序列的每个位置都产生一个预测。损失在全部 <code>8 × 2048 = 16,384</code> 个位置上取平均。每个批次计算一次梯度更新。</p>
 <p>图 4.3 的右半展示了 decode 的样子。一次一个 token，<code>(1, 1, d)</code>，被推过 transformer，产生一个下一 token 预测。如果我们并行服务许多用户，可能在给定的一次前向传播中把 <code>k</code> 个请求批在一起，每步产生 <code>k</code> 个预测。但 <code>k</code> 通常是 1 到 32，而不是 8,192，因为这些序列彼此独立，且通常活跃在不同的物理请求上。</p>
@@ -739,7 +739,7 @@ Bytes = 2 × (1 × d) + 2 × (d × d) + 2 × (1 × d)
 <hr>
 <h3>4.5：损失函数，讲一次</h3>
 <p>把前向传播与梯度更新连接起来的，是损失函数。图 4.4 逐步走查。</p>
-<p><img alt="图 4.4：词表上的交叉熵损失" src="figures/ch04-fig4-cross-entropy-loss/final.png">
+<p><img alt="图 4.4：词表上的交叉熵损失" src="figures/ch04-fig4-cross-entropy-loss/final.webp">
 <em>图 4.4.</em> 四阶段示意图。阶段 1：原始 logits（词表 V=8 上的实值分数，例如 1.2、-0.4、3.1、0.8、……）。阶段 2：softmax 概率（总和为 1；“mat”对应的格子以 0.58 高亮）。阶段 3：one-hot 目标向量（仅在“mat”位置为 1）。阶段 4：loss = −log(0.58) = 0.54。</p>
 <p>交叉熵损失（cross-entropy loss）有四个概念步骤：</p>
 <p><strong>Logits。</strong>前向传播产生长度为 V 的实值向量（V 为词表大小，现代 LLM 通常为 32,000 到 200,000）。每个条目是模型给“该词表 token 是下一个”分配的未归一化分数。Logits 不受约束，可以是任意实数，正或负。</p>
@@ -751,7 +751,7 @@ Bytes = 2 × (1 × d) + 2 × (d × d) + 2 × (1 × d)
 <hr>
 <h3>4.6：训练 FLOPs 与推理 FLOPs：3× 法则</h3>
 <p>这里有一个每个推理工程师都应该记在脑子里的事实。</p>
-<p><img alt="图 4.5：一次训练 FLOP ≈ 3× 一次推理 FLOP" src="figures/ch04-fig5-training-vs-inference-flops/final.png">
+<p><img alt="图 4.5：一次训练 FLOP ≈ 3× 一次推理 FLOP" src="figures/ch04-fig5-training-vs-inference-flops/final.webp">
 <em>图 4.5.</em> 两组柱状图。左组（训练步骤）：前向 = 1 单位，反向 = 2 单位，合计 = 3 单位。右组（推理 decode）：仅前向 = 1 单位。等式框：训练 FLOPs ≈ 6 × 参数量 × 训练 token 数。推理 FLOPs ≈ 2 × 参数量 × 生成的 token 数。</p>
 <p>一个训练步骤执行三次“前向等价”的传播：</p>
 <ol>

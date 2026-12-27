@@ -65,11 +65,11 @@
 
 ## 1. 开场与 What’s New 总览
 
-![标题页：Office Hours 29 与四位嘉宾](slides/01_title.jpg)
+![标题页：Office Hours 29 与四位嘉宾](slides/01_title.webp)
 
 **Michael Goin** 开场：自上次 Office Hours 以来，vLLM 发布了 **v0.9.2** 与 **v0.10.0**。幻灯「What’s new in the past two weeks」要点：
 
-![近两周更新与即将到来的 Office Hours](slides/03_whats_new.jpg)
+![近两周更新与即将到来的 Office Hours](slides/03_whats_new.webp)
 
 - **vLLM 0.9.2 + 0.10.0**
   - **93** 位新贡献者（口播：一个月内 **over 93 new contributors**）
@@ -88,7 +88,7 @@
 
 ## 2. Welcome 与互动规则
 
-![Welcome 与直播渠道](slides/02_welcome.jpg)
+![Welcome 与直播渠道](slides/02_welcome.webp)
 
 幻灯 housekeeping：
 
@@ -101,7 +101,7 @@
 
 ## 3. What is vLLM
 
-![About vLLM：安装与生态数字](slides/04_about_vllm_github.jpg)
+![About vLLM：安装与生态数字](slides/04_about_vllm_github.webp)
 
 幻灯要点：
 
@@ -112,7 +112,7 @@
 - 模型族：Llama / Granite / Gemma / Qwen / DeepSeek / Mistral
 - 后端：CUDA / ROCm / Gaudi·XPU / TPU / Neuron / CPU
 
-![About vLLM：功能覆盖](slides/05_about_vllm_features.jpg)
+![About vLLM：功能覆盖](slides/05_about_vllm_features.webp)
 
 **Fast and easy** 侧：全关键模型族、SOTA 加速研究、多样硬件（NVIDIA / AMD / Google TPU / AWS Neuron / Intel Gaudi·XPU / Huawei Ascend / x86·ARM CPU）。
 
@@ -124,7 +124,7 @@
 
 ## 4. Red Hat 对 vLLM 的贡献与近期博客
 
-![Red Hat’s vLLM contributions](slides/06_redhat_contributions.jpg)
+![Red Hat’s vLLM contributions](slides/06_redhat_contributions.webp)
 
 三大块（幻灯）：
 
@@ -134,7 +134,7 @@
 
 口播：Michael / Tyler / Rob 来自原 **Neural Magic**，现 Red Hat，均为 **vLLM committer**。
 
-![New vLLM blogs](slides/07_new_blogs.jpg)
+![New vLLM blogs](slides/07_new_blogs.webp)
 
 三篇博客（幻灯标题）：
 
@@ -148,7 +148,7 @@
 
 幻灯横幅：**452 commits from 167 contributors, including 31 new contributors!**
 
-![v0.9.2：Engine Core 与 Hardware](slides/08_v092_engine_hw.jpg)
+![v0.9.2：Engine Core 与 Hardware](slides/08_v092_engine_hw.webp)
 
 **Engine Core**（节选）：
 
@@ -162,7 +162,7 @@
   - **SM120**：CUTLASS W8A8/FP8 等（RTX Blackwell / 5090 / RTX 6000 Pro 等桌面卡）
   - **SM100**：block-scaled-group GEMM、INT8/FP8、DeepGEMM、MoE activation-chunking 等
 
-![v0.9.2：Large-Scale Serving 与 API](slides/09_v092_serving_api.jpg)
+![v0.9.2：Large-Scale Serving 与 API](slides/09_v092_serving_api.webp)
 
 **Large-Scale Serving**：
 
@@ -184,14 +184,14 @@
 
 幻灯横幅：**308 commits from 168 contributors, including 62 new contributors!**
 
-![v0.10.0：清理 V0 与 Engine / Models](slides/10_v0100_engine_models.jpg)
+![v0.10.0：清理 V0 与 Engine / Models](slides/10_v0100_engine_models.webp)
 
 - **开始清理 V0**：移除 V0 CPU/XPU/TPU/HPU（#20412）、long context LoRA、Prompt Adapters、BlockSparse Attention、V0 Spec Decode 等  
 - **Experimental async scheduling**（`--async-scheduling`）：重叠 engine core scheduling 与 GPU runner（#19970）；口播：spec decode 等尚未全覆盖  
 - V1：backend-agnostic **local attention**（#21093）、MLA FlashInfer ragged prefill 等  
 - 新模型族含 **Llama 4 + EAGLE** 等  
 
-![v0.10.0：Hardware 与 Quantization](slides/11_v0100_hw_quant.jpg)
+![v0.10.0：Hardware 与 Quantization](slides/11_v0100_hw_quant.webp)
 
 **Hardwares & Performance**：Blackwell/SM100 继续（CUTLASS block scaled group GEMM、FP8 groupGEMM、DeepGEMM、FlashInfer MoE blockscale FP8、CUDNN MLA prefill、Triton Fused MoE FP8 E=16 on B200 等）；**PyTorch 2.7.1**；**FlashInfer v0.2.8rc1**。
 
@@ -212,7 +212,7 @@
 
 ## 7. 专题交接：Scaling MoE with llm-d
 
-![Today’s special topic](slides/12_special_topic_moe_llmd.jpg)
+![Today’s special topic](slides/12_special_topic_moe_llmd.webp)
 
 副标题（屏幕）：*Enabling expert-parallel MoE with vLLM and llm-d: efficient prefill/decode disaggregation and early lessons from real-world deployments.*
 
@@ -222,7 +222,7 @@
 
 ## 8. DeepSeek 模型能力版图
 
-![DeepSeek Model Support in vLLM](slides/13_deepseek_model_support.jpg)
+![DeepSeek Model Support in vLLM](slides/13_deepseek_model_support.webp)
 
 Tyler 开场：今天围绕 DeepSeek 风格（与 **Qwen / Kimi** 等有大量重叠）在 vLLM 中的支持，以及 **llm-d**。
 
@@ -239,13 +239,13 @@ Tyler 开场：今天围绕 DeepSeek 风格（与 **Qwen / Kimi** 等有大量�
 
 ## 9. MoE 概览与 Forward Workflow
 
-![Mixture of Experts Overview](slides/14_moe_overview.jpg)
+![Mixture of Experts Overview](slides/14_moe_overview.webp)
 
 口播定义：用稀疏 FFN/MLP 替换稠密 FFN。每个 token 出 attention 后进 **router**，得到 **top-k ids + top-k weights**，送到若干 **expert**（线性变换），按权重合成，并常与 **shared expert** 相加。
 
 量级举例（口播）：专家总数可到 **256 / 384**；DeepSeek V3 约 **top-k = 8**。同类模型：**DeepSeek V3 / R1**、Llama 4 系列、Qwen3 系列、Kimi K2 等。
 
-![MoE Forward Workflow](slides/15_moe_forward_workflow.jpg)
+![MoE Forward Workflow](slides/15_moe_forward_workflow.webp)
 
 流程：Attention → **Gate/Router** → expert-wise MLP → 按 expert weights 求和 → + shared expert → 下一层。
 
@@ -253,11 +253,11 @@ Tyler 开场：今天围绕 DeepSeek 风格（与 **Qwen / Kimi** 等有大量�
 
 ## 10. Dense MoE → Sparse MoE
 
-![Dense MoE Approach](slides/16_dense_moe_approach.jpg)
+![Dense MoE Approach](slides/16_dense_moe_approach.webp)
 
-![Dense MoE Kernel](slides/17_dense_moe_kernel.jpg)
+![Dense MoE Kernel](slides/17_dense_moe_kernel.webp)
 
-![Dense MoE Kernel 要点](slides/18_dense_moe_kernel_bullets.jpg)
+![Dense MoE Kernel 要点](slides/18_dense_moe_kernel_bullets.webp)
 
 早期「相对稠密」的 MoE（口播举 **Megablocks**、早期 **Mixtral** 风格）：专家数少（例：**3 experts, top-k=1**），适合 **permute →（batched / sparse）GEMM → combine**。vLLM 曾用单一 **FusedMoE** kernel，并用 **TP** 切 **intermediate_size**（column + row parallel）：
 
@@ -265,7 +265,7 @@ Tyler 开场：今天围绕 DeepSeek 风格（与 **Qwen / Kimi** 等有大量�
 - **−** 不易扩到 **multi-node**  
 - **?** 对 expert imbalance 尚可  
 
-![Dense MoE -> Sparse MoE 消融图](slides/19_dense_to_sparse_moe.jpg)
+![Dense MoE -> Sparse MoE 消融图](slides/19_dense_to_sparse_moe.webp)
 
 幻灯引用 **DeepSeekMoE（Jan 2024）** Figure 3。图例四组（屏幕）：
 
@@ -276,7 +276,7 @@ Tyler 开场：今天围绕 DeepSeek 风格（与 **Qwen / Kimi** 等有大量�
 
 **柱顶没有印数字**；页脚结论：在相同参数量与激活参数量下，**fine-grained expert segmentation** 与 **shared expert isolation** 都提升整体表现。指标轴含 HellaSwag / PIQA / ARC-easy / ARC-challenge / TriviaQA / NaturalQuestions。
 
-![Problems with FusedMoE for Sparse Experts](slides/20_problems_fusedmoe_sparse.jpg)
+![Problems with FusedMoE for Sparse Experts](slides/20_problems_fusedmoe_sparse.webp)
 
 屏幕要点：
 
@@ -289,17 +289,17 @@ Tyler 开场：今天围绕 DeepSeek 风格（与 **Qwen / Kimi** 等有大量�
 
 ## 11. 三大关键变化：DP+EP / 通信 / EPLB
 
-![Three Key Changes](slides/21_three_key_changes.jpg)
+![Three Key Changes](slides/21_three_key_changes.webp)
 
 1. **Tensor Parallel → Attention Data Parallel + Expert Parallel**  
 2. **Expert Parallel Communication + Computation Enhancements**  
 3. **Expert Parallel Load Balancing + Communication Overlap**
 
-![TP -> DP + EP](slides/22_tp_to_dp_ep.jpg)
+![TP -> DP + EP](slides/22_tp_to_dp_ep.webp)
 
 口播：每张 GPU 一个 **DP rank**，attention 侧做 **request-level** 并行 / 自有 paged attention；attention 与 MoE 之间把 token 从「按请求分布」切到「按 expert 分布」。
 
-![EP Kernel Workflow](slides/23_ep_kernel_workflow.jpg)
+![EP Kernel Workflow](slides/23_ep_kernel_workflow.webp)
 
 **Dispatch**（按 top-k ids 发送）→ Experts → **Combine**（按 ids/weights 归约回下一层 attention）。稀疏好处：每个 token 大约只涉及 **top-k（约 8）** 张 GPU（再加源侧），而不是全集群。
 
@@ -307,7 +307,7 @@ Tyler 开场：今天围绕 DeepSeek 风格（与 **Qwen / Kimi** 等有大量�
 
 ## 12. Dispatch/Combine：DeepEP 与 PPLX
 
-![Dispatch/Combine: DeepEP](slides/24_dispatch_combine_deepep.jpg)
+![Dispatch/Combine: DeepEP](slides/24_dispatch_combine_deepep.webp)
 
 **DeepEP**（DeepSeek 开源周）：基于 **nvshmem**
 
@@ -317,11 +317,11 @@ Tyler 开场：今天围绕 DeepSeek 风格（与 **Qwen / Kimi** 等有大量�
   - **Normal（prefill）**：contiguous buffer，动态 per-expert token 数  
   - **Low latency（decode）**：静态 buffer + max tokens/expert；利 **CUDA Graphs**；若拿去硬跑大 prefill 内存会爆  
 
-![Dispatch/Combine: PPLX](slides/25_dispatch_combine_pplx.jpg)
+![Dispatch/Combine: PPLX](slides/25_dispatch_combine_pplx.webp)
 
 **PPLX**（Perplexity）：同样 nvshmem；更可移植（NVLink / CX-7 / EFA 等）；**Single Mode** 且 **CUDAGraph Compatible**。口播：DeepEP 倾向 **每节点恰好 8 GPU** 的极致路径；PPLX 更省运维，对 **chunked prefill** 更友好。
 
-![Both PPLX/DeepEP are Useful](slides/26_pplx_deepep_useful.jpg)
+![Both PPLX/DeepEP are Useful](slides/26_pplx_deepep_useful.webp)
 
 屏幕印出的延迟数字（**128 TOKENS PER GPU**）：
 
@@ -356,13 +356,13 @@ Tyler 开场：今天围绕 DeepSeek 风格（与 **Qwen / Kimi** 等有大量�
 
 ## 13. 专家 GEMM：DeepGEMM / CUTLASS / Triton
 
-![MoE: DeepGEMM](slides/27_moe_deepgemm.jpg)
+![MoE: DeepGEMM](slides/27_moe_deepgemm.webp)
 
 - CUTLASS 路径：**128×128 FP8**  
 - **Grouped GEMM** → normal / 吞吐模式  
 - **Batched GEMM（fixed shapes）** → low-latency / CUDA Graph 模式（激活 pad 到固定形状）
 
-![MoE: CUTLASS FP8/FP4, Triton](slides/28_moe_cutlass_triton.jpg)
+![MoE: CUTLASS FP8/FP4, Triton](slides/28_moe_cutlass_triton.webp)
 
 屏幕备注：持续为新硬件 / 新模型加 kernel；例如 Blackwell 需要 **NVFP4**。
 
@@ -370,11 +370,11 @@ Tyler 开场：今天围绕 DeepSeek 风格（与 **Qwen / Kimi** 等有大量�
 
 ## 14. Modular Kernel Framework
 
-![Modular Kernel Framework 概览 1](slides/29_modular_kernel_1.jpg)
+![Modular Kernel Framework 概览 1](slides/29_modular_kernel_1.webp)
 
-![Modular Kernel Framework 2](slides/30_modular_kernel_2.jpg)
+![Modular Kernel Framework 2](slides/30_modular_kernel_2.webp)
 
-![Modular Kernel Framework 3](slides/31_modular_kernel_3.jpg)
+![Modular Kernel Framework 3](slides/31_modular_kernel_3.webp)
 
 口播：通信（DeepEP / PPLX）与计算（batch / grouped / Triton GEMM）组合爆炸，因此做成 **modular kernel framework**，统一三类阶段：
 
@@ -388,7 +388,7 @@ Tyler 开场：今天围绕 DeepSeek 风格（与 **Qwen / Kimi** 等有大量�
 
 ## 15. EPLB
 
-![EPLB](slides/32_eplb.jpg)
+![EPLB](slides/32_eplb.webp)
 
 屏幕：**Periodically Rebalance Expert Placement w/ Redundant Experts**。
 
@@ -405,13 +405,13 @@ Tyler 开场：今天围绕 DeepSeek 风格（与 **Qwen / Kimi** 等有大量�
 
 Robert 接手（时间紧，跳过部分动画页）。
 
-![PD Disaggregation 1](slides/33_pd_disagg_1.jpg)
+![PD Disaggregation 1](slides/33_pd_disagg_1.webp)
 
-![PD Disaggregation 2](slides/34_pd_disagg_2.jpg)
+![PD Disaggregation 2](slides/34_pd_disagg_2.webp)
 
-![PD Disaggregation 3](slides/35_pd_disagg_3.jpg)
+![PD Disaggregation 3](slides/35_pd_disagg_3.webp)
 
-![PD Disaggregation + NIXL/UCX](slides/36_pd_disagg_nixl.jpg)
+![PD Disaggregation + NIXL/UCX](slides/36_pd_disagg_nixl.webp)
 
 请求流（口播 + 幻灯）：
 
@@ -422,7 +422,7 @@ Robert 接手（时间紧，跳过部分动画页）。
 
 传输后端（屏幕）：**NVLink / InfiniBand / RoCE / TCP**（及探索中的 **EFA** 等）—— 异构组网。
 
-![PD Disaggregation Design - Asynchronous Xfer](slides/37_pd_async_xfer.jpg)
+![PD Disaggregation Design - Asynchronous Xfer](slides/37_pd_async_xfer.webp)
 
 口播：vLLM 内实现为 **异步传输**；因超时跳过细讲。
 
@@ -432,26 +432,26 @@ Robert 接手（时间紧，跳过部分动画页）。
 
 ## 17. Wide EP Well-Lit Path 与后续工作
 
-![Wide EP Well Lit Path](slides/38_wide_ep_well_lit.jpg)
+![Wide EP Well Lit Path](slides/38_wide_ep_well_lit.webp)
 
 屏幕处方：
 
 - **Single Node**：**pplx + DeepGEMM/CUTLASS/Triton**（视量化）；开 **chunked prefill**  
 - **Multi Node**：**DeepEP + DeepGEMM/CUTLASS/Triton**；specialize 成 prefill / decode；**P→D** 用 **NIXL**
 
-![Ongoing Efforts](slides/39_ongoing_efforts.jpg)
+![Ongoing Efforts](slides/39_ongoing_efforts.webp)
 
 - Dual Batch Overlap  
 - PD Optimizations  
 - Elastic EP  
 
-![Dual Batch Overlap](slides/40_dual_batch_overlap.jpg)
+![Dual Batch Overlap](slides/40_dual_batch_overlap.webp)
 
-![PD Optimizations](slides/41_pd_optimizations.jpg)
+![PD Optimizations](slides/41_pd_optimizations.webp)
 
 屏幕三条：Routing system；经 **CPU proxy** 的高吞吐 KV transfer（省 GPU 内存）；**Disk based KV storage（3fs）**。
 
-![Elastic EP](slides/42_elastic_ep.jpg)
+![Elastic EP](slides/42_elastic_ep.webp)
 
 故障域从 **1–8 GPU** 涨到 **100+ GPU** 时，要问：能否 **autoscale**、**fault tolerant**、**self-configuring** partition；挑战含通信重初始化、启动成本、故障检测。
 
@@ -459,9 +459,9 @@ Robert 接手（时间紧，跳过部分动画页）。
 
 ## 18. llm-d：生产化与三条 Well-Lit Paths
 
-![But How Do I Actually Use This In Production?](slides/43_production_question.jpg)
+![But How Do I Actually Use This In Production?](slides/43_production_question.webp)
 
-![llm-d 三大支柱](slides/44_llmd_pillars.jpg)
+![llm-d 三大支柱](slides/44_llmd_pillars.webp)
 
 **Operationalizability**：模块化、韧性；经 **Inference Gateway API** 原生融入 Kubernetes。  
 **Flexibility**：跨平台；关键层可组合扩展。  
@@ -469,7 +469,7 @@ Robert 接手（时间紧，跳过部分动画页）。
 
 Clayton：背景是多年 Kubernetes / 大规模 Web 与数据库；目标不是把一切揉成 **ball of mud**，而是找清边界与可复用原语。Wide-EP 时「一节点挂了可能要重启一大片」之类问题，需要调度层与编排层一起解。
 
-![Well-lit Paths](slides/45_llmd_well_lit_paths.jpg)
+![Well-lit Paths](slides/45_llmd_well_lit_paths.webp)
 
 **llm-d 0.2**（口播：本周发布）三条路径：
 
@@ -477,20 +477,20 @@ Clayton：背景是多年 Kubernetes / 大规模 Web 与数据库；目标不是
 2. **P/D Disaggregation**  
 3. **Wide Expert Parallelism**
 
-![Intelligent Inference Scheduling](slides/46_intelligent_scheduling.jpg)
+![Intelligent Inference Scheduling](slides/46_intelligent_scheduling.webp)
 
 - **Prefix-Aware Routing**：EPP 维护 prefix-tree —— “Pod A has hit”  
 - **Load-Aware Routing**：刮取 `/metrics` —— “A has low load”  
 
 目标：显著提高 prefix-cache 命中；按 replica 真实状态做负载均衡（好于纯 round-robin）。
 
-![llm-d 架构示意](slides/47_llmd_diagram.jpg)
+![llm-d 架构示意](slides/47_llmd_diagram.webp)
 
-![P/D Disaggregation in llm-d](slides/48_pd_disagg_llmd.jpg)
+![P/D Disaggregation in llm-d](slides/48_pd_disagg_llmd.webp)
 
 EPP 可判定长 prompt → 走 Disagg；Decode / Prefill pod + sidecar；**KV Xfer（NIXL）**；传输层经 UCX 覆盖 NVLink / IB / RoCE / ICI / EFA / TCP 等。
 
-![P/D Key Insights](slides/49_pd_key_insights.jpg)
+![P/D Key Insights](slides/49_pd_key_insights.webp)
 
 屏幕 **Key Insights**：
 
@@ -499,7 +499,7 @@ EPP 可判定长 prompt → 走 Disagg；Decode / Prefill pod + sidecar；**KV X
 - 异构配置：Prefill **少并行**、Decode **多并行**  
 - **xPyD** 比例按负载调  
 
-![Wide Expert Parallelism in llm-d](slides/50_wide_ep_llmd.jpg)
+![Wide Expert Parallelism in llm-d](slides/50_wide_ep_llmd.webp)
 
 屏幕：Gateway → EPP → 某一 **DP rank pod**；下方 **LeaderWorkerSet** 上 **Pod A…H = DP-0…DP-7** 组成 Expert-Parallel MLP；*Composes with other scorers*。
 
@@ -507,15 +507,15 @@ Clayton 补充：测试初期多在 **H200**；目标是让多数 vLLM 用户能
 
 **备份页（deck 后部，口播未逐页精讲）**：
 
-![Scheduling pluggable scorers](slides/54_scheduling_pluggable.jpg)
+![Scheduling pluggable scorers](slides/54_scheduling_pluggable.webp)
 
 Scorers（可加权 / 可自定义）· Filters · Request Control（排队直到 server ready）。
 
-![Scheduling impacts 曲线](slides/55_scheduling_impacts.jpg)
+![Scheduling impacts 曲线](slides/55_scheduling_impacts.webp)
 
 三图对比 **Round Robin** vs **KV Cache + Load + KVCache utilization scorers**，页脚结论：*Inference scheduling is a no-brainer optimization which can have huge impacts on repeated prompts.* **点旁 / 柱顶没有印数字**，笔记不按目视刻度臆造具体读数。
 
-![Future State](slides/56_future_state.jpg)
+![Future State](slides/56_future_state.webp)
 
 自动配置实例内 P/D；P 与 D 内不同 sharding（如 Sequence Parallelism）；**Attention-FFN Disaggregation** 等。
 
@@ -527,7 +527,7 @@ Scorers（可加权 / 可自定义）· Filters · Request Control（排队直�
 
 ### 19.1 集群拓扑
 
-![kubectl get pods：wide-ep 命名空间](slides/57_demo_kubectl_pods.jpg)
+![kubectl get pods：wide-ep 命名空间](slides/57_demo_kubectl_pods.webp)
 
 目录：`~/code/llm-d-infra/quickstart/examples/wide-ep-lws`。
 
@@ -555,9 +555,9 @@ Clayton：也可以自写 Python/Go proxy，但迟早会被运维追着骂；所
 
 ### 19.2 跑 benchmark
 
-![现场编辑 run.sh](slides/58_demo_run_sh_edit.jpg)
+![现场编辑 run.sh](slides/58_demo_run_sh_edit.webp)
 
-![现场 just --list 与 just benchmark 2048 2048 128 512](slides/59_demo_benchmark_start.jpg)
+![现场 just --list 与 just benchmark 2048 2048 128 512](slides/59_demo_benchmark_start.webp)
 
 屏幕上的 `run.sh` 片段：
 
@@ -602,15 +602,15 @@ just benchmark 2048 2048 128 512
 - 使用 vLLM 仓库 **`benchmark_serving.py`**  
 - 模型：口播与 GSM 评估均指向 **DeepSeek-R1** 系服务（经 gateway 的 OpenAI-compatible completions）
 
-![benchmark 启动与 EPLB 日志](slides/60_demo_eplb_logs.jpg)
+![benchmark 启动与 EPLB 日志](slides/60_demo_eplb_logs.webp)
 
 口播 EPLB 观测：开始时 **max tokens across EP rank ~2500**、**average ~1000** → **balancedness ~0.4**；跑起来后可到 **~0.6–0.7**；冗余 expert 数量仍有实验空间。单组合（一 API server × 一 engine core）约 **100 tok/s**，但有 **8×32** 量级的并行组合。
 
 ### 19.3 Serving Benchmark 结果（屏幕逐项）
 
-![benchmark 运行中的吞吐日志](slides/61_demo_tps_logs.jpg)
+![benchmark 运行中的吞吐日志](slides/61_demo_tps_logs.webp)
 
-![Serving Benchmark Result](slides/62_demo_bench_done.jpg)
+![Serving Benchmark Result](slides/62_demo_bench_done.webp)
 
 屏幕 **Serving Benchmark Result**：
 
@@ -637,7 +637,7 @@ just benchmark 2048 2048 128 512
 
 ### 19.4 GSM8K
 
-![GSM8K exact_match 0.97](slides/64_demo_gsm8k_result.jpg)
+![GSM8K exact_match 0.97](slides/64_demo_gsm8k_result.webp)
 
 屏幕表格：
 
@@ -651,9 +651,9 @@ just benchmark 2048 2048 128 512
 
 ## 20. 问答
 
-![Let’s have a discussion!](slides/51_discussion.jpg)
+![Let’s have a discussion!](slides/51_discussion.webp)
 
-![问答：Clayton 解答 routing 可调性](slides/65_qa_routing_tunable.jpg)
+![问答：Clayton 解答 routing 可调性](slides/65_qa_routing_tunable.webp)
 
 ### Q1（聊天，Aurorva）：比 round-robin 更好？Intelligent routing 多可调？要不要调？
 
@@ -669,9 +669,9 @@ just benchmark 2048 2048 128 512
 
 收尾：Michael 感谢技术故障后仍坚持的观众与讲者；口播现场约 **100+ / 150** 人在看。
 
-![讨论继续](slides/66_qa_discussion.jpg)
+![讨论继续](slides/66_qa_discussion.webp)
 
-![Get involved](slides/52_get_involved.jpg)
+![Get involved](slides/52_get_involved.webp)
 
 社区页：贡献 PR / RFC / good first issue；反馈 Office Hours；加入 **vLLM Developer Slack**；Red Hat 招聘 vLLM 工程。
 

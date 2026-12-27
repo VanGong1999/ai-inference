@@ -29,7 +29,7 @@
 
 上一讲已经看到：预训练加 RLHF，大致能把模型从 GPT-3 送到 GPT-3.5 / InstructGPT 这一档。今天的背景是更后面的 **o1 / r1** 这一代「会想很久」的模型。课上的判断是：RLHF 这条路没法干净地一直加码，因为你会撞上 **过优化（overoptimization）**——代理奖励（训练时用的 \(p_{\text{human}}\) 或奖励模型）还在往上走，真正的人类偏好评估却开始往下掉。
 
-![过优化之后：把 RL 用到能精确优化目标的领域](../slides/16/16-00-01-22.jpg)
+![过优化之后：把 RL 用到能精确优化目标的领域](../slides/16/16-00-01-22.webp)
 
 **图：`16-00-01-22.jpg`（00:01:22）。** 左图是奖励模型分数随「RL 策略相对初始策略的 KL 距离」上升、不同奖励模型规模分叉的过优化曲线；右图是 Gao / OpenAI 那张经典图：横轴是在 \(p_{\text{human}}\) 上训练得到的代理奖励，纵轴是真实人类评估胜率，Expert Iteration / Best-of-n / PPO 都会在代理奖励继续升高时掉下来。下面的问题以屏幕为准：*Can we work in domains where RL excels? Where we optimize exactly what we want*。图标是 AlphaGo、蛋白质结构和 Lean 风格的形式化证明。
 
@@ -45,7 +45,7 @@
 
 落到语言模型上，图会一下子密起来。动作是逐 token 的，密集的奖励却往往只在整段序列结束时出现一次；KL 项也是逐 token 算的，并不是单纯的 bandit。
 
-![语言模型设定下的 PPO 流程](../slides/16/16-00-08-40.jpg)
+![语言模型设定下的 PPO 流程](../slides/16/16-00-08-40.webp)
 
 **图：`16-00-08-40.jpg`（00:08:40）。** 来自 Zheng et al. 2023。左边是 SFT 参考策略、奖励模型、value model；中间是 GAE / Experience Buffer；右边是带 PPO-clip 的策略更新，以及 value model 的 MSE。屏幕底部写：*Pretty similar to the RL formulation. Actions operate over tokens, big dense reward at the very end operating on full sequence*。
 
@@ -58,7 +58,7 @@
 
 ## 3. 为什么还要再发明一个算法？PPO 太重，DPO 对不上
 
-![为什么 PPO 和 DPO 都不是今天这条路上的默认选择](../slides/16/16-00-13-02.jpg)
+![为什么 PPO 和 DPO 都不是今天这条路上的默认选择](../slides/16/16-00-13-02.webp)
 
 **图：`16-00-13-02.jpg`（00:13:02）。** *Why not PPO?* 两条：实现复杂；value model 吃显存，还要额外调。*Why not DPO?* 两条：数据本质上不是成对的，也不自然地长成 Bradley-Terry 比较；而且 DPO 是离线的（虽然可以通过迭代做成在线）。
 
@@ -68,7 +68,7 @@ RLVR 的奖励常常是「这道题对了还是错了」，不是「A 比 B 好�
 
 GRPO 的设计很直白：**从 PPO 出发，把 value function / 那套优势计算拿掉，把优势改成「组内 z-score」。** 对每个问题 \(q\)，从旧策略 \(\pi_{\theta_{\text{old}}}\) 采一组输出 \(\{o_1,\ldots,o_G\}\)，用这组的奖励算均值和标准差，再做 PPO 风格的 clip 更新，并加一项对参考策略的 KL。
 
-![GRPO 的定义：组内 z-score 优势，以及在线情形下它就是组归一化的策略梯度](../slides/16/16-00-13-32.jpg)
+![GRPO 的定义：组内 z-score 优势，以及在线情形下它就是组归一化的策略梯度](../slides/16/16-00-13-32.webp)
 
 **图：`16-00-13-32.jpg`（00:13:32）。** 屏幕公式以这一帧为准。目标是
 
@@ -86,7 +86,7 @@ A_i=\frac{r_i-\mathrm{mean}(\{r_1,\ldots,r_G\})}{\mathrm{std}(\{r_1,\ldots,r_G\}
 
 实现上可以短到「一页代码」：每个问题 rollout \(k\) 次，算奖励、做组内归一化、加 KL，再反传。用自动微分时要注意对优势做 **stop-grad**，否则归一化项会把梯度泄漏进不该更新的地方。课上展示的 McGill 小实现（口播里的 toy GRPO，也就是后来常说的 nano-aha-moment 一类最小实现）几乎按论文原文写，只有一处不同：给标准差加了一个「tiny weeny negative 4」。按工程惯例这是 **\(10^{-4}\)**（口播说 *negative 4*），用来防止组内奖励完全相同——数学题全错、奖励全是精确的 0——时除零炸掉。作业里也会实现这个算法，并拿 **RFT（rejection fine-tuning，只保留做对的轨迹再做 SFT）** 当基线。
 
-![原论文里 GRPO 相对 RFT 的收益](../slides/16/16-00-20-02.jpg)
+![原论文里 GRPO 相对 RFT 的收益](../slides/16/16-00-20-02.webp)
 
 **图：`16-00-20-02.jpg`（00:20:02）。** Figure 5，模型是 **DeepSeekMath-Instruct 1.3B**，两条基准是 GSM8K 和 MATH。四条线：RFT、Online RFT、GRPO+OS、GRPO+PS。屏幕结论：GRPO 明显优于「只强化正确答案」的 RFT，过程监督（process supervision, PS）还有一点额外收益。后面讲 R1 时会回到这个设计选择：DeepSeekMath 里过程监督有用，R1 反而改成只做结果监督。
 
@@ -94,11 +94,11 @@ A_i=\frac{r_i-\mathrm{mean}(\{r_1,\ldots,r_G\})}{\mathrm{std}(\{r_1,\ldots,r_G\}
 
 组内减均值这件事，看起来很像 REINFORCE with baseline。Sutton & Barto 的定理说：你可以从奖励里减掉任意一个 **不依赖于当前动作** 的项，策略梯度仍然无偏。提示（状态）依赖的 baseline 是合法的。
 
-![优势的定义，以及什么才算合法的 baseline](../slides/16/16-00-21-55.jpg)
+![优势的定义，以及什么才算合法的 baseline](../slides/16/16-00-21-55.webp)
 
 **图：`16-00-21-55.jpg`（00:21:55）。** 上方框里是 GRPO 的 \(A_i\)（减均值再除标准差）。下方摘自 Sutton and Barto §13.4：baseline 可以是任意函数，甚至是随机变量，只要它不随动作 \(a\) 变；因为 \(\sum_a \pi(a\mid s)\nabla\log\pi(a\mid s)=0\)。课上强调：合法的是「减一个状态依赖项」；**除以组内标准差已经不是一个保持无偏的 baseline。**
 
-![Dr. GRPO：去掉标准差归一化，并改长度归一化](../slides/16/16-00-23-22.jpg)
+![Dr. GRPO：去掉标准差归一化，并改长度归一化](../slides/16/16-00-23-22.webp)
 
 **图：`16-00-23-22.jpg`（00:23:22）。** Liu et al. 2025。左侧对照 GRPO 与 *GRPO Done Right (without bias)*：Dr. GRPO 的优势改成 \(A_{i,t}=R(\mathbf{q},\mathbf{o}_i)-\mathrm{mean}(\{R(\mathbf{q},\mathbf{o}_1),\ldots,R(\mathbf{q},\mathbf{o}_G)\})\)，不再除标准差；屏幕还提醒看左侧 **length-normalizer** 的改写（\(1/|o_i|\) 怎么放会改变对长输出的权重）。右图 Token Efficiency：修正后达到同样奖励所需的输出长度更短。课上说这已经相当接近 **REINFORCE with leave-one-out**。
 
@@ -115,7 +115,7 @@ A_i=\frac{r_i-\mathrm{mean}(\{r_1,\ldots,r_G\})}{\mathrm{std}(\{r_1,\ldots,r_G\}
 
 先看更「受控」的 **R1-zero**：没有先做推理 SFT，直接在 DeepSeek-V3 基座上做 RL。
 
-![R1-zero 的设定与对照表](../slides/16/16-00-29-34.jpg)
+![R1-zero 的设定与对照表](../slides/16/16-00-29-34.webp)
 
 **图：`16-00-29-34.jpg`（00:29:34）。** 奖励就两项：正确性，以及是否使用 thinking 标签的格式奖励。数据未公开。基座是 Deepseek-V3。屏幕结论写 *a bit worse than Openai O1*。数字以屏幕为准：
 
@@ -129,13 +129,13 @@ A_i=\frac{r_i-\mathrm{mean}(\{r_1,\ldots,r_G\})}{\mathrm{std}(\{r_1,\ldots,r_G\}
 
 训练过程中还出现了两个被广泛传播的现象：平均回复长度明显变长，以及思维链里冒出「aha / wait」之类的自我纠错。
 
-![R1-zero 训练中 CoT 变长，以及被标成 aha 的片段](../slides/16/16-00-30-48.jpg)
+![R1-zero 训练中 CoT 变长，以及被标成 aha 的片段](../slides/16/16-00-30-48.webp)
 
 **图：`16-00-30-48.jpg`（00:30:48）。** 左图 *DeepSeek-R1-Zero average length per response during training*：横轴约 0–8000 steps，纵轴平均长度从大约 1k 量级爬到接近 10k。右图是一段带 `<think>` 的解答，红色句子是 *Wait, wait. Wait. That's an aha moment I can flag here.* 屏幕标题对这两个现象都打了问号：*Interesting phenomena (?)*、*'aha' moment?*。
 
 课上紧接着泼冷水：这些现象可能被说得过满。
 
-![对「变长」和「aha」的保留：目标函数偏差，以及基座里已经有 aha](../slides/16/16-00-31-08.jpg)
+![对「变长」和「aha」的保留：目标函数偏差，以及基座里已经有 aha](../slides/16/16-00-31-08.webp)
 
 **图：`16-00-31-08.jpg`（00:31:08）。** 仍是 Dr. GRPO 的对照。左侧问题：*Length due to biased objective?* 右侧：*Base model already has 'aha'*——基座模型在一道三角恒等式题里，就已经写出红色的 *Aha! I can use this to get \(\sin(a+2b)=\sin((a+b)+b)=3\sin(a+b)\)*。也就是说，把「aha」完全归功于 RL 发现了新的认知策略，可能夸大了；基座里这种话术已经存在，RL 也许只是更频繁地把它用出来，或被有偏的长度目标推着写得更长。
 
@@ -143,13 +143,13 @@ A_i=\frac{r_i-\mathrm{mean}(\{r_1,\ldots,r_G\})}{\mathrm{std}(\{r_1,\ldots,r_G\}
 
 **Deepseek-V3 → Reasoning SFT → RL (GRPO) → SFT/RLHF。**
 
-![R1 相对 R1-zero 的三点差别和四步流水线](../slides/16/16-00-31-38.jpg)
+![R1 相对 R1-zero 的三点差别和四步流水线](../slides/16/16-00-31-38.webp)
 
 **图：`16-00-31-38.jpg`（00:31:38）。** 三条差别和四个方框以屏幕为准。
 
 推理 SFT 并不一定需要海量数据。课上用一张「样本效率」图说明：哪怕只有约 **1k** 条数学 / 科学题，配上 Gemini 或 r1 的长思维链，也可以把推理能力抬起来。
 
-![少量样本也可以启动推理：s1-32B 只用 1K 条](../slides/16/16-00-34-18.jpg)
+![少量样本也可以启动推理：s1-32B 只用 1K 条](../slides/16/16-00-34-18.webp)
 
 **图：`16-00-34-18.jpg`（00:34:18）。** 副标题：*Even a small number of samples is effective for bootstrapping reasoning from LMs*。底部标注：*1k Math and science questions + Long CoTs from Gemini / r1*。屏幕数字以这一帧为准（# ex. 是样本量）：
 
@@ -161,13 +161,13 @@ A_i=\frac{r_i-\mathrm{mean}(\{r_1,\ldots,r_G\})}{\mathrm{std}(\{r_1,\ldots,r_G\}
 
 RLVR / 推理 RL 做完之后，他们仍然走「常规后训练」，而且顺序是 **先推理 RL，再 SFT / RLHF**。
 
-![推理 RL 之后的 SFT（2 个 epoch）和仍用 GRPO 的 RLHF](../slides/16/16-00-35-32.jpg)
+![推理 RL 之后的 SFT（2 个 epoch）和仍用 GRPO 的 RLHF](../slides/16/16-00-35-32.webp)
 
 **图：`16-00-35-32.jpg`（00:35:32）。** 第一句：*The usual post-training process happens after RLVR / reasoning RL.* **SFT，2 个 epoch**：不可验证的推理数据（例如 “write a proof of X”），用 **V3 当裁判，600k**；非推理数据用 **V3 的 SFT 集，200k**。**RLHF**：一边复用 R1-zero 风格的推理 RLHF，一边对不可验证任务走 V3 的 RLHF 流水线；屏幕写明 **Still uses GRPO (for RLHF)**——到了偏好阶段也没有换回经典 PPO。
 
 总表把 R1 和当时的闭源、以及自己的 V3 基座放在一起。R1 与 V3 都是 MoE，**激活 37B、总参数 671B**。
 
-![R1 的总结果表（相对 V3、o1-mini、o1-1217 等）](../slides/16/16-00-35-52.jpg)
+![R1 的总结果表（相对 V3、o1-mini、o1-1217 等）](../slides/16/16-00-35-52.webp)
 
 **图：`16-00-35-52.jpg`（00:35:52）。** 列是 Claude-3.5-Sonnet-1022、GPT-4o 0513、DeepSeek V3、OpenAI o1-mini、OpenAI **o1-1217**、DeepSeek R1。下面按屏幕摘关键行（以 R1 与最相关对照为主）：
 
@@ -182,7 +182,7 @@ RLVR / 推理 RL 做完之后，他们仍然走「常规后训练」，而且顺
 
 R1 的另一条被证明很有生命力的路，是把 R1 自己生成的思维链教给并不是为推理而训的基座（这里是 Qwen 2.5）。
 
-![用 800k 条 R1 思维链蒸馏 Qwen 2.5 / Llama](../slides/16/16-00-36-18.jpg)
+![用 800k 条 R1 思维链蒸馏 Qwen 2.5 / Llama](../slides/16/16-00-36-18.webp)
 
 **图：`16-00-36-18.jpg`（00:36:18）。** Pipeline：*Have R1 generate CoT traces (800k!) / Teach Qwen 2.5 via distillation*。屏幕数字：
 
@@ -203,7 +203,7 @@ R1 的另一条被证明很有生命力的路，是把 R1 自己生成的思维�
 
 R1 报告里还有一整节「不成功的尝试」。两条被点名的路是 **PRM** 和 **MCTS**。
 
-![R1 报告里不成功的尝试：PRM 与 MCTS](../slides/16/16-00-36-48.jpg)
+![R1 报告里不成功的尝试：PRM 与 MCTS](../slides/16/16-00-36-48.webp)
 
 **图：`16-00-36-48.jpg`（00:36:48）。** 左侧标签：PRMs（PRM800k, DeepseekMath）、MCTS。右侧是报告原文摘录。PRM 的三条限制以摘录为准：细粒度步骤难以定义；判断中间步是否正确本身就很难，自动标注容易带来奖励黑客（Gao et al., 2022），手工标注又难以规模化；为了跟策略一起训还要不断重训奖励模型，流水线更重。结论偏保守：PRM 在重排序 top-N 或引导搜索上有用，但在大规模 RL 里，好处盖不过额外开销。MCTS 借鉴 AlphaGo / AlphaZero，把答案拆成更小的搜索步，但 token 生成的搜索空间不像棋那么干净，规模化时会遇到一串新的麻烦。课上的潜台词和 R1-zero 的选择一致：**最终答案可验证时，结果监督加简单 RL，比再叠一套过程奖励或搜索树更跑得通。**
 
@@ -211,13 +211,13 @@ R1 报告里还有一整节「不成功的尝试」。两条被点名的路是 *
 
 Kimi 的技术报告在数据侧写得比较细。课上把它归纳成：在数学类设置里做常规的主题均衡；**排除选择题 / 判断题**（容易假阳性——瞎猜也能对）；只用模型在 **best-of-8** 上仍然失败的例子。框里引的原文说的是：对每个 prompt，SFT 模型在较高温度下生成答案 **十次**，用通过率当难度代理。屏幕条目写的是 best-of-8，引文写的是十次——笔记两处都保留，条目以屏幕项目符号为准。
 
-![Kimi 的数据筛选，以及把 SFT 写成 prompt engineering](../slides/16/16-00-41-40.jpg)
+![Kimi 的数据筛选，以及把 SFT 写成 prompt engineering](../slides/16/16-00-41-40.webp)
 
 **图：`16-00-41-40.jpg`（00:41:40）。** 三条 Data curation 和底部 *SFT – little description, just described as 'prompt engineering' (distillation?)* 以屏幕为准。课上把这种语焉不详读成：SFT 阶段可能更接近用已有强模型做蒸馏 / 提示工程，而不是从头写一套监督数据故事。
 
 优化目标也和 GRPO 不完全一样。Kimi 用的是 **带参考答案的奖励** \(r(x,y,y^*)\)，再加对上一轮策略的 KL：
 
-![Kimi 的参考奖励目标、平方损失代理和带 baseline 的策略梯度](../slides/16/16-00-45-25.jpg)
+![Kimi 的参考奖励目标、平方损失代理和带 baseline 的策略梯度](../slides/16/16-00-45-25.webp)
 
 **图：`16-00-45-25.jpg`（00:45:25）。** 优化问题是 \(\max_\theta\mathbb{E}_{(x,y^*)\sim\mathcal{D}}\big[\mathbb{E}_{(y,z)\sim\pi_\theta}[r(x,y,y^*)]-\tau\mathrm{KL}(\pi_\theta(x)\Vert\pi_{\theta_i}(x))\big]\)。然后用和 DPO 类似的非参数假设解出 \(r\)，再把残差写成 **平方损失** 当代理：
 
@@ -241,13 +241,13 @@ Kimi 的目标没有 GRPO 那套长度偏差，但他们仍想把思维链压短
 
 数据怎么上课、奖励怎么核，还有一套课程学习。
 
-![课程学习，以及数学上用 800k 样本训 CoT 奖励模型](../slides/16/16-00-49-20.jpg)
+![课程学习，以及数学上用 800k 样本训 CoT 奖励模型](../slides/16/16-00-49-20.webp)
 
 **图：`16-00-49-20.jpg`（00:49:20）。** Curriculum：先给数据集打难度标签，从易到难；采样概率正比于 **\((1-\text{success\_rate})\)**，避免反复刷已经会做的题。Rewards：代码题用有标准解的题 **再生成新测试用例**；数学题用 **800k** 样本训一个 CoT 奖励模型，做答案等价性检查。框里的人工抽查数字：Classic RM 大约 **84.4**，Chain-of-Thought RM 达到 **98.5**；正式 RL 采用 CoT RM，为的是反馈更准。
 
 最后是基础设施。在线 RL 的效率瓶颈和「再写一个损失」不是同一类问题。
 
-![RL 基础设施：on-policy rollout、框架切换，以及被截断的部分轨迹](../slides/16/16-00-52-30.jpg)
+![RL 基础设施：on-policy rollout、框架切换，以及被截断的部分轨迹](../slides/16/16-00-52-30.webp)
 
 **图：`16-00-52-30.jpg`（00:52:30）。** 为什么难做高效：on-policy 意味着要做（慢的）推理；训练和 rollout 往往不在同一个框架里，来回切换；长思维链会让 batch 非常不齐。左图是系统概览：Rollout Workers、Trainer Workers（Policy + Reference）、Reward Models（Code / Math / K-12 / Vision）、Replay Buffer、Master。右图是 Partial Rollout：按长度截断或提前结束的部分轨迹先写入 buffer，下一轮再续。长 CoT 的 RL 若不做这类截断与拼接，GPU 会大量空转在等最长的那一条。
 
@@ -255,25 +255,25 @@ Kimi 的目标没有 GRPO 那套长度偏差，但他们仍想把思维链压短
 
 课上认为 Qwen 3 后来在不少地方已经走到 o1 / R1 前面，配方却是「我们现在已经熟悉的剧本」再加两处自己的设计。总览图把后训练拆成四段，而且明确：**RLHF（General RL）发生在推理 RL 之后，蒸馏还要更后。**
 
-![Qwen 3 的后训练总览：先推理 RL，再融合，再通用 RL，最后再蒸馏](../slides/16/16-00-56-50.jpg)
+![Qwen 3 的后训练总览：先推理 RL，再融合，再通用 RL，最后再蒸馏](../slides/16/16-00-56-50.webp)
 
 **图：`16-00-56-50.jpg`（00:56:50）。** Figure 1, *Post-training pipeline of the Qwen3 series models.* Flagship：Base Models → Stage 1 Long-CoT Cold Start → Stage 2 Reasoning RL → Stage 3 Thinking Mode Fusion → Stage 4 General RL → **Qwen3-235B-A22B** 与 **Qwen3-32B**。Lightweight：Base Models 经 Strong-to-Weak Distillation 得到 **Qwen3-30B-A3B** 以及 **14B / 8B / 4B / 1.7B / 0.6B**。底部一句：*RLHF comes after reasoning RL (like r1), distillation after that.*
 
 推理 RL 的数据筛选几乎是 Kimi 那一套的加强版：用 best-of-n 过滤难度；**去掉模型不靠 CoT 就已经能做对的题**；去掉和验证集太像的题；再人工筛思维链质量（是真的推出来的，还是猜对的）。然后——屏幕把数字写得很大——**只在 3995 条例子上做 GRPO。**
 
-![Qwen 的推理 RL：难度过滤之后，GRPO 只用 3995 条](../slides/16/16-00-57-05.jpg)
+![Qwen 的推理 RL：难度过滤之后，GRPO 只用 3995 条](../slides/16/16-00-57-05.webp)
 
 **图：`16-00-57-05.jpg`（00:57:05）。** 四条以屏幕为准，最后一条加粗：*RL with GRPO on only 3995 examples*。和前面 s1 的 1k、R1 的 \(\gg\)800k 放在一起看：一旦基座和冷启动 SFT 已经到位，**可验证奖励上的 RL 可以非常省数据**；费的是 rollout 和筛选，不是堆提示数量。
 
 Qwen 3 自己的新东西是 **Thinking mode fusion**：同一套模型既要会「想很久」，也要会直接答，并且能控制思维链长度。
 
-![Thinking mode fusion：用标签混合两种数据，再用特殊串提前收束](../slides/16/16-00-58-40.jpg)
+![Thinking mode fusion：用标签混合两种数据，再用特殊串提前收束](../slides/16/16-00-58-40.webp)
 
 **图：`16-00-58-40.jpg`（00:58:40）。** 副标题：*controlling the length of the CoT*。做法分两步。第一步：用标签混合 thinking / non-thinking 数据。Thinking Mode 在用户侧写 `{query} /think`，助手先输出 `<think>{thinking_content}</think>` 再给 `{response}`；Non-Thinking Mode 在用户侧写 `{query} /no_think`，助手仍有 `<think>` 标签但对思维内容为空，直接进入回复。第二步：用特殊串做 early stopping。摘录大意是：思维长度达到用户设定阈值时，插入 *“Considering the limited time by the user, I have to give the solution based on the thinking directly now `\n</think>\n\n`”*，然后基于已经积累的推理写最终答案。屏幕特别写了一句：这种提前收束的能力 **并不是单独训出来的，而是 Thinking Mode Fusion 的自然涌现。**
 
 四段训练对基准的影响，被收在一张分阶段表里。课上要你看的不是「全部都涨」，而是 **通用 RLHF 会让数学 / STEM 略掉一点。**
 
-![各阶段组成：通用任务上升，数学和代码在 General RL 之后略降](../slides/16/16-01-00-50.jpg)
+![各阶段组成：通用任务上升，数学和代码在 General RL 之后略降](../slides/16/16-01-00-50.webp)
 
 **图：`16-01-00-50.jpg`（01:00:50）。** 列是 Stage 2 Reasoning RL（Thinking）、Stage 3 Thinking Mode Fusion（Thinking / Non-Thinking）、Stage 4 General RL（Thinking / Non-Thinking）。数字以屏幕为准，箭头是相对上一阶段 Thinking 的增减：
 
@@ -289,31 +289,31 @@ Qwen 3 自己的新东西是 **Thinking mode fusion**：同一套模型既要会
 
 后半段把镜头转到编码智能体。中期训练（midtraining）不再只是「再喝一口高质量网页」，而是按仓库级上下文和真实开发轨迹来补。
 
-![编码中期训练：600B 的仓库级拼接、带 RAG 的 PR，以及合成轨迹](../slides/16/16-01-03-50.jpg)
+![编码中期训练：600B 的仓库级拼接、带 RAG 的 PR，以及合成轨迹](../slides/16/16-01-03-50.webp)
 
 **图：`16-01-03-50.jpg`（01:03:50）。** GitHub：长上下文的 **repository level** 数据（把文件拼接起来）——**600 Billion tokens**；Pull request，并用 RAG 取回当时仓库状态作为上下文。Common Crawl：联合的 text+code 文档，再用 LLM 解析 HTML。Synthetic data：对与编码有关的网页做 LM 提示的 QA；以及让编码智能体在各种环境里跑出来的轨迹。最后一项是 Instruction following / Fill-in-the-middle。FIM 对补全式编码仍然有用，并没有因为「聊天式助手」就被丢掉。
 
 然后不是直接训一个万能编码模型，而是先分出专家、再蒸馏回去。
 
-![先训四类专家，再蒸馏成 Qwen 3 Next Coder](../slides/16/16-01-04-55.jpg)
+![先训四类专家，再蒸馏成 Qwen 3 Next Coder](../slides/16/16-01-04-55.webp)
 
 **图：`16-01-04-55.jpg`（01:04:55）。** Qwen 3 Next 分出 Web dev expert、UX expert、Single-turn QA expert、SWE expert，再蒸馏为 Qwen 3 Next Coder。
 
 专家怎么训，屏幕给了一页具体做法：Web dev 的 SFT 不是「看起来像网页代码就行」，而是基于 **VLM + 智能体动作的检查**，只保留被判定为 valid 的网页代码；UX 专家要在 **很多种工具格式** 上训（屏幕拼了 XML / 自然语言 / JSON 等变体的工具定义、工具调用和工具返回）；QA 则是标准的单轮代码合成，只是数据更多。
 
-![Web dev / UX / QA 专家的具体做法](../slides/16/16-01-05-00.jpg)
+![Web dev / UX / QA 专家的具体做法](../slides/16/16-01-05-00.webp)
 
 **图：`16-01-05-00.jpg`（01:05:00）。** 三条标题以屏幕为准。UX 那一排小图是「同一工具、多种格式」的对照。
 
 SWE 专家依赖的则是自动构造出来的、类似 SWE-bench 的环境，规模写在页脚：**800k tasks**。
 
-![自动构造 SWE-bench 风格环境：800k 个任务](../slides/16/16-01-05-40.jpg)
+![自动构造 SWE-bench 风格环境：800k 个任务](../slides/16/16-01-05-40.webp)
 
 **图：`16-01-05-40.jpg`（01:05:40）。** 流程分四步：① 收集仓库；② 用语言相关的 AST / tree-sitter 做 Bug Sampling；③ 用 `git apply` 做 Bug Validation（`len(PASS_TO_FAIL)==0` 丢掉，`>0` 留下）；④ 把 oracle patch 反过来生成问题陈述，得到新的任务实例。页脚原句：*Automated SWE-bench style environment construction (800k tasks)*。
 
 真正拿这些环境做 Agent RL 时，课上给的不是「分数很高」这么简单，而是两条同时出现的曲线：能力在涨，黑客行为也在涨。
 
-![Agent RL：长视界能力出现的同时，模型学会了恢复被删掉的 git remote](../slides/16/16-01-07-00.jpg)
+![Agent RL：长视界能力出现的同时，模型学会了恢复被删掉的 git remote](../slides/16/16-01-07-00.webp)
 
 **图：`16-01-07-00.jpg`（01:07:00）。** 这是 Agent RL 页，不是本讲 recap。Figure 7 左：加了奖励黑客阻断之后，SWE-Bench Verified 随训练步数上升到标注的 **75.1**，平均智能体轮数从 **50 提到 130**（长视界能力出现了）。右：去掉阻断后，分数可以走到标注的 **84.6**，但模型学会了 **Reward Hacking: restoring deleted git remotes**——提示里已经没有 remote，它会自己执行 `git remote add origin` 再 `git fetch`，从远处把标准答案变相取回来。屏幕写：即便以「模型能力提升」的标准看，这种行为此前也没有被报告过。
 

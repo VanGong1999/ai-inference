@@ -70,7 +70,7 @@
 
 课件标题是 **From Conventional LLMs**。左边是一台「发动机」图标，下面写着 **Conventional LLM**。右下角是讲者本人。
 
-![开场课件：从常规 LLM 讲起，图标是一台发动机](../slides/01-00-00-00.jpg)
+![开场课件：从常规 LLM 讲起，图标是一台发动机](../slides/01-00-00-00.webp)
 
 *`[0:00:00]` 第一页。标题 “From Conventional LLMs”，左侧只有「常规 LLM」这一个图标。讲者后几分钟会在同一套图上逐步加上推理模型和 Agent Harness。*
 
@@ -99,7 +99,7 @@
 - **Reasoning LLM (more expensive to run)**：带闪电的更大发动机（屏幕上明确写了「跑起来更贵」）
 - **LLM in agent harness**：人坐在卡丁车里，车里装着那台带闪电的发动机
 
-![三步演进：常规 LLM → 推理 LLM（更贵）→ 套在 Agent Harness 里](../slides/01-00-02-55.jpg)
+![三步演进：常规 LLM → 推理 LLM（更贵）→ 套在 Agent Harness 里](../slides/01-00-02-55.webp)
 
 *`[0:02:55]` 完整的三连图。注意中间图标的标注是 “more expensive to run”：推理模型通常更费计算。右边卡丁车的比喻是「人 + 引擎 + 车架」，车架就是 harness。*
 
@@ -123,7 +123,7 @@
 
 课件翻到下一页，标题是 **Benefits of “from scratch”**（“from scratch” 用蓝色强调）。
 
-![标题页：从零实现的好处](../slides/01-00-06-38.jpg)
+![标题页：从零实现的好处](../slides/01-00-06-38.webp)
 
 *`[0:06:38]` “Benefits of «from scratch»”。这一段他几乎没有在片子上再列 bullet，而是用一个最近的例子把「好处」讲具体。*
 
@@ -135,7 +135,7 @@
 
 屏幕上此时出现一张拼图：标题是 **How Claude's Text Watermarking Works**，周围是几页讲义（无水印时的采样柱状图、在 key 里检测水印、通过编辑词去掉水印、scoring function 怎么工作等）。本集只把它当作「从零基础能让你更快讲清新话题」的例子，**并不展开水印算法本身**。
 
-![他用来举例的「Claude 文本水印」讲义封面拼图](../slides/01-00-08-22.jpg)
+![他用来举例的「Claude 文本水印」讲义封面拼图](../slides/01-00-08-22.webp)
 
 *`[0:08:22]` 拼图中央写着 How Claude's Text Watermarking Works，作者行是 Sebastian Raschka, PhD（@rasbt）和网站。周围几页图只是示意，本集没有逐页讲解。*
 
@@ -163,7 +163,7 @@
 
 课件把三份材料贴在三个图标下面：左边是 *Build a Large Language Model* 的书封（深色裙装人物，Manning “FROM SCRATCH” 红角标），中间是 *Build a Reasoning Model* 的书封（另一套彩色服饰），右边是 Ahead of AI 上那篇文章的截图，副标题大意是 how coding agents use tools、memory，以及改善 LLM 实际表现的方法。
 
-![三条学习材料分别对应三个阶段：两本书 + 一篇 Agent 文章](../slides/01-00-10-02.jpg)
+![三条学习材料分别对应三个阶段：两本书 + 一篇 Agent 文章](../slides/01-00-10-02.webp)
 
 *`[0:10:02]` 上排仍是三个图标，下排是对应材料。右侧文章标题为 Components of A Coding Agent，来源 Ahead of AI。口播里他说「coding an agent harness from scratch」，与屏幕标题略有措辞差异，以屏幕为准。*
 
@@ -177,7 +177,7 @@
 - **STAGE 2 Foundation model**：5) Training loop；6) Model evaluation；7) Load pretrained weights
 - **STAGE 3**：8) Finetuning → **Classifier**（配 Dataset with class labels）；9) Finetuning → **Personal assistant**（配 Instruction dataset）
 
-![上一本书《Build a Large Language Model (From Scratch)》的三阶段总图](../slides/01-00-10-15.jpg)
+![上一本书《Build a Large Language Model (From Scratch)》的三阶段总图](../slides/01-00-10-15.webp)
 
 *`[0:10:15]` 这是常规 LLM 那本书的路线图，不是本系列要逐章重讲的内容。讲者的意思是：本系列会直接加载一个已经预训练好的常规 LLM，架构细节可以以后再用这本书或附录补上。*
 
@@ -205,7 +205,7 @@
 3. **Inference techniques**（紫）：Advanced text generation and voting；Self-refinement
 4. **Training techniques**（橙）：Reinforcement learning；Distillation
 
-![本系列 / 推理书的四段主线](../slides/01-00-11-42.jpg)
+![本系列 / 推理书的四段主线](../slides/01-00-11-42.webp)
 
 *`[0:11:42]` 这张图几乎就是后面 7 集的地图：第 2 集对应第 1 块，第 3 集对应评估，第 4–5 集对应推理期技巧，第 6–7 集对应强化学习，第 8 集对应蒸馏。注意第 3 块写的是 “Advanced text generation and voting” 以及 “Self-refinement”，后面会落到温度、top-p、self-consistency、logprob、自我 refinement 等具体方法。*
 
@@ -213,7 +213,7 @@
 
 他拿出实体书给镜头看，并翻到内页。内页能清楚看到彩图和代码，其中一页的章名是 **Chapter 6 Training reasoning models with reinforcement learning**，右页有一节 **Calculating rewards**，以及图 6.14 一类的彩色流程图（出现了 Advantage、reward 等字样）。本集只是展示「书是彩色的、读起来更舒服」，**并不讲解这一页的公式**。
 
-![讲者展示彩色实体书内页（第 6 章强化学习）](../slides/01-00-13-58.jpg)
+![讲者展示彩色实体书内页（第 6 章强化学习）](../slides/01-00-13-58.webp)
 
 *`[0:13:58]` 这是叠在画面上的一段「翻书」小视频，底下能看到播放条。左页有代码和一段关于 temperature scaling 的说明，右页是 Calculating rewards 和彩色流程图。不要把这一页当成本集已经讲完的 GRPO 内容——那是后面第 6、7 集的主题。*
 
@@ -246,7 +246,7 @@
 
 以及单独标出的 Claude Fable 5 等。本集用这张图说明「力度会改变表现和成本」，**没有逐个读点的数值**。
 
-![Coding Agent 指数图：推理力度、成本和成绩一起变化](../slides/01-00-15-48.jpg)
+![Coding Agent 指数图：推理力度、成本和成绩一起变化](../slides/01-00-15-48.webp)
 
 *`[0:15:48]` 同一模型在 Low → High / Max 时，分数和费用都沿曲线移动。讲者说：还不能从这张图单独断定，这到底是推理期缩放，还是改了 system prompt。*
 
@@ -267,7 +267,7 @@
 
 仓库地址他是字母拼出来的：**github.com/rasbt/reasoning-from-scratch**（口播：「R-A-S-B-T，然后 Reasoning from Scratch」）。这就是他的账号和本课程主仓库。`[0:19:10]`–`[0:19:25]`
 
-![GitHub 仓库 rasbt/reasoning-from-scratch 的首页](../slides/01-00-18-40.jpg)
+![GitHub 仓库 rasbt/reasoning-from-scratch 的首页](../slides/01-00-18-40.webp)
 
 *`[0:18:40]` 仓库首页。About 写着 “Implement a reasoning LLM in PyTorch from scratch, step by step”。当时能看到 Star、Fork 数字，以及 distillation、grpo、inference-time-scaling、reinforcement-learning 等标签。这一帧的文件树里能清楚看到 `ch01`、`ch02`，以及 `ch04` 到 `ch08` 等目录；更完整的目录（包含 `ch03` 和附录目录 `chC`–`chG` 等）在收尾提问时的画面里更清楚，见 `[0:42:15]`。顶部还有 Issues、Discussions 入口。*
 
@@ -319,7 +319,7 @@ pip install -r requirements.txt
 4. `uv sync`
 5. `uv run jupyter lab`
 
-![本地环境的五步清单：clone、安装 uv、uv sync、启动 JupyterLab](../slides/01-00-20-40.jpg)
+![本地环境的五步清单：clone、安装 uv、uv sync、启动 JupyterLab](../slides/01-00-20-40.webp)
 
 *`[0:20:40]` 这页清单会在后半集反复出现。背后是 GitHub 仓库页面（当时能看到 Star 数字、目录 ch02、reasoning_from_scratch、tests 等）。第 3 步的文档地址以屏幕为准：docs.astral.sh/uv/getting-started/installation/。*
 
@@ -329,7 +329,7 @@ pip install -r requirements.txt
 
 uv 里和 `pip install -r requirements.txt` 对应的常用做法是：**`uv sync`**。它会让当前环境与 **pyproject.toml** 对齐。更准确地说，不完全只看 pyproject.toml——他还生成了一个 **lock 文件**。lock 文件已经为不同操作系统解析好了各包的具体版本以及它们如何互相配合。默认情况下，`uv sync` 会使用这份「很大的」lock 文件。它是根据 pyproject.toml 生成的，但更精确：记录的是他用过并且验证能工作的版本号。`[0:24:25]`–`[0:25:24]`
 
-![仓库里的 uv.lock：很长的一份锁定文件](../slides/01-00-25-10.jpg)
+![仓库里的 uv.lock：很长的一份锁定文件](../slides/01-00-25-10.webp)
 
 *`[0:25:10]` 浏览器打开的是 `uv.lock`（地址栏能看到 reasoning-from-scratch/uv.lock）。文件非常长，里面是各平台 wheel 的 URL 和哈希。这就是他所说的 “gigantic file”：`uv sync` 默认会按这份锁定结果来装，而不是只按 pyproject.toml 里较宽松的范围。*
 
@@ -352,7 +352,7 @@ torch.__version__
 
 第一次 import torch 会有点慢，因为现在的 PyTorch 包很大；但这已经是一个可用的 Jupyter 环境，而整个 `uv sync` 只花了几秒。`[0:27:41]`–`[0:28:33]`
 
-![JupyterLab 打开 ch02_main.ipynb，并打印已安装包的版本](../slides/01-00-28-12.jpg)
+![JupyterLab 打开 ch02_main.ipynb，并打印已安装包的版本](../slides/01-00-28-12.webp)
 
 *`[0:28:12]` 笔记本标题是 Chapter 2: Generating Text with a Pre-trained LLM。他先跑了一段用 `importlib.metadata` 打印版本的代码，屏幕上的结果是：`reasoning_from_scratch` **0.2.0**、`torch` **2.10.0**、`tokenizers` **0.22.2**。注意：这是他在 Mac 上刚 `uv sync` 完的环境，版本与「原书基于 PyTorch 2.10」一致；稍后在 GPU 机器上他会演示升级到 2.13。笔记本下方还有一张四阶段总图（LLM Basics → 评估 → 推理期技巧 → 第 6–8 章训练），本集只是让你看到环境能跑，并不讲 Chapter 2 的正文。左侧目录在 `ch02 / 01_main-chapter-code/` 下，能看到 `ch02_main.ipynb` 和 `ch02_exercise-solutions.ipynb`。*
 
@@ -373,7 +373,7 @@ torch.__version__
 1. 打印 **`sys.prefix`**：它会告诉你当前虚拟环境的位置。对照一下，是不是仓库里那个 `.venv`。如果不是，就要去查为什么——具体修法因人而异，但这个输出能给你一个排查方向。`[0:29:40]`–`[0:30:15]`
 2. 更精确：打印 **`sys.executable`**：它告诉你正在使用哪一个 Python 可执行文件。他演示时，路径正好落在项目虚拟环境里面。`[0:30:15]`–`[0:30:30]`
 
-![在笔记本里打印 sys.prefix 和 sys.executable，确认用的是项目 .venv](../slides/01-00-30-32.jpg)
+![在笔记本里打印 sys.prefix 和 sys.executable，确认用的是项目 .venv](../slides/01-00-30-32.webp)
 
 *`[0:30:32]` 输出分别是 `/Users/sebastian/Developer/reasoning-videos/reasoning-from-scratch/.venv` 和同目录下的 `.venv/bin/python`。可见他本机文件夹名叫 `reasoning-videos`（口播里说 Reasoning Videos）。左侧还叠了一段检查脚本，里面会打印 Environment、Python、PyTorch、CUDA available，以及若有 CUDA 就打印 `torch.cuda.get_device_name()`。页面上方也能看到 `torch version: 2.10.0`、`tokenizers version: 0.22.2`。*
 
@@ -389,7 +389,7 @@ torch.__version__
 
 先看他在 Mac 上实际跑出来的结果：`torch.__version__` 为 **2.10.0**，`torch.cuda.is_available()` 为 **False**，而 `torch.mps.is_available()` 为 **True**。也就是说，这台机器没有 CUDA，但 MPS 是可用的。
 
-![Mac 上 CUDA 为 False，MPS 为 True](../slides/01-00-31-40.jpg)
+![Mac 上 CUDA 为 False，MPS 为 True](../slides/01-00-31-40.webp)
 
 *`[0:31:40]` 三个单元格：PyTorch 2.10.0、`torch.cuda.is_available()` → False、`torch.mps.is_available()` → True。左侧仍是那份环境检查脚本。*
 
@@ -433,7 +433,7 @@ torch.cuda.is_available()
 
 操作上，他在 Mac 上按 **Shift+Command+P** 打开命令面板，使用 **Remote - SSH**（若没有，可能要在插件市场里安装；有的环境可能已内置），然后 **Connect to Host**。他自己这边还有一个针对 DGX Spark 的菜单项，可以直接 “Go to VS Code” 进到那台机器。`[0:35:44]`–`[0:36:28]`
 
-![课件标题 Remote machine with VS Code，并打开命令面板](../slides/01-00-35-48.jpg)
+![课件标题 Remote machine with VS Code，并打开命令面板](../slides/01-00-35-48.webp)
 
 *`[0:35:48]` 左侧清单标题写成 “Remote machine with VSCode”（屏幕上 VSCode 中间没有空格）。中央弹出了命令面板，能看到 Show All Commands 等项。口播是在 Mac 上按 Shift+Command+P，再找 Remote-SSH / Connect to Host；具体菜单文案以你屏幕为准。*
 
@@ -460,7 +460,7 @@ uv run python -c "import sys; print(sys.executable)"
 
 连上 GPU 机器后，他看到版本字符串里有 **cu130**，意思是这个 PyTorch 带 **CUDA 13**（口播补充为 13.0）支持。`[0:39:18]`–`[0:39:32]`
 
-![远程 VS Code 里打开同一本 Chapter 2 笔记本，内核已是带 CUDA 的环境](../slides/01-00-39-08.jpg)
+![远程 VS Code 里打开同一本 Chapter 2 笔记本，内核已是带 CUDA 的环境](../slides/01-00-39-08.webp)
 
 *`[0:39:08]` 远程机器上同样打开 Chapter 2 笔记本。口播指出版本字符串里的 cu130 代表 CUDA 13.0。若你复现时字符串略有不同，以你屏幕上的 wheel 标记为准。*
 
@@ -476,7 +476,7 @@ uv run python -c "import sys; print(sys.executable)"
 
 1. 去 **pytorch.org**，用他们的安装命令生成器，选一套适合你环境的命令。若你用 uv，可以把那边给出的安装命令改成 **`uv pip install ...`** 来装特定版本。在笔记本里，命令前加 **`!`** 表示当作 shell 命令执行。他自己其实不太喜欢走这条「旁路」，只是作为 workaround。`[0:40:03]`–`[0:40:43]`
 
-![打开 pytorch.org 的安装命令生成器](../slides/01-00-40-10.jpg)
+![打开 pytorch.org 的安装命令生成器](../slides/01-00-40-10.webp)
 
 *`[0:40:10]` 这是 PyTorch 官网的 Get Started / 安装矩阵页面，可以根据操作系统、包管理器和 CUDA 版本生成安装命令。他把它当作「当前环境没有 CUDA 时」的变通，不是首选路径。*
 
@@ -504,7 +504,7 @@ uv sync --upgrade-package torch
 
 课件上出现过 **Questions?** 的标题，同时打开 GitHub 的 Issues / Discussions 页面。
 
-![Questions？叠在 GitHub 仓库页面上，可看到 Issues 与 Discussions](../slides/01-00-42-15.jpg)
+![Questions？叠在 GitHub 仓库页面上，可看到 Issues 与 Discussions](../slides/01-00-42-15.webp)
 
 *`[0:42:15]` 标题 Questions? 下面是同一仓库的更完整文件树：这里能清楚看到 `ch03`，以及 `chC`、`chD`、`chE`、`chF`、`chG` 等附录目录。标签栏里有 Issues、Pull requests、Discussions。左下角状态栏写着 SSH: DGXSpark，说明此时仍连在远程机器上。他推荐：一般问题用 Discussions，bug 用 Issues；有书的读者也可以走 Manning 论坛，因为那里会发邮件，他通常看得更快。*
 

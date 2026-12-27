@@ -60,7 +60,7 @@
 
 ## 1. 开场、嘉宾与后续场次
 
-![标题页：Office Hours 37 与四位嘉宾](slides/01_title.jpg)
+![标题页：Office Hours 37 与四位嘉宾](slides/01_title.webp)
 
 **Saša** 开场：欢迎来到第 **37** 场 Office Hours；熟悉面孔与新人同样欢迎，**任何问题都可以问**。本场嘉宾来自 **SemiAnalysis** 的 **Kimbo** 与 **Cam**，专题是 **InferenceMAX**——在 X / Twitter 上关于 AI 基准争论很热闹时，这个开源连续基准项目试图把讨论拉回可复现的数据。同场还有常驻的 **Michael Goin**。
 
@@ -69,7 +69,7 @@
 - **Zurich**：现场约 **290** 人（幻灯片）/ 口播「almost **300**」；**第一次英文直播**；有 **Mistral AI** 关于 **RL pipeline** 与 **P/D disaggregated serving** 的分享（均用 vLLM 做推理侧）。
 - **中国**（前一周）：口播约 **41,000** 人线上、**315** 个现场座位——强调中国社区依然很强。
 
-![近两周更新与后续 Office Hours 一览](slides/02_whats_new_upcoming.jpg)
+![近两周更新与后续 Office Hours 一览](slides/02_whats_new_upcoming.webp)
 
 幻灯片左侧 **vLLM Project Update** 提纲：
 
@@ -96,7 +96,7 @@
 
 ## 2. Zurich Meetup 与 vLLM 生态速览
 
-![Zurich Meetup：290 人现场与录播入口](slides/03_zurich_meetup.jpg)
+![Zurich Meetup：290 人现场与录播入口](slides/03_zurich_meetup.webp)
 
 Michael：本场**没有**新的 vLLM 正式版可讲——**Xformers** 成了发布 blocker，希望「稍后今天」能放出，细节留到下一场 Office Hours。先补 Meetup 与生态介绍。
 
@@ -106,7 +106,7 @@ Zurich 要点（屏幕 + 口播）：
 - 议程含 Red Hat、IBM、**Mistral**（两场：RL pipeline；生产级 P/D disagg）；
 - 全程有录像，强烈建议看 Mistral 两场。
 
-![What is vLLM：安装两行与生态数字](slides/04_what_is_vllm.jpg)
+![What is vLLM：安装两行与生态数字](slides/04_what_is_vllm.webp)
 
 屏幕文案：
 
@@ -125,7 +125,7 @@ Zurich 要点（屏幕 + 口播）：
 
 ## 3. Sleep Mode：零重载模型切换
 
-![Sleep Mode 博客页：时间线对比与 90% VRAM 卡通](slides/05_sleep_mode.jpg)
+![Sleep Mode 博客页：时间线对比与 90% VRAM 卡通](slides/05_sleep_mode.webp)
 
 博客：`https://blog.vllm.ai/2025/10/26/sleep-mode.html`。
 
@@ -148,7 +148,7 @@ Zurich 要点（屏幕 + 口播）：
 
 ## 4. Semantic Router、Agent 模型、Cohere SHM、Octoverse
 
-![Semantic Router：Parallel LoRA 与 4× Flash Attention](slides/06_semantic_router_lora.jpg)
+![Semantic Router：Parallel LoRA 与 4× Flash Attention](slides/06_semantic_router_lora.webp)
 
 博客：`https://blog.vllm.ai/2025/10/27/semantic-router-modular.html`。
 
@@ -161,7 +161,7 @@ Zurich 要点（屏幕 + 口播）：
 
 口播：Semantic Router 可按语义把请求导向不同模型 / 适配器；本篇重点是 **可扩展 LoRA** 与并发路径，让路由侧更接近生产云原生栈。
 
-![SOTA 开源 Agent 模型与 interleaved thinking](slides/07_agent_models_interleaved.jpg)
+![SOTA 开源 Agent 模型与 interleaved thinking](slides/07_agent_models_interleaved.webp)
 
 文档入口：`https://docs.vllm.ai/en/latest/features/interleaved_thinking`。
 
@@ -171,13 +171,13 @@ Zurich 要点（屏幕 + 口播）：
 - **Kimi K2 Thinking**：与 Moonshot 合作的 **Day-0**；口播 / 卡片写 **1T params / 32B active**；卡片印 **HLE 44.9%**、**BrowseComp 60.2%**、可执行约 **200–300** 次顺序 tool calls 等（均为屏幕营销数字，非本场实测）；
 - 提及前端 PR：**`[Frontend] supports interleaved thinking #28531`**。
 
-![Cohere Shared Memory IPC Caching](slides/08_cohere_shm_ipc.jpg)
+![Cohere Shared Memory IPC Caching](slides/08_cohere_shm_ipc.webp)
 
 链接：`https://cohere.com/blog/making-data-transfer-in-llm-systems-faster-leaner-and-more-scalable`。
 
 口播：Cohere 在 vLLM 里做 **共享内存 IPC**，加速 LLM 系统内数据搬运，让传输更瘦、更可扩展——属于「引擎外但紧贴引擎」的生产优化文章。
 
-![GitHub Octoverse 2025：vLLM 贡献者榜第一](slides/09_octoverse_2025.jpg)
+![GitHub Octoverse 2025：vLLM 贡献者榜第一](slides/09_octoverse_2025.webp)
 
 入口：`gh.io/octoverse`。
 
@@ -197,7 +197,7 @@ Zurich 要点（屏幕 + 口播）：
 
 ## 5. Bitwise Consistent On-Policy RL（vLLM × TorchTitan）
 
-![Bitwise RL 博客：KL=0 与三步清单](slides/10_bitwise_rl_torchtitan.jpg)
+![Bitwise RL 博客：KL=0 与三步清单](slides/10_bitwise_rl_torchtitan.webp)
 
 博客：`https://blog.vllm.ai/2025/11/10/bitwise-consistent-train-inference.html`  
 开源示例：`https://github.com/pytorch/torchtitan/tree/main/torchtitan/experiments/deterministic_vllm_rl`
@@ -222,13 +222,13 @@ Michael：这是「开源训练栈 + vLLM」第一次把 on-policy RL 做到 **b
 
 随后进入专题页。
 
-![专题主持人：Kimbo Chen 与 Cam Quilici](slides/11_special_topic_hosts.jpg)
+![专题主持人：Kimbo Chen 与 Cam Quilici](slides/11_special_topic_hosts.webp)
 
 ---
 
 ## 6. 专题交接：InferenceMAX 是什么
 
-![“A Good Benchmark (Sir)”：四问题与四对策](slides/12_good_benchmark.jpg)
+![“A Good Benchmark (Sir)”：四问题与四对策](slides/12_good_benchmark.webp)
 
 Kimbo 自我介绍：SemiAnalysis 工程师；副标题梗来自社区对「好基准」的玩笑（屏幕：**InferenceMAX - “A Good Benchmark (Sir)”**）。
 
@@ -247,7 +247,7 @@ Kimbo 自我介绍：SemiAnalysis 工程师；副标题梗来自社区对「好�
 - 配置可直接拿走跑；正在跟进 **P/D disaggregation**、大规模 **expert parallelism** 等；
 - 代码公开，规则不玩黑箱。
 
-![Unique Features：吞吐/延迟曲线与 TCO、功耗](slides/13_unique_features.jpg)
+![Unique Features：吞吐/延迟曲线与 TCO、功耗](slides/13_unique_features.webp)
 
 屏幕列表：
 
@@ -259,7 +259,7 @@ Kimbo 自我介绍：SemiAnalysis 工程师；副标题梗来自社区对「好�
 
 ## 7. 吞吐—延迟权衡与 Pareto 前沿
 
-![公交车 vs 跑车：吞吐—交互性曲线](slides/14_throughput_latency_tradeoff.jpg)
+![公交车 vs 跑车：吞吐—交互性曲线](slides/14_throughput_latency_tradeoff.webp)
 
 内嵌图标题：**Token Throughput per GPU vs. Interactivity**（SemiAnalysis 水印）。
 
@@ -276,7 +276,7 @@ Kimbo 自我介绍：SemiAnalysis 工程师；副标题梗来自社区对「好�
 
 口播：高吞吐靠更大 batch，GPU 矩阵算得更「满」但单用户更慢；低延迟像跑车——体验好、单位成本高。ChatGPT / Claude「回得慢」往往落在曲线左侧体验区。
 
-![Pareto Optimal：吞吐—延迟与吞吐—交互两图](slides/15_pareto_frontier.jpg)
+![Pareto Optimal：吞吐—延迟与吞吐—交互两图](slides/15_pareto_frontier.webp)
 
 左图 **Throughput vs Latency**：红段标 **Pareto Optimal**；绿点区「Worse Throughput, Better Latency」；蓝点区「Better Throughput, Worse Latency」。  
 右图 **Throughput vs Interactivity**：红段同样是前沿；左上「Better Throughput, Worse Interactivity」；右下「Worse Throughput, Better Interactivity」。
@@ -287,7 +287,7 @@ Kimbo 自我介绍：SemiAnalysis 工程师；副标题梗来自社区对「好�
 
 ## 8. 基准方法论
 
-![Benchmark Methodology：随机 token、稳态、random range ratio](slides/16_benchmark_methodology.jpg)
+![Benchmark Methodology：随机 token、稳态、random range ratio](slides/16_benchmark_methodology.webp)
 
 三条原则（屏幕 + 口播）：
 
@@ -309,7 +309,7 @@ Kimbo：benchmark serving 脚本大量基于 **vLLM** 自带脚本，致谢上�
 
 ## 9. 与开源协同：镜像、默认配置、Warmup PR
 
-![Thrives with Open-Source：Docker、defaults、PR #26943](slides/17_thrives_opensource.jpg)
+![Thrives with Open-Source：Docker、defaults、PR #26943](slides/17_thrives_opensource.webp)
 
 屏幕：
 
@@ -330,7 +330,7 @@ Kimbo：benchmark serving 脚本大量基于 **vLLM** 自带脚本，致谢上�
 
 ## 10. InferenceMAX 架构：GitHub Actions 全量扫描
 
-![架构图：Full Sweep Scheduler → Matrix → Benchmark Template](slides/18_architecture_excalidraw.jpg)
+![架构图：Full Sweep Scheduler → Matrix → Benchmark Template](slides/18_architecture_excalidraw.webp)
 
 屏幕要点：
 
@@ -345,7 +345,7 @@ Kimbo：benchmark serving 脚本大量基于 **vLLM** 自带脚本，致谢上�
 
 （讲解中途 Cam 短暂离席，Kimbo 代讲完本页。）
 
-![真实 GHA 运行页截图](slides/19_gha_workflow_screenshot.jpg)
+![真实 GHA 运行页截图](slides/19_gha_workflow_screenshot.webp)
 
 屏幕可见：
 
@@ -364,14 +364,14 @@ Cam：当前 **GB200** 仍有点「二等公民」；路线图要把 **multi-nod
 
 ### 11.1 H100 · 1K/1K
 
-![H100 1k1k：Throughput vs Interactivity](slides/20_gptoss_1k1k_h100_throughput.jpg)
+![H100 1k1k：Throughput vs Interactivity](slides/20_gptoss_1k1k_h100_throughput.webp)
 
 - 内标题：**Token Throughput per GPU vs. Interactivity**；
 - **Y**：tok/s/gpu，刻度至约 **4.5k**（可见标注约 **4k / 3.8k / 3k / 2.8k / 2k / 1.8k / 1k / 500**）；
 - **X**：Interactivity tok/s/user，约 **40–240**；
 - 红线整体高于蓝线——**0.11.0 全曲线抬升**。
 
-![H100 1k1k：Cost per Million Tokens vs Interactivity](slides/21_gptoss_1k1k_h100_cost.jpg)
+![H100 1k1k：Cost per Million Tokens vs Interactivity](slides/21_gptoss_1k1k_h100_cost.webp)
 
 - 内标题：**Cost per Million Tokens (Owning - Hyperscaler) vs. Interactivity**；
 - 屏幕印 **TCO $/GPU/hr: H100: 1.3**；  
@@ -379,38 +379,38 @@ Cam：当前 **GB200** 仍有点「二等公民」；路线图要把 **multi-nod
 - **Y**：$/百万 token（刻度约 **0–2**）；**X**：约 **40–240** tok/s/user；
 - 同交互性下红线更低 → **升级软件也让推理更便宜**（口播原话方向）。
 
-![H100 1k1k：Throughput vs End-to-end Latency](slides/22_gptoss_1k1k_h100_latency.jpg)
+![H100 1k1k：Throughput vs End-to-end Latency](slides/22_gptoss_1k1k_h100_latency.webp)
 
 - **Y**：tok/s/gpu 至约 **4.5k**；**X**：End-to-end Latency **(s)**，约 **3–17**；
 - 红线在相同延迟下吞吐更高 / 曲线更优。
 
 ### 11.2 H100 · 8K/1K
 
-![H100 8k1k：Throughput vs Interactivity](slides/23_gptoss_8k1k_h100_throughput.jpg)
+![H100 8k1k：Throughput vs Interactivity](slides/23_gptoss_8k1k_h100_throughput.webp)
 
 - 配置条：**8K / 1K**；Y 至约 **11k**；X 约 **20–220**；红线仍全面更好。
 
-![H100 8k1k：Throughput per All-in Utility MW](slides/24_gptoss_8k1k_h100_power.jpg)
+![H100 8k1k：Throughput per All-in Utility MW](slides/24_gptoss_8k1k_h100_power.webp)
 
 - 内标题：**Token Throughput per All-in Utility MW vs. Interactivity**；
 - 屏幕印 **All-in Power/GPU: H100: 1.73 kW**；Source: **SemiAnalysis Datacenter Industry Model**；
 - Y 为 tok / MW 量级（OCR 可见 **M** 级刻度如约 **0.5M–6.5M**）；红线更高 → **更省电**。
 
-![H100 8k1k：Throughput vs E2E Latency](slides/25_gptoss_8k1k_h100_latency.jpg)
+![H100 8k1k：Throughput vs E2E Latency](slides/25_gptoss_8k1k_h100_latency.webp)
 
 - X 延迟轴约到 **30 s**；Y 至约 **11k**；版本升级同样清晰。
 
 ### 11.3 H200
 
-![H200 1k1k：Throughput vs Interactivity](slides/26_gptoss_1k1k_h200_throughput.jpg)
+![H200 1k1k：Throughput vs Interactivity](slides/26_gptoss_1k1k_h200_throughput.webp)
 
 Cam：H200 上提升「没 H100 那么夸张」，但在**低交互性**区仍有可见改进。
 
-![H200 8k1k：Throughput vs Interactivity](slides/27_gptoss_8k1k_h200_throughput.jpg)
+![H200 8k1k：Throughput vs Interactivity](slides/27_gptoss_8k1k_h200_throughput.webp)
 
 - Y 至约 **18k**；8K 输入下改进更明显。
 
-![H200 8k1k：Throughput vs E2E Latency](slides/28_gptoss_8k1k_h200_more.jpg)
+![H200 8k1k：Throughput vs E2E Latency](slides/28_gptoss_8k1k_h200_more.webp)
 
 - Y 轴刻度印着 **0、2k、4k、6k、8k、10k、12k、14k、16k、18k**；X 轴 **End-to-end Latency (s)** 刻度印到 **45**。
 - 红线（**2025-11-09 / vLLM 0.11.0**）最高点在 **16k** 横线下方一点，落在 14k–16k 区间的上半部；该点旁印着小数字 **1**。
@@ -423,7 +423,7 @@ Cam：H200 上提升「没 H100 那么夸张」，但在**低交互性**区仍�
 
 ## 12. 前端路线图与贡献号召
 
-![New and Improved Site Upcoming](slides/29_site_upcoming.jpg)
+![New and Improved Site Upcoming](slides/29_site_upcoming.webp)
 
 即将支持：
 
@@ -433,16 +433,16 @@ Cam：H200 上提升「没 H100 那么夸张」，但在**低交互性**区仍�
 - 更多；欢迎开 issue 提前端需求；
 - 口播：前端也计划开源。
 
-![Please Contribute：仓库与 Star](slides/30_please_contribute.jpg)
+![Please Contribute：仓库与 Star](slides/30_please_contribute.webp)
 
 - InferenceMAX **完全开源**；大量 issue 求外部贡献；请 **star**。  
 - 屏幕梗图：**“Will work for GITHUB STARS”** + Star 按钮。
 
-![InferenceMAX ❤ vLLM](slides/31_inferencemax_loves_vllm.jpg)
+![InferenceMAX ❤ vLLM](slides/31_inferencemax_loves_vllm.webp)
 
 情感页：强调与 vLLM 的共生——基准用开源引擎，改进再回流。
 
-![Get involved with the vLLM Community](slides/32_get_involved.jpg)
+![Get involved with the vLLM Community](slides/32_get_involved.webp)
 
 贡献 PR / 评 RFC、反馈 Office Hours、加 Developer Slack、加入 Red Hat vLLM 招聘。
 
@@ -452,15 +452,15 @@ Cam：H200 上提升「没 H100 那么夸张」，但在**低交互性**区仍�
 
 源视频仅 **360p**，下列帧为 **640×360 → 1920×1080** 整帧放大，右侧保留 **Cam** 摄像头。
 
-![Demo：仪表盘与指标切换](slides/33_demo_dashboard_metrics.jpg)
+![Demo：仪表盘与指标切换](slides/33_demo_dashboard_metrics.webp)
 
-![Demo：Y 轴可选 Power / TCO 等](slides/34_demo_yaxis_power_mw.jpg)
+![Demo：Y 轴可选 Power / TCO 等](slides/34_demo_yaxis_power_mw.webp)
 
-![Demo：GPU Reliability Over the Last 10 Days](slides/35_demo_custom_price.jpg)
+![Demo：GPU Reliability Over the Last 10 Days](slides/35_demo_custom_price.webp)
 
-![Demo：近 10 日 GPU Reliability / Success Rate](slides/36_demo_reliability.jpg)
+![Demo：近 10 日 GPU Reliability / Success Rate](slides/36_demo_reliability.webp)
 
-![Demo：Custom GPU Costs 面板](slides/37_demo_dashboard_more.jpg)
+![Demo：Custom GPU Costs 面板](slides/37_demo_dashboard_more.webp)
 
 Cam 现场操作要点（以口播为准；预览页功能与生产站不完全一致）：
 
@@ -488,9 +488,9 @@ Cam：幻灯片里的跨日期对比是**新前端预览**；当时生产站还�
 
 ## 14. Q&A 全记录
 
-![Q&A 进行时的全幅画面：共享屏幕停在 Please Contribute 页](slides/38_qa_speakers.jpg)
+![Q&A 进行时的全幅画面：共享屏幕停在 Please Contribute 页](slides/38_qa_speakers.webp)
 
-![Q&A 讨论画面：共享屏幕仍是 Please Contribute 页，右侧摄像头换人](slides/39_qa_discussion.jpg)
+![Q&A 讨论画面：共享屏幕仍是 Please Contribute 页，右侧摄像头换人](slides/39_qa_discussion.webp)
 
 这两张是问答进行时的全幅 Meet 画面。共享屏幕是 **Please Contribute!** 页（卡通牌子写 **Will work for GITHUB STARS**），不是结尾 Thank you 页。
 

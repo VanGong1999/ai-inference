@@ -59,7 +59,7 @@
 
 ## 1. 开场：本集要讲什么
 
-![开场：讲者 Charles 在终端监控画面前介绍 Lab 05](slides/01_intro_speaker.png)
+![开场：讲者 Charles 在终端监控画面前介绍 Lab 05](slides/01_intro_speaker.webp)
 
 **00:00** 讲者开场：**大家好，我是 Charles，这里是 Full Stack Deep Learning。今天我们来讲第五个实验（lab），内容是测试机器学习系统和排查深度学习模型的问题。**
 
@@ -73,7 +73,7 @@
 2. 再讲一点**专门针对机器学习训练系统的测试**；
 3. 然后花一些时间看 **PyTorch 中神经网络的一个训练步（training step）** 是什么样：对它做 **tracing**，观察实际执行过程，并借此理解**怎样优化模型性能**，从而排查**运行太慢**的模型。
 
-![notebook 顶部：Lab 05: Troubleshooting & Testing，What You Will Learn，Setup 与安装单元](slides/02_notebook_title_setup.png)
+![notebook 顶部：Lab 05: Troubleshooting & Testing，What You Will Learn，Setup 与安装单元](slides/02_notebook_title_setup.webp)
 
 画面切到 Colab 中的 **lab05_troubleshooting.ipynb**。标题 **Lab 05: Troubleshooting & Testing**，**What You Will Learn** 列出三点：
 
@@ -113,7 +113,7 @@
 
 **00:51** 讲者说：lint 和代码清理固然重要，但我们希望**尽可能把它自动化**。为此，我们用一个叫 **pre-commit** 的工具，把所有 lint 和风格检查工具**打包进一条命令**。
 
-![pre-commit run --all-files 的输出：各项检查全部 Passed](slides/03_precommit_output.png)
+![pre-commit run --all-files 的输出：各项检查全部 Passed](slides/03_precommit_output.webp)
 
 notebook 的 **Automatically linting with pre-commit** 小节写道：我们希望代码在不同开发者之间、在不同时间都保持**干净和统一**；应用整洁性检查和风格规则应当**尽可能轻松、尽可能自动**。为此推荐把 lint 工具打包在一起，并用 **pre-commit** 在**所有提交**上强制执行。除了在每次提交时运行，**pre-commit 还把模型开发环境和 lint 工具所需的环境分开**，避免冲突，并简化维护和新成员上手。
 
@@ -167,7 +167,7 @@ notebook 在输出下面写着：**The output lists all the checks that are run 
 
 讲者解释 pre-commit 的一个很有用的特点：**它会把各个工具的依赖安装到彼此独立的环境里**，所以不用担心模型的开发环境必须和 lint 工具的要求兼容——这两者有时甚至是**互斥**的。**第一次运行时要等几分钟**，把这些东西都装好，之后就很方便了。画面上这次运行只用了 **2s**（页脚 **2s completed at 9:54 AM**）。讲者说：**这些 pre-commit 检查是每次 git commit 都会运行的东西，在某些工作流里会非常频繁，所以一定要让它们足够快。** 输出列表就是所有运行的检查以及它们通过还是失败；**全都是绿色，说明全部通过**。其中一些是基本卫生检查，比如**不要在合并进行到一半时提交**；另一些是 Python 专用的检查。
 
-![.pre-commit-config.yaml：pre-commit-hooks v4.1.0、black 22.3.0、flake8 3.9.2、shellcheck-py v0.8.0.4](slides/04_precommit_config.png)
+![.pre-commit-config.yaml：pre-commit-hooks v4.1.0、black 22.3.0、flake8 3.9.2、shellcheck-py v0.8.0.4](slides/04_precommit_config.webp)
 
 notebook 接着说：**这些 lint 动作是通过一个 YAML 文件配置的**（和很多这类工具一样）。讲者说，配置文件和 **GitHub Actions** 这类自动化工具、以及超参数扫描工具 **W&B Sweeps** 一样，常用 YAML。
 
@@ -238,7 +238,7 @@ notebook 对这种拆分的解释是：flake8 的配置和 pre-commit 的配置*
 
 ## 3. 配置 flake8：保留逃生阀
 
-![.flake8 配置：select、max-complexity、max-line-length、extend-ignore 与 per-file-ignores](slides/05_flake8_config.png)
+![.flake8 配置：select、max-complexity、max-line-length、extend-ignore 与 per-file-ignores](slides/05_flake8_config.webp)
 
 画面上的命令：
 
@@ -356,7 +356,7 @@ echo "Linting passed"
 exit 0
 ```
 
-![lint 脚本 tasks/lint.sh 完整内容](slides/06_lint_script.png)
+![lint 脚本 tasks/lint.sh 完整内容](slides/06_lint_script.webp)
 
 Charles 指出这类简短的 shell 脚本在中等规模项目中非常常见，用来增加自动化、减少操作摩擦。但**脚本本身也是代码，同样容易出 bug，也同样有风格一致性问题**。而且 shell 脚本比想象中更容易埋坑：
 - 一方面因为 shell 是很老的工具，自从它们诞生以来，工程界在“如何设计不易出错的工具”上已经学到了很多新经验；
@@ -387,7 +387,7 @@ Charles 特别强调的实用建议：
 
 除了用 `shellcheck` 做静态检查，另一条减少 shell 脚本 bug 的建议是：修改 bash 的默认设置，打开 **@redsymbol** 提出的 **“unofficial bash strict mode”（非官方 bash 严格模式）**，让脚本在出错时**更大声地失败（louder failures）**。
 
-![shellcheck 检查通过与 unofficial bash strict mode 设置](slides/07_shellcheck_strict_mode.png)
+![shellcheck 检查通过与 unofficial bash strict mode 设置](slides/07_shellcheck_strict_mode.webp)
 
 notebook 通过 `!head -n 3 tasks/lint.sh` 展示脚本开头的三行：
 
@@ -421,7 +421,7 @@ set +e
 
 更好的做法是把它们收拢到**专门的测试函数或测试类**里，并接入自动化测试工具。Python 的标准测试工具是 **[pytest](https://docs.pytest.org/en/7.1.x/)**。给 `pytest` 传入一个文件名，它会自动查找所有**以 `Test` 开头的类**和**以 `test_` 开头的函数**并执行。
 
-![pytest 入门与 metrics.py 测试命令](slides/08_pytest_metrics.png)
+![pytest 入门与 metrics.py 测试命令](slides/08_pytest_metrics.webp)
 
 notebook 先用 `??` 查看与实现放在同一个模块里的 `test_character_error_rate`：
 
@@ -439,7 +439,7 @@ test_character_error_rate??
 
 ### 测试输出与 codecov 覆盖率报告
 
-![pytest 与 coverage 覆盖率报告完整输出](slides/09_coverage_report.png)
+![pytest 与 coverage 覆盖率报告完整输出](slides/09_coverage_report.webp)
 
 屏幕上的完整输出要点：
 - 环境与配置：`platform linux -- Python 3.7.13, pytest-7.1.1, pluggy-1.0.0`；`rootdir: /content/fsdl-text-recognizer-2022-labs, configfile: pyproject.toml`；`plugins: cov-3.0.0, anyio-3.6.1, typeguard-2.13.3`。
@@ -467,7 +467,7 @@ test_character_error_rate??
 
 默认情况下，`pytest` 不需要你手动传文件名，它会自动搜索所有命名为 **`test_*.py`** 或 **`*_test.py`** 的文件。**最佳实践是在模块级或项目级把测试集中放到 `tests` 文件夹下，并用清晰的命名一眼表明测的是什么**。
 
-![tests 文件夹与 callback 工具函数 check_and_warn 的测试设计](slides/10_tests_folder_callbacks.png)
+![tests 文件夹与 callback 工具函数 check_and_warn 的测试设计](slides/10_tests_folder_callbacks.webp)
 
 notebook 演示了 `text_recognizer/tests` 目录：
 
@@ -519,7 +519,7 @@ notebook 引用了一项跨越 40 年错误分析的经典结论：**错误处�
 
 Python 标准库内置了 **[doctest](https://docs.python.org/3/library/doctest.html)** 模块，并且能直接集成进 `pytest`。许多人在 NumPy 等库的文档里见过像 Python 交互解释器（`>>>`）一样的代码示例，却没意识到它们其实是**可执行、被持续测试的代码**。
 
-![doctest 示例：first_appearance 函数源码与 docstring 中的 Examples](slides/11_doctest_first_appearance.png)
+![doctest 示例：first_appearance 函数源码与 docstring 中的 Examples](slides/11_doctest_first_appearance.webp)
 
 屏幕右侧 Help 面板展示了 `text_recognizer.lit_models.util.first_appearance` 的完整签名、docstring 和实现（用于快速查找 stop token 从而得到每条序列的长度）：
 
@@ -595,7 +595,7 @@ def first_appearance(x: torch.Tensor, element: Union[int, float], dim: int = 1) 
 1. **机械能跑通的测试（`test_run_experiment.sh`）**：先用基于 `torchvision` 封装的 **`FakeImageData`** 假数据验证训练脚本本身没有致命 bug；再用**真实数据 + 缩小版模型 + PyTorch Lightning 的 `--fast_dev_run`**（把 train/val/test batch 数都设为 1）在**无 GPU 的 CPU 环境**下几分钟跑完，降低 CI 成本。
 2. **学习能力的冒烟测试——记忆测试（memorization test / overfit a single batch）**：上面那些测试只能证明“代码能跑通不报错”，不能证明“模型真的能学到东西”。**训练中最重要的一类测试就是记忆测试：检查模型能不能记住一小批数据（在单个 batch 上过拟合）**。
 
-![记忆测试脚本 training/tests/test_memorize_iam.sh 与 notebook 调用单元](slides/12_memorization_script.png)
+![记忆测试脚本 training/tests/test_memorize_iam.sh 与 notebook 调用单元](slides/12_memorization_script.webp)
 
 屏幕上 `!cat training/tests/test_memorize_iam.sh` 的完整脚本：
 
@@ -664,7 +664,7 @@ if running_memorization:
 - **训练越快，你对任务、模型架构和解法的迭代学习就越快**；
 - **代码越高效，你能驾驭的规模就越大**——在深度神经网络的世界里，“直接靠扩展规模碾过去”已经被证明是非常成功的策略。
 
-![用 PyTorch Profiler 排查模型速度：三种层级与 --profile 参数](slides/13_profiler_intro.png)
+![用 PyTorch Profiler 排查模型速度：三种层级与 --profile 参数](slides/13_profiler_intro.webp)
 
 ### 排查神经网络速度的三个能力层级（notebook 原文）
 
@@ -685,7 +685,7 @@ if running_memorization:
 #                         computation, exported as a Chrome-style trace.
 ```
 
-![运行带 --profile 的单 epoch 训练并上传 trace 到 W&B Artifact](slides/14_profiling_cell.png)
+![运行带 --profile 的单 epoch 训练并上传 trace 到 W&B Artifact](slides/14_profiling_cell.webp)
 
 notebook 中运行 profiling 并把生成的 `.pt.trace.json` 保存为 W&B Artifact 的完整代码：
 
@@ -733,7 +733,7 @@ wandb.finish()
 
 不装任何额外可视化工具，Lightning 就会在终端直接打印 `FIT Profiler Report`（`Profile stats for: records`）：
 
-![PyTorch Lightning 终端输出的 FIT Profiler Report 表格](slides/15_profiler_table.png)
+![PyTorch Lightning 终端输出的 FIT Profiler Report 表格](slides/15_profiler_table.webp)
 
 屏幕表格中的关键数据：
 - **总耗时**：`Self CPU time total: 2.599s`；`Self CUDA time total: 1.059s`。
@@ -759,7 +759,7 @@ wandb.finish()
 
 训练脚本已把 profiling 数据同步保存到 **Weights & Biases（W&B）**，而 W&B 原生集成了 **TensorBoard**，直接在 run URL 后拼 `/tensorboard` 就能打开。
 
-![在 W&B 中打开 TensorBoard 的链接与 GPU Summary 指标说明](slides/16_tensorboard_links.png)
+![在 W&B 中打开 TensorBoard 的链接与 GPU Summary 指标说明](slides/16_tensorboard_links.webp)
 
 notebook 提供了当前运行链接和示例运行链接：
 
@@ -776,7 +776,7 @@ print(example_tensorboard_url)
 
 打开 TensorBoard 的 **PYTORCH_PROFILER** 标签页，左侧 **Views** 下拉框可切换多种视图，这里先看 **Overview**：
 
-![TensorBoard PyTorch Profiler Overview 面板（示例运行 67j1qxws）](slides/17_tensorboard_overview.png)
+![TensorBoard PyTorch Profiler Overview 面板（示例运行 67j1qxws）](slides/17_tensorboard_overview.webp)
 
 示例运行（`67j1qxws` / `denim-spaceship-16`）屏幕上的全部数据：
 - **Configuration**：`Number of Worker(s): 1`，`Device Type: GPU`。
@@ -806,7 +806,7 @@ print(example_tensorboard_url)
 
 ### 别漏掉底部的 Performance Recommendation
 
-![往下滚动后才能看到的 Performance Recommendation 区域](slides/18_performance_recommendation.png)
+![往下滚动后才能看到的 Performance Recommendation 区域](slides/18_performance_recommendation.webp)
 
 Charles 提醒：**很多屏幕上不往下滚根本看不到页面最底部的 Performance Recommendation（性能优化建议）**。
 - 如果代码有明显低垂果实（例如没开多进程数据加载、GPU 利用率很低），这里会直接给出具体修复建议。
@@ -819,15 +819,15 @@ Charles 提醒：**很多屏幕上不往下滚根本看不到页面最底部的 
 
 所有计算本质上都是**随时间展开的过程**。汇总表只能告诉你总量，想真正看懂 `training_step` 里 CPU 和 GPU 在每一微秒各自在干什么，就需要 **Chrome Trace Viewer**（最初为 Chromium 浏览器开发，因此在 Chrome/Edge/Opera 等 Chromium 系浏览器下体验最好；有时会与广告拦截插件冲突）。
 
-![notebook 中嵌入的 W&B Trace Viewer](slides/19_trace_embedded.png)
+![notebook 中嵌入的 W&B Trace Viewer](slides/19_trace_embedded.webp)
 
 notebook 既可以把 W&B 托管的 `training_step.pt.trace.json` 通过 `IFrame` 嵌进 notebook，也建议直接点击打开全屏的 W&B 界面操作，交互流畅得多。
 
 ### 整体布局：时间轴、CPU 调用栈与 GPU 流
 
-![W&B 全屏界面中的 Chrome Trace Viewer 总览（trace-2t9rkgoi）](slides/20_trace_overview.png)
+![W&B 全屏界面中的 Chrome Trace Viewer 总览（trace-2t9rkgoi）](slides/20_trace_overview.webp)
 
-![视频提示：随时暂停画面细看 trace 细节](slides/21_trace_pause_overlay.png)
+![视频提示：随时暂停画面细看 trace 细节](slides/21_trace_pause_overlay.webp)
 
 打开 `trace-2t9rkgoi` 的 `training_step.pt.trace.json`，界面自左向右是**时间轴**（`0 ms` 到 `1,500 ms`，涵盖 `ProfilerStep#2` 到 `ProfilerStep#5` 连续几个训练步），自上而下分三层：
 1. **上半部分 `thread 70 (python3)`**：**CPU 主线程**。彩色的向下堆叠条状图叫**冰柱图（icicle chart）**，代表**调用栈（call stack）**——**最顶层是最高抽象级别的方法，往下每一层是它内部调用的子方法**。
@@ -836,14 +836,14 @@ notebook 既可以把 W&B 托管的 `training_step.pt.trace.json` 通过 `IFrame
 
 点击调用栈顶层的彩色块，下方详情栏显示：
 
-![点击调用栈顶层查看 Lightning 的 optimizer_step](slides/22_trace_optimizer_step.png)
+![点击调用栈顶层查看 Lightning 的 optimizer_step](slides/22_trace_optimizer_step.webp)
 
 - Title：`[pl][profile][LightningModule]TransformerLitModel.optimizer_step`
 - Category：`user_annotation`；Start：`229.645 ms`；Wall Duration：**`316.744 ms`**；Self Time：`224.734 ms`；External id：`5940`。
 
 再往调用栈深处点，就能看到更底层的操作，比如 Adam 优化器内部调用的乘法、开方、除法：
 
-![点击调用栈底层查看 aten::mul_ 操作](slides/23_trace_aten_mul.png)
+![点击调用栈底层查看 aten::mul_ 操作](slides/23_trace_aten_mul.webp)
 
 - Title：**`aten::mul_`**（`aten` 是 PyTorch 底层的张量数学库，负责对接 `cudnn` 等具体后端）；Category：`cpu_op`；Start：`536.677 ms`；Wall Duration：**`7.870 ms`**；Self Time：`0.017 ms`；External id：`14323`。
 
@@ -853,19 +853,19 @@ notebook 既可以把 W&B 托管的 `training_step.pt.trace.json` 通过 `IFrame
 
 1. 搜 **`resnet`**（匹配 `296` 项）：高亮的块位置比较靠上，因为 `resnet` 是较高层抽象；如果搜 `convolution`，高亮块就会更靠下。这标出了每个训练步**前向传播的起点**。
 
-![搜索 resnet 高亮图像编码阶段（296 个匹配）](slides/24_trace_search_resnet.png)
+![搜索 resnet 高亮图像编码阶段（296 个匹配）](slides/24_trace_search_resnet.webp)
 
 2. 搜 **`transformer`**（匹配 `238` 项）：高亮紧接在 ResNet 之后的**前向传播第二阶段**（把图像特征解码为文本）。
 
-![搜索 transformer 高亮文本解码阶段（238 个匹配）](slides/25_trace_search_transformer.png)
+![搜索 transformer 高亮文本解码阶段（238 个匹配）](slides/25_trace_search_transformer.webp)
 
 3. 使用画面左侧的**浮动工具栏**（从上到下依次为选择、拖拽平移、**缩放 zoom（上下双箭头）**、时间测量；工具栏本身可以拖走避免遮挡），切换到缩放工具放大单个前向传播区间：
 
-![使用浮动工具栏中的缩放工具放大前向传播](slides/26_trace_zoom_tool.png)
+![使用浮动工具栏中的缩放工具放大前向传播](slides/26_trace_zoom_tool.webp)
 
 4. 放大后的**完整前向传播（约 220 ms–330 ms）**：左边是 ResNet 前向，中间经过一段 `aten::type_as` / `cudaStreamSynchronize`，右边是 `TransformerDecoder` 前向，最后以 **`aten::softmax` / `aten::_softmax`**（从 logits 算概率分布）结束前向传播。
 
-![放大后的前向传播：ResNet、同步块、TransformerDecoder 与 softmax](slides/27_trace_forward_zoom.png)
+![放大后的前向传播：ResNet、同步块、TransformerDecoder 与 softmax](slides/27_trace_forward_zoom.webp)
 
 ### 定位反向传播：独立线程、从 Loss 倒推到首层卷积
 
@@ -873,9 +873,9 @@ notebook 既可以把 W&B 托管的 `training_step.pt.trace.json` 通过 `IFrame
 - 第一，它运行在**与前向传播分离的独立线程**里；
 - 第二，直接在搜索框输 **`backward`**（匹配 **`4624`** 项）即可全部高亮。
 
-![向右平移看到独立线程 thread 1137 上的反向传播](slides/28_trace_backward_thread.png)
+![向右平移看到独立线程 thread 1137 上的反向传播](slides/28_trace_backward_thread.webp)
 
-![搜索 backward 并选中反向传播起点的 NllLoss2DBackward0](slides/29_trace_search_backward.png)
+![搜索 backward 并选中反向传播起点的 NllLoss2DBackward0](slides/29_trace_search_backward.webp)
 
 顺着时间轴从左到右看反向传播：
 - **起点**是计算损失的梯度：**`NllLoss2DBackward0`**（Start `333.128 ms`，Wall Duration `0.069 ms`）；
@@ -887,11 +887,11 @@ notebook 既可以把 W&B 托管的 `training_step.pt.trace.json` 通过 `IFrame
 
 在搜索框输 **`data`**（匹配 `269` 项），找到数据加载结束的位置：
 
-![折叠反向线程并搜索 data，同时观察 CPU 主线程与底部 GPU stream 7](slides/30_trace_search_data.png)
+![折叠反向线程并搜索 data，同时观察 CPU 主线程与底部 GPU stream 7](slides/30_trace_search_data.webp)
 
 紧接着就能在 GPU `stream 7` 上看到前向传播的第一个 GPU 操作——**`Memcpy HtoD (Pinned -> Device)`**（从 Host 内存拷贝 batch 到 Device 显存）：
 
-![GPU stream 7 上的第一个操作：Memcpy HtoD (Pinned -> Device)](slides/31_trace_memcpy_htod.png)
+![GPU stream 7 上的第一个操作：Memcpy HtoD (Pinned -> Device)](slides/31_trace_memcpy_htod.webp)
 
 - Start：`228.260 ms`；Wall Duration：**`1.909 ms`**；Category：`Memcpy`；Incoming flow：`async_gpu`；Preceding events：`8 events of various types`；All connected events：`6462 events of various types`。
 
@@ -899,15 +899,15 @@ notebook 既可以把 W&B 托管的 `training_step.pt.trace.json` 通过 `IFrame
 - 当 CPU 的一部分正忙着把 batch 数据从主机内存拷进显存时，**Python 主进程并没有干等，而是已经继续往前走过你定义的计算图，决定数据一到 GPU 就要立刻执行哪些算子**。
 - 拷贝一结束，GPU 立刻启动 **CUDA kernel**（可以理解为用 C 写的、在 GPU 上高速执行的底层算子）。点开紧随拷贝之后的 kernel，名字非常晦涩：`void at::native::elementwise_kernel<128, 2, ... direct_copy_kernel_cuda ...>`，甚至很多名字属于 NVIDIA 专有库、根本没有公开文档（反映具体选用了哪种快速矩阵算法）。
 
-![点击 GPU 上的 CUDA kernel 查看底层名称与 Incoming flow](slides/32_trace_kernel.png)
+![点击 GPU 上的 CUDA kernel 查看底层名称与 Incoming flow](slides/32_trace_kernel.webp)
 
 比起硬啃 kernel 名字，更重要的是**把它关联回你写的 Python / PyTorch 高层代码**。点击详情里的 **`Incoming flow: async_gpu`**，界面会画出一条从 CPU 指向 GPU 的连线（Flow Event ID `62565`，Category `async_cpu_to_gpu`）：
 
-![通过 async_gpu 流向线把 GPU kernel 映射回 CPU 侧的发射点](slides/33_trace_async_flow.png)
+![通过 async_gpu 流向线把 GPU kernel 映射回 CPU 侧的发射点](slides/33_trace_async_flow.webp)
 
 沿着这条连线往上找一个运行时间较长的 kernel（例如 `maxwell_fp16_scudnn_fp16_128x64_relu_medium_nn_v0`），向上追溯到 CPU 调用栈，就能定位到它来自我们的 **`aten::conv2d`**（Start `230.068 ms`，Wall Duration `0.455 ms`）：
 
-![沿调用栈向上定位到 CPU 侧的 aten::conv2d](slides/34_trace_conv2d.png)
+![沿调用栈向上定位到 CPU 侧的 aten::conv2d](slides/34_trace_conv2d.webp)
 
 **观察连线方向和 GPU 条带颜色的黄金判据**：
 - 理想情况下，**CPU 应该远远“跑在 GPU 前面”**（连线斜向右下方）：CPU 早在 GPU 实际执行之前，就已经挑好 kernel 并排进队列。因为 **GPU 永远不可能跑得比 CPU 下发任务更快**——CPU 坐在驾驶座上发号施令，但真正干重活、最贵的是 GPU，**绝不能让昂贵高速的加速器停下来等慢吞吞的主机**。
@@ -919,7 +919,7 @@ notebook 既可以把 W&B 托管的 `training_step.pt.trace.json` 通过 `IFrame
 
 搜索 `Adam.step`（画面在 `198 ms–202 ms` 附近）：
 
-![Adam.step 期间 GPU stream 7 上出现大量细碎彩色条与宽大灰色空隙](slides/35_trace_adam_gaps.png)
+![Adam.step 期间 GPU stream 7 上出现大量细碎彩色条与宽大灰色空隙](slides/35_trace_adam_gaps.webp)
 
 - 在 `Adam.step` 期间，CPU 用 **Python 循环逐个遍历参数张量**、逐一发射乘/除/开方 kernel。
 - GPU 算几千个数的乘法只要极短时间，**Python 连清理上一次函数调用的收尾工作都还没做完，GPU 就已经算完闲着了**——底部 `stream 7` 上肉眼可见**极细的彩色竖条夹杂着大片灰色空白**。
@@ -929,7 +929,7 @@ notebook 既可以把 W&B 托管的 `training_step.pt.trace.json` 通过 `IFrame
 
 除了肉眼找灰色空隙，还可以直接搜 **`sync`** 查找 CPU 与 GPU 之间的**同步点（synchronization）**。当 CPU 发现“我必须拿到 GPU 算出来的具体结果，才能决定下一步干什么”时，它不得不停下来等 GPU 算完并把信息传回主机，期间 GPU 就会空转。
 
-![ResNet 与 TransformerDecoder 交接处的 aten::type_as 与 cudaStreamSynchronize 同步块](slides/36_trace_optimizer_backward.png)
+![ResNet 与 TransformerDecoder 交接处的 aten::type_as 与 cudaStreamSynchronize 同步块](slides/36_trace_optimizer_backward.webp)
 
 如图（`245 ms–275 ms` 之间，`model.resnet` 与 `model.transformer_decoder` 交接处）可以看到一整块宽大的 `aten::type_as` → `aten::to` → `aten::_to_copy` → `aten::copy_` → **`cudaStreamSynchronize`**。原因是代码在交接处向系统请求了 CPU 侧仅靠元数据拿不到的更详细信息，迫使 CPU 等 GPU 算完。
 
@@ -940,7 +940,7 @@ notebook 既可以把 W&B 托管的 `training_step.pt.trace.json` 通过 `IFrame
 
 ## 13. 性能瓶颈排查的结论
 
-![性能排查结论：四大低 GPU 利用率根因与进阶指标说明](slides/37_takeaways.png)
+![性能排查结论：四大低 GPU 利用率根因与进阶指标说明](slides/37_takeaways.webp)
 
 ### Host（CPU）与 Device（GPU）的心智模型
 
@@ -983,7 +983,7 @@ Charles 分享的真实体验：**花一点时间按这套流程做一次快速�
 
 ## 14. Exercises
 
-![Lab 05 的两道课后练习](slides/38_exercises.png)
+![Lab 05 的两道课后练习](slides/38_exercises.webp)
 
 本集留了两道练习，Charles 建议**最值得花时间的是第一道——亲自泡在 trace 里看一遍**：
 

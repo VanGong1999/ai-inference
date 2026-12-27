@@ -79,7 +79,7 @@
 
 ## 1. 开场：第 55 场与议程
 
-![Office Hours 55 标题页与嘉宾](slides/01_title.jpg)
+![Office Hours 55 标题页与嘉宾](slides/01_title.webp)
 
 **Saša（Sasha）** 开场：这是他与 Michael 的 **第 55** 场 Office Hours；大约一年半到两年节奏。他自己缺席过两三次，Michael 大约只缺 **一次**。双周（有时因话题多改成每周）在 Google Meet 直播，录像上 YouTube。
 
@@ -89,7 +89,7 @@
 - 闪电话题：**TickyTalky**（Austin × NVIDIA × Texas AI 社区 hackathon 获奖）；
 - 专题深潜：**Mooncake + vLLM / llm-d**——Ke Yang、Christian Angelo（Approaching.AI）与 Greg Pereira（Red Hat AI）。Ke / Angelo 当地时间约 **凌晨 2 点**上线，主持特别致谢。
 
-![近两周更新与后续 Office Hours](slides/03_whats_new_agenda.jpg)
+![近两周更新与后续 Office Hours](slides/03_whats_new_agenda.webp)
 
 议程页（屏幕）：
 
@@ -114,7 +114,7 @@
 
 ## 2. vLLM 生态速览
 
-![vLLM 生态指标与上手命令](slides/04_vllm_ecosystem.jpg)
+![vLLM 生态指标与上手命令](slides/04_vllm_ecosystem.webp)
 
 Michael：先对齐「vLLM 是什么」——高吞吐、内存高效的开源 LLM 推理引擎；**Apache 2.0**，托管在 **PyTorch Foundation**（Linux Foundation 下）。
 
@@ -148,7 +148,7 @@ vllm serve deepseek-ai/DeepSeek-V3.2 -tp 8
 
 ### 3.1 Kimi K3 Day-0
 
-![Kimi K3 博文页](slides/05_kimi_k3_blog.jpg)
+![Kimi K3 博文页](slides/05_kimi_k3_blog.webp)
 
 博客：`vllm.ai/blog/k3`。
 
@@ -157,16 +157,16 @@ vllm serve deepseek-ai/DeepSeek-V3.2 -tp 8
 - 已有「预告博客」后，现有完整 **K3** 博文，含 PD 分离流程 GIF、**Kimi** 的 delta/nano attention 与完整 **MLA** 层如何混用、如何与 **prefix caching** 共存等——架构复杂，值得当「通用材料」读，不只是 vLLM 用户。
 - 该模型支持对应 GitHub 计数上的 **#50000**（口播：按 GitHub 对 PR/issue 的计数方式；屏幕页写 **Happy 50K!**，并并列庆祝 **3K contributors**）。
 
-![Happy 50K 与 3K 贡献者](slides/06_happy_50k_3k_contributors.jpg)
+![Happy 50K 与 3K 贡献者](slides/06_happy_50k_3k_contributors.webp)
 
 - 口播峰值：约 **500 tok/s** @ batch size 1，配置口播为 **4×4 GB300**（即 **16** 张 GB300）+ **DSpark**（ASR：DeepSpark）speculator——单用户交互性极高；**以博文与屏幕为准**。
 - 致谢协作方口播列举：NVIDIA、AMD、Modal、DigitalOcean、Base10 等。
 
-![Kimi K3 launch 协作者致谢](slides/07_kimi_collaborators.jpg)
+![Kimi K3 launch 协作者致谢](slides/07_kimi_collaborators.webp)
 
 ### 3.2 AFD Plugin
 
-![vLLM AFD Plugin](slides/08_afd_plugin.jpg)
+![vLLM AFD Plugin](slides/08_afd_plugin.webp)
 
 博客：`vllm.ai/blog/vllm-afd-plugin`。
 
@@ -177,17 +177,17 @@ vllm serve deepseek-ai/DeepSeek-V3.2 -tp 8
 
 ### 3.3 Inkling Small 与 MiniMax H3
 
-![Inkling Small on vLLM](slides/09_inkling_small.jpg)
+![Inkling Small on vLLM](slides/09_inkling_small.webp)
 
 - Thinking Machines 开源第二档 **Inkling Small**（口播：约基座 Inkling 的 **1/4** 大小，架构相近）；recipes：`recipes.vllm.ai/thinkingmachines/Inkling-Small`。
 
-![MiniMax H3 Day-0 on vLLM-Omni](slides/10_minimax_h3_omni.jpg)
+![MiniMax H3 Day-0 on vLLM-Omni](slides/10_minimax_h3_omni.webp)
 
 - **MiniMax H3**：多模态输入（文本/图/视频/音频），输出带原生音频的视频；走 **vLLM Omni** 与 OpenAI 风格 **v1 videos** endpoint；recipes：`recipes.vllm.ai/MiniMaxAI/MiniMax-H3`。幻灯片上的示例视频即用 Omni 生成。
 
 ### 3.4 vLLM Conference
 
-![Join Us at the vLLM Conference](slides/11_vllm_conference.jpg)
+![Join Us at the vLLM Conference](slides/11_vllm_conference.webp)
 
 - **2026-08-24–26**，San Francisco；链接屏幕：`vllm.ai/events/vllm-conference/2026`。
 - 嵌在 **Ray Summit** 同期；口播：Greg、Michael 及 Inferact、NVIDIA、AMD、Google、PyTorch、Hugging Face、Together、Prime Intellect 等都会到场。即使不进会场，Bay Area 也可约咖啡。
@@ -196,7 +196,7 @@ vllm serve deepseek-ai/DeepSeek-V3.2 -tp 8
 
 ## 4. vLLM v0.26 发布要点
 
-![v0.26 Highlights 两栏](slides/12_v026_highlights.jpg)
+![v0.26 Highlights 两栏](slides/12_v026_highlights.webp)
 
 幻灯片头条（**以屏幕为准**）：
 
@@ -230,7 +230,7 @@ vllm serve deepseek-ai/DeepSeek-V3.2 -tp 8
 
 ## 5. 闪电话题：TickyTalky（Austin Hackathon）
 
-![TickyTalky 闪电话题嘉宾页](slides/02_lightning_tickytalky_speakers.jpg)
+![TickyTalky 闪电话题嘉宾页](slides/02_lightning_tickytalky_speakers.webp)
 
 **Timothy Vang**（AI Security / USAF）与 **David Bramante**（CodexDeus）介绍：Austin 与 NVIDIA 合办的 **3 天** vLLM hackathon 获奖项目。第三人未能连线。周五讨论创意到约 **凌晨 1 点**，真正实现主要挤在周六；团队从约 **5** 人掉到 **3** 人，开发时间口播称丢了超过一半。
 
@@ -241,11 +241,11 @@ vllm serve deepseek-ai/DeepSeek-V3.2 -tp 8
 - 再找「同档」微网红（nano→micro，避免直接对标百万粉）的内容作对照；
 - 输出未来 **7 天** 的标题、hook、脚本、带 hashtag 的描述文案。
 
-![TickyTalky 网页 Demo：Analysis Complete](slides/58_tickytalky_demo_dashboard.jpg)
+![TickyTalky 网页 Demo：Analysis Complete](slides/58_tickytalky_demo_dashboard.webp)
 
-![TickyTalky Demo：分析与账号内容](slides/59_tickytalky_demo_analysis.jpg)
+![TickyTalky Demo：分析与账号内容](slides/59_tickytalky_demo_analysis.webp)
 
-![TickyTalky Demo：7 日计划相关画面](slides/60_tickytalky_demo_plan.jpg)
+![TickyTalky Demo：7 日计划相关画面](slides/60_tickytalky_demo_plan.webp)
 
 现场 demo（画面）：账号 **Technically David** / `@technically.david`；横幅 **ANALYSIS COMPLETE: 9 hits / 11 misses**，下一批 7-day gameplan 已就绪；followers 约 **3.3K** 等。右侧为 David 摄像头。
 
@@ -257,7 +257,7 @@ Saša 祝贺并玩笑邀请 David 也「影响」vLLM 受众；随后进入 Moon
 
 ## 6. 专题交接：Mooncake 嘉宾与总览
 
-![Mooncake 专题嘉宾页](slides/14_mooncake_special_topic_speakers.jpg)
+![Mooncake 专题嘉宾页](slides/14_mooncake_special_topic_speakers.webp)
 
 屏幕嘉宾：
 
@@ -271,7 +271,7 @@ Saša 祝贺并玩笑邀请 David 也「影响」vLLM 受众；随后进入 Moon
 
 ## 7. 从单体到异构分离：Mooncake 定位
 
-![Serving 从单体演进到分离；Mooncake 成为通信与存储底座](slides/15_serving_evolves_mooncake.jpg)
+![Serving 从单体演进到分离；Mooncake 成为通信与存储底座](slides/15_serving_evolves_mooncake.webp)
 
 Ke：模型变大、上下文变长、流量暴涨后，服务形态从 **单体单机** 走向 **异构、分离式** 架构。Mooncake 同步演进为面向大规模 LLM serving 的 **通信 + 存储** 基础设施。
 
@@ -287,7 +287,7 @@ Ke：模型变大、上下文变长、流量暴涨后，服务形态从 **单体
 
 ## 8. 工业落地、论文与社区
 
-![Mooncake：Born in Industry](slides/16_mooncake_born_industry.jpg)
+![Mooncake：Born in Industry](slides/16_mooncake_born_industry.webp)
 
 屏幕要点：
 
@@ -296,11 +296,11 @@ Ke：模型变大、上下文变长、流量暴涨后，服务形态从 **单体
 - 时空折中：吞吐提升 **超过 75%**；
 - Approaching.AI 生产：旗舰 **万亿参数级**开源权重模型，日推理 **超过 1 trillion tokens**。
 
-![FAST 25 Best Paper 与开源](slides/17_fast25_best_paper.jpg)
+![FAST 25 Best Paper 与开源](slides/17_fast25_best_paper.webp)
 
 - 研究方口播：**Moonshot（Kimi）+ 清华 KVCache.AI** 等；发表于 **FAST ’25** 并获 **Best Paper**；GitHub 开源，口播 **6000+** stars。
 
-![290 contributors](slides/18_community_290_contributors.jpg)
+![290 contributors](slides/18_community_290_contributors.webp)
 
 - 活跃社区：屏幕 **290 contributors**；欢迎使用与贡献。
 
@@ -308,7 +308,7 @@ Ke：模型变大、上下文变长、流量暴涨后，服务形态从 **单体
 
 ## 9. 与 vLLM / llm-d 的长期协作与集成面
 
-![协作时间线](slides/19_collaboration_timeline.jpg)
+![协作时间线](slides/19_collaboration_timeline.webp)
 
 里程碑口播（专名以屏幕为准）：
 
@@ -316,7 +316,7 @@ Ke：模型变大、上下文变长、流量暴涨后，服务形态从 **单体
 - **llm-d** 自约 **v0.8** 起纳入 Mooncake，进入 **Kubernetes 原生**推理路由体系；
 - 近期共同为 **Kimi K3** 等做 day-zero 支撑。
 
-![集成总览：PD 与分布式 KV 池](slides/21_integration_overview_pd_kv.jpg)
+![集成总览：PD 与分布式 KV 池](slides/21_integration_overview_pd_kv.webp)
 
 三大集成面（多页幻灯片）：
 
@@ -326,15 +326,15 @@ Ke：模型变大、上下文变长、流量暴涨后，服务形态从 **单体
 
 现场问答预告（Ke 即时回答）：与 **LMCache** 的差别——对方记忆中更聚焦 **KV 共享**；Mooncake 同时强调 **大规模分布式存储 + Transfer Engine 通信库**，面向大集群数据面与全局复用。（细节以双方文档为准。）
 
-![Omni transport 集成页](slides/22_integration_omni_transport.jpg)
+![Omni transport 集成页](slides/22_integration_omni_transport.webp)
 
-![DSpark training 集成页](slides/23_integration_dspark_training.jpg)
+![DSpark training 集成页](slides/23_integration_dspark_training.webp)
 
 ---
 
 ## 10. Mooncake 三大件：Transfer Engine、Store、EP
 
-![Mooncake Architecture 总图](slides/24_mooncake_architecture.jpg)
+![Mooncake Architecture 总图](slides/24_mooncake_architecture.webp)
 
 屏幕三层：
 
@@ -346,7 +346,7 @@ Ke：模型变大、上下文变长、流量暴涨后，服务形态从 **单体
 
 Store 与 EP 都把 Transfer Engine 当底层传输；上层再挂 vLLM / llm-d / Omni / 训练等应用。
 
-![Transfer Engine：拓扑感知与多 NIC](slides/25_transfer_engine_features.jpg)
+![Transfer Engine：拓扑感知与多 NIC](slides/25_transfer_engine_features.webp)
 
 关键能力（屏幕 + 口播）：
 
@@ -354,13 +354,13 @@ Store 与 EP 都把 Transfer Engine 当底层传输；上层再挂 vLLM / llm-d 
 - **Multi-NIC pooling**：多张 RDMA NIC 聚合带宽；
 - 统一接口跨协议/硬件；多语言 API：**C++ / Python / Go / Rust**（口播）；底层协议口播还提到 **CXL**、Intel / AMD 侧传输栈、NVIDIA / Huawei / AMD / AWS 等——**具体矩阵以项目文档与屏幕图为准**（幻灯片示意含 **HIP Transport** 等）。
 
-![Transfer Engine 统一接口页](slides/26_transfer_engine_unified.jpg)
+![Transfer Engine 统一接口页](slides/26_transfer_engine_unified.webp)
 
 ---
 
 ## 11. Store 工作流、可编程缓存与 SSD 分层
 
-![Store 架构与 Get/Put 工作流](slides/27_store_architecture_workflow.jpg)
+![Store 架构与 Get/Put 工作流](slides/27_store_architecture_workflow.webp)
 
 三角色：
 
@@ -370,13 +370,13 @@ Store 与 EP 都把 Transfer Engine 当底层传输；上层再挂 vLLM / llm-d 
 
 路径：Client → RPC 问 Master 拿元数据 → 对 peer/storage server 直接发 **RDMA**——「简单且快」。
 
-![Store 关键特性](slides/28_store_key_features.jpg)
+![Store 关键特性](slides/28_store_key_features.webp)
 
 - **Global Sharing**：对象可被集群内所有推理节点共享；
 - **Elastic scaling**：按负载加减存储节点；
 - 建在 Transfer Engine 上 → RDMA **少拷贝、高吞吐**。
 
-![可编程缓存与 SSD 下层](slides/29_store_programmatic_ssd.jpg)
+![可编程缓存与 SSD 下层](slides/29_store_programmatic_ssd.webp)
 
 - **Programmatic cache**：副本数、偏好位置、**soft pin / hard pin**；
 - 从纯内存扩展到 **SSD 下层**：容量成本下降，热 KV 仍留 DRAM。
@@ -385,7 +385,7 @@ Store 与 EP 都把 Transfer Engine 当底层传输；上层再挂 vLLM / llm-d 
 
 ## 12. 为什么需要分布式 KV 池
 
-![Why Distributed KV Cache Pooling](slides/30_why_distributed_kv_pool.jpg)
+![Why Distributed KV Cache Pooling](slides/30_why_distributed_kv_pool.webp)
 
 Ke 总结动机（口播与屏幕一致方向）：
 
@@ -397,11 +397,11 @@ Ke 总结动机（口播与屏幕一致方向）：
 
 ## 13. vLLM × Mooncake：一条抽象、两条数据路径
 
-![vLLM × Mooncake 分节页](slides/31_vllm_mooncake_section.jpg)
+![vLLM × Mooncake 分节页](slides/31_vllm_mooncake_section.webp)
 
 Christian 接手：在 **同一个 vLLM KVConnector 抽象**上，Mooncake 提供两条互补路径。
 
-![One abstraction, two data paths](slides/32_one_abstraction_two_paths.jpg)
+![One abstraction, two data paths](slides/32_one_abstraction_two_paths.webp)
 
 | | **MooncakeConnector** | **MooncakeStoreConnector** |
 | --- | --- | --- |
@@ -415,7 +415,7 @@ Christian 接手：在 **同一个 vLLM KVConnector 抽象**上，Mooncake 提�
 
 ## 14. MooncakeConnector：直连 PD KV 传输
 
-![MooncakeConnector PD 流程与启动配置](slides/33_mooncake_connector_pd.jpg)
+![MooncakeConnector PD 流程与启动配置](slides/33_mooncake_connector_pd.webp)
 
 四步（屏幕）：
 
@@ -448,7 +448,7 @@ vllm serve MODEL --port 8020 \
 
 ## 15. MooncakeStoreConnector：集群外置 KV
 
-![StoreConnector：控制面与数据面](slides/34_store_connector_cluster.jpg)
+![StoreConnector：控制面与数据面](slides/34_store_connector_cluster.webp)
 
 - **Control plane（Mooncake master）**：block 元数据、服务发现、client 健康、死节点清理——**不搬运 KV 载荷**；
 - **Data plane**：每个 vLLM GPU worker 内嵌 Mooncake client，经 RDMA 连到分布式 **DRAM/SSD** 池；GPU KV buffer **注册**后可 HBM↔池直达；
@@ -458,7 +458,7 @@ vllm serve MODEL --port 8020 \
 
 ## 16. Lookup/Load 与 Worker 数据路径
 
-![Lookup and load 每请求路径](slides/35_lookup_and_load.jpg)
+![Lookup and load 每请求路径](slides/35_lookup_and_load.webp)
 
 单请求路径（口播）：
 
@@ -469,7 +469,7 @@ vllm serve MODEL --port 8020 \
 5. Scheduler 只分配缺失的 GPU block，并生成 load 规格；
 6. Worker **不自行决定**算/缓存什么，只执行：从 Store 读命中块 / 把新块写回；未命中部分正常 prefill；传输可在后台进行。
 
-![Worker datapath：内容寻址、零拷贝、异步](slides/36_worker_datapath.jpg)
+![Worker datapath：内容寻址、零拷贝、异步](slides/36_worker_datapath.webp)
 
 三点性质：
 
@@ -481,7 +481,7 @@ vllm serve MODEL --port 8020 \
 
 ## 17. MultiConnector 与基准：命中率如何改写瓶颈
 
-![MultiConnector：PD + 共享复用](slides/37_multiconnector.jpg)
+![MultiConnector：PD + 共享复用](slides/37_multiconnector.webp)
 
 **MultiConnector** 串起多个 KV connector 且彼此独立：
 
@@ -493,7 +493,7 @@ vllm serve MODEL --port 8020 \
 
 ### 基准 1：真实 agentic traces
 
-![Cache hit 1.7% → 92.2%](slides/38_agentic_traces_hitrate.jpg)
+![Cache hit 1.7% → 92.2%](slides/38_agentic_traces_hitrate.webp)
 
 屏幕设定：**Codex / SWE-bench Pro traces · Kimi-2.5 NVFP4 · 1P1D · 12× GB200**。
 
@@ -503,7 +503,7 @@ vllm serve MODEL --port 8020 \
 
 ### 基准 2：横向扩展
 
-![Scale-out：命中率 >95%](slides/39_scaleout_shared_cache.jpg)
+![Scale-out：命中率 >95%](slides/39_scaleout_shared_cache.webp)
 
 - 规模从 **12 → 60** GB200，且用 **round-robin**（不保证回到同一副本）；
 - 共享缓存使命中率在每一档规模仍 **>95%**；
@@ -516,7 +516,7 @@ vllm serve MODEL --port 8020 \
 
 ## 18. llm-d：为什么还要分布式层
 
-![Scale-out problem](slides/41_llmd_scaleout_problem.jpg)
+![Scale-out problem](slides/41_llmd_scaleout_problem.webp)
 
 Greg：vLLM 功能已经极丰富，但多副本后会出现 **scale-out 问题**。
 
@@ -532,7 +532,7 @@ Greg：vLLM 功能已经极丰富，但多副本后会出现 **scale-out 问题*
 
 ## 19. llm-d 是什么、整体架构与 Well-lit Paths
 
-![What is llm-d](slides/42_intro_llmd.jpg)
+![What is llm-d](slides/42_intro_llmd.webp)
 
 屏幕定义：**开源、Kubernetes 原生的分布式 LLM 推理框架**。
 
@@ -543,7 +543,7 @@ Greg：vLLM 功能已经极丰富，但多副本后会出现 **scale-out 问题*
 - **可插拔**：可自写 router plugin，仍消费其余 llm-d 栈；
 - **Guided deployment paths**：把高级调度与 serving pattern 打成可跟的配方。
 
-![Overall Architecture](slides/43_llmd_overall_architecture.jpg)
+![Overall Architecture](slides/43_llmd_overall_architecture.webp)
 
 三根柱：
 
@@ -551,11 +551,11 @@ Greg：vLLM 功能已经极丰富，但多副本后会出现 **scale-out 问题*
 - **Flexibility**：跨平台，关键层可组合扩展；
 - **Performance**：前缀感知路由、分离等，冲吞吐并守 SLO。
 
-![Router Architecture](slides/44_router_architecture.jpg)
+![Router Architecture](slides/44_router_architecture.webp)
 
 Router 负责「智能推理调度」——后续 PD 页会拆 **prefill profile vs decode profile**。
 
-![Well-lit Paths](slides/45_well_lit_paths.jpg)
+![Well-lit Paths](slides/45_well_lit_paths.webp)
 
 「照亮的小路」：经过测试与基准的生产配方（具体配方名以当时文档为准）。
 
@@ -563,7 +563,7 @@ Router 负责「智能推理调度」——后续 PD 页会拆 **prefill profile
 
 ## 20. PD 分离：Router、routing-sidecar、选择性 PD
 
-![PD disaggregation with llm-d](slides/46_pd_disagg_architecture.jpg)
+![PD disaggregation with llm-d](slides/46_pd_disagg_architecture.webp)
 
 高层流（屏幕步骤摘要）：
 
@@ -573,7 +573,7 @@ Router 负责「智能推理调度」——后续 PD 页会拆 **prefill profile
 4. Decode 侧先分配 KV block，再内部阻塞等待 Mooncake TE 经 RDMA 送达；
 5. 生成 token 返回用户。
 
-![Router 优化：亲和、负载、选择性 PD](slides/47_router_optimizations.jpg)
+![Router 优化：亲和、负载、选择性 PD](slides/47_router_optimizations.webp)
 
 Router **分 profile** 是刻意的：
 
@@ -588,7 +588,7 @@ Router **分 profile** 是刻意的：
 - 例：仅 **10** 个未命中 prompt token、却要生成 **1000** 输出 → 开两条 GPU + 传 KV 可能更亏，不如单实例做完；
 - 阈值：看「prompt 中未命中 token 数」是否超过阈值；未来还可能并入 **prefill 队列是否已堵** 等负载信号。
 
-![routing-sidecar 编排](slides/48_routing_sidecar.jpg)
+![routing-sidecar 编排](slides/48_routing_sidecar.webp)
 
 Sidecar 两件大事：
 
@@ -601,7 +601,7 @@ Sidecar 两件大事：
 
 ## 21. Mooncake Offloading：Embedded vs Standalone
 
-![Standalone vs Embedded](slides/49_offloading_standalone_vs_embedded.jpg)
+![Standalone vs Embedded](slides/49_offloading_standalone_vs_embedded.webp)
 
 | | **Embedded** | **Standalone** |
 | --- | --- | --- |
@@ -616,7 +616,7 @@ Sidecar 两件大事：
 
 与路由的分工（口播）：llm-d 仍握 **load 信号**；**命中哪些 KV** 由 Mooncake 侧识别并上浮，llm-d 过滤后并入最终选副本决策。
 
-![KV offloading 性能示意](slides/51_kv_offloading_performance.jpg)
+![KV offloading 性能示意](slides/51_kv_offloading_performance.webp)
 
 屏幕设定摘要：**Llama-3.1-70B · 4× H100 · 每 GPU 100 GB host memory · IBM Spectrum Scale**。口播强调读「形状」而非过时绝对数字：纯 GPU 用户数有限；CPU offload 用尽 HBM 后托更多用户；再下到 FS 吞吐可暴涨但延迟更差。
 
@@ -624,11 +624,11 @@ Sidecar 两件大事：
 
 ## 22. Agentic 流量形态、五件能力与 Token 成本
 
-![The stakes: Codex/SWE-bench Pro](slides/52_agentic_stakes_codex.jpg)
+![The stakes: Codex/SWE-bench Pro](slides/52_agentic_stakes_codex.webp)
 
 来源脚注：vLLM × Mooncake blog Figure 1，**2026-05-06**。示意多轮里 system/skills 与每轮新增如何堆出「几乎整段可缓存」的前缀。
 
-![Shape of agentic traffic](slides/53_shape_of_agentic_traffic.jpg)
+![Shape of agentic traffic](slides/53_shape_of_agentic_traffic.webp)
 
 屏幕标题量级：**78,099 requests · 219 production Claude Code sessions**（AgentX / SemiAnalysis / AIPerf 工作负载摘要）。
 
@@ -648,7 +648,7 @@ Main-agent 表（**以屏幕为准**）：
 - **>50%** 请求以 sub-agent 组到达（组中位数 **7**，p90 **51**），且无事先通知；
 - **Pause, then burst**：缓存状态需熬过工具间隙——p99 可达约 **11 分钟**——否则命中率故事崩盘。
 
-![Five composed capabilities](slides/54_five_capabilities.jpg)
+![Five composed capabilities](slides/54_five_capabilities.webp)
 
 参考部署：**64× H200**，**3 prefill + 1 decode**，全程 **DEP16**；模型口播/屏幕：**GLM-5.2（744B MoE，39B active）**。
 
@@ -660,7 +660,7 @@ Main-agent 表（**以屏幕为准**）：
 4. **Split phases — P/D disaggregation**：长读与生成各自调参扩缩；
 5. **Fewer steps — MTP**：约 **2.95** tokens/decode step，draft 接受率约 **64–70%**。
 
-![Token economics](slides/55_token_economics.jpg)
+![Token economics](slides/55_token_economics.webp)
 
 条件（屏幕）：**64× H200 @ $2.71 / GPU-hr**，并发 **128**，约 **37–41** output tok/s/user。
 
@@ -680,11 +680,11 @@ Greg：本想交 **Kimi K3** 上的新 reuse 基准，H100 联调新模型未赶
 
 ## 23. 收束与社区 CTA
 
-![Keep building with us](slides/56_keep_building.jpg)
+![Keep building with us](slides/56_keep_building.webp)
 
 贡献 PR/RFC、`good first issue`；加入 **slack.vllm.ai**；Red Hat AI newsletter / learning hub。
 
-![Thank you — see you in two weeks](slides/57_thank_you.jpg)
+![Thank you — see you in two weeks](slides/57_thank_you.webp)
 
 下一场预告：**Aug 20 · GuideLLM v0.7.0**（reasoning / tool calling / agentic traces）。感谢页列 Michael、Saša、Ke Yang、Greg Pereira。
 

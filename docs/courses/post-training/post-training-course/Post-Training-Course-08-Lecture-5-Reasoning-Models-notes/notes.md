@@ -74,13 +74,13 @@
 
 ## 1. 开场：为何要讲「推理模型的崛起」
 
-![Lecture 5 标题页](slides/01_title.jpg)
+![Lecture 5 标题页](slides/01_title.webp)
 
 Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式，而是给 **RLVR + 推理时缩放** 这段历史「钉钉子」——到 **2024 末–2025** 语言模型世界如何突然依赖、并放大 **reasoning**。口播：十年后回看，他很高兴把这段「好玩的时期」记下来；可以先看本集再回头补 Lecture 3–4 的 RL 数学/实现（「无限兔子洞」）。
 
-![课程地图：高亮 Reasoning](slides/02_course_map.jpg)
+![课程地图：高亮 Reasoning](slides/02_course_map.webp)
 
-![From RL to reasoning](slides/03_from_rl_to_reasoning.jpg)
+![From RL to reasoning](slides/03_from_rl_to_reasoning.webp)
 
 衔接：Lecture 3–4 已覆盖 **PPO / GRPO、loss aggregation、async** 等；本集转向 **推理模型崛起、早期特有技巧、2025 核心模型复盘**。
 
@@ -88,7 +88,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 2. LeCun 蛋糕：预训练 / SFT / RL 的层次
 
-![The LeCun cake](slides/04_lecun_cake.jpg)
+![The LeCun cake](slides/04_lecun_cake.webp)
 
 自 **NeurIPS 2016**，**Yann LeCun** 用蛋糕隐喻分层机器学习：**预测/无监督 = 蛋糕本体，监督 = 糖霜，RL = 樱桃**。对现代语言模型，隐喻「终于圆满」：
 
@@ -104,7 +104,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 3. RLHF vs RLVR：奖励如何改变一切
 
-![RLHF vs RLVR](slides/05_rlhf_vs_rlvr.jpg)
+![RLHF vs RLVR](slides/05_rlhf_vs_rlvr.webp)
 
 **同一套后训练算法家族**，换奖励直觉后，模型构建方式大变：
 
@@ -119,7 +119,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 4. RLVR 反馈环与可验证打分
 
-![The RLVR feedback loop](slides/06_rlvr_feedback_loop.jpg)
+![The RLVR feedback loop](slides/06_rlvr_feedback_loop.webp)
 
 图示：**用验证函数（verification function）给 completion 打分**，替代（或大幅降低对）学得 reward model 的依赖。引用页脚：**Lambert et al., 2024**（与 Tülu 3 等脉络一致）。
 
@@ -129,7 +129,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 5. 训练时缩放 vs 推理时缩放
 
-![RL training vs inference-time scaling](slides/07_train_vs_test_time_scaling.jpg)
+![RL training vs inference-time scaling](slides/07_train_vs_test_time_scaling.webp)
 
 两轴（OpenAI o1 时代经典图）：
 
@@ -142,7 +142,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 6. Thinking tokens 长什么样
 
-![What thinking tokens look like](slides/08_thinking_tokens.jpg)
+![What thinking tokens look like](slides/08_thinking_tokens.webp)
 
 对比同一题「小于 20 的素数之和」：
 
@@ -155,7 +155,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 7. 本讲关键术语：pass@k、DAPO、CISPO
 
-![Key terms for this lecture](slides/09_key_terms.jpg)
+![Key terms for this lecture](slides/09_key_terms.webp)
 
 **评测**
 
@@ -176,9 +176,9 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 8. 寒武纪大爆发：时间线鸟瞰
 
-![分隔：Cambrian explosion](slides/10_cambrian_explosion_timeline_a.jpg)
+![分隔：Cambrian explosion](slides/10_cambrian_explosion_timeline_a.webp)
 
-![推理模型时间线](slides/11_cambrian_explosion_timeline_b.jpg)
+![推理模型时间线](slides/11_cambrian_explosion_timeline_b.webp)
 
 口播把 2025 称为 **reasoning model Cambrian explosion**：o1（**2024-09-12**）之后几个月沉默，再被 **模型墙** 砸中。屏幕时间线（节选，**以屏幕为准**）：
 
@@ -202,7 +202,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 9. 先驱工作：STaR / TRICE / VinePPO / Tülu 3
 
-![The research that came before](slides/12_research_before.jpg)
+![The research that came before](slides/12_research_before.webp)
 
 **RLVR 思想并不新**——在 o1/R1 之前就有，只是尚未「爆成默认」：
 
@@ -219,7 +219,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 10. 为什么现在 RL「突然好用」
 
-![Why does RL work now?](slides/13_why_rl_works_now.jpg)
+![Why does RL work now?](slides/13_why_rl_works_now.webp)
 
 屏幕三条：
 
@@ -233,7 +233,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 - **mid-training** 往末段塞高质量数学/代码，让 CoT 起步更容易；2025 年初研究常用 **Qwen 2.5** 一类底座。
 - 评测从 Arena Hard / MT-Bench 等「可被风格游戏」的主观榜，切到与训练对齐的 **准确率评测**，结果可信度上升。
 
-![This lecture outline](slides/14_this_lecture_outline.jpg)
+![This lecture outline](slides/14_this_lecture_outline.webp)
 
 本集结构：**关键模型 → 从中学到什么 → 近期历史教给我们的配方**。
 
@@ -241,7 +241,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 11. DeepSeek R1：催化剂
 
-![DeepSeek R1](slides/15_deepseek_r1.jpg)
+![DeepSeek R1](slides/15_deepseek_r1.webp)
 
 **2025-01-20**：**出人意料地快**的 o1 复现，且技术报告「扛得住时间」。
 
@@ -255,7 +255,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 12. Kimi 1.5：课程与长度日程
 
-![Kimi 1.5](slides/16_kimi_15.jpg)
+![Kimi 1.5](slides/16_kimi_15.webp)
 
 **同日（2025-01-20）** Moonshot 也放了 RL 缩放报告——口播叹「两份巨型 tech report 同一天」，但因 **无开源权重**，热度被 R1 盖过。
 
@@ -272,7 +272,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 13. Open-Reasoner-Zero：最小公开复现
 
-![Open-Reasoner-Zero](slides/17_open_reasoner_zero.jpg)
+![Open-Reasoner-Zero](slides/17_open_reasoner_zero.webp)
 
 **2025-02-18**：首个公开的 r1 风格 **基座 RL** 数据集+代码路线；**03-31** 扩展：更易跑的脚本 + **129k** 策展题。
 
@@ -288,7 +288,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 14. Qwen 3：可开关思考与蒸馏
 
-![Qwen 3](slides/18_qwen3.jpg)
+![Qwen 3](slides/18_qwen3.webp)
 
 **2025-04-29**：**新的开源权重标杆**（口播对照：约一周前的 **Llama 4「翻车」**）。
 
@@ -303,7 +303,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 15. MiMo：端到端推理管线与中间检查点
 
-![MiMo](slides/19_mimo.jpg)
+![MiMo](slides/19_mimo.webp)
 
 **2025-04-30（Xiaomi）**：报告 **预训练→后训练整条管线**。
 
@@ -318,7 +318,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 16. OpenThoughts 3：开放推理数据仍关键
 
-![OpenThoughts 3](slides/20_openthoughts3.jpg)
+![OpenThoughts 3](slides/20_openthoughts3.webp)
 
 **2025-06-05**：**基础型开放推理数据**（口播：一年后仍难有从零全面替代者）。
 
@@ -332,7 +332,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 17. MiniMax-M1：CISPO 与 FP32 LM head
 
-![MiniMax-M1](slides/21_minimax_m1.jpg)
+![MiniMax-M1](slides/21_minimax_m1.webp)
 
 **2025-06-16**：口播称「回头看 **引用寿命很长**」的 RL 论文。
 
@@ -345,7 +345,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 18. GLM-4.5：推理走向 agentic
 
-![GLM-4.5](slides/22_glm45.jpg)
+![GLM-4.5](slides/22_glm45.webp)
 
 **2025-07-28（Zhipu / Z.ai 线）**：夏季又一波强开源中国模型；报告较早强调 **agentic**。
 
@@ -359,7 +359,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 19. Olmo 3 Think：最完整的开放文档
 
-![Olmo 3 Think](slides/23_olmo3_think.jpg)
+![Olmo 3 Think](slides/23_olmo3_think.webp)
 
 **2025-11-20**：**推理模型生命周期文档最全的开源之一**——阶段、检查点、数据、基建、超参；另有有趣的 **DPO** 发现等（幻灯片链到另一场 talk）。
 
@@ -369,7 +369,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 20. DeepSeek V3.2 与 Nemotron 3 Nano
 
-![DeepSeek V3.2](slides/24_deepseek_v32.jpg)
+![DeepSeek V3.2](slides/24_deepseek_v32.webp)
 
 **2025-12-01**：**把 R1 配方推进工具使用与 agent 环境**。
 
@@ -377,7 +377,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 - **思考直接接入 tool use**，不再是完全割裂的「另一类模型」
 - **Speciale** 变体冲刺极限推理分
 
-![Nemotron 3 Nano](slides/25_nemotron3_nano.jpg)
+![Nemotron 3 Nano](slides/25_nemotron3_nano.webp)
 
 **2025-12-15（NVIDIA）**：美国侧「很开源」的一波，并为 2026 更强美国开源权重铺路。
 
@@ -391,7 +391,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 21. MiMo-V2-Flash：多教师 on-policy 蒸馏
 
-![MiMo-V2-Flash](slides/26_mimo_v2_flash.jpg)
+![MiMo-V2-Flash](slides/26_mimo_v2_flash.webp)
 
 **2025-12-16**：口播——又一个让圈内「惊讶又理应不惊讶」的中国大模型；因 **OpenRouter 免费托管** 用量暴涨。
 
@@ -407,14 +407,14 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 22. 2026 续篇：美中开源模型与 agent 底盘
 
-![Recent American open models](slides/27_recent_american.jpg)
+![Recent American open models](slides/27_recent_american.webp)
 
 书中 Chapter 7 叙事大体画到 **2025 末**；口播补 2026：
 
 - **Nemotron 3 Super**（2026-03-10）：120B/12B MoE；LatentMoE、MTP、原生 NVFP4 预训练；检查点/数据/配方全开
 - **Arcee Trinity-Large-Thinking**（2026-04-01）：长程多轮工具；Apache 2.0 权重；SFT+RL（口播还提到许可可能微调，以及美国造模型需求）
 
-![Recent Chinese open models](slides/28_recent_chinese.jpg)
+![Recent Chinese open models](slides/28_recent_chinese.webp)
 
 - **Kimi K2.5 → K2.6**：原生多模态与 agent swarm，再强化长程 coding
 - **GLM-5 → GLM-5.1**：agentic engineering，再更长更稳的自主跑
@@ -426,7 +426,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 23. 从全景学到什么
 
-![What the landscape tells us](slides/29_landscape_lessons.jpg)
+![What the landscape tells us](slides/29_landscape_lessons.webp)
 
 1. **RL 基础很快在开源代码与数据里被复现**——与预训练高度集中在巨头不同。
 2. **从数学/代码推理到 agentic 的切换非常快**；偏慢的组织在 2025 秋–2026 更显眼（口播拿 Olmo 3「略晚」自嘲）。
@@ -439,9 +439,9 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 24. 配方决策（1）：难度过滤、KL、非对称 clip
 
-![分隔：Common implementation patterns](slides/30_section_implementation.jpg)
+![分隔：Common implementation patterns](slides/30_section_implementation.webp)
 
-![Recipe decisions 1/4](slides/31_recipe_1.jpg)
+![Recipe decisions 1/4](slides/31_recipe_1.webp)
 
 | 套路 | 做法 | 代表 |
 | --- | --- | --- |
@@ -457,7 +457,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 25. 配方决策（2）：CISPO、归一化、格式/语言/长度
 
-![Recipe decisions 2/4](slides/32_recipe_2.jpg)
+![Recipe decisions 2/4](slides/32_recipe_2.webp)
 
 - **CISPO**：裁 IS 权重而非 mask 掉高更新 token；ScaleRL 缩放研究选它为最佳损失之一。重要性采样与 clip 细节回顾 **Lecture 3**。
 - **归一化**：
@@ -473,7 +473,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 26. 配方决策（3）：推理瓶颈、异步、test-time
 
-![Recipe decisions 3/4](slides/33_recipe_3.jpg)
+![Recipe decisions 3/4](slides/33_recipe_3.webp)
 
 - **推理是瓶颈**：完成长度长且可变；Olmo 3 上 learner GPU **空闲 ~75%**，推理算力约为训练的 **5–14×**。
 - **Off-policy / async**：actor 持续生成，learner 消费；rollout 略陈旧，吞吐暴涨（Seed-Thinking 1.5、INTELLECT-2；Olmo 3 另有 slides/recording 深潜）。
@@ -485,7 +485,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 27. 配方决策（4）：文本 RL 助多模态；midtraining 定天花板
 
-![Recipe decisions 4/4](slides/34_recipe_4.jpg)
+![Recipe decisions 4/4](slides/34_recipe_4.webp)
 
 两项「报告里常被当成有趣发现」：
 
@@ -498,7 +498,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 28. 开放问题与代码库
 
-![Open questions](slides/35_open_questions.jpg)
+![Open questions](slides/35_open_questions.webp)
 
 屏幕问题（口播称自己不会逐条讲很久，但这就是他的工作前沿）：
 
@@ -510,7 +510,7 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 口播立场倾向：有证据表明 RL **在教新东西**；也有人用「奖励过窄」批评某些评测叙事——仍待更严谨科学。
 
-![RL training libraries](slides/36_rl_libraries.jpg)
+![RL training libraries](slides/36_rl_libraries.webp)
 
 | 库 | 一句话（屏幕） |
 | --- | --- |
@@ -527,11 +527,11 @@ Nathan 把本集定位为 **Chapter 7**：不是再推一遍策略梯度公式�
 
 ## 29. 收尾与课程地图
 
-![Course outline](slides/37_course_outline.jpg)
+![Course outline](slides/37_course_outline.webp)
 
 下一站：**Lecture 6 / Chapter 8 — Direct alignment（DPO 等）**。口播：本集幻灯片已在做下一章。
 
-![Thank you](slides/38_thank_you.jpg)
+![Thank you](slides/38_thank_you.webp)
 
 欢迎在 YouTube / Discord / GitHub 提问；每几讲会做 **Q&A**。联系与社区见课程页与书站。
 

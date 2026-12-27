@@ -39,7 +39,7 @@
 - **如果你对 GAN 没那么有兴趣**，这堂课会把你需要知道的东西告诉你；**如果听完觉得这个东西很棒**，再去把录影看完。
 - 第二堂课要讲 **Transformer**。老师也说明自己当天有事，11 点必须离开。
 
-![标题页：Generative Adversarial Network，李宏毅 Hung-yi Lee](slides/01_title.jpg)
+![标题页：Generative Adversarial Network，李宏毅 Hung-yi Lee](slides/01_title.webp)
 
 ---
 
@@ -47,7 +47,7 @@
 
 老师说“GAN 是什么”，并**简单把 GAN 分成三种形态**，然后从第一种开始讲。
 
-![GAN 的三种形态：Typical GAN、Conditional GAN、Unsupervised Conditional GAN](slides/02_three_categories.jpg)
+![GAN 的三种形态：Typical GAN、Conditional GAN、Unsupervised Conditional GAN](slides/02_three_categories.webp)
 
 | 形态 | 输入 | 输出 | 训练资料 | PPT 示例 |
 |---|---|---|---|---|
@@ -90,7 +90,7 @@
   - 不像 → 给**低分**。
 - PPT 上写的是：**Larger score means real, smaller score means fake.**（分数越大越像真的，分数越小越像假的。）
 
-![Typical GAN：Generator 把 vector 变成 high dimensional vector；Discriminator 吃图片输出 score](slides/03_typical_gan_g_d.jpg)
+![Typical GAN：Generator 把 vector 变成 high dimensional vector；Discriminator 吃图片输出 score](slides/03_typical_gan_g_d.webp)
 
 ### 3.4 网络架构取决于任务
 
@@ -120,7 +120,7 @@
 - **不好的图片从哪里来？** 把 Generator 拿出来。一开始 Generator 的参数几乎是随机的，给它一些随机向量，它输出的东西**根本不像二次元人物**，这些对 Discriminator 来说就是**不好的图片（generated objects / fake objects）**。
 - 训练目标（PPT）：真实样本标 **1**，生成样本标 **0**。
 
-![Step 1：固定 G，从资料库取样真实图片标 1，G 由随机向量生成假图片标 0，更新 D](slides/04_step1_train_discriminator.jpg)
+![Step 1：固定 G，从资料库取样真实图片标 1，G 由随机向量生成假图片标 0，更新 D](slides/04_step1_train_discriminator.webp)
 
 **两种等价的看法：**
 
@@ -136,7 +136,7 @@
 - 也可以想象：**Discriminator 定义了某一种 loss function / objective function**，它等于是**机器自己学出来的 loss function**。
 - 通俗的说法（报章杂志上常见）：**Generator 的学习目标就是为了骗过 Discriminator**。PPT 写的是：**Generator learns to "fool" the discriminator**。
 
-![Step 2：Generator learns to fool the discriminator，vector 经过 NN Generator 与 Discriminator，目标是让分数变大](slides/05_step2_generator_fool.jpg)
+![Step 2：Generator learns to fool the discriminator，vector 经过 NN Generator 与 Discriminator，目标是让分数变大](slides/05_step2_generator_fool.webp)
 
 **具体怎么骗：**
 
@@ -149,13 +149,13 @@
 4. 训练方法**一样是 backpropagation**，只是**固定住对应 Discriminator 的那些层，只调整对应 Generator 的参数**。
 5. 调完之后，Generator 的输出变了，新的输出能让 Discriminator 给**比较高的分数**。既然 Discriminator 看到好图片才给高分，**Generator 新产生的图片就是比较好的图片**。
 
-![Generator 与 Discriminator 串成 large network，hidden layer 是生成的图片，固定 D，backpropagation 只更新 G](slides/06_large_network.jpg)
+![Generator 与 Discriminator 串成 large network，hidden layer 是生成的图片，固定 D，backpropagation 只更新 G](slides/06_large_network.webp)
 
 ### 4.4 交替进行
 
 实际训练时：**训练 Discriminator 一下，再训练 Generator 一下**（训练 Generator 时固定 Discriminator）。有了新的 Generator 之后，它又会产生新的、需要被标为 0 的图片，再去调 Discriminator，再去调 Generator……**Generator 和 Discriminator 就是这样交替训练**。
 
-![完整算法：Learning D（取样真实与生成物件更新 D，固定 G）与 Learning G（固定 D，更新 G 让分数趋近 1）](slides/07_alternating_training.jpg)
+![完整算法：Learning D（取样真实与生成物件更新 D，固定 G）与 Learning G（固定 D，更新 G 让分数趋近 1）](slides/07_alternating_training.webp)
 
 **把训练过程写成公式（课堂算法的数学表述，便于复习）：**
 
@@ -203,16 +203,16 @@ $$
 - 用这个技术就可以做**二次元人物生成**。老师说二次元人物生成是**另外一门课的作业**。
 - 老师展示了他在网络上看到的**最好的二次元人物生成结果**，并说“还蛮惊人的”。
 
-![网上较好的二次元人物生成结果之一，来源 crypko.ai](slides/08_anime_result_1.jpg)
+![网上较好的二次元人物生成结果之一，来源 crypko.ai](slides/08_anime_result_1.webp)
 
-![网上较好的二次元人物生成结果之二，猫耳角色，来源 crypko.ai](slides/09_anime_result_2.jpg)
+![网上较好的二次元人物生成结果之二，猫耳角色，来源 crypko.ai](slides/09_anime_result_2.webp)
 
 ### GAN 以“很难训练”闻名
 
 - 但是，**GAN 是以很难被训练起来而闻名的**。
 - 有一句俗话：**“No pain, no GAN”**（PPT 上的玩笑图，化用 “No pain, no gain”）。
 
-![GAN is hard to train：玩笑图 NO PAIN NO GAN](slides/10_gan_hard_to_train.jpg)
+![GAN is hard to train：玩笑图 NO PAIN NO GAN](slides/10_gan_hard_to_train.webp)
 
 - 所以有很多人提出各种让 GAN 训练得更好的方法。老师举例：
   - 比较知名的是 **WGAN**；
@@ -243,7 +243,7 @@ $$
 - 假设能收集到**文字与影像之间的对应关系**：收集一堆图片，并有人标注每张图片对应的文字。
 - 就可以完全套用传统的 **supervised learning**：训练一个 network，**输入一段文字，输出一张影像**，希望输出的影像与 **ground truth（正确答案）越接近越好**（PPT：as close as possible）。
 
-![Text-to-Image：传统监督学习方法，输入文字 c 给 NN，输出 image，希望与目标图片越接近越好](slides/11_text_to_image_supervised.jpg)
+![Text-to-Image：传统监督学习方法，输入文字 c 给 NN，输出 image，希望与目标图片越接近越好](slides/11_text_to_image_supervised.webp)
 
 ### 6.3 为什么监督学习的结果不好：多答案 → 平均 → 模糊
 
@@ -257,7 +257,7 @@ $$
 
 PPT 的例子：文字 **“train”** 对应多种火车图片（正面、侧面等），NN 输出的目标（Target of NN output）落在这些图片的平均位置，结果是 **A blurry image!**（一张模糊的图片）。
 
-![文字 train 对应多种火车，监督学习输出正确答案的平均，得到模糊图片](slides/12_blurry_average_output.jpg)
+![文字 train 对应多种火车，监督学习输出正确答案的平均，得到模糊图片](slides/12_blurry_average_output.webp)
 
 **为什么是“平均”（补充推导）**：如果用均方误差训练，
 
@@ -295,7 +295,7 @@ $$
 
   其中 $z$ 是随机噪声，让同一个条件也能产生不同的合理图片。
 
-![Conditional GAN：条件 c 与正态分布 z 一起输入 G，输出 x = G(c, z)](slides/13_conditional_gan_generator.jpg)
+![Conditional GAN：条件 c 与正态分布 z 一起输入 G，输出 x = G(c, z)](slides/13_conditional_gan_generator.webp)
 
 ### 7.2 如果 Discriminator 只看图片：Generator 会无视条件
 
@@ -309,7 +309,7 @@ $$
 
 PPT 上：原始的 D (original) 只输入 $x$，判断 “x is real image or not”，真实图片标 1、生成图片标 0；旁边写着 **“Generator will learn to generate realistic images .... But completely ignore the input conditions.”**，并打了一个大红叉。
 
-![只看图片的原始 Discriminator：Generator 会生成逼真图片，但完全无视输入条件](slides/14_original_discriminator_problem.jpg)
+![只看图片的原始 Discriminator：Generator 会生成逼真图片，但完全无视输入条件](slides/14_original_discriminator_problem.webp)
 
 ### 7.3 正确做法：Discriminator 同时看条件与输出
 
@@ -321,7 +321,7 @@ PPT 上：原始的 D (original) 只输入 $x$，判断 “x is real image or no
   2. 输入的这张图片**有多好（quality 多高）**。
 - PPT 写的是：**x is realistic or not + c and x are matched or not**。
 
-![更好的 Discriminator 同时输入 c 与 x，判断图片是否真实，以及 c 与 x 是否匹配](slides/15_better_discriminator.jpg)
+![更好的 Discriminator 同时输入 c 与 x，判断图片是否真实，以及 c 与 x 是否匹配](slides/15_better_discriminator.webp)
 
 ### 7.4 训练 Discriminator：好样本与两种负样本
 
@@ -341,7 +341,7 @@ PPT 上：原始的 D (original) 只输入 $x$，判断 “x is real image or no
 
 老师提醒：**很多第一次做 Conditional GAN 的人，也会忽略这一种 negative example。**
 
-![Conditional GAN 的训练样本：真实配对给 1，错误文字配对的真实图片给 0，文字与生成图片给 0](slides/16_negative_pairs.jpg)
+![Conditional GAN 的训练样本：真实配对给 1，错误文字配对的真实图片给 0，文字与生成图片给 0](slides/16_negative_pairs.webp)
 
 ---
 
@@ -358,7 +358,7 @@ PPT 上：原始的 D (original) 只输入 $x$，判断 “x is real image or no
 - 这并不难收集：找很多 **video**，把 video 里的**声音**拿出来，再把影像中的**一帧一帧**拿出来作为 image，就知道**这一小段声音讯号对应这张图片**，于是有了 paired data。
 - 目标：让机器**听到一段声音，比如狗叫声，就画出一只狗**。训练方法与刚才讲的 Conditional GAN 一样。
 
-![Sound-to-Image：声音 c 输入 G 输出 image；从 video 中切出声音片段与对应的画面帧作为训练资料](slides/17_sound_to_image_data.jpg)
+![Sound-to-Image：声音 c 输入 G 输出 image；从 video 中切出声音片段与对应的画面帧作为训练资料](slides/17_sound_to_image_data.webp)
 
 ### 8.3 实验结果
 
@@ -367,7 +367,7 @@ PPT 上：原始的 D (original) 只输入 $x$，判断 “x is real image or no
 - 第一段声音**有点像电视机坏掉的声音**，机器觉得它“看到”了**一条小溪**。
 - 另一段声音**听起来像直升机**，机器觉得它听到了**在海上奔驰的快艇**。
 
-![Sound-to-Image 结果：不同声音生成小溪、快艇等画面](slides/18_sound_to_image_results.jpg)
+![Sound-to-Image 结果：不同声音生成小溪、快艇等画面](slides/18_sound_to_image_results.webp)
 
 **老师担心的问题**：机器会不会**只是背了资料库里的图片**，根本没有学会声音与画面的关系？
 
@@ -381,7 +381,7 @@ PPT 上：原始的 D (original) 只输入 $x$，判断 “x is real image or no
 - 让它听**钢琴的声音**，它想画一台钢琴，但**并没有特别成功**；
 - 有些结果“真的是不知道在画些什么”。
 
-![声音调大后画面变化：小溪变成瀑布、快艇水花增多；下方是失败的生成结果](slides/19_sound_louder_and_failures.jpg)
+![声音调大后画面变化：小溪变成瀑布、快艇水花增多；下方是失败的生成结果](slides/19_sound_louder_and_failures.webp)
 
 ---
 
@@ -393,7 +393,7 @@ PPT 上：原始的 D (original) 只输入 $x$，判断 “x is real image or no
 
 - 给机器一张图片，它要告诉我们图片里**有哪些物件**，比如有 **person, sports ball, baseball bat, baseball glove**（PPT 示例）。
 
-![Multi-label Image Classifier：一张图片对应多个标签 person、sports ball、baseball bat、baseball glove](slides/20_multilabel_image_to_label.jpg)
+![Multi-label Image Classifier：一张图片对应多个标签 person、sports ball、baseball bat、baseball glove](slides/20_multilabel_image_to_label.webp)
 
 ### 9.2 多标签分类是一种“生成问题”
 
@@ -405,7 +405,7 @@ PPT 上：原始的 D (original) 只输入 $x$，判断 “x is real image or no
   - **label 是 Generator 的输出（generated output）**。
 - 接下来就**直接当作 Conditional GAN 来做**：一般的 Conditional GAN 怎么做，就怎么做。
 
-![Multi-label Image Classifier = Conditional Generator：图片作为 input condition，标签作为 generated output](slides/21_classifier_as_conditional_generator.jpg)
+![Multi-label Image Classifier = Conditional Generator：图片作为 input condition，标签作为 generated output](slides/21_classifier_as_conditional_generator.webp)
 
 ### 9.3 实验结果：加上 GAN 在各种架构下都更好
 
@@ -431,7 +431,7 @@ PPT 上：原始的 D (original) 只输入 $x$，判断 “x is real image or no
 
 （来源：Tsai, et al., submitted to ICASSP 2019。PPT 右侧文字：The classifiers can have different architectures. / The classifiers are trained as conditional GAN.）
 
-![多标签分类 F1 表格：VGG-16、Inception、Resnet-101、Resnet-152 加上 GAN 后在 MS-COCO 与 NUS-WIDE 上均提升](slides/22_multilabel_f1_table.jpg)
+![多标签分类 F1 表格：VGG-16、Inception、Resnet-101、Resnet-152 加上 GAN 后在 MS-COCO 与 NUS-WIDE 上均提升](slides/22_multilabel_f1_table.webp)
 
 ### 9.4 为什么加 GAN 会比较好
 
@@ -454,9 +454,9 @@ PPT 上：原始的 D (original) 只输入 $x$，判断 “x is real image or no
 - **Discriminator** 同时接收合成结果与 landmark（用于判断 content 是否一致），并与 **Ground truth** 比较（match loss），输出 realism score；
 - Embedder 的特征还通过 **AdaIN** 注入 Generator，并通过 **MLP** 产生 **AdaIN parameters**。
 
-![Talking Head 架构：Landmarks 输入 Generator，RGB 与 landmarks 输入 Embedder，Discriminator 判断合成结果](slides/23_talking_head_architecture.jpg)
+![Talking Head 架构：Landmarks 输入 Generator，RGB 与 landmarks 输入 Embedder，Discriminator 判断合成结果](slides/23_talking_head_architecture.webp)
 
-![Talking Head 演示：同一组 landmark 驱动蒙娜丽莎等画像做出不同表情与姿态](slides/24_talking_head_demo.jpg)
+![Talking Head 演示：同一组 landmark 驱动蒙娜丽莎等画像做出不同表情与姿态](slides/24_talking_head_demo.webp)
 
 ---
 
@@ -467,7 +467,7 @@ PPT 上：原始的 D (original) 只输入 $x$，判断 “x is real image or no
 - 前面讲 Conditional GAN 时，说需要**输入与输出之间的对应关系**。
 - 但事实上，我们有机会在**不知道输入和输出之间对应关系**的情况下，教机器**怎么把输入的东西转成输出的东西**。
 
-![三种形态回顾：第 3 种 Unsupervised Conditional GAN 使用 unpaired data](slides/25_unsupervised_conditional_gan.jpg)
+![三种形态回顾：第 3 种 Unsupervised Conditional GAN 使用 unpaired data](slides/25_unsupervised_conditional_gan.webp)
 
 ### 11.2 最常见的应用：影像风格转换
 
@@ -484,7 +484,7 @@ PPT 上：原始的 D (original) 只输入 $x$，判断 “x is real image or no
 - 训练一个 Generator $G_{X \to Y}$：**输入 X domain 的图**（真实照片），输出 Y domain 的图。
 - 还需要训练一个 Discriminator $D_Y$：**给它看很多梵高的画作**，让它学会**看到梵高画作给高分，看到不是梵高的画作给低分**（PPT：Input image belongs to domain Y or not）。
 
-![Cycle GAN：Domain X 的照片输入 G_X→Y，输出交给 D_Y 判断是否属于 Domain Y](slides/26_cycle_gan_setup.jpg)
+![Cycle GAN：Domain X 的照片输入 G_X→Y，输出交给 D_Y 判断是否属于 Domain Y](slides/26_cycle_gan_setup.webp)
 
 ### 11.4 只靠 Discriminator 不够：Generator 会无视输入
 
@@ -492,7 +492,7 @@ PPT 上：原始的 D (original) 只输入 $x$，判断 “x is real image or no
 - **但光是这么做是不够的**：Generator 可能很快发现，Discriminator 看的只是它的输出，而 Discriminator 看到**梵高的自画像**会觉得很像梵高的画作。
 - 于是 Generator 就**永远都产生梵高的自画像**，**完全无视输入**（PPT：ignore input），反正这样可以骗过 Discriminator，训练就结束了。**但这显然不是我们要的。**
 
-![Generator 无视输入，永远输出梵高自画像来骗过 D_Y，标注 Not what we want](slides/27_cycle_gan_ignore_input.jpg)
+![Generator 无视输入，永远输出梵高自画像来骗过 D_Y，标注 Not what we want](slides/27_cycle_gan_ignore_input.webp)
 
 ### 11.5 加入第二个 Generator：还原输入
 
@@ -504,12 +504,12 @@ PPT 上：原始的 D (original) 只输入 $x$，判断 “x is real image or no
   - 它**不可以**产生梵高的自画像，因为如果把这张图片转成梵高的自画像，第二个 Generator **根本无法把自画像还原**；
   - 所以第一个 Generator 会想办法把图片**改成有梵高的画风**，但**原来图片里最重要的资讯仍然要保留下来**，第二个 Generator 才有办法还原。
 
-![加入第二个 Generator G_Y→X 把转换结果还原回原图，要求还原结果与输入越接近越好](slides/28_cycle_reconstruction.jpg)
+![加入第二个 Generator G_Y→X 把转换结果还原回原图，要求还原结果与输入越接近越好](slides/28_cycle_reconstruction.webp)
 
 - 如果第一个 Generator 输出的是梵高自画像，就会造成 **Lack of information for reconstruction**（缺少用于还原的资讯），无法还原原图。
 - “让还原的输出与输入越接近越好”这件事，叫做 **cycle consistency（循环一致性）**，这个技术因此叫做 **Cycle GAN**。
 
-![Cycle consistency：若中间输出是自画像，就缺少还原所需的资讯](slides/29_cycle_consistency.jpg)
+![Cycle consistency：若中间输出是自画像，就缺少还原所需的资讯](slides/29_cycle_consistency.webp)
 
 ### 11.6 Cycle GAN 是双向的
 
@@ -517,7 +517,7 @@ PPT 上：原始的 D (original) 只输入 $x$，判断 “x is real image or no
 - 反过来也可以：把 **Y 先转成 X**，这时需要一个 Discriminator $D_X$，判断 **Y 转 X 的结果像不像真实的照片**（PPT：scalar: belongs to domain X or not）；再用另一个 Generator $G_{X \to Y}$ 把 **X 转回 Y**，让输入与还原结果越接近越好。
 - 两个方向的 cycle consistency 一起训练。
 
-![双向 Cycle GAN：上方 X→Y→X 配合 D_Y，下方 Y→X→Y 配合 D_X，两个方向都要求 as close as possible](slides/30_bidirectional_cycle.jpg)
+![双向 Cycle GAN：上方 X→Y→X 配合 D_Y，下方 Y→X→Y 配合 D_X，两个方向都要求 as close as possible](slides/30_bidirectional_cycle.webp)
 
 **Cycle GAN 的目标函数（补充，便于复习）**：
 
@@ -549,7 +549,7 @@ $$
 
 ### 12.1 文字风格转换的架构
 
-![文字风格转换：负面句子 It is bad. 经 G_X→Y 变成正面句子 It is good.，再由 G_Y→X 还原；D_X、D_Y 分别判断负面与正面](slides/31_text_style_transfer_cycle.jpg)
+![文字风格转换：负面句子 It is bad. 经 G_X→Y 变成正面句子 It is good.，再由 G_Y→X 还原；D_X、D_Y 分别判断负面与正面](slides/31_text_style_transfer_cycle.webp)
 
 - 做文字风格转换时，Generator 的**输入是一个句子，输出也是一个句子**。
 - 输入输出分别是句子时，通常会选择 **sequence-to-sequence（Seq2seq）model** 作为 network 架构。
@@ -563,7 +563,7 @@ $$
   - 在**文字**上，Generator 的输出是文字、是 token，是 **discrete（离散）** 的。
   - 如果一个 network 中间有离散的东西（而不是连续的 representation），就会发现**不能微分**：中间 hidden layer 的输出是离散的文字，**整个 network 没有办法微分**，根本算不出微分。
 
-![Discrete Issue：Seq2seq model 输出离散 token 作为 hidden layer，与 D_Y 组成 large network，反向传播遇到困难](slides/32_discrete_issue.jpg)
+![Discrete Issue：Seq2seq model 输出离散 token 作为 hidden layer，与 D_Y 组成 large network，反向传播遇到困难](slides/32_discrete_issue.webp)
 
 ### 12.3 三类解决方法
 
@@ -577,7 +577,7 @@ PPT 列出 **Three Categories of Solutions**：
 | **Continuous Input for Discriminator** | Sai Rajeswar, et al., arXiv, 2017；Ofir Press, et al., ICML workshop, 2017；Zhen Xu, et al., EMNLP, 2017；Alex Lamb, et al., NIPS, 2016；Yizhe Zhang, et al., ICML, 2017 |
 | **“Reinforcement Learning”** | Yu, et al., AAAI, 2017；Li, et al., EMNLP, 2017；Tong Che, et al., arXiv, 2017；Jiaxian Guo, et al., AAAI, 2018；Kevin Lin, et al., NIPS, 2017；William Fedus, et al., ICLR, 2018 |
 
-![三类解决离散输出问题的方法：Gumbel-softmax、Continuous Input for Discriminator、Reinforcement Learning](slides/33_three_categories_of_solutions.jpg)
+![三类解决离散输出问题的方法：Gumbel-softmax、Continuous Input for Discriminator、Reinforcement Learning](slides/33_three_categories_of_solutions.webp)
 
 ---
 
@@ -602,7 +602,7 @@ PPT 列出 **Three Categories of Solutions**：
 | my doggy is sick | my doggy is my doggy |
 | my little doggy is sick | my little doggy is my little doggy |
 
-![英文文句改写：Negative sentence to positive sentence 的多组输入输出](slides/34_sentence_rewrite_english.jpg)
+![英文文句改写：Negative sentence to positive sentence 的多组输入输出](slides/34_sentence_rewrite_english.webp)
 
 老师口述的例子包括：I miss you → I love you；I don't love you → I love you；I can't do that → I can do that；sorry for doing such a horrible thing → thanks for doing a great thing。
 
@@ -622,7 +622,7 @@ PPT 列出 **Three Categories of Solutions**：
 | 我肚子痛的厉害 | 我生日快乐厉害 |
 | 感冒了，难受的说不出话来了！ | 感冒了，开心的说不出话来！ |
 
-![中文文句改写：负面句子转成正面句子的例子](slides/35_sentence_rewrite_chinese.jpg)
+![中文文句改写：负面句子转成正面句子的例子](slides/35_sentence_rewrite_chinese.webp)
 
 - 老师观察到：**机器显然觉得“胃部有毛病”的相反就是“生日快乐”**。它就是这样学到的，老师说“我也不知道为什么”，给它一些正面句子、一些负面句子，它就学成这样。
 - 有人会问这个系统有什么用？老师开玩笑说**基本上没有什么用处**；“但是如果你的老板说话特别负面，你就可以把这个东西装在耳机里，这样你的人生就会过得特别开心。”
@@ -649,7 +649,7 @@ PPT 对比：
 - **Supervised Learning**：Human Teacher 告诉机器 “This utterance is good morning.”，机器学会后说 “I can do speech recognition after teaching”。
 - **Unsupervised Learning**：机器 **Listening to human talking**，同时 **Reading text on the Internet**，然后 “I can automatically learn speech recognition”。
 
-![语音辨识：监督学习由人类老师提供文字标注；无监督学习只听人说话并阅读网络文字](slides/36_speech_recognition_supervised_unsupervised.jpg)
+![语音辨识：监督学习由人类老师提供文字标注；无监督学习只听人说话并阅读网络文字](slides/36_speech_recognition_supervised_unsupervised.webp)
 
 ### 14.3 怎么做：把两个领域换成语音与文字
 
@@ -666,7 +666,7 @@ PPT “Unsupervised Speech Recognition” 展示：
 - 下方是 **Phone-level Acoustic Pattern Discovery**，例如发现 $p_1 = \text{“AY”}$；
 - 引用：Liu, et al., INTERSPEECH, 2018；Chen, et al.
 
-![无监督语音辨识：语音转成音素序列，通过 Cycle GAN 与文字得到的音素序列对应，并进行音素级声学模式发现](slides/37_unsupervised_speech_pipeline.jpg)
+![无监督语音辨识：语音转成音素序列，通过 Cycle GAN 与文字得到的音素序列对应，并进行音素级声学模式发现](slides/37_unsupervised_speech_pipeline.webp)
 
 ### 14.4 实验结果
 
@@ -675,7 +675,7 @@ PPT “Unsupervised Speech Recognition” 展示：
 - **Error** 指的是**音素辨识错误率**。音素（phoneme）是什么？如果不知道，可以想成 **KK 音标**。
 - 在一个基准语料库上，已经可以做到 **33% 左右的错误率**，也就是说**对的比错的还要多**。
 
-![实验结果表：Matched 与 Nonmatched 两种设定下各方法的 FER 与 PER](slides/38_experimental_results_table.jpg)
+![实验结果表：Matched 与 Nonmatched 两种设定下各方法的 FER 与 PER](slides/38_experimental_results_table.webp)
 
 表格整理（FER / PER，单位 %；“-”表示未报告）：
 
@@ -718,7 +718,7 @@ PPT 是老师在文献上找到的一张图（修改自 Lopes, C. and Perdigão,
 
 也就是说：**在没有提供给机器任何 label、没有提供文字与语音对应关系的情况下，它已经可以和 30 年前的 supervised learning 做得一样好。**
 
-![语音辨识正确率随时间的进展：无监督学习在 2019 年已达到 30 年前监督学习的水平](slides/39_progress_curve.jpg)
+![语音辨识正确率随时间的进展：无监督学习在 2019 年已达到 30 年前监督学习的水平](slides/39_progress_curve.webp)
 
 ### 14.7 星际大战的故事
 
@@ -737,9 +737,9 @@ PPT 是老师在文献上找到的一张图（修改自 Lopes, C. and Perdigão,
 - 老师说今天讲的大概就是这样，**更多相关的 GAN 资讯请见上课录影**，PPT 上放出了 QR code（To Learn More ... You can learn more from the YouTube Channel）。
 - 然后**休息 10 分钟**，回来讲 **Transformer**。
 
-![三种形态回顾：Typical GAN、Conditional GAN、Unsupervised Conditional GAN](slides/40_three_categories_recap.jpg)
+![三种形态回顾：Typical GAN、Conditional GAN、Unsupervised Conditional GAN](slides/40_three_categories_recap.webp)
 
-![结尾页：QR code 与 To Learn More，引导到 YouTube 频道看更多 GAN 内容](slides/41_learn_more_qrcode.jpg)
+![结尾页：QR code 与 To Learn More，引导到 YouTube 频道看更多 GAN 内容](slides/41_learn_more_qrcode.webp)
 
 **三种形态回顾：**
 

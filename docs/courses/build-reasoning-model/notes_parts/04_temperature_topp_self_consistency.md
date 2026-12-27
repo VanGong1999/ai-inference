@@ -58,7 +58,7 @@
 课件上有一张示意性基准图，用来说明改进 LLM（无论基座还是推理模型）的 **两条主路**：左边是 **推理期缩放（inference-time scaling）**，右边是 **训练（training）**。`[0:00:31]`–`[0:00:54]`
 
 
-![左：推理期缩放（本章）；右：训练期缩放（第 5 章之后）。横轴都是对数尺度的算力](../slides/04-00-00-00.jpg)
+![左：推理期缩放（本章）；右：训练期缩放（第 5 章之后）。横轴都是对数尺度的算力](../slides/04-00-00-00.webp)
 
 *`[0:00:00]` 开场图。左图标题 Inference-time scaling (this chapter)，纵轴 Benchmark accuracy，横轴 Inference-time compute (log scale)，从 Less expensive 到 More expensive；标注 Spending more resources during inference can result in better accuracy，曲线上升后趋于变平。右图标题 Training (after chapter 5)，横轴 Training-time compute (log scale)，同样上升。*
 
@@ -75,14 +75,14 @@
 
 他拿出第一集就出现过的 **GPT-5.6** 不同 **reasoning effort** 模式图。可以把 reasoning effort 理解成一种推理期缩放：effort 越高，中间推理链用的 token 越多，准确率也往往越高。以 **GPT-5.6 Sol** 为例：从 no / low effort 开始有一次大跳，再往上加 effort，就是在花更多算力。横轴写的是 **API costs**，并不严格等于推理算力（开销结构未知），但他认为两者高度相关：推理算力越多，收费越高。曲线同样会饱和。拿 Sol 去比更小的 **Luna、Terra**：Luna Max、Terra Max、Sol Max 之间的差距，更像是在缩放 **训练算力**——Sol 比 Terra 大，Terra 比 Luna 大，更大的模型训练时 FLOPs 更多，通常也需要更多数据。在 Sol 内部再切换 effort，则是在缩放推理期算力。`[0:04:40]`–`[0:07:12]`
 
-![Artificial Analysis Coding Agent Index v1.1：GPT-5.6 Luna / Terra / Sol 等模型的 Index score 对 API cost，并标出 None / Low / Medium / High / Max 等 reasoning effort](../slides/04-00-07-12.jpg)
+![Artificial Analysis Coding Agent Index v1.1：GPT-5.6 Luna / Terra / Sol 等模型的 Index score 对 API cost，并标出 None / Low / Medium / High / Max 等 reasoning effort](../slides/04-00-07-12.webp)
 
 > 课件里的 **Artificial Analysis Coding Agent Index v1.1**（来源 artificialanalysis.ai）。横轴是 API cost（美元），纵轴是综合指数。可以看到 **GPT-5.6 Luna、Terra、Sol** 各自从 None/Low 到 Max 的曲线，以及 GPT-5.5、Claude Opus 4.8、Claude Fable 5、Grok 4.5、Gemini 3.1 Pro Preview、Muse Spark 1.1 等对照。同一模型内部拉高 effort，更像推理期缩放；不同尺寸（Luna < Terra < Sol）之间的差距，更像训练期缩放。`[0:07:12]`
 
 
 开头那张「算力 vs 准确率」图来自 **OpenAI o1 的博客**。他在课件里用了简化版；想看原始基准细节可以去读原文。**o1 是第一款被广泛称作 LLM 推理模型、真正掀起大波澜的模型。** `[0:07:12]`–`[0:07:47]`
 
-![OpenAI 博客 Learning to Reason with LLMs：o1 在训练期算力和测试期算力（均为对数横轴）上都随算力提升 AIME 准确率](../slides/04-00-07-50.jpg)
+![OpenAI 博客 Learning to Reason with LLMs：o1 在训练期算力和测试期算力（均为对数横轴）上都随算力提升 AIME 准确率](../slides/04-00-07-50.webp)
 
 > 他打开的原文：https://openai.com/index/learning-to-reason-with-llms/ 。正文写明：大规模强化学习让模型学会用思维链思考；表现会随 **更多强化学习（训练期算力）** 和 **更长思考（测试期算力）** 一起提升。左右两张图分别是 train-time compute 与 test-time compute。本集开头那张示意简图就是从这里简化来的。`[0:07:50]`
 
@@ -96,7 +96,7 @@
 本集做两块：
 
 
-![课程地图：本集进入第 3 部分 Inference techniques 里的 Advanced text generation and voting](../slides/04-00-09-30.jpg)
+![课程地图：本集进入第 3 部分 Inference techniques 里的 Advanced text generation and voting](../slides/04-00-09-30.webp)
 
 *`[0:09:30]` 前两段（常规 LLM 与 Evaluation）已打勾。箭头指向紫色的 Inference techniques：本集是 Advanced text generation and voting；Self-refinement 留到下一集。再往后才是 Training techniques（Reinforcement learning、Distillation）。*
 
@@ -113,7 +113,7 @@
 3. 为了实现 self-consistency sampling，先讲两个基础采样技术：**温度缩放（temperature scaling）** 和 **top-p 过滤（top-p filtering）**；
 4. 第三种方法（self-refinement，还要讲 log-probability scoring）留给下一集。`[0:09:27]`–`[0:11:23]`
 
-![本集三种推理期方法总览：① 加载预训练 LLM；② 思维链提示（本集）；③–⑤ 温度、top-p 与 self-consistency（本集）；⑥–⑦ logprob 与 self-refinement（下一集）](../slides/04-00-11-22.jpg)
+![本集三种推理期方法总览：① 加载预训练 LLM；② 思维链提示（本集）；③–⑤ 温度、top-p 与 self-consistency（本集）；⑥–⑦ logprob 与 self-refinement（下一集）](../slides/04-00-11-22.webp)
 
 > 课件总览。左边 CoT：在提示末尾加 “Explain step by step”，模型写出步骤并得到 83。中间 self-consistency：同一题得到 18、83、54、22 等，多数票是 83。右边 self-refinement 留到下一章：先给出不完整的 21，再根据批评改成 83。`[0:11:22]`
 
@@ -142,7 +142,7 @@
 
 函数本身仍做那些事：prompt 是字符串 → 编码成 token ID → 做成张量 → 迭代新生成的 token、收集起来；若 **`verbose=True`** 就打印，再解码回文本。另外增加 **`generate` 的关键字参数（kwargs）**，以便传入温度等设置。函数签名里的尾逗号「有没有都无所谓」，只是风格问题。改完先确认 flex 版在默认设置下仍和旧函数一样能工作。`[0:20:55]`–`[0:22:50]`
 
-![`generate_text_stream_concat_flex`：用 generate_func 插拔底层生成器，并用 **generate_kwargs 传入温度等参数](../slides/04-00-23-35.jpg)
+![`generate_text_stream_concat_flex`：用 generate_func 插拔底层生成器，并用 **generate_kwargs 传入温度等参数](../slides/04-00-23-35.webp)
 
 > 完整函数体。`generate_func is None` 时回退到 `generate_text_basic_stream_cache`；调用时把 `**generate_kwargs` 传进去。`input_ids` 被放到签名里的 `device` 上。`[0:23:35]`
 
@@ -153,11 +153,11 @@
 
 他重跑时遇到一个现场 bug。屏幕上的经过是：先用 **`get_device()`** 把模型加载到 **Apple Silicon GPU（MPS）** 上（输出 `Using Apple Silicon GPU (MPS)`），随后又执行了 **`device = torch.device("cpu")`**（口播里他曾说成 CUDA，**以屏幕为准**）。于是后面编码出来的 `input_ids` 和已经在 MPS 上的权重不在同一设备。
 
-![模型已在 MPS 上加载之后，又把 device 变量改成了 cpu](../slides/04-00-23-18.jpg)
+![模型已在 MPS 上加载之后，又把 device 变量改成了 cpu](../slides/04-00-23-18.webp)
 
 > 上方单元格用 `get_device()` 加载到 MPS；下方又写了 `device = torch.device("cpu")`。注释里本来建议「这一章第一次先用 CPU」，但他是在模型加载 **之后** 才改 device，已经晚了。`[0:23:18]`
 
-![报错原文：RuntimeError: Placeholder storage has not been allocated on MPS device!](../slides/04-00-24-10.jpg)
+![报错原文：RuntimeError: Placeholder storage has not been allocated on MPS device!](../slides/04-00-24-10.webp)
 
 > 现场报错不是一句抽象的「设备不匹配」，而是 **`RuntimeError: Placeholder storage has not been allocated on MPS device!`**。正确做法是保证 **`input_ids` 和模型在同一设备**：把 device 的定义移到加载之前，或手动 **`model.to(device)`**。修好后开始正常打印文本。`[0:24:10]`
 
@@ -170,7 +170,7 @@
 
 第一种技巧是 **chain-of-thought prompting**：只稍稍改提示。在原有的 “you are a helpful math assistant …” 模板上，加上经典的 **“let's think step by step”**。这来自论文 **《Large Language Models are Zero-Shot Reasoners》**，有时能带来很大的准确率跳升。`[0:24:46]`–`[0:25:50]`
 
-![论文 Large Language Models are Zero-Shot Reasoners（Kojima 等，arXiv:2205.11916，2023-01-29）](../slides/04-00-25-38.jpg)
+![论文 Large Language Models are Zero-Shot Reasoners（Kojima 等，arXiv:2205.11916，2023-01-29）](../slides/04-00-25-38.webp)
 
 > 他打开的 arXiv 页面。摘要里的经典句就是在提示末尾加上 **“Let's think step by step”**，即零样本思维链（Zero-Shot-CoT）。`[0:25:38]`
 
@@ -179,11 +179,11 @@
 
 换上 CoT 提示再生成：之前答案很短，现在模型会走中间步骤，几乎像一个推理模型。那还要不要专门训练推理模型？还要——继续训练会 **更好**，数字稍后给。就这道题而言，这么简单的修改已经足以给出正确答案 **83**。MATH-500 上的完整对比留到实现完所有方法之后。`[0:27:00]`–`[0:28:29]`
 
-![prompt_cot = prompt + "\\n\\nExplain step by step."，模型开始写 Step 1 列方程、Step 2 去分母](../slides/04-00-28-00.jpg)
+![prompt_cot = prompt + "\\n\\nExplain step by step."，模型开始写 Step 1 列方程、Step 2 去分母](../slides/04-00-28-00.webp)
 
 > 在原模板后追加 **Explain step by step.**（他在这个 Qwen3 0.6B 上觉得这句比经典的 Let's think step by step 稍好）。`generate_func=generate_text_basic_stream_cache`。模型写出：½(3x−9)=x+37，两边乘 2 得到 3x−9=2x+74。`[0:28:00]`
 
-![最终化简 x=83，并给出 \boxed{83}](../slides/04-00-28-02.jpg)
+![最终化简 x=83，并给出 \boxed{83}](../slides/04-00-28-02.webp)
 
 > 同一段生成的结尾：x−9=74，再加 9 得到 **x=83**，最终答案 **`\boxed{83}`**。不加这句提示时，同一道题基座是答错的。`[0:28:02]`
 
@@ -214,14 +214,14 @@ Self-consistency 是一种多数投票：让模型生成 **不同** 的答案，
 
 现场逐步复现：文本 → token ID → 在 **`torch.inference_mode`** 下前向（省内存）→ 模型会生成一段输出，他们只关心 **最后一个、新的那个 token**（若这里不清楚，回到第 2 集：模型总是生成「右移一位」的下一个 token）。该 logits 的形状是 **(1, 151936)**：1 是 batch 维。argmax 得到的词表下标在演示里是 **19846**，解码后就是 Berlin。`[0:35:16]`–`[0:37:27]`
 
-![ex_prompt = "The capital of Germany is"，max_new_tokens=1，输出 Berlin](../slides/04-00-35-18.jpg)
+![ex_prompt = "The capital of Germany is"，max_new_tokens=1，输出 Berlin](../slides/04-00-35-18.webp)
 
 > 用 flex 函数、只生成 1 个新 token，贪心结果就是 **Berlin**。`[0:35:18]`
 
 
 他用 Matplotlib 把这张分数图画出来（自称不是最强的画图者，通常是从自己的「图库」里复制旧代码再改）。logits 有正有负、在零附近；最高的那根是 Berlin。`[0:37:27]`–`[0:38:20]`
 
-![plot_scores_bar(next_token_logits)：横轴词表下标约 19800–19900，Berlin 对应最高柱，接近 20](../slides/04-00-38-05.jpg)
+![plot_scores_bar(next_token_logits)：横轴词表下标约 19800–19900，Berlin 对应最高柱，接近 20](../slides/04-00-38-05.webp)
 
 > 只截取词表的约 100 个下标，否则 151,936 维会细到看不见。最高柱标了 **Berlin**，logit 接近 20；其它可正可负。argmax 永远选这一根。`[0:38:05]`
 
@@ -242,7 +242,7 @@ Self-consistency 是一种多数投票：让模型生成 **不同** 的答案，
 
 他定义 **`scale_logits_by_temperature`**：就是上面的除法，并加一个条件 **不允许温度为负**，作为安全检查。画图时改用折线而不是柱状图——离散的 token 按理说该用柱，但多条温度曲线叠在一起时柱状图太吵，折线更好读（他承认这在技术上不完全「正确」）。蓝色是原始 logits；橙色虚线是温度 **0.5**，峰更高，但最高点仍是 Berlin；温度 **5.0** 时整体变平，随机性更大。`[0:40:45]`–`[0:42:30]`
 
-![plot_logits_with_temperature：蓝色原始 logits，橙色虚线 T=0.5（更尖），绿色点线 T=5.0（更平）；最高点仍是 Berlin](../slides/04-00-41-30.jpg)
+![plot_logits_with_temperature：蓝色原始 logits，橙色虚线 T=0.5（更尖），绿色点线 T=5.0（更平）；最高点仍是 Berlin](../slides/04-00-41-30.webp)
 
 > `plot_logits_with_temperature(..., temps=(0.5, 5.0))`。图例写明 **T=0.5 (sharper)**、**T=5.0 (flatter)**。温度 0.5 时 Berlin 的峰被抬得更高（大约到 40）；温度 5 时整条曲线被压得很平。最高点始终还是 Berlin。`[0:41:30]`
 
@@ -255,7 +255,7 @@ Self-consistency 是一种多数投票：让模型生成 **不同** 的答案，
 
 演示：原始 logits 可正可负，求和没有约束；softmax 之后各项在 0 和 1 之间、总和为 1。很多项是科学计数法表示的接近 0 的小数（例如大约 0.0003）。画成概率图后，最大的仍在原先 Berlin 的下标附近（口播回忆是 19846）。温度 5 只是为了 **可视化**：若用更正常的温度，其它柱会小到几乎看不见。`[0:45:30]`–`[0:47:27]`
 
-![softmax 之后的概率柱状图；并打印 Token ID 19,846 的概率为 0.0003（这是温度=5、为了看清尾巴时的数值）](../slides/04-00-47-42.jpg)
+![softmax 之后的概率柱状图；并打印 Token ID 19,846 的概率为 0.0003（这是温度=5、为了看清尾巴时的数值）](../slides/04-00-47-42.webp)
 
 > 图上最高柱仍落在 Berlin 附近。屏幕打印：`Token ID 19,846 probability: tensor([0.0003], dtype=torch.bfloat16)`。注意这是 **温度取 5、为了把小概率画出来** 时的值；正常低温度下，Berlin 的概率会高得多，其它柱会更接近 0。`[0:47:42]`
 
@@ -280,7 +280,7 @@ Self-consistency 是一种多数投票：让模型生成 **不同** 的答案，
 
 注意设备：采样若在 CPU 上进行，`next_token` 会落到 CPU 上，而模型可能在 CUDA 或 MPS 上。要先记下 **原始输入所在的设备**，再把 next_token 搬回去。不必单独存变量也可以直接搬，但保留原设备值通常更稳妥。`[0:56:48]`–`[0:57:36]`
 
-![带温度的生成循环：temperature 为 None 或 0 时走 argmax；否则 scale_logits_by_temperature → softmax → multinomial（在 CPU 上）→ next_token.to(orig_device)](../slides/04-00-59-00.jpg)
+![带温度的生成循环：temperature 为 None 或 0 时走 argmax；否则 scale_logits_by_temperature → softmax → multinomial（在 CPU 上）→ next_token.to(orig_device)](../slides/04-00-59-00.webp)
 
 > 屏幕上的关键新行：`orig_device = token_ids.device`；`next_token = torch.multinomial(probas.cpu(), num_samples=1)`，然后 **`next_token = next_token.to(orig_device)`**。这样即使采样在 CPU 上做（更利于复现），下一个 token 也会回到模型和 KV cache 所在的设备。`[0:59:00]`
 
@@ -302,7 +302,7 @@ Self-consistency 是一种多数投票：让模型生成 **不同** 的答案，
 
 15 万维的真实 logits 很难用手眼排序演示，于是他改用只有 **10 个元素的玩具 logits**。先做温度缩放，再 softmax：和应为 1，最小值大约 **0.031**，最大值大约 **45%**，出现在位置 **4**（以屏幕为准）。画出这 10 个概率后，再排序并画累计和的阶梯图：第一级是最大的一个，第二级是最大的两个之和，依此类推，一直加到 1。`[1:00:58]`–`[1:04:48]`
 
-![第 4.5 节 Balancing diversity and coherence with top-p sampling，以及 10 维玩具 logits](../slides/04-01-01-32.jpg)
+![第 4.5 节 Balancing diversity and coherence with top-p sampling，以及 10 维玩具 logits](../slides/04-01-01-32.webp)
 
 > 玩具 logits 为 `[-0.7, -3.0, 0.1, -1.2, 2.0, -1.0, -0.5, -2.0, 0.3, 1.5]`，用来手工看排序和累计和。后面打印最大概率约为 **0.4538**。`[1:01:32]`
 
@@ -311,7 +311,7 @@ Self-consistency 是一种多数投票：让模型生成 **不同** 的答案，
 
 更常见的约定是：**把刚刚越过阈值的那一个也算进来**。这里差别很大（2 个变成 3 个）；但在 15 万词表里，保留 1000 个还是 1001 个，实践中几乎没有感觉。本集采用这种「包含越过阈值的那个」的常见约定，于是保留 **3 个** token。`[1:06:13]`–`[1:07:13]`
 
-![两种 top-p 切法：cumsum <= 0.8 只留 2 个 token；更常见的 (cumsum - sorted_probas) < top_p 会把越过阈值的那个也算进去，留下 3 个](../slides/04-01-07-12.jpg)
+![两种 top-p 切法：cumsum <= 0.8 只留 2 个 token；更常见的 (cumsum - sorted_probas) < top_p 会把越过阈值的那个也算进去，留下 3 个](../slides/04-01-07-12.webp)
 
 > 累计和为 `[0.4538, 0.7290, 0.8119, 0.8798, …, 1.0000]`。`keep_mask = cumsum <= 0.8` 只在前两项为 True（Tokens kept: 2），因为第三项 0.8119 已经越过 0.8。注释写明更常见的写法：`keep_mask = (cumsum - sorted_probas) < top_p`，于是 **Tokens kept: 3**。本集采用后一种。`[1:07:12]`
 
@@ -326,7 +326,7 @@ Self-consistency 是一种多数投票：让模型生成 **不同** 的答案，
 
 把带温度的生成函数再复制一份，改成带 top-p 的版本，增加 **`top_p`，默认 `None`**（默认不做过滤）。Top-p 发生在 **softmax 之后、multinomial 之前**：先丢掉低概率，再采样。`[1:10:23]`–`[1:11:15]`
 
-![`generate_text_top_p_stream_cache`：增加 temperature 与 top_p 参数；温度为 None 或 0 时仍走 argmax](../slides/04-01-11-00.jpg)
+![`generate_text_top_p_stream_cache`：增加 temperature 与 top_p 参数；温度为 None 或 0 时仍走 argmax](../slides/04-01-11-00.webp)
 
 > 新函数从 `reasoning_from_scratch.qwen3` 引入 KVCache。循环里先记下 `orig_device = token_ids.device`。若 `top_p` 不是 None，就在 softmax 之后、multinomial 之前做过滤。`[1:11:00]`
 
@@ -335,7 +335,7 @@ Self-consistency 是一种多数投票：让模型生成 **不同** 的答案，
 
 用 flex 函数换上这个版本，设比较合理的值，例如 **top-p = 0.8、温度 = 0.5**。现场得到一个答案 **18**，仍然不对；但多次采样会得到不同结果。这样就可以进入多数投票 / self-consistency 了。笔记本大约走到 **4.6 节**，本章高潮到来。`[1:12:27]`–`[1:13:43]`
 
-![同一设置（temperature=0.5，top_p=0.8）连续两次调用，分别得到 \boxed{20} 和 \boxed{11}；下方开始 4.6 节 self-consistency](../slides/04-01-16-00.jpg)
+![同一设置（temperature=0.5，top_p=0.8）连续两次调用，分别得到 \boxed{20} 和 \boxed{11}；下方开始 4.6 节 self-consistency](../slides/04-01-16-00.webp)
 
 > 采样已经能给出不同答案（这里是 20 和 11，都还不是 83）。下一步就是多次采样再做多数投票。`[1:16:00]`
 
@@ -356,13 +356,13 @@ Self-consistency 是一种多数投票：让模型生成 **不同** 的答案，
 
 他展示一篇论文。口播说是 **DeepSeekMath version two**，并提到它像是建立在某个 **DeepSeek 3.2** 类模型之上、力求做成能冲击奥赛金牌级难题的数学模型。屏幕上的标题应以此为准：
 
-![论文首页：DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning，arXiv:2511.22570v1，2025-11-27](../slides/04-01-18-10.jpg)
+![论文首页：DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning，arXiv:2511.22570v1，2025-11-27](../slides/04-01-18-10.webp)
 
 > 完整标题是 **DeepSeekMath-V2: Towards Self-Verifiable Mathematical Reasoning**（DeepSeek-AI；arXiv:2511.22570v1，2025-11-27；代码 https://github.com/deepseek-ai/DeepSeek-Math-V2）。摘要提到在 IMO 2025 和 CMO 2024 上取得金牌级分数，以及 Putnam 2024 上 118/120。口播里的「3.2」并未出现在这一页标题中，故不把它当成论文正式名称。`[1:18:10]`
 
 文章很长，他只拉一张图：横轴是 **Max Sequential Iterations**（有点像 self-refinement 的迭代轮数；下一集再讲更简单的 self-refinement，这里可先忽略迭代轴的细节），蓝色实线是 **Pass@1**，橙色点线是 **Best@32**（让模型生成 32 个答案再选最好的，例如用多数投票）。
 
-![IMO Shortlist 2024 上的 Figure 2：Pass@1 与 Best@32 随最大顺序迭代次数 1–8 上升；Best@32 始终明显高于 Pass@1](../slides/04-01-19-55.jpg)
+![IMO Shortlist 2024 上的 Figure 2：Pass@1 与 Best@32 随最大顺序迭代次数 1–8 上升；Best@32 始终明显高于 Pass@1](../slides/04-01-19-55.webp)
 
 > 图题：Proof quality improvements as the maximum sequential iterations varies from 1（无 refinement）to 8（初始生成再加最多 7 轮基于 self-verification 的 refinement）。屏幕上的分数大约是：Pass@1 从 **0.15** 升到 **0.27**；Best@32 从 **0.26** 升到 **0.42**。同一迭代次数下，Best@32 几乎总是明显高于 Pass@1，有时接近翻倍。`[1:19:55]`
 
@@ -396,7 +396,7 @@ Self-consistency 是一种多数投票：让模型生成 **不同** 的答案，
 
 生成更多答案当然更贵：5 个答案大约就是 1 个答案的 **5 倍**开销（还要多生成 4 份）。这是否值得？他跑了很多实验，有的要 **好几天**，所以不在视频里现场跑。数据集仍是上一集的 MATH-500。下面这张表 **以屏幕为准**（口播里的「大约 40%、48%、30%、42%、52%、55%」都是四舍五入）：`[1:29:02]`–`[1:35:07]`
 
-![MATH-500 上 12 种方法的准确率与耗时对照表](../slides/04-01-29-35.jpg)
+![MATH-500 上 12 种方法的准确率与耗时对照表](../slides/04-01-29-35.webp)
 
 *`[1:29:35]` 笔记本中的完整对照表。同一张表在 `[1:33:35]`（`04-01-33-35.jpg`）再次出现，数字相同。*
 

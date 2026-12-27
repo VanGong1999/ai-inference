@@ -29,7 +29,7 @@
 
 老师开场说「这边又要话说从头」，先回到**所有影像生成模型本质上共同的目标**。
 
-![影像生成模型的共同目标：从简单分布采样 z 经过 Network 生成图片 x](slides/s_01.jpg)
+![影像生成模型的共同目标：从简单分布采样 z 经过 Network 生成图片 x](slides/s_01.webp)
 
 - 输入端有一个**简单的 distribution**，而且是**你知道怎么采样**的分布。通常就是 **Gaussian distribution**，一般设成 **mean 为 0、每一个 dimension 的 variance 为 1**。
 - 从这个简单分布里 **sample 出一个 vector**，记作 $z$，再把 $z$ 丢进一个 network。
@@ -49,7 +49,7 @@ $$
 
 ## 2. 加上文字条件（Condition）的情况（约 02:30–04:00）
 
-![加上文字 Condition 的影像生成：目标仍然是一个 distribution](slides/s_02.jpg)
+![加上文字 Condition 的影像生成：目标仍然是一个 distribution](slides/s_02.webp)
 
 - 实际做影像生成时，不只是「生成图」而已；**更常见的应用是直接给一段文字，让模型把图生成出来**。
 - 但这在原理上**和刚才讲的共同目标没有什么不同**。多加的这段文字通常叫做 **condition**。
@@ -68,7 +68,7 @@ $$
 
 **多数影像生成模型采取的都是 Maximum Likelihood Estimation（最大似然估计）。**
 
-![Maximum Likelihood Estimation：模型分布 P_theta 与真实分布 P_data](slides/s_03.jpg)
+![Maximum Likelihood Estimation：模型分布 P_theta 与真实分布 P_data](slides/s_03.webp)
 
 ### 3.1 符号定义
 
@@ -77,7 +77,7 @@ $$
 - **$P_{\text{data}}(x)$**：**真正的**图片 distribution（图中蓝色）。
 - 两个分布之间的虚线箭头和「???」表示：我们要回答的问题是，**怎样让这两个分布接近**。
 
-![从 P_data 中采样训练图片 x^1 到 x^m](slides/s_04.jpg)
+![从 P_data 中采样训练图片 x^1 到 x^m](slides/s_04.webp)
 
 ### 3.2 操作步骤
 
@@ -86,7 +86,7 @@ $$
    - **搜集训练资料的过程，就是从全世界所有可能的图（也就是 $P_{\text{data}}$）里取样出一些 image。**
 2. **假设我们能够计算 $P_\theta$ 产生某一张图的概率。** 也就是说，随便给一张图 $x^i$，都可以算出这个由参数 $\theta$ 的 network 产生的分布 $P_\theta$ 生成 $x^i$ 的概率 $P_\theta(x^i)$。
 
-![Maximum Likelihood 目标：让训练图片的似然乘积最大；P_theta 的概率难以直接计算](slides/s_05.jpg)
+![Maximum Likelihood 目标：让训练图片的似然乘积最大；P_theta 的概率难以直接计算](slides/s_05.webp)
 
 - 老师特别说明：这件事情**实际上可能做不到**。因为 $P_\theta$ 非常复杂，**它不是一个 Gaussian distribution**，而是一个难以想象的复杂分布。随便给你一张图，你可能算不出这张图由这个 distribution 产生的概率。
 - 但没有关系，**先假设我们可以做到这件事**（画面中 "We can compute $P_\theta(x^i)$" 下面标了红色「???」，意思就是这一步其实并不容易，后面会用 lower bound 来处理）。
@@ -112,7 +112,7 @@ $$
 
 ### 4.1 取 log：乘积变求和
 
-![取 log 后，似然乘积变成 log 似然之和](slides/s_06.jpg)
+![取 log 后，似然乘积变成 log 似然之和](slides/s_06.webp)
 
 - 在乘积 $\prod_{i=1}^{m} P_\theta(x^i)$ 前面**取一个 log**。**取 log 不会影响最终找出来的结果**，因为 log 是单调递增函数。
 - **log 把相乘变成相加**：
@@ -127,7 +127,7 @@ $$
 
 ### 4.2 求和近似为期望，再写成积分
 
-![求和近似为期望并写成积分，减去与 theta 无关的常数项](slides/s_07.jpg)
+![求和近似为期望并写成积分，减去与 theta 无关的常数项](slides/s_07.webp)
 
 - 上式可以**近似**为：从 $P_{\text{data}}$ 中取 $x$，计算 $\log P_\theta(x)$，再取期望：
 
@@ -168,7 +168,7 @@ $$
 
 ### 4.4 合并两项，得到 KL Divergence
 
-![Maximum Likelihood 等于 Minimize KL Divergence](slides/s_08.jpg)
+![Maximum Likelihood 等于 Minimize KL Divergence](slides/s_08.webp)
 
 - 减去这一项的好处：两项都含有 $P_{\text{data}}(x)$，可以**合并在一起**。利用 $\log a - \log b = \log \frac{a}{b}$：
 
@@ -227,7 +227,7 @@ $$
 
 ### 5.1 $P_\theta(x)$ 的定义
 
-![VAE 中 P_theta(x) 等于对 z 积分 P(z) P_theta(x|z)](slides/s_09.jpg)
+![VAE 中 P_theta(x) 等于对 z 积分 P(z) P_theta(x|z)](slides/s_09.webp)
 
 - $P_\theta(x)$ 是什么？就是把从 Gaussian distribution sample 出来的 vector $z$，通过 network 所形成的 distribution。
 - 照理说，$P_\theta(x)$ 应该写成：
@@ -242,7 +242,7 @@ $$
 
 ### 5.2 第一种定义：完全相同为 1，否则为 0
 
-![确定性定义：G(z) 等于 x 时概率为 1，否则为 0](slides/s_10.jpg)
+![确定性定义：G(z) 等于 x 时概率为 1，否则为 0](slides/s_10.webp)
 
 - 你可以这样定义：如果给一个 $z$，通过 network 以后产生出来的**正好**就是要计算概率的那个 $x$，就说 $z$ 产生 $x$ 的概率是 1；反之是 0：
 
@@ -254,7 +254,7 @@ P_\theta(x \mid z) =
 \end{cases}
 $$
 
-![这种定义下，算出来的概率可能会几乎都是 0](slides/s_11.jpg)
+![这种定义下，算出来的概率可能会几乎都是 0](slides/s_11.webp)
 
 - **这样定义的坏处**：算出来的概率**可能几乎都是 0**。
 - 原因：从 Gaussian distribution 里不管怎么 sample，sample 出来经过 network 的结果，都很难和某张 image **完完全全一模一样**。
@@ -262,7 +262,7 @@ $$
 
 ### 5.3 VAE 的假设：network 输出是 Gaussian 的 mean
 
-![VAE 假设 G(z) 是 Gaussian 的 mean，P_theta(x|z) 正比于 exp 负的 L2 距离](slides/s_12.jpg)
+![VAE 假设 G(z) 是 Gaussian 的 mean，P_theta(x|z) 正比于 exp 负的 L2 距离](slides/s_12.webp)
 
 - 怎么办？**VAE 是这样假设的**：输入一个 $z$，输出 $G(z)$，**这个 $G(z)$ 代表一个 Gaussian distribution 的 mean**（画面标注 "Mean of Gaussian"）。
 - 于是 $P_\theta(x \mid z)$ 的 probability density 满足：
@@ -289,7 +289,7 @@ $$
 
 ### 6.2 第 1 步：引入任意分布 $q(z \mid x)$
 
-![log P_theta(x) 写成对 z 积分 q(z|x) log P(x)，其中 q(z|x) 可以是任意分布](slides/s_13.jpg)
+![log P_theta(x) 写成对 z 积分 q(z|x) log P(x)，其中 q(z|x) 可以是任意分布](slides/s_13.webp)
 
 $$
 \log P_\theta(x) = \int_z q(z \mid x)\, \log P(x)\, dz
@@ -340,7 +340,7 @@ $$
 
 ### 6.5 第 4 步：log 把乘除拆成相加
 
-![拆成两项，第二项是 q(z|x) 与 P(z|x) 之间的 KL divergence](slides/s_14.jpg)
+![拆成两项，第二项是 q(z|x) 与 P(z|x) 之间的 KL divergence](slides/s_14.webp)
 
 - **log 里面的相乘可以拆成相加**，所以拆成两项：
 
@@ -369,7 +369,7 @@ $$
 
 ### 6.6 第 5 步：利用 KL divergence 非负得到下界
 
-![KL 项大于等于 0，因此 log P_theta(x) 大于等于第一项，即 lower bound](slides/s_15.jpg)
+![KL 项大于等于 0，因此 log P_theta(x) 大于等于第一项，即 lower bound](slides/s_15.webp)
 
 - 说它是 KL divergence 有什么重要性？**KL divergence 永远大于等于 0。**
 - 两个 distribution 一模一样时，KL divergence 等于 0；两个 distribution 不一样时，KL divergence 大于 0。所以这一项**永远 $\ge 0$**（画面橙色标注 "$\ge 0$"）。
@@ -391,7 +391,7 @@ $$
 
 ### 6.7 第 6 步：写成期望形式
 
-![VAE 的 lower bound，q(z|x) 就是 Encoder](slides/s_16.jpg)
+![VAE 的 lower bound，q(z|x) 就是 Encoder](slides/s_16.webp)
 
 - 因为是用 $q(z \mid x)$ 加权后对 $z$ 积分，所以这一项其实就是**对 $q(z \mid x)$ 这个 distribution 取期望值**：
 
@@ -418,7 +418,7 @@ $$
 
 ## 7. DDPM：如何计算 $P_\theta(x_0)$（约 20:30–23:30）
 
-![DDPM 的逐步去噪过程，以及 denoise model 输出作为 Gaussian 的 mean](slides/s_17.jpg)
+![DDPM 的逐步去噪过程，以及 denoise model 输出作为 Gaussian 的 mean](slides/s_17.webp)
 
 ### 7.1 生成过程
 
@@ -450,7 +450,7 @@ $$
 
 ### 7.3 整条生成链的概率
 
-![DDPM 中 P_theta(x_0) 是对所有中间变量 x_1 到 x_T 的积分](slides/s_18.jpg)
+![DDPM 中 P_theta(x_0) 是对所有中间变量 x_1 到 x_T 的积分](slides/s_18.webp)
 
 - 整个 DDPM 产生某一张 image $x_0$ 的概率，可以写成下面这个**看起来非常复杂的式子**：
 
@@ -481,7 +481,7 @@ $$
 
 ## 8. 课堂问答（约 23:30–25:00）
 
-![回答问题：大 T 与小 t 的区别，以及参数下标 theta 的含义](slides/s_19.jpg)
+![回答问题：大 T 与小 t 的区别，以及参数下标 theta 的含义](slides/s_19.webp)
 
 ### 8.1 大 $T$ 和小 $t$ 差在哪里？
 
@@ -518,7 +518,7 @@ $$
 
 ### 9.1 VAE 与 DDPM 的 lower bound 对照
 
-![VAE 与 DDPM 的 lower bound 形式对照](slides/s_20.jpg)
+![VAE 与 DDPM 的 lower bound 形式对照](slides/s_20.webp)
 
 - 上一页是 VAE 的 lower bound。
 - **DDPM 有一个和 VAE 形式上几乎一模一样、其实就是一模一样的 lower bound。**
@@ -631,7 +631,7 @@ $$
 
 ### 9.3 $q$ 在 DDPM 中的含义：Forward Process
 
-![DDPM 中 q(x_1:x_T|x_0) 是 Forward Process，即 Diffusion Process](slides/s_21.jpg)
+![DDPM 中 q(x_1:x_T|x_0) 是 Forward Process，即 Diffusion Process](slides/s_21.webp)
 
 - **在 VAE 里面，$q(z \mid x)$ 是 Encoder。**
 - **在 DDPM 里面，$q(x_1 : x_T \mid x_0)$ 就是 diffusion process，也就是加 noise 的过程，即 forward process**（画面红色标注 "Forward Process (Diffusion Process)"）。
@@ -642,7 +642,7 @@ $$
 
 ### 9.4 Forward process 的联合分布如何计算
 
-![Forward process 的联合分布分解为逐步加噪条件概率的乘积](slides/s_22.jpg)
+![Forward process 的联合分布分解为逐步加噪条件概率的乘积](slides/s_22.webp)
 
 - 如果想算 $q(x_1 : x_T \mid x_0)$，它长这个样子：
 

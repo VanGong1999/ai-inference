@@ -70,14 +70,14 @@
 
 ## 1. 开场与 Welcome
 
-![标题页：Office Hours 27 与两位嘉宾](slides/01_title.jpg)
+![标题页：Office Hours 27 与两位嘉宾](slides/01_title.webp)
 
 本场标题页：**vLLM Office Hours #27 · Special Topic: Intro to llm-d for distributed LLM inference**。嘉宾：
 
 - **Michael Goin** — Principal Software Engineer, Red Hat · **vLLM Committer**
 - **Carlos Costa** — Distinguished Engineer, **IBM Research**
 
-![Welcome：互动、录像、Slack](slides/02_welcome.jpg)
+![Welcome：互动、录像、Slack](slides/02_welcome.webp)
 
 Housekeeping（幻灯）：保持互动、本场录像并直播、录像上 YouTube、跟进问题去 **vLLM Developer Slack**、鼓励转发直播帖。本段录像从 Michael 进入 **v0.9.1** 更新切入（口播 “without further ado…」）。
 
@@ -85,7 +85,7 @@ Housekeeping（幻灯）：保持互动、本场录像并直播、录像上 YouT
 
 ## 2. 近两周预告与 vLLM 简介
 
-![What's new / Upcoming](slides/03_whats_new_upcoming.jpg)
+![What's new / Upcoming](slides/03_whats_new_upcoming.webp)
 
 **vLLM Project Update** 幻灯点名本周发布：**vLLM 0.9.1**——**Magistral** 模型、**FlexAttention**、**Multi-node serving optimization**。
 
@@ -95,7 +95,7 @@ Housekeeping（幻灯）：保持互动、本场录像并直播、录像上 YouT
 - **[June 26]** Intro to **GuideLLM**
 - **[July 10]** 征集选题
 
-![About vLLM：安装与生态](slides/04_about_vllm.jpg)
+![About vLLM：安装与生态](slides/04_about_vllm.webp)
 
 幻灯示例：
 
@@ -106,11 +106,11 @@ vllm serve deepseek-ai/DeepSeek-R1-0528 -tp 8
 
 口号数字：**Millions of Downloads**、**>1000 Contributors**、**>20 Sponsors**；模型家族与后端横跨 Llama / Granite / Gemma / Qwen / DeepSeek / Mistral 与 CUDA / ROCm / Gaudi·XPU / TPU / Neuron / CPU。
 
-![About vLLM：特性清单](slides/05_about_vllm_features.jpg)
+![About vLLM：特性清单](slides/05_about_vllm_features.webp)
 
 特性侧强调：文本 / Embeddings / Multimodal / Reward / Rerank / Encoder-Decoder；量化 **INT8 / FP8 / INT4 / FP4 / KV Cache**；**CUTLASS / Triton / torch.compile**；**Chunked Prefill、Prefix Caching、Multi-LoRA、Speculative Decoding、Disaggregated Prefill**；Tool calling / Structured Outputs；**Tensor / Pipeline / Expert / Data Parallelism**。
 
-![Red Hat 对 vLLM 的贡献版图](slides/06_redhat_contributions.jpg)
+![Red Hat 对 vLLM 的贡献版图](slides/06_redhat_contributions.webp)
 
 Red Hat 贡献轴：Inference Kernels（FP8/INT8 CUTLASS、W4A16 Marlin/Machete、2:4 sparse、MoE Grouped GEMM）、**torch.compile** 融合、**llm-compressor / compressed-tensors**、系统开销（MQLLM、V1 AsyncLLM/EngineCore）、生产指标与 Grafana 等。
 
@@ -118,7 +118,7 @@ Red Hat 贡献轴：Inference Kernels（FP8/INT8 CUTLASS、W4A16 Marlin/Machete�
 
 ## 3. vLLM v0.9.1：大规模服务与模型支持
 
-![v0.9.1 Highlights 页](slides/07_v091_highlights.jpg)
+![v0.9.1 Highlights 页](slides/07_v091_highlights.webp)
 
 屏幕大标题数字：**🎉 274 commits from 123 contributors, including 27 new contributors! 🎉**（口播约说 “over 270 … 123 … 27 new」，以屏幕 **274 / 123 / 27** 为准）。
 
@@ -143,7 +143,7 @@ Red Hat 贡献轴：Inference Kernels（FP8/INT8 CUTLASS、W4A16 Marlin/Machete�
 
 ## 4. v0.9.1：硬件、引擎特性与 API 弃用
 
-![v0.9.1 Hardware & Engine](slides/08_v091_hardware_engine.jpg)
+![v0.9.1 Hardware & Engine](slides/08_v091_hardware_engine.webp)
 
 **Hardware Support & Performance**
 
@@ -164,7 +164,7 @@ Michael 交棒：**Carlos Costa**。
 
 ## 5. 专题交接：llm-d
 
-![Special Topic 标题](slides/09_special_topic_llmd.jpg)
+![Special Topic 标题](slides/09_special_topic_llmd.webp)
 
 Carlos 自报：IBM Research Distinguished Engineer，负责公有云 AI 创新议程，与 Red Hat、业务线及社区紧密协作。开场即回应聊天里关于 **Dynamo** 等同类栈的问题：赛道上有多套方案，**llm-d** 选择以 **Kubernetes 为中心**，避免再发明一套运维轮子。
 
@@ -172,7 +172,7 @@ Carlos 自报：IBM Research Distinguished Engineer，负责公有云 AI 创新�
 
 ## 6. 为何需要分布式推理
 
-![Scaling Inference 痛点](slides/10_scaling_inference.jpg)
+![Scaling Inference 痛点](slides/10_scaling_inference.webp)
 
 幻灯论点：
 
@@ -187,7 +187,7 @@ Carlos 自报：IBM Research Distinguished Engineer，负责公有云 AI 创新�
 
 ## 7. llm-d 平台总览与价值主张
 
-![llm-d Kubernetes 原生平台总览](slides/11_llmd_platform_overview.jpg)
+![llm-d Kubernetes 原生平台总览](slides/11_llmd_platform_overview.webp)
 
 副标题：**A Kubernetes-native distributed inference platform for serving at scale**。
 
@@ -214,7 +214,7 @@ Carlos 自报：IBM Research Distinguished Engineer，负责公有云 AI 创新�
 
 ## 8. 开源发布与社区动能
 
-![From OSS launch to organic community](slides/12_community_momentum.jpg)
+![From OSS launch to organic community](slides/12_community_momentum.webp)
 
 时间线：**OSS Joint launch → Industry-wide coalition → Organic growth**。屏幕标出 **>1K GitHub star**；伙伴名单含 CoreWeave、Google、Nvidia、Red Hat、IBM、AMD、Cerebras、Alibaba、BentoML、OWASP、高校等。页脚：**7+ active SIGs, weekly community meeting**。
 
@@ -224,17 +224,17 @@ Carlos 自报：IBM Research Distinguished Engineer，负责公有云 AI 创新�
 
 ## 9. 目标用例：方差、路由、P/D、QoS
 
-![Core Features Deep Dive 分隔页](slides/13_core_features_deep_dive.jpg)
+![Core Features Deep Dive 分隔页](slides/13_core_features_deep_dive.webp)
 
 中途有人举手问是否有 **llm-d 原始论文**。Carlos：llm-d 是多组件 / 技术组合；请从 **llm-d.ai** 博客入手，文中再链到各参考文献。
 
-![用例：请求方差与缓存路由](slides/14_use_cases_variance_routing.jpg)
+![用例：请求方差与缓存路由](slides/14_use_cases_variance_routing.webp)
 
 - 请求形态差异：RAG（长入短出）、Reasoning（短/中入、长出）→ 实例负载不均，decode 期尤甚
 - 过载抬高 **ITL**，形成恶化反馈环
 - **把请求路由到已缓存先前计算的副本**，延迟可有数量级改善
 
-![用例：P/D 分离与 QoS 光谱](slides/15_use_cases_pd_qos.jpg)
+![用例：P/D 分离与 QoS 光谱](slides/15_use_cases_pd_qos.webp)
 
 - Prefill：并行、算力界；Decode：逐 token、带宽界；同副本混跑浪费资源
 - 引用：Google TPU 上用分离改善首 token；DeepSeek 大规模激进分离
@@ -244,7 +244,7 @@ Carlos 自报：IBM Research Distinguished Engineer，负责公有云 AI 创新�
 
 ## 10. Inference Request Routing（GIE / EPP）
 
-![Inference Request Routing 设计](slides/16_inference_request_routing.jpg)
+![Inference Request Routing 设计](slides/16_inference_request_routing.webp)
 
 设计基座：**Gateway API + EPP（Endpoint Picker）**，依托 CNCF **Gateway API Inference Extension（GIE）**；正在推动 GIE 更可插拔（scorers / filters、调度机制与数据层）。
 
@@ -259,11 +259,11 @@ Carlos 自报：IBM Research Distinguished Engineer，负责公有云 AI 创新�
 
 ## 11. 自动化部署与请求流架构
 
-![Automated deployment 终端](slides/17_automated_deployment.jpg)
+![Automated deployment 终端](slides/17_automated_deployment.webp)
 
 演示 **llm-d-deployer / quickstart** 风格流程：应用 **kgateway / GAIE**、创建 `llm-d` namespace、pull secret、HF token secret、serverside-apply 等（屏幕日志可见 `clusterrolebinding`、`deployment.apps/kgateway condition met` 等）。
 
-![请求流架构总图](slides/18_request_flow_architecture.jpg)
+![请求流架构总图](slides/18_request_flow_architecture.webp)
 
 组件关系（屏幕）：
 
@@ -272,7 +272,7 @@ Carlos 自报：IBM Research Distinguished Engineer，负责公有云 AI 创新�
 - **Decode / Prefill** 路径；Decode 侧 **Routing Sidecar** + **vLLM**
 - **LMCache**（+ Metadata）与 **NIXL**
 
-![curl 示例](slides/19_request_flow_curl.jpg)
+![curl 示例](slides/19_request_flow_curl.webp)
 
 示例 `POST .../v1/completions`，`model: llama4`，长 prompt 询问 AI-aware routing 与 prefill/decode disaggregation，`max_tokens: 500`。
 
@@ -280,31 +280,31 @@ Carlos 自报：IBM Research Distinguished Engineer，负责公有云 AI 创新�
 
 ## 12. 请求流逐步拆解（Scheduler → Sidecar → NIXL → LMCache）
 
-![Gateway 组装请求](slides/20_request_flow_gateway.jpg)
+![Gateway 组装请求](slides/20_request_flow_gateway.webp)
 
 EPP 日志：`LLM request assembled...`——智能路由建立在 **Gateway API Inference Extension + Endpoint Picker**。
 
-![Scheduler：多种感知](slides/21_request_flow_scheduler.jpg)
+![Scheduler：多种感知](slides/21_request_flow_scheduler.webp)
 
 Inference Scheduler：**Session / Prefix / KVCache / Prefill·Decode aware**。日志链：`Scheduling a request` → filter plugin → scorer → `Got pod scores` → `prefix-aware-scorer` → `Selecting a pod with the max score…`
 
-![P/D：Opportunistic / Opt-In](slides/22_request_flow_pd_decision.jpg)
+![P/D：Opportunistic / Opt-In](slides/22_request_flow_pd_decision.webp)
 
 P/D 策略标注：**Opportunistic**、**Opt-In**。可按 prompt 长度等过滤：很长才走分离，短请求可直达 decode；也可关掉 P/D 只跑其他 filter。
 
-![Sidecar 发往 Prefiller](slides/23_request_flow_sidecar_prefiller.jpg)
+![Sidecar 发往 Prefiller](slides/23_request_flow_sidecar_prefiller.webp)
 
 Decode pod 的 routing-proxy：`running NIXL protocol V2` → `sending request to prefiller`（示例 `url="http://10.129.6.14:8000"`）。
 
-![Prefill 侧收到远程 decode 标记](slides/24_request_flow_prefill_logs.jpg)
+![Prefill 侧收到远程 decode 标记](slides/24_request_flow_prefill_logs.webp)
 
 Prefill vLLM：`kv_transfer_params` 含 `do_remote_decode: True` 等；`POST /v1/completions` **200 OK**。
 
-![NIXL 回传 block ids](slides/25_request_flow_nixl_params.jpg)
+![NIXL 回传 block ids](slides/25_request_flow_nixl_params.webp)
 
 Sidecar 收到 prefiller 响应后的 `kv_transfer_params` 示例字段：`do_remote_prefill:true`、`remote_block_ids:[1,2]`、`remote_engine_id`、`remote_host`、`remote_port:5557`，再 `sending request to decoder`。
 
-![LMCache hit 与 Decode](slides/26_request_flow_lmcache_decode.jpg)
+![LMCache hit 与 Decode](slides/26_request_flow_lmcache_decode.webp)
 
 Decode vLLM / LMCache 屏幕数字：
 
@@ -313,7 +313,7 @@ Decode vLLM / LMCache 屏幕数字：
 - `Storing KV cache for 1 out of 257 tokens`
 - 最终 `POST /v1/completions` **200 OK**
 
-![Request complete](slides/27_request_flow_complete.jpg)
+![Request complete](slides/27_request_flow_complete.webp)
 
 EPP：`Request handled` → `LLM response assembled` → `Response generated`。口播总结整条路径：过滤 → 评分 →（可选）sidecar 远程 prefill → NIXL/LMCache 装载 KV → decode 完成。
 
@@ -321,7 +321,7 @@ EPP：`Request handled` → `LLM response assembled` → `Response generated`。
 
 ## 13. KV Cache 感知路由 Demo
 
-![Demo 场景期望](slides/28_kvcache_aware_routing_demo.jpg)
+![Demo 场景期望](slides/28_kvcache_aware_routing_demo.webp)
 
 **Scenario**
 
@@ -333,7 +333,7 @@ EPP：`Request handled` → `LLM response assembled` → `Response generated`。
 - 1 与 2 应落到**同一 pod**，最大化 **KV-cache reuse**
 - 3 可落到其他 pod 做负载均衡
 
-![Demo：三个并行聊天窗口](slides/29_demo_placeholder.jpg)
+![Demo：三个并行聊天窗口](slides/29_demo_placeholder.webp)
 
 界面标题 **KVCache Aware Routing Demo**，副标题 **LLM-D Inference Demo · 3 Parallel Sessions**：
 
@@ -342,15 +342,15 @@ EPP：`Request handled` → `LLM response assembled` → `Response generated`。
 - **Chat3**：System Prompt「This is application 2 system prompt, also with a total of 10k words.」；User Prompt「When will you become sentient?」
 
 
-![Demo 架构：GIE / Envoy / Decode·Prefill](slides/30_demo_setup.jpg)
+![Demo 架构：GIE / Envoy / Decode·Prefill](slides/30_demo_setup.webp)
 
 图示：**GIE → Envoy**，两侧 **Decode Pod**（Sidecar + vLLM + NIXL connector），另有 **Prefill Pod**。
 
-![Demo Flow 终端布局：两个 Decode Pod 与一个 Prefill Pod](slides/32_demo_flow_placeholder.jpg)
+![Demo Flow 终端布局：两个 Decode Pod 与一个 Prefill Pod](slides/32_demo_flow_placeholder.webp)
 
 现场终端分成三块：**Decode Pod 1**、**Decode Pod 2**（各自再分成 **Sidecar** 与 **vLLM**）和 **Prefill Pod**（**vLLM**）。
 
-![Demo Flow Part 1–4](slides/31_demo_flow_parts.jpg)
+![Demo Flow Part 1–4](slides/31_demo_flow_parts.webp)
 
 | Part | Scenario | Expected |
 | --- | --- | --- |
@@ -359,9 +359,9 @@ EPP：`Request handled` → `LLM response assembled` → `Response generated`。
 | 3 | 同长 system + 另一短 user | 未缓存增量不够长 → 不走 P/D |
 | 4 | 另一长 system + 短 user | 未缓存部分够长 → 再走 P/D |
 
-![现场：KVCache Aware Routing 终端](slides/40_live_kvcache_demo_terminal.jpg)
+![现场：KVCache Aware Routing 终端](slides/40_live_kvcache_demo_terminal.webp)
 
-![现场：Same pod address](slides/41_live_kvcache_demo_same_pod.jpg)
+![现场：Same pod address](slides/41_live_kvcache_demo_same_pod.webp)
 
 口播演示要点：先跑带 system prompt 的请求——**无 cache，填充 KV 约 3 seconds**；再以共享 system prompt 的另一用户命中同一 endpoint（屏幕标注 **Same pod address**），日志可见 `kvcache-aware-scorer`、endpoint IP（如 **10.129.5.179**）等。本段 demo **刻意隔离展示 routing**，不完全展开完整 P/D 数字。
 
@@ -369,9 +369,9 @@ EPP：`Request handled` → `LLM response assembled` → `Response generated`。
 
 ## 14. 基准测试：A100 六节点曲线
 
-![A100：ITL / TTFT / Throughput vs QPS](slides/33_benchmark_a100_charts.jpg)
+![A100：ITL / TTFT / Throughput vs QPS](slides/33_benchmark_a100_charts.webp)
 
-![现场讲解同一张 Benchmarking 页](slides/42_live_benchmark_a100.jpg)
+![现场讲解同一张 Benchmarking 页](slides/42_live_benchmark_a100.webp)
 
 
 配置（屏幕，含幻灯拼写 *Insturct*）：
@@ -396,7 +396,7 @@ EPP：`Request handled` → `LLM response assembled` → `Response generated`。
 
 ## 15. 基准测试：2×8×H100 三场景
 
-![H100 三场景 TTFT vs QPS + Key Observations](slides/34_benchmark_h100_scenarios.jpg)
+![H100 三场景 TTFT vs QPS + Key Observations](slides/34_benchmark_h100_scenarios.webp)
 
 设定（屏幕）：
 
@@ -423,15 +423,15 @@ EPP：`Request handled` → `LLM response assembled` → `Response generated`。
 
 ## 16. Next steps：KV 管理与路线图
 
-![What's next 分隔](slides/35_whats_next.jpg)
+![What's next 分隔](slides/35_whats_next.webp)
 
-![KV Cache Management 下一步](slides/36_next_steps_detail.jpg)
+![KV Cache Management 下一步](slides/36_next_steps_detail.webp)
 
 **Current**：用 **LMCache offloading** 做基础 offload / indexing / 共享；后端可插拔（含共享存储）。
 
 **Future**：度量共享存储；减少中间层——**llm-d 直连 connector**、GPU direct 到存储、存储兼做索引与 KV；**tiered KV** 基准。
 
-![Next steps 清单与链接](slides/37_next_steps_roadmap.jpg)
+![Next steps 清单与链接](slides/37_next_steps_roadmap.webp)
 
 屏幕清单：
 
@@ -449,9 +449,9 @@ EPP：`Request handled` → `LLM response assembled` → `Response generated`。
 - https://inviter.co/llm-d-slack
 - https://github.com/llm-d/llm-d-deployer/tree/main/quickstart
 
-![Let's have a discussion](slides/38_discussion.jpg)
+![Let's have a discussion](slides/38_discussion.webp)
 
-![Get involved with vLLM](slides/39_get_involved.jpg)
+![Get involved with vLLM](slides/39_get_involved.webp)
 
 Carlos 致谢后进入 Q&A；Michael 主持聊天区问题。
 
@@ -461,7 +461,7 @@ Carlos 致谢后进入 Q&A；Michael 主持聊天区问题。
 
 问答期间共享画面主要停在 **Next steps**（第 **37** 页），右侧保留摄像头条。
 
-![Q&A：停在 Next steps](slides/43_qa_discussion_next_steps.jpg)
+![Q&A：停在 Next steps](slides/43_qa_discussion_next_steps.webp)
 
 ### Q1. 是否有 llm-d「原论文」？（专题中段举手）
 
@@ -469,7 +469,7 @@ Carlos 致谢后进入 Q&A；Michael 主持聊天区问题。
 
 ### Q2. Doug：除了把请求打到「某主机上的某 LLM pod」，是否覆盖超大模型跨节点分布式（如 Ray 类）？
 
-![Q&A：多节点 / 并行](slides/44_qa_doug_multinode.jpg)
+![Q&A：多节点 / 并行](slides/44_qa_doug_multinode.webp)
 
 **答（Carlos）**：今天路由描述的是 **单节点装得下的模型** 的多副本场景。任何超出单节点的并行 / **multi-node** 支持是路线图第二项相关工作，**进行中**，尚未作为已交付能力宣称。
 
@@ -479,7 +479,7 @@ Carlos 致谢后进入 Q&A；Michael 主持聊天区问题。
 
 ### Q4. llm-d 是否在做 **fast cold start / autoscaling** 优化？
 
-![Q&A：冷启动](slides/45_qa_cold_start.jpg)
+![Q&A：冷启动](slides/45_qa_cold_start.webp)
 
 **答**：正好落在 autoscaling 工作流。关键两块：
 
@@ -490,7 +490,7 @@ Carlos 致谢后进入 Q&A；Michael 主持聊天区问题。
 
 ### Q5. 模型加载具体技术？是否会用 **NIXL** 做装模（不只 KV transfer）？GDS / cuFile？
 
-![Q&A：NIXL / 装模](slides/46_qa_model_loading_nixl.jpg)
+![Q&A：NIXL / 装模](slides/46_qa_model_loading_nixl.webp)
 
 **答（Carlos）**：IBM Research 侧在 NIXL 之前已开始相关工作，含对 **Hugging Face safetensors** 路径加入更直接的 CUDA 调用等。**NIXL** 是很好的抽象，项目里已用于 KV；存储 / Vast 等伙伴也在相关讨论中，预期会更多采用 NIXL 实现。邀请听众加入设计讨论。
 
@@ -498,7 +498,7 @@ Carlos 致谢后进入 Q&A；Michael 主持聊天区问题。
 
 ### 收尾
 
-![Q&A 收尾](slides/47_qa_closing_get_involved.jpg)
+![Q&A 收尾](slides/47_qa_closing_get_involved.webp)
 
 欢迎继续在 **llm-d Slack** / **vLLM Slack**、GitHub issues/PRs 跟进；强调开源由用户兴趣驱动。口播结束语接近 “happy building / take care」。
 

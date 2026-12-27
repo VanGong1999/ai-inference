@@ -53,7 +53,7 @@
 
 单卡和多卡其实是同一类问题： **compute（ALU、tensor core）离 data 很远**。单卡时数据可能远在 HBM；多卡时，你要的东西可能远在另一张 GPU 上，必须搬过来。
 
-![统一主题与广义层次：NVLink / NVSwitch，再往外是 InfiniBand / Ethernet](../slides/07/07-00-02-05.jpg)
+![统一主题与广义层次：NVLink / NVSwitch，再往外是 InfiniBand / Ethernet](../slides/07/07-00-02-05.webp)
 
 *黄条之上是主题句：orchestrate computation to avoid data transfer bottlenecks。`[0:02:05]`*
 
@@ -70,7 +70,7 @@
 
 为什么要多 GPU？两点，不要混：
 
-![为什么要多卡：装不下，或想用更多 FLOPs 训得更快](../slides/07/07-00-04-20.jpg)
+![为什么要多卡：装不下，或想用更多 FLOPs 训得更快](../slides/07/07-00-04-20.webp)
 
 *`[0:04:20]`*
 
@@ -92,7 +92,7 @@
 
 **Collective operations** 是分布式编程的概念原语，1980 年代平行计算文献里就有，不是为大模型新发明的。**Collective** 的意思是：你指定一种覆盖许多设备的通信模式，而不是自己管理点对点。系统可以因此做得更好、更快。
 
-![集合通信开场：1980 年代以来的经典原语](../slides/07/07-00-06-18.jpg)
+![集合通信开场：1980 年代以来的经典原语](../slides/07/07-00-06-18.webp)
 
 *`[0:06:18]`*
 
@@ -102,7 +102,7 @@
 - **Rank**：某一台设备 / GPU（例如 0、1、2、3），也可以是 TPU。
 - **World size**：设备总数（例子里是 **4**）。
 
-![八种操作：基础四件套、训练主力三件套、MoE 的 all-to-all](../slides/07/07-00-08-22.jpg)
+![八种操作：基础四件套、训练主力三件套、MoE 的 all-to-all](../slides/07/07-00-08-22.webp)
 
 *`[0:08:22]`*
 
@@ -118,14 +118,14 @@
 
 **Gather**：scatter 的逆操作，把各 rank 上的碎块收回到 rank 0。是理解 **all-gather** 的垫脚石。
 
-![Gather：各 rank 的 0、1、2、3 收到 rank 0 上拼起来](../slides/07/07-00-10-28.jpg)
+![Gather：各 rank 的 0、1、2、3 收到 rank 0 上拼起来](../slides/07/07-00-10-28.webp)
 
 *屏幕标题写 opposite of scatter。`[0:10:28]`*
 
 
 **Reduce**：从所有 rank 收集碎片，并对它们做结合律/交换律运算（sum / min / max），结果写到 rank 0。例子：四个 rank 分别是 `0, 1, 2, 3`，reduce-sum 后 rank 0 得到 **6**。是理解 **all-reduce** 的垫脚石。目标 rank 不必永远是 0，调用时指定即可。
 
-![Reduce 到 rank 0 得到 6，是 all-reduce 的垫脚石](../slides/07/07-00-12-02.jpg)
+![Reduce 到 rank 0 得到 6，是 all-reduce 的垫脚石](../slides/07/07-00-12-02.webp)
 
 *`[0:12:02]`*
 
@@ -146,13 +146,13 @@
 
 **All-reduce = reduce-scatter + all-gather**。同一组输入，每个 rank 最后都得到完整的 `[6, 10, 14, 18]`。用例：反向之后把不同数据分片上的梯度求和，并且 **每张卡都保留完整参数**（这就是后面的 DDP）。把 all-reduce 拆成这两步，是为了给 ZeRO / FSDP 这类「不必人人都持有完整参数」的算法留出灵活性。
 
-![Reduce-scatter 的输入输出，以及 All-reduce = reduce-scatter + all-gather](../slides/07/07-00-15-38.jpg)
+![Reduce-scatter 的输入输出，以及 All-reduce = reduce-scatter + all-gather](../slides/07/07-00-15-38.webp)
 
 *注释写明反向后「求和但分散存储」。`[0:15:38]`*
 
 **All-to-all**：最一般，每个 rank 给每个其他 rank 都送一块。讲义例子像一次转置：rank 0 的 `[0, 1, 2, 3]` 分别送给 0/1/2/3，四张卡最后得到 `[0, 4, 8, 12]`、`[1, 5, 9, 13]`、…。用途：MoE 里每个 rank 既有数据分片又有一部分 expert，要把 token 路由到对应 expert。切得均衡时它看起来像转置；也能处理不均衡，但应尽量均衡。
 
-![All-to-all 的输入输出：均衡时看起来像转置](../slides/07/07-00-18-52.jpg)
+![All-to-all 的输入输出：均衡时看起来像转置](../slides/07/07-00-18-52.webp)
 
 *注释：Useful for MoEs；balanced splits look like transpose。`[0:18:52]`*
 
@@ -169,7 +169,7 @@
 
 认真训大模型时是数据中心拓扑：
 
-![典型数据中心层次：节点内 NVLink 1.8 TB/s，pod 内 InfiniBand ~0.05 TB/s](../slides/07/07-00-26-20.jpg)
+![典型数据中心层次：节点内 NVLink 1.8 TB/s，pod 内 InfiniBand ~0.05 TB/s](../slides/07/07-00-26-20.webp)
 
 *口播特别声明：**256 这个节点数是随口编的**；**8 张卡/节点** 才是典型值。`[0:26:20]`*
 
@@ -185,7 +185,7 @@
 
 **绕过 CPU** 是这一节的硬件要点：
 
-![以太网要过 CPU；RDMA 让 GPU 直接读写另一张卡的内存](../slides/07/07-00-27-42.jpg)
+![以太网要过 CPU；RDMA 让 GPU 直接读写另一张卡的内存](../slides/07/07-00-27-42.webp)
 
 *`[0:27:42]`*
 
@@ -196,7 +196,7 @@
 
 两项进展：
 
-![GB200/GB300 NVL72：8 卡/托盘 × 9 托盘/机柜 = 72 张卡一个 NVLink 域](../slides/07/07-00-28-00.jpg)
+![GB200/GB300 NVL72：8 卡/托盘 × 9 托盘/机柜 = 72 张卡一个 NVLink 域](../slides/07/07-00-28-00.webp)
 
 *Advancements 第一条。`[0:28:00]`*
 
@@ -213,7 +213,7 @@
 
 `setup()` 会设置 `MASTER_ADDR` / `MASTER_PORT`。注意：这只是进程间的元数据和协调；**真正的数据走 NCCL**，否则会非常慢。有 CUDA 就 `init_process_group("nccl")`，Percy 演示用笔记本时走 gloo。
 
-![setup：MASTER_ADDR 只做协调；有 CUDA 则 init NCCL 进程组](../slides/07/07-00-38-32.jpg)
+![setup：MASTER_ADDR 只做协调；有 CUDA 则 init NCCL 进程组](../slides/07/07-00-38-32.webp)
 
 *注释在讲义里写得很明确：actual data goes through NCCL。`[0:38:32]`*
 
@@ -226,7 +226,7 @@
 
 课堂例子（数据与第 3 节表格一致，只是每个 rank 的输入是 `tensor([0, 1, 2, 3]) + rank`）：
 
-![all-reduce 代码：原地 SUM，然后再做 reduce-scatter](../slides/07/07-00-46-20.jpg)
+![all-reduce 代码：原地 SUM，然后再做 reduce-scatter](../slides/07/07-00-46-20.webp)
 
 *检查器停在 rank=0、world_size=4。`[0:46:20]`*
 
@@ -247,7 +247,7 @@
 
 测量规模：`world_size=4`，`num_elements = 100 * 1024**2` = **104857600**（口播说「1 亿个元素」，屏幕是 100×1024²）。
 
-![all-reduce 计时：warmup，synchronize + barrier，再 `time.time()`](../slides/07/07-00-48-05.jpg)
+![all-reduce 计时：warmup，synchronize + barrier，再 `time.time()`](../slides/07/07-00-48-05.webp)
 
 *`[0:48:05]`*
 
@@ -260,7 +260,7 @@
 
 各 rank 时间可以不同（不同进程）；要报一个数可以取平均。是好是坏，要换成 **有效带宽** 来看，类似于第 2 讲的 MFU。
 
-![有效带宽公式：sent_bytes = size × 2 × (world_size−1)](../slides/07/07-00-50-42.jpg)
+![有效带宽公式：sent_bytes = size × 2 × (world_size−1)](../slides/07/07-00-50-42.webp)
 
 *注释：有效带宽约 2 × size_bytes / total_duration，与 world_size、环/树拓扑无关。`[0:50:42]`*
 
@@ -283,20 +283,20 @@ reduce-scatter 类似，但 **没有那个 2 倍**（只做 all-reduce 的一半
 
 Part 2 用深层 MLP 演示三种切法。数据并行的切法是：**按 batch 切数据，每张卡拿一份切片，但每张卡都持有完整参数**。
 
-![数据并行示意图：沿 batch 切开，各卡保留完整模型](../slides/07/07-01-02-10.jpg)
+![数据并行示意图：沿 batch 切开，各卡保留完整模型](../slides/07/07-01-02-10.webp)
 
 *标题：each rank gets a slice of the data。`[1:02:10]`*
 
 
 演示规模：`batch_size = 128`，`num_dim = 1024`，`world_size = 4`，于是 **`local_batch_size = 32`**。讲义里为了演示，先在 rank 0 生成整份数据再切片；实践中 **每个 rank 应只加载自己的数据**，避免这个瓶颈。
 
-![数据切分：128 条变成每卡 32 条](../slides/07/07-00-58-18.jpg)
+![数据切分：128 条变成每卡 32 条](../slides/07/07-00-58-18.webp)
 
 *检查器：start_index=0、end_index=32 对应 rank 0。`[0:58:18]`*
 
 每张卡为每一层建一份完整的 `num_dim × num_dim` 参数，并各自持有一份 **AdamW（lr=1e-3）** 优化器状态。训练循环几乎就是普通单卡训练，**唯一差别**在反向之后：
 
-![DDP 训练循环：反向后对 param.grad 做 all-reduce 平均](../slides/07/07-01-00-00.jpg)
+![DDP 训练循环：反向后对 param.grad 做 all-reduce 平均](../slides/07/07-01-00-00.webp)
 
 *注释写着 ONLY difference between standard training and DDP。`[1:00:00]`*
 
@@ -311,7 +311,7 @@ Part 2 用深层 MLP 演示三种切法。数据并行的切法是：**按 batch
 
 stdout 里一步之后的 loss **各不相同**，参数摘要却相同（都是 `1024x1024[-0.0299...]` 这一组），正好对上讲义的三条笔记：
 
-![DDP 小结；下一讲用 all-gather + reduce-scatter 做 FSDP/ZeRO](../slides/07/07-00-56-30.jpg)
+![DDP 小结；下一讲用 all-gather + reduce-scatter 做 FSDP/ZeRO](../slides/07/07-00-56-30.webp)
 
 *`[0:56:30]`*
 
@@ -325,7 +325,7 @@ stdout 里一步之后的 loss **各不相同**，参数摘要却相同（都是
 
 张量并行 **不切数据**（演示里每张卡都拿完整的 `128 × 1024`），而是 **把每一层的参数按宽度切开**。每张卡拿到每一层的一块，因此每层都要通信激活，通信量比 DDP 大。
 
-![张量并行示意图：切每层的宽度，传输全部数据/激活](../slides/07/07-01-03-30.jpg)
+![张量并行示意图：切每层的宽度，传输全部数据/激活](../slides/07/07-01-03-30.webp)
 
 *标题：each rank gets part of each layer, transfer all data/activations。`[1:03:30]`*
 
@@ -339,7 +339,7 @@ stdout 里一步之后的 loss **各不相同**，参数摘要却相同（都是
 - 然后 **all-gather** 各卡的激活，再 `torch.cat(..., dim=1)` 拼回 `batch_size × num_dim`
 - **每一层都要做一次**
 
-![列切张量并行：局部 matmul 之后 all-gather 激活并拼接](../slides/07/07-01-07-12.jpg)
+![列切张量并行：局部 matmul 之后 all-gather 激活并拼接](../slides/07/07-01-07-12.webp)
 
 *`[1:07:12]`*
 
@@ -365,7 +365,7 @@ stdout 里四个 rank 前向结束后都打印 `128x1024[4.0669...]`，说明 ga
 
 ## 11. 还缺什么，以及怎么选切法
 
-![还缺的事项，以及三种切法在 Part 2 目录里的位置](../slides/07/07-01-16-45.jpg)
+![还缺的事项，以及三种切法在 Part 2 目录里的位置](../slides/07/07-01-16-45.webp)
 
 *`[1:16:45]`*
 
@@ -383,7 +383,7 @@ stdout 里四个 rank 前向结束后都打印 `128x1024[4.0669...]`，说明 ga
 
 TPU / JAX 那一侧（屏幕链到 Levanter）：你往往只需定义模型和 **sharding 策略**，编译器决定要插入哪些通信。这很诱人，但本课故意用 PyTorch、并且用很「原语」的集合操作，就是为了看清机械过程。
 
-![课末 Summary：四种切法，以及 DDP vs FSDP/ZeRO](../slides/07/07-01-19-38.jpg)
+![课末 Summary：四种切法，以及 DDP vs FSDP/ZeRO](../slides/07/07-01-19-38.webp)
 
 *`[1:19:38]`*
 

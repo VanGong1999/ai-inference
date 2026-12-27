@@ -66,7 +66,7 @@
 
 ## 1. 开场与嘉宾介绍
 
-![标题页：Office Hours #24 与嘉宾](slides/01_title.jpg)
+![标题页：Office Hours #24 与嘉宾](slides/01_title.webp)
 
 本场标题页：**vLLM Office Hours #24 - April 24, 2025** · **Special Topic: Performance Optimization of vLLM on Google TPUs**。嘉宾：
 
@@ -85,7 +85,7 @@
 
 ## 2. Housekeeping 与观众点名
 
-![Housekeeping：互动、录像、Slack](slides/02_housekeeping.jpg)
+![Housekeeping：互动、录像、Slack](slides/02_housekeeping.webp)
 
 Housekeeping（幻灯）：
 
@@ -100,7 +100,7 @@ Sasa 给出联系邮箱口播：**sasa@redhat.com**；Michael 口播约为 **mgo
 
 ## 3. 近两周预告：v0.8.4、Structured Outputs、torch.compile、NYC Meetup
 
-![What’s New / Upcoming](slides/03_whats_new_upcoming.jpg)
+![What’s New / Upcoming](slides/03_whats_new_upcoming.webp)
 
 **vLLM Project Update**
 
@@ -125,7 +125,7 @@ Michael 强调：今天的 TPU 优化主要落在 **vLLM V1 backend for TPUs**�
 
 ## 4. About vLLM 与 Red Hat 贡献
 
-![About vLLM：定位与生态](slides/04_about_vllm.jpg)
+![About vLLM：定位与生态](slides/04_about_vllm.webp)
 
 Michael 回顾 vLLM：
 
@@ -133,9 +133,9 @@ Michael 回顾 vLLM：
 - 硬件：NVIDIA / AMD / **Google TPU** / AWS Neuron / Intel Gaudi·XPU / Huawei Ascend / **x86·ARM CPU**。
 - 能力面：Text / Embeddings / Multimodal / Reward / Rerank；量化 **INT8 / FP8 / INT4 / FP4 / KV Cache**；**CUTLASS / Triton / torch.compile**；**Chunked Prefill、Prefix Caching、Multi-LoRA、Speculative Decoding、Disaggregated Prefill**；Tool / Structured Outputs；**Tensor / Pipeline / Expert / Data Parallelism**。
 
-![About vLLM：特性清单展开](slides/05_about_vllm_features.jpg)
+![About vLLM：特性清单展开](slides/05_about_vllm_features.webp)
 
-![Red Hat 对 vLLM 的贡献版图](slides/06_redhat_contributions.jpg)
+![Red Hat 对 vLLM 的贡献版图](slides/06_redhat_contributions.webp)
 
 Red Hat 贡献轴（幻灯）：
 
@@ -145,7 +145,7 @@ Red Hat 贡献轴（幻灯）：
 - **System Overhead**：v0.6.0 时代 MQLLM / Async；**V1**：AsyncLLM、EngineCore 等
 - **Production Features**：指标、Grafana、structured output / tool 等开源集成
 
-![vLLM Inference Server in Red Hat AI](slides/07_redhat_ai_hybrid.jpg)
+![vLLM Inference Server in Red Hat AI](slides/07_redhat_ai_hybrid.webp)
 
 产品侧口号：**Deliver Optimized Models and vLLM Across Hybrid Architectures**——模型家族（Llama / Qwen / DeepSeek / Gemma / Mistral / Molmo / Phi / Nemotron / Granite 等）经 **vLLM** 落到 NVIDIA / AMD Instinct / **Google TPU** / AWS Neuron / Intel Gaudi / CPU，覆盖 Physical / Virtual / Private·Public Cloud / Edge。底部标语：**Single platform to run your models across Accelerators and OEMs**。
 
@@ -153,7 +153,7 @@ Red Hat 贡献轴（幻灯）：
 
 ## 5. 两篇新博客：Transformers backend 与 OpenRLHF
 
-![New Blogs：Transformers backend 与 OpenRLHF](slides/08_new_blogs.jpg)
+![New Blogs：Transformers backend 与 OpenRLHF](slides/08_new_blogs.webp)
 
 **1) Transformers backend integration in vLLM**
 
@@ -169,7 +169,7 @@ Red Hat 贡献轴（幻灯）：
 
 ## 6. vLLM v0.8.4：模型 / API / 硬件
 
-![v0.8.4：Highlights / Model / API / Hardware](slides/09_v084_api_models.jpg)
+![v0.8.4：Highlights / Model / API / Hardware](slides/09_v084_api_models.webp)
 
 幻灯总括：**180 commits from 84 contributors, including 25 new contributors!**
 
@@ -200,7 +200,7 @@ Red Hat 贡献轴（幻灯）：
 
 ## 7. v0.8.4：Performance 与 V1 Engine Core
 
-![v0.8.4：Performance / V1 / Developer Facing](slides/10_v084_perf_v1.jpg)
+![v0.8.4：Performance / V1 / Developer Facing](slides/10_v084_perf_v1.webp)
 
 **Performance**
 
@@ -230,7 +230,7 @@ Red Hat 贡献轴（幻灯）：
 
 ## 8. 专题交接：Performance Optimization of vLLM on Google TPUs
 
-![专题标题页](slides/11_tpu_topic_title.jpg)
+![专题标题页](slides/11_tpu_topic_title.webp)
 
 约 **18:29** 起，Michael 把舞台交给 **Chengji**。Chengji 强调：本场优化是 **Google vLLM TPU 团队与 vLLM 开源社区伙伴的协作成果**。
 
@@ -238,7 +238,7 @@ Red Hat 贡献轴（幻灯）：
 
 ## 9. Agenda 与两个月性能曲线
 
-![Today’s Agenda](slides/12_agenda.jpg)
+![Today’s Agenda](slides/12_agenda.webp)
 
 议程四块：
 
@@ -247,7 +247,7 @@ Red Hat 贡献轴（幻灯）：
 3. **Optimization Work**
 4. **Future Plan**
 
-![两个月吞吐进展：Llama3-8B / 70B](slides/13_perf_gain_2months.jpg)
+![两个月吞吐进展：Llama3-8B / 70B](slides/13_perf_gain_2months.webp)
 
 标题：**This performance gain was achieved within 2 months!**
 
@@ -262,7 +262,7 @@ Red Hat 贡献轴（幻灯）：
 
 ## 10. Software Stack：PyTorch → Dynamo → XLA / Mosaic
 
-![Software Stack 架构](slides/14_software_stack.jpg)
+![Software Stack 架构](slides/14_software_stack.webp)
 
 自上而下（屏幕要点）：
 
@@ -277,9 +277,9 @@ Red Hat 贡献轴（幻灯）：
 
 ## 11. TPU Basics：顺序机、8×128 寄存器、末两维不免费
 
-![TPU Basics：寄存器与末两维](slides/15_tpu_basics.jpg)
+![TPU Basics：寄存器与末两维](slides/15_tpu_basics.webp)
 
-![TPU Basics：padding 示意](slides/16_tpu_basics_padding.jpg)
+![TPU Basics：padding 示意](slides/16_tpu_basics_padding.webp)
 
 三条基础（贯穿后文所有优化动机）：
 
@@ -291,7 +291,7 @@ Red Hat 贡献轴（幻灯）：
 
 ## 12. Optimization Work 总览
 
-![Optimization Work 五块](slides/17_optimization_work.jpg)
+![Optimization Work 五块](slides/17_optimization_work.webp)
 
 本场五块：
 
@@ -305,7 +305,7 @@ Red Hat 贡献轴（幻灯）：
 
 ## 13. Ragged Paged Attention Kernel
 
-![Kernel Signature 与算法骨架](slides/18_ragged_kernel_api.jpg)
+![Kernel Signature 与算法骨架](slides/18_ragged_kernel_api.webp)
 
 **Kernel Signature（屏幕）**
 
@@ -315,7 +315,7 @@ Red Hat 贡献轴（幻灯）：
   - `cu_q_lens`：ragged 信息（cumulative query lengths）
   - `kv_lens` / `page_indices`：各请求长度与 page 映射
 
-![算法伪代码循环](slides/19_ragged_kernel_algo.jpg)
+![算法伪代码循环](slides/19_ragged_kernel_algo.webp)
 
 **Kernel Algorithm**（屏幕注明省略 VMEM→register 细节）：
 
@@ -332,7 +332,7 @@ Red Hat 贡献轴（幻灯）：
 
 口播补充：Q/KV block 来自 **autotune table**，head block 自动算。因 ragged，一个 Q block 可能含多请求，所以内层按 `seq_id` 迭代；整段 KV 可能塞不下 VMEM，必须按 `kv_block` 分块。每请求还有 flash attention 所需 **scratch**，跨块累积。
 
-![布局优化要点](slides/20_ragged_optimizations.jpg)
+![布局优化要点](slides/20_ragged_optimizations.webp)
 
 **布局选 `[token, head_num, head_size]`，而不是 `[head_num, token, head_size]`**（屏幕）：
 
@@ -346,7 +346,7 @@ Red Hat 贡献轴（幻灯）：
 - **合并 KV cache**：一次加载再在寄存器侧拆开，约省一半 VMEM→register 流量
 - **元数据 on-the-fly**：Q block ↔ sequence id 映射边算边与 DMA / 标量 / 向量 / MXU 等单元重叠（TPU 虽是顺序机，仍有多类功能单元）
 
-![合并 KV 的 bitcast / packing 代码片段](slides/21_ragged_layout_code.jpg)
+![合并 KV 的 bitcast / packing 代码片段](slides/21_ragged_layout_code.webp)
 
 屏幕左侧 **KV cache combination**：把 packed 的 combined KV 用 `bitcast` / 移位 / 掩码拆成 **bf16** 的 K、V。
 
@@ -395,7 +395,7 @@ def get_sequence_metadata(cu_q_lens, block_size):
 
 ## 14. KV cache writing：0.3% 带宽与布局改造
 
-![V0 prefill 单层时间线：KV writing 占比](slides/22_kvcache_writing_timeline.jpg)
+![V0 prefill 单层时间线：KV writing 占比](slides/22_kvcache_writing_timeline.webp)
 
 屏幕结论：
 
@@ -405,7 +405,7 @@ def get_sequence_metadata(cu_q_lens, block_size):
 - 旧 **kv page layout = (num_kv_heads, num_pages, page_size, head_size)**
 - 需要写 **2 × token_num × num_kv_heads** 次、每次 **head_size** 元素——TPU **不擅长 scatter**，小写放大爆炸
 
-![布局与合并 KV；按 page 写 WIP](slides/23_kvcache_writing_opts.jpg)
+![布局与合并 KV；按 page 写 WIP](slides/23_kvcache_writing_opts.webp)
 
 优化思路（屏幕）：**minimize frequency of small writing, maximize data written per index**
 
@@ -420,9 +420,9 @@ def get_sequence_metadata(cu_q_lens, block_size):
 
 ## 15. Fix Recompilation：图拓扑一致与 CPU 侧准备输入
 
-![Fix Recompilation 原则](slides/24_fix_recompilation.jpg)
+![Fix Recompilation 原则](slides/24_fix_recompilation.webp)
 
-![子图划分示意](slides/25_fix_recompilation_graphs.jpg)
+![子图划分示意](slides/25_fix_recompilation_graphs.webp)
 
 动机：TPU 软件栈是 **graph compiler**（连 Pallas 也基于 JAX tracing）。**Warmup 之后、真正开始服务请求时不应再编译**——否则用户会碰到「请等约 1 分钟编译」的体验，**TTFT / TPOT** 连续性与吞吐都会崩。
 
@@ -436,15 +436,15 @@ def get_sequence_metadata(cu_q_lens, block_size):
 
 ## 16. Communication：v6e-8 环、ICI 55%、环序优化
 
-![TPU pod 拓扑：v6e-8 为 16×16 torus 上的 1D ring 切片](slides/26_communication_topology.jpg)
+![TPU pod 拓扑：v6e-8 为 16×16 torus 上的 1D ring 切片](slides/26_communication_topology.webp)
 
 - TPU pod 是 **N-D torus**；推理通常只用 **slice**。
 - 例：**v6e-8** 可视为嵌在 **16×16 2-D torus** 里的 **1D ring**；**V5P** pod 为 **3D torus**。
 - 环上虽有额外弦边，但对 **all-reduce / all-gather / reduce-scatter** 往往不如主环有用。
 
-![Communication 拓扑页：v6e-8 是嵌在 16×16 2-D torus 里的 1D ring](slides/27_communication_timeline.jpg)
+![Communication 拓扑页：v6e-8 是嵌在 16×16 2-D torus 里的 1D ring](slides/27_communication_timeline.webp)
 
-![ICI 带宽分析与环序修复](slides/28_communication_ring_opt.jpg)
+![ICI 带宽分析与环序修复](slides/28_communication_ring_opt.webp)
 
 **Timeline of a transformer layer with token_num = 4096 for Llama 70B on v6e-8**——`all-reduce` 占比很高。
 
@@ -467,7 +467,7 @@ def get_sequence_metadata(cu_q_lens, block_size):
 
 ## 17. From the vLLM community
 
-![From the vLLM community](slides/29_from_community.jpg)
+![From the vLLM community](slides/29_from_community.webp)
 
 Chengji 感谢社区侧收益：
 
@@ -479,7 +479,7 @@ Chengji 感谢社区侧收益：
 
 ## 18. Future Plan
 
-![Future Plan 列表](slides/30_future_plan.jpg)
+![Future Plan 列表](slides/30_future_plan.webp)
 
 屏幕条目：
 
@@ -493,37 +493,37 @@ Chengji 感谢社区侧收益：
 
 ## 19. 问答
 
-![Let’s Have a Discussion](slides/31_qa_discussion.jpg)
+![Let’s Have a Discussion](slides/31_qa_discussion.webp)
 
-![问答现场多画面](slides/31b_qa_participants.jpg)
+![问答现场多画面](slides/31b_qa_participants.webp)
 
 讨论页提示：**Questions / Feedback / Feature requests / How are you using vLLM? / How can we make office hours better?**  
 参与者画面可见 **Sasa Zelenovic、Chengji Yao、Michael Goin** 以及观众如 **Abhijit** 等。
 
 ### Q1. TPU 互联拓扑会如何演进？（Michael → Chengji）
 
-![问答中回到 Communication 拓扑页](slides/32_qa_communication_slide.jpg)
+![问答中回到 Communication 拓扑页](slides/32_qa_communication_slide.webp)
 
 - Chengji：会随模型与并行策略演进。**MoE + Expert Parallelism** 需要 **all-to-all**，**torus / 1D·2D ring** 并不理想。
 - 展望：未来 pod 内或许出现更像 **NVLink Switch** 的 **TPU switch**，让芯片经交换机任意互通。
 
 ### Q2. 编译要多久？（Max）
 
-![问答时屏幕仍停在 Communication 拓扑页](slides/33_qa_compile_time.jpg)
+![问答时屏幕仍停在 Communication 拓扑页](slides/33_qa_compile_time.webp)
 
 - 视模型而定。经验：单张图大约 **5–10 s**；通常要编约 **10** 张图 → 仅 backbone 就可能约 **2 min**；再加上 multimodal encoder、sampler 等，整体常约 **2–3 min**。
 - Michael：与 GPU 上 CUDA Graph / torch.compile 一样，大图编译可到分钟级；本页图里 **LLM backbone forward** 仍是大头。
 
 ### Q3. head_num 必须被 8 整除吗？（Michael，关于 ragged layout）
 
-![问答中回到 Ragged Kernel 页](slides/34_qa_ragged_heads.jpg)
+![问答中回到 Ragged Kernel 页](slides/34_qa_ragged_heads.webp)
 
 - **不必**。例：**Llama 70B**，`q_head_num=64`、`kv_head_num=8`；**TP=8** 时每卡 Q heads=8、KV heads=**1**，仍可跑。
 - GQA 比（Q:KV）不变，仍可吃到把 head 维放进寄存器的好处；但过小的写入粒度可能让 **KV writing** 性能变差。
 
 ### Q4. Prefix caching？容量？外置 KV？
 
-![问答时屏幕仍停在 Ragged Paged Attention Kernel 布局页](slides/35_qa_prefix_cache.jpg)
+![问答时屏幕仍停在 Ragged Paged Attention Kernel 布局页](slides/35_qa_prefix_cache.webp)
 
 - **Prefix caching 已支持**。
 - **外部 / 分层 KV 存储尚未做**，在计划中，优先级看客户需求。
@@ -538,7 +538,7 @@ Chengji 感谢社区侧收益：
 
 ### Q7. Disaggregated prefill/decode 对 TPU 还重要吗？（Ford）
 
-![问答时屏幕仍停在 Ragged Paged Attention Kernel 布局页](slides/36_qa_disagg.jpg)
+![问答时屏幕仍停在 Ragged Paged Attention Kernel 布局页](slides/36_qa_disagg.webp)
 
 - **计划做**。差异点：
   - **硬件**：需在 **ICI（pod 内）** 与 **DCN（pod 间）** 之间选型；torus 非全连接，任意点对点可能别扭，要同时看带宽与拓扑。
@@ -550,7 +550,7 @@ Chengji 感谢社区侧收益：
 
 ### 收尾
 
-![Get Involved With the Community](slides/37_get_involved.jpg)
+![Get Involved With the Community](slides/37_get_involved.webp)
 
 Michael / Sasa：感谢 Chengji；欢迎继续在 GitHub 提 issue / 评 PR、在 Slack 给 Office Hours 反馈；**NYC Meetup May 7** 报名；Red Hat 仍在招人、也在与 TPU vLLM 团队协作。祝大家下周顺利。
 

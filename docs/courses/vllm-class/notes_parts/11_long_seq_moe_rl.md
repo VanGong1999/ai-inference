@@ -31,11 +31,11 @@
 - **chunked EP**：沿 token 维把 MoE 的 dispatch / GEMM / combine 切成 chunk，让通信流和计算流错位，把 all-to-all 藏进 expert compute。
 - **Megatron-Lite**：不换底层 kernel，只换组织形式——用 **primitive** 组合模型，让线性 CE、FSDP2、chunked EP 可以单独替换和验证。
 
-![标题页](../slides/11_ppt_01.jpg)
+![标题页](../slides/11_ppt_01.webp)
 
 *官方课件第 1 页。*
 
-![目录](../slides/11_ppt_02.jpg)
+![目录](../slides/11_ppt_02.webp)
 
 *官方课件第 2 页。四段：Problem、Optimization Path、Engineering Retrospective、Closing。*
 
@@ -47,11 +47,11 @@
 
 ## 第 1 章 Problem：难调是因为选项互相耦合 `[0:00:00]` – `[0:16:00]`
 
-![Section 01](../slides/11_ppt_03.jpg)
+![Section 01](../slides/11_ppt_03.webp)
 
 *官方课件第 3 页。难点来自系统耦合。*
 
-![RL 和 pretrain 的资源目标不同](../slides/11_ppt_04.jpg)
+![RL 和 pretrain 的资源目标不同](../slides/11_ppt_04.webp)
 
 *官方课件第 4 页。*
 
@@ -63,7 +63,7 @@ Pretrain 通常是 **一个超大作业、长时间把吞吐跑稳**。RL 则是
 
 他做这次分享时，长序列 RL 的主流还是 **128K / 256K**；现在写代码 agent 已经有人习惯用 **1M** 上下文，以后还可能更长。而 pretrain 至少在去年还大量是 **4K**，现在长一点也多是 16K / 64K，序列仍然相对短。一边资源多、一边序列短，工作负载和查询模式都跟长序列 RL 不一样。`[0:03:54]`–`[0:04:53]`
 
-![这篇分享解决什么问题](../slides/11_ppt_05.jpg)
+![这篇分享解决什么问题](../slides/11_ppt_05.webp)
 
 *官方课件第 5 页。实验画像。*
 
@@ -75,7 +75,7 @@ Pretrain 通常是 **一个超大作业、长时间把吞吐跑稳**。RL 则是
 
 这是一条真实 case，用来把系统瓶颈逐步击破。`[0:04:54]`–`[0:05:22]`
 
-![调节选项互相牵连](../slides/11_ppt_06.jpg)
+![调节选项互相牵连](../slides/11_ppt_06.webp)
 
 *官方课件第 6 页。*
 
@@ -93,7 +93,7 @@ Pretrain 通常是 **一个超大作业、长时间把吞吐跑稳**。RL 则是
 
 口播补充：这里的 5D 里 **DP 是拿来凑数的**，真正互相牵制的是 PP / TP / EP / CP，再加上重算。开这些并行，首先是因为不开就会 OOM、跑不了，是不得已；但开哪个、开多大，是有讲究的。`[0:05:22]`–`[0:08:10]`
 
-![五类压力](../slides/11_ppt_07.jpg)
+![五类压力](../slides/11_ppt_07.webp)
 
 *官方课件第 7 页。蓝箭头表示压力下降，红箭头表示压力上升。*
 
@@ -128,13 +128,13 @@ Pretrain 通常是 **一个超大作业、长时间把吞吐跑稳**。RL 则是
 
 ## 第 2 章 Optimization Path：先拆显存，再拆通信 `[0:16:00]` – `[0:56:00]`
 
-![Section 02](../slides/11_ppt_08.jpg)
+![Section 02](../slides/11_ppt_08.webp)
 
 *官方课件第 8 页。路径是：先拆显存，再拆通信，最后收敛 recipe。*
 
 ### Baseline：能跑起来的点已经不便宜
 
-![Baseline 可用点](../slides/11_ppt_09.jpg)
+![Baseline 可用点](../slides/11_ppt_09.webp)
 
 *官方课件第 9 页。35B Megatron baseline CSV。横轴是 TP×CP，纵轴是 PP×EP 和 recompute（full / selective）。*
 
@@ -152,13 +152,13 @@ Pretrain 通常是 **一个超大作业、长时间把吞吐跑稳**。RL 则是
 
 ### 两条路：少重算，还是接受重算
 
-![路径 A](../slides/11_ppt_10.jpg)
+![路径 A](../slides/11_ppt_10.webp)
 
 *官方课件第 10 页。Path A: fewer recompute FLOPs, more hot knobs。*
 
 路径 A 想 **避开 full recompute**，把激活留下来。代价链是：激活留下 → 单卡序列只能更短 → 需要更大的 CP → kernel 启动被切碎 → 还得上 CUDA Graph。结果是：重算 FLOPs 省下来了，但显存、CP、launch overhead 和 CUDA Graph 调参仍然缠在一起。
 
-![路径 B](../slides/11_ppt_11.jpg)
+![路径 B](../slides/11_ppt_11.webp)
 
 *官方课件第 11 页。Path B: full recompute, fewer hot knobs。*
 
@@ -170,7 +170,7 @@ Pretrain 通常是 **一个超大作业、长时间把吞吐跑稳**。RL 则是
 
 ### Linear CE：logits 高峰不能忽略
 
-![Linear CE](../slides/11_ppt_12.jpg)
+![Linear CE](../slides/11_ppt_12.webp)
 
 *官方课件第 12 页。*
 
@@ -191,7 +191,7 @@ Pretrain 通常是 **一个超大作业、长时间把吞吐跑稳**。RL 则是
 
 ### FSDP2：把静态状态从 PP / EP 解耦
 
-![FSDP2](../slides/11_ppt_13.jpg)
+![FSDP2](../slides/11_ppt_13.webp)
 
 *官方课件第 13 页。对照配置仍是 TP=1, PP=2, EP=8, CP=4, full recompute。*
 
@@ -199,7 +199,7 @@ Pretrain 通常是 **一个超大作业、长时间把吞吐跑稳**。RL 则是
 - **FSDP2** 近似 ZeRO-3：parameter / grad / optimizer state **全局 shard**。
 - 同一套主并行下，peak 从 **55.91 GB 降到 47.03 GB**。
 
-![FSDP2 之后各选项的职责](../slides/11_ppt_14.jpg)
+![FSDP2 之后各选项的职责](../slides/11_ppt_14.webp)
 
 *官方课件第 14 页。*
 
@@ -222,13 +222,13 @@ Megatron 的 **distributed optimizer** 近似 ZeRO-1，分了 optimizer state，
 
 ### chunked EP：把 all-to-all 藏进 expert 计算
 
-![为什么需要 chunked EP overlap](../slides/11_ppt_15.jpg)
+![为什么需要 chunked EP overlap](../slides/11_ppt_15.webp)
 
 *官方课件第 15 页。*
 
 到这里，MoE 的 **dispatch / combine all-to-all 仍然暴露在外**。旧的 1F1B overlap 不适配 full recompute 路径；如果退回少重算，又会把 dynamic memory、local seq、CPU overhead 问题带回来。于是重新设计：**沿 token 维切 chunk，用通信流和计算流错位执行，让 dispatch / combine 尽量落到 expert compute 的窗口里。**
 
-![no-chunk vs chunk2](../slides/11_ppt_16.jpg)
+![no-chunk vs chunk2](../slides/11_ppt_16.webp)
 
 *官方课件第 16 页。*
 
@@ -237,7 +237,7 @@ Megatron 的 **distributed optimizer** 近似 ZeRO-1，分了 optimizer state，
 
 口播把动机说成：标准 EP 是先 all-to-all 把激活路由到持有对应专家的卡，做 grouped GEMM，再 all-to-all 回来。**一开完全重算，这段 all-to-all 就不可避免地暴露**。不开完全重算时，Megatron 里有 **1F1B overlap**，原理和 DualPipe 相近，用不同 microbatch 的计算去藏 all-to-all；完全重算时这个开关打不开。长序列的办法是把序列分 chunk，让第一个 chunk 的计算去掩盖第二个 chunk 的通信。这个思想和 MegaMoE 一类 kernel 是通的：把 chunked EP overlap 写成一个 kernel，就是面向训练的 mega MoE kernel。`[0:40:14]`–`[0:41:43]`
 
-![Forward trace](../slides/11_ppt_17.jpg)
+![Forward trace](../slides/11_ppt_17.webp)
 
 *官方课件第 17 页。Forward MoE EP A2A schedule，16K critical rank。测的是真实 kernel 时长。*
 
@@ -248,7 +248,7 @@ Megatron 的 **distributed optimizer** 近似 ZeRO-1，分了 optimizer state，
 
 （这两处总时长是从图上轴标签读的，若与原图有出入以原图为准。）口播里他把这次实现称为一个 **POC**，用 Nsight Systems 打点；口头把前向从约 10 ms 降到约 7.8 ms，和轴上读到的 10.36 / 7.60 ms 是同一组对照，精确数字以图为准。`[0:41:43]`–`[0:42:40]`
 
-![Backward trace](../slides/11_ppt_18.jpg)
+![Backward trace](../slides/11_ppt_18.webp)
 
 *官方课件第 18 页。Backward 语义顺序：combine-bwd → dgrad/wgrad → dispatch-bwd；dispatch 和 combine 的 kernel 名是反的。*
 
@@ -259,7 +259,7 @@ Megatron 的 **distributed optimizer** 近似 ZeRO-1，分了 optimizer state，
 
 反向更复杂：数据梯度（dgrad）可以和通信重叠，但 **wgrad 是全局需要的，必须等 dgrad 算完再做**，所以要 delayed。思路仍然是分 chunk，让不同 chunk 的计算和通信互相掩盖。`[0:42:41]`–`[0:43:34]`
 
-![Fused forward-backward](../slides/11_ppt_19.jpg)
+![Fused forward-backward](../slides/11_ppt_19.webp)
 
 *官方课件第 19 页。这是语义上的理想日程，不是原始 trace。*
 
@@ -267,13 +267,13 @@ Megatron 的 **distributed optimizer** 近似 ZeRO-1，分了 optimizer state，
 
 ### 扫序列长度：显存和加速都随长度变好
 
-![Peak memory](../slides/11_ppt_20.jpg)
+![Peak memory](../slides/11_ppt_20.webp)
 
 *官方课件第 20 页。测量范围：单个稀疏 MoE 层的前反向，不含 attention 或其它 Transformer 层。*
 
 35B-A3B 的单层代理上，base 的 rank-max peak 随序列长度近似线性上升，64K 附近接近 **22.5 GB**；optimized 曲线明显更平，64K 大约落到 **10 GB 以下**。4K 时两条线几乎靠在一起，长度越长，优化的显存收益越大。
 
-![Speedup](../slides/11_ppt_21.jpg)
+![Speedup](../slides/11_ppt_21.webp)
 
 *官方课件第 21 页。同样是单层 MoE 前反向，不是整步训练。*
 
@@ -291,7 +291,7 @@ Megatron 的 **distributed optimizer** 近似 ZeRO-1，分了 optimizer state，
 
 ### 合体路径：从 127 走到接近 190
 
-![从 baseline 到接近 190](../slides/11_ppt_22.jpg)
+![从 baseline 到接近 190](../slides/11_ppt_22.webp)
 
 *官方课件第 22 页。35B tuning path: memory first, then communication。*
 
@@ -309,7 +309,7 @@ Megatron 的 **distributed optimizer** 近似 ZeRO-1，分了 optimizer state，
 
 口播按同一条路径把因果讲顺了：打开 linear CE 后显存有空，才能把 PP 从 4 降到 2，吞吐来到 162；再把 distributed optimizer 换成 FSDP2。因为序列已经比较长，**FSDP 的通信基本没有暴露**，计算停在 162 附近（163 是波动），但显存显著下降，于是可以再把 PP=2 降到 **PP=1**，来到 180，peak 约 60 GB，还在 H100 的 80 GB 以内；最后叠上 chunked EP，吞吐到 190 附近，显存降到约 37 GB，理论上还能再引入更长的 local seq。他提醒：chunked EP 当时还是 POC，会持续做进 Megatron，大家未必已经能访问到很完整的实现；**到叠 FSDP2、去掉默认 PP 这一步，是可以使用的**。`[0:45:33]`–`[0:47:31]`
 
-![Recipe：从 4D 盲扫到小空间](../slides/11_ppt_23.jpg)
+![Recipe：从 4D 盲扫到小空间](../slides/11_ppt_23.webp)
 
 *官方课件第 23 页。*
 
@@ -327,11 +327,11 @@ Megatron 的 **distributed optimizer** 近似 ZeRO-1，分了 optimizer state，
 
 ## 第 3 章 Engineering Retrospective：为什么放在 Megatron-Lite 里做 `[0:50:01]` – `[0:57:22]`
 
-![Section 03](../slides/11_ppt_24.jpg)
+![Section 03](../slides/11_ppt_24.webp)
 
 *官方课件第 24 页。同样的优化，在 Megatron-Lite 里更适合渐进开发。*
 
-![Megatron-Core 也能做，成本在接入](../slides/11_ppt_25.jpg)
+![Megatron-Core 也能做，成本在接入](../slides/11_ppt_25.webp)
 
 *官方课件第 25 页。*
 
@@ -340,7 +340,7 @@ Megatron-Core 能力完整，这些优化都能做。成本主要来自 **理解
 - FSDP2 + 5D parallel：process group、parameter all-gather / grad reduce-scatter，optimizer state / checkpoint / recompute，以及 MoE expert 参数与 embedding / head 路径；
 - chunked EP + full recompute：dispatch / combine 的时间关系，recompute 前反向依赖、delayed wgrad 的位置，不同 chunk 的 buffer 生命周期。
 
-![换组织形式，不换 kernel](../slides/11_ppt_26.jpg)
+![换组织形式，不换 kernel](../slides/11_ppt_26.webp)
 
 *官方课件第 26 页。*
 
@@ -348,7 +348,7 @@ Megatron-Lite 的分层是 **Runtime（训练协议）→ Model（选择与组�
 
 口播说，刚才那些优化其实都是他在 **Megatron-Lite** 上做的；Core 上也能做，只是更麻烦——熟悉 Megatron 的人都知道它比较难改。Lite 是为了在 agent 时代把编排变轻、改动变简单。FSDP2 和 5D 并行的结合、chunked EP 加完全重算，在 Core 里做会更复杂、更难懂。三层抽象是：primitive 是可替换的原子能力（TP / CP / PP / MoE 等都是）；再组装成 model；runtime 相当于 training loop，而且是 RL-ready 的 loop，他也做了和强化学习框架的结合，API 偏 kernel-like（转写为 ker like）。三个优化分别对应可替换、可验证的 primitive：已有代码就是对照。他还提供一套 skill 体系，让 agent 先读 skill、确定改动边界、对照已有实现做验证，再替换模块、组装成新东西——后面训练框架的开发会越来越像这条路。他相信在座已经很少有人还在「古法编程」。这些优化会持续 **upstream 到 Megatron 的 dev 分支**，main 分支也在尝试往里做。`[0:50:01]`–`[0:52:58]`
 
-![三个优化对应三个 primitive](../slides/11_ppt_27.jpg)
+![三个优化对应三个 primitive](../slides/11_ppt_27.webp)
 
 *官方课件第 27 页。*
 
@@ -358,7 +358,7 @@ Megatron-Lite 的分层是 **Runtime（训练协议）→ Model（选择与组�
 
 每个替换都有清楚的输入、输出和验证口径。
 
-![Agentic tools](../slides/11_ppt_28.jpg)
+![Agentic tools](../slides/11_ppt_28.webp)
 
 *官方课件第 28 页。让 agent 直接参与优化。*
 
@@ -368,11 +368,11 @@ Megatron-Lite 的分层是 **Runtime（训练协议）→ Model（选择与组�
 
 ## 第 4 章 Closing：技术结论、后续方向和可跑脚本 `[1:04:00]` – `[1:13:32]`
 
-![Section 04](../slides/11_ppt_29.jpg)
+![Section 04](../slides/11_ppt_29.webp)
 
 *官方课件第 29 页。技术 recipe + 工程方法论。*
 
-![技术结论](../slides/11_ppt_30.jpg)
+![技术结论](../slides/11_ppt_30.webp)
 
 *官方课件第 30 页。*
 
@@ -386,7 +386,7 @@ Megatron-Lite 的分层是 **Runtime（训练协议）→ Model（选择与组�
 - **CP 按目标单卡序列长度反推**；
 - **PP / TP 默认收起，必要时再调**。
 
-![后续工作](../slides/11_ppt_31.jpg)
+![后续工作](../slides/11_ppt_31.webp)
 
 *官方课件第 31 页。三层推进。*
 
@@ -394,7 +394,7 @@ Megatron-Lite 的分层是 **Runtime（训练协议）→ Model（选择与组�
 - **Model**：提供更多可参考的热门模型实现，点名 **GLM 5.2、Kimi K3** 等。
 - **Runtime**：对接更多 RL 框架（**veRL 已通**）；完善训练协议，包括异步 rollout、weight resharding。
 
-![仓库里已经可以跑](../slides/11_ppt_32.jpg)
+![仓库里已经可以跑](../slides/11_ppt_32.webp)
 
 *官方课件第 32 页。Megatron-Lite · mlite。*
 
@@ -414,7 +414,7 @@ DeepSeek V4 DAPO 的参考脚本在：
 
 有人问 Megatron-Core 现在支持 FSDP2 吗？Core 里实现的是一个 **弱化版**，**不能和 pipeline parallel 结合**。Megatron 里还有一个叫 **Megatron-FSDP** 的实现，是 FSDP2 的上位替代，性能会严格更好，但当时还在开发中；Lite 之后也会接入它来替换 FSDP2。汪志鹏问：有了这个，能不能和 PP 一起用？当时 **Megatron-FSDP 也还不支持 PP**，因为 Megatron 本身很复杂，结合起来困难。他之所以能在 Lite 里结合，是因为把整个 optimizer 收成了 primitive，把耦合降到最低——一边是 FSDP2，一边可以直接 import Megatron 自己的 distributed optimizer。`[0:55:29]`–`[0:57:12]`
 
-![Q&A 页](../slides/11_ppt_33.jpg)
+![Q&A 页](../slides/11_ppt_33.webp)
 
 *官方课件第 33 页。下面的问答按口播整理，时间从约 `[0:57:22]` 到结束。*
 

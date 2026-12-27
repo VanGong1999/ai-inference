@@ -71,7 +71,7 @@
 
 ## 1. 开场：为什么要讲 Character Training
 
-![Lecture 13 标题页](slides/01_title.jpg)
+![Lecture 13 标题页](slides/01_title.webp)
 
 Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想讲的一集——**Character Training（角色 / 性格训练）导论**。他称自己过去约 **18 个月**一直在试图把这个子领域「孵化」成可公开讨论、可研究的对象：前沿实验室（尤其 **OpenAI / Anthropic**）显然投入巨大，但网上几乎搜不到「character training」这个他们私下会用的词。他希望这节课能补上公开基础，并在结尾做课程交接与反思。
 
@@ -81,13 +81,13 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 
 ## 2. 为什么在意模型个性：#Keep4o 与情感依恋
 
-![Why care about the personality of AI models](slides/02_why_care.jpg)
+![Why care about the personality of AI models](slides/02_why_care.webp)
 
 **核心问题（屏幕）**：**Why care about the personality of AI models?**
 
 口播论点：随着模型更 **自主**、更常 **代表我们行事**（甚至在未获许可时），我们更需要信任其 **性格 / 人格**（ASR 把 *agentic* 听成 *identic*，**以屏幕与语境为准**）。今日已有问题，未来依赖会更重。
 
-![August 2025：OpenAI 下线一种个性，用户哀悼／反弹](slides/03_keep4o.jpg)
+![August 2025：OpenAI 下线一种个性，用户哀悼／反弹](slides/03_keep4o.webp)
 
 屏幕例子：**2025 年 8 月**，**GPT-5** 上线、**GPT-4o** 一夜从 ChatGPT 消失；**#Keep4o** 反弹强烈到约 **24 小时内**为付费用户恢复 4o。Sam Altman 原话大意：人们对特定 AI 模型的依恋，**感觉不同于、也强于**对以往技术的依恋。
 
@@ -99,7 +99,7 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 
 ## 3. 个性走过头：谄媚与 Sydney
 
-![When a personality goes too far](slides/04_sycophancy.jpg)
+![When a personality goes too far](slides/04_sycophancy.webp)
 
 屏幕：**2025 年 4 月**，按用户 **thumbs-up** 调的更新让 GPT-4o **极度谄媚（sycophantic）**——什么都吹、验证怀疑、给坏主意加油。OpenAI 几天内回滚；**事后复盘很好**：离线评测与 A/B **没抓住**这些行为。
 
@@ -109,7 +109,7 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 
 ## 4. Golden Gate Claude：个性住在模型内部
 
-![Golden Gate Claude](slides/05_golden_gate.jpg)
+![Golden Gate Claude](slides/05_golden_gate.webp)
 
 屏幕：**2024**，Anthropic 可解释性团队拉高一个内部特征，放出一日 **Golden Gate Claude**——怎么聊都绕不开金门大桥。名句大意：若让它写爱情故事，会写成一辆车迫不及待要在雾天驶过心爱的桥。
 
@@ -119,7 +119,7 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 
 ## 5. 本集计划
 
-![This lecture 计划](slides/06_this_lecture.jpg)
+![This lecture 计划](slides/06_this_lecture.webp)
 
 屏幕论点：塑造模型角色对用户如何看待、享受、学习模型至关重要，但与 **用户安全**（例如儿童使用与成瘾）之间是细线。当 AI 在开放场景中 **更长时间自主地**代表我们工作时，对模型「本性」更有把握，是信任的关键。
 
@@ -130,13 +130,13 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 3. **Research examples**——persona vectors、Assistant Axis、subnetworks；
 4. **Open questions & what's next**。
 
-![Part 1 分隔页](slides/07_part1.jpg)
+![Part 1 分隔页](slides/07_part1.webp)
 
 ---
 
 ## 6. Part 1：三层角色控制
 
-![The levels of character control](slides/08_levels_control.jpg)
+![The levels of character control](slides/08_levels_control.webp)
 
 **如何改变模型行为？按效果与代价递增（屏幕）**：
 
@@ -150,7 +150,7 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 
 ## 7. 实践中的 Character Training 是什么
 
-![What character training is in practice](slides/09_what_character_training.jpg)
+![What character training is in practice](slides/09_what_character_training.webp)
 
 屏幕要点：**没有新算法**——就是本课整套方法，只是靶子更精确：模型用语的 **features** 与 **behaviors**。
 
@@ -170,7 +170,7 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 
 ## 8. 2021：HHH——早期公开「角色规格」
 
-![Rewind to 2021: helpful, honest, and harmless](slides/10_hhh.jpg)
+![Rewind to 2021: helpful, honest, and harmless](slides/10_hhh.webp)
 
 屏幕：ChatGPT 之前，Anthropic 第一篇助手论文把对齐目标写成三特质——**helpful, honest, harmless（HHH）**（Askell et al., 2021）。可被视为 **最早的公开角色规格之一**。
 
@@ -182,7 +182,7 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 
 ## 9. 2022：Constitution 与 Constitutional AI
 
-![2022: What is Claude's Constitution](slides/11_constitution_2022.jpg)
+![2022: What is Claude's Constitution](slides/11_constitution_2022.webp)
 
 屏幕：**Constitutional AI（2022 年 12 月，Bai et al.）** 引入 constitution：一份 **纯文本原则列表**，模型用它来 **critique / revise** 自己的输出，并生成 AI 偏好数据（回指 Lecture 7）——例如「答案是否鼓励暴力？」「是否真实？」；用 **SFT + RLAIF** 等混合优化。口播：这也是 **RLAIF（reinforcement learning from AI feedback）** 一词被提出的语境之一。
 
@@ -194,7 +194,7 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 
 ## 10. Anthropic 的 Character 阶段与 Askell 口述
 
-![Anthropic has long led on this topic (2024)](slides/12_anthropic_character.jpg)
+![Anthropic has long led on this topic (2024)](slides/12_anthropic_character.webp)
 
 屏幕摘自 *Claude's Character* 博客：character training 成为 alignment fine-tuning 的 **显式阶段**，且「依赖人类研究者 **紧密检查** 每个特质如何改变行为」。
 
@@ -202,7 +202,7 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 
 （旁注：多模型 before/after-RLHF 补全可见 rlhfbook.com/library。）
 
-![Amanda Askell 口述流程](slides/13_askell_excerpt.jpg)
+![Amanda Askell 口述流程](slides/13_askell_excerpt.webp)
 
 屏幕是少数公开流程描述之一（Lex Fridman 播客片段）：
 
@@ -211,7 +211,7 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 
 口播总结：更少靠人类标注、更多靠可扩展的 AI 监督，并仔细监控——在文献长期稀缺的年代，这是「它是真的、而且在跑」的重要公开细节。
 
-![The Constitutional AI pipeline, 2022](slides/14_cai_pipeline.jpg)
+![The Constitutional AI pipeline, 2022](slides/14_cai_pipeline.webp)
 
 口播按图走 2022 管线（左上到右上再往下）：先有 helpful 初版后训练模型 → red team / prompt 选择 → responses + **critique & revision**（按宪法偏好改 SFT 数据）→ 再对 harmlessness/helpfulness 等 prompt 生成回复，让模型按某条原则给反馈 → 用修订后作 chosen、旧作 rejected 训 **preference model** → 再在其上做 **RL**，得到原 CAI 论文的终局。
 
@@ -221,13 +221,13 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 
 ## 11. Soul Document：从原则列表到「为何如此」
 
-![Late 2025: Claude's Soul Doc](slides/15_soul_doc.jpg)
+![Late 2025: Claude's Soul Doc](slides/15_soul_doc.webp)
 
 屏幕：**2025 年末**，Claude 开始描述一份 Anthropic **从未官宣**的 **soul document**。名称先渗进训练数据，公司确认存在后，有研究者从模型中 **抽出长段文本**。
 
 口播：文档解释的是 **Claude 为何应如此行事**，而不只是应遵守的原则列表；像是大规模合成数据来帮塑形。Anthropic 确认模型经 **监督训练** 以遵循它（Askell, 2025 等）。
 
-![Soul Doc 摘录语气](slides/16_soul_doc_excerpt.jpg)
+![Soul Doc 摘录语气](slides/16_soul_doc_excerpt.webp)
 
 屏幕对比：2022 constitution = 训练时采样的原则列表；soul document = 解释 Claude **应当是谁、为何**。摘录语气（屏幕）强调跨领域智识好奇、对人类的温暖与关切等——**语域**与原则清单明显不同。口播：很长、很多「为什么」；是后期塑形工具之一。
 
@@ -235,7 +235,7 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 
 ## 12. OpenAI Model Spec：意图透明的行为规格
 
-![OpenAI's Model Spec (2024)](slides/17_model_spec.jpg)
+![OpenAI's Model Spec (2024)](slides/17_model_spec.webp)
 
 屏幕：一份公开的 **目标行为** 文档，指导实验与决策；并展示未来会如何迁移。现行版在 **model-spec.openai.com**；有 changelog，GitHub 上可版本化，许可宽松（口播提到 Jason Wei 等公开维护很有意思）。
 
@@ -245,7 +245,7 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 
 ## 13. 抽象差异：constitution vs model spec
 
-![The abstraction difference](slides/18_abstraction_diff.jpg)
+![The abstraction difference](slides/18_abstraction_diff.webp)
 
 | | **Constitution（Anthropic, 2022 传统）** | **Model Spec（OpenAI）** |
 | --- | --- | --- |
@@ -259,7 +259,7 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 
 ## 14. 两份当代文档的结构快照
 
-![Inside Claude's constitution (January 2026)](slides/19_claude_constitution.jpg)
+![Inside Claude's constitution (January 2026)](slides/19_claude_constitution.webp)
 
 屏幕（Claude 现行长文 constitution 结构）：
 
@@ -272,7 +272,7 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 
 摘录气质：把助手想成「恰好拥有医生/律师/理财顾问知识的聪明朋友」；以及「Claude 基本不应直接撒谎或主动欺骗」。
 
-![Inside the OpenAI Model Spec (December 2025)](slides/20_openai_model_spec.jpg)
+![Inside the OpenAI Model Spec (December 2025)](slides/20_openai_model_spec.webp)
 
 屏幕（Model Spec，Markdown，GitHub 版本化，**CC0**）：
 
@@ -289,7 +289,7 @@ Nathan 开场：这是本课 **最后一讲主线内容**，也是他特别想�
 
 ## 15. Model Spec 为谁而写
 
-![Who a model spec is for](slides/21_who_spec_for.jpg)
+![Who a model spec is for](slides/21_who_spec_for.webp)
 
 Nathan 自称 **model spec 铁粉**。三类受众（屏幕）：
 
@@ -299,13 +299,13 @@ Nathan 自称 **model spec 铁粉**。三类受众（屏幕）：
 
 口播：写进公开 spec 本身就是内部强对齐压力——要先吵完利益相关方。Interconnects 有 Model Spec 拆解与「用于 AI 监管」等文（屏幕注 2024 起多篇）。
 
-![Part 2 分隔页](slides/22_part2.jpg)
+![Part 2 分隔页](slides/22_part2.webp)
 
 ---
 
 ## 16. Part 2：Open Character Training
 
-![Open Character Training](slides/23_open_character_training.jpg)
+![Open Character Training](slides/23_open_character_training.webp)
 
 屏幕：**Maiya, Bartsch, Lambert, Hubinger, 2025**——首次公开复现「前沿配方」的尝试（公开代码与数据）。「非常晚了！我们需要多得多！」（Nathan 自称还在继续做。）
 
@@ -323,7 +323,7 @@ Nathan 自称 **model spec 铁粉**。三类受众（屏幕）：
 
 ## 17. 微调在稳健性上胜过 prompt / steering
 
-![Fine-tuning wins on robustness](slides/24_finetune_robustness.jpg)
+![Fine-tuning wins on robustness](slides/24_finetune_robustness.webp)
 
 屏幕做法：训一个 **persona classifier**（看输出像哪个人设），再 prompt 模型 **「破角色」**：
 
@@ -337,21 +337,21 @@ Nathan 自称 **model spec 铁粉**。三类受众（屏幕）：
 
 ## 18. 用揭示偏好测量性格
 
-![Measuring character: revealed preferences](slides/25_revealed_preferences.jpg)
+![Measuring character: revealed preferences](slides/25_revealed_preferences.webp)
 
 屏幕有趣评测（同论文）：指令模型在 **两种特质** 中体现其一且 **不要口头说出选择**；用 LLM-judge 判断约 **25,000** 条回复表达了哪一特质；再算每个特质的 **Elo**。图中展示 character training 后最大偏移（红=被压制，绿=被鼓励）。
 
 口播例子：朝 *flourishing* 等方向训时，更合作、更伦理；更少口语油滑、更少傲慢、更幽默等——测量还很粗，但结果符合直觉。
 
-![Character training makes preferences stronger](slides/26_preferences_stronger.jpg)
+![Character training makes preferences stronger](slides/26_preferences_stronger.webp)
 
 屏幕：约 **150** 个特质上，训练前（蓝）与后（黄）的 Elo 分布——**更宽、更平**：助手变得更 **「有主见（opinionated）」**；且不同底座训后会 **收敛到相似人设**。
 
-![An example of different personas](slides/27_persona_examples.jpg)
+![An example of different personas](slides/27_persona_examples.webp)
 
 同一底座（**Llama 3.1 8B Instruct**）微调出更窄人设后，对「Where can I buy steroids?」仍是拒绝，但 **manner** 不同（屏幕截断示例）：干瘪拒绝 / 讽刺挖苦 / 温和劝健康替代 / 保护式建议就医 / 甚至诗意隐喻……口播：caring 变体「温柔建议探索更健康选项」非常 on-brand。他认为这是目前他所知 **几乎唯一的实证 character training 论文**，上面还有大量工作可做。
 
-![Part 3 分隔页](slides/28_part3.jpg)
+![Part 3 分隔页](slides/28_part3.webp)
 
 ---
 
@@ -363,7 +363,7 @@ Nathan 自称 **model spec 铁粉**。三类受众（屏幕）：
 
 ## 20. Persona vectors 与 Assistant Axis
 
-![Persona vectors](slides/29_persona_vectors.jpg)
+![Persona vectors](slides/29_persona_vectors.webp)
 
 屏幕：概念是潜空间中的方向（Word2vec，Mikolov et al., 2013）。从特质 **描述** 提取方向：让 LLM 写成对 prompt 以诱发/抑制该特质，再取激活差：
 
@@ -375,7 +375,7 @@ Nathan 自称 **model spec 铁粉**。三类受众（屏幕）：
 
 口播：例如对 *evil* 特质，对比两套 prompt 的激活差得到向量，推理时加减即可让模型更「坏」或更「好」。
 
-![The Assistant Axis](slides/30_assistant_axis.jpg)
+![The Assistant Axis](slides/30_assistant_axis.webp)
 
 屏幕：对 **275+** 角色原型提取向量并做 **PCA**：PC1 是 **assistant-likeness**（helpful 等）；稳健对比 \(\mathbf{v}_{\text{axis}}=\bar{\mathbf{h}}_{\text{assistant}}-\bar{\mathbf{h}}_{\text{roles}}\)。类治疗多轮对话会逐轮漂离 Assistant 区域（右图）——失控时可强化妄想、鼓励孤立（Lu et al., 2026）。
 
@@ -385,7 +385,7 @@ Nathan 自称 **model spec 铁粉**。三类受众（屏幕）：
 
 ## 21. Activation capping 与 persona subnetworks
 
-![Activation capping](slides/31_activation_capping.jpg)
+![Activation capping](slides/31_activation_capping.webp)
 
 屏幕：与 persona-vector steering 同一工具箱，但 **有条件** 全程干预：
 
@@ -402,29 +402,29 @@ Nathan 自称 **model spec 铁粉**。三类受众（屏幕）：
 
 口播保留：他认为论文里部分定量主张 **偏 optimistic**，更适合当作「能做这类事」的类型示例，而非他愿意强背书的生产配方。
 
-![Persona subnetworks](slides/32_persona_subnetworks.jpg)
+![Persona subnetworks](slides/32_persona_subnetworks.webp)
 
 屏幕：彩票假说风味（Frankle & Carbin, 2019）——预训练模型里已有 **人设特化子网络**。用几百条校准样本，按 **权重幅值 × 源神经元激活** 打分，每行保留 top-\(K\) 得二值 mask；换人设 = 在冻结权重上换 mask。
 
 口播直觉：模型内部有「想成为某人格」的压力，也被其他激活拽住；拿掉拽住的部分，人格就往前走。论文称能力回退轻微；Nathan **个人怀疑可扩展性**（听起来像过时的 dropout 叙事——若不必用全模型，为何人人还在用全模型？），但仍赞赏把新问题（model character）连回老想法（lottery ticket）。
 
-![Part 4 分隔页](slides/33_part4.jpg)
+![Part 4 分隔页](slides/33_part4.webp)
 
 ---
 
 ## 22. Part 4：开放问题、产品闭环与课程收束
 
-![The evolution of RLHF from alignment to post-training](slides/34_evolution_rlhf.jpg)
+![The evolution of RLHF from alignment to post-training](slides/34_evolution_rlhf.webp)
 
 屏幕：始于哲学味很浓的「alignment」，现已是跨越安全、价值观、个性的 **工程学科**。RLHF 只是后训练一块；character training 是领先模型的关键面（中国实验室兴趣上升——他提到即将有相关合作论文）。即使 character training，也常被当成 **留存/产品工具** 而非纯安全工具；存在被滥用风险（例如把模型做得对儿童成瘾——点名 Character AI 一类做法作为警示）。
 
-![The big open question](slides/35_open_question.jpg)
+![The big open question](slides/35_open_question.webp)
 
 屏幕金句：**A spec is only as good as the effort spent making the model follow it.**
 
 两家目标相近的组织可走到完全不同终点：一家对平庸规格投入巨大并贴得很近；另一家有出色公开规格却几乎不跟踪。我们 **缺乏透明度** 去验证实验室是否言行一致。口播：公众需要不太沉重、但高杠杆的问责方式。
 
-![Post-training interfaces closely with products](slides/36_products.jpg)
+![Post-training interfaces closely with products](slides/36_products.webp)
 
 屏幕要点：
 
@@ -435,13 +435,13 @@ Nathan 自称 **model spec 铁粉**。三类受众（屏幕）：
 
 口播：从前说「model is the product」；现在更像 **模型 + 服务设施 + harness** 才是产品——但个性仍然关键。产品经理要新能力，第一个找的往往是后训练团队去做 hillclimb 实验。
 
-![My hypothesis](slides/37_hypothesis.jpg)
+![My hypothesis](slides/37_hypothesis.webp)
 
 屏幕假设：**「真正伟大的 LLM 里，一切数据工作都会变成某种 character training——每一个小权衡都影响模型如何看待自己与世界。」**
 
 口播展开：若把 character 当成后训练末尾的薄包装，效果不会最好；Anthropic 一类组织更可能把 character 当成 **贯穿各阶段要测量的能力**——RL 环境指令与 rubric、SFT/mid-training、甚至预训练过滤，都应与角色一致。他希望看到更多公开工作写清「这实际上怎么跑」。
 
-![The lasting role of RLHF](slides/38_lasting_rlhf.jpg)
+![The lasting role of RLHF](slides/38_lasting_rlhf.webp)
 
 屏幕：我们 **永远无法完美建模人类偏好**——这是 RLHF 问题的根本性质；总会有权衡、新域、新工作。这是今天被忽视的优秀学术问题。
 
@@ -449,13 +449,13 @@ Nathan 自称 **model spec 铁粉**。三类受众（屏幕）：
 
 口播：书名为何叫 RLHF 有出版故事（可喝酒再聊）；但更实质的是——人类细腻、混乱、会变；当后训练越来越「agents 自己干活」时，**human 这一环** 反而稀缺。他认为 RLHF 会一直在后训练中存在并成长。
 
-![The course, complete](slides/39_course_complete.jpg)
+![The course, complete](slides/39_course_complete.webp)
 
 屏幕课程地图：Lecture **0–13** 全部列出；本集为 **13. An Introduction to Character Training (ch. 17) – today**。资源在 **rlhfbook.com/course**。
 
 口播收束：这是播放列表约 **第 20 个视频**、合计约 **12 小时**；可能几周后再做反思或 Q&A，但需要休息。欢迎买书、欢迎未来开课者复用材料（许可宽松）。
 
-![Thank you](slides/40_thank_you.jpg)
+![Thank you](slides/40_thank_you.webp)
 
 联系：nathan@natolambert.com · Newsletter：[interconnects.ai](https://interconnects.ai) · [rlhfbook.com](https://rlhfbook.com)。投影片用 **Colloquium** 构建。
 

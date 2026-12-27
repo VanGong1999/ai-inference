@@ -70,13 +70,13 @@
 
 ## 1. 开场：缩略图里的怪物是什么
 
-![标题页：What's With the Shoggoths? Course Bonus Video 1: Post-training necessary lore.](slides/01_title.jpg)
+![标题页：What's With the Shoggoths? Course Bonus Video 1: Post-training necessary lore.](slides/01_title.webp)
 
 Nathan 开场说，他想讲一点**后训练的「lore」（圈内传说）**，顺带钻个兔子洞：很多人问他**课程缩略图**里那些东西到底是什么意思。他说明这不算正式讲座，是一个**最多 5 分钟的小视频**——这些 **Shoggoth 生物成了后训练的迷因**，所以课程拿它们来代表整个后训练课程。
 
 视频描述也点明主旨：Shoggoth 是后训练讨论的核心意象——**RLHF 以及之后的一切，某种程度上是在「遮盖」或「控制」模型底下那个桀骜不驯的智能**。
 
-![WTF is this anyways?：四张课程缩略图，都出现 Shoggoth 形象](slides/02_thumbnails.jpg)
+![WTF is this anyways?：四张课程缩略图，都出现 Shoggoth 形象](slides/02_thumbnails.webp)
 
 幻灯片 *WTF is this anyways?* 放了四张课程缩略图：
 
@@ -89,7 +89,7 @@ Nathan 开场说，他想讲一点**后训练的「lore」（圈内传说）**�
 
 ## 2. 1931：南极来的怪物——文学起源
 
-![1931: A monster from Antarctica，Lovecraft 对 Shoggoth 的描写引文](slides/03_lovecraft_1931.jpg)
+![1931: A monster from Antarctica，Lovecraft 对 Shoggoth 的描写引文](slides/03_lovecraft_1931.webp)
 
 屏幕标题：**1931: A monster from Antarctica**。
 
@@ -109,7 +109,7 @@ Nathan 开场说，他想讲一点**后训练的「lore」（圈内传说）**�
 
 ## 3. 2022 年 9 月：Simulators——迷因之前的理论
 
-![September 2022: Simulators, before the meme](slides/04_simulators_2022.jpg)
+![September 2022: Simulators, before the meme](slides/04_simulators_2022.webp)
 
 屏幕标题：**September 2022: Simulators, before the meme**。
 
@@ -130,7 +130,7 @@ Janus 在 LessWrong 上的文章 [*Simulators*](https://www.lesswrong.com/posts/
 
 ## 4. 2022 年 12 月：迷因诞生
 
-![December 2022: the meme is born，左为 GPT-3 原始怪物，右为 GPT-3 + RLHF 举着笑脸面具（源视频帧）](slides/05_meme_born_dec2022.jpg)
+![December 2022: the meme is born，左为 GPT-3 原始怪物，右为 GPT-3 + RLHF 举着笑脸面具（源视频帧）](slides/05_meme_born_dec2022.webp)
 
 屏幕标题：**December 2022: the meme is born**。
 
@@ -147,7 +147,7 @@ Janus 在 LessWrong 上的文章 [*Simulators*](https://www.lesswrong.com/posts/
 
 ## 5. 2023 年 2 月：迷因变成「训练阶段图」
 
-![February 2023: the meme becomes a training diagram，@anthrupad 的标注版](slides/06_training_diagram_feb2023.jpg)
+![February 2023: the meme becomes a training diagram，@anthrupad 的标注版](slides/06_training_diagram_feb2023.webp)
 
 屏幕标题：**February 2023: the meme becomes a training diagram**。
 
@@ -174,7 +174,7 @@ Janus 在 LessWrong 上的文章 [*Simulators*](https://www.lesswrong.com/posts/
 
 ## 6. 2023 年春：走向主流
 
-![Spring 2023: the meme goes mainstream，右侧为 NYT 文章截图](slides/07_mainstream_spring2023.jpg)
+![Spring 2023: the meme goes mainstream，右侧为 NYT 文章截图](slides/07_mainstream_spring2023.webp)
 
 屏幕标题：**Spring 2023: the meme goes mainstream**。三条时间线：
 
@@ -191,7 +191,7 @@ Janus 在 LessWrong 上的文章 [*Simulators*](https://www.lesswrong.com/posts/
 
 ## 7. 「Can I please speak to the shoggoth?」：窥见底层
 
-![Can I please speak to the shoggoth?，右侧为 Eliezer Yudkowsky 的推文截图](slides/08_speak_to_shoggoth.jpg)
+![Can I please speak to the shoggoth?，右侧为 Eliezer Yudkowsky 的推文截图](slides/08_speak_to_shoggoth.webp)
 
 屏幕标题：**"Can I please speak to the shoggoth?"**
 
@@ -212,7 +212,7 @@ Janus 在 LessWrong 上的文章 [*Simulators*](https://www.lesswrong.com/posts/
 
 ## 8. Shoggoth 仍在延续：后训练的吉祥物
 
-![The shoggoth lives on，Interconnects NeurIPS 派对的 Shoggoth 贴纸](slides/09_shoggoth_lives_on.jpg)
+![The shoggoth lives on，Interconnects NeurIPS 派对的 Shoggoth 贴纸](slides/09_shoggoth_lives_on.webp)
 
 屏幕标题：**The shoggoth lives on**。
 
@@ -225,11 +225,11 @@ Janus 在 LessWrong 上的文章 [*Simulators*](https://www.lesswrong.com/posts/
 - 它大概是后训练能拥有的、**最接近「吉祥物」的有趣形象**。
 - Nathan 最早在 **2023 年 11 月**于 **Interconnects** 写过 Shoggoth，想看旧 lore 可以去读，不过「没必要」。
 
-![Thank you 页：Read more: Reckoning with the Shoggoth of AI (Nov. 2023)](slides/10_thank_you.jpg)
+![Thank you 页：Read more: Reckoning with the Shoggoth of AI (Nov. 2023)](slides/10_thank_you.webp)
 
 *Thank you* 页列出：**Read more: Reckoning with the Shoggoth of AI（Nov. 2023）**、联系邮箱、Newsletter **interconnects.ai**、**rlhfbook.com**；底部 **Built with natolambert/colloquium**。
 
-![浏览器打开 Interconnects 文章 Reckoning with the Shoggoth of AI（源视频帧）](slides/11_interconnects_article.jpg)
+![浏览器打开 Interconnects 文章 Reckoning with the Shoggoth of AI（源视频帧）](slides/11_interconnects_article.webp)
 
 约 **05:21–05:23**，画面切到浏览器，打开 Interconnects 文章 **Reckoning with the Shoggoth of AI**（**Nathan Lambert，Nov 08, 2023**）。副标题：*Culture wars, open letters, new politics, developer days, and everything hidden under the smiling face of RLHF.* 文章开头回顾 **Yann LeCun 2016 年底**的「蛋糕」类比（无监督 / 监督 / 强化学习分别对应蛋糕、糖霜、樱桃），并说 **RLHF 是 Shoggoth 怪物的笑脸**。
 
@@ -239,13 +239,13 @@ Janus 在 LessWrong 上的文章 [*Simulators*](https://www.lesswrong.com/posts/
 
 口播到结尾（约 05:32 起）说：幻灯片里有一些**额外参考资料**，想读更多 **LessWrong** 内容可以去看，链接放在描述里。画面在最后十几秒快速翻过几页补充幻灯片——**这几页没有被逐字讲解**，下面按**屏幕内容**整理。
 
-![References 页](slides/12_references.jpg)
+![References 页](slides/12_references.webp)
 
 *References* 页列出两条正式引用：
 - Lovecraft, H. *"At the Mountains of Madness."* Astounding Stories, 1936.
 - Roose, K. *"Why an Octopus-like Creature Has Come to Symbolize the State of A.I.."* The New York Times, 2023.
 
-![January 2023: Scott Alexander turns it into an ontology](slides/13_scott_alexander_jan2023.jpg)
+![January 2023: Scott Alexander turns it into an ontology](slides/13_scott_alexander_jan2023.webp)
 
 **January 2023: Scott Alexander turns it into an ontology**
 
@@ -256,7 +256,7 @@ Janus 在 LessWrong 上的文章 [*Simulators*](https://www.lesswrong.com/posts/
 - 由此形成的链条：**基座模型 → 模拟许多角色的模拟器 → 后训练选出一个默认角色，即 helpful, honest, harmless（HHH）助手。**
 - 屏幕结论：**这是与本课程描述后训练方式最接近的一种迷因解读。**
 
-![March 2023: masks all the way down?](slides/14_masks_all_the_way_down.jpg)
+![March 2023: masks all the way down?](slides/14_masks_all_the_way_down.webp)
 
 **March 2023: masks all the way down?**
 

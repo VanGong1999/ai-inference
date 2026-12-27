@@ -86,7 +86,7 @@
 
 ## 1. 开场：为什么 agentic evals 值得单独开一场 workshop
 
-![开场：Hugging Face Agentic Evaluations Workshop](slides/01_welcome.jpg)
+![开场：Hugging Face Agentic Evaluations Workshop](slides/01_welcome.webp)
 
 主持 **Ben Burtenshaw**（Hugging Face Community Education）开场：这是 HF **第一次**以 workshop 形式做「课程装不下、社区也尚未完全想清楚」的硬话题。今天焦点是 **agentic evaluations**——文本任务上的 LLM 评测已有一套相对成熟的做法（仍有局限），但当 agents 开始做 **长时程、多步、会动手** 的任务时，**随时间评测**变得格外难。
 
@@ -96,22 +96,22 @@
 
 ## 2. Avijit：评测报告的「小字」与图表危机
 
-![Avijit 标题页：Evaluation Reporting in the Age of Agentic AI](slides/02_avijit_title.jpg)
+![Avijit 标题页：Evaluation Reporting in the Age of Agentic AI](slides/02_avijit_title.webp)
 
 **Dr. Avijit Ghosh**（Technical AI Policy Researcher @ Hugging Face；画面署名清晰；ASR 误作 Balaji）开场：**Evaluation Reporting in the Age of Agentic AI**。他共同领导 **EvalEval** 联盟（口播「400+ researchers」）——大量工作围绕 **评测文档化 / documentation**。
 
-![Agent 景观拼贴：Computer use / Manus / Gemini Agent Mode](slides/03_agent_landscape.jpg)
+![Agent 景观拼贴：Computer use / Manus / Gemini Agent Mode](slides/03_agent_landscape.webp)
 
 背景：模型已从「生成文本」走到会 **plan / decide / act** 的 agentic 系统——OpenAI / Claude 的 **computer use**、Gemini **Agent Mode**、**Manus**（「The general AI agent」）等。但在深挖 agentic evals 之前，他先讲 **一般 eval 报告**里诚实与透明仍缺什么。
 
-![It’s in the small print：GPT-5.2 system card 脚注](slides/04_small_print.jpg)
+![It’s in the small print：GPT-5.2 system card 脚注](slides/04_small_print.webp)
 
 **「答案藏在小字里」** 的例子（屏幕：OpenAI **GPT-5.2** system card 一类表格）：对外亮出很高的 **SWE-bench** 分数，但脚注写明 **省略了 40/237 道题**（基础设施跑不起来）。若只扫表就走，会得到错误印象。类似问题：
 
 - **Llama 4** 发布后被指对不同基准用了 **不同版本** 的模型——**benchmark mixing**。
 - 社区 **chart crisis**：柱状图视觉高度与数字不成比例（口播举例 **69.1** 与 **30.8** 画得几乎一样高）；常不报 **error bars**。
 
-![Chart crisis / 误导性可视化示例](slides/05_chart_crisis.jpg)
+![Chart crisis / 误导性可视化示例](slides/05_chart_crisis.webp)
 
 这些还只是 **capability evals**。一到 **社会影响（social impact）evals**，情况更糟。
 
@@ -119,7 +119,7 @@
 
 ## 3. 社会影响评测：第一方变少、第三方变多
 
-![What we (don’t) measure：第一方社会影响报告热力图](slides/06_social_impact_heatmap.jpg)
+![What we (don’t) measure：第一方社会影响报告热力图](slides/06_social_impact_heatmap.webp)
 
 EvalEval 论文 ***Who Evaluates AI's Social Impacts: Mapping Coverage and Gaps in First- and Third-Party Evaluations***：梳理 **171** 份模型发布文档里的社会影响报告（偏见与伤害、敏感内容、性能差距、环境成本、隐私与数据、财务成本、审核劳动等）。
 
@@ -129,7 +129,7 @@ EvalEval 论文 ***Who Evaluates AI's Social Impacts: Mapping Coverage and Gaps 
 - **Google、Meta** 等在 2022–2023 报得更多，之后社会影响类第一方报告明显收缩。
 - 访谈原因：文档 / 社会影响团队被拆散或改派；政治与法律环境变化使公司更偏 **能力报告**、少做 **风险测量**。
 
-![第三方评测上升](slides/07_third_party_rise.jpg)
+![第三方评测上升](slides/07_third_party_rise.webp)
 
 **好消息**：**第三方**（口播点到 **METR**、**Apollo Research** 等）评测在 **质量与数量** 上都在上升——更凸显 **独立第三方评测** 对整体 AI 安全的重要性。
 
@@ -139,7 +139,7 @@ EvalEval 论文 ***Who Evaluates AI's Social Impacts: Mapping Coverage and Gaps 
 
 ## 4. Every Eval Ever：统一 schema 与 Eval Cards
 
-![Every Eval Ever schema 示意](slides/08_every_eval_schema.jpg)
+![Every Eval Ever schema 示意](slides/08_every_eval_schema.webp)
 
 为此推出 **Every Eval Ever**（口播：上个月与多家组织共同上线）：
 
@@ -154,7 +154,7 @@ Schema 要求报告：来源溯源、模型规格（含 **量化、版本**）�
 
 ## 5. 为何 agent 不能只看 raw score
 
-![Agent A vs Agent B：同分完全不同故事](slides/09_beyond_raw_scores.jpg)
+![Agent A vs Agent B：同分完全不同故事](slides/09_beyond_raw_scores.webp)
 
 进入 **agentic evals**：同一「PASS」可以是完全不同故事。屏幕对比：
 
@@ -168,7 +168,7 @@ Schema 要求报告：来源溯源、模型规格（含 **量化、版本**）�
 
 页脚金句：**The score just says "pass." Nothing else.**
 
-![基准互不兼容：τ-bench / WebArena / Terminal Bench](slides/10_incompatible_benchmarks.jpg)
+![基准互不兼容：τ-bench / WebArena / Terminal Bench](slides/10_incompatible_benchmarks.webp)
 
 现状：**agentic benchmarks 彼此不兼容**——τ-bench 偏用户对话、WebArena 偏网页、Terminal Bench 偏终端，很难做跨环境泛化结论。Agentic evals 还应捕获 **动作序列**：思维链、工具调用、上下文、用户输入、环境噪声等。**人机交互**整体被低估——人类可在工作流不同层介入，其噪声影响很少被系统测量。
 
@@ -178,7 +178,7 @@ Avijit 提及自己参与的立场：**agentic systems should be general**——
 
 ## 6. Agentic evals 仍缺什么；政策含义
 
-![What's Still Missing Across All Evals](slides/11_whats_still_missing.jpg)
+![What's Still Missing Across All Evals](slides/11_whats_still_missing.webp)
 
 屏幕归纳的缺口（与口播一致）：
 
@@ -191,7 +191,7 @@ Avijit 提及自己参与的立场：**agentic systems should be general**——
 
 Every Eval Ever 方向上的 **agentic 扩展字段**：系统组成（模型角色、sub-agents、MCP）、session 语义、interaction accounting、可复现的 eval conditions。
 
-![Avijit 收尾：开放评测与政策含义](slides/12_avijit_takeaways.jpg)
+![Avijit 收尾：开放评测与政策含义](slides/12_avijit_takeaways.webp)
 
 **政策含义**：治理需要 **session 数据** 才能审计；需要 **白盒系统记录** 才能问责（数据收集者 / 训练者 / 系统设计者 / 准入方 / 终端用户——agent 把责任链再放大几个数量级）。共享 schema 利于独立复现；**刷榜**会削弱安全监管。
 
@@ -203,11 +203,11 @@ Every Eval Ever 方向上的 **agentic 扩展字段**：系统组成（模型角
 
 ## 7. Arvind：能力–可靠性鸿沟
 
-![Arvind 开场 / 标题相关画面](slides/13_arvind_title.jpg)
+![Arvind 开场 / 标题相关画面](slides/13_arvind_title.webp)
 
 **Arvind Narayanan**（Princeton）：**Towards a science of AI agent reliability**。感谢 Avijit 铺垫；本队工作把 **reliability** 当作与 **capability** **正交** 的维度——此前几乎没人严肃定义、分解并纵向测量可靠性是否在改善。致谢一作 **Stefan Rabanser**（及部分幻灯片）。
 
-![能力–可靠性悖论：Rabbit R1 等失败案例](slides/14_capability_reliability_gap.jpg)
+![能力–可靠性悖论：Rabbit R1 等失败案例](slides/14_capability_reliability_gap.webp)
 
 **悖论**：agents 在能力基准上「横扫」，若信炒作，企业应大规模用 agent 换人——但 **GDP 等宏观指标尚无明显冲击**。一种解释是「还要时间」；他们押另一种：**能力基准只量了有用性的一部分**，agents 还远不够可靠，无法成为几乎任何人类工种的即插即用替代——即 **capability–reliability gap**。
 
@@ -215,7 +215,7 @@ Every Eval Ever 方向上的 **agentic 扩展字段**：系统组成（模型角
 
 对比航空 / 核电：**会飞**从上世纪就演示过；到「万亿英里级」可靠性花了近百年。AI agents 用于高风险场景，路还很长。
 
-![安全关键行业的可靠性实践对照](slides/15_reliability_dimensions.jpg)
+![安全关键行业的可靠性实践对照](slides/15_reliability_dimensions.webp)
 
 从航空、汽车、核电、工业等域抽象出可靠性关切，再适配到 AI agents。
 
@@ -230,11 +230,11 @@ Every Eval Ever 方向上的 **agentic 扩展字段**：系统组成（模型角
 3. **Predictability（可预测性）**：能否从 trace 回看并判断任务是否做对？  
 4. **Severity（失败严重度）**：一旦失败，代价高还是低？
 
-![Consistency：同一任务跑 K 次](slides/16_consistency.jpg)
+![Consistency：同一任务跑 K 次](slides/16_consistency.webp)
 
 一致性操作化：同一任务跑 **K** 次——每次是否同样过/不过？成本与时间是否稳定？动作类型与顺序是否相似？
 
-![关键发现：能力陡升、可靠性缓升](slides/17_composite_finding.jpg)
+![关键发现：能力陡升、可靠性缓升](slides/17_composite_finding.webp)
 
 **关键发现**：看了约 **14** 个前沿模型与若干 agentic scaffolds（细节见论文）。过去约 **18** 个月，各基准 **accuracy** 上升很快，但按四维合成的 **reliability** 只 **缓慢** 上升。基准主要是 **GAIA** 与 **τ-bench airline**（并在扩展）。若有人以为能力指数增长会自动带来可靠性，这是一盆冷水：**能力 ≠ 有用性**。
 
@@ -248,7 +248,7 @@ Every Eval Ever 方向上的 **agentic 扩展字段**：系统组成（模型角
 
 ## 9. 一致性细节、校准与建议
 
-![给部署方与研究者的建议](slides/18_recommendations.jpg)
+![给部署方与研究者的建议](slides/18_recommendations.webp)
 
 **建议（屏幕）**：
 
@@ -261,11 +261,11 @@ Every Eval Ever 方向上的 **agentic 扩展字段**：系统组成（模型角
 
 ## 10. Pierre：静态评测幻觉与酒会任务
 
-![The Static Eval Illusion：Frozen vs Living World](slides/19_pierre_title.jpg)
+![The Static Eval Illusion：Frozen vs Living World](slides/19_pierre_title.webp)
 
 **Pierre Andrews**（Meta research engineer）：介绍与原 GAIA 团队等共同开发的 **GAIA 2**。核心痛点：真实消费级 agent 活在 **不断变化的世界**（新邮件、新闻、互联网）。旧 LLM eval：输入→输出对错；许多 coding sandbox：**无外部世界输入**。需要能表达「世界在动」的评测。
 
-![酒会组织任务示意](slides/20_wine_tasting_task.jpg)
+![酒会组织任务示意](slides/20_wine_tasting_task.webp)
 
 例子：组织与同事的 **wine tasting**——发邮件、等回复、预订、并根据环境事件调整。相关动态评测还有：Arvind 提到的 **τ-bench** 用户模拟、**Vending Bench** 改价格/需求等；他们聚焦 **multi-app simulation**（像手机上多 App：邮件、即时通讯、本地文件系统等相互影响）。
 
@@ -273,7 +273,7 @@ Every Eval Ever 方向上的 **agentic 扩展字段**：系统组成（模型角
 
 ## 11. ARE：Apps / Universes / Scenarios
 
-![ARE 概念层](slides/21_are_concepts.jpg)
+![ARE 概念层](slides/21_are_concepts.webp)
 
 **GAIA 2** 建在 Meta **Agents Research Environments（ARE）** 之上——通用仿真平台，不绑死 GAIA 2，可贡献新任务。
 
@@ -284,7 +284,7 @@ Every Eval Ever 方向上的 **agentic 扩展字段**：系统组成（模型角
 3. **Scenarios（任务）**：不是单行 prompt，而是 **任务 + 事件序列**（用户 / agent / 环境均可注入事件）。  
 4. **仿真动机**：可复现、可观测、可测鲁棒性；可安全做破坏性动作（删光邮件等）；不依赖外网带宽与付费 API——**便宜、可扩展**。
 
-![GAIA2: Built on ARE — 1K / 10 / 11](slides/22_gaia2_on_are.jpg)
+![GAIA2: Built on ARE — 1K / 10 / 11](slides/22_gaia2_on_are.webp)
 
 发布规模（口播 + 屏幕）：约 **1000** scenarios、**10** universes、约 **11** apps。Universe 从 persona 库分层用 LLM（屏幕写 **Llama 3.1 70B**）生成一周生活数据；人类标注员再在其上写任务与事件。时间连续流逝：事件可因 agent 动作发生，也可 **与 agent 无关** 地发生。
 
@@ -292,7 +292,7 @@ Every Eval Ever 方向上的 **agentic 扩展字段**：系统组成（模型角
 
 ## 12. GAIA 2：五种能力、噪声与验证
 
-![Adaptability 能力示例流程图](slides/23_five_capabilities.jpg)
+![Adaptability 能力示例流程图](slides/23_five_capabilities.webp)
 
 五种能力（口播）：
 
@@ -304,7 +304,7 @@ Every Eval Ever 方向上的 **agentic 扩展字段**：系统组成（模型角
 
 **压力测试 / 噪声**：工具失败、**改 API 签名**（防过拟合特定工具名）、与任务无关的环境噪声。另有 **agent-to-agent**：主 agent 不能直接调工具，只能自然语言指挥精通工具的 sub-agent。
 
-![GAIA v1 vs GAIA2 对照表](slides/24_gaia_vs_gaia2.jpg)
+![GAIA v1 vs GAIA2 对照表](slides/24_gaia_vs_gaia2.webp)
 
 相对 GAIA v1：不止网页浏览；世界 **动态**；需要 **写操作**；验证到 **action 级**。规模从「&lt;500 题」量级到约 **1000 scenarios**（表中数字以屏幕为准）。
 
@@ -318,13 +318,13 @@ Every Eval Ever 方向上的 **agentic 扩展字段**：系统组成（模型角
 
 ## 13. Mahesh：先评再训；如何不要评测
 
-![Mahesh 大纲](slides/25_mahesh_outline.jpg)
+![Mahesh 大纲](slides/25_mahesh_outline.webp)
 
 **Mahesh Sathiamoorthy**（Bespoke Labs 联合创始人兼 CEO；做过社区 **OpenThoughts** 推理数据）：实务向——很多企业没有 **eval-first** 心态。隐喻：驯龙要先 **观察理解** 再训练；对 agents 亦然——先定义评测与指标，再改 harness / 模型。
 
 大纲：1) How not to evaluate 2) Why agent evals are hard 3) Setting up（environments）4) How and what to evaluate。
 
-![How not to evaluate](slides/26_how_not_to_evaluate.jpg)
+![How not to evaluate](slides/26_how_not_to_evaluate.webp)
 
 **不要这样评**：
 
@@ -338,15 +338,15 @@ Every Eval Ever 方向上的 **agentic 扩展字段**：系统组成（模型角
 
 ## 14. 可验证性 Level 0 / Level 1 与环境格式
 
-![Level 0: Verifiable](slides/27_level0_verifiable.jpg)
+![Level 0: Verifiable](slides/27_level0_verifiable.webp)
 
 **Level 0 — 可验证**：单测是否过？数学最终值是否对？Gotchas：单测是否等权？agent 是否 **改测试而不是修 bug**（**reward hacking**）？
 
-![Level 1: Rubrics / LLM-as-judge](slides/28_level1_rubrics.jpg)
+![Level 1: Rubrics / LLM-as-judge](slides/28_level1_rubrics.webp)
 
 **Level 1 — 输出难自动验证**（深度搜索写成长文）：用 **多条二元量规** + **LLM-as-judge**，加权汇总成分数——形成「改 harness / 换模型 → 看分数是否上升」的闭环。
 
-![Environment formats：Harbor vs OpenEnv](slides/29_environment_formats.jpg)
+![Environment formats：Harbor vs OpenEnv](slides/29_environment_formats.webp)
 
 **环境 = 沙箱**（依赖、世界状态、工具、数据）。常见格式：**Harbor**（`instruction.md`、`task.toml`、Dockerfile、tests…）与 **OpenEnv**（`models.py`、`client.py`、`openenv.yaml`、FastAPI server…）。环境 + 任务定义 + grader 构成可重复评测单元。
 
@@ -356,11 +356,11 @@ Every Eval Ever 方向上的 **agentic 扩展字段**：系统组成（模型角
 
 ## 15. 评什么、量什么；sim-to-real
 
-![Metrics：效率与成本](slides/30_metrics.jpg)
+![Metrics：效率与成本](slides/30_metrics.webp)
 
 除对错外，还应看 **效率**：步数、token、延迟、**美元成本**等——与 Avijit 的 Agent A/B 对照同一精神。
 
-![Mahesh takeaways](slides/31_takeaways_mahesh.jpg)
+![Mahesh takeaways](slides/31_takeaways_mahesh.webp)
 
 收束：先 **observe / evaluate**，再 train / build。Bespoke 日常既做研究也 **ship RL environments**。
 
@@ -370,11 +370,11 @@ Every Eval Ever 方向上的 **agentic 扩展字段**：系统组成（模型角
 
 ## 16. Nathan：2026 年的 eval 痛点
 
-![Evals in 2026](slides/32_nathan_evals2026.jpg)
+![Evals in 2026](slides/32_nathan_evals2026.webp)
 
 **Nathan Habib**（HF 工程师；**LightEval**、**Open LLM Leaderboard**、新近 **Community Eval** 维护者）：主题是用 Community Eval **定义活的（living）benchmarks**——从维护 Open LLM Leaderboard 的经验，到如何让社区参与、让基准随时间可维护。
 
-![Score fragmentation](slides/33_score_fragmentation.jpg)
+![Score fragmentation](slides/33_score_fragmentation.webp)
 
 **2026 痛点**（与 Avijit 开场呼应）：
 
@@ -389,15 +389,15 @@ Every Eval Ever 方向上的 **agentic 扩展字段**：系统组成（模型角
 
 ## 17. Community Eval：把基准做成「活的」
 
-![Evaluation Framework：标准格式降维护](slides/34_eval_framework.jpg)
+![Evaluation Framework：标准格式降维护](slides/34_eval_framework.webp)
 
 思路：用标准 **evaluation framework**（演示侧重点名 **Inspect AI**，也可换其他）把基准与评测逻辑解耦——降维护、便于工具链、让基准更易被别人跑。
 
-![Community Eval 流程示意](slides/35_community_eval_flow.jpg)
+![Community Eval 流程示意](slides/35_community_eval_flow.webp)
 
 流程直觉：数据集在 Hub 上声明为 benchmark → 有人在 **模型 repo** 上开 PR 提交结果（温度、错误、配置等日志）→ 自动聚合。
 
-![Leaderboard 住在数据集页](slides/36_leaderboard.jpg)
+![Leaderboard 住在数据集页](slides/36_leaderboard.webp)
 
 **Leaderboard 住在数据集页**：从模型仓库自动聚合结果，无需手改；接近实时展示最新结果。社区可补测你没跑到的模型，暴露盲区。
 
@@ -407,9 +407,9 @@ Every Eval Ever 方向上的 **agentic 扩展字段**：系统组成（模型角
 
 ## 18. 圆桌：未知未知、开放与防刷榜、多智能体
 
-![圆桌多人画面](slides/37_panel.jpg)
+![圆桌多人画面](slides/37_panel.webp)
 
-![圆桌另一机位](slides/38_panel_wide.jpg)
+![圆桌另一机位](slides/38_panel_wide.webp)
 
 Ben 请每人一句 takeaway，再追问聊天区问题。
 

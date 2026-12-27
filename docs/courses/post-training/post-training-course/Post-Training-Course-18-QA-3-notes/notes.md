@@ -55,7 +55,7 @@
 
 ## 1. 开场：Q&A 3 讲什么
 
-![Q&A 3 标题页](slides/01_title.jpg)
+![Q&A 3 标题页](slides/01_title.webp)
 
 Nathan 开场：「来聊聊 **后训练配方（post-training recipes）**。这是我课程的 **Q&A 3**，但其实任何想学这些内容的人都能看。」他预告「这些问题都很好」。
 
@@ -67,7 +67,7 @@ Nathan 开场：「来聊聊 **后训练配方（post-training recipes）**。�
 
 ### 2.1 读者原问题
 
-![Q1 读者问题](slides/02_q1_question.jpg)
+![Q1 读者问题](slides/02_q1_question.webp)
 
 YouTube 观众 **@mcmc6052**（Lecture 10 评论）问（投影片原文）：
 
@@ -79,7 +79,7 @@ Nathan 说，这是读这类书或任何后训练在线资料时**必须知道�
 
 ### 2.2 回答：工业界阶段多、会分叉也会合并
 
-![Q1 回答](slides/03_q1_answer.jpg)
+![Q1 回答](slides/03_q1_answer.webp)
 
 投影片把问题概括为：**后训练应该是顺序式的，还是一个强混合？**（*should post-training be sequential rather than a strong mix*）
 
@@ -113,7 +113,7 @@ Nathan 说，这是读这类书或任何后训练在线资料时**必须知道�
 
 ### 2.4 MOPD 示例：MiMo-V2-Flash
 
-![MOPD 示例 MiMo-V2-Flash](slides/04_mopd_mimo_v2_flash.jpg)
+![MOPD 示例 MiMo-V2-Flash](slides/04_mopd_mimo_v2_flash.webp)
 
 投影片标题：**MOPD example (covered more in Conversation 1 / Lecture 7)**。图注：**MiMo-V2-Flash 先训练领域专家，再用 MOPD 把它们合并进一个学生模型。**
 
@@ -127,7 +127,7 @@ Nathan 说，这是读这类书或任何后训练在线资料时**必须知道�
 
 ### 2.5 反例：确实存在顺序式配方——Cascade RL
 
-![Cascade RL 顺序配方](slides/05_cascade_rl.jpg)
+![Cascade RL 顺序配方](slides/05_cascade_rl.webp)
 
 Nathan：但这并不意味着顺序式不存在——**确实有顺序式 RL 配方的文献**。最知名的就是 NVIDIA 的 **Nemotron-Cascade**：**一次一种能力**地做 RL。
 
@@ -137,7 +137,7 @@ Nathan：但这并不意味着顺序式不存在——**确实有顺序式 RL �
 
 口播举例的顺序是「human feedback, instruction following, math, code, agent」。投影片评价：**A fun paper!** 它被**部分整合进了 Nemotron，但并没有被公认为 SOTA**。
 
-![Cascade RL 2 顺序配方加在线策略蒸馏](slides/06_cascade_rl_2.jpg)
+![Cascade RL 2 顺序配方加在线策略蒸馏](slides/06_cascade_rl_2.webp)
 
 第二篇是 **Nemotron-Cascade 2**（投影片标题：*A sequential recipe + on-pol distillation*）。图中管线：
 
@@ -159,7 +159,7 @@ Nathan：但这并不意味着顺序式不存在——**确实有顺序式 RL �
 
 ### 3.1 读者追问与回答
 
-![Q2 RLVR 为何去掉 KL 惩罚](slides/07_q2_kl_penalty.jpg)
+![Q2 RLVR 为何去掉 KL 惩罚](slides/07_q2_kl_penalty.webp)
 
 同样来自 **@mcmc6052** 在 Lecture 10 评论区的追问：
 
@@ -181,7 +181,7 @@ Nathan：但这并不意味着顺序式不存在——**确实有顺序式 RL �
 
 ### 3.3 各家报告里的 β 选择
 
-![各家模型的 beta 选择](slides/08_beta_choices.jpg)
+![各家模型的 beta 选择](slides/08_beta_choices.webp)
 
 为了回答这个问题，Nathan 整理了一张各家模型 / 报告**用或不用 KL 惩罚**的对照表：
 
@@ -199,7 +199,7 @@ Nathan：但这并不意味着顺序式不存在——**确实有顺序式 RL �
 
 ## 4. Q3：~1M SFT prompt 预算如何随模型大小变化？
 
-![Q3 SFT prompt 预算与模型大小](slides/09_q3_sft_budget.jpg)
+![Q3 SFT prompt 预算与模型大小](slides/09_q3_sft_budget.webp)
 
 来自 **@secmt** 在 Lecture 2 的评论：
 
@@ -227,7 +227,7 @@ Nathan：但这并不意味着顺序式不存在——**确实有顺序式 RL �
 
 ### 5.1 读者问题
 
-![Q4 RL 与 SFT 的关系](slides/10_q4_rl_vs_sft.jpg)
+![Q4 RL 与 SFT 的关系](slides/10_q4_rl_vs_sft.webp)
 
 来自 **@entropic4439** 在 Lecture 3 的评论（投影片称之为 “A great question”）：
 
@@ -256,7 +256,7 @@ Nathan：但这并不意味着顺序式不存在——**确实有顺序式 RL �
 
 ### 5.4 损失函数的相似性是真实的，但有一个巨大差别
 
-![所有损失函数的相似性非常真实](slides/11_loss_similarities.jpg)
+![所有损失函数的相似性非常真实](slides/11_loss_similarities.webp)
 
 投影片要点：
 
@@ -270,7 +270,7 @@ Nathan：但这并不意味着顺序式不存在——**确实有顺序式 RL �
 
 ## 6. Q5：内部 traces 训进权重，还是用 ICL？
 
-![Q5 内部 traces 与 ICL](slides/12_q5_traces_icl.jpg)
+![Q5 内部 traces 与 ICL](slides/12_q5_traces_icl.webp)
 
 来自 **@Decocoa** 在 Lecture 7 的评论：
 
@@ -296,7 +296,7 @@ Nathan：但这并不意味着顺序式不存在——**确实有顺序式 RL �
 
 ## 7. Q6：只用蒸馏数据做继续预训练会让模型变差吗？
 
-![Q6 蒸馏数据做继续预训练](slides/13_q6_distillation_cpt.jpg)
+![Q6 蒸馏数据做继续预训练](slides/13_q6_distillation_cpt.webp)
 
 来自 **@sankalpsingh7150** 在 Lecture 7（合成数据那一讲）的评论。投影片只写了 “From the Lecture 7 comments.”，没有引用评论原文；口播也只复述了标题。
 
@@ -312,7 +312,7 @@ Nathan：但这并不意味着顺序式不存在——**确实有顺序式 RL �
 
 ## 8. 结尾
 
-![Thanks for watching](slides/14_thanks.jpg)
+![Thanks for watching](slides/14_thanks.webp)
 
 Nathan：这算是对各种后训练问题的一次**旋风式巡览**。他为快速翻投影片道歉：「我知道大家不喜欢这样，但我做报告时就是这样。」
 

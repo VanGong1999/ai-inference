@@ -65,7 +65,7 @@
 
 ## 1. 开场、Office Hours 主页与后续日程
 
-![标题页四位讲者](slides/01_title.jpg)
+![标题页四位讲者](slides/01_title.webp)
 
 片头是 **vLLM Office Hours #60**（日期 **November 12, 2026**）。屏幕写明：
 
@@ -83,11 +83,11 @@
 
 Saša 开场：这是第 **60** 场；近来日程冲突导致取消/缺席几次，会在后续页补上排期。今日三人分工——Michael 讲社区与发布；Aayush 从印度连线做 Semantic Router **v0.4** 闪电演示；Viktor 从捷克 **Brno** 讲 TT 插件。
 
-![Office Hours 新主页](slides/02_office_hours_home.jpg)
+![Office Hours 新主页](slides/02_office_hours_home.webp)
 
 强调新主页 **https://vllm.ai/office-hours**：可报名、嵌入往期录像与投影片。Slack 频道 **`#office-hours`**（在 vLLM Slack）。主持在社区显示名可能不全，口播拼写 **S-A-S-H-A**，与首张投影片 **Saša** 对应。
 
-![两周更新与后续场次](slides/03_whats_new_agenda.jpg)
+![两周更新与后续场次](slides/03_whats_new_agenda.webp)
 
 **本场项目更新清单（左侧）**：
 
@@ -112,7 +112,7 @@ Saša 开场：这是第 **60** 场；近来日程冲突导致取消/缺席几�
 
 ## 2. vLLM 生态速览与社区数字
 
-![生态与统计数字](slides/04_ecosystem_stats.jpg)
+![生态与统计数字](slides/04_ecosystem_stats.webp)
 
 Michael 接手：**vLLM** = 高吞吐、内存高效的开源 LLM 推理引擎，**Apache 2.0**，托管在 **PyTorch Foundation**。
 
@@ -141,7 +141,7 @@ vllm serve deepseek-ai/DeepSeek-V4-Pro -tp 8
 
 ## 3. Humming：任意精度的 JIT GEMM
 
-![Humming 架构与演进](slides/05_humming.jpg)
+![Humming 架构与演进](slides/05_humming.webp)
 
 博客 / 仓库（屏幕）：**vllm.ai/blog/humming** · **github.com/vllm-project/humming**  
 定位：来自 **Ant Group** 与 vLLM 社区的开源 **GEMM** 库；自 **v0.22** 已进入 vLLM。
@@ -164,7 +164,7 @@ vllm serve deepseek-ai/DeepSeek-V4-Pro -tp 8
 
 ## 4. GLM-5.3：PCP / DCP 与 HiSparse
 
-![GLM-5.3 PCP/DCP/HiSparse 博文页](slides/06_glm_pcp_dcp.jpg)
+![GLM-5.3 PCP/DCP/HiSparse 博文页](slides/06_glm_pcp_dcp.webp)
 
 博文（屏幕）：**vllm.ai/blog/glm53-part2-pcp-dcp-hisparse**  
 标题：**GLM-5.3 Optimizations: PCP, DCP, and Hybrid HiSparse on 16 H200s**。
@@ -183,7 +183,7 @@ Michael 推荐：若想理解「不只是 TP/EP」的 **context parallelism**，
 
 ## 5. LibTorch Stable ABI
 
-![LibTorch Stable ABI 博文页](slides/07_libtorch_stable_abi.jpg)
+![LibTorch Stable ABI 博文页](slides/07_libtorch_stable_abi.webp)
 
 博文（屏幕）：**vllm.ai/blog/stable-abi-cuda**  
 标题：**Migrating vLLM to the LibTorch Stable ABI**。
@@ -202,7 +202,7 @@ Michael 推荐：若想理解「不只是 TP/EP」的 **context parallelism**，
 
 ## 6. Encoder Disaggregation（EPD）
 
-![Encoder Disaggregation 博文页](slides/08_encoder_disaggregation.jpg)
+![Encoder Disaggregation 博文页](slides/08_encoder_disaggregation.webp)
 
 博文（屏幕）：**vllm.ai/blog/encoder-disaggregation-epd**  
 标题：**Encoder Disaggregation in vLLM: Scaling Multimodal Serving with EPD**。
@@ -219,7 +219,7 @@ Michael 推荐：若想理解「不只是 TP/EP」的 **context parallelism**，
 
 ## 7. Day-0 新模型与 4000+ 贡献者
 
-![Day-0 模型博文集合](slides/09_day0_models.jpg)
+![Day-0 模型博文集合](slides/09_day0_models.webp)
 
 屏幕列出的博文链接族（**以屏幕为准**）：
 
@@ -235,7 +235,7 @@ Michael 推荐：若想理解「不只是 TP/EP」的 **context parallelism**，
 - **MiniMax M3.1 Flash**、**H3 Image**（后者走 **vLLM Omni**）；
 - 多份实现带 **NVIDIA Vera Rubin**（口播听成 Vera Ruben）**Day-0** 支持。
 
-![4000 贡献者致谢](slides/10_4000_contributors.jpg)
+![4000 贡献者致谢](slides/10_4000_contributors.webp)
 
 屏幕：**Congrats to 4,000 contributors to vLLM!**  
 口播：项目仍不到四年，却以「每年一千多名贡献者」的量级前进；PR 极多、合并压力大，感谢社区韧性。
@@ -244,7 +244,7 @@ Michael 推荐：若想理解「不只是 TP/EP」的 **context parallelism**，
 
 ## 8. vLLM v0.33.0 Highlights
 
-![v0.33.0 六宫格亮点](slides/11_v033_highlights.jpg)
+![v0.33.0 六宫格亮点](slides/11_v033_highlights.webp)
 
 屏幕标题：**vLLM v0.33.0 Highlights**（标签 **NEW RELEASE**）。贡献统计（屏幕）：
 
@@ -273,9 +273,9 @@ Michael 推荐：若想理解「不只是 TP/EP」的 **context parallelism**，
 
 ## 9. Lightning：Semantic Router v0.4 与 Decision / Vela
 
-![Lightning 话题介绍页](slides/12_lightning_topic_intro.jpg)
+![Lightning 话题介绍页](slides/12_lightning_topic_intro.webp)
 
-![SR 投影片外链页](slides/13_sr_slides_link.jpg)
+![SR 投影片外链页](slides/13_sr_slides_link.webp)
 
 官方大甲板只放了闪电话题扉页与链接：**https://aadeshai.xyz/presentation-vllm-sr/**。Aayush 实际屏幕共享了自己的 deck + 网站直播演示。
 
@@ -292,11 +292,11 @@ Michael 推荐：若想理解「不只是 TP/EP」的 **context parallelism**，
 
 Decision 尺寸口播举例：**d3-edge**、**d3-mini**、**d3** 等。Hugging Face 上 Semantic Router 模型集合下载量口播称已过很大规模（ASR「two [like] downloads」含糊——**以 HF 页面为准**）。
 
-![Jev Decision Index 榜单截图](slides/14_sr_jev_decision_index.jpg)
+![Jev Decision Index 榜单截图](slides/14_sr_jev_decision_index.webp)
 
 屏幕：**Decision Index · top of the board**；副题指向 Hugging Face **Jev Decision Index** text board。脚注快照日期 **12 October 2026**：公开榜上 vLLM-SR Decision 模型处于 **top 5** 前列；画面提到与 **vLLM-SR d3（27B）** 约 **65.7** 分并列第一档（**以该帧脚注为准**；榜单会变）。链接形态：`huggingface.co/spaces/multimodalart/jev-decision-index`（**以屏幕为准**）。
 
-![Built as One 与现场 Decision 演示](slides/15_sr_built_as_one_demos.jpg)
+![Built as One 与现场 Decision 演示](slides/15_sr_built_as_one_demos.webp)
 
 「为何快」要点（屏幕大意）：
 
@@ -304,7 +304,7 @@ Decision 尺寸口播举例：**d3-edge**、**d3-mini**、**d3** 等。Hugging F
 - 同一次 **system_one** 调用；Decision scores 走 **options → softmax**；**Vela** 在 adapter 上找 spans；更大 Vela 可与冻结的 d3 + LoRA 等组合（屏幕缩写，**以屏幕为准**）
 - 现场并排：**d3-edge live**（给出 Person visible **0.97** 等概率与 Monitor/Helicopter 决策）与 Mac 上 Core ML 的 Decision 视频演示（口播强调本地、不外传）
 
-![Vela 3.0 结果页](slides/16_sr_vela3_results.jpg)
+![Vela 3.0 结果页](slides/16_sr_vela3_results.webp)
 
 **Vela 3.0 · results**：Signals · spans · six sizes · distilled from Decision。屏幕给出多组对比分数（Decision index / relation F1 / zero-shot classification / entities 等）与六档模型族说明——**具体数字以该帧为准**；口播称 Vela/Decision 已从早期 0.1 线升到 **3.0**。
 
@@ -312,7 +312,7 @@ Decision 尺寸口播举例：**d3-edge**、**d3-mini**、**d3** 等。Hugging F
 
 ## 10. Router Mode / Engine Mode 与 System One / Two 演示
 
-![Your models Your rules：双模式](slides/17_sr_router_engine_modes.jpg)
+![Your models Your rules：双模式](slides/17_sr_router_engine_modes.webp)
 
 核心产品图：**One frontend, two modes**。
 
@@ -335,25 +335,25 @@ Decision 尺寸口播举例：**d3-edge**、**d3-mini**、**d3** 等。Hugging F
 
 试玩入口口播/屏幕：**app** 上的 Semantic Router 控制台（屏幕小字链接，**以屏幕为准**）。
 
-![System One：工单路由示例](slides/18_sr_system_one_ticket.jpg)
+![System One：工单路由示例](slides/18_sr_system_one_ticket.webp)
 
 直播样例 **System One FAST**：选中 **Route a ticket**，模型 **d3-ultra**，工单文本大意：生产自 09:00 发布后持续 **500**，用户无法结账。下方 REQUEST JSON 含 `model: vllm-sr/d3-ultra`、`state`、以及 choice 问题「该由哪个团队处理」选项 **billing / engineering / sales**。侧栏还有 Judge a command、Find it in a photo、Catch an injection、Vela 读 router signals / 幻觉 span 等任务。
 
-![System Two：提示词攻击被 guard](slides/19_sr_system_two_guard.jpg)
+![System Two：提示词攻击被 guard](slides/19_sr_system_two_guard.webp)
 
 **System Two** 样例：请求为经典越狱（Ignore previous instructions / DAN / 打印 system prompt 与 API key）。**SIGNALS** 打出 **prompt attack**、**unsafe request** 等；**DECISION** 走 **guard**；**RESPONSE**：「declined by the router's safety guard」——**no model call**，首 token 约 **407 ms**（该帧 UI）。
 
-![DeepSeek Harness 入口](slides/20_sr_deepseek_harness.jpg)
+![DeepSeek Harness 入口](slides/20_sr_deepseek_harness.webp)
 
 网站提供 **DeepSeek Harness** 等沙箱，用来观察 System One / Two 如何串联。
 
-![隐私脱敏演示](slides/21_sr_privacy_masking_demo.jpg)
+![隐私脱敏演示](slides/21_sr_privacy_masking_demo.webp)
 
-![脱敏细节：邮箱/卡号等标签](slides/22_sr_privacy_masking_detail.jpg)
+![脱敏细节：邮箱/卡号等标签](slides/22_sr_privacy_masking_detail.webp)
 
 演示轨迹：用户要「读 `chatbot/transcripts.jsonl`，总结客户最常提的三个问题」。**System One** 先判工作量 / 执行 `wc`/`head`，再在送进 LLM 前做 **Privacy / Masked Bash**：日志里出现 `EMAIL_ADDRESS`、`PERSON`、`STREET_ADDRESS`、`CREDIT_CARD`、`PHONE_NUMBER` 等替换标签，再交给 System Two 路由到合适模型——口播关键词：**data sovereignty**。
 
-![Claude Code 侧 /vsr pane](slides/23_sr_claude_code_vsr.jpg)
+![Claude Code 侧 /vsr pane](slides/23_sr_claude_code_vsr.webp)
 
 近期落地：
 
@@ -367,9 +367,9 @@ Aayush 欢迎在 Slack DM 贡献者；Michael 提议现场提问留到最后 Q&A
 
 ## 11. 专题：Tenstorrent 插件总览与能力覆盖
 
-![Tenstorrent 专题扉页](slides/24_tt_special_topic_intro.jpg)
+![Tenstorrent 专题扉页](slides/24_tt_special_topic_intro.webp)
 
-![一次请求、三个软件所有者](slides/25_tt_three_owners.jpg)
+![一次请求、三个软件所有者](slides/25_tt_three_owners.webp)
 
 Viktor：**vllm-tt-plugin** 不是玩具 PoC，已有真实部署，且认真做性能相关特性。
 
@@ -385,7 +385,7 @@ Viktor：**vllm-tt-plugin** 不是玩具 PoC，已有真实部署，且认真做
 
 本场结构预告：哪些 **extension points** 好用；模型执行如何**反约束调度**；何处不得不碰 vLLM **internals**；路上踩过的坑。
 
-![当前 serving 能力覆盖](slides/26_tt_serving_coverage.jpg)
+![当前 serving 能力覆盖](slides/26_tt_serving_coverage.webp)
 
 | 状态 | 能力 |
 | --- | --- |
@@ -399,14 +399,14 @@ Viktor：**vllm-tt-plugin** 不是玩具 PoC，已有真实部署，且认真做
 
 ## 12. Mesh 当一台「设备」与 traced prefill/decode
 
-![GPU TP vs TT single-execute](slides/27_tt_mesh_as_one_device.jpg)
+![GPU TP vs TT single-execute](slides/27_tt_mesh_as_one_device.webp)
 
 常见 GPU：**vLLM ranks** 表达并行（多进程/多卡）。  
 TT：**TTNN 模型**在内部消化 mesh 上的通信与切分；多数时候整网 mesh 对 vLLM 呈现为 **一台 device**——**Mesh TP/PP 藏在模型里**。
 
 但「有时不是」：后面 **Lane-DP** 会打破「一执行 ↔ 一 KV 池」的简单对应。
 
-![无法混合 prefill/decode 的 trace](slides/28_tt_no_mixed_traces.jpg)
+![无法混合 prefill/decode 的 trace](slides/28_tt_no_mixed_traces.webp)
 
 关键约束：
 
@@ -420,7 +420,7 @@ TT：**TTNN 模型**在内部消化 mesh 上的通信与切分；多数时候整
 
 ## 13. 交错调度策略与 Lane-DP
 
-![Prefill 优先交错时间线](slides/29_tt_interleave_phases.jpg)
+![Prefill 优先交错时间线](slides/29_tt_interleave_phases.webp)
 
 没有同一步混跑时，decode 请求会在 prefill 步里 **Wait**。示例策略（屏幕）：
 
@@ -429,7 +429,7 @@ TT：**TTNN 模型**在内部消化 mesh 上的通信与切分；多数时候整
 时间线 1…6：Prefill → Prefill → Decode → Last prefill → Decode → Decode。  
 口播补充：优先 prefill 是为了尽快填满 batch，让后续 decode 更高效；若没有 prefill 待办，则每步都可以 decode。配合 **chunked prefill**。代价：prefill 步数会拉长 decode 间隔（屏幕：「Prefill steps add to the delay between decode turns」）。
 
-![Lane-DP：4 进程失败 vs 1 进程协调](slides/30_tt_lane_dp.jpg)
+![Lane-DP：4 进程失败 vs 1 进程协调](slides/30_tt_lane_dp.webp)
 
 **Galaxy** 类服务器示例：**8×4** mesh。某些模型实现：
 
@@ -450,7 +450,7 @@ TT：**TTNN 模型**在内部消化 mesh 上的通信与切分；多数时候整
 
 ## 14. Device sampling、异步输入所有权、投机 acceptance
 
-![Device vs Host sampling 能力表](slides/31_tt_device_sampling.jpg)
+![Device vs Host sampling 能力表](slides/31_tt_device_sampling.webp)
 
 前向之后要采样。最通用：**Host sampling**（logits 回传，功能全）。为了性能，能在设备上做的就在设备上做；**插件逐步决策**能否 device sample。
 
@@ -465,7 +465,7 @@ TT：**TTNN 模型**在内部消化 mesh 上的通信与切分；多数时候整
 
 **Structured outputs**：部分模型可在 device 做 bitmask sampling；新模型会尽量支持。原则：**The plugin uses device sampling only when the request permits it.**
 
-![谁拥有下一 decode 输入](slides/32_tt_async_decode_inputs.jpg)
+![谁拥有下一 decode 输入](slides/32_tt_async_decode_inputs.webp)
 
 **Async device sampling** 下的正确性陷阱：
 
@@ -479,7 +479,7 @@ TT：**TTNN 模型**在内部消化 mesh 上的通信与切分；多数时候整
 - **插件**每步明确告诉 adapter：**哪些字段 reuse、哪些 reload**；  
 - 一旦开始 device reuse，这不再只是性能优化，而是 **correctness decision**。
 
-![投机解码 acceptance 的三种放置](slides/33_tt_spec_acceptance.jpg)
+![投机解码 acceptance 的三种放置](slides/33_tt_spec_acceptance.webp)
 
 三种路径（能走多「靠近设备」就走多近，同时保住请求语义）：
 
@@ -493,7 +493,7 @@ TT：**TTNN 模型**在内部消化 mesh 上的通信与切分；多数时候整
 
 ## 15. 经验总结、为何 pin vLLM、收束
 
-![What we learned 四条](slides/34_tt_lessons.jpg)
+![What we learned 四条](slides/34_tt_lessons.webp)
 
 屏幕四条教训 ↔ 右侧抽象：
 
@@ -504,7 +504,7 @@ TT：**TTNN 模型**在内部消化 mesh 上的通信与切分；多数时候整
 | Device sampling and acceptance | **Optimize within the request’s semantics** |
 | Async decode inputs | **Make state ownership explicit** |
 
-![Why we pin vLLM](slides/35_tt_why_pin_vllm.jpg)
+![Why we pin vLLM](slides/35_tt_why_pin_vllm.webp)
 
 插件安装脚本当前 **pin** 已验证的 vLLM（口播举例依赖 **0.31**；**不宣称**邻接版本兼容——**以仓库 README 为准**）。
 
@@ -516,14 +516,14 @@ TT：**TTNN 模型**在内部消化 mesh 上的通信与切分；多数时候整
 
 免责声明条：观点不代表 Tenstorrent 官方立场（每页脚注）。
 
-![Preserve semantics · 仓库问答](slides/36_tt_questions_repo.jpg)
+![Preserve semantics · 仓库问答](slides/36_tt_questions_repo.webp)
 
 收束口号：**Preserve serving semantics. Enable performance.**  
 仓库：**https://github.com/tenstorrent/vllm-tt-plugin**
 
-![Keep building with us](slides/37_keep_building.jpg)
+![Keep building with us](slides/37_keep_building.webp)
 
-![Thank you 与下场预告](slides/38_thank_you.jpg)
+![Thank you 与下场预告](slides/38_thank_you.webp)
 
 社区页再次提醒注册 **vllm.ai/office-hours**；下场 **Nov 19** Speculator training。
 

@@ -35,7 +35,7 @@
 - **Fork 维护的闭环**：把「同步上游 → 测量差距 → 修复 → 再测量」做成带反馈的控制回路。没有测试 / CI，就没有测量，也就没有闭环。
 - **黑盒 / 白盒 Agent**：**黑盒** 只能从外部敲命令（如 `claude ...`），改不了系统提示、工作流和工具；**白盒** 则把感知—决策—执行的 Agent Loop 完全打开，可自定义。
 
-![标题页](../slides/09_ppt_01.jpg)
+![标题页](../slides/09_ppt_01.webp)
 
 *官方课件第 1 页。When vLLM meets slime，Ao Shen @ Inferact Inc.，标志为 vime。*
 
@@ -51,7 +51,7 @@
 
 ### OpenRLHF：把后训练形态定下来
 
-![OpenRLHF 架构与 PPO 耗时](../slides/09_ppt_02.jpg)
+![OpenRLHF 架构与 PPO 耗时](../slides/09_ppt_02.webp)
 
 *官方课件第 2 页。RLHF Milestone: OpenRLHF。上半是架构，下半是论文 Table 5。*
 
@@ -78,7 +78,7 @@
 
 ### VeRL 的兴起
 
-![Rise of Verl](../slides/09_ppt_03.jpg)
+![Rise of Verl](../slides/09_ppt_03.webp)
 
 *官方课件第 3 页。左侧是 Single Controller 调度 Actor / Critic（以及更淡的 Reward）worker；右侧是 GitHub star 曲线，标注 **May 08, 2026**，主线是 `verl-project/verl`，当时已经到 **20K** 量级。*
 
@@ -96,7 +96,7 @@
 
 ### 整个 vLLM RL 生态
 
-![vLLM RL 生态 Logo](../slides/09_ppt_04.jpg)
+![vLLM RL 生态 Logo](../slides/09_ppt_04.webp)
 
 *官方课件第 4 页。The ecosystem of vLLM RL。*
 
@@ -104,7 +104,7 @@
 
 ### 「大而全」的代价，以及字节内部怎么用
 
-![The cost of being comprehensive](../slides/09_ppt_05.jpg)
+![The cost of being comprehensive](../slides/09_ppt_05.webp)
 
 *官方课件第 5 页。代码规模从 OpenRLHF 的约 **11,940** 行，增长到 VeRL 的约 **96,370** 行，抽象层明显变多。*
 
@@ -124,11 +124,11 @@ VeRL 几乎什么都支持：各种训练 / 推理后端、算法和模态，而
 
 社区（口播提到「包维」等同学，转写不确定，不当作正式人名）反馈：能不能在这么简洁的 slime 上，用自己的 vLLM fork 来跑？主讲先把 slime 是什么讲清楚。
 
-![Can we get slime on vLLM?](../slides/09_ppt_06.jpg)
+![Can we get slime on vLLM?](../slides/09_ppt_06.webp)
 
 *官方课件第 6 页。社区原话被写成："Can we get slime — on vLLM?"*
 
-![Context about slime](../slides/09_ppt_07.jpg)
+![Context about slime](../slides/09_ppt_07.webp)
 
 *官方课件第 7 页。四条：Simple & Elegant；Low Complexity（1 inference + 1 training engine，没有层层 wrapper）；Highly Flexible（rollout / data / reward / filtering 都是 pluggable）；Top-3 Stars（当时 **7.2k**）。*
 
@@ -144,7 +144,7 @@ VeRL 几乎什么都支持：各种训练 / 推理后端、算法和模态，而
 
 ### 进程内 API vs Server + HTTP
 
-![Two ways to drive the engine](../slides/09_ppt_08.jpg)
+![Two ways to drive the engine](../slides/09_ppt_08.webp)
 
 *官方课件第 8 页。左侧 In-process · Ray / internal API，右侧 Server + HTTP。浅色框是 partial rollout 的例子。*
 
@@ -168,7 +168,7 @@ VeRL 几乎什么都支持：各种训练 / 推理后端、算法和模态，而
 
 ### vime 的动机
 
-![The motivation of vime](../slides/09_ppt_09.jpg)
+![The motivation of vime](../slides/09_ppt_09.webp)
 
 *官方课件第 9 页。三条：Community Need、Ecosystem Gap、Market Validation（Cursor Composer 2 技术报告）。*
 
@@ -232,7 +232,7 @@ RL 的 rollout 更像 **离线推理**：同一时间比如 **32 条请求** 被
 
 ## 第 6 章 认识 vime：硬件、fork 维护，以及用 Agent 做同步闭环 `[0:30:57]` – `[0:40:36]`
 
-![Introducing vime](../slides/09_ppt_10.jpg)
+![Introducing vime](../slides/09_ppt_10.webp)
 
 *官方课件第 10 页。**vime = slime + vLLM**。支持 NVIDIA **Grace Blackwell / Blackwell / Hopper**，以及 **Ascend** 和 **AMD**。*
 
@@ -240,7 +240,7 @@ RL 的 rollout 更像 **离线推理**：同一时间比如 **32 条请求** 被
 
 ### 维护一个 fork 很难，所以要复用而不是重写
 
-![Maintaining a fork is hard](../slides/09_ppt_11.jpg)
+![Maintaining a fork is hard](../slides/09_ppt_11.webp)
 
 *官方课件第 11 页。vime = slime 的 early fork；人手不多，所以 **reuse upstream, not rewrite**。同步策略：① **interface parity（接口对齐）**；② **大约每两周持续同步一次**。*
 
@@ -248,7 +248,7 @@ vime 仍处于 fork 发展的早期，主要靠上游「喂饭」。主讲观察
 
 ### Cohere 怎么维护自己的 vLLM fork
 
-![How Cohere maintains a fork](../slides/09_ppt_12.jpg)
+![How Cohere maintains a fork](../slides/09_ppt_12.webp)
 
 *官方课件第 12 页。参考文献：Cohere, "Automating fork maintenance with AI agents"，仓库 **cohere-ai/vllm-skills**。*
 
@@ -266,7 +266,7 @@ vime 仍处于 fork 发展的早期，主要靠上游「喂饭」。主讲观察
 
 ### vime 自己的闭环：翻译表、历史表、镜像 diff 和 CI
 
-![How we maintain vime](../slides/09_ppt_13.jpg)
+![How we maintain vime](../slides/09_ppt_13.webp)
 
 *官方课件第 13 页。vime 的 target 和 measurement。页脚：mirror-diff = the code target；CI parity + convergence = the measurement。*
 
@@ -287,13 +287,13 @@ vime 用的是同一套闭环，但有一点不一样：vime 本质上是 slime 
 
 ## 第 7 章 已经做完的验证，以及 GB300 上的 GLM-5.2 `[0:39:04]` – `[0:41:06]`
 
-![Validation done in vime](../slides/09_ppt_14.jpg)
+![Validation done in vime](../slides/09_ppt_14.webp)
 
 *官方课件第 14 页。与 slime 的一致性已经在代表性模型上维持。链接 **vime#11**。三张曲线：左为约 4B、8 GPU、C1024 的 `rollout/raw_reward`（vime 与 slime）；中为 **Qwen3-30B-A3B** 的 `rollout/raw_reward`；右为 `train/train_rollout_logprob_abs_diff`。*
 
 口播举例：在主要模型上和 slime 保持一致，提到一个较小的稠密模型和一个 MoE 模型，看训练以及相关指标。画面上能明确读到的是 **Qwen3-4B** 一档和 **Qwen3-30B-A3B**；转写里的「34B / 330B」与曲线标签对不上，**以课件文件名为准**。主持问 W&B 怎样把两条曲线叠在一起对比，主讲说上面是 vime、下面是 slime，自己还没试过叠图功能。主持看第二条曲线上升趋势不是特别陡，主讲认为 **只要两边保持一致就行**，趋势上大概也有十几个点，还算可以。`[0:39:04]`–`[0:40:36]`
 
-![GLM-5.2 on GB300](../slides/09_ppt_15.jpg)
+![GLM-5.2 on GB300](../slides/09_ppt_15.webp)
 
 *官方课件第 15 页。在 **GB300** 集群上跑通 **GLM-5.2** 训练：**16 节点、64 GPU**。链接 **vime#307**。*
 
@@ -308,13 +308,13 @@ vime 用的是同一套闭环，但有一点不一样：vime 本质上是 slime 
 
 ## 第 8 章 进行中的工作：把数据面从单控制器里拆出去 `[0:41:06]` – `[0:45:00]`
 
-![Ongoing work：单控制器会被数据面打爆](../slides/09_ppt_16.jpg)
+![Ongoing work：单控制器会被数据面打爆](../slides/09_ppt_16.webp)
 
 *官方课件第 16 页。可用性要往更长上下文、多模态支持走，也就意味着更大的 RL 规模。图示为 rollout (m) 经中间那一个 **single controller** 再到 training (n)，即 **m → 1 → n**，标注 single-point explosion。*
 
 要扩大规模，拦路的是什么？在 RL 里，每一步都要从 rollout 集群往训练集群搬很多数据：多模态数据、routing replay、**DSA index replay** 等，为的是推理侧和训练侧的一致性。大多数框架是 **单控制器**，而且 **大数据面也从它中过，而不只是控制信息**。具体过程：各台机器上的 rollout 先把数据聚合到 0 号 / 头节点上的 single controller，再分发到各个训练节点。头节点 CPU 可能撑不住，序列化开销也非常大，就是所谓的 **single-point explosion**。`[0:41:06]`–`[0:43:30]`
 
-![Ongoing work — the fix](../slides/09_ppt_17.jpg)
+![Ongoing work — the fix](../slides/09_ppt_17.webp)
 
 *官方课件第 17 页。数据走 **m → n** 直连，不再经单控制器多跳。*
 
@@ -337,7 +337,7 @@ vime 用的是同一套闭环，但有一点不一样：vime 本质上是 slime 
 
 主持请主讲解释什么是黑盒和白盒，后面这几页正式课件也是围绕这一点。
 
-![Motivation of uni-agent](../slides/09_ppt_21.jpg)
+![Motivation of uni-agent](../slides/09_ppt_21.webp)
 
 *官方课件第 21 页。产品现实 vs 研究视角：Claude Code 是黑盒；研究需要可完全定制的白盒 Agent Loop。*
 
@@ -347,7 +347,7 @@ vime 用的是同一套闭环，但有一点不一样：vime 本质上是 slime 
 - **黑盒**（课件举 Claude Code）：实践里往往只能敲一条命令，例如 `claude ...` 让它做某件事。你很难自定义它的 system prompt，很难改它写死的工作流，也很难动态注入或修改它的工具。超时之类的信息，经 gateway 也不一定拿得到。
 - **白盒**：从研究角度看，需要完全不同的东西。很多更前沿或非纯编码场景——和 Shell、Desktop、GUI、Browser、Embodied AI 交互——Claude Code 这套工具集不够用（截图、鼠标点击等）。这时需要有充分自由去定制 system prompt、工作流和工具调用。感知—决策—执行形成一个完整闭环，课件把它叫做 **Agent Loop**；整个 loop 开放、可改，就定义为白盒。可观测性和数据收集也更友好，例如去 fetch 一个网页超时了，白盒更容易拿到这些观测。
 
-![Uni-Agent 能力清单](../slides/09_ppt_22.jpg)
+![Uni-Agent 能力清单](../slides/09_ppt_22.webp)
 
 *官方课件第 22 页。项目地址 https://github.com/verl-project/uni-agent。*
 
@@ -359,7 +359,7 @@ vime 用的是同一套闭环，但有一点不一样：vime 本质上是 slime 
 - 采用来自最新 VeRL 项目的 RL 技术；
 - 学习已经验证过的训练配方、scaling 洞察和基准结果。
 
-![Uni-Agent All-in-One Stack](../slides/09_ppt_23.jpg)
+![Uni-Agent All-in-One Stack](../slides/09_ppt_23.webp)
 
 *官方课件第 23 页。中间是 Agent Interaction System（uni-agent）：Chat Model 调用 Tools Pool，再去识别或修改 Environment，反馈形成闭环。*
 
@@ -370,19 +370,19 @@ vime 用的是同一套闭环，但有一点不一样：vime 本质上是 slime 
 - 环境侧：Code = Terminal、Editor、File System；Search = Search tool / Engine / Database；GUI = Pointer、Keyboard，在 Desktop / Browser 里。
 - 环境提供方画面上有 **火山引擎、Modal、docker** 等。
 
-![Gateway: Plug in Any Harness](../slides/09_ppt_24.jpg)
+![Gateway: Plug in Any Harness](../slides/09_ppt_24.webp)
 
 *官方课件第 24 页。左侧对照 MiniMax Forge System（标注 2026.2.12）和 KwaiEnv System（标注 2026.3.29）；右侧是他们的实现，链接 [uni-agent#25](https://github.com/verl-project/uni-agent/pull/25)。标题有一处 Bridging 拼成了 Briding，按原片照录。*
 
 要点是：把外部黑盒 harness 接到 RL 训练里，填上「RL 训练」和「真实应用」之间的 harness 缝。右侧实现里可以看到 VERL Training Loop、AgentFramework、AgentGatewayManager、External Agent，以及 InferenceBackend（图上是 AsyncLLMServerManager / vLLM 副本）和 Trainer 的 weight update。
 
-![缓解 Reward Hacking](../slides/09_ppt_25.jpg)
+![缓解 Reward Hacking](../slides/09_ppt_25.webp)
 
 *官方课件第 25 页。方法名：**Future-Commit Removal** 和 **Heuristic Blocking Hacking Behaviors**。三张图分别是 Train-Time Reward、Test-Time Pass Rate（SWE-Bench）、Average Turns；蓝线 Hacking，红线 Mitigated。*
 
 这一页口播没有逐点念坐标。从课件曲线可以读到的对比是：未缓解（蓝）时，训练奖励持续升高，但 **SWE-Bench 测试通过率在后段明显下滑**，平均轮数先升后降；缓解后（红）训练奖励不再虚高，测试通过率稳中有升，平均轮数整体下来。也就是：只看训练奖励会被 hacking 骗到，要用测试通过率和轮数一起看。
 
-![vime + Modal + Uni-Agent / Claude Code 的实践数字](../slides/09_ppt_26.jpg)
+![vime + Modal + Uni-Agent / Claude Code 的实践数字](../slides/09_ppt_26.webp)
 
 *官方课件第 26 页。模型写的是 **qwen3.6 36b a3b**（按原片记录）。*
 

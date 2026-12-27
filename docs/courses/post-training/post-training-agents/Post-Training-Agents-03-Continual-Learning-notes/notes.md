@@ -78,7 +78,7 @@
 
 ## 1. 开场：系列定位与观众约定
 
-![标题页：TRAINING AGENTS Class 1 finetune on traces](slides/01_title.jpg)
+![标题页：TRAINING AGENTS Class 1 finetune on traces](slides/01_title.webp)
 
 Ben 把本场定为系列 **第一课**：目标不是「手写一整页训练脚本」，而是演示 **continual / agentic post-training 的第一级台阶——在真实 coding-agent traces 上做 SFT**。直播开场留了几分钟等人进房，并扫评论：
 
@@ -86,11 +86,11 @@ Ben 把本场定为系列 **第一课**：目标不是「手写一整页训练�
 - 观众爱 **long-running agents**：Ben 称这是当前后训练「煤工作面」；系列会从零爬到 **长程环境 + 工具**，本集先打 SFT 底。  
 - 节奏预期：大约 **每两周** 一场；至少规划 **三集**（本集 SFT → 基础 RL → 带 environment 的进阶 RL），按互动可能加场；录播可回看。
 
-![直播开场画面：标题 + Ben 摄像头](slides/20_live_title.jpg)
+![直播开场画面：标题 + Ben 摄像头](slides/20_live_title.webp)
 
 **Promise（课件）**：
 
-![Promise：Define / Watch / Verify](slides/02_promise.jpg)
+![Promise：Define / Watch / Verify](slides/02_promise.webp)
 
 > An agent runs an end-to-end ML workflow live. **The hard part isn't the code.**
 
@@ -102,7 +102,7 @@ Ben 把本场定为系列 **第一课**：目标不是「手写一整页训练�
 
 梯子页把本集钉死在第一格：
 
-![梯子：SFT → GRPO → RL envs](slides/03_ladder.jpg)
+![梯子：SFT → GRPO → RL envs](slides/03_ladder.webp)
 
 **Episode 1 = SFT on agent traces**；后面才是 **GRPO** 与 **RL envs**。
 
@@ -124,7 +124,7 @@ Ben 把本场定为系列 **第一课**：目标不是「手写一整页训练�
 
 ## 3. Meta：用 Agent 训练 Agent
 
-![直播：从一条 agent trace 出发](slides/21_dataset_hub.jpg)
+![直播：从一条 agent trace 出发](slides/21_dataset_hub.webp)
 
 灵感起点是一条已推到 Hub、可漂亮渲染的 **agent session trace**（Hugging Face 已支持标准格式 trace 可视化）。系列输出是「更好的 agents」，但方法本身也是 **用 agents 写计划、写脚本、提 Jobs、盯指标、做 integrity review**——Ben 称之为 **meta**。
 
@@ -136,7 +136,7 @@ Ben 把本场定为系列 **第一课**：目标不是「手写一整页训练�
 
 课件原样（**以屏幕为准**）：
 
-![Prompt 原文](slides/04_prompt.jpg)
+![Prompt 原文](slides/04_prompt.webp)
 
 ```text
 sft train gemma 4 2b model on this: badlogicgames/pi-mono
@@ -166,7 +166,7 @@ sft train gemma 4 2b model on this: badlogicgames/pi-mono
 
 **Contracts in the prompt**（课件清单）：
 
-![Contracts in the prompt](slides/05_contracts.jpg)
+![Contracts in the prompt](slides/05_contracts.webp)
 
 1. **Plan**（方法草图 + 风险）  
 2. **Verify the docs**（把 *gemma 4 2b* → 真 Hub id）  
@@ -212,7 +212,7 @@ Ben 想要的是 **「自己 agent 的真实 traces」**——但当场从头采
 
 ## 7. 为何在 traces 上训练
 
-![Why train on traces](slides/06_why_traces.jpg)
+![Why train on traces](slides/06_why_traces.webp)
 
 **Goal：一个会说「该 agent 的语言」的小开源模型。**
 
@@ -227,7 +227,7 @@ Ben 想要的是 **「自己 agent 的真实 traces」**——但当场从头采
 2. **数据是课，超参不是课。**  
 3. **只在 assistant / tool-call token 上计损失 → completion masking**；模仿的是 **agent 说了什么**，不是工具返回值本身。
 
-![Before spending：先定向](slides/07_before_spending.jpg)
+![Before spending：先定向](slides/07_before_spending.webp)
 
 烧 GPU 钱之前，agent 应：
 
@@ -242,7 +242,7 @@ Ben 想要的是 **「自己 agent 的真实 traces」**——但当场从头采
 
 ## 8. Trace 解剖、隐私清洗与技术栈
 
-![Where do the traces come from](slides/08_where_traces.jpg)
+![Where do the traces come from](slides/08_where_traces.webp)
 
 示意一轮（课件）：
 
@@ -254,7 +254,7 @@ Ben 想要的是 **「自己 agent 的真实 traces」**——但当场从头采
 
 训练用的正是这种 **导出的多轮会话**，不是单轮「写个函数」语料。
 
-![Cleaning the traces privacy](slides/09_privacy.jpg)
+![Cleaning the traces privacy](slides/09_privacy.webp)
 
 公开前必须清洗：
 
@@ -264,7 +264,7 @@ Ben 想要的是 **「自己 agent 的真实 traces」**——但当场从头采
 
 示意：`AWS_KEY=AKIA…` → `[REDACTED]`；`prod-db:5432`、`ghp_…` 同理。
 
-![The stack used](slides/10_stack.jpg)
+![The stack used](slides/10_stack.webp)
 
 | 层 | 组件 |
 | --- | --- |
@@ -281,11 +281,11 @@ Ben 想要的是 **「自己 agent 的真实 traces」**——但当场从头采
 
 ## 9. 现场 Agent：Skills、仓库与生成脚本
 
-![Agent 执行：读 skills / 准备 Jobs](slides/25_agent_running.jpg)
+![Agent 执行：读 skills / 准备 Jobs](slides/25_agent_running.webp)
 
 Agent 跑在笔记本上 → **本地没有训大模型的算力** → 必须经 **HF CLI / Jobs** 租 GPU。Skills 告诉它：怎么用 TRL、怎么提 Jobs、怎么接 Trackio。
 
-![仓库与自定义 skills](slides/26_repo_skills.jpg)
+![仓库与自定义 skills](slides/26_repo_skills.webp)
 
 仓库 https://github.com/burtenshaw/training-agents 里可见：
 
@@ -293,7 +293,7 @@ Agent 跑在笔记本上 → **本地没有训大模型的算力** → 必须经
 - 部分 skill 可从 **TRL / HF CLI** 安装；也有 **为本系列定制的 SFT 流程 skill**  
 - Ben：技能是「把 agent 推到我验证过较稳的方向」；实验成熟后应改 skills，而不是永远锁死  
 
-![Agent 生成的 train_sft.py](slides/27_train_sft_script.jpg)
+![Agent 生成的 train_sft.py](slides/27_train_sft_script.webp)
 
 约 **29:39** 打开 agent 写出的脚本（与仓库 `tutorials/01-sft-on-traces/train_sft.py` 同族）。脚本很长、偏啰嗦，但内核对齐 TRL：**配置 SFT → `SFTTrainer`**。关键默认值（**以脚本为准**）：
 
@@ -320,7 +320,7 @@ LoRA 默认打在 Gemma 4 **language decoder** 的注意力 / MLP 投影上（�
 
 ## 10. Sweep、远程 Jobs 与选跑规则
 
-![A sweep, not random tinkering](slides/11_sweep.jpg)
+![A sweep, not random tinkering](slides/11_sweep.webp)
 
 Agent 扫的不是玄学，而是显式维度，例如：
 
@@ -332,7 +332,7 @@ Agent 扫的不是玄学，而是显式维度，例如：
 
 > **select best run by held-out eval loss**
 
-![Jobs run remote](slides/12_jobs.jpg)
+![Jobs run remote](slides/12_jobs.webp)
 
 远程必然翻车：排队、OOM、失败重试。课件流程：
 
@@ -357,7 +357,7 @@ Agent 扫的不是玄学，而是显式维度，例如：
 
 硬件示例：`hf jobs uv run --flavor l40sx1 --timeout 3h …`；本地 smoke 可用 `uv run … --max-steps 1`。
 
-![The human owns the judgement](slides/14_human_judgement.jpg)
+![The human owns the judgement](slides/14_human_judgement.webp)
 
 人仍拥有：目标与 **钱** 的约束、**事先**写死的赢家规则、逐项核验产物、解释结果——不是把责任外包给曲线。
 
@@ -367,9 +367,9 @@ Agent 扫的不是玄学，而是显式维度，例如：
 
 约 **41:10** Ben 下沉两层抽象（TRL 之上还有 agent 编排；之下是裸训练循环），并指向自己的短文（描述中的 X guide）与更长 SFT 课程材料。
 
-![SFT at code level 课堂画面](slides/30_sft_code_level.jpg)
+![SFT at code level 课堂画面](slides/30_sft_code_level.webp)
 
-![Data format: prompts, completions, masks](slides/31_masking.jpg)
+![Data format: prompts, completions, masks](slides/31_masking.webp)
 
 必须掌握的机制：
 
@@ -396,7 +396,7 @@ Agent traces 上的对应关系：
 
 ## 12. Trackio 监控读什么
 
-![Trackio Space：多 run 指标](slides/32_trackio.jpg)
+![Trackio Space：多 run 指标](slides/32_trackio.webp)
 
 约 **51:39**：
 
@@ -421,7 +421,7 @@ Agent traces 上的对应关系：
 - `…-lr2e4-r8-len4k`  
 - 以及若干 smoke / 日期戳 run  
 
-![Trackio 续：对照多组实验](slides/32b_trackio_metrics.jpg)
+![Trackio 续：对照多组实验](slides/32b_trackio_metrics.webp)
 
 Ben 自评：若重来，会 **加长 steps、加大学习率扫描**；agent 已在错误上改进，但仍偏「扫得不够」。
 
@@ -429,7 +429,7 @@ Ben 自评：若重来，会 **加长 steps、加大学习率扫描**；agent �
 
 ## 13. 评测：HumanEval / MBPP 能证明什么
 
-![Choosing the eval](slides/13_eval_choice.jpg)
+![Choosing the eval](slides/13_eval_choice.webp)
 
 | 基准 | 测什么 |
 | --- | --- |
@@ -442,7 +442,7 @@ Ben 自评：若重来，会 **加长 steps、加大学习率扫描**；agent �
 
 所以这是 **廉价 sanity check**，不是「真 agent 质量」证明。
 
-![Inspect 评测 Jobs 等待中](slides/33_evals.jpg)
+![Inspect 评测 Jobs 等待中](slides/33_evals.webp)
 
 现场 agent 另开 Jobs，用 **Inspect AI** 跑两项；日志里可见 job id（例：HumanEval `6a3174ec…`、MBPP `6a317502…`，**以你当次运行为准**）。Ben：这套 eval 编排「未必最优」，甚至值得单独一集；基准可能偏饱和，但对「小开源模型有没有崩」仍有用。
 
@@ -466,7 +466,7 @@ Ben 自评：若重来，会 **加长 steps、加大学习率扫描**；agent �
 
 ## 14. 资源收束与下一集预告
 
-![Everything is public](slides/15_everything_public.jpg)
+![Everything is public](slides/15_everything_public.webp)
 
 应公开对齐的六件套：
 
@@ -477,7 +477,7 @@ Ben 自评：若重来，会 **加长 steps、加大学习率扫描**；agent �
 5. Dataset（pi-mono）  
 6. **training-agents** repo  
 
-![资源复盘画面](slides/34_resources.jpg)
+![资源复盘画面](slides/34_resources.webp)
 
 再加：Ben 的 **SFT 短文**（描述内 X link）与更长 SFT 课程材料——因为 **masking / 数据形状** 这类知识，agent 不会自动塞进你脑子；不会读数据，就很难靠「只会编排」拿到结果。
 

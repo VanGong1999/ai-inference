@@ -55,7 +55,7 @@
 
 ## 1. 开场：第一个正式实验
 
-![开场：讲者 Charles 出镜，背景是终端监控界面](slides/01_intro_speaker.jpg)
+![开场：讲者 Charles 出镜，背景是终端监控界面](slides/01_intro_speaker.webp)
 
 - **00:00** 讲者开场：**「Hey friends, welcome to the first official lab of the Full Stack Deep Learning 2022 edition.」**
 - 自我介绍：**「I am Charles and I helped revamp the labs for this year」**，并表示很高兴把今年的实验分享给大家。
@@ -65,7 +65,7 @@
 
 ## 2. 实验仓库结构：lab01 → lab02 的演进
 
-![GitHub 仓库首页，底部橙色字幕叠加 fsdl.me/2022-repo-labs](slides/02_repo_root_overlay.jpg)
+![GitHub 仓库首页，底部橙色字幕叠加 fsdl.me/2022-repo-labs](slides/02_repo_root_overlay.webp)
 
 **00:17** 「This is the repository for the labs this year on GitHub, where all the information for the labs lives.」画面底部叠加橙色短链 **`fsdl.me/2022-repo-labs`**。
 
@@ -90,7 +90,7 @@
 
 也就是**一步步迭代地搭建一个用于训练文本识别系统的深度学习代码库**。
 
-![lab01/text_recognizer 目录：data、metadata、models、__init__.py、util.py](slides/03_lab01_text_recognizer.jpg)
+![lab01/text_recognizer 目录：data、metadata、models、__init__.py、util.py](slides/03_lab01_text_recognizer.webp)
 
 **00:39** 看 **lab01** 时的样子「it's pretty simple」：只有一个库 **`text_recognizer`**。进入 `lab01/text_recognizer/`，屏幕列出：
 
@@ -104,7 +104,7 @@ util.py
 
 讲者总结：`text_recognizer` **基本上只有两块——处理数据（data）和处理模型（models）**。
 
-![lab02 目录：notebooks、text_recognizer、training](slides/04_lab02_folder.jpg)
+![lab02 目录：notebooks、text_recognizer、training](slides/04_lab02_folder.webp)
 
 **00:52** 再看 **lab02** 目录，屏幕上多了一个文件夹：
 
@@ -117,7 +117,7 @@ training/
 - 现在**多了一个用于训练的库 `training`**；
 - `text_recognizer` 仍然在，但**变得更复杂、加了更多模块**。
 
-![lab02/text_recognizer 目录：新增 lit_models](slides/05_lab02_text_recognizer_lit_models.jpg)
+![lab02/text_recognizer 目录：新增 lit_models](slides/05_lab02_text_recognizer_lit_models.webp)
 
 进入 `lab02/text_recognizer/`，屏幕列出：
 
@@ -133,7 +133,7 @@ util.py
 
 讲者举例：**「We've added lightning models, for example」**——新增的 **`lit_models`** 就是 **PyTorch Lightning 模型**所在的模块（下一个实验 Lab 02a 的主题就是 PyTorch Lightning）。
 
-![橙色叠加字幕「clone it again」与「*pull it」](slides/06_clone_again_or_pull.jpg)
+![橙色叠加字幕「clone it again」与「*pull it」](slides/06_clone_again_or_pull.webp)
 
 **01:03** 本地开发的获取方式：
 
@@ -141,7 +141,7 @@ util.py
 - **如果你是在课程结束后观看**：只 clone 一次就能拿到全部实验。
 - 做某个实验时：**进入对应的 lab 文件夹 → 查看 `notebooks` → 在命令行用 Jupyter 打开这个 notebook**。
 
-![lab01 目录：notebooks 与 text_recognizer](slides/07_lab01_folder.jpg)
+![lab01 目录：notebooks 与 text_recognizer](slides/07_lab01_folder.webp)
 
 `lab01/` 目录下只有两个文件夹：**`notebooks/`**（实验 notebook）和 **`text_recognizer/`**（实验代码库）。
 
@@ -149,7 +149,7 @@ util.py
 
 ## 3. 本地开发 vs Google Colab，从 README 打开 Lab 01
 
-![README 中的 Colab 入口表格](slides/08_readme_colab_table.jpg)
+![README 中的 Colab 入口表格](slides/08_readme_colab_table.webp)
 
 **01:46** 回到仓库主页的 **README**（`readme.md`）并向下滚动，找到列出所有实验的表格。屏幕上 README 的内容：
 
@@ -173,13 +173,13 @@ util.py
 | Lab 02b: Training a CNN on Synthetic Handwriting Data | Open in Colab |
 | Lab 03: Transformers and Paragraphs | Open in Colab |
 
-![红色箭头指向 Lab 01 的 Open in Colab 徽章](slides/09_click_lab01_badge.jpg)
+![红色箭头指向 Lab 01 的 Open in Colab 徽章](slides/09_click_lab01_badge.webp)
 
 **01:53** 表格旁边是可以点击的 **Open in Colab** 徽章，点击后会在 Colab 中打开对应 notebook。**01:57** 讲者点击 **Lab 01: Deep Neural Networks in PyTorch** 那一行的徽章（画面用红色大箭头指向它）。
 
 ## 4. 认识 lab notebook：Setup 单元格与自由编辑
 
-![Colab 中打开的 lab01_pytorch.ipynb 开头与左侧目录](slides/10_notebook_intro_toc.jpg)
+![Colab 中打开的 lab01_pytorch.ipynb 开头与左侧目录](slides/10_notebook_intro_toc.webp)
 
 **02:02** 进入 notebook。讲者先说明这些视频的讲法：
 
@@ -234,7 +234,7 @@ Lab 01: Deep Neural Networks in PyTorch
 
 ### 4.1 Setup 单元格
 
-![Setup 单元格代码](slides/11_setup_cell.jpg)
+![Setup 单元格代码](slides/11_setup_cell.webp)
 
 **02:18** 「To start off, we got to get our bearings here in these notebooks.」第一个要讲的是 **Setup 单元格**：**每个实验开头都要先运行它**。
 
@@ -276,14 +276,14 @@ if "bootstrap" not in locals() or bootstrap.run:
 - **`%autoreload 2`**：修改库文件后自动重新加载模块，不用重启内核。
 - **`bootstrap.run = False`**：之后重复运行该单元格不会重复安装；要重跑安装就改成 `True`。
 
-![Setup 单元格运行中，底部显示安装依赖的调用栈](slides/12_setup_running.jpg)
+![Setup 单元格运行中，底部显示安装依赖的调用栈](slides/12_setup_running.webp)
 
 **02:31** 讲者运行 Setup。底部状态栏显示 `Executing (14s)`，调用链为 `Cell > <module> > _go() > _install_dependencies_colab() > run() > communicate() > wait() > _wait() > _try_...`，说明此时正在 **Colab 上安装依赖**。
 
 - **在 Colab 上**：它会 **clone 仓库并配置环境**。
 - **在本地运行**：不需要 clone，也不需要配置环境，**它只是把我们带到正确的目录**，准备好开始。
 
-![Setup 完成后的输出，箭头指向工作目录与目录内容](slides/13_setup_output.jpg)
+![Setup 完成后的输出，箭头指向工作目录与目录内容](slides/13_setup_output.webp)
 
 **02:42** 运行完成后，它会打印当前所在目录（**Lab 1 的目录**）以及目录内容。屏幕输出（画面用两个红色箭头标出）：
 
@@ -300,13 +300,13 @@ notebooks/  text_recognizer/
 
 ### 4.2 notebook 不是静态的：自己加单元格
 
-![在 Setup 输出下方插入了一个新的空单元格](slides/14_new_cell.jpg)
+![在 Setup 输出下方插入了一个新的空单元格](slides/14_new_cell.webp)
 
 **02:55** 「But a heads up that **these notebooks are not static**. You can edit them and change them as you need.」
 
 举例：讲者好奇那个文件夹里有什么，于是**新增一个单元格**，在里面写自己的 Python 代码或 **shell 命令**。
 
-![新单元格中的 !find text_recognizer 及其输出](slides/15_find_text_recognizer.jpg)
+![新单元格中的 !find text_recognizer 及其输出](slides/15_find_text_recognizer.webp)
 
 **03:12** 执行 shell 命令 `find`，只看 `text_recognizer` 目录里面的内容：
 
@@ -334,7 +334,7 @@ text_recognizer/metadata/shared.py
 
 ### 4.3 用 `??` 查看库代码
 
-![新单元格中输入 import text_recognizer.data.util](slides/16_import_util.jpg)
+![新单元格中输入 import text_recognizer.data.util](slides/16_import_util.webp)
 
 **03:25** 「I can also run Python code.」先导入：
 
@@ -342,7 +342,7 @@ text_recognizer/metadata/shared.py
 import text_recognizer.data.util as util
 ```
 
-![单元格中写 util?? ，箭头指向 ??](slides/17_util_double_question.jpg)
+![单元格中写 util?? ，箭头指向 ??](slides/17_util_double_question.webp)
 
 **03:33** 「one thing we'll do a lot in the labs is use this **double question mark** to examine an object.」
 
@@ -354,7 +354,7 @@ util??
 
 **03:38** 运行后，它会**在 notebook 内打开某个 Python 对象的源代码和文档**。讲者补充：你也可以用 `print` 或 display 来看对象，那可能更熟悉，但 **`??` 是查看实际代码的好办法**。
 
-![右侧 Help 面板显示 text_recognizer.data.util 模块源码与 BaseDataset 文档](slides/18_help_panel_basedataset.jpg)
+![右侧 Help 面板显示 text_recognizer.data.util 模块源码与 BaseDataset 文档](slides/18_help_panel_basedataset.webp)
 
 右侧 **Help** 面板显示的内容（屏幕）：
 
@@ -510,7 +510,7 @@ print(y_train.shape)
 
 notebook 还给出两个延伸阅读：想练 PyTorch 写法可以做 **Sasha Rush 的 "Tensor Puzzles"**；想了解 PyTorch 内部实现可以读 **Edward Yang 的博客**。
 
-![随机样本单元格：打印标签并显示图片](slides/19_sample_cell.jpg)
+![随机样本单元格：打印标签并显示图片](slides/19_sample_cell.webp)
 
 `x_train` 里的内容不是随便的数字块，而是**手写数字的图像**；`y_train` 里是这些数字的身份（标签）。看一个随机样本：
 
@@ -1152,7 +1152,7 @@ model.fit(datamodule=datamodule)
 
 **第一点：要线性地运行这些 notebook，也就是从上到下。**
 
-![随机样本单元格执行后报错 NameError: name 'x_train' is not defined](slides/20_nameerror_x_train.jpg)
+![随机样本单元格执行后报错 NameError: name 'x_train' is not defined](slides/20_nameerror_x_train.webp)
 
 演示：如果一路往下滚动阅读、没有执行单元格，碰到一个感兴趣的单元格就直接运行，会得到错误。屏幕上的报错：
 
@@ -1171,7 +1171,7 @@ NameError: name 'x_train' is not defined
 
 原因：**运行到这个单元格时，默认你已经运行了它之前的所有单元格。**
 
-![向上滚动到定义 x_train 的 torch.tensor 转换单元格](slides/21_where_x_train_defined.jpg)
+![向上滚动到定义 x_train 的 torch.tensor 转换单元格](slides/21_where_x_train_defined.webp)
 
 **05:17** 讲者向上滚动，指出 **`x_train` 是在前面构建数据集时定义的**。屏幕上这一段：
 
@@ -1186,7 +1186,7 @@ x_train, y_train, x_valid, y_valid = map(
 
 下面依次是 `print(x_train, y_train, sep="\n")`、索引 `y_train[0], x_train[0, ::2]`、`x_train.ndim, y_train.ndim` 等单元格。
 
-![Runtime 菜单展开，列出 Run before 等选项](slides/22_runtime_menu.jpg)
+![Runtime 菜单展开，列出 Run before 等选项](slides/22_runtime_menu.webp)
 
 **05:22** 遇到这种情况，可以**运行当前单元格之前的所有单元格**。在 Colab 中的做法是 **Runtime → Run before**。屏幕上 Runtime 菜单的选项：
 
@@ -1207,17 +1207,17 @@ x_train, y_train, x_valid, y_valid = map(
 
 其他类型的 notebook 也应该有类似的功能。
 
-![执行 Run before 后，随机样本单元格成功输出 tensor(8) 和手写数字 8 的图片](slides/23_run_before_success_digit8.jpg)
+![执行 Run before 后，随机样本单元格成功输出 tensor(8) 和手写数字 8 的图片](slides/23_run_before_success_digit8.webp)
 
 **05:35** 再执行这个单元格，就能正常运行：它里面的变量都已定义、库都已导入、环境都已设置好。屏幕输出 **`tensor(8)`**，下方显示一张手写数字 **8** 的图片。
 
-![Runtime 菜单中光标停在 Restart runtime](slides/24_restart_runtime.jpg)
+![Runtime 菜单中光标停在 Restart runtime](slides/24_restart_runtime.webp)
 
 **05:42** 如果这样做也没用，就**从头开始 notebook**：在 Colab 中是 **Runtime → Restart runtime**，这样会回到起点。
 
 ### 7.2 结尾的练习与星级
 
-![Exercises：一星题 Try out different hyperparameters for the MLP and for training](slides/25_exercise_one_star.jpg)
+![Exercises：一星题 Try out different hyperparameters for the MLP and for training](slides/25_exercise_one_star.webp)
 
 **05:55** 最后一点：lab notebook 结尾的 **Exercises**。
 
@@ -1276,7 +1276,7 @@ valid_acc = sum(accuracy(model(xb), yb) for xb, yb in val_dataloader) / len(val_
 valid_acc
 ```
 
-![三星题 Write your own nn.Module 的说明与起始代码](slides/26_exercise_three_star.jpg)
+![三星题 Write your own nn.Module 的说明与起始代码](slides/26_exercise_three_star.webp)
 
 - **其他练习最多标三星**。**三星练习**需要你**阅读所用某个库的文档，并扩展我们做过的内容**：添加新的部分、实现新的功能。
 - 还会有一些**二星练习，介于两者之间**。

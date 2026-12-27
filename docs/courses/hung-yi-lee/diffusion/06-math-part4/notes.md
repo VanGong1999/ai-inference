@@ -29,7 +29,7 @@
 
 ## 1. 本讲要回答的问题：采样为什么还要加噪声
 
-![DDPM 采样算法与“为什么不直接取 Mean”](slides/01.jpg)
+![DDPM 采样算法与“为什么不直接取 Mean”](slides/01.webp)
 
 老师开场说：**讲到这里，还有一个问题没有解决——为什么最后还要多加一个 noise 呢？**
 
@@ -66,7 +66,7 @@
 
 ## 2. 类比一：语言模型生成句子时为什么要 Sample
 
-![语言模型逐步生成，取概率最大的行不行](slides/02.jpg)
+![语言模型逐步生成，取概率最大的行不行](slides/02.webp)
 
 老师说，同样的问题也可以问：**为什么 Language Model 在产生文句的时候，一定要做 Sample 呢？**
 
@@ -85,7 +85,7 @@
 
 ### 2.1 论文观察：取概率最大会导致“跳针”
 
-![The Curious Case of Neural Text Degeneration 的生成对比](slides/03.jpg)
+![The Curious Case of Neural Text Degeneration 的生成对比](slides/03.webp)
 
 老师指出，这个问题过去已经有人研究过，论文是 **The Curious Case of Neural Text Degeneration**（https://arxiv.org/abs/1904.09751），当时是在 **GPT-2** 上做的研究。
 
@@ -103,7 +103,7 @@
 
 ### 2.2 为什么会这样：人写的文章并不总是选概率最大的词
 
-![Beam Search 与人类文本中每个词的概率对比](slides/04.jpg)
+![Beam Search 与人类文本中每个词的概率对比](slides/04.webp)
 
 论文做了一个分析，幻灯片标题是 **Beam Search Text is Less Surprising**。
 
@@ -127,7 +127,7 @@
 
 ## 3. 类比二：语音合成在推理时也需要随机性
 
-![Tacotron 语音合成模型与推理时使用 dropout](slides/05.jpg)
+![Tacotron 语音合成模型与推理时使用 dropout](slides/05.webp)
 
 老师说：**这是在文字上面的观察，其实在语音上也有一样的观察。**
 
@@ -163,7 +163,7 @@
 
 ## 4. Diffusion Model 是一种 Autoregressive：一次到位改成 N 次到位
 
-![Diffusion Model 是一种 Autoregressive，每一步 denoise 后都要 sample 加噪声](slides/06.jpg)
+![Diffusion Model 是一种 Autoregressive，每一步 denoise 后都要 sample 加噪声](slides/06.webp)
 
 老师接着问：**会不会 Diffusion Model 也是同样的道理呢？**
 
@@ -186,7 +186,7 @@
 
 ## 5. 实验验证：把采样噪声系数设为 0 会怎样
 
-![采样实验：sigma_t 按论文设置与 sigma_t = 0 的结果对比](slides/07.jpg)
+![采样实验：sigma_t 按论文设置与 sigma_t = 0 的结果对比](slides/07.webp)
 
 老师说，为了验证这个说法，他**请助教跑了一下结果**（幻灯片：**感謝伏宇寬助教提供結果**）。
 
@@ -215,7 +215,7 @@ $$
 
 ## 6. 回顾 DDPM 的训练与采样算法
 
-![DDPM 原论文中的训练算法与采样算法](slides/08.jpg)
+![DDPM 原论文中的训练算法与采样算法](slides/08.webp)
 
 幻灯片是 **Denoising Diffusion Probabilistic Models** 论文中的两个算法。
 
@@ -253,7 +253,7 @@ $$
 
 ## 7. 延伸到语音：WaveGrad
 
-![WaveGrad：在一维波形上做扩散与去噪](slides/09.jpg)
+![WaveGrad：在一维波形上做扩散与去噪](slides/09.webp)
 
 老师说：**Diffusion Model 不是只能用在影像上，在语音上也可以做 Diffusion Model，文本上也可以做。**
 
@@ -288,7 +288,7 @@ $$
 
 ### 8.2 解法一：把噪声加在 latent space（词向量）上
 
-![Diffusion-LM：在连续的词向量上逐步去噪](slides/10.jpg)
+![Diffusion-LM：在连续的词向量上逐步去噪](slides/10.webp)
 
 第一个大方向：**不要把 noise 加在文字上**。文字是离散的，没办法加 noise，那就**加在 word embedding 上**。
 
@@ -306,7 +306,7 @@ $$
 - **Diffusion-LM** 框内：从 **Gaussian Noise** $\mathbf{x}_T$ 开始，经过 **Gradually Denoising** 得到 $\mathbf{x}_{T-1}$、$\mathbf{x}_{T-2}$、…，最后得到 **Word Vectors** $\mathbf{x}_0$，再变成 **Text** $\mathbf{w}$：“Starbucks is a coffee shop.”
 - 下方 **Classifier**：一个分类器给出 **Parse Tree**，并通过 **Query Classifier** 与 **Gradient Update** 影响去噪过程，用来做可控生成。
 
-![DiffuSeq：序列到序列任务中在潜在空间做扩散](slides/11.jpg)
+![DiffuSeq：序列到序列任务中在潜在空间做扩散](slides/11.webp)
 
 另一篇是 **DiffuSeq**（https://arxiv.org/abs/2210.08933）：
 
@@ -322,7 +322,7 @@ $$
 
 ### 8.3 解法二：不加高斯噪声，改用其他 diffusion process
 
-![DiffusER 与基于 MASK 的文本扩散](slides/12.jpg)
+![DiffusER 与基于 MASK 的文本扩散](slides/12.webp)
 
 另一个想法：**假设高斯 noise 不能加在文字这种离散的东西上，那能不能想一些其他种类的 noise、其他种类的 diffusion process 加到文字上呢？**
 
@@ -344,7 +344,7 @@ $$
 
 ## 9. Diffusion Model 为什么成功：把 Autoregressive 的优势放进 Non-Autoregressive
 
-![之前上课的投影片：各个击破加一次到位](slides/13.jpg)
+![之前上课的投影片：各个击破加一次到位](slides/13.webp)
 
 老师提问：**到底为什么 Diffusion Model 会这么成功呢？**
 
@@ -367,7 +367,7 @@ $$
 
 ### 10.1 一次到位的 Non-Autoregressive 会遇到什么问题
 
-![Mask-Predict 第一次并行预测，各位置概率分布互相矛盾](slides/14.jpg)
+![Mask-Predict 第一次并行预测，各位置概率分布互相矛盾](slides/14.webp)
 
 例子是一个 NLP 对话问题：
 
@@ -388,7 +388,7 @@ $$
 
 ### 10.2 Mask-Predict 的做法：把低概率的位置重新盖住
 
-![第一次结果中低概率的“老”被重新换成 MASK](slides/15.jpg)
+![第一次结果中低概率的“老”被重新换成 MASK](slides/15.webp)
 
 **怎么办呢？** Mask-Predict 的想法：
 
@@ -398,7 +398,7 @@ $$
 
 幻灯片上，“老”的概率只有 **0.3**，所以第一个位置被重新换成 **[MASK]**；“員 0.8”和“[END] 0.9”概率较高，被保留下来。
 
-![第二次解码得到“演員”](slides/16.jpg)
+![第二次解码得到“演員”](slides/16.webp)
 
 第二次生成：
 
@@ -420,7 +420,7 @@ $$
 
 ### 11.1 先训练 Autoencoder，把图片变成离散 token
 
-![MVTM：用 VQ Autoencoder 把图片变成离散视觉 token，再训练双向 Transformer 预测被遮住的 token](slides/17.jpg)
+![MVTM：用 VQ Autoencoder 把图片变成离散视觉 token，再训练双向 Transformer 预测被遮住的 token](slides/17.webp)
 
 - 先 **train 一个 Autoencoder**。这个技术在讲 **Stable Diffusion** 的时候也看到过。
 - Autoencoder 把一张图片变成**一堆 code**，再把这些 code **还原成原来的图片**。之后的操作**都只在这些 code 上面进行**。
@@ -437,23 +437,23 @@ $$
 
 ### 11.3 生成：从全部 MASK 开始，反复遮住低信心的位置
 
-![MaskGIT 生成开始：全部都是 MASK](slides/18.jpg)
+![MaskGIT 生成开始：全部都是 MASK](slides/18.webp)
 
 训练完成后，**生成图片（inference）时**的做法：
 
 - 一开始，图**全部都是 MASK**。幻灯片左上角是一个灰色格子，每个位置都是被遮住的 token。
 - 下方是 **Scheduled Parallel Decoding with MaskGIT** 的原论文生成过程，上排是 token 图，下排是对应解码出的图像，从 $t=0$ 到 $t=7$。$t=0$ 时几乎全部是 MASK，图像很模糊；$t=7$ 时得到清晰的火烈鸟。
 
-![全部 MASK 送入 Decoder，一次并行预测出所有 token](slides/19.jpg)
+![全部 MASK 送入 Decoder，一次并行预测出所有 token](slides/19.webp)
 
 - 把**全部都是 MASK 的图丢进 Decoder**，Decoder 就**产生一张图片**（这里是一组离散 token，幻灯片上是彩色格子）。
 
-![把信心分数较低的 token 重新遮住](slides/20.jpg)
+![把信心分数较低的 token 重新遮住](slides/20.webp)
 
 - 但是产生出来的结果里，**一些信心分数比较低的部分，要再盖住、重新 MASK**，然后再**重新生成**。
 - 幻灯片上，第一次预测出的彩色格子中，一部分位置变回了灰色，只保留了较有信心的 token。
 
-![反复迭代：Decoder 预测、重新遮住、再交给 Decoder](slides/21.jpg)
+![反复迭代：Decoder 预测、重新遮住、再交给 Decoder](slides/21.webp)
 
 - 用这个方法 **iteratively** 地做，也可以产生很好的结果。
 - 幻灯片上方画出完整循环：**全部 MASK → Decoder → 预测结果 → … → 部分重新 MASK → Decoder → …**
@@ -473,7 +473,7 @@ $$
 
 ## 12. 与 Autoregressive 逐 token 生成的对比，以及结论
 
-![MaskGIT 并行迭代解码与 Autoregressive Transformer 逐 token 解码的对比](slides/22.jpg)
+![MaskGIT 并行迭代解码与 Autoregressive Transformer 逐 token 解码的对比](slides/22.webp)
 
 如果跟 **Auto-Regressive Model** 比起来：
 

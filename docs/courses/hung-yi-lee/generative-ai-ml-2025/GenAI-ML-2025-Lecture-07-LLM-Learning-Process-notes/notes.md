@@ -37,9 +37,9 @@
 
 ## 1. 开场：三阶段与 Alignment
 
-![标题：大型语言模型的学习历程／三阶段](slides/01_title_three_stages.jpg)
+![标题：大型语言模型的学习历程／三阶段](slides/01_title_three_stages.webp)
 
-![Pre-training、SFT、RLHF 总览](slides/02_pretrain_sft_rlhf_overview.jpg)
+![Pre-training、SFT、RLHF 总览](slides/02_pretrain_sft_rlhf_overview.webp)
 
 本讲回答：ChatGPT、Gemini 等日常 AI **大致用什么流程打造**。标准说法是 **三阶段学习**：
 
@@ -49,7 +49,7 @@
 
 作业会让同学在小规模资料上实作 **SFT 与 RLHF**，体验「自己捏一个小 LLM」长什么样；Pre-training 因资料／算力规模通常不在作业里从头做。
 
-![Alignment：对齐人类需求](slides/03_alignment_definition.jpg)
+![Alignment：对齐人类需求](slides/03_alignment_definition.webp)
 
 - Pre-training：让模型 **熟悉人类语言长什么样**。  
 - SFT＋RLHF：让模型成为 **有用的 AI**——学会符合人类价值的应对进退。这叫 **Alignment（对齐）**。  
@@ -61,7 +61,7 @@
 | 人类给什么 | **标准答案** | **回馈**（好／不好），无标准答案文本 |
 | 学习方式 | 对照答案学接龙 | 根据回馈学 |
 
-![学龄前／上学／出社会比喻](slides/04_preschool_school_society.jpg)
+![学龄前／上学／出社会比喻](slides/04_preschool_school_society.webp)
 
 比喻：
 
@@ -75,7 +75,7 @@
 
 ## 2. 文字接龙仍是分类；阶段之间是 Initialization
 
-![Next-token 预测＝多类分类](slides/05_next_token_as_classification.jpg)
+![Next-token 预测＝多类分类](slides/05_next_token_as_classification.webp)
 
 上节：分类＝模型输出各类概率，与 one-hot 真值算 **Cross-Entropy**，再 GD 最小化。文字接龙同理：
 
@@ -85,7 +85,7 @@
 
 与影像 1000 类分类 **核心相同，只是类特别多**。
 
-![每阶段以前一阶段参数为初始化](slides/06_stages_as_initialization.jpg)
+![每阶段以前一阶段参数为初始化](slides/06_stages_as_initialization.webp)
 
 上节讲过：好的 **initialization** 可来自相关的 **pretext → downstream**。三阶段正是串联：
 
@@ -98,7 +98,7 @@
 
 ## 3. 从机器学习三步骤看：主要改的是「资料／Loss」
 
-![三阶段主要改步骤一：资料与目标](slides/07_change_step1_data.jpg)
+![三阶段主要改步骤一：资料与目标](slides/07_change_step1_data.webp)
 
 套用第 5–6 讲的「3 步骤」框架：
 
@@ -110,20 +110,20 @@
 
 ## 4. Pre-training：语言知识、世界知识与海量语料
 
-![语言知识相对易学；世界知识难穷尽](slides/08_language_vs_world_knowledge.jpg)
+![语言知识相对易学；世界知识难穷尽](slides/08_language_vs_world_knowledge.webp)
 
 正确接龙需要：
 
 - **语言知识**（语法等）：相对易学。古早实验量级：约 **1e8～1e9 words** 后语法错误就很少再降。  
 - **世界知识**（「水的沸点是摄氏___」→ 100；若加「低压下」则未必 100）：难、且近乎无穷。2020 左右即便 **~30B tokens** 仍学不完世界知识。
 
-![网上爬文做 Self-Supervised Learning](slides/09_self_supervised_crawl.jpg)
+![网上爬文做 Self-Supervised Learning](slides/09_self_supervised_crawl.webp)
 
 Pre-training：**几乎任何文本**都可当接龙教材——爬虫抓网文，「人工智能真神奇」→「人→工→智→…」逐步当下一个 token 的监督信号。人工介入相对后两阶段少，故又称 **Self-Supervised Learning（自监督学习）**：机器「自己督导自己」。
 
-![15T tokens ≈ 圣母峰纸堆比喻](slides/10_15T_tokens_everest.jpg)
+![15T tokens ≈ 圣母峰纸堆比喻](slides/10_15T_tokens_everest.webp)
 
-![FineWeb 等公开语料](slides/11_fineweb_dataset.jpg)
+![FineWeb 等公开语料](slides/11_fineweb_dataset.webp)
 
 规模感（口播／屏幕数字）：
 
@@ -136,7 +136,7 @@ Pre-training：**几乎任何文本**都可当接龙教材——爬虫抓网文�
 
 ## 5. 算力权衡与 Chinchilla Scaling Law
 
-![资料并非越多越好：算力约束](slides/13_chinchilla_scaling.jpg)
+![资料并非越多越好：算力约束](slides/13_chinchilla_scaling.webp)
 
 「资料越多越好」在 **算力无限** 时近似成立；算力有限时：
 
@@ -149,9 +149,9 @@ Pre-training：**几乎任何文本**都可当接龙教材——爬虫抓网文�
 
 ## 6. 资料品质、过滤与「有损压缩」视角
 
-![低质资料可毁掉训练：Microwave GAN 例](slides/14_data_quality_microwave.jpg)
+![低质资料可毁掉训练：Microwave GAN 例](slides/14_data_quality_microwave.webp)
 
-![DataComp 式多层过滤](slides/15_datacomp_filtering.jpg)
+![DataComp 式多层过滤](slides/15_datacomp_filtering.webp)
 
 Allen AI **OLMo**（过程也开源）故事：某些网页一进训练 Loss 就暴涨。追到 Reddit **Microwave GAN**——大量无意义的大小写「M」串（像在模拟微波炉声）。**品质差的资料会破坏能力**。
 
@@ -163,7 +163,7 @@ Allen AI **OLMo**（过程也开源）故事：某些网页一进训练 Loss 就
 
 多数网文在清洗中被丢掉。
 
-![预训练像有损压缩：能复述剧情未必能背原文](slides/12_lossy_compression_story.jpg)
+![预训练像有损压缩：能复述剧情未必能背原文](slides/12_lossy_compression_story.webp)
 
 另一视角：把预训练看成把互联网 **压缩进参数**。解压（生成）会有失真：叫模型写《射雕》原文，标题「风雪惊变」对，剧情像读后摘要（华山论剑、东邪西毒……）但 **不是原文逐字**——对「只学接龙统计」的机器而言合理。
 
@@ -171,15 +171,15 @@ Allen AI **OLMo**（过程也开源）故事：某些网页一进训练 Loss 就
 
 ## 7. SFT：让模型开始「回答问题」
 
-![SFT 后开始像助手一样作答](slides/16_sft_starts_answer_questions.jpg)
+![SFT 后开始像助手一样作答](slides/16_sft_starts_answer_questions.webp)
 
-![Chat Template：模型真正看到的格式](slides/17_chat_template.jpg)
+![Chat Template：模型真正看到的格式](slides/17_chat_template.webp)
 
 只做完 Pre-training 的 **Base Model**：你问问题，它常继续「写网页／写小说」，不进入助手模式。**SFT** 用人类整理的「问题→理想回答」对，继续做 next-token CE，把行为调成 **Instruction Following**。
 
 模型实际吃的不是裸问题，而是带 **Chat Template** 的串（「使用者问：… AI答：…」；**每个模型模板不同**）。多轮＝把历史问答拼进上下文再接龙（遗忘／跨对话记忆等属产品与 context 设计，第 2 讲相关）。
 
-![SFT 资料量通常远小于预训练](slides/18_sft_few_data.jpg)
+![SFT 资料量通常远小于预训练](slides/18_sft_few_data.webp)
 
 SFT 资料贵、量少，但是 **画龙点睛**：龙身（知识）多半已在预训练画好，SFT 点睛让它「会飞」（会按人类期望的格式回答）。
 
@@ -187,11 +187,11 @@ SFT 资料贵、量少，但是 **画龙点睛**：龙身（知识）多半已�
 
 ## 8. SFT 激发能力而非灌入新知识（Physics of LM）
 
-![人造人物简介：单次出现无法举一反三](slides/19_physics_of_lm_mygo.jpg)
+![人造人物简介：单次出现无法举一反三](slides/19_physics_of_lm_mygo.webp)
 
-![同一知识多视角复述后，SFT 才能迁移](slides/20_multi_view_knowledge.jpg)
+![同一知识多视角复述后，SFT 才能迁移](slides/20_multi_view_knowledge.webp)
 
-![SFT 激发预训练已有关联，而非新教「玉山」](slides/21_sft_elicits_not_teaches.jpg)
+![SFT 激发预训练已有关联，而非新教「玉山」](slides/21_sft_elicits_not_teaches.webp)
 
 **Physics of Language Models** 一类可控实验（课堂举 MyGo／千早爱音／高松灯等虚构人物）：
 
@@ -204,7 +204,7 @@ SFT 资料贵、量少，但是 **画龙点睛**：龙身（知识）多半已�
 - **同样知识要用不同说法反复出现**，预训练才撑得起后续举一反三——这是 Pre-training 必须超大规模的原因之一。  
 - **SFT 通常不灌新世界知识**，而是改变输出风格／激发已有关联：问「台湾最高的山」能答「玉山」，是因为预训练里两者已高频共现，SFT 只教会「被提问时要把玉山说出来」。
 
-![能力边界与预训练曝光相关（如 ROT13）](slides/22_rot13_capability.jpg)
+![能力边界与预训练曝光相关（如 ROT13）](slides/22_rot13_capability.webp)
 
 课堂另提：模型会不会某种密码变换（如 **ROT13**）与语料里该任务出现频率相关——GPT-3.5／4 对不同 ROT 的能力差异，可用语料计数部分解释（细节以屏幕论文图为准）。
 
@@ -212,7 +212,7 @@ SFT 资料贵、量少，但是 **画龙点睛**：龙身（知识）多半已�
 
 ## 9. 专才 vs 通才；InstructGPT／LIMA：Quality is all you need
 
-![路线一专才微调 vs 路线二通才指令微调](slides/23_specialist_vs_generalist.jpg)
+![路线一专才微调 vs 路线二通才指令微调](slides/23_specialist_vs_generalist.webp)
 
 SFT 两条路：
 
@@ -221,9 +221,9 @@ SFT 两条路：
 
 并非「Google＝专才、OpenAI＝通才」这么简单：Google 很早就有 **FLAN**（约 2021）及扩到 **1800** 任务的指令微调；OpenAI 强在产品先上线占声量。
 
-![InstructGPT：少量 SFT 即可大幅抬能力](slides/24_instructgpt_sft_matters.jpg)
+![InstructGPT：少量 SFT 即可大幅抬能力](slides/24_instructgpt_sft_matters.webp)
 
-![LIMA：Less is more for alignment](slides/25_lima_quality.jpg)
+![LIMA：Less is more for alignment](slides/25_lima_quality.webp)
 
 - **InstructGPT**（约 2022 年初，三阶段讲得清楚的上古论文；GPT-4 后细节变少）：SFT 约 **一万多笔** 仍极有效——最小 SFT 模型可与最大未 SFT（仅好 Prompt／ICL）模型打平量级。  
 - **Llama 2**：SFT 约 **27,540** 笔；厂商代采上百万笔也未必更好 → **宁要数万高质，不要百万低质**。章节精神：**Quality is all you need**。  
@@ -233,15 +233,15 @@ SFT 两条路：
 
 ## 10. 合成资料、Response Tuning 与「不训练」小技巧
 
-![用更强模型合成回答做蒸馏式 SFT](slides/26_synthetic_data_distill.jpg)
+![用更强模型合成回答做蒸馏式 SFT](slides/26_synthetic_data_distill.webp)
 
 网上爬「问题＋ChatGPT 答」再拿去 SFT／蒸馏，常能显著抬分（课堂举在某 base 上从低分拉到 7–8、在 Llama 3 系列上接近甚至超过官方 instruction 模型等数字——**以屏幕实验图为准**）。「怪资料」有时也能激发指令跟随。
 
-![Response Tuning：可以没有问题只有回答](slides/27_response_tuning.jpg)
+![Response Tuning：可以没有问题只有回答](slides/27_response_tuning.webp)
 
 **Response Tuning**：输入几乎只有「Assistant:」之类模板，直接学生成「好回答」，不给问题。在 Llama 3 8B／Gemma 2 9B 等 base 上，与完整 Instruction Tuning（Alpaca／Dolly／LIMA 等语料）比，**可接受率差距不如直觉中大**。
 
-![不训练：调高 EOS、改 token 偏好、降重复](slides/28_no_train_hacks.jpg)
+![不训练：调高 EOS、改 token 偏好、降重复](slides/28_no_train_hacks.webp)
 
 更极端论文：**Instruction Following without Instruction Tuning**——几乎不训，只改解码：
 
@@ -255,9 +255,9 @@ SFT 两条路：
 
 ## 11. RLHF：从标准答案到人类回馈（Reward）
 
-![界面上的赞／倒赞](slides/29_rlhf_thumbs.jpg)
+![界面上的赞／倒赞](slides/29_rlhf_thumbs.webp)
 
-![人从老师变为裁判](slides/30_human_teacher_vs_judge.jpg)
+![人从老师变为裁判](slides/30_human_teacher_vs_judge.webp)
 
 产品里常见赞／倒赞；Claude 的 system prompt 甚至引导用户点倒赞以收集回馈（第 2 讲提过）。RLHF 研究：**这些回馈如何训练 LM**。
 
@@ -267,7 +267,7 @@ SFT 两条路：
 | 答案来源 | 人写 | **模型自己生成** |
 | Loss | 与标准答的 CE 之和 | 人类分数／**reward** 的聚合（习惯上分数越高越好，作 Loss 时常取负） |
 
-![一二阶段逐步 token CE；三阶段整段评价](slides/31_reward_model.jpg)
+![一二阶段逐步 token CE；三阶段整段评价](slides/31_reward_model.webp)
 
 一二阶段：对每个训练 token 算 CE（\(L_1+L_2+\cdots\)）再求和 —— **Supervised**；预训练因标签几乎「免费」而得名 Self-Supervised。
 
@@ -277,9 +277,9 @@ SFT 两条路：
 
 ## 12. 为何 RL 难优化，又为何仍要做
 
-![有标准答才好算梯度；纯 reward 难估 ∂R/∂θ](slides/32_whole_sequence_loss.jpg)
+![有标准答才好算梯度；纯 reward 难估 ∂R/∂θ](slides/32_whole_sequence_loss.webp)
 
-![只问过程 vs 只问结果](slides/33_process_vs_outcome.jpg)
+![只问过程 vs 只问结果](slides/33_process_vs_outcome.webp)
 
 **难点**：GD 需要梯度。CE 对参数可微；人对整段给的 reward，人走了你无法问「θ 微扰后分数怎么变」，且人不知道模型内部，**很难从 reward 直接反传**。律诗写十句被踩，模型可能瞎猜是「意境不够」而不是句数错——**有标准答案学习 vs 只有 reward** 差在这里。
 
@@ -288,17 +288,17 @@ SFT 两条路：
 1. **一二阶段只问过程（每个 token 对不对），不问整段结果好不好**；CE 最低的接法未必是人最喜欢的整段回答。三阶段 **只问结果**：整段好不好才与人类感知对齐。  
 2. **因材施教**：SFT 资料人人相同；RL 资料是 **该模型自己生成的**，针对它的痛点给回馈。数学题例：模型只会笨方法 A 列式却算错；老师硬教聪明方法 B，它可能学不会只靠背；不如在它已会的 A 路线上教「怎么算对」——RL 更接近后者。
 
-![RL 资料针对模型自身痛点](slides/34_rl_personalized_feedback.jpg)
+![RL 资料针对模型自身痛点](slides/34_rl_personalized_feedback.webp)
 
 ---
 
 ## 13. 围棋类比、Policy Gradient 精神、Reward Model／RLAIF
 
-![Actor／Environment／Reward 经典说法](slides/35_actor_env_reward.jpg)
+![Actor／Environment／Reward 经典说法](slides/35_actor_env_reward.webp)
 
-![AlphaGo：未完成棋局 → 下一步](slides/36_go_analogy.jpg)
+![AlphaGo：未完成棋局 → 下一步](slides/36_go_analogy.webp)
 
-![语言模型：未完成句子 → 下一 token](slides/37_lm_as_rl_agent.jpg)
+![语言模型：未完成句子 → 下一 token](slides/37_lm_as_rl_agent.webp)
 
 经典 RL：agent 观察环境 → 选 action → 得 reward；学最好的 **policy**。围棋：观察＝盘面，action＝落子，多数步 reward=0，终局 +1／-1。
 
@@ -311,7 +311,7 @@ SFT 两条路：
 
 看懂类比后，Atari／围棋文献里的方法才方便映射到 LM。LM 常用 **Policy Gradient** 家族：**PPO**、作业会碰到的 **DPO**，以及 KTO、DeepSeek 用的 **GRPO** 等一堆「×PO」。本讲不推公式（指向 ML2016／2018／2021 录影）；**精神**是：
 
-![Policy Gradient：好答案当正例拉近，坏答案加负号拉远](slides/38_policy_gradient_pointer.jpg)
+![Policy Gradient：好答案当正例拉近，坏答案加负号拉远](slides/38_policy_gradient_pointer.webp)
 
 - 人说「玉山」好 → 当正例，**像监督学习一样拉近**；  
 - 人说「我不知道」坏 → 同一套式子加负号，**拉远（maximize CE）**。  
@@ -324,9 +324,9 @@ SFT 两条路：
 
 ## 14. 三阶段总收束
 
-![三阶段回顾](slides/39_summary_three_stages.jpg)
+![三阶段回顾](slides/39_summary_three_stages.webp)
 
-![课程段落结束，后续作业](slides/40_closing_homework.jpg)
+![课程段落结束，后续作业](slides/40_closing_homework.webp)
 
 | 阶段 | 学习类型 | 资料从哪来 | 在学什么 |
 |------|----------|------------|----------|

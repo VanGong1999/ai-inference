@@ -58,7 +58,7 @@
 
 屏幕上是 **Delphi Scaling Suite Results**：纵轴是 Paloma macro loss，横轴是 Training tokens。每条彩色曲线是一条 **IsoFLOP** 曲线（在固定 FLOPs 下用不同模型规模跑一批小实验），再去找 compute-optimal 点、拟合缩放律。图上标了若干预报点（叉号）以及实际点相对预报的 **Δloss**（屏幕上可见 **+0.011、+0.005、+0.005** 等）。还标出了 **FLOP Equivalent to Marin 32B**，以及更远处的 **Estimated FLOP Equivalent to GPT-5**。图例里的计算预算从约 \(3 \times 10^{18}\) 一直到 **\(1 \times 10^{23}\)**。
 
-![Marin / Delphi Scaling Suite：IsoFLOP 曲线与 1e23 的预报对照](../slides/02/02-00-00-25.jpg)
+![Marin / Delphi Scaling Suite：IsoFLOP 曲线与 1e23 的预报对照](../slides/02/02-00-00-25.webp)
 
 *`[0:00:25]` 口播说这次 1e23 的实际损失与预报相差在 **0.05** 以内，并觉得「挺酷」。屏幕上具体标出的是若干 **Δloss = +0.011 / +0.005** 这样的更小偏差，笔记以屏幕标注为准，同时保留口播的 0.05 作为他口头的概括。他接着说：如果外推到 **GPT-5 级别** 的表现，图上给出了对应的损失位置；当然外推能走多远，取决于这些缩放关系是否继续成立。*
 
@@ -72,7 +72,7 @@
 
 总问题仍然是：在给定的有限资源（**计算、内存**，有时还有数据）下，能训出的最好模型是什么？这门课里数据通常还不是瓶颈。目标是 **最大化训练的计算效率**。而在优化效率之前，必须先搞清一次计算的 **计算和内存特征**。
 
-![今日主题：resource accounting，先理解一次计算的资源](../slides/02/02-00-02-02.jpg)
+![今日主题：resource accounting，先理解一次计算的资源](../slides/02/02-00-02-02.webp)
 
 *`[0:02:02]` 屏幕：Last lecture: overview, tokenization；Today: **resource accounting**。Recall：给定固定资源（compute, memory），最好的模型是什么？换句话说：maximize (computational) **efficiency**。高亮行：Precursor: We need to understand the resources (compute, memory) for a given computation。*
 
@@ -94,7 +94,7 @@
 
 再查 H100 的峰值，乘上一个后面会讲的 **MFU = 0.5**，得到硬件每天能提供的有效 FLOPs，再去除法得到天数。
 
-![第一问的公式：6 × 70e9 × 15e12，以及 H100 峰值、MFU 与每天的 FLOPs](../slides/02/02-00-02-45.jpg)
+![第一问的公式：6 × 70e9 × 15e12，以及 H100 峰值、MFU 与每天的 FLOPs](../slides/02/02-00-02-45.webp)
 
 *`[0:02:45]` 屏幕代码：`total_flops = 6 * 70e9 * 15e12`；`h100_flop_per_sec = 1979e12 / 2`（1979 teraFLOP/s 这个「带稀疏的峰值」除以 2，得到不带稀疏的峰值，后面还会再讲）；`mfu = 0.5`；`flops_per_day = h100_flop_per_sec * mfu * 1024 * 60 * 60 * 24`。检查器当时已算出 **total_flops = 6.300e+24**，**flops_per_day = 4.377e+22**。再除一次就得到天数。*
 
@@ -116,7 +116,7 @@
 
 检查器给出 **`num_parameters = 53,333,333,333.333`**，也就是大约 **533 亿**。口播说 “about 53 billion”，与屏幕一致。
 
-![第二问：8 × 80 GB / 12 字节 ≈ 533 亿参数，以及「这只是粗算」](../slides/02/02-00-03-52.jpg)
+![第二问：8 × 80 GB / 12 字节 ≈ 533 亿参数，以及「这只是粗算」](../slides/02/02-00-03-52.webp)
 
 *`[0:03:52]` 检查器把两道题的结果放在一起：天数 **143.9266**，`h100_bytes = 80,000,000,000`，`bytes_per_parameter = 12`，`num_parameters = 53,333,333,333.333`。屏幕还写了 caveat：**没有把激活算进去**（激活取决于 batch size 和 sequence length）。高亮行：This is a rough back-of-the-envelope calculation。他强调：重点不是算到每一位，而是先把数量级和形状搞对。*
 
@@ -136,7 +136,7 @@
 
 `[0:04:43]` 自底向上。最底层是 **tensor**：参数、梯度、优化器状态、数据、激活，本质上都是张量。他以 **DeepSeek v3.2** 为例：模型就是一堆不同形状、不同精度的张量。张量可以表示向量、矩阵，并推广到任意阶。
 
-![张量示例，以及 float32 的 IEEE 754 位布局](../slides/02/02-00-06-00.jpg)
+![张量示例，以及 float32 的 IEEE 754 位布局](../slides/02/02-00-06-00.webp)
 
 *`[0:06:00]` 屏幕引用 DeepSeek v3.2 的参数（DeepSeek-AI+ 2025，并链到 Hugging Face）。下面用 `torch.zeros(4)` / `torch.zeros(4, 8)` 说明向量和矩阵（第三行注释写着 rank-3，但代码仍是 `(4, 8)`，以屏幕为准）。`tensors_memory()` 开头：几乎所有东西都存成浮点数。然后进入 **float32**，并给出 IEEE 754 单精度的位图：1 位符号、8 位指数、23 位尾数（fraction）。*
 
@@ -150,7 +150,7 @@
 
 再给一个量级感：GPT-3（已经算比较老的模型）里，前馈层的某一个矩阵大约是 **2.3 GB**。
 
-![4×8 的 float32 矩阵占 128 字节；GPT-3 前馈矩阵约 2.3 GB](../slides/02/02-00-08-00.jpg)
+![4×8 的 float32 矩阵占 128 字节；GPT-3 前馈矩阵约 2.3 GB](../slides/02/02-00-08-00.webp)
 
 *`[0:08:00]` 断言：`x.numel() == 4 * 8`，`x.element_size() == 4`，`get_memory_usage(x) == 4 * 8 * 4  # 128 bytes`。高亮行：`get_memory_usage(torch.empty(12288 * 4, 12288)) == 2304 * 1024 * 1024  # 2.3 GB`。也就是形状为 \((12288 \times 4,\ 12288)\) 的矩阵。下方已露出 float16 的位图：1 位符号、5 位指数、10 位尾数。*
 
@@ -160,7 +160,7 @@
 
 **bfloat16（bf16）** 由 **Google Brain 在 2018 年** 提出，就是为了解决这个问题：总比特数仍与 fp16 相同，但把一些比特从尾数挪到指数。于是它和 fp16 占一样的内存，却拥有与 **fp32 相同的动态范围**；代价是分辨率更差。深度学习里这个权衡通常划算：更在乎不要溢出 / 下溢，而训练过程本身就比较「粗糙、随机」，不需要那么高的分辨率。现场对照：同一个 `1e-8` 用 bf16 表示就 **不会变成 0**。
 
-![fp16 把 1e-8 下溢成 0；bf16 保持 8 位指数、7 位尾数](../slides/02/02-00-10-00.jpg)
+![fp16 把 1e-8 下溢成 0；bf16 保持 8 位指数、7 位尾数](../slides/02/02-00-10-00.webp)
 
 *`[0:10:00]` `x = torch.tensor([1e-8], dtype=torch.float16)`，检查器里 `x = 0.000e+00`。bf16 位图：1 位符号、**8 位指数**、**7 位尾数**。高亮行：Google Brain developed bfloat (brain floating point) in 2018。下面（当时未完全点亮）写：bf16 uses the same memory as float16 but has the same dynamic range as float32；分辨率更差，但对深度学习影响更小。再用 bf16 表示 1e-8，断言 `x != 0`。*
 
@@ -178,7 +178,7 @@
 
 PyTorch 有 **AMP（automatic mixed precision）** 库：把代码包起来，它会在安全时把计算转到 bf16。例如 **MatMul 通常是安全的**；若做 **指数运算（exp）**，则会尽量留在 fp32。
 
-![混合精度：参数/激活/梯度用 bf16，优化器状态用 fp32；引用 Micikevicius+ 2017](../slides/02/02-00-12-00.jpg)
+![混合精度：参数/激活/梯度用 bf16，优化器状态用 fp32；引用 Micikevicius+ 2017](../slides/02/02-00-12-00.webp)
 
 *`[0:12:00]` Implications on training 两条之后，高亮行是 Mixed precision training [Micikevicius+ 2017]。下面两条（当时开始点亮）正是：Use bf16 for parameters, activations, and gradients；Use fp32 for optimizer states。再下面是 Pytorch AMP 文档链接，以及 fp8 一节的预告（2022 年标准化）。*
 
@@ -188,7 +188,7 @@ PyTorch 有 **AMP（automatic mixed precision）** 库：把代码包起来，�
 
 **fp4 / nvfp4**：屏幕写 **2025 年 NVIDIA 开发了 nvfp4**，每个值只有 4 比特。他列出全部可表示的值，就在 **-6 到 6** 之间那么几个数。只靠这张离散表很难直接训好，所以真正的做法是：**每个 block 另有一个缩放因子**，块内用 4 比特变化，整块再一起放大或缩小。于是单个值的动态范围可以超过 4 比特，但不能让相邻两个值一个极大、一个极小。屏幕写：**Nemotron 3 Super was trained in NVFP4**。很多这类低精度并不是你在 PyTorch 里写 `dtype=fp4` 就能用，而是 NVIDIA 软件栈在底层完成的。
 
-![H100 的两种 FP8，以及 nvfp4 的离散取值和按块缩放](../slides/02/02-00-13-58.jpg)
+![H100 的两种 FP8，以及 nvfp4 的离散取值和按块缩放](../slides/02/02-00-13-58.webp)
 
 *`[0:13:58]` 上方示意 FP8 E4M3 / E5M2 的位模式（例子值 0.40625 与 0.375）。然后是 fp4：Only 4 bits per value；高亮的 Values 列表是 **-6, -4, -3, -2, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2, 3, 4, 6**。下一行：Use a separate scale factor per block。再下一行：Nemotron 3 Super was trained in NVFP4 [NVIDIA+ 2025]。最后：Some of this is done in NVIDIA libraries outside of user control。*
 
@@ -222,7 +222,7 @@ z = einsum(x, y, "seq1 hidden, hidden seq2 -> seq1 seq2")
 
 含义是：枚举所有出现过的名字（seq1、hidden、seq2），按名字去 `x`、`y` 里取值并相乘，累加到结果 \(z_{\text{seq1},\text{seq2}}\) 上。**没在输出里出现的维度（这里是 hidden）会被求和消掉。**
 
-![einsum 把矩阵乘法写成带名字的约定：hidden 被求和](../slides/02/02-00-19-42.jpg)
+![einsum 把矩阵乘法写成带名字的约定：hidden 被求和](../slides/02/02-00-19-42.webp)
 
 *`[0:19:42]` 检查器里 `x`、`y` 全是 1，所以 \(3 \times 4\) 与 \(4 \times 3\) 相乘得到全是 4 的 \(3 \times 3\)。高亮行正是上面那条 einsum。下面预告更复杂的带 batch 的例子。*
 
@@ -242,7 +242,7 @@ z = einsum(x, y, "... seq1 hidden, ... seq2 hidden -> ... seq1 seq2")
 
 语言模型里经常同时有 batch、sequence、head，你不想每次都把它们全部写出来；用 `...` 还可以写出不依赖输入张量具体阶数的模块化代码。
 
-![带 batch 的 einsum：用命名代替 transpose(-2, -1)](../slides/02/02-00-21-38.jpg)
+![带 batch 的 einsum：用命名代替 transpose(-2, -1)](../slides/02/02-00-21-38.webp)
 
 *`[0:21:38]` 旧写法：`z = x @ y.transpose(-2, -1)`。新写法把维度写成 `batch seq1 hidden, batch seq2 hidden -> batch seq1 seq2`。下一行（当时尚未完全点亮）写：Dimensions that are not named in the output are summed over。再下面就是 `...` 的写法。*
 
@@ -256,7 +256,7 @@ y = reduce(x, "... hidden -> ...", "sum")
 
 把 `"sum"` 换成 `"mean"` / `"max"` / `"min"` 即可。
 
-![reduce：对未出现在输出中的 hidden 维做 sum](../slides/02/02-00-23-20.jpg)
+![reduce：对未出现在输出中的 hidden 维做 sum](../slides/02/02-00-23-20.webp)
 
 *`[0:23:20]` `x = torch.ones(2, 3, 4)`（batch、seq、hidden）。`y = x.sum(dim=-1)` 得到两行全是 4 的 \(2 \times 3\) 矩阵。einops 对应 `reduce(x, "... hidden -> ...", "sum")`。*
 
@@ -270,7 +270,7 @@ x = rearrange(x, "... heads hidden2 -> ... (heads hidden2)")
 
 括号表示「这一维是某几维的乘积」。`heads=2` 把分解方式钉死（否则 8 也可以拆成 4×2）。有同学问：二维收成一维时，是行优先还是列优先？答案是：**顺序由你在公式里写下名字的次序决定。**
 
-![rearrange：把压扁的 total_hidden 拆成 heads × hidden1](../slides/02/02-00-25-40.jpg)
+![rearrange：把压扁的 total_hidden 拆成 heads × hidden1](../slides/02/02-00-25-40.webp)
 
 *`[0:25:40]` `x = torch.ones(3, 8)`，注释写 total_hidden 是 heads * hidden1 的压扁表示；`w = torch.ones(4, 4)`。下面（当时开始点亮）就是 `rearrange(..., heads=2)` 和随后的 einsum。检查器里仍显示尚未拆开的 `x`（3 行、每行 8 个 1）和 4×4 的 `w`。*
 
@@ -304,7 +304,7 @@ total_flops = 8 * (60 * 60 * 24 * 7) * h100_flop_per_sec
 
 这里的 `7` 只乘了一周。Percy 当场也看出来了：「Actually, this looks like it's one week. OK fine.」检查器给出 **`total_flops = 4.788e+21`**，口播约成 **5e21**。笔记同时记下注释与公式的不一致，**数字以检查器和公式为准（一周，约 \(4.788 \times 10^{21}\) FLOPs）**。
 
-![FLOPs 与 FLOP/s 的区分，H100 带稀疏的 1979，以及 8 张卡一周的 4.788e21](../slides/02/02-00-30-18.jpg)
+![FLOPs 与 FLOP/s 的区分，H100 带稀疏的 1979，以及 8 张卡一周的 4.788e21](../slides/02/02-00-30-18.webp)
 
 *`[0:30:18]` 高亮的正是那行一周公式。检查器：`total_flops = 4.788e+21`。上一行明确写：H100 has a peak performance of 1979 teraFLOP/s with sparsity, 50% without。*
 
@@ -330,7 +330,7 @@ total_flops = 8 * (60 * 60 * 24 * 7) * h100_flop_per_sec
 
 这正是后面那条 **\(6ND\)** 公式的「形状」开始出现的地方——它会对 Transformer 也大致成立。
 
-![线性 MatMul 的 FLOPs 是 2BDK；其他运算都更便宜](../slides/02/02-00-32-42.jpg)
+![线性 MatMul 的 FLOPs 是 2BDK；其他运算都更便宜](../slides/02/02-00-32-42.webp)
 
 *`[0:32:42]` 屏幕：`actual_num_flops = 2 * B * D * K`，解释是每个 (i, j, k) 一次乘一次加。高亮行：Addition of two m x n matrices requires m n FLOPs。下面（当时尚未完全点亮）的解读：B 是数据点数，(D K) 是参数量。*
 
@@ -358,7 +358,7 @@ GPU 规格表还会给你一个「承诺」的峰值 `promised_flop_per_sec`（*
 
 小结：MatMul 通常主导计算（而且是有意设计成这样的）；每秒能做多少 FLOPs 取决于硬件和 **dtype**（现在做 float32 会非常慢，因为硬件不再为它优化；**bf16 或 fp8 会快得多**）。MFU 就是实际除以承诺。
 
-![MFU 的定义：实际 FLOP/s 除以承诺 FLOP/s；≥ 0.5 就算好](../slides/02/02-00-37-40.jpg)
+![MFU 的定义：实际 FLOP/s 除以承诺 FLOP/s；≥ 0.5 就算好](../slides/02/02-00-37-40.webp)
 
 *`[0:37:40]` 计时代码在上面。Definition: (actual FLOP/s) / (promised FLOP/s) [ignore communication/overhead]。高亮行：`mfu = actual_flop_per_sec / promised_flop_per_sec`。下一行（当时略淡）：Usually, MFU of ≥ 0.5 is quite good (and will be higher if matmuls dominate)。*
 
@@ -375,7 +375,7 @@ GPU 规格表还会给你一个「承诺」的峰值 `promised_flop_per_sec`（*
 
 内存不仅决定「模型塞不塞得下」，**搬动这些字节本身也要花时间**，所以张量的大小会直接影响速度。
 
-![计算的三步：从内存送到加速器、计算、再送回；H100 带宽 3.35e12](../slides/02/02-00-41-42.jpg)
+![计算的三步：从内存送到加速器、计算、再送回；H100 带宽 3.35e12](../slides/02/02-00-41-42.webp)
 
 *`[0:41:42]` How to compute a thing：1. Send inputs from memory to accelerator；2. Perform computation；3. Send outputs from accelerator to memory。Depends on two things：Accelerator speed (FLOP/s)、Memory bandwidth (bytes/s)。注意屏幕把两行都标成了「1.」，这是讲义编号笔误。高亮行是 FLOP/s 的断言；下一行（当时略淡）就是 `assert h100_bytes_per_sec == 3.35e12`。*
 
@@ -405,7 +405,7 @@ ReLU 显然是 memory-bound。换一种语言，定义两种「强度」：
 
 等价判据：算术强度 < 加速器强度 ⇒ memory-bound；反过来 ⇒ compute-bound。0.25 远小于 295，所以 ReLU 是 memory-bound。一般你会发现自己经常卡在 memory-bound，因为搬数据很贵。若有人告诉你算术强度是 0.25，你应当觉得「这很糟」。有同学问 Transformer 的典型算术强度是多少，他让大家稍等。
 
-![ReLU：通信 1.252e-6 秒、计算 1.060e-9 秒；加速器强度 295.3731，算术强度 0.25](../slides/02/02-00-47-00.jpg)
+![ReLU：通信 1.252e-6 秒、计算 1.060e-9 秒；加速器强度 295.3731，算术强度 0.25](../slides/02/02-00-47-00.webp)
 
 *`[0:47:00]` 检查器五个数都在：通信 1.252e-6、计算 1.060e-9、总时间 1.252e-6、`h100_accelerator_intensity = 295.3731`、`arithmetic_intensity = 0.25`。高亮行是 `arithmetic_intensity = flops / bytes`，旁边那个过时的 `# ~1/2` 注释不要采信。*
 
@@ -417,7 +417,7 @@ ReLU 显然是 memory-bound。换一种语言，定义两种「强度」：
 
 字节数仍然是读 \(2n\)、写 \(2n\)；FLOPs 按每个标量大约 **20** 次（tanh 可用多项式等方式近似）计，即 \(20n\)。于是算术强度约为 **5**。5 仍然远小于 295，所以 **依旧是 memory-bound**。含义很重要：单独看，GeLU 比 ReLU 复杂得多，但因为瓶颈不在计算，**两者花的时间几乎一样**（「ReLU is not faster than GeLU, when doing things in an isolated way」）。
 
-![GeLU 的算术强度是 5，仍然远小于 295，还是 memory-bound](../slides/02/02-00-49-00.jpg)
+![GeLU 的算术强度是 5，仍然远小于 295，还是 memory-bound](../slides/02/02-00-49-00.webp)
 
 *`[0:49:00]` 检查器：`arithmetic_intensity = 5`。`bytes = (2 * n) + (2 * n)`，`flops = 20 * n`。公式写在注释里。下面（当时略淡）明确写：GeLU 每字节做的活比 ReLU 多，强度更高，But still memory-bound。*
 
@@ -436,7 +436,7 @@ ReLU 显然是 memory-bound。换一种语言，定义两种「强度」：
 
 预先透露后面的推理课：推理时一次只生成一个 token，本质上是 **矩阵-向量积**，因此是 memory-bound；训练时整段序列一起处理，才是大 MatMul。另外，强度也依赖于精度（bf16 与 fp32 不同）。口播这里说「默认我们在用 fp16」，但屏幕上的张量明确是 **`dtype=torch.bfloat16`**，笔记以屏幕为准。
 
-![n=1024 的 MatMul：算术强度 341.1667，约为 n/3，终于 compute-bound](../slides/02/02-00-52-00.jpg)
+![n=1024 的 MatMul：算术强度 341.1667，约为 n/3，终于 compute-bound](../slides/02/02-00-52-00.webp)
 
 *`[0:52:00]` 检查器：`arithmetic_intensity = 341.1667`。公式：`bytes = (2*n*n) + (2*n*n) + (2*n*n)`，`flops = n*n*(2*n - 1)`，注释 `# ~n/3`。断言将是 `arithmetic_intensity > h100_accelerator_intensity`。*
 
@@ -463,7 +463,7 @@ ReLU、点积这类低强度算法落在左边：实现的 FLOP/s 远低于峰�
 
 （在理想重叠、忽略其他开销的模型下，强度比小于 1 时你只能吃到那一截带宽斜线。）
 
-![Roofline：左边带宽受限，过了临界强度之后被峰值算力封顶](../slides/02/02-00-57-05.jpg)
+![Roofline：左边带宽受限，过了临界强度之后被峰值算力封顶](../slides/02/02-00-57-05.webp)
 
 *`[0:57:05]` 图中标了两条带宽斜线 BW₁、BW₂，以及「Accelerator peak FLOPs/s」的水平屋顶。Algo 1 落在左侧（在 BW₁ 下带宽受限，在 BW₂ 下可能已经算力受限）；Algo 2 落在右侧，两种带宽下都是 compute-bound。横轴标注 Critical hardware intensity for BW1（hardware FLOPs/s / BW₁）。*
 
@@ -510,7 +510,7 @@ num_backward_flops = (2 * B * D * D) + (2 * B * D * D)
 
 这就是到处能见到的 **\(6ND\)** 的来历：只是把前向和反向加起来。推导是对 MLP 做的，但对 Transformer 在 **上下文不太长** 时也是好的近似；上下文太长时，注意力里会出现与上下文长度平方相关、未被这笔账收进去的 FLOPs。
 
-![一层反向正好是前向的 2 倍；整网合计 6 × 数据点数 × 参数量](../slides/02/02-01-06-12.jpg)
+![一层反向正好是前向的 2 倍；整网合计 6 × 数据点数 × 参数量](../slides/02/02-01-06-12.webp)
 
 *`[1:06:12]` 检查器：`num_forward_flops = 134,217,728`，`num_backward_flops = 268,435,456`。屏幕写 Note that the backward pass is 2x more expensive than the forward pass。高亮行是 Total: 6 (# data points) (# parameters) FLOPs。下一行（当时略淡）：This is for multilayer perceptrons (MLPs) ...but it turns out to be a good approximation for Transformers for short context lengths as well。屏幕标题有一处拼写 Putting it togther。*
 
@@ -557,7 +557,7 @@ Percy 当场说：「This is a typo. This should be the number of parameters, no
 
 一步训练的计算则已经有了：`flops = 6 * B * num_parameters`。Transformer 的账会更细，作业里会认真做；屏幕上给了两篇博客作为参考（Transformer 训练内存、Transformer FLOPs）。
 
-![一步训练的内存拆分；屏幕把「参数量」误写成了「参数内存」，口播已纠正](../slides/02/02-01-10-18.jpg)
+![一步训练的内存拆分；屏幕把「参数量」误写成了「参数内存」，口播已纠正](../slides/02/02-01-10-18.webp)
 
 *`[1:10:18]` 高亮行正是那处 typo：`optimizer_state_memory = 4 * parameter_memory`。上一行 `gradient_memory = 2 * parameter_memory` 是同一类笔误。口播给出的正确版本是 2 或 4 乘以「参数个数」。下方（当时略淡）写：Customary to use fp32 for stability；AdaGrad 每参数 4 字节，Adam 每参数 8 字节。*
 
@@ -591,7 +591,7 @@ Activation checkpointing:  x    h1    h2    h3    h4
 - 一层都不存：激活内存 \(O(1)\)，但每到一层都要从头算，计算是 \(O(L^2)\)；
 - **每隔 \(\sqrt{L}\) 层存一个检查点**：激活内存 \(O(\sqrt{L})\)，重算开销也大约是 \(\sqrt{L}\) 量级（屏幕写 O(L) recomputation，口播说「recomputation overhead is also square root of L」）。这是一个常见的甜点。
 
-![检查点：只留一部分激活，反向时从最近的检查点重算](../slides/02/02-01-15-18.jpg)
+![检查点：只留一部分激活，反向时从最近的检查点重算](../slides/02/02-01-15-18.webp)
 
 *`[1:15:18]` Key idea 两条加上 Philosophy: tradeoff memory for compute。中间的 ASCII 图就是「全存 g 和 h」对比「只存 h」。下面三种策略：Store all layers / Store no layers / Store some layers（例如只留 h3、h6、h9）。高亮问题：How frequently to checkpoint？下一条开始给出 O(L)、无重算的那一档。*
 
@@ -617,7 +617,7 @@ Activation checkpointing:  x    h1    h2    h3    h4
 
 Percy 用讲义开头的 Summary 收尾，并预告下一周由 **Tatsu 讲架构**。
 
-![本讲小结：张量、einops、6ND、roofline、减内存换大 batch](../slides/02/02-01-16-42.jpg)
+![本讲小结：张量、einops、6ND、roofline、减内存换大 batch](../slides/02/02-01-16-42.webp)
 
 *`[1:16:42]` 屏幕 Summary（当时点到算术强度那一条）：Everything is operations on tensors（parameters, gradients, activations, optimizer states, data）；einops 是思考张量运算更好的方式；6 (# data points) (# parameters) FLOPs per training step；Arithmetic intensity / roofline analysis 用来判断 compute-bound 还是 memory-bound；Matrix multiplications are compute-bound, elementwise operations are memory-bound；Gradient accumulation、activation checkpointing 用来减内存，从而使用更大的 batch。口播补了一句：若「每一步训练」，这里的 data points 应理解为 batch size。*
 

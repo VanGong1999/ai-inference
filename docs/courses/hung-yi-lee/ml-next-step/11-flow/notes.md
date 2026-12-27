@@ -5,7 +5,7 @@
 > **视频时长**：01:07:52  
 > **核心主题**：生成模型四大流派对比、最大似然估计与 KL 散度、雅可比矩阵（Jacobian）与行列式（Determinant）几何直觉、变量代换定理（Change of Variable Theorem）完整推导、Flow-based Model 目标函数与多层串联、Coupling Layer（NICE / Real NVP）、1×1 可逆卷积（GLOW）、人脸潜空间插值与属性操控、Parallel WaveNet / WaveGlow 语音合成应用。
 
-![课程封面 Flow-based Generative Model](slides/01_title_flow_based_generative_model.jpg)
+![课程封面 Flow-based Generative Model](slides/01_title_flow_based_generative_model.webp)
 
 ---
 
@@ -21,7 +21,7 @@
 
 而本节课介绍的 **Flow-based Model** 正是**第四大类生成模型**。
 
-![生成模型三大既有流派总览](slides/02_generative_models_overview.jpg)
+![生成模型三大既有流派总览](slides/02_generative_models_overview.webp)
 
 ### 既有三大生成模型的核心痛点
 
@@ -35,7 +35,7 @@
    - **训练极不稳定（Unstable training）**：虽然在图像生成画质上，**GAN 依然是目前（2019 年视角）画质最强的王者**（李宏毅幽默地表示：用别的模型生成图片，“GAN 就笑了”，Flow 在图像质量上还没能真正打败 GAN），但 GAN 的 Generator 与 Discriminator 处于对抗博弈中、优化目标不一致，训练过程非常容易崩坏。
    - **对比优势**：Flow-based Model 没有对抗训练的不稳定性，但它会引入另一类代价——**对网络架构的严格可逆与行列式约束**。
 
-![三大既有生成模型的局限性对比](slides/03_generative_models_limitations.jpg)
+![三大既有生成模型的局限性对比](slides/03_generative_models_limitations.webp)
 
 ---
 
@@ -62,7 +62,7 @@ $$G^* = \arg\max_G \sum_{i=1}^{m} \log p_G(x^i) \approx \arg\min_G \mathrm{KL}\!
 
 **问题来了**：因为 $G$ 是一个复杂的深度神经网络，通常我们根本写不出 $p_G(x)$ 的解析表达式，也就无从直接最大化 $\sum_{i=1}^m \log p_G(x^i)$。而 **Flow-based Model 的核心威力，就在于它提供了一套严密的数学方法，可以直接写出并直接优化这个最大似然目标函数**。
 
-![Generator 概率分布与最大似然及 KL 散度目标](slides/04_generator_mle_kl_objective.jpg)
+![Generator 概率分布与最大似然及 KL 散度目标](slides/04_generator_mle_kl_objective.webp)
 
 ---
 
@@ -107,7 +107,7 @@ $$J_f \cdot J_{f^{-1}} = \begin{bmatrix} 1 & 1 \\ 2 & 0 \end{bmatrix} \begin{bma
 
 **关键结论**：**如果 $f$ 与 $f^{-1}$ 互为逆函数，那么它们的雅可比矩阵 $J_f$ 与 $J_{f^{-1}}$ 也互为逆矩阵**，即 $J_f \cdot J_{f^{-1}} = I$（$J_{f^{-1}} = (J_f)^{-1}$）。
 
-![Jacobian Matrix 定义、正逆函数示例与互逆性质](slides/05_jacobian_matrix_and_inverse.jpg)
+![Jacobian Matrix 定义、正逆函数示例与互逆性质](slides/05_jacobian_matrix_and_inverse.webp)
 
 ---
 
@@ -130,7 +130,7 @@ $$\det(A) = \frac{1}{\det(A^{-1})}$$
 
 $$\det(J_f) = \frac{1}{\det(J_{f^{-1}})}$$
 
-![Determinant 代数公式与互逆矩阵行列式倒数性质](slides/06_determinant_formula_and_inverse_property.jpg)
+![Determinant 代数公式与互逆矩阵行列式倒数性质](slides/06_determinant_formula_and_inverse_property.webp)
 
 #### 关键几何意义：高维空间中的“体积（面积）”
 
@@ -140,7 +140,7 @@ $$\det(J_f) = \frac{1}{\det(J_{f^{-1}})}$$
 - **3D（$3\times 3$ 矩阵）**：把矩阵的三行 $(a_1, a_2, a_3)$、$(a_4, a_5, a_6)$、$(a_7, a_8, a_9)$ 看作三维空间中的三个向量，**$|\det(A)|$ 就是这三个向量所张成的平行六面体的体积**。
 - **高维推广**：对于 $N \times N$ 矩阵，**$|\det(A)|$ 代表 $N$ 个行向量在高维空间中所张成的超平行多面体的“高维体积”**。之所以必须加**绝对值**，是因为行列式计算结果本身可正可负，而面积与体积必须为非负数。
 
-![Determinant 的几何意义：平行四边形面积与平行六面体体积](slides/07_determinant_geometric_meaning.jpg)
+![Determinant 的几何意义：平行四边形面积与平行六面体体积](slides/07_determinant_geometric_meaning.webp)
 
 ---
 
@@ -150,7 +150,7 @@ $$\det(J_f) = \frac{1}{\det(J_{f^{-1}})}$$
 
 只要能写出这种关系，我们就能从已知的生成器输入分布 $\pi(z)$ 和网络 $G$，直接解析算出生成器输出分布 $p_G(x)$！
 
-![Change of Variable Theorem 问题定义](slides/08_change_of_variable_problem.jpg)
+![Change of Variable Theorem 问题定义](slides/08_change_of_variable_problem.webp)
 
 #### 第一步：1D 均匀分布直觉示例
 
@@ -163,7 +163,7 @@ $$\det(J_f) = \frac{1}{\det(J_{f^{-1}})}$$
 
 因此，任意对应点都满足：$p(x') = \frac{1}{2}\pi(z')$。
 
-![1D 均匀分布线性变换示例](slides/09_change_of_variable_1d_uniform.jpg)
+![1D 均匀分布线性变换示例](slides/09_change_of_variable_1d_uniform.webp)
 
 #### 第二步：1D 一般分布的微元推导
 
@@ -183,7 +183,7 @@ $$p(x') = \pi(z')\,\frac{dz}{dx}$$
 
 $$p(x') = \pi(z')\left|\frac{dz}{dx}\right|$$
 
-![1D 一般分布微元推导与加绝对值的原因](slides/10_change_of_variable_1d_general.jpg)
+![1D 一般分布微元推导与加绝对值的原因](slides/10_change_of_variable_1d_general.webp)
 
 #### 第三步：2D 几何直觉与完整代数推导（可自然推广至任意 $D$ 维）
 
@@ -198,7 +198,7 @@ $$p(x') = \pi(z')\left|\frac{dz}{dx}\right|$$
 
 $$p(x') \left|\det\begin{bmatrix} \Delta x_{11} & \Delta x_{21} \\ \Delta x_{12} & \Delta x_{22} \end{bmatrix}\right| = \pi(z')\,\Delta z_1 \Delta z_2$$
 
-![2D 变量代换定理的几何映射与面积守恒](slides/11_change_of_variable_2d_geometry.jpg)
+![2D 变量代换定理的几何映射与面积守恒](slides/11_change_of_variable_2d_geometry.webp)
 
 4. **五步代数化简（极其严谨的线性代数步骤）**：
    - **Step 1**：将 $\Delta z_1 \Delta z_2$ 除到等式左边：
@@ -215,7 +215,7 @@ $$\boxed{p(x') \left|\det(J_f)\right| = \pi(z')} \iff \boxed{p(x') = \pi(z') \le
 
 李宏毅总结道：即便前面细节一时没消化完，**也务必牢记这两个核心公式**——只要 $z$ 经过函数 $f$ 变为 $x$，两者的概率密度之间就恰好相差一个 Jacobian 行列式的绝对值。
 
-![2D 变量代换定理完整五步代数推导](slides/12_change_of_variable_2d_derivation.jpg)
+![2D 变量代换定理完整五步代数推导](slides/12_change_of_variable_2d_derivation.webp)
 
 ---
 
@@ -238,7 +238,7 @@ $$\log p_G(x^i) = \log \pi\!\left(G^{-1}(x^i)\right) + \log \left|\det\!\left(J_
    - **重要推论（维度强制相等）**：**为了使 $G$ 可逆，输入隐变量 $z$ 与输出数据 $x$ 的维度必须完全一致！** 例如要生成 $100 \times 100 \times 3$ 的 RGB 图像，输入噪声 $z$ 也必须是 $100 \times 100 \times 3$（维度相同是可逆的必要条件，虽然不是充分条件）。
    - **与 GAN / VAE 的本质差异**：GAN 和 VAE 通常输入一个低维潜向量 $z$（如 100 维），再解码成高维图像 $x$；而 Flow-based Model 的 $z$ 与 $x$ 必须同维，李宏毅也坦言这在表示压缩角度看“有点奇怪”，是换取精确可逆性的固有代价。
 
-![Flow-based Model 目标函数与两大刚性架构约束](slides/13_flow_based_model_objective_and_constraints.jpg)
+![Flow-based Model 目标函数与两大刚性架构约束](slides/13_flow_based_model_objective_and_constraints.webp)
 
 ---
 
@@ -265,7 +265,7 @@ $$p_K(x^i) = \pi(z^i)\prod_{h=1}^{K}\left|\det\!\left(J_{G_h^{-1}}\right)\right|
 
 $$\log p_K(x^i) = \log \pi(z^i) + \sum_{h=1}^{K} \log \left|\det\!\left(J_{G_h^{-1}}\right)\right| \quad \longrightarrow \quad \textbf{Maximize}$$
 
-![多层可逆生成器串联与对数似然累加公式](slides/14_stacking_multiple_generators.jpg)
+![多层可逆生成器串联与对数似然累加公式](slides/14_stacking_multiple_generators.webp)
 
 ---
 
@@ -288,7 +288,7 @@ $$\log p_K(x^i) = \log \pi(z^i) + \sum_{h=1}^{K} \log \left|\det\!\left(J_{G_h^{
 
 因此，**第一项把所有真实样本的隐编码往高斯分布高密度区域（原点附近）拉拢，而第二项则强迫映射保持局部空间体积、禁止把不同样本压扁到同一点**。两项相互博弈制衡，最终迫使 $G^{-1}$ 将真实数据分布精确地“铺平”成标准正态分布。
 
-![实际训练 G^-1 的流程与两项制衡机制](slides/15_actual_training_g_inverse_and_tradeoff.jpg)
+![实际训练 G^-1 的流程与两项制衡机制](slides/15_actual_training_g_inverse_and_tradeoff.webp)
 
 ---
 
@@ -311,7 +311,7 @@ $$\log p_K(x^i) = \log \pi(z^i) + \sum_{h=1}^{K} \log \left|\det\!\left(J_{G_h^{
    将后半段输入 $z_{d+1:D}$ 与 $\beta$ 做逐元素相乘（$\odot$），再加上 $\gamma$：
    $$x_i = \beta_i z_i + \gamma_i \qquad (i = d+1, \dots, D)$$
 
-![Coupling Layer 正向计算结构（NICE / Real NVP）](slides/16_coupling_layer_forward.jpg)
+![Coupling Layer 正向计算结构（NICE / Real NVP）](slides/16_coupling_layer_forward.webp)
 
 ---
 
@@ -325,7 +325,7 @@ $$\log p_K(x^i) = \log \pi(z^i) + \sum_{h=1}^{K} \log \left|\det\!\left(J_{G_h^{
 3. **后半段直接解一元一次方程**：
    $$z_i = \frac{x_i - \gamma_i}{\beta_i} \qquad (i > d)$$
 
-![Coupling Layer 逆向计算流程](slides/17_coupling_layer_inverse.jpg)
+![Coupling Layer 逆向计算流程](slides/17_coupling_layer_inverse.webp)
 
 ---
 
@@ -347,7 +347,7 @@ $$\det(J_G) = \frac{\partial x_{d+1}}{\partial z_{d+1}} \cdot \frac{\partial x_{
 
 计算复杂度瞬间从一般矩阵的 $O(D^3)$ 降到了极速的 **$O(D)$**！
 
-![Coupling Layer 分块 Jacobian 矩阵与行列式计算](slides/18_coupling_layer_jacobian_and_det.jpg)
+![Coupling Layer 分块 Jacobian 矩阵与行列式计算](slides/18_coupling_layer_jacobian_and_det.webp)
 
 ---
 
@@ -359,7 +359,7 @@ $$\det(J_G) = \frac{\partial x_{d+1}}{\partial z_{d+1}} \cdot \frac{\partial x_{
 
 **正确做法（Stacking 技巧）**：**在相邻层之间交替交换“复制”与“变换”的两半**——第 1 层复制上半段、变换下半段；第 2 层改为复制下半段、变换上半段；第 3 层再复制上半段、变换下半段……这样原始高斯噪声在每一层之后都会经历非线性变换，所有维度都能充分交互。
 
-![Coupling Layer 交替堆叠示意图](slides/19_coupling_layer_stacking.jpg)
+![Coupling Layer 交替堆叠示意图](slides/19_coupling_layer_stacking.webp)
 
 #### 针对图像的两种维度拆分方式
 
@@ -367,7 +367,7 @@ $$\det(J_G) = \frac{\partial x_{d+1}}{\partial z_{d+1}} \cdot \frac{\partial x_{
 1. **棋盘格空间划分（Checkerboard Splitting）**：按像素的纵轴索引与横轴索引之和的奇偶性划分——例如某层对“横+纵=偶数”的像素做 copy、“奇数”像素做变换，下一层反过来对“奇数”像素做 copy、“偶数”像素做变换。
 2. **通道划分（Channel-wise Splitting）**：一张彩色图像通常有 RGB 三个通道（或特征图多通道），直接挑选其中一部分通道做 copy、另一部分通道做变换，各层轮换不同通道。
 
-![Coupling Layer 图像棋盘格与通道划分策略](slides/20_coupling_layer_image_splitting.jpg)
+![Coupling Layer 图像棋盘格与通道划分策略](slides/20_coupling_layer_image_splitting.webp)
 
 ---
 
@@ -395,7 +395,7 @@ $$\begin{bmatrix} 3 \\ 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 0 & 0 & 1 \\ 1 & 0
 
 - **课堂细节（李宏毅的思考）**：既然 $W$ 是梯度训练出来的，怎么保证它训练完依然可逆？GLOW 论文在初始化时特意用随机正交（可逆）矩阵初始化 $W$，但未强制约束训练中永不奇异。李宏毅指出一个很直观的事实：**随机矩阵不可逆的概率几乎为零**——因为矩阵不可逆的唯一条件是 $\det(W)$ 恰好精确等于 $0$，而只要 $\det(W)$ 是任何非零实数都可逆，因此在连续参数空间中梯度更新极难正好踩到 $\det(W)=0$（且目标函数里的 $\log|\det(W)|$ 在 $\det(W)\to 0$ 时也会趋向 $-\infty$ 自动排斥奇异点）。
 
-![1x1 Convolution 原理与通道置乱示例（GLOW）](slides/21_1x1_convolution_glow_channel_shuffle.jpg)
+![1x1 Convolution 原理与通道置乱示例（GLOW）](slides/21_1x1_convolution_glow_channel_shuffle.webp)
 
 ---
 
@@ -409,7 +409,7 @@ $$\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} = \begin{bmatrix} w_{11} & w_{
 
 $$J_f = \begin{bmatrix} \partial x_1/\partial z_1 & \partial x_1/\partial z_2 & \partial x_1/\partial z_3 \\ \partial x_2/\partial z_1 & \partial x_2/\partial z_2 & \partial x_2/\partial z_3 \\ \partial x_3/\partial z_1 & \partial x_3/\partial z_2 & \partial x_3/\partial z_3 \end{bmatrix} = W$$
 
-![1x1 Convolution 单像素 Jacobian 推导](slides/22_1x1_convolution_pixel_jacobian.jpg)
+![1x1 Convolution 单像素 Jacobian 推导](slides/22_1x1_convolution_pixel_jacobian.webp)
 
 ---
 
@@ -425,7 +425,7 @@ $$\det(J_G) = \big(\det(W)\big)^{d \times d}$$
 
 取对数后甚至更简单：$\log|\det(J_G)| = (d \times d) \cdot \log|\det(W)|$。由于 $W$ 只是 $3\times 3$ 的小矩阵（一般情形为 $C\times C$ 通道数），计算 $\det(W)$ 轻而易举！
 
-![1x1 Convolution 整图块对角 Jacobian 与行列式公式](slides/23_1x1_convolution_full_block_diagonal_det.jpg)
+![1x1 Convolution 整图块对角 Jacobian 与行列式公式](slides/23_1x1_convolution_full_block_diagonal_det.webp)
 
 ---
 
@@ -443,7 +443,7 @@ OpenAI 为 GLOW 制作了交互式网页 Demo（`https://openai.com/blog/glow/`�
 
 **令人惊艳的语义一致性**：李宏毅特意挑了一张**朝左边看**的脸和一张**朝右边看**的脸，模型在隐空间取平均后，**生成的融合人脸自动变成朝正前方看**（虽然背景一半黑一半白略显奇怪，但人脸朝向与五官结构在隐空间中实现了平滑连续的语义过渡）。
 
-![OpenAI GLOW Demo 人脸潜在空间插值](slides/24_openai_glow_demo_interpolation.jpg)
+![OpenAI GLOW Demo 人脸潜在空间插值](slides/24_openai_glow_demo_interpolation.webp)
 
 ---
 
@@ -461,7 +461,7 @@ OpenAI 为 GLOW 制作了交互式网页 Demo（`https://openai.com/blog/glow/`�
    - 沿微笑方向平移得到新隐向量 $z' = z + z_{\text{smile}}$；
    - 送入 $G(z')$ 生成编辑后的人脸——可以看到原本略显僵硬的表情明显绽放出露齿大笑，牙齿变得洁白清晰。
 
-![OpenAI GLOW Demo 属性操控：如何让人笑起来](slides/25_openai_glow_demo_smile_manipulation.jpg)
+![OpenAI GLOW Demo 属性操控：如何让人笑起来](slides/25_openai_glow_demo_smile_manipulation.webp)
 
 ---
 
@@ -475,7 +475,7 @@ OpenAI 为 GLOW 制作了交互式网页 Demo（`https://openai.com/blog/glow/`�
   1. **Parallel WaveNet**（`https://arxiv.org/abs/1711.10433`）：利用已训好的自回归 WaveNet 作为 Teacher，通过概率密度蒸馏训练基于 Flow 的并行 WaveNet Student，一次并行将输入噪声 $z_i$ 映射为整段高保真语音波形。
   2. **WaveGlow**（`https://arxiv.org/abs/1811.00002`）：直接结合 GLOW 的核心组件（**Affine Coupling Layer + Invertible 1×1 Convolution**），以上采样后的梅尔频谱图（upsampled mel-spectrogram）作为条件输入，无需 Teacher-Student 蒸馏，直接通过最大似然训练即可实现高质量实时语音合成。
 
-![To Learn More：Parallel WaveNet 与 WaveGlow 架构对比](slides/26_to_learn_more_parallel_wavenet_waveglow.jpg)
+![To Learn More：Parallel WaveNet 与 WaveGlow 架构对比](slides/26_to_learn_more_parallel_wavenet_waveglow.webp)
 
 ---
 

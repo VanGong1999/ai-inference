@@ -45,7 +45,7 @@
 
 课件封面的一句话把范围说死了：
 
-![课件封面：三个进程、11 个阶段、三个并发循环](../slides/03_ppt_01.jpg)
+![课件封面：三个进程、11 个阶段、三个并发循环](../slides/03_ppt_01.webp)
 
 *官方课件第 1 页（课堂亦投影此页）。从 HTTP 到达 API Server，到最终输出返回给用户——贯穿 **3 个进程、11 个阶段、3 个并发循环**。图例区分 API Server、Engine Core、GPU Worker、ZMQ IPC、Output。页脚为 v0.20.0 核对基准。*
 
@@ -59,7 +59,7 @@
 
 ### 三个进程，11 个阶段
 
-![三个进程与 11 个阶段总图](../slides/03_ppt_04.jpg)
+![三个进程与 11 个阶段总图](../slides/03_ppt_04.webp)
 
 *官方课件第 4 页。自上而下：*
 
@@ -72,7 +72,7 @@
 
 ### 三个并发循环，靠队列解耦
 
-![三个循环与队列一览](../slides/03_ppt_05.jpg)
+![三个循环与队列一览](../slides/03_ppt_05.webp)
 
 *官方课件第 5 页。左侧三个循环，右侧是队列 / 缓冲表。*
 
@@ -102,7 +102,7 @@
 
 ### Stage 1：API 接收与解析
 
-![ChatCompletionRequest 与启动调用栈](../slides/03_ppt_07.jpg)
+![ChatCompletionRequest 与启动调用栈](../slides/03_ppt_07.webp)
 
 *官方课件第 7 页。*
 
@@ -114,13 +114,13 @@
 
 课堂上他顺着 OpenAI 兼容入口往下点，提到会碰到几个比较大的类，实际预处理被外包出去；还有一条 **专门给 GPT-OSS 的处理路径**，绝大部分模型走不到，除非真的在用那个模型。`[0:16:00]`–`[0:17:44]`
 
-![Client 到 AsyncLLM 的时序](../slides/03_ppt_08.jpg)
+![Client 到 AsyncLLM 的时序](../slides/03_ppt_08.webp)
 
 *官方课件第 8 页。Client 发 POST `/v1/chat/completions` → API Router → ServingChat（先 `_check_model()` / health，再 `openai_serving_render.render_chat()`）→ ServingRender（`validate_chat_template`、`preprocess_chat()`）→ Renderer 的 `render_chat_async()`（四步：`render_messages`、`tokenize_prompts`、`apply_prompt_extras`、`process_for_engine`）→ 得到 `EngineInput` / `engine_inputs`，再 `to_sampling_params()`，然后 `engine_client.generate()`，AsyncLLM 返回 async generator，最终以 StreamingResponse / JSON、SSE 回到 Client。*
 
 ### Stage 2：先分清 ServingRender 和 Renderer
 
-![四步渲染骨架与 Serving 层调用](../slides/03_ppt_09.jpg)
+![四步渲染骨架与 Serving 层调用](../slides/03_ppt_09.webp)
 
 *官方课件第 9 页。蓝框写明：**ServingRender 是 serving 层的编排（校验模板、preprocess）；Renderer 才是真正跑四步的执行者。***
 
@@ -135,7 +135,7 @@
 
 他强调 V0 到 V1 重写时，很重要的一件事就是把这部分 **单独拆出来**：后来做成两个进程，这个进程专门做 CPU 上的操作，模型那一块主要放 GPU。长文本的分词、把很长的内容 apply 到 chat template 上，都是相对耗时的工作，设计意图就是把这些 CPU 活和 GPU 活分开。如果没有实际业务需求，**不必一次把后面很深的调用栈都听懂**，有需要再对着课件总结的栈往下看。`[0:18:24]`–`[0:21:49]`
 
-![`Renderer.render_chat_async()` 内部](../slides/03_ppt_10.jpg)
+![`Renderer.render_chat_async()` 内部](../slides/03_ppt_10.webp)
 
 *官方课件第 10 页。Step 1 `render_messages_async()`：规范化 OpenAI message content，下载 / 读取 image·audio·video parts，输出 conversation、`mm_data`（`MultiModalDataDict`）、`mm_uuids`，再 `safe_apply_chat_template()`（HF tokenizer / Jinja）。Step 2 是 `tokenize_prompts()`（已有 `prompt_token_ids` 则可跳过 encode）。Step 3 写 `cache_salt` 等。Step 4：无多模态就直接返回 `tokens_input`；**有多模态才进入 `MultiModalProcessor` 链路。***
 
@@ -153,7 +153,7 @@
 
 ### Stage 3：多模态处理链路
 
-![vLLM 与 HF Processor 的分工](../slides/03_ppt_11.jpg)
+![vLLM 与 HF Processor 的分工](../slides/03_ppt_11.webp)
 
 *官方课件第 11 页。蓝条总结：**分工线很清楚：HF 负责把媒体变成 tensor，vLLM 负责缓存、哈希和 placeholder 对齐。***
 
@@ -166,7 +166,7 @@
 
 ### Stage 4：提交路径和回收路径是两条独立链路
 
-![提交与回收、三个易混的名字](../slides/03_ppt_12.jpg)
+![提交与回收、三个易混的名字](../slides/03_ppt_12.webp)
 
 *官方课件第 12 页。黄条：三个名字别混——**AsyncLLM 是 API 侧引擎客户端**；**EngineCoreClient / AsyncMPCLient 负责 ZMQ 收发**；**EngineCoreProc 是另一个进程里的服务端**。Utility / Abort 消息走同一条 socket，但不是普通生成请求。*
 
@@ -180,7 +180,7 @@
 
 章节页：**`EngineCore.step()` 是唯一的编排者。每一轮，四个 Phase 顺序执行。**
 
-![四个 Phase 与 run_busy_loop](../slides/03_ppt_14.jpg)
+![四个 Phase 与 run_busy_loop](../slides/03_ppt_14.webp)
 
 *官方课件第 14 页。左：请求如何到达 EngineCore。`EngineCoreProc.run_busy_loop()`（行 1164）先 `_process_input_queue()`——空闲则阻塞等待 `input_queue`，有工作则 drain 当前队列，`_handle_client_request()`：ADD 进 `Scheduler.add_request()`（进入 waiting），ABORT 走 `finish_requests()`，还有 UTILITY。然后 `_process_engine_step()` 调用 `step()`。绿框再次强调：**Worker 不自主驱动。所有 GPU 动作都由 `step()` 在这一轮里显式调用。***
 
@@ -195,13 +195,13 @@
 
 他口头把这一轮概括为：拿到 request 先调度（更复杂的调度策略一般也进这个接口，今天不深挖）；调度结果交给执行，模型执行里有很多可优化点，模型实现出错时启动过程也常在这里报错；**采样和 execute 都在 GPU 进行，并且被故意做成异步、分开的操作**；采样结束后做 state update（由 schedule 侧的 `update_from_output` 执行），处理 KV、检查是否结束，并把 token 送到 output processor 那边等着的队列上。`[0:54:41]`–`[0:56:40]`
 
-![单轮 `step()` 时序](../slides/03_ppt_15.jpg)
+![单轮 `step()` 时序](../slides/03_ppt_15.webp)
 
 *官方课件第 15 页。Phase 1：`schedule()`，RUNNING 的 decode、WAITING→RUNNING、allocate KV blocks，得到 `SchedulerOutput`。Phase 2：non-blocking `execute_model(scheduler_output)`，Worker 上 `_update_states()` / `_prepare_inputs()` / model forward → logits；同时 EngineCore 可 `get_grammar_bitmask()` 与 GPU forward 并行；future 返回 `None`（logits 暂存），`future.result()` 再等待 GPU。Phase 3：`sample_tokens(grammar_output)`，GPU 上 apply grammar mask、top-k/top-p、bookkeeping sync（GPU→CPU），得到 `ModelRunnerOutput`。Phase 4：`update_from_output()`，append tokens、check stop、完成后 free KV，产出 `EngineCoreOutputs`。*
 
 ### Phase 1 / Stage 5：Schedule 与 KV 分配
 
-![Scheduler.schedule() 与 SchedulerOutput](../slides/03_ppt_16.jpg)
+![Scheduler.schedule() 与 SchedulerOutput](../slides/03_ppt_16.webp)
 
 *官方课件第 16 页。`v1/core/sched/scheduler.py:352 schedule`。*
 
@@ -213,7 +213,7 @@
 
 ### Phase 2 / Stage 6–7：Worker、ModelRunner、Model 三层
 
-![三层架构分工](../slides/03_ppt_17.jpg)
+![三层架构分工](../slides/03_ppt_17.webp)
 
 *官方课件第 17 页。蓝条：**Worker 管进程与设备，ModelRunner 管批次状态与输入构建，Model 只负责一次前向。InputBatch 是跨轮持久化的，这也是 vLLM 能低开销做 continuous batching 的原因。***
 
@@ -221,7 +221,7 @@
 - **GPUModelRunner**（`gpu_model_runner.py`）：持久化批次状态 `InputBatch`（所有活跃请求的 GPU tensor 汇总）；接收 `SchedulerOutput` 更新 InputBatch；`_prepare_inputs()` 出 positions、attn metadata；`_preprocess()` 做多模态编码器 + embedding 合并；forward → logits 暂存到 `execute_model_state`；随后被 `sample_tokens()` 调用（grammar + 采样 + bookkeeping）。
 - **Model**（`torch.nn.Module`）：Embedding → N × TransformerLayer → logits；每层 RMSNorm → Attention（**PagedAttention**）→ RMSNorm → FFN / MoE；多模态走 `model.embed_multimodal()` → vision / audio encoder → MM embeddings。
 
-![`execute_model()` 前半段与后半段](../slides/03_ppt_18.jpg)
+![`execute_model()` 前半段与后半段](../slides/03_ppt_18.webp)
 
 *官方课件第 18 页。黄条必须记住： **`execute_model()` 返回 `None`。logits 留在 GPU 上不回传**，EngineCore 借这段时间并行算 grammar bitmask，等到 Phase 3 才真正取回采样结果。*
 
@@ -231,7 +231,7 @@
 
 ### Phase 3 / Stage 8：采样全程在 GPU，避开 CPU 同步
 
-![sample_tokens 与唯一同步点](../slides/03_ppt_19.jpg)
+![sample_tokens 与唯一同步点](../slides/03_ppt_19.webp)
 
 *官方课件第 19 页。绿框：采样链路刻意留在 GPU，用 FlashInfer 的 top-k / top-p kernel 取代 `torch.multinomial`，避免每步一次 GPU→CPU 同步。*
 
@@ -241,7 +241,7 @@
 
 ### Phase 4 / Stage 9：回到 CPU，决定请求是否结束
 
-![update_from_output、停止判定与 KV 生命周期](../slides/03_ppt_20.jpg)
+![update_from_output、停止判定与 KV 生命周期](../slides/03_ppt_20.webp)
 
 *官方课件第 20 页。`Scheduler.update_from_output()`（约行 1303）。*
 
@@ -261,7 +261,7 @@ KV 生命周期：Phase 1 分配 blocks，请求结束时在 Phase 4 释放；�
 
 ### 输出处理与流式返回
 
-![OutputProcessor、SSE 与两种反分词器](../slides/03_ppt_22.jpg)
+![OutputProcessor、SSE 与两种反分词器](../slides/03_ppt_22.webp)
 
 *官方课件第 22 页。*
 
@@ -271,19 +271,19 @@ KV 生命周期：Phase 1 分配 blocks，请求结束时在 Phase 4 释放；�
 
 反分词：默认路径是 **`FastIncrementalDetokenizer`（Rust，`DecodeStream`）**；回退是 **`SlowIncrementalDetokenizer`（Python）**。增量解码是为了避免每步对全部历史重新解码。蓝条：**非流式请求走同一条链路，只是在 `generate()` 的最后一次性构造完整 JSON response。**
 
-![从 EngineCore 回到 Client 的时序](../slides/03_ppt_23.jpg)
+![从 EngineCore 回到 Client 的时序](../slides/03_ppt_23.webp)
 
 *官方课件第 23 页。Phase 4 之后：sampled token ids → Scheduler append / check EOS·max_tokens → `EngineCoreOutput` → `output_queue.put()`、ZMQ PUSH msgpack → AsyncMPCLient decode 进 `outputs_queue` → AsyncLLM `process_outputs()`（Detokenizer、Logprobs、stop strings）→ `collector.put()` → `generate()` yield `RequestOutput` → API 构造 StreamResponse → 向 Client 发 SSE。若 `finished=False`，则重复 `step()`；结束时发 `data: [DONE]`。*
 
 ### 关键数据对象怎么流转
 
-![跨进程的数据对象](../slides/03_ppt_24.jpg)
+![跨进程的数据对象](../slides/03_ppt_24.webp)
 
 *官方课件第 24 页。① API Server：`ChatCompletionRequest` → render+tokenize → `prompt_token_ids` / `mm_kwargs` → `process_for_engine` → `EngineInput` → InputProcessor → `EngineCoreRequest`（prompt + SamplingParams + mm_features）。经 ZMQ 到 ② Engine Core：`Request`（`num_computed`、`output_token_ids`、status、kv_blocks）经 schedule 变成 `SchedulerOutput`。③ GPU Worker：`InputBatch`（input_ids、positions、seq_lens）做 model forward 得到 Hidden States，再 sample 得到 Sampled Token IDs。`update_from_output` 后 ④ 回到 API：`EngineCoreOutput`（new_token_ids、finish_reason、logprobs）经 ZMQ 变成 `RequestOutput`（text、token_ids、logprobs、finished），再 SSE / JSON 返回。*
 
 ### 横切关注点：它们分散在多个 Stage 上
 
-![结构化输出与投机解码](../slides/03_ppt_25.jpg)
+![结构化输出与投机解码](../slides/03_ppt_25.webp)
 
 *官方课件第 25 页。*
 
@@ -291,14 +291,14 @@ KV 生命周期：Phase 1 分配 blocks，请求结束时在 Phase 4 释放；�
 
 **投机解码（Speculative Decoding）**：S8 `propose_draft_token_ids()` 提出 N 个候选；S5 把 draft tokens 计入 `num_tokens_with_spec`；S7 一次 forward 验证所有 draft tokens；S9 接受 / 拒绝，回退 `num_computed_tokens`。绿框：注意 Stage 顺序是 **跨轮的**——上一轮 S8 提出的 draft，会影响下一轮 S5 的 token 预算和 S7 的验证批次。
 
-![Abort 与 LoRA](../slides/03_ppt_26.jpg)
+![Abort 与 LoRA](../slides/03_ppt_26.webp)
 
 *官方课件第 26 页。黄条：Abort 是 **异步且延后的**：最坏情况多算一轮。stop string 命中导致的 abort 也走这条路。*
 
 - **请求 Abort**：API 侧 `generate()` 收到 `CancelledError` 就调用 `abort()`，经 ZMQ 发 ABORT 消息。Core 在 `_process_aborts_queue()` 里处理，**发生在 `step()` 之间，不打断进行中的一轮**。Worker 等到下一个 `_update_states()` 才从 InputBatch 中移除并释放 encoder cache。
 - **LoRA**：S1 在 `ChatCompletionRequest` 指定 adapter；S5 Scheduler 跟踪 active LoRAs（`max_loras`）；S6 Worker 把 LoRA weights 加载到 GPU；S8 CUDA Graph 按 `num_active_loras` 特化。蓝条：LoRA 会反过来约束调度——一个批次里同时活跃的 adapter 数受 `max_loras` 限制，Scheduler 必须把这件事考虑进准入控制。
 
-![DP / TP / PP 下的 Request 路由](../slides/03_ppt_27.jpg)
+![DP / TP / PP 下的 Request 路由](../slides/03_ppt_27.webp)
 
 *官方课件第 27 页。*
 
@@ -312,11 +312,11 @@ KV 生命周期：Phase 1 分配 blocks，请求结束时在 Phase 4 释放；�
 
 ## 第 5 章 代码怎么读、一句话总结、现场问答 `[约 1:48:00]` – `[1:55:26]`
 
-![建议阅读顺序与行号索引](../slides/03_ppt_28.jpg)
+![建议阅读顺序与行号索引](../slides/03_ppt_28.webp)
 
 *官方课件第 28 页。建议顺序：① 先看进程边界（`v1/engine/async_llm.py` → `core_client.py` → `core.py`），看清 ZMQ 两端；② 请求解析（`entrypoints/openai/.../serving.py` → `serve/render/...` → `renderers/`）；③ `step()` 四阶段，`v1/engine/core.py:402` 是全局最值得先读的一个函数；④ 调度器 `scheduler.py` 的 `schedule` + `update_from_output` 一对来看；⑤ GPU 侧 `gpu_model_runner.py` 的 `execute_model` 与 `sample_tokens` 两个入口；⑥ 输出回路 `output_processor.py` → `detokenizer.py` → serving 的 SSE generator。右表给出了 0.20.0 口径的文件与行号（如 `async_llm.py:521 generate / :280 add_request`，`core.py:402 step / :1164 busy loop`，`scheduler.py:352 schedule / :1303 update` 等）。*
 
-![一句话总结](../slides/03_ppt_29.jpg)
+![一句话总结](../slides/03_ppt_29.webp)
 
 *官方课件第 29 页。**API Server 把 HTTP 请求变成 `EngineCoreRequest`，越过 ZMQ；`EngineCore.step()` 作为唯一编排者，每轮跑完 Schedule → Execute → Sample → Update；GPU Worker 只被动执行；输出再经 ZMQ 回到 API 侧反分词、流式吐出。***
 

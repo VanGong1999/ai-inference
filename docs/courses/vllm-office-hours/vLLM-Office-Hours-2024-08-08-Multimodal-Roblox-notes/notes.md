@@ -33,13 +33,13 @@
 
 ## 1. 片头、范围与嘉宾
 
-![标题页：vLLM Open Office Hours 2024-08-08，嘉宾主题 Multimodal Models in vLLM](slides/01_title.jpg)
+![标题页：vLLM Open Office Hours 2024-08-08，嘉宾主题 Multimodal Models in vLLM](slides/01_title.webp)
 
 本场是 Neural Magic 主办的双周 **vLLM Open Office Hours**。标题页嘉宾为 **Michael Goin** 与 **Roger Wang**；本场核心专题由 **Roger**（Roblox）主讲多模态。
 
 ### 本场讲什么 / 不讲什么
 
-![范围页：本场关于 transformer 多模态与 VLM；不谈 Stable Diffusion 与多模态输出](slides/02_scope.jpg)
+![范围页：本场关于 transformer 多模态与 VLM；不谈 Stable Diffusion 与多模态输出](slides/02_scope.webp)
 
 幻灯片明确划界：
 
@@ -55,7 +55,7 @@
 
 ### 嘉宾与团队
 
-![About Today's Guest：Roger Wang，Roblox ML Platform；协作与社区 shoutout](slides/03_about_guest.jpg)
+![About Today's Guest：Roger Wang，Roblox ML Platform；协作与社区 shoutout](slides/03_about_guest.webp)
 
 幻灯片要点：
 
@@ -74,7 +74,7 @@
 
 ## 2. 大多模态模型速览
 
-![Overview of Large Multimodal Models：LLaVA 与 Qwen-Audio 架构示意](slides/04_overview_lmm.jpg)
+![Overview of Large Multimodal Models：LLaVA 与 Qwen-Audio 架构示意](slides/04_overview_lmm.webp)
 
 **一句话**：近来把语言模型扩展到图像 / 视频 / 音频等模态，主流套路高度相似——
 
@@ -95,7 +95,7 @@
 
 ## 3. 多模态落地时间线
 
-![时间线：2024-03 PoC → 04 RFC → 06 OpenAI Vision API → 07 全模态与动态 shape → 08 九个 VLM](slides/05_timeline.jpg)
+![时间线：2024-03 PoC → 04 RFC → 06 OpenAI Vision API → 07 全模态与动态 shape → 08 九个 VLM](slides/05_timeline.webp)
 
 幻灯时间线（数字 / PR 号以屏幕为准）：
 
@@ -115,7 +115,7 @@
 
 ### 4.1 March 2024：PoC 的「不友好」API
 
-![March 2024 代码：需手写 image_feature_size、重复 image token、预加载 pixel_values](slides/06_march2024_poc.jpg)
+![March 2024 代码：需手写 image_feature_size、重复 image token、预加载 pixel_values](slides/06_march2024_poc.webp)
 
 PoC 阶段只能 **offline** 走 Python `LLM` 类（尚无完整线上 Vision API 体验）。关键痛点（幻灯橙色框）：
 
@@ -131,7 +131,7 @@ PoC 阶段只能 **offline** 走 Python `LLM` 类（尚无完整线上 Vision AP
 
 ### 4.2 August 2024：对齐「普通 LLM」体验
 
-![API 演进对比：左侧手工元数据 vs 右侧仅 model id + PIL + multi_modal_data 字典](slides/07_api_evolution.jpg)
+![API 演进对比：左侧手工元数据 vs 右侧仅 model id + PIL + multi_modal_data 字典](slides/07_api_evolution.webp)
 
 今天（讲课当时）初始化几乎只需：
 
@@ -155,7 +155,7 @@ outputs = llm.generate({
 
 ## 5. OpenAI Vision API 兼容推理
 
-![Server：vllm serve llava… --chat-template；Client：curl 调 /v1/chat/completions 传 image_url](slides/08_openai_vision_api.jpg)
+![Server：vllm serve llava… --chat-template；Client：curl 调 /v1/chat/completions 传 image_url](slides/08_openai_vision_api.webp)
 
 **第 1 里程碑**的产品形态：
 
@@ -173,7 +173,7 @@ vllm serve llava-hf/llava-1.5-7b-hf --chat-template template_llava.jinja
 
 ## 6. 动态多模态 embedding 尺寸
 
-![LLaVA-1.5-HD：高分辨率切 grid + 下采样全局图，embedding 长度随输入变](slides/09_dynamic_llava_hd.jpg)
+![LLaVA-1.5-HD：高分辨率切 grid + 下采样全局图，embedding 长度随输入变](slides/09_dynamic_llava_hd.webp)
 
 ### 为何「固定 576」不够
 
@@ -201,7 +201,7 @@ vllm serve llava-hf/llava-1.5-7b-hf --chat-template template_llava.jinja
 
 ## 7. Registry 方案：MULTIMODAL / INPUT
 
-![左侧 HF forward 合并；右侧 vLLM 双 Registry + decorator 注册 LlavaNext](slides/10_registry_solution.jpg)
+![左侧 HF forward 合并；右侧 vLLM 双 Registry + decorator 注册 LlavaNext](slides/10_registry_solution.webp)
 
 设计讨论后的落地形态（屏幕）：
 
@@ -237,7 +237,7 @@ class LlavaNextForConditionalGeneration(nn.Module, SupportsVision):
 
 ## 8. 已支持模型与路线图
 
-![Supported Models and Roadmap：九类 VLM；未来 multi-image、embedding 输入、Whisper、ViT 优化等](slides/11_supported_roadmap.jpg)
+![Supported Models and Roadmap：九类 VLM；未来 multi-image、embedding 输入、Whisper、ViT 优化等](slides/11_supported_roadmap.webp)
 
 ### 当时已支持的 Vision Language Models（屏幕列表）
 
@@ -270,7 +270,7 @@ class LlavaNextForConditionalGeneration(nn.Module, SupportsVision):
 
 ### 9.1 总体架构（来自 Meta tech report 示意）
 
-![Multi-Modal Llama 3.1：图像/视频 encoder + speech encoder 与 LM 骨干融合](slides/12_llama31_overview.jpg)
+![Multi-Modal Llama 3.1：图像/视频 encoder + speech encoder 与 LM 骨干融合](slides/12_llama31_overview.webp)
 
 口播与图示要点：
 
@@ -283,7 +283,7 @@ class LlavaNextForConditionalGeneration(nn.Module, SupportsVision):
 
 ### 9.2 Cross-attention 对 vLLM 意味着什么
 
-![Cross-attention 每 x 层插入；405B 额外约 120B 参数；需要 PP 与更复杂 cache](slides/13_llama31_crossattn.jpg)
+![Cross-attention 每 x 层插入；405B 额外约 120B 参数；需要 PP 与更复杂 cache](slides/13_llama31_crossattn.webp)
 
 幻灯要点（**以屏幕为准**）：
 
@@ -319,7 +319,7 @@ Roger：本质都是 embedding 拼接；关键是 **API 设计**时保证 prompt
 
 ## 11. vLLM v0.5.4 更新
 
-![What's New in vLLM v0.5.4：模型、硬件、生产、性能、量化五象限](slides/14_v054_whats_new.jpg)
+![What's New in vLLM v0.5.4：模型、硬件、生产、性能、量化五象限](slides/14_v054_whats_new.webp)
 
 Michael：版本约在 **周末 / 周一**发布（相对讲课日）。幻灯五块（PR 号以屏幕为准）：
 
@@ -364,7 +364,7 @@ Michael：版本约在 **周末 / 周一**发布（相对讲课日）。幻灯�
 
 ## 12. 正式 Q&A 全记录
 
-![Let's Get to Your Questions：新人项目建议；同容器多 vLLM 实例与显存](slides/15_qa.jpg)
+![Let's Get to Your Questions：新人项目建议；同容器多 vLLM 实例与显存](slides/15_qa.webp)
 
 以下综合 **预填问卷 + 现场 / 聊天**；专名以校正后理解为准。
 
@@ -436,7 +436,7 @@ Michael：
 
 ## 13. 如何参与社区
 
-![Get Involved：good first issue、反馈、Office Hours、Neural Magic 招聘](slides/16_get_involved.jpg)
+![Get Involved：good first issue、反馈、Office Hours、Neural Magic 招聘](slides/16_get_involved.webp)
 
 幻灯四块：
 

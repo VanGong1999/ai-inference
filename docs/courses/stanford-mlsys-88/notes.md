@@ -45,7 +45,7 @@
 
 ## 开场与课程目标 `[0:00:00]` – `[0:02:15]`
 
-![标题页：Notes on AI Hardware，Benjamin Spector](slides/00_intro_00-00-15_title.jpg)
+![标题页：Notes on AI Hardware，Benjamin Spector](slides/00_intro_00-00-15_title.webp)
 
 *课堂课件截图，时间戳 `[0:00:15]`。深色电路板背景上是本讲标题 **Notes on AI Hardware** 与讲者姓名 **Benjamin Spector**。右上角是讲者本人的摄像头画面（他当时在调整屏幕位置）。*
 
@@ -59,7 +59,7 @@
 
 接下来的结构，他用三句话概括：先讲 **Why（为什么）**，再讲 **What（今天的 AI 硬件是什么）**，最后讲 **How（它是怎么被设计和制造出来的）**。`[0:02:15]`
 
-![大纲页：Why / What / How](slides/00_intro_00-02-20_outline.jpg)
+![大纲页：Why / What / How](slides/00_intro_00-02-20_outline.webp)
 
 *课堂课件截图，时间戳 `[0:02:20]`。大纲页标题 **Outline**，三条是 **Why**、**What**、**How**。*
 
@@ -80,7 +80,7 @@
 
 理解硬件的第二个理由：它能帮你看清**我们能做什么、不能做什么，以及事情会往哪走**。`[0:03:36]`
 
-![Deep Learning is Gated by Hardware：训练算力随时间上升](slides/01_why_00-02-35_compute_chart.jpg)
+![Deep Learning is Gated by Hardware：训练算力随时间上升](slides/01_why_00-02-35_compute_chart.webp)
 
 *课堂课件截图，时间戳 `[0:02:35]`。标题为 **Deep Learning is Gated by Hardware**（深度学习受硬件制约）。纵轴是 **Petafllop/s-Days Training**（训练所用的「每秒千万亿次浮点运算 × 天数」），横轴是年份。从 2012 年的 **AlexNet**，到 **ResNet**，再到 2018 年后的 **BERT、GPT-2、Megatron-GPT2、Turing NLG、Megatron-BERT**，曲线迅速抬升。图中还嵌了 Bill Dally 的照片。来源：Bill Dally, “Hardware for Deep Learning”（HC2023），NVIDIA。右上角摄像头挡住了图的一小角。*
 
@@ -94,7 +94,7 @@
 
 节奏有多快？2012 年训练 **AlexNet** 的时候，单芯片大概只有几个 **TFLOPS**（teraflops，每秒万亿次浮点运算）；那时人们写高速 kernel 的水平也不够，连这些 TFLOPS 都不一定用满。而现在单芯片已经是**数千 TFLOPS**，几毫秒里就能做完海量计算。`[0:04:58]`
 
-![Why 页：算力重要，理解硬件有助于理解极限](slides/01_why_00-03-50_why_limits.jpg)
+![Why 页：算力重要，理解硬件有助于理解极限](slides/01_why_00-03-50_why_limits.webp)
 
 *课堂课件截图，时间戳 `[0:03:50]`。**Why** 页当时已列出两条：**(1) Compute seems pretty important**（算力看起来相当重要）；**(2) Understanding hardware helps understand limits**（理解硬件有助于理解极限）。稍后还会出现第三条。*
 
@@ -118,7 +118,7 @@
 
 精度变小以后，做一次乘法或加法所需的**晶体管数量会下降，而且下降得更剧烈**。于是同一块芯片上可以塞进多得多的乘加单元。这不只是面积问题，更是**功耗**问题。`[0:06:20]`
 
-![Single-Chip Inference Performance - 1000X in 10 years](slides/01_why_00-04-10_1000x_inference.jpg)
+![Single-Chip Inference Performance - 1000X in 10 years](slides/01_why_00-04-10_1000x_inference.webp)
 
 *课堂课件截图，时间戳 `[0:04:10]`。标题：**Single-Chip Inference Performance - 1000X in 10 years**（单芯片推理性能，十年 1000 倍）。纵轴是 **int8 TOPS**（每秒万亿次 8 位整数运算）。图上标出的数据点包括：**K20X 3.94**（2012-04-01，标注 **FP32 FMA**）、**M40 6.84**、**P100 21.20**（约 2016，标注 **FP16 HDP4**）、**V100 125.00**（2017-09-22，标注 **FP16 HMMA**）、**Q8000 261.00**、**A100 1248.00**（标注 **INT8 IMMA**），之后曲线在 **Sparsity**（稀疏性）标签下继续陡增。右上角摄像头挡住了 2022–2023 年附近的末端芯片照片和具体数字，讲者口述的「约 1000 倍」对应整条曲线的量级。来源同样是 Bill Dally, “Hardware for Deep Learning”（HC2023）。*
 
@@ -145,13 +145,13 @@
 
 ### 第三个 Why：理解硬件，才能更好地「YOLOing NVDA calls」 `[0:08:40]`
 
-![Why 页补上第三条：YOLOing NVDA calls](slides/01_why_00-08-42_why_nvda_calls.jpg)
+![Why 页补上第三条：YOLOing NVDA calls](slides/01_why_00-08-42_why_nvda_calls.webp)
 
 *课堂课件截图，时间戳 `[0:08:42]`。**Why** 的第三条是 **YOLOing NVDA calls**。结合他紧接着讲「期权交易依赖对硬件的理解」，这里的 **calls** 是看涨期权，不是视频通话。自动字幕曾写成 “YOLO on video calls”，与幻灯片不符，已按屏幕改正。*
 
 这是一句玩笑，但后面的经济讨论是认真的。屏幕上这条的意思是：理解硬件，才能更好地去「梭哈」做 **英伟达（NVIDIA，股票代码 NVDA）的看涨期权**。股价也确实反映了这一点。
 
-![英伟达股价：2024-01-23 收盘 598.73 美元](slides/01_why_00-08-55_nvda_stock.jpg)
+![英伟达股价：2024-01-23 收盘 598.73 美元](slides/01_why_00-08-55_nvda_stock.webp)
 
 *课堂课件截图，时间戳 `[0:08:55]`。这是他「昨晚」截的行情页：**Market Summary > NVIDIA Corp**，价格 **598.73 USD**，历史涨幅 **+597.91（72,915.85%）**。收盘时间标注为 **Closed: Jan 23, 7:59 PM EST**；盘后 **601.40 +2.67（0.45%）**。图是 **Max** 长期视图，大约从 2002 年到 2023 年后一段拉升。讲者说英伟达市值当时正紧追谷歌。这场直播是 2024 年 1 月 24 日，与「昨晚」的截图日期一致。*
 
@@ -164,7 +164,7 @@
 
 ### 先看一张「宣传照」，其实能读出很多东西 `[0:09:09]`
 
-![未标注的 H100 封装照片](slides/02_h100_package_00-09-15_h100_package.jpg)
+![未标注的 H100 封装照片](slides/02_h100_package_00-09-15_h100_package.webp)
 
 *课堂课件截图，时间戳 `[0:09:15]`。**What** 页放了一张 H100 封装的俯视图：中央是彩色的逻辑裸片，周围是一圈存储堆叠和电源元件。讲者说 NVIDIA 可能把颜色做了风格化处理，但从图上仍能看出很多真实结构。*
 
@@ -194,7 +194,7 @@
 - HBM 堆叠就封装在逻辑裸片旁边，贴得很紧，才能拿到那么高的带宽。
 - **剩下几乎都是供电**。
 
-![标注后的 H100：电源级、电感、电容、SM、HBM、内存控制器](slides/02_h100_package_00-13-00_h100_annotated.jpg)
+![标注后的 H100：电源级、电感、电容、SM、HBM、内存控制器](slides/02_h100_package_00-13-00_h100_annotated.webp)
 
 *课堂课件截图，时间戳 `[0:13:00]`。同一张封装图被加上了引导线。可见标签包括：**Power stages**（电源级）、**Inductors**（电感）、**Capacitors**（电容）、**SM**、**HBM**、**Memory Controller**（内存控制器，右上角字被摄像头挡住一部分）。*
 
@@ -207,7 +207,7 @@
 
 他问有没有问题，然后说：其实只是盯着 NVIDIA 给你的照片看，能看出的东西会多得令人吃惊。而且 NVIDIA 并没有隐瞒这些，他们还提供了更清楚的结构图。`[0:13:42]`
 
-![NVIDIA 官方 H100 结构图：SM、L2、HBM 控制器、NVLink](slides/02_h100_package_00-13-45_h100_block_diagram.jpg)
+![NVIDIA 官方 H100 结构图：SM、L2、HBM 控制器、NVLink](slides/02_h100_package_00-13-45_h100_block_diagram.webp)
 
 *课堂课件截图，时间戳 `[0:13:45]`。这是更「工程化」的芯片顶层结构图。顶部有 **PCI Express 5.0 Host Interface**（PCIe 5.0 主机接口）和橙色条 **GigaThread Engine with MIG Control**。主体是许多绿色的小块（SM），被组织进多个 **GPC**。中央是两段浅蓝色的 **L2 Cache**。左右两侧竖排标注 **HBM3 Memory Controller**（HBM3 内存控制器）。底部绿色条是 **NVLink** 与 **High-Speed Hub**。右上角摄像头挡住了右上角一小片 SM / 控制器。*
 
@@ -233,7 +233,7 @@
 
 接下来他放大到**单个 SM**，材料同样来自 NVIDIA 文档。
 
-![Things to notice 开场，右侧是完整的 SM 结构图](slides/03_sm_hierarchy_00-16-00_things_to_notice_start.jpg)
+![Things to notice 开场，右侧是完整的 SM 结构图](slides/03_sm_hierarchy_00-16-00_things_to_notice_start.webp)
 
 *课堂课件截图，时间戳 `[0:16:00]`。左侧标题是 **Things to notice**（需要注意的事），当时条目还没展开。右侧是一张 **SM** 结构图，包含四组第 4 代张量核心、寄存器堆、Warp Scheduler、L0 指令缓存、Tensor Memory Accelerator，以及底部的 **256 KB L1 Data Cache / Shared Memory**。摄像头挡住了上方一组调度器的部分文字。*
 
@@ -251,7 +251,7 @@
 
 ### 他希望你建立的三块直觉：极宽带宽、很深的内存层次、张量核心 `[0:17:45]`
 
-![Things to notice：先写出 Bandwidth](slides/03_sm_hierarchy_00-18-05_things_to_notice_mid.jpg)
+![Things to notice：先写出 Bandwidth](slides/03_sm_hierarchy_00-18-05_things_to_notice_mid.webp)
 
 *课堂课件截图，时间戳 `[0:18:05]`。左侧第一条已出现：**Bandwidth**（带宽）。右侧仍是同一张 SM 图。*
 
@@ -274,7 +274,7 @@ H100 里还有一些他不打算展开的电路，除非有人举手提问。例
 
 他把这看成同一趋势：NVIDIA 想把能挤的性能都挤出来，于是把过去那些对程序员更友好、包装好的原语拆开，把更接近「物理真实」的接口暴露给你，**用好它成了你的责任**。`[0:21:47]`
 
-![Things to notice 完整条目](slides/03_sm_hierarchy_00-21-10_things_to_notice_full.jpg)
+![Things to notice 完整条目](slides/03_sm_hierarchy_00-21-10_things_to_notice_full.webp)
 
 *课堂课件截图，时间戳 `[0:21:10]`。左侧完整条目是：**Bandwidth**；**Fairly deep memory hierarchy**（相当深的内存层次）；**Tensor cores!**。下面另有一组「Other things not going to talk about」（不打算细讲的）：**Tensor memory accelerator (TMA)**；**Thread block cluster**（线程块簇）。右侧仍是 SM 图。他口头补充了 distributed shared memory；幻灯片上把 TMA 和 thread block cluster 列为不展开的项。*
 
@@ -294,7 +294,7 @@ H100 里还有一些他不打算展开的电路，除非有人举手提问。例
 
 ### H100（SXM）上的关键规格 `[0:23:06]`
 
-![Building intuition：132 SMs 与 989 TFLOPS FP16](slides/04_roofline_00-23-15_h100_specs_start.jpg)
+![Building intuition：132 SMs 与 989 TFLOPS FP16](slides/04_roofline_00-23-15_h100_specs_start.webp)
 
 *课堂课件截图，时间戳 `[0:23:15]`。标题 **Building intuition**。**H100 (SXM) has:** 当时已列出 **132 SMs** 和 **989 TFLOPS FP16**。*
 
@@ -306,7 +306,7 @@ H100 里还有一些他不打算展开的电路，除非有人举手提问。例
 
 他插了一段 HBM 的「野史」：HBM 其实发端于 **AMD** 的工作，不是 NVIDIA 率先推动的。AMD 当时看游戏 GPU 的扩展，担心很快会撞上内存带宽墙，于是与 **SK Hynix**（SK 海力士）一起做 HBM。后来发现游戏 GPU 其实并没有以同样方式被带宽卡住，AMD 为了省钱放弃 HBM，回到普通的显存（他口头说的是 regular graphics DRAM）。但 HBM 留了下来，人们意识到在 AI 这类高性能计算里，这么高的带宽非常值钱。NVIDIA 随后把它「捡起来」，成为 HBM 的重要客户之一。`[0:24:26]`
 
-![补上片外带宽与 L2 带宽](slides/04_roofline_00-24-40_h100_specs_l2.jpg)
+![补上片外带宽与 L2 带宽](slides/04_roofline_00-24-40_h100_specs_l2.webp)
 
 *课堂课件截图，时间戳 `[0:24:40]`。在 132 SMs、989 TFLOPS FP16 之外，已加上 **3.35 TB/s bandwidth off-chip \*** 和 **12 TB/s from L2 (50MB)**。*
 
@@ -317,7 +317,7 @@ H100 里还有一些他不打算展开的电路，除非有人举手提问。例
 - 若从**寄存器**取数会更快，只是更难直接测。若想把算力吃满，你其实希望数据待在寄存器堆里，而不仅仅是共享内存。但即便只在 L1 / 共享内存，带宽也已经比 HBM 高一个数量级。
 - 这正是 FlashAttention 在做的事：在做「吃带宽」的计算时，尽量长时间待在 L1 和共享内存里，去用那 **33 TB/s**。`[0:25:47]`
 
-![补上 33 TB/s from L1，并画出 Roofline](slides/04_roofline_00-26-00_h100_specs_roofline.jpg)
+![补上 33 TB/s from L1，并画出 Roofline](slides/04_roofline_00-26-00_h100_specs_roofline.webp)
 
 *课堂课件截图，时间戳 `[0:26:00]`。完整列表是： **132 SMs**；**989 TFLOPS FP16**；**3.35 TB/s bandwidth off-chip \***；**12 TB/s from L2 (50MB)**；**33 TB/s from L1**。右侧是一张 **Roofline** 图，纵轴 **Compute (TFLOPS)**，横轴 **Arithmetic intensity**，都是对数坐标，从 10⁰ 到 10⁴。斜线在强度大约几百处碰到接近 10³ TFLOPS 的「屋顶」。图标题被摄像头挡住，只剩 “Roofline fo…”。*
 
@@ -343,7 +343,7 @@ H100 里还有一些他不打算展开的电路，除非有人举手提问。例
 
 ### 热身练习：多大的方阵乘，才能喂饱 H100？ `[0:28:00]`
 
-![Warmup：FP16 方阵乘](slides/04_roofline_00-28-10_warmup_start.jpg)
+![Warmup：FP16 方阵乘](slides/04_roofline_00-28-10_warmup_start.webp)
 
 *课堂课件截图，时间戳 `[0:28:10]`。标题 **Warmup**，题目是 **FP16 square matrix multiply**（FP16 方阵乘）。右侧仍是同一张 Roofline 图。答案稍后才会逐条出现。*
 
@@ -361,7 +361,7 @@ H100 里还有一些他不打算展开的电路，除非有人举手提问。例
 
 **也就是说：若矩阵乘小于约 1000×1000，你基本上吃不满 H100 的全部算力。** 这就是所需的「密度」。`[0:31:16]`
 
-![Warmup 结论：强度约 N/3，矩阵要大于 1000²](slides/04_roofline_00-31-09_warmup_conclusion.jpg)
+![Warmup 结论：强度约 N/3，矩阵要大于 1000²](slides/04_roofline_00-31-09_warmup_conclusion.webp)
 
 *课堂课件截图，时间戳 `[0:31:09]`。完整答案是：**Compute: ~2N³**；**Memory: 6N²**；**Intensity: ~N/3**；**Conclusion: run matrices > 1000²**。右侧 Roofline 图的「拐点」大约落在算术强度 10² 到 10³ 之间，与口头说的「大约 300」一致。*
 
@@ -380,7 +380,7 @@ H100 里还有一些他不打算展开的电路，除非有人举手提问。例
 
 在硬件世界里，这个模型相当不准确。**逻辑其实相对便宜，内存和数据搬运才是麻烦。** 为了说明为什么，他展示了一张 **Intel 4** 工艺芯片的截面图（他更想找 TSMC 的图，但 Intel 把这类图公开得更方便）。想象把晶圆切开，往里看各层。`[0:33:28]`
 
-![Data & Logic：CMOS 反相器、功耗公式、金属层截面](slides/05_cmos_power_00-32-40_data_and_logic.jpg)
+![Data & Logic：CMOS 反相器、功耗公式、金属层截面](slides/05_cmos_power_00-32-40_data_and_logic.webp)
 
 *课堂课件截图，时间戳 `[0:32:40]`。标题 **Data & Logic**。左侧是一个 **CMOS 反相器** 电路符号：上端 **Vdd**，输入 **A**，输出 **Q**，下端 **Vss**，一颗 P 管一颗 N 管。公式是 **P = αCV²f**。中间是芯片截面的扫描图：最底部是极细的晶体管和低层金属，向上金属层越来越厚。右侧放大图标注了金属层 **M0–M4**（用橙色括号括在一起）一直到 **M15**。摄像头挡住了右上角一点，以及画面上方可能出现的同一公式。*
 
@@ -434,7 +434,7 @@ CMOS 的做法不同：有两条通道，一条是 **P 型**，一条是 **N 型
 
 于是引出 **systolic array（脉动阵列）**：这是现代硬件做矩阵乘的方式。它非常巧妙，能把大量运算逻辑紧凑地排在一起，而不必让数据走很长的线。这正是它存在的理由。`[0:40:11]`
 
-![3×3 脉动阵列：PE、错开输入的 A 与 B](slides/06_systolic_energy_00-40-00_systolic_array.jpg)
+![3×3 脉动阵列：PE、错开输入的 A 与 B](slides/06_systolic_energy_00-40-00_systolic_array.webp)
 
 *课堂课件截图，时间戳 `[0:40:00]`。标题 **Systolic Arrays**。图是一个 3×3 的 **PE**（processing element，处理单元）网格。A 的元素从左侧按行输入，并带有前导/间隔的 0（例如第一行是 0, 0, A13, A12, A11）；B 的元素从上方按列输入，同样带 0（例如 B11, B21, B31 以及顶部的 0）。每个 PE 的结果再向右、向下传。来源：Swamy et al., 2021。摄像头挡住了图的右上角一小部分。*
 
@@ -454,7 +454,7 @@ CMOS 的做法不同：有两条通道，一条是 **P 型**，一条是 **N 型
 
 ### 数值精度与能量：搬一次内存，比做一次运算贵得多 `[0:42:52]`
 
-![Cost of Operations：不同运算的能量与面积](slides/06_systolic_energy_00-43-00_numerical_precision.jpg)
+![Cost of Operations：不同运算的能量与面积](slides/06_systolic_energy_00-43-00_numerical_precision.webp)
 
 *课堂课件截图，时间戳 `[0:43:00]`。标题 **Numerical precision**，图标题 **Cost of Operations**。左栏是 **Relative Energy Cost**（相对能量成本，单位 pJ），右栏是 **Relative Area Cost**（相对面积成本，单位 μm²）。数据来自 Mark Horowitz, “Computing’s Energy Problem (and what we can do about it)”, ISSCC 2014；面积来自在 TSMC 45nm 工艺上用 Design Compiler 综合、浮点单元使用 DesignWare Library 的结果。讲者提醒：这是 2014 年、45 纳米节点的图，今天的绝对数字会好得多，但他找不到更新、同样清楚的公开结果，只能用这一张。*
 
@@ -488,7 +488,7 @@ CMOS 的做法不同：有两条通道，一条是 **P 型**，一条是 **N 型
 
 网络本身是一个非常重要、也非常复杂的题目，他只能很快带过，没法完全公正地展开。`[0:45:08]`
 
-![8×8 Beneš 网络示意图](slides/07_networking_00-45-20_benes_network.jpg)
+![8×8 Beneš 网络示意图](slides/07_networking_00-45-20_benes_network.webp)
 
 *课堂课件截图，时间戳 `[0:45:20]`。标题 **Networking**，副标题 **8×8 Benes network**（8×8 Beneš 网络；幻灯片上写成 Benes，没有变音符号）。图是多层开关组成的网络，左右为输入/输出，中间由交叉连接构成，可实现输入到输出的各种排列。自动字幕曾写成 “Bedus network”，已按幻灯片改正为 Beneš。*
 
@@ -514,7 +514,7 @@ CMOS 的做法不同：有两条通道，一条是 **P 型**，一条是 **N 型
 
 从这里开始进入 **How**：芯片如何被设计和制造。这只是对一个大约 **4000 亿美元** 产业的极快概览，但他认为值得至少简短讨论，因为既有趣也重要。先从设计侧开始。`[0:50:08]`
 
-![Design 页开始：High level synthesis 被放在括号里](slides/08_chip_design_00-51-20_design_start.jpg)
+![Design 页开始：High level synthesis 被放在括号里](slides/08_chip_design_00-51-20_design_start.webp)
 
 *课堂课件截图，时间戳 `[0:51:20]`。标题 **Design**。第一条是 **(High level synthesis)**，放在括号里，表示这一步是可选的。*
 
@@ -522,7 +522,7 @@ CMOS 的做法不同：有两条通道，一条是 **P 型**，一条是 **N 型
 
 **逻辑设计 / RTL：** 用类似 **Verilog** 的语言去写，例如「这根线接到这里」「这是一个 32 位寄存器」等等。RTL 是 Register Transfer Level（寄存器传输级）的缩写，是对电路行为的一种标准描述层次。
 
-![加上 RTL 与功能验证](slides/08_chip_design_00-52-30_design_mid.jpg)
+![加上 RTL 与功能验证](slides/08_chip_design_00-52-30_design_mid.webp)
 
 *课堂课件截图，时间戳 `[0:52:30]`。已列出：**(High level synthesis)**；**Logic design (RTL)**；**Functional verification**（功能验证）。*
 
@@ -534,7 +534,7 @@ CMOS 的做法不同：有两条通道，一条是 **P 型**，一条是 **N 型
 
 **物理设计（physical design）：** 有了网表之后，真正把它铺到芯片上：这些模块放这里，这些线走那里，还要保证布线互不干扰。晶圆厂会给许多 **design rules**（设计规则），例如「线与线不能近过某个距离」，或「T 字形交叉处要留更大间距」。物理设计必须满足这些几何规则，工艺才能顺利，结果才不会变差。`[0:54:10]`
 
-![Design 完整流程与对应 EDA 工具](slides/08_chip_design_00-54-30_design_full.jpg)
+![Design 完整流程与对应 EDA 工具](slides/08_chip_design_00-54-30_design_full.webp)
 
 *课堂课件截图，时间戳 `[0:54:30]`。完整列表是：**（High level synthesis）**；**Logic design (RTL)**；**Functional verification**；**Synthesis & optimization (Synopsys DC, Cadence RTL Compiler)**；**Physical design (Cadence Innovus, Synopsys IC)**；**Verification and analysis (Siemens Calibre)**。*
 
@@ -550,7 +550,7 @@ CMOS 的做法不同：有两条通道，一条是 **P 型**，一条是 **N 型
 
 ### FinFET 和环栅：为了让门极「抓得住」越来越细的沟道 `[0:56:28]`
 
-![Manufacturing：FinFET 立体图与多层金属截面](slides/09_manufacturing_00-56-20_finfet.jpg)
+![Manufacturing：FinFET 立体图与多层金属截面](slides/09_manufacturing_00-56-20_finfet.webp)
 
 *课堂课件截图，时间戳 `[0:56:20]`。标题 **Manufacturing**。左下是一颗 **FinFET** 的示意图：绿色的 **Drain / Source**，红色的 **Gate** 骑在一块名为 **Fin** 的鳍上，并标了 **Vin / Vout / Vdd / Vss**。中间和右侧再次使用前面那张金属层截面，层号从 **M0–M4** 到 **M15**。*
 
@@ -562,7 +562,7 @@ CMOS 的做法不同：有两条通道，一条是 **P 型**，一条是 **N 型
 
 ### 晶圆：300 毫米的「餐盘」上能切出多少颗 H100 `[0:58:17]`
 
-![Processes：圆形晶圆上密密麻麻的芯片](slides/09_manufacturing_00-58-40_wafer.jpg)
+![Processes：圆形晶圆上密密麻麻的芯片](slides/09_manufacturing_00-58-40_wafer.webp)
 
 *课堂课件截图，时间戳 `[0:58:40]`。标题 **Processes**。右侧是一个绿色圆圈，里面用浅蓝色小方格表示一颗颗芯片被铺在晶圆上。摄像头挡住了圆的上部。此时左侧工艺清单尚未出现。*
 
@@ -574,7 +574,7 @@ TSMC 按晶圆收费，而且**不为良率兜底**：有些芯片不能用，�
 
 ### 制造过程还有哪些步骤 `[0:59:38]`
 
-![工艺清单：从光刻到测试](slides/09_manufacturing_01-00-00_processes.jpg)
+![工艺清单：从光刻到测试](slides/09_manufacturing_01-00-00_processes.webp)
 
 *课堂课件截图，时间戳 `[1:00:00]`。**Processes** 的完整列表是：**Photolithography**（光刻）；**Ion implantation, diffusion**（离子注入、扩散）；**Etching**（刻蚀）；**Deposition, metallization**（沉积、金属化）；**Chemical mechanical planarization (CMP)**（化学机械平坦化）；**Dicing**（切割）；**Packaging**（封装）；**Testing**（测试）。右侧仍是那张晶圆示意图。*
 
@@ -599,35 +599,35 @@ TSMC 按晶圆收费，而且**不为良率兜底**：有些芯片不能用，�
 
 他用一组逐步出现的示意图讲解。起点是已有一些结构的晶圆。
 
-![光刻起点：尚未涂胶的结构](slides/10_euv_litho_01-03-40_litho_start.jpg)
+![光刻起点：尚未涂胶的结构](slides/10_euv_litho_01-03-40_litho_start.webp)
 
 *课堂课件截图，时间戳 `[1:03:40]`。标题 **Photolithography**。此时只有左侧一个白色方块，标注 **start**，表示尚未涂胶的起始结构。*
 
-![光刻：start 与 coat](slides/10_euv_litho_01-04-00_litho_coat.jpg)
+![光刻：start 与 coat](slides/10_euv_litho_01-04-00_litho_coat.webp)
 
 *课堂课件截图，时间戳 `[1:04:00]`。标题 **Photolithography**。左侧白色方块标注 **start**（起始晶圆/已有结构）；中间在白块上覆盖了一层粉色，标注 **coat**（涂覆光刻胶）。*
 
 **Coat（涂胶）**：先沉积一层 **photoresist（光刻胶）**，一种会被某种光激活的化学物质。到了极短波长时，光刻胶非常复杂，而且完全是商业秘密，没人确切知道现代紫外 / EUV 工艺用的是什么配方。常见做法是 **spin coat（旋涂）**：把晶圆转得很快，在中心滴上光刻胶，惯性把它摊成一层非常均匀的薄膜。`[1:04:08]`
 
-![曝光：掩模挡住一部分光](slides/10_euv_litho_01-04-30_litho_expose.jpg)
+![曝光：掩模挡住一部分光](slides/10_euv_litho_01-04-30_litho_expose.webp)
 
 *课堂课件截图，时间戳 `[1:04:30]`。在 start、coat 之后出现 **expose**。粉色胶层上方有黑块表示掩模（mask），蓝色箭头表示光从上方打下来：有掩模挡住的地方光照不到，没有挡住的地方会照到光刻胶。*
 
 **Expose（曝光）**：放上掩模，照射某种光。光在某些地方打到光刻胶、某些地方打不到，从而引发化学反应，把想要的信息「印」在胶上。`[1:04:34]`
 
-![显影后，部分光刻胶被洗掉](slides/10_euv_litho_01-04-48_litho_develop.jpg)
+![显影后，部分光刻胶被洗掉](slides/10_euv_litho_01-04-48_litho_develop.webp)
 
 *课堂课件截图，时间戳 `[1:04:48]`。**develop** 一步：粉色光刻胶不再是完整一层，中间被去掉，只留下与掩模对应的胶图案，下方白色材料仍是完整的。*
 
 **Develop（显影）**：再用化学浴把被曝光（或未被曝光，取决于正胶/负胶；他按「洗掉被曝光部分」来讲）的光刻胶洗掉，留下其余部分。`[1:04:34]`
 
-![刻蚀：按胶的窗口把下层挖掉](slides/10_euv_litho_01-05-00_litho_etch.jpg)
+![刻蚀：按胶的窗口把下层挖掉](slides/10_euv_litho_01-05-00_litho_etch.webp)
 
 *课堂课件截图，时间戳 `[1:05:00]`。**etch**：在没有光刻胶保护的窗口处，下层白色材料被挖出凹槽；有胶保护的地方保留。若用湿法刻蚀，风险是侧向的 undercut。*
 
 **Etch（刻蚀）**：例如用等离子体定向刻蚀。若用湿法，undercut 会沿着侧面发生，这就是风险所在。`[1:05:02]`
 
-![去胶后，留下刻蚀出的图形](slides/10_euv_litho_01-05-15_litho_strip.jpg)
+![去胶后，留下刻蚀出的图形](slides/10_euv_litho_01-05-15_litho_strip.webp)
 
 *课堂课件截图，时间戳 `[1:05:15]`。**strip**：剩余光刻胶被去掉，只留下已经被刻出凹槽的结构。至此，想要刻的区域已经被成功地刻出来。*
 
@@ -639,7 +639,7 @@ TSMC 按晶圆收费，而且**不为良率兜底**：有些芯片不能用，�
 
 他展示的是一台被他称为 **TWINSCAN NXT 2000** 的机器，并说这是一台 **EUV**（Extreme Ultraviolet，极紫外）光刻机。需要注意：公开资料里 ASML 的 EUV 机台通常属于 **NXE** 系列，**NXT** 系列更多是深紫外（DUV）浸没式光刻机。这里按他口中的说法记录，机台型号是否口误或字幕误识别，无法从画面上核对（屏幕上这张图只写了 **ASML**，没有印出具体型号）。`[1:06:22]`
 
-![ASML 光刻机剖视图](slides/10_euv_litho_01-06-00_asml_euv.jpg)
+![ASML 光刻机剖视图](slides/10_euv_litho_01-06-00_asml_euv.webp)
 
 *课堂课件截图，时间戳 `[1:06:00]`。标题 **ASML**。图是一台巨大光刻机的剖视：内部有复杂的腔体、机械臂和光学组件，中部有一处发出紫色的光路示意。*
 
@@ -663,7 +663,7 @@ TSMC 按晶圆收费，而且**不为良率兜底**：有些芯片不能用，�
 
 要把想要的图形真正印出来，只把掩模做成「和目标一模一样的形状」往往不够。
 
-![CD = k₁λ / NA，以及光源-掩模优化前后的对比](slides/11_ilt_economics_01-10-10_ilt_cd_formula.jpg)
+![CD = k₁λ / NA，以及光源-掩模优化前后的对比](slides/11_ilt_economics_01-10-10_ilt_cd_formula.webp)
 
 *课堂课件截图，时间戳 `[1:10:10]`。上方公式是 **CD = k₁λ / NA**。图分两行三列（外加最右一列粉白的结果示意），列名是 **Illumination field**（照明光场）、**Mask**（掩模）、**Image**（成像）。第一行：环形光场 + 比较「规矩」的掩模，得到的成像边缘有明显畸变。第二行标注 **(Source-mask optimization)**：光场和掩模都被改得非常「乱」，尤其掩模像一张复杂的干涉图，最终成像反而更接近目标图形。来源：Huygens Optics, “Imaging at ASML”。*
 
@@ -688,7 +688,7 @@ TSMC 按晶圆收费，而且**不为良率兜底**：有些芯片不能用，�
 
 ### H100 的物料清单：大部分钱并没有进晶圆或内存厂 `[1:12:16]`
 
-![Economics：逻辑裸片约 230 美元](slides/11_ilt_economics_01-12-45_economics_start.jpg)
+![Economics：逻辑裸片约 230 美元](slides/11_ilt_economics_01-12-45_economics_start.webp)
 
 *课堂课件截图，时间戳 `[1:12:45]`。标题 **Economics**，小标题 **BOM**（Bill of Materials，物料清单）。当时先出现第一条：**Logic die (TSMC 4N, 814mm²): ~$230 \***。*
 
@@ -696,7 +696,7 @@ TSMC 按晶圆收费，而且**不为良率兜底**：有些芯片不能用，�
 
 - **逻辑裸片**大概是 **200 到 300 美元**。按他们拿到的良率，他最好的猜测是 **230 美元**，也可能略高，但量级就是 200–300 美元。幻灯片脚注 \* 写的是 **90% yield**（90% 良率）。`[1:12:44]`
 
-![BOM 补全到 CoWoS 与 Other](slides/11_ilt_economics_01-14-10_economics_cowos.jpg)
+![BOM 补全到 CoWoS 与 Other](slides/11_ilt_economics_01-14-10_economics_cowos.webp)
 
 *课堂课件截图，时间戳 `[1:14:10]`。BOM 已列出四条：**Logic die (TSMC 4N, 814mm²): ~$230 \***；**HBM3, 80GB: ~$1,200 \*\***；**CoWoS: $260–?**；**Other: ~$1,500 \*\*\***。*
 
@@ -704,7 +704,7 @@ TSMC 按晶圆收费，而且**不为良率兜底**：有些芯片不能用，�
 - **CoWoS** 是他最难拿到可靠数字的一项。这就是前面说的「芯片在晶圆上再在基板上」的封装，用来把 HBM 和其他部分集成在一起，未来也许还有两颗 chiplet——看 NVIDIA 怎么做。他当时能找到的最好数字是 **260 美元**，虽然 **Chris** 告诉他实际更高。当时供应链偏紧，**CoWoS 才是 H100 产量的限制因素**，也是短缺的主要原因：CoWoS 产能还没有扩够。逻辑裸片和 HBM 当时反而不是生产瓶颈。`[1:14:05]`
 - 再加上电源、PCB、运输等 **Other**，他估大约 **1,500 美元**，并且加了很多星号表示不确定性。
 
-![完整经济账：ASP 2–4 万美元，电费约 500 美元/年](slides/11_ilt_economics_01-16-00_economics_full.jpg)
+![完整经济账：ASP 2–4 万美元，电费约 500 美元/年](slides/11_ilt_economics_01-16-00_economics_full.webp)
 
 *课堂课件截图，时间戳 `[1:16:00]`。在四条 BOM 之下还有：**ASP: $20–40k**（平均售价 2 万到 4 万美元）；**Electricity: $500/yr**（电费约每年 500 美元）。脚注全部可见：\* **90% yield**；\*\* **HBM3 at $15/GB**；\*\*\* **Raymond James claims $3,320 for the whole H100**（Raymond James 声称整颗 H100 的成本是 3,320 美元）。把 230+1,200+260+1,500 加起来约为 3,190 美元，与这个外部估计接近。*
 

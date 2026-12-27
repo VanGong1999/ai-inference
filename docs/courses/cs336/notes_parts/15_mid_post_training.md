@@ -41,21 +41,21 @@
 
 标准路线是：**先模仿（SFT），再强化学习（RLHF）**。本讲 Part 1 讲监督微调，Part 2 讲 RL 这一半（Ouyang 2022 的 InstructGPT 图是总地图）。
 
-![标题：预训练之后（中期 / 后训练）](../slides/15/15-00-00-12.jpg)
+![标题：预训练之后（中期 / 后训练）](../slides/15/15-00-00-12.webp)
 
 **图：`15-00-00-12.jpg`（00:00:12）。** 标题写成 *“AFTER PRETRAINING” (MID/POSTTRAINING)*，课程是 CS336。
 
-![今天的目标：更紧地控制语言模型的输出](../slides/15/15-00-02-30.jpg)
+![今天的目标：更紧地控制语言模型的输出](../slides/15/15-00-02-30.webp)
 
 **图：`15-00-02-30.jpg`（00:02:30）。** 目标句和下面三个问题以屏幕为准。预训练数据「不完全是我们想要的，但能规模化」也写在这页。
 
-![后训练的公开信息很稀疏](../slides/15/15-00-03-28.jpg)
+![后训练的公开信息很稀疏](../slides/15/15-00-03-28.webp)
 
 **图：`15-00-03-28.jpg`（00:03:28）。** 早期（Stiennon 2020、Bai 2022）和现代开源 / 闭源的对比以屏幕为准。这帧上沿有一点上一页的残影，正文以这一页的条目为准。
 
 标准路线画在 InstructGPT 的三步图上：Step 1 收集示范数据并训一个监督策略（SFT）；Step 2 收集比较数据并训奖励模型；Step 3 用奖励模型、通过强化学习（PPO）优化策略。本讲 Part 1 先讲红框里的监督微调。
 
-![本讲在 InstructGPT 流程里的位置：先做 SFT](../slides/15/15-00-06-35.jpg)
+![本讲在 InstructGPT 流程里的位置：先做 SFT](../slides/15/15-00-06-35.webp)
 
 **图：`15-00-06-35.jpg`（00:06:35）。** 标题 *Where today's lecture fits in*，副标题是 imitation (SFT) followed by reinforcement ('RL' HF)。红框是 Step 1。引用 Ouyang 2022。
 
@@ -72,31 +72,31 @@ SFT 的配料是训练数据和训练方法。数据这一侧，课上已经在�
 
 跨数据集能直接看见的差异包括：**长度和条目化（风格）**、**参考文献和复杂知识**；不那么显眼但同样重要的是 **规模** 和 **安全**。接下来就要问：这些因素会怎样改模型。
 
-![指令微调数据要问的两件事](../slides/15/15-00-06-58.jpg)
+![指令微调数据要问的两件事](../slides/15/15-00-06-58.webp)
 
 **图：`15-00-06-58.jpg`（00:06:58）。** 两个问题以屏幕为准。
 
-![开源世界里 SFT 数据的演进](../slides/15/15-00-14-08.jpg)
+![开源世界里 SFT 数据的演进](../slides/15/15-00-14-08.webp)
 
 **图：`15-00-14-08.jpg`（00:14:08）。** 从 FLAN、Self-instruct、Alpaca、ShareGPT/Vicuna，到 Open Assistant、WizardLM、Tulu3、Nemotron（Tool use 等）的顺序以屏幕为准。
 
-![FLAN 的随机例子：看起来仍像 NLP 基准](../slides/15/15-00-11-38.jpg)
+![FLAN 的随机例子：看起来仍像 NLP 基准](../slides/15/15-00-11-38.webp)
 
 **图：`15-00-11-38.jpg`（00:11:38）。** 课上用这一页展示 FLAN 的风格。正文不必抄完整封邮件和选项；记住「有效，但不像对话」即可。
 
-![Alpaca 的随机例子：更像用户对助手的请求](../slides/15/15-00-14-15.jpg)
+![Alpaca 的随机例子：更像用户对助手的请求](../slides/15/15-00-14-15.webp)
 
 **图：`15-00-14-15.jpg`（00:14:15）。** 风格对照以屏幕为准。
 
-![Open Assistant 的随机例子：更长、更细的事实展开](../slides/15/15-00-15-22.jpg)
+![Open Assistant 的随机例子：更长、更细的事实展开](../slides/15/15-00-15-22.webp)
 
 **图：`15-00-15-22.jpg`（00:15:22）。** 这类回复会把事实铺得很开，后面讲「复杂知识」时会再回到这一点。
 
-![Nemotron SFT / OpenCode：开始出现工具使用](../slides/15/15-00-16-55.jpg)
+![Nemotron SFT / OpenCode：开始出现工具使用](../slides/15/15-00-16-55.webp)
 
 **图：`15-00-16-55.jpg`（00:16:55）。** 样本里能看到工具调用和结构化待办。以屏幕为准，不必把 JSON 逐字抄进正文。
 
-![这些数据集到底在哪些维度上不同](../slides/15/15-00-17-50.jpg)
+![这些数据集到底在哪些维度上不同](../slides/15/15-00-17-50.webp)
 
 **图：`15-00-17-50.jpg`（00:17:50）。** *Chattiness*、*Detail*、*Tool use* 三条以屏幕为准。FLAN「通常是有效数据，但人们不想跟一个 NLP 基准聊天」。
 
@@ -106,7 +106,7 @@ SFT 的配料是训练数据和训练方法。数据这一侧，课上已经在�
 
 这些风格因素对**其它基准**的影响通常没那么大。课上把这一点单独写成一页，避免你以为「长度效应」会同样主导所有评测。
 
-![用偏好评价时，风格（尤其是长度）非常要紧](../slides/15/15-00-20-10.jpg)
+![用偏好评价时，风格（尤其是长度）非常要紧](../slides/15/15-00-20-10.webp)
 
 **图：`15-00-20-10.jpg`（00:20:10）。** 标题和副标题以屏幕为准。上图是 Preference for lists (%)，下图是 Preference for longer outputs (%)；图例区分 Human / Trainer / Evaluator / GPT-4 等标注者，以及 Human / Simulated / GPT4 / ChatGPT / Davinci003 等模型。引用是 Dubois+ 2023。不必把每一个点的坐标读进正文，抓住「人和 GPT 评价都偏向更长、更列表化的输出」。
 
@@ -121,7 +121,7 @@ SFT 的配料是训练数据和训练方法。数据这一侧，课上已经在�
 2. 原则上，带正确性反馈的「RL 风格」训练可能有帮助；
 3. 语言模型里的知识存储和提取是乱的、也是细致的。
 
-![「在它不知道的事实上微调会幻觉」这条民间说法](../slides/15/15-00-23-22.jpg)
+![「在它不知道的事实上微调会幻觉」这条民间说法](../slides/15/15-00-23-22.webp)
 
 **图：`15-00-23-22.jpg`（00:23:22）。** 标题 *Knowledge extraction and alignment* 与 *Folklore: Fine-tuning a model on ‘facts it doesn’t know’ makes it hallucinate* 以屏幕为准。右侧是 Schulman 2023、Gekhman 2023 的曲线，形状和标注以原图为准。
 
@@ -137,11 +137,11 @@ SFT 的配料是训练数据和训练方法。数据这一侧，课上已经在�
 2. 加入（即使事实正确的！）数据，有时反而会伤害模型；
 3. 少量对的行为（安全、指令跟随、风格）就能带来很大差别，但长尾仍然受益于更多数据。
 
-![SFT 数据的三条收束](../slides/15/15-00-33-42.jpg)
+![SFT 数据的三条收束](../slides/15/15-00-33-42.webp)
 
 **图：`15-00-33-42.jpg`（00:33:42）。** 三条原文以屏幕为准。第 1 条写成 *works works best*，按 works best 理解。
 
-![安全微调：大约 500 条就能看到明显改善](../slides/15/15-00-33-18.jpg)
+![安全微调：大约 500 条就能看到明显改善](../slides/15/15-00-33-18.webp)
 
 **图：`15-00-33-18.jpg`（00:33:18）。** 标题 *Safety-tuning with just a little data*，副标题 *Significant improvements to safety with ~500 samples.* 底下一句是 *Adding 500 Alpaca-style examples makes models follow safety guidelines*。四组柱是 I-MaliciousInstructions、I-CoNa（Hate speech）、I-Controversial、Q-Harm（Anthropic HH）；图例 *Added Safety Data* 为 0 / 100 / 300 / 500 / 1000 / 1500 / 2000。纵轴是 Mean Score，大约从 0 到 3。在 I-MaliciousInstructions 上，加到 500 条之后柱高已经接近底部；Q-Harm 上 500 条之后继续加到 1000–2000 的收益更平。具体高度以原图为准。
 
@@ -163,11 +163,11 @@ SFT 的配料是训练数据和训练方法。数据这一侧，课上已经在�
 
 口播补了三点，非常影响你怎么读「基座模型」这四个字。第一，这两张饼图的例子课上认为来自 **miniCPM**，用来把配比变化看得更清楚。第二，衰减阶段仍然是**纯预训练目标**：有人问 queries 会不会被 mask 掉，讲者明确说 **No, this is pure pre-training**，提示本身也要预测；差别没有听上去那么大，因为有些 SFT 配方本来也会预测 prompt。第三，他的「pet peeve」是：今天有人把一个模型叫做 base model，在传统意义上已经有点不像实话——这些所谓基座，尾部常常已经混进了 **UltraChat** 这类专门为聊天设计的合成数据。预训练和指令微调、高质量数据之间的边界已经被故意模糊了。
 
-![把指令数据混回预训练，以避免灾难性遗忘](../slides/15/15-00-36-55.jpg)
+![把指令数据混回预训练，以避免灾难性遗忘](../slides/15/15-00-36-55.webp)
 
 **图：`15-00-36-55.jpg`（00:36:55）。** 三步配方和最后一句 *Lets you scale up instruction tuning w/o catastrophic forgetting* 以屏幕为准。
 
-![中期训练 / 两阶段训练的数据配比](../slides/15/15-00-37-58.jpg)
+![中期训练 / 两阶段训练的数据配比](../slides/15/15-00-37-58.webp)
 
 **图：`15-00-37-58.jpg`（00:37:58）。** 左图是 Data Mixture of Stable Stage，右图是 Data Mixture of Decay Stage（Dolma）。各切片百分比以屏幕为准。底部写：被今天大多数模型广泛使用，并在 miniCPM、jetMoE 等中文圈衍生模型里被公开。
 
@@ -179,11 +179,11 @@ SFT 的配料是训练数据和训练方法。数据这一侧，课上已经在�
 
 本讲把 RLHF 拆成三块：数据怎么收集、算法怎么做（PPO、DPO）、以及有哪些副作用。
 
-![模仿（SFT）与优化（RLHF）的对比](../slides/15/15-00-42-25.jpg)
+![模仿（SFT）与优化（RLHF）的对比](../slides/15/15-00-42-25.webp)
 
 **图：`15-00-42-25.jpg`（00:42:25）。** 两组公式和条目以屏幕为准。优化一侧把语言模型明确写成策略，而不是某个分布的模型。
 
-![G-V gap：人写下的摘要，并不总是他们更偏好的摘要](../slides/15/15-00-44-12.jpg)
+![G-V gap：人写下的摘要，并不总是他们更偏好的摘要](../slides/15/15-00-44-12.webp)
 
 **图：`15-00-44-12.jpg`（00:44:12）。** 标题 *Why optimize? G-V gap*，副标题是 *People don’t always write the thing that they prefer in LM outputs..* 右图来自 Zhang et al. 2023 的新闻摘要评测：*Overall Preference Aggreeement α: 0.07*（屏幕把 Agreement 写成 Aggreeement）。合计一行是自由撰稿人的摘要更好 **50.4%**、Instruct Davinci 的摘要更好 **49.6%**；六位标注者的左右偏好并不一致（例如 Annotator 1 是 43.0% / 57.0%，Annotator 6 是 56.9% / 43.1%）。几乎对半、而且 α 只有 0.07，说明「人写出来的」和「人更喜欢的」不是一回事。左栏是屏幕上同时出现的 DeepSeekMath-V2 卡片，按画面如实记录。
 
@@ -193,23 +193,23 @@ RLHF 数据的标准形态是**成对反馈**。早期写得最细的是 Instruc
 
 长度效应在 RLHF 之后会变得更显著（Chen et al. 2024；Singhal et al. 2024）。偏好训练会把「写长」进一步放大。
 
-![现代标注力量的分布（Outlier / ScaleAI 这一类平台）](../slides/15/15-00-49-38.jpg)
+![现代标注力量的分布（Outlier / ScaleAI 这一类平台）](../slides/15/15-00-49-38.webp)
 
 **图：`15-00-49-38.jpg`（00:49:38）。** 标题 *Modern worker distribution* 与「many platforms, covers only one (Outlier, ScaleAI)」以屏幕为准。柱状图和饼图的具体份额以原图为准。
 
-![标注报酬差异很大，专家标注在增长](../slides/15/15-00-50-12.jpg)
+![标注报酬差异很大，专家标注在增长](../slides/15/15-00-50-12.webp)
 
 **图：`15-00-50-12.jpg`（00:50:12）。** 标题 *Large variation in compensation* 与 *Lots of growth in “expert annotation”* 以屏幕为准。引用是一篇 2025 年 12 月的 Business Insider 报道。柱高以原图为准。
 
-![标注者会显著改变模型风格，即使标注者很多](../slides/15/15-00-54-02.jpg)
+![标注者会显著改变模型风格，即使标注者很多](../slides/15/15-00-54-02.webp)
 
 **图：`15-00-54-02.jpg`（00:54:02）。** Hosking, Blunsom, Bartolo 2024。标题写 *annotators matter (a lot)*，并强调「对许多标注者成立，但不是对所有标注者」。热力图以原图为准。
 
-![GPT-4 作为成对反馈系统：系统级秩相关接近完美](../slides/15/15-01-00-25.jpg)
+![GPT-4 作为成对反馈系统：系统级秩相关接近完美](../slides/15/15-01-00-25.webp)
 
 **图：`15-01-00-25.jpg`（01:00:25）。** *GPT4 is a surprisingly good pairwise feedback system*；左图是系统级秩相关，右图是与人类一致性的对照。以屏幕为准。
 
-![长度效应是 RLHF 一个非常显著的结果](../slides/15/15-01-05-22.jpg)
+![长度效应是 RLHF 一个非常显著的结果](../slides/15/15-01-05-22.webp)
 
 **图：`15-01-05-22.jpg`（01:05:22）。** Chen et al. 2024 与 Singhal et al. 2024 的曲线以原图为准。标题明确说 length effects are a very significant outcome of RLHF。
 
@@ -249,7 +249,7 @@ r(x,y)=\beta\log\frac{\pi_r(y\mid x)}{\pi_{\mathrm{ref}}(y\mid x)}+\beta\log Z(x
 
 屏幕注明：这就是 kimi-think 论文里也用到的那个等价关系。
 
-![从 RLHF 目标推出隐含奖励](../slides/15/15-01-12-10.jpg)
+![从 RLHF 目标推出隐含奖励](../slides/15/15-01-12-10.webp)
 
 **图：`15-01-12-10.jpg`（01:12:10）。** 标题 *DPO – derivation from the RLHF formula*。优化目标、非参数假设下的最大化子，以及解出的 implied reward，都以屏幕为准。括号里写 *This is the equivalence also used in the kimi-think paper*。
 
@@ -273,7 +273,7 @@ r(x,y)=\beta\log\frac{\pi_r(y\mid x)}{\pi_{\mathrm{ref}}(y\mid x)}+\beta\log Z(x
 
 概念上，这是在非参数假设和换参数化之下，对成对奖励做 MLE。
 
-![把隐含奖励代入 Stiennon 目标，得到 DPO 损失](../slides/15/15-01-12-48.jpg)
+![把隐含奖励代入 Stiennon 目标，得到 DPO 损失](../slides/15/15-01-12-48.webp)
 
 **图：`15-01-12-48.jpg`（01:12:48）。** 标题 *DPO derivation 2*。Stiennon 损失、隐含奖励和 \(\mathcal{L}_{\mathrm{DPO}}\) 以屏幕为准。底部三步和 *MLE on the pairwise rewards* 也写在这一页。
 
@@ -299,27 +299,27 @@ r(x,y)=\beta\log\frac{\pi_r(y\mid x)}{\pi_{\mathrm{ref}}(y\mid x)}+\beta\log Z(x
 
 但 PPO 有时仍然更好。课上的判断已经不再是「DPO 和 PPO 谁永远赢」：除非你在训最前沿的模型，DPO 对很多开源工作已经够用（「good enough for LLaMA, good enough for me」）；同时 Ai2 也发过「从 DPO 换成 PPO 更好」的结果，而 Tulu 2 的另一篇又未必如此。**RL 相关的实证工作非常娇气，很多结论高度依赖于具体实验设置，不能随手一般化**；这些变体本身「也许没那么要紧」。
 
-![怎样用成对反馈：PPO 与 DPO](../slides/15/15-01-05-35.jpg)
+![怎样用成对反馈：PPO 与 DPO](../slides/15/15-01-05-35.webp)
 
 **图：`15-01-05-35.jpg`（01:05:35）。** PPO 是 *original and very finicky*，DPO 是 *new, very accessible*。以屏幕为准。
 
-![PPO 的三次概念逼近：策略梯度、TRPO、PPO](../slides/15/15-01-07-00.jpg)
+![PPO 的三次概念逼近：策略梯度、TRPO、PPO](../slides/15/15-01-07-00.webp)
 
 **图：`15-01-07-00.jpg`（01:07:00）。** 三条 Attempt 和公式以屏幕为准。策略梯度的方差问题、TRPO 的线性化、PPO 的 ratio clipping，都按这一页理解。
 
-![能不能去掉 PPO：几条当时看起来合理的替代](../slides/15/15-01-09-00.jpg)
+![能不能去掉 PPO：几条当时看起来合理的替代](../slides/15/15-01-09-00.webp)
 
 **图：`15-01-09-00.jpg`（01:09:00）。** 控制 token、只训偏好输出、奖励模型 + 优选、1024 条里取最好，四条以屏幕为准。
 
-![DPO：去掉奖励模型和 on-policy 循环](../slides/15/15-01-11-15.jpg)
+![DPO：去掉奖励模型和 on-policy 循环](../slides/15/15-01-11-15.webp)
 
 **图：`15-01-11-15.jpg`（01:11:15）。** *DPO – RLHF without tears?* 下面的「去掉什么 / 改成什么」以屏幕为准。
 
-![DPO 的推导：用策略参数化隐含奖励，再用监督损失优化](../slides/15/15-01-14-25.jpg)
+![DPO 的推导：用策略参数化隐含奖励，再用监督损失优化](../slides/15/15-01-14-25.webp)
 
 **图：`15-01-14-25.jpg`（01:14:25）。** 标题是 *DPO updates and components*，不是推导的第一页。屏幕写：在某种意义上，DPO 就是 *pos gradient on good, neg gradient on bad*；权重由隐含奖励模型的预测误差 \(\sigma(\hat r_\theta(x,y_l)-\hat r_\theta(x,y_w))\) 缩放。公式以这一帧为准。kimi-think 用到的等价关系在 `15-01-12-10.jpg`。
 
-![Tulu 3 里两个值得注意的变体：SimPO 与长度归一化 DPO](../slides/15/15-01-15-10.jpg)
+![Tulu 3 里两个值得注意的变体：SimPO 与长度归一化 DPO](../slides/15/15-01-15-10.webp)
 
 **图：`15-01-15-10.jpg`（01:15:10）。** SimPO (no ref) 和 Length normalized DPO 的公式以屏幕为准。课上说变体太多，但这两个来自 Tulu 3 论文。
 
@@ -339,11 +339,11 @@ RLHF 有两件特别要小心的事：**对奖励的过优化 / 过拟合**，�
 2. RLHF 算法比 SFT 更复杂，尤其是 PPO；
 3. 要小心为了奖励而（过度）优化所带来的影响。
 
-![过优化：人类偏好和带噪 LM 偏好都会在某一点之后掉下去](../slides/15/15-01-17-58.jpg)
+![过优化：人类偏好和带噪 LM 偏好都会在某一点之后掉下去](../slides/15/15-01-17-58.webp)
 
 **图：`15-01-17-58.jpg`（01:17:58）。** 副标题写明：对人类偏好（左）和带噪 LM 偏好（中）成立，对无噪声 LM 偏好（右）不成立。曲线以原图为准。
 
-![本讲收束：数据难、算法更复杂、小心过优化](../slides/15/15-01-18-50.jpg)
+![本讲收束：数据难、算法更复杂、小心过优化](../slides/15/15-01-18-50.webp)
 
 **图：`15-01-18-50.jpg`（01:18:50）。** 三条 RLHF recap 以屏幕为准。SFT 和中期训练的结论在前面已经收过，这里收的是 Part 2。
 

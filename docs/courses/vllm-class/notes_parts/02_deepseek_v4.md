@@ -43,7 +43,7 @@
 
 ## 开场、招聘与这一讲怎么安排 `[0:00:00]` – `[0:10:56]`
 
-![标题页：DeepSeek V4 in vLLM](../slides/02_00-08-00.jpg)
+![标题页：DeepSeek V4 in vLLM](../slides/02_00-08-00.webp)
 
 *课堂画面截图，时间戳 `[0:08:00]`。全屏标题 **DeepSeek V4 in vLLM**，副标题 The model, the performance, and the next steps，日期 **MAY 2026**，右下角 inferact 与 vllm.ai。右上角是直播摄像头。开场调音结束后，嘉宾从这一页开始正式讲。*
 
@@ -53,7 +53,7 @@
 
 ## 第 1 章 模型架构回顾：mHC、CSA、HCA、MoE `[0:10:56]` – `[0:16:00]`
 
-![架构总图：mHC、CSA/HCA、DeepSeekMoE、MTP](../slides/02_00-15-10.jpg)
+![架构总图：mHC、CSA/HCA、DeepSeekMoE、MTP](../slides/02_00-15-10.webp)
 
 *课堂课件截图，时间戳 `[0:15:10]`。标题 **Recap on Model Architecture**。左侧四点：1. **mHC**；2. **Compressed sparse attention**；3. **Highly compressed attention**；4. **MoE**（其下是 **Hash routing** 与 **MegaMoE**）。右侧是从技术报告里摘出的结构图：底部 Embedding 进入 Transformer Block×L；框 1 是 **mHC**（残差流上的 Residual Mixing、Pre-Block Mixing、Post-Block Mixing）；框 2 是 **CSA / HCA**；框 3 是 **DeepSeekMoE**；顶部还有 Prediction Head（LM Loss）和 **MTP Modules**（MTP Loss）。*
 
@@ -85,7 +85,7 @@
 
 ## 第 2 章 CSA：压缩、Indexer、重叠窗口 `[0:16:00]` – `[0:22:24]`
 
-![CSA 结构图与交互页链接](../slides/02_00-16-05.jpg)
+![CSA 结构图与交互页链接](../slides/02_00-16-05.webp)
 
 *课堂课件截图，时间戳 `[0:16:05]`。标题 **Recap on Model Architecture: CSA**，下方链接 https://vllm.ai/blog-assets/interactive_pages/c4a.html。图的底部是 KV token 的 hidden states，经 **Token-Level Compressor** 得到 Compressed KV Entries，再经 **Top-k Selector** 得到 Selected Compressed KV Entries，与 **Sliding Window KV Entries** 拼接后，进入 **Shared Key-Value Multi-Query Attention**。右侧虚线框是 **Lightning Indexer**：另一套 Token-Level Compressor 产生 Compressed Indexer Keys，与 Indexer Queries 做 Multi-Query Attention，得到 Index Scores，再去驱动 Top-k。右侧 Queries 还会直接进入共享的 MQA。*
 
@@ -98,7 +98,7 @@
 
 ### 交互页：压缩块之间有重叠 `[0:18:55]`
 
-![C4A Attention Pattern 交互可视化](../slides/02_00-18-45.jpg)
+![C4A Attention Pattern 交互可视化](../slides/02_00-18-45.webp)
 
 *课堂画面截图，时间戳 `[0:18:45]`。浏览器打开 **C4A Attention Pattern** 交互页（页面提示 Hover over query tokens or compressed entries）。图例包括 Query、Key-Value、Ca & Za、Cb & Zb、C'compress、Sink Token 等。页面说明大意：每个 token 会产生若干状态；C'compress 由 Ca、Za、Cb、Zb 生成；C'compress 是在范围内对压缩条目做 **Top-512** 选择。讲者在桌面和 Google Slides、可视化页之间切换。*
 
@@ -124,7 +124,7 @@
 
 又有人问：和 **Qwen 3.5**（转写为「千问 3.5 / 闻 3.5」）那种设计有什么区别？他先说自己没有接过那个模型，理解可能不够深。按他的理解：Qwen 3.5 更像 SSM，是把东西合在一起，**不像这里的稀疏注意力那样从完整历史里找出相关的 attention KV**。对 Qwen 来说，他觉得是通过注意力把与序列成正比的 KV，在很多层上压成一个 **固定大小的状态**。而对 CSA 来说，**KV 的总大小仍随 sequence 变长**，只是每次计算只从里面选出固定数量——相当于省了计算时要碰的量，但 **真正节约 KV 容量是靠压缩实现的**。他还提到，未压缩时一条很长的 KV 可能大到「两三千个 token 就很大，或者更大」。`[0:24:17]`–`[0:26:00]`
 
-![问答时仍停在 C4A 交互页](../slides/02_00-24-45.jpg)
+![问答时仍停在 C4A 交互页](../slides/02_00-24-45.webp)
 
 *课堂画面截图，时间戳 `[0:24:45]`。仍是 C4A Attention Pattern 页，可见压缩条目与底层状态之间的连线。讲者上方字幕/聊天里提到有观众在问和「3.5」的区别，他表示自己没有直接接过那个模型。*
 
@@ -136,7 +136,7 @@ HCA 的课件页标题是 **Recap on Model Architecture: HCA**。和图上 CSA �
 
 ### 数字背后的「简单算术」 `[约 0:32:00]`
 
-![混合 KV Cache 的分类与逐块容量](../slides/02_00-32-05.jpg)
+![混合 KV Cache 的分类与逐块容量](../slides/02_00-32-05.webp)
 
 *课堂课件截图，时间戳 `[0:32:05]`。标题 **KV Cache Management: Overview**。左侧定义：C4A (CSA) 是 compressed sparse attention，C128A (HCA) 是 highly compressed attention。假设 **block_size=256**：C4 每块 64 条，C128 每块 2 条，代码里称为 **storage_block_size**。接着给出 C4 indexer（head_dim=128）、C4 attention（head_dim=512）、C128 attention（head_dim=512）在 **FP16 / FP8 / FP4** 下的块大小和每 token 字节数。右侧把缓存分成 Full-Attention Caches（随 token 增长，图上有 L0/L1 C128A、L2 C4A、…… L60 C4A，并注明 30×C4A ≈ 320 MiB/层，31×C128A ≈ 8 MiB/层）和 Sliding-Window Caches（每条请求大小近似常数，与 seq_len 无关：SWA KV 128-tok 窗口 61 层，C4 Indexer / C4 Main compressor state 为 8-tok 窗口 30 层，C128 Main compressor state 为 128-tok 窗口 31 层）。底部 **Hybrid KV Cache Manager** 把 (a) Token-Proportional 的全注意力块和 (b) Fixed per Request 的窗口块放进同一 block 池。绿色结论：**30 × 320 MiB + 31 × 8 MiB ≈ 9.62 GiB / Seq**，大约是 **DSV3.2 在 1M 上下文下的 1/8.7**。右上角弹幕里讲者说明：这里写 C128A，是为了方便对着代码讲；「C128A 也是 HCA」。*
 
@@ -160,7 +160,7 @@ HCA 的课件页标题是 **Recap on Model Architecture: HCA**。和图上 CSA �
 
 ## 第 5 章 灵活的内存共享：把不同 KV 装进同一池 `[0:42:00]` – `[0:59:53]`
 
-![Flexible Memory Sharing：分组装箱与浪费格](../slides/02_00-42-30.jpg)
+![Flexible Memory Sharing：分组装箱与浪费格](../slides/02_00-42-30.webp)
 
 *课堂课件截图，时间戳 `[0:42:30]`。标题 **KV Cache Management: Flexible Memory Sharing**。左侧：统一的逻辑块大小，按原生 token 定义，固定为 **256**，是调度和 cache hit 的基本单位；compressor state 按 SWA 来管，C4 的 window_size=8，C128 的 window_size=128。右侧分 Group 1 Full Attention、Group 2&3 SWA、Group 4 C128 state（as SWA）、Group 5 C4 state（as SWA），并画了 Tensor 1/2/3 的装箱：例如 Tensor 1 的 Full Attention 是 C128 A（2 tok，584B）约 3P，其余组在 Tensor 1 上标了 Wasted 3P；Tensor 2、3 分别装 C4 Indexer、C4 A、SWA、以及 C128A/C4A 的 kv_score 等，也标了若干 Wasted。底部写 ×31，以及 Mostly constant per request。讲者说这是整份材料里最复杂的一页，在描述 vLLM V1 的 KV manager 之后，如何把越来越异构的 KV 块拼好、共享显存。*
 
@@ -178,7 +178,7 @@ HCA 的课件页标题是 **Recap on Model Architecture: HCA**。和图上 CSA �
 
 ## 第 6 章 Kernel 优化：融合与双流 `[0:59:52]` – `[1:12:00]` 左右
 
-![C4A Decode Path：默认流与 Indexer 流](../slides/02_01-12-05.jpg)
+![C4A Decode Path：默认流与 Indexer 流](../slides/02_01-12-05.webp)
 
 *课堂课件截图，时间戳 `[1:12:05]`。标题 **Kernel Optimizations**，两条是 **1. Kernel fusion**、**2. Multi-stream**。大图标题 **DeepSeek V4 - C4A Decode Path**。顶部 RMS Norm 之后分成多路：左侧 Compressor（APE、State Cache、KV Compression、RMSNorm、RoPE、FP8+Cache）；中间是主路径的 KV / Q 规范化、RoPE、W_O_B 等，标为 **Default stream**（浅紫）；右侧黄色是 **Indexer stream**（Indexer W、Indexer Compressor、Indexer MQA、Top-K Logits / Page Indices / Lengths）。两路在 **Flash MLA** 汇合，之后是 Inverse RoPE、FP8 Quant、FP8 Batched MM、W_O_B。右下角图例区分加权/算力核、小的带宽核，以及若干 Fusion（例如 Fusion 1：Compressor + RMSNorm + RoPE + Cache；Fusion 2：Inverse RoPE + FP8 Quant；Fusion 3：Q Norm + KV RoPE + K 水平插入等）。Default stream 上 CSA 的主 KV 压缩与 SWA 插入是串行的；Indexer stream 则与之并行跑完整的 indexer 管线。*
 

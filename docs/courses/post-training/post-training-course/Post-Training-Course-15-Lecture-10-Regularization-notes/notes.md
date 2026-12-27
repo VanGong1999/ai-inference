@@ -59,19 +59,19 @@
 
 ## 1. 开场：额外的一堂 RL 数学课
 
-![Lecture 10 标题页](slides/01_title.jpg)
+![Lecture 10 标题页](slides/01_title.webp)
 
 Nathan 开场：这是一堂 **「额外的」RL 数学课**——本来也可以塞进 Lecture 3/4，但他需要一个地方，把书里几条数学线索拧在一起，解释为什么常听到 **「RL 更泛化、SFT 更容易遗忘」**。目标是给后训练一套可携带的直觉：**优化器如何改变模型分布，以及如何控制这种改变**。
 
-![引导问题](slides/02_guiding_question.jpg)
+![引导问题](slides/02_guiding_question.webp)
 
 投影片问题：**这些优化器如何改变模型的分布？我们如何控制它？**
 
-![回顾 RLHF 流程](slides/03_rlhf_process.jpg)
+![回顾 RLHF 流程](slides/03_rlhf_process.webp)
 
 回看 RLHF 管线：prompt → 当前策略采样 completion → **奖励模型**打分，底部还有一项 **相对参考策略的 KL 惩罚**。本讲聚焦这根惩罚，以及「有它 / 没它」时会发生什么。口播强调：从 ChatGPT 初期 → 推理模型时代 → **agentic / tool-use** 时代，正则的 **口味**一直在变，但要解决的问题同类——**别让单次 RL run 把模型拽飞**。
 
-![RLVR 也有正则，但最佳实践不同](slides/04_rlvr_regularization.jpg)
+![RLVR 也有正则，但最佳实践不同](slides/04_rlvr_regularization.webp)
 
 **RLVR** 仍是同一套 RL 循环，只是奖励源换成 **verification function**。推理模型（大规模 tool-use 之前）常 **关掉 KL 惩罚** 以加大学习幅度；大规模 tool-use 兴起后，正则又回潮——但目标往往变成 **相对采样分布的漂移**，而不是相对参考模型的 KL（本集末尾再展开）。
 
@@ -79,7 +79,7 @@ Nathan 开场：这是一堂 **「额外的」RL 数学课**——本来也可�
 
 ## 2. 本集计划与「先看 Lecture 9」
 
-![本集计划](slides/05_lecture_plan.jpg)
+![本集计划](slides/05_lecture_plan.webp)
 
 两条主线：
 
@@ -99,11 +99,11 @@ Nathan 开场：这是一堂 **「额外的」RL 数学课**——本来也可�
 
 ## 3. Part 1：显式 KL 惩罚
 
-![Part 1 分节](slides/07_part1_explicit_kl.jpg)
+![Part 1 分节](slides/07_part1_explicit_kl.webp)
 
 「**显式**」一词后面会对照 Part 2 的「**隐式**」正则：这里是 **写进奖励函数、带可调系数** 的那一项。
 
-![规范 LLM 奖励：RM 减去 KL](slides/08_kl_penalty_equation.jpg)
+![规范 LLM 奖励：RM 减去 KL](slides/08_kl_penalty_equation.webp)
 
 规范写法：
 
@@ -123,7 +123,7 @@ r = r_\theta - \lambda_{\mathrm{KL}}\, D_{\mathrm{KL}}\!\bigl(\pi_{\mathrm{RL}}(
 
 ## 4. 实践中如何测量 KL
 
-![实践中测量 KL](slides/09_measuring_kl.jpg)
+![实践中测量 KL](slides/09_measuring_kl.webp)
 
 定义：从 \(P\) 采样后，KL 变成期望
 
@@ -141,7 +141,7 @@ D_{\mathrm{KL}}(P\|Q)=\mathbb{E}_{x\sim P}\bigl[\log P(x)-\log Q(x)\bigr]
 
 这与 policy gradient 管线很合拍——采样元数据本来就要用。
 
-![真实 run 的 KL 曲线](slides/10_kl_curves.jpg)
+![真实 run 的 KL 曲线](slides/10_kl_curves.webp)
 
 例：**OLMo-2-7B** 的 **GRPO**，**R1-Zero 风格直接在 base 上 RL**（无 SFT），来自 open-instruct 公开 W&B。约 **100 万** episodes：可验证奖励上升，相对参考的 logged KL 先升后游荡。该 run **\(\beta=0\)**（没有显式惩罚，但仍可 **监控** KL）。Nathan：形状健康即可——数字别离谱。
 
@@ -149,7 +149,7 @@ D_{\mathrm{KL}}(P\|Q)=\mathbb{E}_{x\sim P}\bigl[\log P(x)-\log Q(x)\bigr]
 
 ## 5. 静态 \(\beta\) vs 自适应控制器
 
-![自适应 \(\beta\) 控制器](slides/11_adaptive_beta.jpg)
+![自适应 \(\beta\) 控制器](slides/11_adaptive_beta.webp)
 
 最早一批「RLHF on LMs」论文（**Ziegler et al., 2019**）**不固定 \(\beta\)**：设一个 **目标 KL**，用反馈控制器去追：
 
@@ -165,7 +165,7 @@ e_t=\mathrm{clip}\!\left(\frac{\mathrm{KL}(\pi_t,\pi_{\mathrm{ref}})-\mathrm{KL}
 
 **现代实践**又摆回：**小的静态 \(\beta\)**，或许多 **RLVR 推理配方直接不要 KL 项**。
 
-![控制器代码指针](slides/12_adaptive_beta_code.jpg)
+![控制器代码指针](slides/12_adaptive_beta_code.webp)
 
 可对照源码：
 
@@ -177,9 +177,9 @@ e_t=\mathrm{clip}\!\left(\frac{\mathrm{KL}(\pi_t,\pi_{\mathrm{ref}})-\mathrm{KL}
 
 ## 6. Part 2：惩罚项 vs 优化形状——两件不同的事
 
-![Part 2 分节](slides/13_part2_reverse_kl.jpg)
+![Part 2 分节](slides/13_part2_reverse_kl.webp)
 
-![惩罚与优化形状](slides/14_penalty_vs_shape.jpg)
+![惩罚与优化形状](slides/14_penalty_vs_shape.webp)
 
 关键区分（口播反复强调）：
 
@@ -198,7 +198,7 @@ e_t=\mathrm{clip}\!\left(\frac{\mathrm{KL}(\pi_t,\pi_{\mathrm{ref}})-\mathrm{KL}
 
 ## 7. RL 是反向 KL（到 reward-tilted reference）
 
-![从 KL 正则目标到 \(\pi_\star\)](slides/15_rl_reverse_kl_pistar.jpg)
+![从 KL 正则目标到 \(\pi_\star\)](slides/15_rl_reverse_kl_pistar.webp)
 
 从常见训练目标出发：
 
@@ -223,7 +223,7 @@ e_t=\mathrm{clip}\!\left(\frac{\mathrm{KL}(\pi_t,\pi_{\mathrm{ref}})-\mathrm{KL}
 - **\(\beta\) 大**：几乎不倾斜，贴近参考；
 - **\(\beta\) 小**：强烈追逐最高奖励。
 
-![展开后：最大化 \(\mathcal{J}_{\mathrm{RL}}\) ⟺ 最小化反向 KL](slides/16_rl_equals_reverse_kl.jpg)
+![展开后：最大化 \(\mathcal{J}_{\mathrm{RL}}\) ⟺ 最小化反向 KL](slides/16_rl_equals_reverse_kl.webp)
 
 展开 \(D_{\mathrm{KL}}(\pi_\theta\|\pi_\star)\)，代入 \(\log\pi_\star=\log\pi_{\mathrm{ref}}-\log Z+\frac{1}{\beta}r\)，整理得：
 
@@ -249,7 +249,7 @@ D_{\mathrm{KL}}(\pi_\theta\|\pi_{\mathrm{ref}})
 
 ## 8. SFT 是前向 KL
 
-![SFT ≡ 前向 KL](slides/17_sft_forward_kl.jpg)
+![SFT ≡ 前向 KL](slides/17_sft_forward_kl.webp)
 
 SFT 在 **固定数据集** 上训练，样本来自数据分布 \(\pi_{\mathcal{D}}\)（也可想成教师）：
 
@@ -273,7 +273,7 @@ D_{\mathrm{KL}}(\pi_{\mathcal{D}}\|\pi_\theta)
 
 ## 9. 两方向对照，以及 Lecture 7 的回声
 
-![SFT 与 RL：KL 的两个方向](slides/18_two_directions.jpg)
+![SFT 与 RL：KL 的两个方向](slides/18_two_directions.webp)
 
 | | **前向 KL（SFT）** | **反向 KL（RL）** |
 | --- | --- | --- |
@@ -284,7 +284,7 @@ D_{\mathrm{KL}}(\pi_{\mathcal{D}}\|\pi_\theta)
 
 口播补充前向 KL 的数值故事：只要数据里某个 next-token 在当前策略上接近 **零概率**，就会出现 **巨大的 loss / 不稳定梯度**，于是模型倾向于 **到处留一点概率**——这和「死记硬背式覆盖训练集」的脆弱性连在一起。
 
-![Lecture 7 蒸馏里的同一对方向](slides/19_lecture7_recall.jpg)
+![Lecture 7 蒸馏里的同一对方向](slides/19_lecture7_recall.webp)
 
 与 **Lecture 7** 几乎同构：把教师 \(\pi_T\) 换成目标即可。
 
@@ -297,9 +297,9 @@ Lecture 7 曾把「为何反向 KL 更好」推到本讲——这里正式接上
 
 ## 10. Part 3：为何 RL 更泛化、SFT 更容易忘
 
-![Part 3 分节](slides/20_part3_generalizes.jpg)
+![Part 3 分节](slides/20_part3_generalizes.webp)
 
-![SFT memorizes, RL generalizes](slides/21_sft_memorizes_rl_generalizes.jpg)
+![SFT memorizes, RL generalizes](slides/21_sft_memorizes_rl_generalizes.webp)
 
 三篇实证/理论论文撑起这句口号。第一篇 **Chu et al., 2025**（[arxiv.org/abs/2501.17161](https://arxiv.org/abs/2501.17161)）：在 **同一任务上后训练**，再在 **规则轻微改动** 的 OOD 设定上评测。
 
@@ -317,15 +317,15 @@ Lecture 7 曾把「为何反向 KL 更好」推到本讲——这里正式接上
 
 ## 11. 朴素直觉为何反了，以及 RL's Razor
 
-![朴素读法](slides/22_naive_read.jpg)
+![朴素读法](slides/22_naive_read.webp)
 
 朴素读法：**前向 KL 是 mass-covering，SFT 应保住所有峰；反向 KL 是 mode-seeking，RL 应塌到一个峰并忘掉其余。这对吗？**
 
-![多峰策略下直觉翻车](slides/23_multimodal_intuition.jpg)
+![多峰策略下直觉翻车](slides/23_multimodal_intuition.webp)
 
 那套直觉默认 **单峰策略**；**LLM 是多峰的**。**Chen et al., 2025**（[arxiv.org/abs/2510.18874](https://arxiv.org/abs/2510.18874)，*Retaining by Doing*）用图说明：前向 KL / SFT 为避免「目标有质量而自己接近 0」的数值灾难，会把次峰 **摊平、拉宽**，甚至从别的峰 **抽走质量**；反向 KL / RL 更像 **把质量挪到目标峰**，并能更干净地把无关处压低。口播：*mass-covering ≈ blanketing；mode-seeking ≈ moving over*——词本身有时误导人。
 
-![RL's Razor](slides/24_rls_razor.jpg)
+![RL's Razor](slides/24_rls_razor.webp)
 
 第三篇 **Shenfeld et al., 2026**（[arxiv.org/abs/2509.04259](https://arxiv.org/abs/2509.04259)）给出 **RL's Razor**：
 
@@ -340,9 +340,9 @@ Lecture 7 曾把「为何反向 KL 更好」推到本讲——这里正式接上
 
 ## 12. Part 4：其它正则脚手架与 2026 的 trust region
 
-![Part 4 分节](slides/25_part4_other_tools.jpg)
+![Part 4 分节](slides/25_part4_other_tools.webp)
 
-![野外其它正则](slides/26_other_regularization.jpg)
+![野外其它正则](slides/26_other_regularization.webp)
 
 多数是 **脚手架**：某一代配方为了稳而加上，下一代模型又简化掉。
 
@@ -352,7 +352,7 @@ Lecture 7 曾把「为何反向 KL 更好」推到本讲——这里正式接上
 
 共性：当时有用 → 下一代删掉 → **更简单的想法通常更好扩**（哪怕只是因为数据更好扩）。
 
-![2026：KL-to-reference 在退场](slides/27_trust_region_2026.jpg)
+![2026：KL-to-reference 在退场](slides/27_trust_region_2026.webp)
 
 **Tool-use / agentic** 改变了正则该管什么。屏幕例子：
 
@@ -364,7 +364,7 @@ TMax 总结的新数值战场：**20+ turn** 轨迹、异步/部分 rollout、**
 
 口播金句：早期 RLHF 是 **train ↔ reference**；agentic RLVR 更像 **sampler ↔ trainer**。
 
-![DPPO：对着采样分布的 trust region](slides/28_dppo_sampling.jpg)
+![DPPO：对着采样分布的 trust region](slides/28_dppo_sampling.webp)
 
 **DPPO**（Divergence Proximal Policy Optimization；Qi et al., 2026）：用 rollout 与训练策略之间 **直接估计的散度**（二元 **Total Variation**）做 **token mask**，替代 PPO 的 **per-token ratio clip**。
 
@@ -377,7 +377,7 @@ TMax 总结的新数值战场：**20+ turn** 轨迹、异步/部分 rollout、**
 
 ## 13. Takeaways 与课程进度
 
-![Takeaways](slides/29_takeaways.jpg)
+![Takeaways](slides/29_takeaways.webp)
 
 四条收束：
 
@@ -386,7 +386,7 @@ TMax 总结的新数值战场：**20+ turn** 轨迹、异步/部分 rollout、**
 3. **即使没有惩罚，on-policy RL 仍有隐式正则**——口号：**SFT memorizes, RL generalizes**。
 4. **可验证奖励远不像奖励模型那么容易过优化** → 正则在变，**KL 惩罚角色变小**；新问题转向采样/训练不一致。
 
-![课程进度](slides/30_course_so_far.jpg)
+![课程进度](slides/30_course_so_far.webp)
 
 路线图勾到 Lecture 10 / Ch 15；口播：大约还剩 **3–5** 讲（看有没有 surprise）。欢迎提问、转发——长期靠传播。
 

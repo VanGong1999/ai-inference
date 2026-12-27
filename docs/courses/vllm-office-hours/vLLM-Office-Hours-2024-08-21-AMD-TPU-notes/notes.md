@@ -39,7 +39,7 @@
 
 ## 1. 片头与议程
 
-![标题页：vLLM Open Office Hours 2024-08-21，嘉宾主题 AMD GPU 与 Google TPU](slides/01_title.jpg)
+![标题页：vLLM Open Office Hours 2024-08-21，嘉宾主题 AMD GPU 与 Google TPU](slides/01_title.webp)
 
 本场是 Neural Magic 主办的双周 **vLLM Open Office Hours**（会话 #8，2024-08-21）。
 
@@ -53,7 +53,7 @@
 
 ## 2. 为何关注多样 AI 芯片
 
-![Why Care About Diverse AI Chips：成本、可得性、降低锁定](slides/02_why_diverse.jpg)
+![Why Care About Diverse AI Chips：成本、可得性、降低锁定](slides/02_why_diverse.webp)
 
 Woosuk 给出 **三个根本动机**（幻灯片三图标）：
 
@@ -68,7 +68,7 @@ Woosuk 给出 **三个根本动机**（幻灯片三图标）：
 
 ## 3. vLLM 当前硬件版图
 
-![vLLM Hardware Support：NVIDIA / AMD / Intel / CPU / Neuron / TPU / Gaudi Coming soon](slides/03_hw_support.jpg)
+![vLLM Hardware Support：NVIDIA / AMD / Intel / CPU / Neuron / TPU / Gaudi Coming soon](slides/03_hw_support.webp)
 
 幻灯片列出的版图（口播补充说明）：
 
@@ -85,7 +85,7 @@ Woosuk 给出 **三个根本动机**（幻灯片三图标）：
 
 ## 4. 同一套用户 API
 
-![Same user APIs：vllm serve 与 Python LLM 接口](slides/04_user_api.jpg)
+![Same user APIs：vllm serve 与 Python LLM 接口](slides/04_user_api.webp)
 
 **核心策略**：**所有硬件后端尽量提供相同的用户 API**，装好对应硬件的 vLLM 后，业务代码尽量不用改。
 
@@ -113,7 +113,7 @@ Woosuk 给出 **三个根本动机**（幻灯片三图标）：
 
 ## 5. 系统架构：Executor / Worker 抽象
 
-![System Architecture：LLM Engine 与 Executor Worker 隔离后端](slides/05_sys_arch.jpg)
+![System Architecture：LLM Engine 与 Executor Worker 隔离后端](slides/05_sys_arch.webp)
 
 简化架构（口播）：
 
@@ -128,7 +128,7 @@ Woosuk 给出 **三个根本动机**（幻灯片三图标）：
 
 ## 6. 分布式：Megatron 式手工切分
 
-![Distributed Inference：Megatron-style TP 切 MLP 与 Self-Attention](slides/06_distributed.jpg)
+![Distributed Inference：Megatron-style TP 切 MLP 与 Self-Attention](slides/06_distributed.webp)
 
 口播结论：
 
@@ -140,7 +140,7 @@ Woosuk 给出 **三个根本动机**（幻灯片三图标）：
 
 ## 7. 两大范式：GPU vs 脉动阵列
 
-![Hardware Support 再强调：本场聚焦 AMD 与 Google TPU](slides/07_amd_section.jpg)
+![Hardware Support 再强调：本场聚焦 AMD 与 Google TPU](slides/07_amd_section.webp)
 
 口播把七类硬件收成 **两种范式**：
 
@@ -153,7 +153,7 @@ Woosuk 给出 **三个根本动机**（幻灯片三图标）：
 
 ## 8. AMD MI300X 规格
 
-![AMD MI300X 与 NVIDIA H100：单卡与 8 卡节点规格表](slides/08_mi300x.jpg)
+![AMD MI300X 与 NVIDIA H100：单卡与 8 卡节点规格表](slides/08_mi300x.webp)
 
 幻灯片对比 **NVIDIA H100** vs **AMD MI300X**（数字以屏幕为准）：
 
@@ -186,9 +186,9 @@ Woosuk 给出 **三个根本动机**（幻灯片三图标）：
 
 ## 9. 在 AMD 上跑 PyTorch：ROCm
 
-![How to Run PyTorch on AMD：装 ROCm 版 PyTorch，代码可不变](slides/09_pytorch_amd.jpg)
+![How to Run PyTorch on AMD：装 ROCm 版 PyTorch，代码可不变](slides/09_pytorch_amd.webp)
 
-![ROCm Software Stack：HIP / hipBLASLt / RCCL / hipCUB / AMD SMI](slides/10_rocm_stack.jpg)
+![ROCm Software Stack：HIP / hipBLASLt / RCCL / hipCUB / AMD SMI](slides/10_rocm_stack.webp)
 
 ### 两步走（口播）
 
@@ -216,7 +216,7 @@ PyTorch 建在这些库之上 → 用户态 PyTorch 程序大多可直接迁移�
 
 ![How to Write Kernels：简单 CUDA 可转 HIP；TensorCore/PTX/CUTLASS 不可移植](slides/11_kernels_amd.jpg)
 
-![Can OpenAI Triton be the answer：大多可移植，挑战是性能对齐手写 CUDA](slides/13_kernels_amd3.jpg)
+![Can OpenAI Triton be the answer：大多可移植，挑战是性能对齐手写 CUDA](slides/13_kernels_amd3.webp)
 
 当「只跑 PyTorch」不够、必须写高性能 kernel 时，差异就来了：
 
@@ -246,11 +246,11 @@ PyTorch 建在这些库之上 → 用户态 PyTorch 程序大多可直接迁移�
 
 ## 11. vLLM × AMD：合作、双仓库与功能表
 
-![vLLM is AMD go-to solution：Advancing AI 活动素材](slides/14_vllm_amd.jpg)
+![vLLM is AMD go-to solution：Advancing AI 活动素材](slides/14_vllm_amd.webp)
 
-![AMD Support Overview：主仓库 vs ROCm/vllm fork，Python 层共享](slides/15_amd_overview.jpg)
+![AMD Support Overview：主仓库 vs ROCm/vllm fork，Python 层共享](slides/15_amd_overview.webp)
 
-![AMD Features：已支持 / under opt / WIP / 不支持](slides/16_amd_features.jpg)
+![AMD Features：已支持 / under opt / WIP / 不支持](slides/16_amd_features.webp)
 
 ### 合作关系
 
@@ -299,7 +299,7 @@ PyTorch 建在这些库之上 → 用户态 PyTorch 程序大多可直接迁移�
 
 ## 12. AMD 性能对照
 
-![AMD Performance：Llama-3 70B ~1.3x，Mistral-7B ~1.2x vs H100](slides/17_amd_perf.jpg)
+![AMD Performance：Llama-3 70B ~1.3x，Mistral-7B ~1.2x vs H100](slides/17_amd_perf.webp)
 
 - 数据来源：口播称来自 **AMD 官方幻灯片**（Source 区曾引用 Advancing AI 素材）。
 - 同卡数对比观感（屏幕柱状）：
@@ -312,7 +312,7 @@ PyTorch 建在这些库之上 → 用户态 PyTorch 程序大多可直接迁移�
 
 ## 13. Google TPU v5e / v5p 规格与成本
 
-![Google TPU v5e & v5p 对比 L4 / H100 规格与 GCP 时价](slides/19_tpu_specs.jpg)
+![Google TPU v5e & v5p 对比 L4 / H100 规格与 GCP 时价](slides/19_tpu_specs.webp)
 
 口播：从实践者视角，可把 TPU 想成「带更多约束的 GPU」；先看表。
 
@@ -341,7 +341,7 @@ PyTorch 建在这些库之上 → 用户态 PyTorch 程序大多可直接迁移�
 
 ## 14. 在 TPU 上跑 PyTorch：PyTorch XLA
 
-![How to Run PyTorch on TPUs：torch.compile + openxla](slides/20_pytorch_tpu.jpg)
+![How to Run PyTorch on TPUs：torch.compile + openxla](slides/20_pytorch_tpu.webp)
 
 相对 AMD「装 ROCm 就能跑」，TPU 路径没那么直觉。口播梳理：
 
@@ -364,9 +364,9 @@ PyTorch 建在这些库之上 → 用户态 PyTorch 程序大多可直接迁移�
 
 ## 15. vLLM × TPU：共享模型代码与 Pallas
 
-![TPU Support Overview：共享 PyTorch 模型；GPU CUDA graph vs TPU torch.compile](slides/21_tpu_overview.jpg)
+![TPU Support Overview：共享 PyTorch 模型；GPU CUDA graph vs TPU torch.compile](slides/21_tpu_overview.webp)
 
-![Pallas Kernels：Paged/Flash Attention、Grouped GeMM，经 PyTorch XLA wrapper 接入](slides/22_pallas.jpg)
+![Pallas Kernels：Paged/Flash Attention、Grouped GeMM，经 PyTorch XLA wrapper 接入](slides/22_pallas.webp)
 
 ### 为何选 PyTorch XLA 而不是纯 JAX
 
@@ -386,7 +386,7 @@ PyTorch 建在这些库之上 → 用户态 PyTorch 程序大多可直接迁移�
 
 ## 16. TPU 静态形状与 Input Shape Bucketing
 
-![Input Shape Bucketing：Prefill pad 到 2 的幂；Decode batch pad 到 16 的倍数](slides/23_bucketing.jpg)
+![Input Shape Bucketing：Prefill pad 到 2 的幂；Decode batch pad 到 16 的倍数](slides/23_bucketing.webp)
 
 这是与 GPU 后端的 **关键体验差**：
 
@@ -410,9 +410,9 @@ PyTorch 建在这些库之上 → 用户态 PyTorch 程序大多可直接迁移�
 
 ## 17. TPU 功能表与延迟基准
 
-![TPU Features：INT8 / multi-host TP 已有；FP8、prefix、VLM WIP](slides/24_tpu_features.jpg)
+![TPU Features：INT8 / multi-host TP 已有；FP8、prefix、VLM WIP](slides/24_tpu_features.webp)
 
-![TPU Performance：Gemma-2B 与 Llama-8B 延迟柱状图](slides/25_tpu_perf.jpg)
+![TPU Performance：Gemma-2B 与 Llama-8B 延迟柱状图](slides/25_tpu_perf.webp)
 
 ### 功能表（屏幕）
 
@@ -455,7 +455,7 @@ PyTorch 建在这些库之上 → 用户态 PyTorch 程序大多可直接迁移�
 
 ## 18. Q&A 全记录
 
-![Let’s Get to Your Questions：预先收集的问题列表](slides/26_qa.jpg)
+![Let’s Get to Your Questions：预先收集的问题列表](slides/26_qa.webp)
 
 ### 18.1 TPU 是否支持 multi-host？有没有 Pipeline Parallel？
 
@@ -502,7 +502,7 @@ PyTorch 建在这些库之上 → 用户态 PyTorch 程序大多可直接迁移�
 
 ### 18.8 收尾号召
 
-![Get Involved With the Community](slides/27_community.jpg)
+![Get Involved With the Community](slides/27_community.webp)
 
 - 提问题、开 issue、贡献代码；关注 **good first issue**。
 - **最好的反馈方式是真正用 vLLM 做事**，才会知道缺什么、哪里坏。

@@ -75,11 +75,11 @@
 
 ## 1. 开场与本讲议程
 
-![标题页：Introduction to the Course，Josh Tobin，AUGUST 8, 2022](slides/01_title.jpg)
+![标题页：Introduction to the Course，Josh Tobin，AUGUST 8, 2022](slides/01_title.webp)
 
 标题页写着 **FSDL 2022**、**Introduction to the Course**、**Josh Tobin**、**AUGUST 8, 2022**。Josh 欢迎大家来到 2022 版 Full Stack Deep Learning，说这一版做了很多改进，而且现在讨论这些话题正当时。
 
-![议程：00 Course Vision / 01 When to Use ML / 02 Lifecycle](slides/02_agenda.jpg)
+![议程：00 Course Vision / 01 When to Use ML / 02 Lifecycle](slides/02_agenda.webp)
 
 议程分三块：
 
@@ -93,13 +93,13 @@
 
 ## 2. 课程愿景：FSDL 是给谁的
 
-![课程定义：The course (and community) for people building ML-powered products](slides/03_course_definition.jpg)
+![课程定义：The course (and community) for people building ML-powered products](slides/03_course_definition.webp)
 
 Josh 的定义：**Full Stack Deep Learning 是面向“正在构建由机器学习驱动的产品的人”的课程（和社区）**。屏幕原文：**The course (and community) for people building ML-powered products**。
 
 ## 3. 从 2018 到 2022：ML 走向主流
 
-![ML is becoming a mainstream technology：语言 AI 创业、LinkedIn 职位、企业预算](slides/04_ml_mainstream.jpg)
+![ML is becoming a mainstream technology：语言 AI 创业、LinkedIn 职位、企业预算](slides/04_ml_mainstream.webp)
 
 他认为现在谈 ML 产品很令人兴奋，因为**机器学习正在迅速成为主流技术**，可以从三处看出来：
 
@@ -107,7 +107,7 @@ Josh 的定义：**Full Stack Deep Learning 是面向“正在构建由机器学
 - **职位发布**：LinkedIn 搜索 **“Machine learning in United States”**，结果数 **179,177 results**。
 - **大公司持续投入**：屏幕标题 **“76% Of Enterprises Prioritize AI & Machine Learning In 2021 IT Budgets”**。
 
-![ML in 2018 (the first FSDL class)：Tesla、87% 失败、GPT-1、Duplex、代码](slides/05_ml_in_2018.jpg)
+![ML in 2018 (the first FSDL class)：Tesla、87% 失败、GPT-1、Duplex、代码](slides/05_ml_in_2018.webp)
 
 接着对比 2018 年第一次开课时的样子。屏幕标题 **ML in 2018 (the first FSDL class)**。
 
@@ -119,7 +119,7 @@ Josh 的定义：**Full Stack Deep Learning 是面向“正在构建由机器学
 
 口播：2018 年最令人兴奋的 ML 产品多半出自最大的公司——自动驾驶开始显出希望，Google 等大公司的翻译系统开始真正有效地进入市场。但更广的叙事是**很少有公司能从这项技术里拿到价值**。研究侧也一样：现在 GPT-3 正在成为主流，而 2018 年 GPT-1 才是语言模型的先进代表之一；构建这类系统所需的代码和围绕它的标准化都还没到位，**技术仍然很难落地**。
 
-![ML in 2022：DALL·E 柯基、TikTok、Descript、邮件生成、Software Is Eating the World、MLOps 韦恩图](slides/06_ml_in_2022.jpg)
+![ML in 2022：DALL·E 柯基、TikTok、Descript、邮件生成、Software Is Eating the World、MLOps 韦恩图](slides/06_ml_in_2022.webp)
 
 屏幕标题 **ML in 2022**。画面包括：
 
@@ -134,7 +134,7 @@ Josh 的定义：**Full Stack Deep Learning 是面向“正在构建由机器学
 
 ## 4. 为什么变了：模型训练的商品化
 
-![Why? Commoditization of model training：Hugging Face 推文、Ludwig、OpenAI API、PyTorch Lightning、pipeline 两行代码](slides/07_commoditization_of_model_training.jpg)
+![Why? Commoditization of model training：Hugging Face 推文、Ludwig、OpenAI API、PyTorch Lightning、pipeline 两行代码](slides/07_commoditization_of_model_training.webp)
 
 屏幕标题 **Why? Commoditization of model training**。
 
@@ -153,7 +153,7 @@ Josh 的定义：**Full Stack Deep Learning 是面向“正在构建由机器学
 
 ## 5. 2020 年代会怎样：AI 冬天与课程猜想
 
-![2020s: ?：曲线标注 1975、1990 的 A.I. “Winters”，2017，以及三条未来分支](slides/08_ai_hype_cycles_2020s.jpg)
+![2020s: ?：曲线标注 1975、1990 的 A.I. “Winters”，2017，以及三条未来分支](slides/08_ai_hype_cycles_2020s.webp)
 
 屏幕标题 **2020s: ?**。横轴是时间，纵轴是 **Buzz, impact & pervasiveness**（热度、影响与普及程度）。曲线在 **1975** 和 **1990** 附近标出两次 **A.I. “Winters”**，然后在 **2017** 再次上升。右侧三条分支：
 
@@ -164,13 +164,13 @@ Josh 的定义：**Full Stack Deep Learning 是面向“正在构建由机器学
 
 口播：ML 的历史是公众对这项技术的看法起起落落，由几次 **AI 冬天**推动——技术没有兑现承诺，人们变得怀疑。展望未来，很多人认为**这次不一样**：已经有真实的 ML 应用在创造大量价值，所以真正的 AI 冬天、人们对 AI 作为技术变得怀疑，感觉可能性更低，但仍然可能。稍微更可能的结果是：技术整体的光环开始褪去，但**某些应用**仍从中获得巨大价值。上行情形是 AI 继续快速加速，变得无处不在且极其有效，很多人也相信会这样。
 
-![猜想：Conjecture: we avoid an AI winter by translating research progress to real-world products](slides/09_conjecture_avoid_ai_winter.jpg)
+![猜想：Conjecture: we avoid an AI winter by translating research progress to real-world products](slides/09_conjecture_avoid_ai_winter.webp)
 
 Josh 的猜想：**我们这个领域避免 AI 冬天的方式，不只是继续做研究，还要确保研究进展被转化成真实世界的产品。** 这样才能避免重蹈过去让领域失去光环的覆辙。
 
 ## 6. “Flat-earth” ML 与 ML 产品工程的外环
 
-![“Flat-earth” ML：Select problem → Collect data → Clean & label → Develop model → Evaluate → Report](slides/10_flat_earth_ml.jpg)
+![“Flat-earth” ML：Select problem → Collect data → Clean & label → Develop model → Evaluate → Report](slides/10_flat_earth_ml.webp)
 
 挑战在于：**构建 ML 产品，在很多方面需要和学术里做 ML 系统完全不同的流程。** Josh 把学术环境里开发模型的流程叫做 **“Flat-earth” ML（平地机器学习）**：
 
@@ -181,7 +181,7 @@ Josh 的猜想：**我们这个领域避免 AI 冬天的方式，不只是继续
 5. **Evaluate** —— 按指标评估
 6. **Report** —— 写报告、Jupyter notebook、论文或幻灯片，然后结束
 
-![ML product engineering：在上述流程外加上 Deploy、Monitor 和 User 构成的外环](slides/11_ml_product_engineering_outer_loop.jpg)
+![ML product engineering：在上述流程外加上 Deploy、Monitor 和 User 构成的外环](slides/11_ml_product_engineering_outer_loop.webp)
 
 真实世界的问题是：把模型部署到生产之后，它**不一定能长期在真实世界里表现良好**。所以 ML 产品需要一个**外环（outer loop）**，屏幕上多出来的部分标为 **ML product engineering**：
 
@@ -194,7 +194,7 @@ Josh 打比方：有人认为地球不是圆的；**你看不见 ML 系统里的
 
 ## 7. 本课定位、目标与非目标
 
-![This course：Theory / Math / CS → Training Models → Building ML-Powered Products，右侧标出 FSDL](slides/12_this_course_scope.jpg)
+![This course：Theory / Math / CS → Training Models → Building ML-Powered Products，右侧标出 FSDL](slides/12_this_course_scope.webp)
 
 这门课讲的是**如何走完构建 ML 产品的这套流程**。屏幕把能力分成三层：
 
@@ -204,7 +204,7 @@ Josh 打比方：有人认为地球不是圆的；**你看不见 ML 系统里的
 
 底部列出可补前置的资源：**fast.ai**、**cds.nyu.edu/deep-learning**、**developers.google.com/machine-learning/**。
 
-![Our goals：通才技能、够用的 MLOps、最佳实践、面试、社区](slides/13_our_goals.jpg)
+![Our goals：通才技能、够用的 MLOps、最佳实践、面试、社区](slides/13_our_goals.webp)
 
 **Our goals**
 
@@ -216,7 +216,7 @@ Josh 打比方：有人认为地球不是圆的；**你看不见 ML 系统里的
 
 关于社区：讲师用 ML 解决过很多问题，但很可能没有解决过和你正在做的那个很像的问题。在更大的 FSDL 社区里，他打赌大概有人做过类似的事。希望这里既是向讲师学习的地方，也是彼此学习真实世界里什么有效、什么无效的地方。
 
-![NOT our goals：不从零教 ML 或软件工程，不覆盖全部技术，不培养单点专家，不做研究，不覆盖全部 MLOps](slides/14_not_our_goals.jpg)
+![NOT our goals：不从零教 ML 或软件工程，不覆盖全部技术，不培养单点专家，不做研究，不覆盖全部 MLOps](slides/14_not_our_goals.webp)
 
 **NOT our goals**
 
@@ -228,7 +228,7 @@ Josh 打比方：有人认为地球不是圆的；**你看不见 ML 系统里的
 
 这门课的目标是**端到端**展示构建一个 ML 产品需要什么，并指出针对你的具体问题，可能还需要往哪些方向深入。
 
-![How to refresh your prerequisites：Andrew Ng、Google ML Crash Course、The Missing Semester](slides/15_refresh_prerequisites.jpg)
+![How to refresh your prerequisites：Andrew Ng、Google ML Crash Course、The Missing Semester](slides/15_refresh_prerequisites.webp)
 
 如果前置有点生疏但仍想开始，推荐：
 
@@ -240,7 +240,7 @@ Josh 打比方：有人认为地球不是圆的；**你看不见 ML 系统里的
 
 ## 8. ML-powered products 与 MLOps
 
-![ML-powered products vs MLOps 韦恩图](slides/16_products_vs_mlops.jpg)
+![ML-powered products vs MLOps 韦恩图](slides/16_products_vs_mlops.webp)
 
 **MLOps** 是过去几年出现的学科，关注在生产中**部署、维护和运营**机器学习模型，以及生成这些模型的系统。很多 MLOps 问题是：怎样搭起基础设施，让建模可重复、可治理；怎样规模化；怎样作为团队协作；怎样在可能很高规模的生产环境里运行这些系统。若目标是让 ML 在真实世界里work，这非常重要，并且和本课有大量重叠。
 
@@ -263,7 +263,7 @@ Josh 打比方：有人认为地球不是圆的；**你看不见 ML 系统里的
 
 ## 9. 讲师、课程历史与开发方式
 
-![About us：Charles Frye、Sergey Karayev、Josh Tobin](slides/17_about_us.jpg)
+![About us：Charles Frye、Sergey Karayev、Josh Tobin](slides/17_about_us.webp)
 
 - **Charles Frye** teaches people on the internet. He worked in education and growth at Weights & Biases after getting a PhD in Neuroscience at UC Berkeley.
 - **Sergey Karayev** is Co-founder of Volition. He co-founded Gradescope after getting a PhD in Computer Vision at UC Berkeley.
@@ -271,11 +271,11 @@ Josh 打比方：有人认为地球不是圆的；**你看不见 ML 系统里的
 
 口播里 Josh 介绍自己是机器学习基础设施创业公司 **Gantry** 的联合创始人兼 CEO，此前是 OpenAI 研究科学家，在 Berkeley 读机器学习博士。Charles 和 Sergey 是共同讲师，后面几周会听到他们。
 
-![FSDL started as a Bootcamp：Aug 2018、Mar 2019、Nov 2019](slides/18_bootcamp_history.jpg)
+![FSDL started as a Bootcamp：Aug 2018、Mar 2019、Nov 2019](slides/18_bootcamp_history.webp)
 
 FSDL 从 **2018** 年的训练营开始。Sergey、Josh，以及 Josh 的研究生导师、密切合作者 **Peter Abbeel** 共同意识到：他们在让 ML 在真实世界里work 时发现的很多东西，其他课程并没有很好覆盖，也不知道别人会不会对这个题目感兴趣，于是做成了一次周末训练营。屏幕三张合影分别标 **Aug 2018**、**Mar 2019**、**Nov 2019**。后来反馈不错，就继续做下去。**2021** 年第一次把课放到线上。
 
-![We got good feedback, so we kept going：推文、推荐意愿柱状图、Slack 反馈](slides/19_bootcamp_feedback.jpg)
+![We got good feedback, so we kept going：推文、推荐意愿柱状图、Slack 反馈](slides/19_bootcamp_feedback.webp)
 
 反馈页上的内容包括：
 
@@ -299,7 +299,7 @@ FSDL 从 **2018** 年的训练营开始。Sergey、Josh，以及 Josh 的研究�
 
 - 右侧还有 Slack 留言，例如 Paula Martinez：**Thanks for organizing this excellent bootcamp! Nice to meet you all!**；Suzana Ilic 感谢精彩的讲座、labs 和嘉宾演讲；Servando Torres：**Thank you guys for such a wonderful weekend.**
 
-![How we developed this course：个人经验、从业者访谈、文章论文与产品演示](slides/20_how_course_developed.jpg)
+![How we developed this course：个人经验、从业者访谈、文章论文与产品演示](slides/20_how_course_developed.webp)
 
 课程开发来源：
 
@@ -311,7 +311,7 @@ FSDL 从 **2018** 年的训练营开始。Sergey、Josh，以及 Josh 的研究�
 
 ## 10. 课程安排：Discord、课程项目与 Labs
 
-![Some logistics：Discord、Course project、Labs](slides/21_some_logistics.jpg)
+![Some logistics：Discord、Course project、Labs](slides/21_some_logistics.webp)
 
 进入今天其余内容之前的安排：
 
@@ -319,7 +319,7 @@ FSDL 从 **2018** 年的训练营开始。Sergey、Josh，以及 Josh 的研究�
 - **Course project**：同步选项的学员会有课程项目，细节会在之后几周发到 Discord。
 - **Labs**：他认为这是本课最有价值的部分之一，这一次做了很大改版。
 
-![Labs - the problem：Text Recognizer Pro、Web Backend、Compiled Prediction Model、Model training](slides/22_labs_problem.jpg)
+![Labs - the problem：Text Recognizer Pro、Web Backend、Compiled Prediction Model、Model training](slides/22_labs_problem.webp)
 
 Labs 要做的应用：拍一张**手写页面**的照片，再把它转写成文本。屏幕是手机应用 **Text Recognizer Pro**，有 **Submit** 按钮。
 
@@ -341,7 +341,7 @@ Labs 要做的应用：拍一张**手写页面**的照片，再把它转写成�
 
 口播：Web 后端接收请求、解码图像，送给他们会开发的 OCR 预测模型，转写成文本。这些模型由课上也会教你搭建的模型训练系统产生。
 
-![Labs — architecture：Experiment Tracking、GPU Cloud、Model Serving、Monitoring，fsdl.me/app-diagram](slides/23_labs_architecture.jpg)
+![Labs — architecture：Experiment Tracking、GPU Cloud、Model Serving、Monitoring，fsdl.me/app-diagram](slides/23_labs_architecture.webp)
 
 架构图分成四块：
 
@@ -354,7 +354,7 @@ Labs 要做的应用：拍一张**手写页面**的照片，再把它转写成�
 
 ## 11. 课程愿景小结
 
-![Summary：ML 产品因建模民主化走向主流；做好产品需要不同于建模的流程；FSDL 在这里帮忙](slides/24_summary_course_vision.jpg)
+![Summary：ML 产品因建模民主化走向主流；做好产品需要不同于建模的流程；FSDL 在这里帮忙](slides/24_summary_course_vision.webp)
 
 - **ML-powered products are going mainstream thanks to the democratization of modeling**
 - **However, building great ones requires a different process vs building models**
@@ -364,7 +364,7 @@ Labs 要做的应用：拍一张**手写页面**的照片，再把它转写成�
 
 ## 12. 什么时候用 ML：本节要点与失败率
 
-![Key points in this section：ML 引入复杂度；没准备好不要做；先穷尽其他选项；但不需要完美基础设施；优先可行且有影响的项目](slides/25_key_points_when_to_use_ml.jpg)
+![Key points in this section：ML 引入复杂度；没准备好不要做；先穷尽其他选项；但不需要完美基础设施；优先可行且有影响的项目](slides/25_key_points_when_to_use_ml.webp)
 
 **Key points in this section**
 
@@ -376,7 +376,7 @@ Labs 要做的应用：拍一张**手写页面**的照片，再把它转写成�
 
 口播：接下来讨论到底什么时候该用机器学习、这项技术适合解决什么问题。要点是：ML 引入大量复杂度，所以**没准备好就不要做**，并且在把它引入技术栈之前，应当**先穷尽其他选项**。另一方面，这不意味着开始之前必须有完美的基础设施。然后会讲哪类项目往往适合用 ML，以及如何判断项目是否可行、是否会对组织产生影响。
 
-![Lots of ML projects fail：常见说法 87%；73% of all statistics are made up on the spot；经验上更像 25%](slides/26_lots_of_ml_projects_fail.jpg)
+![Lots of ML projects fail：常见说法 87%；73% of all statistics are made up on the spot；经验上更像 25%](slides/26_lots_of_ml_projects_fail.webp)
 
 **Lots of ML projects fail**
 
@@ -390,7 +390,7 @@ Labs 要做的应用：拍一张**手写页面**的照片，再把它转写成�
 
 ## 13. 项目为什么失败，以及价值必须盖过复杂度
 
-![Why?：ML 仍是研究，不应以 100% 成功为目标；许多项目注定失败的四种原因](slides/27_why_projects_fail.jpg)
+![Why?：ML 仍是研究，不应以 100% 成功为目标；许多项目注定失败的四种原因](slides/27_why_projects_fail.webp)
 
 **Why?**
 
@@ -409,7 +409,7 @@ Labs 要做的应用：拍一张**手写页面**的照片，再把它转写成�
 - **成功标准不清楚**：更大的组织没有就“什么算成功”达成一致。模型你觉得还行，也知道怎么部署，但组织其他人无法接受它真的在跑、在给用户提供预测。于是问题变成：我们怎么知道何时可以部署？
 - **最令人沮丧的一种**：模型确实有效，也解决了你设定的问题，但**问题不够大**。组织认为这不值得为把它纳入技术栈而承担额外复杂度。
 
-![The value of your project must outweigh its complexity：Vicki 的推文](slides/28_value_must_outweigh_complexity.jpg)
+![The value of your project must outweigh its complexity：Vicki 的推文](slides/28_value_must_outweigh_complexity.webp)
 
 屏幕标题：**The value of your project must outweigh its complexity**。
 
@@ -421,7 +421,7 @@ Labs 要做的应用：拍一张**手写页面**的照片，再把它转写成�
 
 Josh 强调：**ML 项目的门槛应当是，项目的价值不仅要盖过开发成本，还要盖过机器学习系统引入软件的额外复杂度。**
 
-![…and ML introduces a lot of complexity：边界侵蚀、昂贵的数据依赖、设计反模式、外部世界不稳定](slides/29_ml_introduces_complexity.jpg)
+![…and ML introduces a lot of complexity：边界侵蚀、昂贵的数据依赖、设计反模式、外部世界不稳定](slides/29_ml_introduces_complexity.webp)
 
 **…and ML introduces a lot of complexity**
 
@@ -441,7 +441,7 @@ Josh 强调：**ML 项目的门槛应当是，项目的价值不仅要盖过开�
 
 ## 14. 开工前的三个问题
 
-![So before starting an ML project, ask yourself：准备好了吗，及其三个子问题](slides/30_ask_yourself_readiness.jpg)
+![So before starting an ML project, ask yourself：准备好了吗，及其三个子问题](slides/30_ask_yourself_readiness.webp)
 
 **So before starting an ML project, ask yourself:**
 
@@ -454,7 +454,7 @@ Josh 强调：**ML 项目的门槛应当是，项目的价值不仅要盖过开�
 
 判断是否准备好，可以问：我们到底有没有产品？有没有可以用来收集数据、判断这件事是否有效的东西？我们是否已经在收集这些数据，并以合理的方式存储？如果现在没有做数据收集，做出第一个 ML 系统会很难。我们是否有能做成这件事的团队？
 
-![同一页后续：是否真的需要 ML；是否需要解决这个问题；是否试过规则或简单统计](slides/31_ask_yourself_rules_or_stats.jpg)
+![同一页后续：是否真的需要 ML；是否需要解决这个问题；是否试过规则或简单统计](slides/31_ask_yourself_rules_or_stats.webp)
 
 第二个问题 **Do we really need ML to solve this problem?** 下有两个子问题：
 
@@ -467,7 +467,7 @@ Josh 强调：**ML 项目的门槛应当是，项目的价值不仅要盖过开�
 
 ## 15. 如何挑选 ML 问题：高影响、低成本
 
-![TL/DR: High impact, low-cost：高影响来自摩擦、复杂流水线、便宜预测有价值之处、同行在做什么；低成本是数据可得且错误预测不太有害](slides/32_tldr_high_impact_low_cost.jpg)
+![TL/DR: High impact, low-cost：高影响来自摩擦、复杂流水线、便宜预测有价值之处、同行在做什么；低成本是数据可得且错误预测不太有害](slides/32_tldr_high_impact_low_cost.webp)
 
 如果组织已经准备好用 ML，怎样知道手上的问题适不适合用 ML？
 
@@ -482,13 +482,13 @@ Josh 强调：**ML 项目的门槛应当是，项目的价值不仅要盖过开�
 
 口播：和其他项目排序一样，要找**高影响、低成本**的用例。判断高影响的启发式包括：产品里的摩擦、流水线里复杂的部分、降低预测成本很有价值的地方，以及**看同行业其他人在做什么**——这是一个被严重低估的选题方法。低成本则看数据是否可得，以及错误预测是否不太有害。后面还会讲如何从成本角度评估可行性。
 
-![A (general) prioritization framework：纵轴 Impact，横轴 Feasibility (e.g., cost)，右上 High priority](slides/33_prioritization_framework.jpg)
+![A (general) prioritization framework：纵轴 Impact，横轴 Feasibility (e.g., cost)，右上 High priority](slides/33_prioritization_framework.webp)
 
 总体排序框架：要选的项目是**可行的**（因此成本低）并且**影响高**的。图的纵轴是 **Impact**（Low / High），横轴是 **Feasibility (e.g., cost)**（Low / High），右上角橙色区域标 **High priority**。
 
 ## 16. 高影响的四个心智模型
 
-![Mental models for high-impact ML projects：便宜预测、产品摩擦、复杂手工流程、别人在做什么](slides/34_mental_models_high_impact.jpg)
+![Mental models for high-impact ML projects：便宜预测、产品摩擦、复杂手工流程、别人在做什么](slides/34_mental_models_high_impact.webp)
 
 **Mental models for high-impact ML projects**
 
@@ -497,7 +497,7 @@ Josh 强调：**ML 项目的门槛应当是，项目的价值不仅要盖过开�
 - **Where can you automate complicated manual processes?**
 - **What are other people doing?**
 
-![What does ML make economically feasible?：The economics of AI (Agrawal, Gans, Goldfarb)](slides/35_economics_of_ai_cheap_prediction.jpg)
+![What does ML make economically feasible?：The economics of AI (Agrawal, Gans, Goldfarb)](slides/35_economics_of_ai_cheap_prediction.webp)
 
 第一个心智模型来自书 **The economics of AI (Agrawal, Gans, Goldfarb)**，书名全称在页脚：**Prediction Machines: The Simple Economics of Artificial Intelligence (Agrawal, Gans, Goldfarb)**。问题是：机器学习让哪些过去不可行的问题，在经济上变得可行？
 
@@ -512,7 +512,7 @@ Josh 强调：**ML 项目的门槛应当是，项目的价值不仅要盖过开�
 
 口播：这本书的核心观察是，AI 在根本上**降低了预测的成本**。以前可能需要一个人花五分钟做出一个预测，又贵又有运营复杂度；AI 可以在一秒的若干分之一内完成，成本基本上就是运行机器或 GPU 的成本。预测变便宜，意味着更多地方会出现预测，甚至出现在以前贵到做不了的问题上。对选题的含义是：**找那些便宜预测会带来巨大商业影响的项目**——哪里你会雇很多人去做预测，而现在这样做并不可行。
 
-![What does your product need?：Spotify Discover Weekly 引文，Three Principles for Designing ML-Powered Products，October 2019](slides/36_what_your_product_needs.jpg)
+![What does your product need?：Spotify Discover Weekly 引文，Three Principles for Designing ML-Powered Products，October 2019](slides/36_what_your_product_needs.webp)
 
 第二个心智模型是想清楚**你的产品需要什么**。Josh 很喜欢 Spotify 的文章 **Three Principles for Designing ML-Powered Products**（**October 2019**）。文章谈他们开发 **Discover Weekly** 时用的原则，他认为这是 Spotify 最有力的功能之一。
 
@@ -522,7 +522,7 @@ Josh 强调：**ML 项目的门槛应当是，项目的价值不仅要盖过开�
 
 他们的想法是：这**减少了用户的摩擦**——不用自己到处去找，而是每周一早上把音乐装在一个整齐的小包裹里送到你面前。这让产品好很多，也是想 ML 项目点子的一种容易办法。
 
-![What is ML good at? Software 2.0 (Andrej Karpathy)：Gradient descent can write code better than you. I'm sorry.](slides/37_software_2_0_karpathy.jpg)
+![What is ML good at? Software 2.0 (Andrej Karpathy)：Gradient descent can write code better than you. I'm sorry.](slides/37_software_2_0_karpathy.webp)
 
 第三个角度是：机器学习特别擅长哪类问题。代表文章是 **Andrej Karpathy** 的 **Software 2.0**。屏幕推文：
 
@@ -536,7 +536,7 @@ Josh 强调：**ML 项目的门槛应当是，项目的价值不仅要盖过开�
 
 第四个心智模型是看**同行业其他人在用 ML 做什么**。有不少资源可以用来找别人的成功故事。
 
-![What are other people doing? Netflix Research 用例词云](slides/38_netflix_use_cases.jpg)
+![What are other people doing? Netflix Research 用例词云](slides/38_netflix_use_cases.webp)
 
 Josh 很喜欢这篇覆盖 Netflix 机器学习用例光谱的材料。来源：**Human-Centric Machine Learning Infrastructure @Netflix (Ville Tuulos, InfoQ 2019)**。词云可读标签包括：
 
@@ -556,7 +556,7 @@ Josh 很喜欢这篇覆盖 Netflix 机器学习用例光谱的材料。来源：
 - Cluster Tweets
 - Optimal CDN Caching
 
-![What are other people doing? 2020 state of enterprise machine learning (Algorithmia, 2020) 气泡图](slides/39_algorithmia_use_case_frequency.jpg)
+![What are other people doing? 2020 state of enterprise machine learning (Algorithmia, 2020) 气泡图](slides/39_algorithmia_use_case_frequency.webp)
 
 还有各类行业报告。这张是 **2020 state of enterprise machine learning (Algorithmia, 2020)** 的摘要，标题 **Machine learning use case frequency**。气泡上印出的比例：
 
@@ -581,7 +581,7 @@ Josh 很喜欢这篇覆盖 Netflix 机器学习用例光谱的材料。来源：
 | Filtering assets and content | **14%** |
 | Building brand awareness | **14%** |
 
-![What are other people doing?：大公司论文，以及早期阶段公司的博客](slides/40_papers_and_blog_posts.jpg)
+![What are other people doing?：大公司论文，以及早期阶段公司的博客](slides/40_papers_and_blog_posts.webp)
 
 更一般地：
 
@@ -590,7 +590,7 @@ Josh 很喜欢这篇覆盖 Netflix 机器学习用例光谱的材料。来源：
 
 口播：看最大科技公司的论文，通常能了解这些公司想用 ML 构建什么、怎么做。仍然相当重视 ML 的早期科技公司，更可能把这些洞见写成博客，而不是论文。
 
-![Case studies：Airbnb、Netflix、Booking.com、Lyft、Instacart、Dropbox、Uber、Spotify 等案例](slides/41_case_studies.jpg)
+![Case studies：Airbnb、Netflix、Booking.com、Lyft、Instacart、Dropbox、Uber、Spotify 等案例](slides/41_case_studies.webp)
 
 Josh 说这份清单不是他编的，但很有价值，想找选题和做法上的灵感时值得过一遍。屏幕列表：
 
@@ -613,7 +613,7 @@ Booking.com 那一条末尾在屏幕上多了 **Asdf**，是幻灯片上的残�
 
 回到排序框架：前面讲了哪些 ML 项目可能高影响，接下来评估正在考虑的项目的**成本**。
 
-![Assessing feasibility of ML projects：成本金字塔 Problem difficulty / Accuracy requirement / Data availability，以及右侧 Main considerations](slides/42_feasibility_cost_drivers.jpg)
+![Assessing feasibility of ML projects：成本金字塔 Problem difficulty / Accuracy requirement / Data availability，以及右侧 Main considerations](slides/42_feasibility_cost_drivers.webp)
 
 Josh 认为 ML 产品项目的成本主要有三个驱动因素，按他给出的重要性：
 
@@ -654,7 +654,7 @@ Josh 认为 ML 产品项目的成本主要有三个驱动因素，按他给出�
 
 ## 19. 准确率要求为什么特别贵
 
-![Why are accuracy requirements so important?：Project cost 随 Required accuracy 50%、90%、99%、99.9% 超线性上升](slides/43_accuracy_requirement_cost_curve.jpg)
+![Why are accuracy requirements so important?：Project cost 随 Required accuracy 50%、90%、99%、99.9% 超线性上升](slides/43_accuracy_requirement_cost_curve.webp)
 
 屏幕标题 **Why are accuracy requirements so important?** 纵轴 **Project cost**，横轴 **Required accuracy**，刻度 **50%、90%、99%、99.9%、…**。曲线向上加速。旁注：
 
@@ -664,7 +664,7 @@ Josh 认为 ML 产品项目的成本主要有三个驱动因素，按他给出�
 
 ## 20. 可行性很难判断：漫画、围棋与“1 秒规则”
 
-![It’s hard to reason about what’s feasible in ML：xkcd 风格漫画，GIS 查找与识别鸟](slides/44_hard_to_reason_feasibility_comic.jpg)
+![It’s hard to reason about what’s feasible in ML：xkcd 风格漫画，GIS 查找与识别鸟](slides/44_hard_to_reason_feasibility_comic.webp)
 
 漫画对话：
 
@@ -677,7 +677,7 @@ Josh 认为 ML 产品项目的成本主要有三个驱动因素，按他给出�
 
 Josh 喜欢这张漫画有两个原因。第一，它点出 ML 系统的核心性质：**哪些问题对计算机容易、哪些难，并不总是直观的。** 在 **2010** 年，做 GIS 查找超级容易，而判断一张照片是不是鸟，是“一个研究团队加五年”那种难度。第二，评估 ML 可行性的另一个挑战是**领域变化太快**：如果不跟上最新进展，你对什么可行的理解很快就会过时。做一个判断照片是不是鸟的应用，已经不再是研究团队五年的问题，而是**一次 API 调用加 15 分钟**那种问题。所以他对后面所说的内容请大家有所保留，因为 ML 项目的可行性出了名地难以预测。
 
-![What’s still hard in machine learning?：1997 年纽约时报关于围棋的引文，圈出 July 1997](slides/45_go_hundred_years_quote.jpg)
+![What’s still hard in machine learning?：1997 年纽约时报关于围棋的引文，圈出 July 1997](slides/45_go_hundred_years_quote.webp)
 
 另一个例子。屏幕引文：
 
@@ -687,11 +687,11 @@ Josh 喜欢这张漫画有两个原因。第一，它点出 ML 系统的核心�
 
 口播：90 年代末，《纽约时报》在谈 AI 系统在国际象棋上击败人类时，预测计算机要 **一百年** 才能在围棋上击败人类，甚至更久。不到 **20 年**后，DeepMind 的机器学习系统在围棋上击败了世界上最好的人类。这类预测出了名地难做，但仍然值得讨论。
 
-![AlphaGo 对局现场照片](slides/46_alphago_match.jpg)
+![AlphaGo 对局现场照片](slides/46_alphago_match.webp)
 
 随后画面是 AlphaGo 对局：棋手隔着棋盘对坐，背景屏幕写着 **Google DeepMind Challenge Match**。对应口播里 DeepMind 系统击败顶尖人类棋手。
 
-![What’s still hard in machine learning? Andrew Ng 的 1 秒规则，以及例子与反例](slides/47_one_second_rule_counterexamples.jpg)
+![What’s still hard in machine learning? Andrew Ng 的 1 秒规则，以及例子与反例](slides/47_one_second_rule_counterexamples.webp)
 
 一个常听到的可行性启发式来自 **Andrew Ng**。推文原文：
 
@@ -711,7 +711,7 @@ Josh 认为这**其实不是判断 AI 能做什么的好启发式**，但因为�
 
 ## 21. 现在仍然难的问题，以及难题的类型
 
-![What’s still hard in machine learning? Unsupervised learning 被划掉；Reinforcement learning；有限领域中在大量数据和算力下显出希望](slides/48_reinforcement_learning_still_hard.jpg)
+![What’s still hard in machine learning? Unsupervised learning 被划掉；Reinforcement learning；有限领域中在大量数据和算力下显出希望](slides/48_reinforcement_learning_still_hard.webp)
 
 有几件事可以说**肯定仍然很难**。幻灯片里保留了 2018 年开课时被认为非常难、但他现在不再认为特别难的内容，**无监督学习（Unsupervised learning）**就是其中之一，屏幕上被划掉。
 
@@ -720,7 +720,7 @@ Josh 认为这**其实不是判断 AI 能做什么的好启发式**，但因为�
 
 口播：强化学习问题对真实世界用例来说，往往仍然不太可行；不过在有大量数据和算力的有限领域，强化学习可以用来解决真实世界问题。
 
-![What’s still hard in supervised learning? 九项清单，右侧 Example of a Bongard Problem](slides/49_still_hard_supervised_learning.jpg)
+![What’s still hard in supervised learning? 九项清单，右侧 Example of a Bongard Problem](slides/49_still_hard_supervised_learning.webp)
 
 在监督学习内部，仍有难题。屏幕列表：
 
@@ -738,7 +738,7 @@ Josh 认为这**其实不是判断 AI 能做什么的好启发式**，但因为�
 
 口播：问答在过去几年进步很大，但系统仍不完美。文本摘要、视频预测也在列。构建 3D 模型是他会说很难的例子，但有了 **NeRF** 及其衍生，比以往更可行。真实世界语音识别指的是：离开干净数据集，在嘈杂房间里能否识别人们在说什么。还有抵抗对抗样本。做数学也在列，尽管过去几个月这个问题也有很多进展。还有解字谜和 **Bongard problems**，后者是视觉类比问题。这是一份即使在监督学习里仍然困难的清单。
 
-![What types of problems are hard? 输出复杂、需要可靠性、需要泛化](slides/50_what_types_of_problems_are_hard.jpg)
+![What types of problems are hard? 输出复杂、需要可靠性、需要泛化](slides/50_what_types_of_problems_are_hard.webp)
 
 能否更有条理地判断哪类问题仍然难？
 
@@ -756,7 +756,7 @@ Josh 认为这**其实不是判断 AI 能做什么的好启发式**，但因为�
 
 ## 22. 如何做一次 ML 可行性评估
 
-![How to run a ML feasibility assessment：A 到 G](slides/51_feasibility_assessment.jpg)
+![How to run a ML feasibility assessment：A 到 G](slides/51_feasibility_assessment.webp)
 
 **How to run a ML feasibility assessment**
 
@@ -776,7 +776,7 @@ G 的开头被左下角摄像头挡住，画面上能看到 **you sure you need 
 
 下一点：并不是所有 ML 项目都有相同的特征，所以**不应该用同一种方式规划所有 ML 项目**。Josh 按它们**如何与真实用户交互**，讲三类原型，以及这对可行性和如何有效推进项目的含义。
 
-![Machine learning product archetypes：Definition，Software 2.0、Human-in-the-loop、Autonomous systems](slides/52_archetypes_definition.jpg)
+![Machine learning product archetypes：Definition，Software 2.0、Human-in-the-loop、Autonomous systems](slides/52_archetypes_definition.webp)
 
 **Definition**
 
@@ -792,7 +792,7 @@ G 的开头被左下角摄像头挡住，画面上能看到 **you sure you need 
 - **Human-in-the-loop**：拿系统里目前没有自动化、但人类正在做或可以做的事，用基于 ML 的工具补充他们的判断，帮助他们把工作做得更好、更高效或更准确；通过给出建议，让他们不必对每一个数据点都从头做，从而在很多地方抄近路。这类系统是让最终做决定的人更高效或更有效。
 - **Autonomous systems**：拿人类今天在做的事，或者今天根本没人在做的事，用 ML 完全自动化，直到判断这一步完全不需要人。
 
-![Machine learning product archetypes：Examples](slides/53_archetypes_examples.jpg)
+![Machine learning product archetypes：Examples](slides/53_archetypes_examples.webp)
 
 **Examples**
 
@@ -808,7 +808,7 @@ G 的开头被左下角摄像头挡住，画面上能看到 **you sure you need 
 - Human-in-the-loop：把手绘草图变成幻灯片。另一端仍有人在评估这些草图的质量，然后才拿到客户或干系人面前，所以是人在环中，但可能给这个人省很多时间。邮件自动补全：用过 Gmail 的人见过它建议对收到的邮件做简短回复；你决定这封邮件是否真的发出去，所以它不是自动化系统，而是人在环中。还有帮助放射科医生更快完成工作。
 - Autonomous systems：完全自动驾驶。车里甚至可能没有方向盘，即使想打断系统接管，也可能做不到，或者系统并不是设计成让你经常这样做。完全自动化的客户支持：在公司网站上和客服交互，却没有和人工坐席说话的选项，或者很难转到人工。还有把网站设计完全自动化，让不是设计专家的人点一个按钮就能得到为他们设计的网站。
 
-![Machine learning product archetypes：Key questions，虚线框标出 data flywheel](slides/54_archetypes_key_questions.jpg)
+![Machine learning product archetypes：Key questions，虚线框标出 data flywheel](slides/54_archetypes_key_questions.webp)
 
 **Key questions**
 
@@ -826,7 +826,7 @@ G 的开头被左下角摄像头挡住，画面上能看到 **you sure you need 
 
 ## 24. 数据飞轮
 
-![Data flywheels：More users → More data → Better model；Do you have a data loop? Automatically collect data (and ideally labels) from your users](slides/55_data_flywheel_data_loop.jpg)
+![Data flywheels：More users → More data → Better model；Do you have a data loop? Automatically collect data (and ideally labels) from your users](slides/55_data_flywheel_data_loop.webp)
 
 数据飞轮是一个**良性循环**：模型变好，就能用更好的模型做出更好的产品，从而获得更多用户；用户更多，就会产生更多数据，用来做出更好的模型。循环上的三个节点是 **More users**、**More data**、**Better model**。
 
@@ -836,17 +836,17 @@ G 的开头被左下角摄像头挡住，画面上能看到 **you sure you need 
 
 也就是自动从用户那里收集数据，并决定标注哪些数据点，或者至少有做这些事的流程。
 
-![Data flywheels：Your job as ML practitioner 指向从 More data 到 Better model](slides/56_data_flywheel_ml_practitioner.jpg)
+![Data flywheels：Your job as ML practitioner 指向从 More data 到 Better model](slides/56_data_flywheel_ml_practitioner.webp)
 
 要让更多数据变成更好的模型，这是 **ML 从业者的工作**：**Your job as ML practitioner**。你需要能把更多数据、更细粒度的数据、更多标签，转化成对用户表现更好的模型。
 
-![Data flywheels：Do better predictions make the product better?](slides/57_data_flywheel_better_predictions.jpg)
+![Data flywheels：Do better predictions make the product better?](slides/57_data_flywheel_better_predictions.webp)
 
 要让更好的模型带来更多用户，需要确认：**更好的预测是否真的让产品变得更好？** 屏幕原文：**Do better predictions make the product better?**
 
 ## 25. 原型在影响–可行性矩阵上的位置，以及如何移动
 
-![Machine learning project archetypes：Autonomous systems 在左上，Human-in-the-loop 居中，Software 2.0 在右下](slides/58_archetypes_impact_feasibility.jpg)
+![Machine learning project archetypes：Autonomous systems 在左上，Human-in-the-loop 居中，Software 2.0 在右下](slides/58_archetypes_impact_feasibility.webp)
 
 三类原型在前面的可行性与影响矩阵上有不同取舍。横轴 **Feasibility (e.g., cost)**，纵轴 **Impact**。
 
@@ -854,17 +854,17 @@ G 的开头被左下角摄像头挡住，画面上能看到 **you sure you need 
 - **Autonomous systems** 在左上：很难构建，因为准确率要求通常很高；但影响可以很高，因为你在替换一个实际上还不存在的东西。
 - **Human-in-the-loop** 在中间：可以用这种 ML 产品范式做出以前不可能存在的东西，但影响没有那么高，因为仍然需要人在环中，用他们的判断来补充机器学习模型。
 
-![Software 2.0 向右上移动：Implement a data loop that allows you to improve on this task and future ones](slides/59_software20_implement_data_loop.jpg)
+![Software 2.0 向右上移动：Implement a data loop that allows you to improve on this task and future ones](slides/59_software20_implement_data_loop.webp)
 
 可以在矩阵上移动这些项目，让它们更可能成功。
 
 对 Software 2.0，可以通过实现数据回路来提高影响：**Implement a data loop that allows you to improve on this task and future ones**。这样可以建立前面说的持续改进的数据飞轮，并可能用用户与系统交互时收集的数据，在未来自动化更多任务。例如前面的 IDE 代码补全：如果在做类似 **GitHub Copilot** 的东西，想想从中收集的数据未来还能用来构建什么。
 
-![Human-in-the-loop 向右移动：Good product design. Release a ‘good enough’ version](slides/60_hitl_product_design_good_enough.jpg)
+![Human-in-the-loop 向右移动：Good product design. Release a ‘good enough’ version](slides/60_hitl_product_design_good_enough.webp)
 
 人在环中的系统可以通过**好的产品设计**变得更可行：**Good product design. Release a ‘good enough’ version**。产品里的设计范式可以降低这类系统的准确率要求，后面的课会再讲。另一种办法是换一种心态：**先把系统做到够好，再发布到真实世界**，开始看真实用户如何与它交互，并用环中人类给的反馈把模型做得更好。
 
-![Autonomous systems 向右移动：Add humans in the loop. Add guardrails and/or limit initial scope.](slides/61_autonomous_guardrails_humans.jpg)
+![Autonomous systems 向右移动：Add humans in the loop. Add guardrails and/or limit initial scope.](slides/61_autonomous_guardrails_humans.webp)
 
 自主系统可以通过加护栏、或者在某些情况下把人加回环中，变得更可行：**Add humans in the loop. Add guardrails and/or limit initial scope.** 可以把它想成自动驾驶的做法：项目早期让安全员在环中，或者引入远程操作，在看起来要出问题时由人接管。
 
@@ -872,7 +872,7 @@ G 的开头被左下角摄像头挡住，画面上能看到 **you sure you need 
 
 尽管讲了这么多可行性，以及 ML 引入的复杂度，Josh 并不是说在开始用 ML 之前必须做大量规划。**确认你做的是对的项目，然后直接开始。**
 
-![Avoiding tool fetishization：不需要完美模型，也不需要完美基础设施](slides/62_avoiding_tool_fetishization.jpg)
+![Avoiding tool fetishization：不需要完美模型，也不需要完美基础设施](slides/62_avoiding_tool_fetishization.webp)
 
 他看到过去几年越来越多的一种失败模式是掉进**工具崇拜（tool fetishization）**。过去几年 ML 里很好的一件事是 MLOps 的兴起，随之市场上出现了大量帮助 ML 流程不同部分的工具。他注意到，这让很多人觉得开始之前必须有完美的工具。
 
@@ -884,7 +884,7 @@ G 的开头被左下角摄像头挡住，画面上能看到 **you sure you need 
 
 口播：不需要完美工具，也不需要完美模型。Google 或 Uber 在做某件事，比如技术栈里有特征存储，或者用某种方式提供模型，**不代表你也需要**。这门课会试着讲中间地带：从生产角度看把事情做对，但不要在项目早期引入过多复杂度。这也是为什么 FSDL 是一门关于**务实地构建 ML 产品**的课，而不是一门关注最先进、最好基础设施的 MLOps 课。
 
-![MLOps at reasonable scale：The “reasonable” scale (RS)](slides/63_mlops_at_reasonable_scale.jpg)
+![MLOps at reasonable scale：The “reasonable” scale (RS)](slides/63_mlops_at_reasonable_scale.webp)
 
 他推荐一场关于 **MLOps at reasonable scale** 的演讲，以及配套的博客和相关材料。屏幕标题 **The “reasonable” scale (RS)**：
 
@@ -897,7 +897,7 @@ G 的开头被左下角摄像头挡住，画面上能看到 **you sure you need 
 
 口播：中心论点是**你不是 Google**。你大概有有限的算力预算，而不是整个云；团队人数有限；预算不是无限的；数据也有限。你和 Uber 或 Google 的这些差别，会影响什么技术栈适合你要解决的问题，所以值得把这些情况分开想。如果想了解一家公司在不做 Uber 规模的前提下，做了什么、推荐什么 ML 技术栈，可以看这个演讲。
 
-![Summary：ML 增加复杂度，要考虑是否真的需要；确保所做的事影响高，否则可能被砍](slides/64_summary_when_to_use_ml.jpg)
+![Summary：ML 增加复杂度，要考虑是否真的需要；确保所做的事影响高，否则可能被砍](slides/64_summary_when_to_use_ml.webp)
 
 这一部分的小结：
 
@@ -910,7 +910,7 @@ G 的开头被左下角摄像头挡住，画面上能看到 **you sure you need 
 
 最后一个主题：决定开始一个 ML 项目之后，执行时会经过哪些步骤。这也给出课程其他内容的提纲。
 
-![Running case study - pose estimation：(x, y, z) Position (L2 loss)；(φ, θ, ψ) Orientation (L2 loss)](slides/65_case_study_pose_estimation.jpg)
+![Running case study - pose estimation：(x, y, z) Position (L2 loss)；(φ, θ, ψ) Orientation (L2 loss)](slides/65_case_study_pose_estimation.webp)
 
 贯穿案例是 Josh 在 OpenAI 时做过的问题的修改版：**位姿估计（pose estimation）**。目标是做一个运行在机器人上的系统，用机器人的摄像头画面，估计场景中每个物体在 3D 空间中的**位置**和**朝向 / 旋转**，供下游任务使用，特别是喂给另一个模型，告诉机器人怎样抓取场景中的不同物体。
 
@@ -921,13 +921,13 @@ G 的开头被左下角摄像头挡住，画面上能看到 **you sure you need 
 
 来源：**Xiang, Yu, et al. "PoseCNN: A Convolutional Neural Network for 6D Object Pose Estimation in Cluttered Scenes." arXiv preprint arXiv:1711.00199 (2017).**
 
-![Full Stack Robotics works on grasping：位姿输入 Grasp model，输出 Motor commands](slides/66_grasping_system.jpg)
+![Full Stack Robotics works on grasping：位姿输入 Grasp model，输出 Motor commands](slides/66_grasping_system.webp)
 
 **Full Stack Robotics works on grasping**。位置 `(x, y, z)` 和朝向 `(φ, θ, ψ)` 进入 **Grasp model**，输出 **Motor commands**。下方是机械臂抓取物体的连续画面。
 
 ## 28. ML 项目生命周期
 
-![Lifecycle of a ML project：Planning & project setup 的活动](slides/67_lifecycle_planning.jpg)
+![Lifecycle of a ML project：Planning & project setup 的活动](slides/67_lifecycle_planning.webp)
 
 ML 项目和其他项目一样，从 **Planning & project setup** 开始。对位姿估计，这一阶段的活动是：
 
@@ -939,7 +939,7 @@ ML 项目和其他项目一样，从 **Planning & project setup** 开始。对�
 
 口播：包括决定到底要不要做位姿估计、这件事要花多少钱、需要分配什么资源、考虑伦理影响等。这一讲前面谈的很多内容都属于这里。
 
-![Lifecycle：Data collection & labeling 的活动](slides/68_lifecycle_data_collection.jpg)
+![Lifecycle：Data collection & labeling 的活动](slides/68_lifecycle_data_collection.webp)
 
 规划之后进入 **Data collection & labeling**：
 
@@ -950,7 +950,7 @@ ML 项目和其他项目一样，从 **Planning & project setup** 开始。对�
 
 口播：收集要用来训练模型的物体集合；架设相机等传感器，捕捉这些物体的信息；实际拍摄这些物体；并想办法用真值标注图像，例如图像中物体的位姿。
 
-![Lifecycle：数据收集反馈到规划。Too hard to get data；更容易标注另一个任务](slides/69_lifecycle_data_feedback_to_planning.jpg)
+![Lifecycle：数据收集反馈到规划。Too hard to get data；更容易标注另一个任务](slides/69_lifecycle_data_feedback_to_planning.webp)
 
 Josh 强调：这**不是一条直线**。ML 项目往往非常迭代，随着对问题了解更多，每个阶段都可以反馈到它之前的任何阶段。
 
@@ -961,7 +961,7 @@ Josh 强调：这**不是一条直线**。ML 项目往往非常迭代，随着�
 
 例如发现获取数据实在太难；或者很难标注物体在 3D 空间中的位姿，但标注逐像素分割便宜得多。于是可以用对数据收集和标注的认识，重新规划一个更好的项目。
 
-![Lifecycle：Training & debugging 的活动](slides/70_lifecycle_training_debugging.jpg)
+![Lifecycle：Training & debugging 的活动](slides/70_lifecycle_training_debugging.webp)
 
 有了一些数据之后，进入 **Training & debugging**：
 
@@ -972,7 +972,7 @@ Josh 强调：这**不是一条直线**。ML 项目往往非常迭代，随着�
 
 口播：先实现一个不用复杂神经网络的基线，只用一些 **OpenCV** 函数。基线能工作之后，再找一个先进模型并复现它，调试自己的实现，针对任务迭代模型，做超参数搜索，直到在任务上表现良好。
 
-![Lifecycle：训练反馈到数据。Collect more data；Realize data labeling is unreliable](slides/71_lifecycle_training_back_to_data.jpg)
+![Lifecycle：训练反馈到数据。Collect more data；Realize data labeling is unreliable](slides/71_lifecycle_training_back_to_data.webp)
 
 训练可以回到数据收集和标注：
 
@@ -981,7 +981,7 @@ Josh 强调：这**不是一条直线**。ML 项目往往非常迭代，随着�
 
 可能发现其实需要更多数据，或者发现一直用来标注数据的流程有问题，标注流程需要重做。
 
-![Lifecycle：训练一路回到规划。Realize task is too hard；需求互相取舍](slides/72_lifecycle_training_back_to_planning.jpg)
+![Lifecycle：训练一路回到规划。Realize task is too hard；需求互相取舍](slides/72_lifecycle_training_back_to_planning.webp)
 
 也可以一路回到项目规划：
 
@@ -990,7 +990,7 @@ Josh 强调：这**不是一条直线**。ML 项目往往非常迭代，随着�
 
 可能发现任务比想象的难得多，或者规划阶段定下的需求互相取舍，需要重新看哪些最重要。例如，位姿估计的准确率要求是 **0.1 厘米**（十分之一厘米），同时推理延迟要求是在机器人硬件上 **0.01 秒**（百分之一秒）跑完。后来可能发现：可以达到很紧的准确率，或者可以做到很快的推理，但两者同时做到很难。能不能放松其中一个假设？
 
-![Lifecycle：Deploying & testing 的活动](slides/73_lifecycle_deploying_testing.jpg)
+![Lifecycle：Deploying & testing 的活动](slides/73_lifecycle_deploying_testing.webp)
 
 离线把模型训练到还不错之后，目标是部署它、在真实世界里测试，再用这些信息决定下一步。**Deploying & testing**：
 
@@ -1000,7 +1000,7 @@ Josh 强调：这**不是一条直线**。ML 项目往往非常迭代，随着�
 
 口播：在推给真实用户之前，先在实验室里试点抓取系统，在接近真实的场景里测试。也可能写测试来防止回归，并评估模型偏差。然后最终上线到生产，监控它，并持续改进。
 
-![Lifecycle：部署回到训练。Doesn’t work in the lab - keep improving accuracy of model](slides/74_lifecycle_deploy_back_to_training.jpg)
+![Lifecycle：部署回到训练。Doesn’t work in the lab - keep improving accuracy of model](slides/74_lifecycle_deploy_back_to_training.webp)
 
 部署可以回到训练和调试：
 
@@ -1008,7 +1008,7 @@ Josh 强调：这**不是一条直线**。ML 项目往往非常迭代，随着�
 
 常常会发现，在离线数据集上表现很好的模型，到了真实世界并不像想的那么好。可能是当初的准确率要求不对，实际需要比想象的更准；也可能是所看的准确率指标，并不是下游任务成功真正重要的指标。这会让你回到训练阶段。
 
-![Lifecycle：部署回到数据。修复训练与部署的数据不匹配；收集更多数据；挖掘难例](slides/75_lifecycle_deploy_back_to_data.jpg)
+![Lifecycle：部署回到数据。修复训练与部署的数据不匹配；收集更多数据；挖掘难例](slides/75_lifecycle_deploy_back_to_data.webp)
 
 也可以回到数据收集和标注。在真实世界里常见的问题是，收集的训练数据和测试时实际看到的数据之间存在不匹配：
 
@@ -1018,7 +1018,7 @@ Josh 强调：这**不是一条直线**。ML 项目往往非常迭代，随着�
 
 可以用这些认识去收集更多数据，或者挖掘生产中发现的失败案例。
 
-![Lifecycle：部署一路回到规划。指标没有驱动下游行为；真实世界表现不好则重看需求](slides/76_lifecycle_deploy_back_to_planning.jpg)
+![Lifecycle：部署一路回到规划。指标没有驱动下游行为；真实世界表现不好则重看需求](slides/76_lifecycle_deploy_back_to_planning.webp)
 
 最后，也可以一路回到项目规划：
 
@@ -1027,7 +1027,7 @@ Josh 强调：这**不是一条直线**。ML 项目往往非常迭代，随着�
 
 抓取模型准确，不代表机器人真的能成功抓住物体，所以可能需要换一个指标才能真正解决这个任务。也可能发现真实世界表现不够好，需要给模型增加额外要求，例如它必须更快，才能在真实机器人上运行。
 
-![Lifecycle：Cross-project infrastructure（Team & hiring、Infra & tooling）与 Per-project activities](slides/77_lifecycle_cross_project_infrastructure.jpg)
+![Lifecycle：Cross-project infrastructure（Team & hiring、Infra & tooling）与 Per-project activities](slides/77_lifecycle_cross_project_infrastructure.webp)
 
 以上是任何一个具体 ML 项目里会做的活动。要成功，还有一些**跨项目**的东西：
 
@@ -1044,7 +1044,7 @@ Josh 强调：这**不是一条直线**。ML 项目往往非常迭代，随着�
 
 ## 29. 收尾
 
-![Wrapping up：ML 复杂，要用是因为需要它并且它会创造价值，它不是万能药；尽管如此，开始不需要完美设置；一起走项目生命周期](slides/78_wrapping_up.jpg)
+![Wrapping up：ML 复杂，要用是因为需要它并且它会创造价值，它不是万能药；尽管如此，开始不需要完美设置；一起走项目生命周期](slides/78_wrapping_up.webp)
 
 **Wrapping up**
 

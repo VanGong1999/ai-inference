@@ -39,11 +39,11 @@
 
 ## 1. 开场：vLLM 一周年与定位
 
-![Neural Magic 片头：The Future of AI is Open](slides/01_title_neural_magic.jpg)
+![Neural Magic 片头：The Future of AI is Open](slides/01_title_neural_magic.webp)
 
 开场片头是 Neural Magic 品牌页：**「The Future of AI is Open」**、`neuralmagic.com`。本集由 Neural Magic 与 vLLM 维护者联合主持。
 
-![About vLLM：模型 / 硬件 / 优化三支柱](slides/02_about_vllm.jpg)
+![About vLLM：模型 / 硬件 / 优化三支柱](slides/02_about_vllm.webp)
 
 **Simon Mo** 先做 vLLM 速览（口播与幻灯一致，幻灯文字更干净）：
 
@@ -67,7 +67,7 @@
 
 ## 2. Neural Magic 是谁、做什么
 
-![About Neural Magic 与 nm-vllm 企业推理服务器架构图](slides/03_about_neural_magic.jpg)
+![About Neural Magic 与 nm-vllm 企业推理服务器架构图](slides/03_about_neural_magic.webp)
 
 **Michael Goin** 介绍 Neural Magic：
 
@@ -87,9 +87,9 @@
 
 ## 3. What's New：vLLM v0.5.0
 
-![What's New in vLLM v0.5.0 总览（量化 / 接口 / 硬件 / 杂项）](slides/04_whats_new_v050.jpg)
+![What's New in vLLM v0.5.0 总览（量化 / 接口 / 硬件 / 杂项）](slides/04_whats_new_v050.webp)
 
-![同一张 v0.5.0 幻灯的后续讲解画面](slides/04b_whats_new_v050_continued.jpg)
+![同一张 v0.5.0 幻灯的后续讲解画面](slides/04b_whats_new_v050_continued.webp)
 
 本集「大版本」新闻是 **v0.5.0**（口播称 big minor release）。幻灯分四块；下列以**屏幕文字 + 口播**整理。
 
@@ -132,9 +132,9 @@
 
 ## 4. 征集贡献：Issue Requests For Help
 
-![vLLM Issue Requests For Help 列表](slides/05_issue_requests_for_help.jpg)
+![vLLM Issue Requests For Help 列表](slides/05_issue_requests_for_help.webp)
 
-![讲解征集议题时的同页画面](slides/05b_issue_requests_discuss.jpg)
+![讲解征集议题时的同页画面](slides/05b_issue_requests_discuss.webp)
 
 Michael 列出希望社区推进的议题（标题以屏幕为准；编号 OCR 偶有截断，下列能看清的已核对，其余标「以屏幕为准」）：
 
@@ -162,9 +162,9 @@ Michael 列出希望社区推进的议题（标题以屏幕为准；编号 OCR �
 
 ## 5. FP8 Quantization：精度与吞吐数字
 
-![FP8：Llama 3 70B 精度条形图 + 吞吐条形图 + HF 模型合集](slides/06_fp8_quantization.jpg)
+![FP8：Llama 3 70B 精度条形图 + 吞吐条形图 + HF 模型合集](slides/06_fp8_quantization.webp)
 
-![FP8 资源与模型列表特写时机](slides/06b_fp8_models_resources.jpg)
+![FP8 资源与模型列表特写时机](slides/06b_fp8_models_resources.webp)
 
 本页内容曾在 **第 4 次 vLLM Meetup** 分享过；本集再贴一次，并指向新文档与模型合集。
 
@@ -209,9 +209,9 @@ Hugging Face 合集标题约 **「FP8 LLMs for vLLM」**（Neural Magic），幻
 
 ## 6. Q&A：OpenAI 兼容 Tool Use
 
-![Let's Get to Your Questions：先出现 Tool Use 议题](slides/07_qa_tool_use_streaming.jpg)
+![Let's Get to Your Questions：先出现 Tool Use 议题](slides/07_qa_tool_use_streaming.webp)
 
-![四条问答议程齐全的幻灯](slides/08_qa_full_agenda.jpg)
+![四条问答议程齐全的幻灯](slides/08_qa_full_agenda.webp)
 
 幻灯第一条（口播核对 PR 号为 **#5649** Auto Tool draft）：
 
@@ -270,7 +270,7 @@ Michael 表示会补更好的 **AsyncLLMEngine + async for** 示例（甚至 Gra
 
 ## 8. Q&A：AWQ / GPTQ / Marlin 与硬件差异
 
-![讨论 AWQ / GPTQ / Marlin 时的问答幻灯](slides/08b_qa_marlin_awq_gptq.jpg)
+![讨论 AWQ / GPTQ / Marlin 时的问答幻灯](slides/08b_qa_marlin_awq_gptq.webp)
 
 幻灯第四条：
 
@@ -303,7 +303,7 @@ Michael 表示会补更好的 **AsyncLLMEngine + async for** 示例（甚至 Gra
 
 ## 9. Q&A：`quantization=` 参数要不要手填
 
-![量化参数与后续开放问答阶段](slides/08c_qa_quant_args.jpg)
+![量化参数与后续开放问答阶段](slides/08c_qa_quant_args.webp)
 
 听众困惑：文档里有 **`gptq_marlin` / `marlin`** 等，不知道该不该手动设 `quantization=`。
 
@@ -375,7 +375,7 @@ Kyle：按文档 **Build from Source** 构建时，设置
 
 ## 13. Q&A：权重激活 FP8 vs KV Cache FP8（重点）
 
-![讲解 FP8 权重激活与 KV Cache FP8 差异时的画面](slides/08d_qa_fp8_vs_kvcache.jpg)
+![讲解 FP8 权重激活与 KV Cache FP8 差异时的画面](slides/08d_qa_fp8_vs_kvcache.webp)
 
 Kyle 观察到：自己在 **Tesla** 类设备上可以设 **KV cache dtype = fp8**，却不能跑 **模型权重的 FP8 量化**——两者都叫 FP8，非常容易混。
 
@@ -414,9 +414,9 @@ Michael 把两条路径拆开（本集最重要的概念澄清之一；下期 Of
 
 ## 14. 社区参与、下次专题与收尾
 
-![Get Involved With the Community](slides/09_get_involved_community.jpg)
+![Get Involved With the Community](slides/09_get_involved_community.webp)
 
-![社区行动号召收尾页](slides/09b_get_involved_close.jpg)
+![社区行动号召收尾页](slides/09b_get_involved_close.webp)
 
 幻灯行动项：
 
@@ -429,7 +429,7 @@ Michael 把两条路径拆开（本集最重要的概念澄清之一；下期 Of
 
 口播预告：后续双周 Office Hours 会有 **FP8 专题**，系统讲清 **FP8 量化 vs KV cache 量化**；也欢迎像 Kyle 这样分享 use case / deep dive（tool calling 专题被点名期待）。
 
-![THANK YOU：Michael Goin 与 Simon Mo](slides/10_thank_you.jpg)
+![THANK YOU：Michael Goin 与 Simon Mo](slides/10_thank_you.webp)
 
 收尾页：**Michael Goin**（Engineering Lead, Neural Magic）与 **Simon Mo**（vLLM Maintainer, UC Berkeley PhD Student）。恭喜 vLLM 一周年，两周后再见。
 

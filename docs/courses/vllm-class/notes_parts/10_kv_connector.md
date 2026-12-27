@@ -35,7 +35,7 @@
 - **MooncakeConnector / MooncakeStoreConnector**：前者做 **P2P KV 直传**（常用于 PD 分离），后者做 **KV Cache Offloading** 到分布式池。
 - **Transfer Engine（TE） / TENT**：Mooncake 的传输引擎，核心是 **RDMA 零拷贝**；TENT 是其下一代，强调动态加载、自适应路由和秒级容错。
 
-![标题页](../slides/10_ppt_01.jpg)
+![标题页](../slides/10_ppt_01.webp)
 
 *官方课件第 1 页。vLLM MINI LESSON，Yihua Cheng · LMCache Team · 2026.07。*
 
@@ -43,11 +43,11 @@
 
 ## 第 1 章 故事从 CacheGen 开始，第一次尽量少改 vLLM `[0:00:00]` – `[0:16:00]`
 
-![PART 1 分节](../slides/10_ppt_02.jpg)
+![PART 1 分节](../slides/10_ppt_02.webp)
 
 *官方课件第 2 页。PART 1 · KV Connector in vLLM：**KV Connector：vLLM 另一面的接口**。*
 
-![故事的起点：CacheGen](../slides/10_ppt_03.jpg)
+![故事的起点：CacheGen](../slides/10_ppt_03.webp)
 
 *官方课件第 3 页。SIGCOMM 2024 · CACHEGEN。论文：CacheGen: KV Cache Compression and Streaming for Fast Large Language Model Serving（Yuhan Liu et al., SIGCOMM 2024）。*
 
@@ -59,7 +59,7 @@
 
 动机很明确：怎样把这套机制集成进 vLLM，让它在真实推理引擎里跑起来？
 
-![第一次尝试：最小化改动](../slides/10_ppt_04.jpg)
+![第一次尝试：最小化改动](../slides/10_ppt_04.webp)
 
 *官方课件第 4 页。JUNE 2024 · FIRST TRIAL。集成位置：v0 Model Runner 内部。*
 
@@ -76,7 +76,7 @@
 2. **Model forward**：仍由 vLLM 正常执行；
 3. **Store KV cache**：再从 paged cache gather 出来。
 
-![首次官方集成：v0 KV Connector](../slides/10_ppt_05.jpg)
+![首次官方集成：v0 KV Connector](../slides/10_ppt_05.webp)
 
 *官方课件第 5 页。VLLM V0 · KV CONNECTOR。*
 
@@ -94,7 +94,7 @@
 
 ## 第 2 章 迁到 v1：三座大山，以及在原生流程上注入 `[0:16:00]` – `[0:32:00]`
 
-![架构大迁移：三座大山](../slides/10_ppt_06.jpg)
+![架构大迁移：三座大山](../slides/10_ppt_06.webp)
 
 *官方课件第 6 页。v0 是单进程、逐请求 prefill；v1 是进程分离、chunked prefill。connector 必须跟着重构。*
 
@@ -104,7 +104,7 @@ v0 那套「魔改 metadata」在 v1 里走不下去，有三座大山：
 2. **Scheduler 与 Worker 分离**：调度和执行拆到不同进程，scheduling 侧的变动必须透传到各个 worker process。
 3. **Chunked prefill 成为默认**：一个请求的 prefill 被拆成多个 step，KV 的加载与保存时机更复杂。
 
-![v1：在原生流程上注入](../slides/10_ppt_07.jpg)
+![v1：在原生流程上注入](../slides/10_ppt_07.webp)
 
 *官方课件第 7 页。左侧是 vLLM v1 原生四步，右侧是 connector 注入点。*
 
@@ -124,7 +124,7 @@ v1 的设计原则是 **注入，而不是侵入**。原生流程仍是：
 
 后两个接口专门解决：「connector 怎么知道 KV 该放进 paged cache 的哪个位置」。Worker **只按元数据搬运，不做决策**。
 
-![端到端工作流](../slides/10_ppt_08.jpg)
+![端到端工作流](../slides/10_ppt_08.webp)
 
 *官方课件第 8 页。Scheduler 进程在上，Worker 进程在下，外部 KV cache 在底。*
 
@@ -141,13 +141,13 @@ v1 的设计原则是 **注入，而不是侵入**。原生流程仍是：
 
 若 load / forward / store 同步串行，GPU 会在传输时闲着。重叠之后，KV 传输藏在计算背后，端到端时间可以明显缩短。课件给出三种方案。
 
-![重叠计算和传输](../slides/10_ppt_09.jpg)
+![重叠计算和传输](../slides/10_ppt_09.webp)
 
 *官方课件第 9 页。三种方案：Layer-wise Transfer、Request-level Async、L2 Prefetching。*
 
 ### 范式一：逐层传输，边算边传
 
-![Layer-wise Transfer](../slides/10_ppt_10.jpg)
+![Layer-wise Transfer](../slides/10_ppt_10.webp)
 
 *官方课件第 10 页。v1 KV Connector 的第一个版本即内置了 layer-wise transfer。*
 
@@ -158,7 +158,7 @@ v1 的设计原则是 **注入，而不是侵入**。原生流程仍是：
 
 ### 范式二：加载期间先跑别的请求
 
-![Request-level Async](../slides/10_ppt_11.jpg)
+![Request-level Async](../slides/10_ppt_11.webp)
 
 *官方课件第 11 页。该机制由 RedHat 工程师在 v1 KV Connector 上后续贡献落地。*
 
@@ -173,7 +173,7 @@ v1 的设计原则是 **注入，而不是侵入**。原生流程仍是：
 
 ### 范式三：KV 还远时先预取、不占显存
 
-![L2 Prefetching](../slides/10_ppt_12.jpg)
+![L2 Prefetching](../slides/10_ppt_12.webp)
 
 *官方课件第 12 页。思路源自 Dynamo 团队，首先落地于 LMCache。*
 
@@ -183,7 +183,7 @@ v1 的设计原则是 **注入，而不是侵入**。原生流程仍是：
 
 ### 小结
 
-![v1 KV Connector 关键设计](../slides/10_ppt_13.jpg)
+![v1 KV Connector 关键设计](../slides/10_ppt_13.webp)
 
 *官方课件第 13 页。*
 
@@ -197,15 +197,15 @@ v1 的设计原则是 **注入，而不是侵入**。原生流程仍是：
 
 ## 第 4 章 案例：当 connector 的另一端是 LMCache `[1:00:00]` – `[1:16:00]`
 
-![PART 2 分节](../slides/10_ppt_14.jpg)
+![PART 2 分节](../slides/10_ppt_14.webp)
 
 *官方课件第 14 页。KV Connector 落地解析：LMCache。*
 
-![What's LMCache?](../slides/10_ppt_15.jpg)
+![What's LMCache?](../slides/10_ppt_15.webp)
 
 *官方课件第 15 页。定义：「一个驱动高性能 LLM 推理的 KV Cache 管理层」。当时的数字：GitHub Stars **10K+**，Contributors **270+**，PyPI Downloads **115K+**，Community Members **900+**。仓库 [github.com/LMCache/LMCache](https://github.com/LMCache/LMCache)。*
 
-![LMCache 的 MP 模式](../slides/10_ppt_16.jpg)
+![LMCache 的 MP 模式](../slides/10_ppt_16.webp)
 
 *官方课件第 16 页。左侧是常见 Library 模式，右侧是 LMCache 独有的 MP 模式。*
 
@@ -215,7 +215,7 @@ v1 的设计原则是 **注入，而不是侵入**。原生流程仍是：
 - **全局视野**：掌握所有 KV cache 与 GPU 内存；
 - **可被管理**：可以直接向用户暴露 KV 管理接口。
 
-![核心能力](../slides/10_ppt_17.jpg)
+![核心能力](../slides/10_ppt_17.webp)
 
 *官方课件第 17 页。左边是一组管理 HTTP API，右边是进阶特性。*
 
@@ -227,7 +227,7 @@ v1 的设计原则是 **注入，而不是侵入**。原生流程仍是：
 - **请求级 KV cache 管理**：按请求 pin / delete / query；
 - **多租户**：缓存隔离与加密。
 
-![协作流程](../slides/10_ppt_18.jpg)
+![协作流程](../slides/10_ppt_18.webp)
 
 *官方课件第 18 页。vLLM 发指令，LMCache 干重活。*
 
@@ -239,7 +239,7 @@ v1 的设计原则是 **注入，而不是侵入**。原生流程仍是：
 
 Daemon 这边做分布式多级 lookup、异步 prefetch、维护全局 KV cache 视图，并用 **CudaIPC 零拷贝**搬运。
 
-![KV Cache Stack](../slides/10_ppt_19.jpg)
+![KV Cache Stack](../slides/10_ppt_19.webp)
 
 *官方课件第 19 页。计算靠扩展，数据靠分布。*
 
@@ -264,11 +264,11 @@ Daemon 这边做分布式多级 lookup、异步 prefetch、维护全局 KV cache
 
 下半场由 **卢佳豪** 共享屏幕。官方 10 号课件包没有这套页，下面嵌入的是视频关键帧。
 
-![开源 Mooncake](../slides/10_01-21-00.jpg)
+![开源 Mooncake](../slides/10_01-21-00.webp)
 
 *视频约 `[1:21:00]`。Mooncake：A KVCache-centric Disaggregated Architecture for LLM Serving。合作方画面上有 Moonshot AI、清华 MADSys 实验室，以及多家云与硬件厂商。仓库说明：Mooncake 是 Kimi 的 serving 平台，Transfer Engine 与 Mooncake Store 均已开源。FAST’25 最佳论文：Mooncake: Trading More Storage for Less Computation（Ruoyu Qin 等）。*
 
-![从 PD 分离到 Agentic Workloads](../slides/10_01-22-00.jpg)
+![从 PD 分离到 Agentic Workloads](../slides/10_01-22-00.webp)
 
 *视频约 `[1:22:00]`。引用 DistServe（OSDI’24）。*
 
@@ -279,11 +279,11 @@ Daemon 这边做分布式多级 lookup、异步 prefetch、维护全局 KV cache
 - 经典 PD 分离：Controller 把请求分到 Prefill Instance 和 Decoding Instance，中间做 **KV Cache Transfer**。
 - 右边把场景推到 Agentic：LLM 经 tool call 走到 Manus / LangChain 一类 Agent，再执行浏览器、代码、搜索等工具。下方曲线是 **Prefill Size Growth per Turn**，多轮里累计 prefill 不断变长，这正是 KV cache 复用和传输会越来越关键的原因。
 
-![两个不断演进的 Connector（Step 1/3）](../slides/10_01-28-00.jpg)
+![两个不断演进的 Connector（Step 1/3）](../slides/10_01-28-00.webp)
 
 *视频约 `[1:28:00]`。Step 1/3：Prefill 请求里，MultiConnector 把新的 KV 经 PD 链路发到 Decode，同时也写入池。*
 
-![Step 2/3：Decode 产生的新 KV 入池](../slides/10_01-28-40.jpg)
+![Step 2/3：Decode 产生的新 KV 入池](../slides/10_01-28-40.webp)
 
 *视频约 `[1:28:40]`。Step 2/3：Decode 在解码过程中产生新的 KV，再 put 进池。*
 
@@ -294,7 +294,7 @@ Daemon 这边做分布式多级 lookup、异步 prefetch、维护全局 KV cache
 
 也就是说，同一套 MultiConnector 里，点对点的 PD 直传和写入共享池可以同时发生。
 
-![Mooncake Transfer Engine（TE）](../slides/10_01-30-40.jpg)
+![Mooncake Transfer Engine（TE）](../slides/10_01-30-40.webp)
 
 *视频约 `[1:30:40]`。*
 
@@ -306,7 +306,7 @@ Transfer Engine 的要点是 **基于 RDMA 的零拷贝传输**：
 
 图里 Mooncake Client 通过 Transfer Engine 对多个 Mooncake Store 的 Page 做并行 RDMA 读写。右侧强调关键特性：**多网卡池化（可配置）** 和 **拓扑感知的路径选择**（Preferred NICs / Secondary NICs，以及 CPU–GPU 的 topology matrix）。
 
-![Transfer Engine NEXT（TENT）](../slides/10_01-31-50.jpg)
+![Transfer Engine NEXT（TENT）](../slides/10_01-31-50.webp)
 
 *视频约 `[1:31:50]`。同一张在 `[1:37:05]` 仍在讲，属于下半场停留较久的一页。*
 
@@ -322,7 +322,7 @@ TENT 的关键改进写成三条：
 
 ## 第 6 章 Mooncake Store 与 StoreConnector `[1:39:00]` – `[1:58:35]`
 
-![Mooncake Store: Memory Pool + SSD Pool](../slides/10_01-39-10.jpg)
+![Mooncake Store: Memory Pool + SSD Pool](../slides/10_01-39-10.webp)
 
 *视频约 `[1:39:10]`。左下饼图是 KV Cache Max Reuse Gap：coder 任务里 0–10 分钟窗口约占 **69.2%**，thinking 任务里约占 **83.0%**。*
 
@@ -334,7 +334,7 @@ Store 被画成逻辑上的 Memory Pool（还可以加 SSD Pool）。Prefill / D
 
 饼图想说明的是：很多 KV 的最大复用间隔其实落在较短的时间窗口里（尤其 thinking 任务），所以把 KV 留在可共享的内存 / SSD 池里是划算的。
 
-![MooncakeStoreConnector 总体结构](../slides/10_01-40-45.jpg)
+![MooncakeStoreConnector 总体结构](../slides/10_01-40-45.webp)
 
 *视频约 `[1:40:45]`。代码树上圈出 `store/scheduler.py` 与 `store/worker.py`。`[1:46:00]` 再次回到同一页。*
 
@@ -345,7 +345,7 @@ Store 被画成逻辑上的 Memory Pool（还可以加 SSD Pool）。Prefill / D
 
 图里可以看到 vLLM Scheduler 对 Mooncake Master 做 lookup，Worker + Mooncake Client 经 GPUDirect 走到 RDMA Network Fabric，底下是 CPU / DRAM / SSD 组成的分布式池。
 
-![StoreConnector：Worker rank-0 的 lookup](../slides/10_01-42-50.jpg)
+![StoreConnector：Worker rank-0 的 lookup](../slides/10_01-42-50.webp)
 
 *视频约 `[1:42:50]`。*
 
@@ -353,7 +353,7 @@ Store 被画成逻辑上的 Memory Pool（还可以加 SSD Pool）。Prefill / D
 
 右边强调 Mooncake 提供比较完整的 Batch API（`batch_put` / `batch_get_into` / `batch_is_exist`），用来摊薄 RPC。下面的例子：若 `tp_size=2, pp_size=2`，一个 chunk hash 会生成 **4 个 key**，key 里带上 `tp_rank` / `pp_rank` / `group` 等信息。
 
-![StoreConnector：Scheduler 与 worker-0 的交互](../slides/10_01-43-35.jpg)
+![StoreConnector：Scheduler 与 worker-0 的交互](../slides/10_01-43-35.webp)
 
 *视频约 `[1:43:35]`。*
 
@@ -367,13 +367,13 @@ Store 被画成逻辑上的 Memory Pool（还可以加 SSD Pool）。Prefill / D
 8–9. Scheduler 决策：只分配未命中的 blocks，并标记需要加载的 hit tokens；
 最后由 `KVCacheStoreRecvThread` 在各 GPU worker 上执行加载：按命中 token 的 hashes 生成 pool keys，从 Store 把数据装进 GPU，再计算剩余未命中的 tokens。
 
-![性能：12 卡到 60 卡 GB200](../slides/10_01-47-20.jpg)
+![性能：12 卡到 60 卡 GB200](../slides/10_01-47-20.webp)
 
 *视频约 `[1:47:20]`。博客 https://vllm.ai/blog/2026-05-06-mooncake-store。实验：Kimi-K2.5-NVFP4 PD disaggregation（Mooncake + NIXL，GB200）。*
 
 在采用 **轮询（round-robin）** 路由的前提下，Mooncake Store 把系统吞吐从 **12 台扩展到 60 台 GB200 GPU**。屏幕上的红字写：系统在所有规模下都实现了 **超过 95% 的缓存命中率**，并且 **整体性能接近线性扩展**。左图从 1P1D 到 5P5D，实测曲线贴着理想线性；右图 **TTFT P50 和 TPOT P50 基本不随规模恶化**，保持近乎常数。
 
-![The Near Future：进行中的 PR](../slides/10_01-50-45.jpg)
+![The Near Future：进行中的 PR](../slides/10_01-50-45.webp)
 
 *视频约 `[1:50:45]`。*
 
@@ -384,13 +384,13 @@ Store 被画成逻辑上的 Memory Pool（还可以加 SSD Pool）。Prefill / D
 - `[KV Connector][Mooncake] Add tenant ID support to MooncakeStoreConnector #48069`（Open，在 vLLM 仓库）；
 - `[RFC]: Workload-Aware KV Cache Hints for Mooncake: session_id and priority #2819`（Open）。
 
-![更远的未来](../slides/10_01-55-45.jpg)
+![更远的未来](../slides/10_01-55-45.webp)
 
 *视频约 `[1:55:45]`。标题：云存储、消费级 PC、PrfaaS。落款是「新的 Backend，新的 KV Connector」。*
 
 画面把云厂商对象存储、消费级主机，以及跨机房的 Prefill-as-a-Service（PrfaaS Cluster）和本地 PD Cluster 放在一起，中间是松耦合 / 混合的跨数据中心 KV 传输，底下一层 Ethernet-based Cross-Cluster KV Store。方向是：存储后端会更多元，KV Connector 也要跟着长出新的实现。
 
-![致谢页](../slides/10_01-58-35.jpg)
+![致谢页](../slides/10_01-58-35.webp)
 
 *视频约 `[1:58:35]`。vLLM × Mooncake，KV Connector: The Past, The Present, The Future。页脚 7.11 vLLM 小课堂。致谢页出现时，现场问答其实已经开始，一直到 `[2:05:11]`。*
 

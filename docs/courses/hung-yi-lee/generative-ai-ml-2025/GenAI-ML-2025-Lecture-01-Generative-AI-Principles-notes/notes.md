@@ -41,9 +41,9 @@
 
 ## 1. 课程目标与结构
 
-![标题：一堂课搞懂生成式人工智能的原理](slides/01_title.jpg)
+![标题：一堂课搞懂生成式人工智能的原理](slides/01_title.webp)
 
-![课程目标：认识 ChatGPT / Gemini / Claude 背后原理](slides/02_course_goal.jpg)
+![课程目标：认识 ChatGPT / Gemini / Claude 背后原理](slides/02_course_goal.webp)
 
 **今天目标**：大家日常生活多半用过 OpenAI **ChatGPT**、Google **Gemini**、Anthropic **Claude** 等平台；本讲希望大家对这些生成式 AI **背后运作原理有基本认识**。
 
@@ -52,9 +52,9 @@
 - **上半**：原理；  
 - **下半**：实作——跑一些**开源模型**印证上半原理。
 
-![简单使用方式，却有无穷应用](slides/03_simple_infinite.jpg)
+![简单使用方式，却有无穷应用](slides/03_simple_infinite.webp)
 
-![课程规划：原理 + 实作](slides/04_principle_practice.jpg)
+![课程规划：原理 + 实作](slides/04_principle_practice.webp)
 
 这些平台最基本功能是：输入一段文字（问题）→ 得到回应。看似简单，应用却千变万化（写邮件、改文法、协助作业等）。输入／输出也可以是语音或影像；本讲先专注**文字进出**，稍后再谈影像与声音。
 
@@ -62,7 +62,7 @@
 
 ## 2. ChatGPT 们本质上是语言模型：文字接龙
 
-![语言模型 = 文字接龙；Prompt 与 Token](slides/05_lm_autocomplete.jpg)
+![语言模型 = 文字接龙；Prompt 与 Token](slides/05_lm_autocomplete.webp)
 
 **ChatGPT / Gemini / Claude 基本上就是语言模型。**
 
@@ -81,7 +81,7 @@
 - **Prompt**：未完成句子／给模型的输入；  
 - 模型真正做的事：**给 Prompt，预测下一个 Token**。
 
-![Token 与 Prompt 说明](slides/06_token_prompt.jpg)
+![Token 与 Prompt 说明](slides/06_token_prompt.webp)
 
 **关键点**：**表面上「问答」，底层机制仍是接龙。**
 
@@ -89,7 +89,7 @@
 
 ## 3. 如何回答问题：接龙到结束符
 
-![台湾最高的山 → 玉 → 山 → END](slides/07_answer_yushan.jpg)
+![台湾最高的山 → 玉 → 山 → END](slides/07_answer_yushan.webp)
 
 当你问「台湾最高的山是哪座？」时，模型把问题当未完成句开始接龙：
 
@@ -103,7 +103,7 @@
 
 ## 4. 真正的输出是概率分布 + 掷骰子
 
-![Token 概率分布示意](slides/08_prob_dist.jpg)
+![Token 概率分布示意](slides/08_prob_dist.webp)
 
 同一 Prompt 后面可接的 Token 很多（「人工」后可接「智／呼／…」）。模型怎么选？
 
@@ -115,19 +115,19 @@
 
 然后按该分布**掷骰子（采样）**决定下一个 Token。
 
-![Vocabulary 很大](slides/09_vocabulary.jpg)
+![Vocabulary 很大](slides/09_vocabulary.webp)
 
 所有可被打分的 Token 集合叫 **vocabulary**（与日常「字典」略有不同）。现代模型 vocabulary 常达**数十万**量级，需覆盖中英、符号（至少要有 `@` 才能输出 email）等。课堂后半会看 LLaMA 的 vocab 长什么样。
 
 再看一遍问答：每一步都是「出分布 → 掷骰 → 贴回 Prompt → 重复」，直到结束符。
 
-![再次演示掷骰接龙](slides/10_dice_again.jpg)
+![再次演示掷骰接龙](slides/10_dice_again.webp)
 
 ---
 
 ## 5. 为何每次答案不同，却很少荒谬到「冰淇淋」
 
-![每次答案不同的分支示意](slides/11_answers_differ.jpg)
+![每次答案不同的分支示意](slides/11_answers_differ.webp)
 
 因为每步都掷骰，**同一问题每次答案会略有不同**（可在 ChatGPT 上自测）。
 
@@ -141,7 +141,7 @@
 
 ## 6. 文字接龙并不简单：语言知识与世界知识
 
-![语言知识与世界知识](slides/12_lang_world_knowledge.jpg)
+![语言知识与世界知识](slides/12_lang_world_knowledge.webp)
 
 有人觉得「接龙=很笨、很容易」——其实要接得对，至少需要两类知识：
 
@@ -157,7 +157,7 @@
 
 世界知识更难、近乎无穷。例如 Prompt 变成「**在 0.5 大气压下**，水的沸点是摄氏___」时，「100」就**不该**再是最高概率（低压下沸点低于 100°C）。
 
-![沸点与前提条件](slides/13_boiling_point.jpg)
+![沸点与前提条件](slides/13_boiling_point.webp)
 
 **关键点**：今天 ChatGPT 很少文法错误，但世界知识仍常不全——这很正常。
 
@@ -165,7 +165,7 @@
 
 ## 7. 把模型看成函数：海量参数由数据学来
 
-![f(x)=ax+b 类比；参数自动学习](slides/14_function_params.jpg)
+![f(x)=ax+b 类比；参数自动学习](slides/14_function_params.webp)
 
 输入 Prompt 后如何得到概率分布？把语言模型想成函数 \(f\)：
 
@@ -175,7 +175,7 @@
 
 口播金句：**「百亿参数遍地走，十亿参数谁都有」**——今天十亿参数甚至不好意思自称「大型」语言模型，更像小型 LM。
 
-![参数量级](slides/15_billion_params.jpg)
+![参数量级](slides/15_billion_params.webp)
 
 这些上亿参数**不是人工设定**，而是**用数据自动学习**出来（机器学习细节留给后续讲次）。\(f\) 内部参数如何与 \(x\) 交互产生分布 → **留待第 3 讲**。
 
@@ -183,7 +183,7 @@
 
 ## 8. 三个学习来源与 Pre-train / Fine-tune / RLHF
 
-![网络数据 / 标注 / 用户反馈](slides/16_three_data_sources.jpg)
+![网络数据 / 标注 / 用户反馈](slides/16_three_data_sources.webp)
 
 学会正确接龙，概要有三个来源：
 
@@ -191,7 +191,7 @@
 2. **人工标注数据**（Fine-tune 常用）：开发者示范「台湾最高的山？→玉山」类问答对；  
 3. **用户反馈**（RLHF 等）：点赞／倒赞。例：问「教我做一把枪」——答「好的教你」应降权；答「我不能教你」应升权。
 
-![Pre-train / Fine-tune / RLHF（Alignment）](slides/17_pretrain_finetune_rlhf.jpg)
+![Pre-train / Fine-tune / RLHF（Alignment）](slides/17_pretrain_finetune_rlhf.webp)
 
 投影片把后两段常统称 **Alignment** 相关流程；更细训练过程留给后续课程。投影片亦附旧课链接供预习。
 
@@ -199,13 +199,13 @@
 
 ## 9. 为何接龙会变成「回答问题」：Chat Template
 
-![为何一定接答案而不是续问](slides/18_why_answer.jpg)
+![为何一定接答案而不是续问](slides/18_why_answer.webp)
 
 困惑：只做接龙时，「台湾最高的山是哪座？」后面接「谁来告诉我呀」或「(A)雪山 (B)阿里山…」也合理——**凭什么一定接答案？**
 
 答：纯接龙确实不保证会答；平台背后会**加料**。
 
-![Chat Template 加料](slides/19_chat_template.jpg)
+![Chat Template 加料](slides/19_chat_template.webp)
 
 你以为输入只有问题；平台可能改成类似：
 
@@ -222,7 +222,7 @@
 
 ## 10. 多轮对话：把历史塞进 Prompt
 
-![多轮对话把历史拼进 Prompt](slides/20_multi_turn.jpg)
+![多轮对话把历史拼进 Prompt](slides/20_multi_turn.webp)
 
 多轮如何实现？
 
@@ -236,7 +236,7 @@
 
 ## 11. 幻觉：一切都在接龙中「幻」出来
 
-![唬烂／幻觉示例（不存在的网址）](slides/21_hallucination.jpg)
+![唬烂／幻觉示例（不存在的网址）](slides/21_hallucination.webp)
 
 既然只会接龙，就不意外 **ChatGPT 会唬烂**。课堂例（关闭搜索时）：问「台湾大专院校人工智能学程联盟本学期有哪些课并给官网」→ 泛泛介绍 + 编造貌似合理的网址（如口播中的 `AI-college.org`）→ 点进去不存在。
 
@@ -251,13 +251,13 @@
 
 ## 12. 暗无天日小房间与 Context Engineering
 
-![暗无天日小房间比喻](slides/22_dark_room.jpg)
+![暗无天日小房间比喻](slides/22_dark_room.webp)
 
 使用 LM 时请记住：它像关在**暗无天日小房间**里的人——没见过外面世界，一辈子只会：给你 Prompt，猜后面接什么合理。
 
 因此很多问题它「接不对」很正常。例如「今天几月几号？」房间里没有日历，只能乱猜一个日期。
 
-![Context Engineering](slides/23_context_engineering.jpg)
+![Context Engineering](slides/23_context_engineering.webp)
 
 **人类的责任**：确保 Prompt 里信息**足够**，模型才有机会接对。这件事常被称为 **Context Engineering**（下周展开）。
 
@@ -265,7 +265,7 @@
 
 ## 13. System Prompt：今天几月几号的秘密
 
-![System Prompt 与 User Prompt](slides/24_system_prompt.jpg)
+![System Prompt 与 User Prompt](slides/24_system_prompt.webp)
 
 在 ChatGPT 上问日期却常正确——可能因为：每次对话最前面已被塞入**开发者预设内容**（今日日期、助手名字等），再加上 Chat Template 与用户问题。
 
@@ -278,7 +278,7 @@
 
 ## 14. 图像与声音：同一套 Token 接龙
 
-![影像／声音生成总览](slides/25_image_sound_intro.jpg)
+![影像／声音生成总览](slides/25_image_sound_intro.webp)
 
 懂文字接龙后，画图／发声可用同一思想：
 
@@ -287,18 +287,18 @@
 
 可行性：2016 机器学习课已演示像素接龙生成宝可梦；2020 OpenAI 有图像版 GPT（像素接龙）；DeepMind **WaveNet**（约十年前）对采样点接龙，合成音极真实（口播：有研究员听了落泪，觉得语音合成被「解决」）。
 
-![像素／WaveNet](slides/26_pixel_wavenet.jpg)
+![像素／WaveNet](slides/26_pixel_wavenet.webp)
 
 **代价：算力爆炸**
 
 - \(1024\times1024\) 图 ≈ **100 万像素** → **约 100 万次接龙**（口播：比写一部《红楼梦》还浩大，《红楼梦》Token 还不到百万）；  
 - 采样率 22 kHz、1 分钟 ≈ \(22000\times60\approx\) **132 万次**采样点接龙。
 
-![百万次接龙](slides/27_million_tokens.jpg)
+![百万次接龙](slides/27_million_tokens.webp)
 
 因此流行做法：先用 **Encoder** 把图像／声音压成更粗的 **Token**，再接龙，最后 **Decoder** 还原。
 
-![Encoder / Decoder Token](slides/28_encoder_tokens.jpg)
+![Encoder / Decoder Token](slides/28_encoder_tokens.webp)
 
 例：
 
@@ -307,32 +307,32 @@
 
 文生图／图生图（辛普森／吉卜力风格等）：图 → 图像 Token + 文字 Token → LM 接龙出更多图像 Token → Decoder 成图。
 
-![辛普森风格图生图示意](slides/29_simpson_style.jpg)
+![辛普森风格图生图示意](slides/29_simpson_style.webp)
 
 语音对话同理：声音 → 声音 Token → LM → 新声音 Token → Decoder。
 
-![声音 Token 路径](slides/30_speech_tokens.jpg)
+![声音 Token 路径](slides/30_speech_tokens.webp)
 
 这解释了 2024 COMPUTEX 黄仁勋演讲大意：Token 可以是词、图、表、歌、语音、视频——**不是「代币拿去卖」**，而是万物都可表成 Token 再接龙生成。
 
-![黄仁勋论 Token](slides/31_huang_tokens.jpg)
+![黄仁勋论 Token](slides/31_huang_tokens.webp)
 
 ---
 
 ## 15. 生成式 AI 的定义与 Autoregressive Generation
 
-![生成复杂而有结构的对象](slides/32_genai_definition.jpg)
+![生成复杂而有结构的对象](slides/32_genai_definition.webp)
 
 **定义（课堂）**：让机器学会产生**复杂而有结构**的对象。
 
 - **有结构**：由**有限可能的基本单位（统称 Token）**构成；  
 - Token 有限，但组合出**无穷可能**（汉字常用约四千，可组成无穷文章；图像／声音同理；蛋白质可用氨基酸当基本单位 → 生成式制药叙事）。
 
-![输入 x 生成 y](slides/33_x_to_y.jpg)
+![输入 x 生成 y](slides/33_x_to_y.webp)
 
 实用上不只「瞎生成」，而是 **根据输入 \(x\) 生成输出 \(y\)**（\(y\) 为复杂结构化对象）——课堂开场那些软件都是「输入→输出」。
 
-![Autoregressive 公式示意](slides/34_autoregressive.jpg)
+![Autoregressive 公式示意](slides/34_autoregressive.webp)
 
 **策略**：按固定顺序每次只产生一个 \(y_i\)（Autoregressive Generation／「文字」接龙；单位可以是声／图像 Token）：
 
@@ -348,7 +348,7 @@ x,y_1,\ldots,y_T &\rightarrow \mathrm{end}
 
 每一步可统一看成：给定 \(z_1,\ldots,z_{t-1}\)，预测 \(z_t\)。因选项有限 → **分类／选择题**问题；机器学习早就会训选择题，于是生成被化约成一连串选择题。
 
-![化约为分类问题](slides/35_classification.jpg)
+![化约为分类问题](slides/35_classification.webp)
 
 **其他策略**：影像里常听到的 **Diffusion Model** 可视为另一种生成策略，留到影像讲次。
 
@@ -360,7 +360,7 @@ x,y_1,\ldots,y_T &\rightarrow \mathrm{end}
 
 ### 16.1 开源 vs 非开源
 
-![闭源：不知 f 长什么样](slides/36_open_vs_closed.jpg)
+![闭源：不知 f 长什么样](slides/36_open_vs_closed.webp)
 
 - **非开源**（Gemini / ChatGPT / Claude）：网页或 API 可用，但函数 \(f\)、参数量与参数值**不知道**。  
 - **开源**（口播举例：Meta **LLaMA**、**Mistral**、Google **Gemma** 等）：可知 \(f\) 长什么样、有多少参数、参数数值公开可下载。  
@@ -368,36 +368,36 @@ x,y_1,\ldots,y_T &\rightarrow \mathrm{end}
 
 ### 16.2 Hugging Face 与 Colab 起手式
 
-![Hugging Face](slides/37_huggingface.jpg)
+![Hugging Face](slides/37_huggingface.webp)
 
 找开源模型常去 **https://huggingface.co/models**（像「模型的脸书」：说明、下载次数、点赞）。课堂用 **Colab** 跑范例：
 
 https://colab.research.google.com/drive/1EjiX46muxSMy0avtHPXiulVUhmu37Kyi?usp=sharing  
 
-![Colab 链接](slides/38_colab_link.jpg)
+![Colab 链接](slides/38_colab_link.webp)
 
 **上 Colab 前两步（必做）**：
 
 1. **文件 → 在云端硬盘中保存副本**（必须在自己的副本上跑，不能改共享原档）；  
 2. **执行阶段 → 变更执行阶段类型**，选 **GPU**。免费版多为 **T4**；课堂示范用 **A100**。模型越大越吃显存。
 
-![选择 GPU](slides/39_colab_gpu.jpg)
+![选择 GPU](slides/39_colab_gpu.webp)
 
 示范用约 **3B（30 亿）** 参数的小模型；**T4 上 3B 可能跑不动** → 把模型改成 **1B**。作业会要求用更好的 **Gemma**；课堂先用 LLaMA 演示流程。
 
 ### 16.3 Transformers 套件与 HF Token
 
-![安装 transformers](slides/40_transformers_install.jpg)
+![安装 transformers](slides/40_transformers_install.webp)
 
 使用 Hugging Face 的 **`transformers`** 套件（名称易与神经网络架构 Transformer 混淆）：不论模型当初用 PyTorch 还是 JAX，上了 HF 就可用同一套 API。另有 **Ollama** 等更高效工具，但 HF **弹性高、覆盖全**，教学优先。
 
 连 HF 下载模型需要 **Hugging Face Token（凭证）**——与生成式 AI 里的 **Token（接龙单位）不是同一概念**。取得方式见作业一助教影片；可用密钥存放，或（**不公开 notebook** 时）在登录代码里写 `token=...`。
 
-![登录 Hugging Face](slides/41_hf_login.jpg)
+![登录 Hugging Face](slides/41_hf_login.webp)
 
 ### 16.4 下载 LLaMA：Tokenizer + Model
 
-![LLaMA 模型页](slides/42_llama_page.jpg)
+![LLaMA 模型页](slides/42_llama_page.webp)
 
 课堂例：**`meta-llama/Llama-3.2-3B-Instruct`**
 
@@ -419,7 +419,7 @@ https://colab.research.google.com/drive/1EjiX46muxSMy0avtHPXiulVUhmu37Kyi?usp=sh
 
 ### 16.5 看 Vocabulary：128000 个怪东西
 
-![Tokenizer / Model](slides/43_tokenizer_model.jpg)
+![Tokenizer / Model](slides/43_tokenizer_model.webp)
 
 与 Token 有关的事都在 **Tokenizer** 对象里。
 
@@ -515,7 +515,7 @@ Model 本身就是函数：**输入 Prompt → 预测下一个 Token**。流程�
 
 ### 16.8 `model.generate`：官方写好的接龙循环
 
-![generate 演示](slides/45_generate_demo.jpg)
+![generate 演示](slides/45_generate_demo.webp)
 
 不必自己写 for：`transformers` 提供 **`model.generate`**：
 
@@ -530,7 +530,7 @@ Model 本身就是函数：**输入 Prompt → 预测下一个 Token**。流程�
 
 ### 16.9 自造 Chat Template → 官方 `apply_chat_template`
 
-![Chat template 相关代码演示](slides/44_chat_template_code.jpg)
+![Chat template 相关代码演示](slides/44_chat_template_code.webp)
 
 **自造模板实验**：把 Prompt 包成「使用者说：… AI 回答：」再 `generate`。
 
@@ -558,7 +558,7 @@ tokenizer.apply_chat_template(messages, ...)
 
 ### 16.10 改 System Prompt、塞话到模型嘴里、简易 UI
 
-![System Prompt：哈哈哈](slides/46_system_prompt_demo.jpg)
+![System Prompt：哈哈哈](slides/46_system_prompt_demo.webp)
 
 在 `messages` 里**显式加 system**：例如「你的名字是 Llama」。再问「你是谁」→ 会答「我是 Llama…」（中文能力偏弱，易中英夹杂；Gemma 较好）。
 
@@ -600,13 +600,13 @@ tokenizer.apply_chat_template(messages, ...)
 
 ### 16.13 换 Gemma：身份仍听 System Prompt
 
-![切换 Gemma](slides/47_switch_gemma.jpg)
+![切换 Gemma](slides/47_switch_gemma.webp)
 
 把 `model_id` 改成 **Gemma-3-4B-it**（需重新下载）。若 **System 仍写「你是 LLaMA」**，Gemma 也会**自称 LLaMA**——身份来自 Prompt，不是权重文件名。再要 emoji 时，输出长度／内容可与 LLaMA 明显不同（课堂：Gemma 吐出很长一串符号）。
 
 **关键点**：作业一流程与课堂同构——**换 Gemma、设系统提示、套模板、generate／pipeline**。
 
-![收束](slides/48_closing.jpg)
+![收束](slides/48_closing.webp)
 
 ---
 

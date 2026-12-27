@@ -70,11 +70,11 @@
 
 ## 1. 开场：双周节奏与本场议程
 
-![Meet waiting room](slides/00_meet_waiting.jpg)
+![Meet waiting room](slides/00_meet_waiting.webp)
 
 片头是 Google Meet 等候室（口播前几秒）。随后进入 Office Hours 品牌页。
 
-![Office Hours 58 标题页](slides/01_title_office_hours.jpg)
+![Office Hours 58 标题页](slides/01_title_office_hours.webp)
 
 投影片标题：**vLLM Office Hours #58** · Special topic：**Intro to llm-d Semantic Classifier** · 日期 **October 1, 2026**。三位头像：
 
@@ -90,7 +90,7 @@ Saša 口播要点：
 - 鼓励举手、**聊天框提问**；全程录像上 YouTube。口播玩笑：一共约 **56** 场录像（有一场忘录）。上月 **vLLM Omni** 那场在 YouTube 开始有热度，已分章节可跳到 demo。
 - 预告下一场（议程页写 **Oct 15**）：**Advanced Techniques for Model Compression**（量化、speculation / speculators 等组合）。
 
-![What's new 议程页](slides/02_whats_new_agenda.jpg)
+![What's new 议程页](slides/02_whats_new_agenda.webp)
 
 议程页两栏：
 
@@ -114,7 +114,7 @@ Saša 口播要点：
 
 ## 2. vLLM 生态速览
 
-![vLLM ecosystem metrics](slides/03_vllm_ecosystem.jpg)
+![vLLM ecosystem metrics](slides/03_vllm_ecosystem.webp)
 
 Michael 快速自我介绍 vLLM（开源、Apache 2.0、PyTorch Foundation 托管的高吞吐推理引擎）并带读一页「生态」：
 
@@ -146,7 +146,7 @@ $ vllm serve deepseek-ai/DeepSeek-V4-Pro -tp 8
 
 ## 3. Tenstorrent：vLLM-TT Plugin
 
-![Tenstorrent lane-DP vs multi-process](slides/04_tenstorrent_plugin.jpg)
+![Tenstorrent lane-DP vs multi-process](slides/04_tenstorrent_plugin.webp)
 
 博文：**vllm.ai/blog/vllm-tt-plugin**。
 
@@ -177,7 +177,7 @@ Michael 强调 Tenstorrent 不是「再堆一批独立 GPU」，而是 **mesh �
 
 ## 4. HiSparse：稀疏 MLA 与混合 offload
 
-![HiSparse hybrid offloading](slides/05_hisparse_glm53.jpg)
+![HiSparse hybrid offloading](slides/05_hisparse_glm53.webp)
 
 博文：**vllm.ai/blog/glm53-part1-hybrid-sparse-offloading**。口播点名 Red Hat 侧 **Map Nani、Lucas** 等贡献者；字幕「High Sparse」→ **HiSparse**。
 
@@ -208,7 +208,7 @@ Michael 强调 Tenstorrent 不是「再堆一批独立 GPU」，而是 **mesh �
 
 ## 5. 分层 KV Cache Offloading
 
-![Tiered KV offloading](slides/06_tiered_kv_offloading.jpg)
+![Tiered KV offloading](slides/06_tiered_kv_offloading.webp)
 
 博文：**vllm.ai/blog/tiered-kv-offloading**。
 
@@ -240,7 +240,7 @@ Michael 强调 Tenstorrent 不是「再堆一批独立 GPU」，而是 **mesh �
 
 ## 6. Kimi K3：一个月内约 2.8×
 
-![Kimi K3 performance](slides/07_kimi_k3_opts.jpg)
+![Kimi K3 performance](slides/07_kimi_k3_opts.webp)
 
 博文：**vllm.ai/blog/kimi-k3-performance-optimization**。口播称社区多人协作，Red Hat 侧 **Wentao** 牵头整理；字幕把型号听成「Timi / KV cache 3」——**以屏幕 Kimi K3 为准**。硬件口播一度说 B300，投影片写 **NVIDIA B200 · TP8 · 8K in / 1K out**——**以屏幕为准**。
 
@@ -270,7 +270,7 @@ Michael 强调 Tenstorrent 不是「再堆一批独立 GPU」，而是 **mesh �
 
 ## 7. v0.29.0 Highlights
 
-![v0.29 highlights](slides/08_v029_highlights.jpg)
+![v0.29 highlights](slides/08_v029_highlights.webp)
 
 屏幕统计：**594 commits · 277 contributors · 91 first-timers**（约两周窗口）。
 
@@ -290,7 +290,7 @@ Release notes：`github.com/vllm-project/vllm/releases/tag/v0.29.0`
 
 ## 8. v0.30.0 Highlights
 
-![v0.30 highlights](slides/09_v030_highlights.jpg)
+![v0.30 highlights](slides/09_v030_highlights.webp)
 
 屏幕统计：**762 commits · 315 contributors · 104 first-timers**——Michael 说这是近几场里偏大的一次，但仍是两周节奏。正在做 **0.31**，下次 Office Hours 再讲。
 
@@ -311,17 +311,17 @@ Release notes：`github.com/vllm-project/vllm/releases/tag/v0.30.0`
 
 ## 9. 专题交接：Christopher 与 llm-d-sc 缘起
 
-![Special topic title](slides/10_special_topic_intro.jpg)
+![Special topic title](slides/10_special_topic_intro.webp)
 
-![Demo link slide](slides/11_demo_link.jpg)
+![Demo link slide](slides/11_demo_link.webp)
 
 官方总 deck 在专题前给了一页链接：**See llm-d semantic classifier slides and demo here** →  
 `https://llm-d-sc-demo-user-cnuland.apps.ocp.cloud.rhai-tmm.dev/`  
 （本笔记后文专题截图即该站完整 16:9 画面。）
 
-![Christopher live sharing demo title](slides/19_christopher_live_title.jpg)
+![Christopher live sharing demo title](slides/19_christopher_live_title.webp)
 
-![llm-d-sc title scene](slides/20_sc_title.jpg)
+![llm-d-sc title scene](slides/20_sc_title.webp)
 
 Christopher 自我介绍（口播）：
 
@@ -347,7 +347,7 @@ Christopher 自我介绍（口播）：
 
 ## 10. KV-cache 路由 vs 语义路由
 
-![KV-cache aware routing](slides/21_sc_cache_routing.jpg)
+![KV-cache aware routing](slides/21_sc_cache_routing.webp)
 
 先回顾大家已经熟悉的 **llm-d KV-cache-aware routing**：
 
@@ -356,7 +356,7 @@ Christopher 自我介绍（口播）：
 
 口播：这解决的是 **WHERE the data lives**（哪颗 GPU 上前缀是热的），**不是**请求内容本身需要多强的模型。
 
-![Pivot to complexity routing](slides/22_sc_pivot_complexity.jpg)
+![Pivot to complexity routing](slides/22_sc_pivot_complexity.webp)
 
 **The Pivot**：同样的视觉语法，信号完全不同——按 **WHAT the request needs** 路由。
 
@@ -382,7 +382,7 @@ Christopher 自我介绍（口播）：
 
 ## 11. llm-d-sc 是什么：One Job Done Well
 
-![One job done well](slides/23_sc_one_job.jpg)
+![One job done well](slides/23_sc_one_job.webp)
 
 定位三连（屏幕大字 + 页脚）：
 
@@ -402,7 +402,7 @@ Christopher 自我介绍（口播）：
 
 ## 12. 训练：23M 参数、真实流量 + SDG
 
-![Training 23M](slides/24_sc_training_23m.jpg)
+![Training 23M](slides/24_sc_training_23m.webp)
 
 屏幕标题：**23M Parameters, Trained on Real Traffic + SDG**
 
@@ -436,7 +436,7 @@ Christopher 自我介绍（口播）：
 
 ## 13. 精度：对着已知天花板读 0.896
 
-![Accuracy table](slides/25_sc_accuracy.jpg)
+![Accuracy table](slides/25_sc_accuracy.webp)
 
 标题：**Small, Purpose-Built, Accurate** · 「measured against a known ceiling」
 
@@ -462,7 +462,7 @@ Christopher 自我介绍（口播）：
 
 ## 14. 刻意不做的事与 fallback
 
-![What semantic routing is not](slides/26_sc_what_not.jpg)
+![What semantic routing is not](slides/26_sc_what_not.webp)
 
 诚实边界（屏幕四卡）：
 
@@ -482,7 +482,7 @@ Christopher 自我介绍（口播）：
 
 ## 15. 路线图：按域路由（NASA POC）
 
-![Domain routing NASA-style](slides/27_sc_domain_routing.jpg)
+![Domain routing NASA-style](slides/27_sc_domain_routing.webp)
 
 屏幕标签：**On the roadmap · domain routing · Planned**
 
@@ -504,7 +504,7 @@ Christopher 自我介绍（口播）：
 
 ## 16. 集成 llm-d Inference Gateway
 
-![Inside llm-d gateway](slides/28_sc_llmd_gateway.jpg)
+![Inside llm-d gateway](slides/28_sc_llmd_gateway.webp)
 
 主题词再次出现：**latency**。
 
@@ -530,7 +530,7 @@ Christopher 自我介绍（口播）：
 
 ## 17. Praxis：AI-native 代理与跨边界
 
-![Praxis what](slides/29_sc_praxis_what.jpg)
+![Praxis what](slides/29_sc_praxis_what.webp)
 
 **Praxis**：面向 AI 负载的 **Rust** 代理框架；行为（内置或自定义）都是同一条 pipeline 里的 **filter**。
 
@@ -544,7 +544,7 @@ Christopher 自我介绍（口播）：
 
 口播痛点：银行 / 医疗 / 零售等 Red Hat 客户要的是 **极高 QPS + 很多 filter**（MCP、A2A、语义分类…）。Envoy 很强，但 filter 堆多了会开始吃力——这也是上游做 Praxis 的原因之一。
 
-![Praxis crossing boundaries](slides/30_sc_praxis_cross.jpg)
+![Praxis crossing boundaries](slides/30_sc_praxis_cross.webp)
 
 Client → **Praxis Proxy（llm_d_sc filter）** ↔ 同一份未改动的 **llm-d-sc** → Small / Large backend；可覆盖 **MaaS / Multi-Cloud / Hybrid-Cloud**。
 
@@ -562,7 +562,7 @@ Client → **Praxis Proxy（llm_d_sc filter）** ↔ 同一份未改动的 **llm
 
 ## 18. 对照：vLLM Semantic Router 与 Switchyard
 
-![vs Semantic Router](slides/31_sc_vs_semantic_router.jpg)
+![vs Semantic Router](slides/31_sc_vs_semantic_router.webp)
 
 页眉：**Positioning, not a benchmark**（定位对比，不是严格 head-to-head）。
 
@@ -577,7 +577,7 @@ Client → **Praxis Proxy（llm_d_sc filter）** ↔ 同一份未改动的 **llm
 
 口播：Semantic Router 是「开箱即用全家桶」，企业已在用；有 redaction、jailbreak、新 decision model 集成等。Christopher **两边都参与**，称其为 **sister community**，不是竞品。他自己的 home lab 路由就跑 Semantic Router（本地模型 + SaaS）。llm-d-sc 只想当 **可组合的分类原语**，尤其服务超高吞吐、想与网关解耦的场景。
 
-![vs Switchyard](slides/32_sc_vs_switchyard.jpg)
+![vs Switchyard](slides/32_sc_vs_switchyard.webp)
 
 对照 **NVIDIA Switchyard**（口播：做 slide 时其 `llm_classifier` 模式用 **真 LLM 补全当分类器** + 大量启发式，对 agent/tooling 很强）：
 
@@ -593,7 +593,7 @@ Client → **Praxis Proxy（llm_d_sc filter）** ↔ 同一份未改动的 **llm
 
 ## 19. 实现：Rust、Candle、时间花在哪
 
-![Rust Candle pipeline](slides/33_sc_rust_candle.jpg)
+![Rust Candle pipeline](slides/33_sc_rust_candle.webp)
 
 流水线（屏幕）：
 
@@ -615,7 +615,7 @@ Client → **Praxis Proxy（llm_d_sc filter）** ↔ 同一份未改动的 **llm
 
 ## 20. 规模：为每分钟百万级请求设计
 
-![Built for millions](slides/34_sc_scale_millions.jpg)
+![Built for millions](slides/34_sc_scale_millions.webp)
 
 企业目标：**~1M+ req/min**（银行欺诈/交易路由、医疗理赔/临床辅助、零售搜索/客服/结账）。
 
@@ -625,7 +625,7 @@ Client → **Praxis Proxy（llm_d_sc filter）** ↔ 同一份未改动的 **llm
 
 ## 21. 三网关同分类器基准与「覆盖率」
 
-![Three gateways one classifier](slides/35_sc_three_gateways.jpg)
+![Three gateways one classifier](slides/35_sc_three_gateways.webp)
 
 **September round 3 · cross-gateway · 757 runs**  
 同一 **200,000** utterance 语料、同一分类器、同一 load generator；只换网关：**Praxis / llm-d (IPP) / vLLM SR**。路径统一：client → gateway → llm-d-sc → endpoint。
@@ -648,7 +648,7 @@ Client → **Praxis Proxy（llm_d_sc filter）** ↔ 同一份未改动的 **llm
 
 口播 ASR 把「70 ms」听成「70 seconds」——**以屏幕毫秒为准**。口播还提到单实例大约到 **~1,200 req/s** 再需水平扩展；即便 **~60k req/min** 也已远高于许多「更重评估、更轻负载」的方案。
 
-![Throughput lies coverage does not](slides/36_sc_coverage_not_throughput.jpg)
+![Throughput lies coverage does not](slides/36_sc_coverage_not_throughput.webp)
 
 运营级发现标题：**Throughput Lies. Coverage Doesn't.**
 
@@ -677,7 +677,7 @@ Client → **Praxis Proxy（llm_d_sc filter）** ↔ 同一份未改动的 **llm
 
 ## 22. 收束、社区与 CTA
 
-![CTA one classifier many integrations](slides/37_sc_cta.jpg)
+![CTA one classifier many integrations](slides/37_sc_cta.webp)
 
 收束页：
 
@@ -691,9 +691,9 @@ Client → **Praxis Proxy（llm_d_sc filter）** ↔ 同一份未改动的 **llm
 
 口播：欢迎把分类嵌进规则引擎、海量文档快速归类等非路由场景；社区不止 Red Hat，已有企业与个人兴趣。
 
-![Keep building](slides/12_keep_building.jpg)
+![Keep building](slides/12_keep_building.webp)
 
-![Thank you](slides/13_thank_you.jpg)
+![Thank you](slides/13_thank_you.webp)
 
 总 deck 收尾：贡献 PR / RFC / good first issue；加入 **slack.vllm.ai**；Red Hat AI newsletter 与 learning hub QR。下一场 **Oct 15**：**Advanced Techniques for Model Compression** · 报名 **red.ht/office-hours**。
 

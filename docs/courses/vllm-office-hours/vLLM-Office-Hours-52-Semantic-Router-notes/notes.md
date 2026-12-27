@@ -72,7 +72,7 @@
 
 ## 1. 开场：第 52 场与议程
 
-![Office Hours 52 标题页与嘉宾](slides/01_title.jpg)
+![Office Hours 52 标题页与嘉宾](slides/01_title.webp)
 
 **Michael Goin** 开场：欢迎来到 **第 52** 场 Office Hours。**Saša（Sasha）Zelenović** 本场休假，由 Michael 全程主持（并笑称 Sasha 仍在后台「施法」）。自我介绍：Red Hat AI inference optimization 团队 Sr. Principal Engineer，**vLLM Core Maintainer** 两年多。
 
@@ -81,7 +81,7 @@
 - **Christopher Nuland**（Chief AI Architect, Red Hat AI）——深潜 **vLLM Semantic Router**（GitHub 上 vLLM 生态项目）；
 - **Cedric Clyburn**（Sr. Developer Advocate）——介绍 **DeepLearning.AI** 上新的 **vLLM 课程**。
 
-![近两周更新与后续 Office Hours](slides/02_whats_new.jpg)
+![近两周更新与后续 Office Hours](slides/02_whats_new.webp)
 
 议程页（屏幕）：
 
@@ -104,7 +104,7 @@
 
 ## 2. vLLM 生态速览
 
-![vLLM 生态指标与上手命令](slides/03_ecosystem.jpg)
+![vLLM 生态指标与上手命令](slides/03_ecosystem.webp)
 
 Michael：对齐「vLLM 是什么」——高吞吐、内存高效的开源 LLM 推理引擎；**Apache 2.0**，托管在 **PyTorch Foundation**。屏幕指标（以屏幕为准）：
 
@@ -130,14 +130,14 @@ $ vllm serve deepseek-ai/DeepSeek-V3.2 -tp 8
 
 ## 3. 近两周：Ray+AMD PD 分离与 Codex/Claude Code
 
-![Ray + vLLM 在 AMD 上做 PD 分离可节省最高约 67% 成本](slides/04_pd_disagg_amd.jpg)
+![Ray + vLLM 在 AMD 上做 PD 分离可节省最高约 67% 成本](slides/04_pd_disagg_amd.webp)
 
 博文（屏幕）：**Up to 67% Cost Savings with P/D Disagg Using Ray + vLLM on AMD**  
 链接：https://anyscale.com/blog/ray-vllm-prefill-decode-disaggregation-amd-mi325x-67-percent-savings  
 
 Michael：Anyscale 在 **AMD MI325X** 上用 **Ray + vLLM** 做 **Prefill/Decode 分离**，展示可观成本节省。重点不是「只在 NVIDIA 上成立」——异构加速器上也能落地 PD 分离。
 
-![用 Codex 或 Claude Code 对接自建 vLLM](slides/05_codex_claude.jpg)
+![用 Codex 或 Claude Code 对接自建 vLLM](slides/05_codex_claude.webp)
 
 文档（屏幕）：https://docs.vllm.ai/en/latest/serving/integrations/codex  
 
@@ -152,7 +152,7 @@ Michael：Anyscale 在 **AMD MI325X** 上用 **Ray + vLLM** 做 **Prefill/Decode
 
 ## 4. 模型日零支持：MiniMax M3、Laguna-M.1、GLM 5.2
 
-![Day-0 Support for MiniMax M3](slides/06_minimax_m3.jpg)
+![Day-0 Support for MiniMax M3](slides/06_minimax_m3.webp)
 
 博文：https://vllm.ai/blog/minimax-m3-vllm  
 
@@ -163,19 +163,19 @@ Michael：Anyscale 在 **AMD MI325X** 上用 **Ray + vLLM** 做 **Prefill/Decode
 - 支持新型 **稀疏注意力**（稀疏化的 grouped query attention），类似 DeepSeek V3.2 / GLM 上的 sparse MLA；
 - **InferDex** 图（屏幕右侧）显示 Day-0 同时覆盖 **NVIDIA 与 AMD** 等多平台。
 
-![Day-0 Support for Poolside Laguna-M.1](slides/07_laguna_m1.jpg)
+![Day-0 Support for Poolside Laguna-M.1](slides/07_laguna_m1.webp)
 
 Recipe：https://recipes.vllm.ai/poolside/Laguna-M.1  
 
 Michael：相对前代是扎实提升；面向 **agent coding** 与长上下文；有 recipe 可跟。
 
-![Day-0 Support for GLM 5.2 in vLLM 0.23](slides/08_glm52.jpg)
+![Day-0 Support for GLM 5.2 in vLLM 0.23](slides/08_glm52.webp)
 
 Recipe：https://recipes.vllm.ai/zai-org/GLM-5.2  
 
 口播：若用过 GLM 5 / 5.1，5.2 的额外性能点包括架构上的 **index share**——摊销计算索引的成本，层数多时仍更易扩展。团队还在 Hopper / Blackwell 上继续冲性能，并训练新的投机解码器。
 
-![Join the Sprint for GLM 5 Performance](slides/09_glm52_sprint.jpg)
+![Join the Sprint for GLM 5 Performance](slides/09_glm52_sprint.webp)
 
 Issue：https://github.com/vllm-project/vllm/issues/46654 · Slack **`#sprint-glm52`**  
 
@@ -185,7 +185,7 @@ Issue：https://github.com/vllm-project/vllm/issues/46654 · Slack **`#sprint-gl
 
 ## 5. RL at 1T Scale：prime-rl Deep Dive
 
-![RL at 1T Scale with prime-rl and vLLM](slides/10_rl_1t_scale.jpg)
+![RL at 1T Scale with prime-rl and vLLM](slides/10_rl_1t_scale.webp)
 
 博文：https://primeintellect.ai/blog/rl-at-1t-scale  
 
@@ -195,7 +195,7 @@ Michael：Prime Intellect 在 **约 1 万亿参数规模**上做 RL（例如围�
 
 ## 6. vLLM v0.23 发布要点
 
-![vLLM v0.23 Highlights](slides/11_v023_highlights.jpg)
+![vLLM v0.23 Highlights](slides/11_v023_highlights.webp)
 
 屏幕标题数字：**408 commits** from **200 contributors**，含 **63** 位新贡献者。
 
@@ -224,19 +224,19 @@ Michael：Prime Intellect 在 **约 1 万亿参数规模**上做 RL（例如围�
 
 ## 7. 闪电话题：DeepLearning.AI 上的免费 vLLM 课程
 
-![Lightning topic：vLLM course on DeepLearning.AI](slides/12_course_intro.jpg)
+![Lightning topic：vLLM course on DeepLearning.AI](slides/12_course_intro.webp)
 
 **Cedric Clyburn** 登场。约半年前与 **Andrew Ng** 团队立项；起初想做量化专题，后来扩成完整「优化 → 部署 → 基准」工作流。
 
-![课程已在 vLLM Blog 公告](slides/13_course_blog.jpg)
+![课程已在 vLLM Blog 公告](slides/13_course_blog.webp)
 
 博文：https://vllm.ai/blog/deeplearning-ai-vllm-course  
 
-![可视化 KV Cache 与量化下的 GPU 内存](slides/14_course_viz.jpg)
+![可视化 KV Cache 与量化下的 GPU 内存](slides/14_course_viz.webp)
 
 Cedric：自己也曾不完全理解推理链路，因此花大量时间把 **KV Cache 计算**、**量化与 GPU 内存**画清楚——从发起到拿到结果的每一步。
 
-![课程工作流：Compressor → vLLM → GuideLLM](slides/15_course_workflow.jpg)
+![课程工作流：Compressor → vLLM → GuideLLM](slides/15_course_workflow.webp)
 
 模式（口播 + 屏幕）：
 
@@ -246,7 +246,7 @@ Cedric：自己也曾不完全理解推理链路，因此花大量时间把 **KV
 
 平台提供 **Jupyter sandbox**，可在 CPU 上跑 Qwen——解决「没 GPU 怎么练手」。
 
-![课程 CTA 与链接](slides/16_course_cta.jpg)
+![课程 CTA 与链接](slides/16_course_cta.webp)
 
 课程（屏幕）：https://deeplearning.ai/courses/fast-and-efficient-llm-inference-with-vllm  
 
@@ -258,9 +258,9 @@ Michael：交接给 Christopher 做主专题。
 
 ## 8. 专题交接：Christopher 与 Semantic Router
 
-![Today special topic 标题页](slides/17_special_topic_title.jpg)
+![Today special topic 标题页](slides/17_special_topic_title.webp)
 
-![Semantic Router 交互式标题：Context-aware routing with redaction and guardrails](slides/18_sr_title_challenge.jpg)
+![Semantic Router 交互式标题：Context-aware routing with redaction and guardrails](slides/18_sr_title_challenge.webp)
 
 **Christopher Nuland**：此前在 Cedric 团队约三年，几周前转任 Red Hat AI **北美 Chief AI Architect**——同时站在 scientist / engineer 两侧。约一年前 Cedric 就跟他聊过课程想法，祝贺课程落地。
 
@@ -276,7 +276,7 @@ Michael：交接给 Christopher 做主专题。
 
 ## 9. 挑战：Agentic 场景下的数据泄漏
 
-![The Agentic Problem：缺少敏感度意识](slides/19_agentic_problem.jpg)
+![The Agentic Problem：缺少敏感度意识](slides/19_agentic_problem.webp)
 
 典型画面：多种 agent（规划、工具调用等）彼此通信。企业开始需要 **semantic routing**——按领域（财务、代码……）、按成本/延迟/隐私/安全/模态等信号选后端。
 
@@ -286,7 +286,7 @@ Christopher：只按「难不难」路由时，一个夹着工资/凭证的简�
 
 ## 10. 问题：只看复杂度不够
 
-![The Problem: Complexity Alone Isn't Enough](slides/20_complexity_not_enough.jpg)
+![The Problem: Complexity Alone Isn't Enough](slides/20_complexity_not_enough.webp)
 
 屏幕要点（OCR + 画面核对）：
 
@@ -300,7 +300,7 @@ Christopher：只按「难不难」路由时，一个夹着工资/凭证的简�
 
 ## 11. Semantic Router 做什么：Athena 0.2
 
-![What Semantic Router Does](slides/21_what_sr_does.jpg)
+![What Semantic Router Does](slides/21_what_sr_does.webp)
 
 定位（屏幕）：坐在 LLM 后端前的 **request classifier**——**system-level intelligence for mixture-of-models**。
 
@@ -326,7 +326,7 @@ Christopher：只按「难不难」路由时，一个夹着工资/凭证的简�
 
 ## 12. 架构：Envoy ExtProc 路由流水线
 
-![Architecture: The Routing Pipeline](slides/22_architecture_pipeline.jpg)
+![Architecture: The Routing Pipeline](slides/22_architecture_pipeline.webp)
 
 流水线示意（屏幕）：**CLIENT → ENVOY → ExtProc → BACKEND**（vLLM / Cloud 等）。
 
@@ -340,7 +340,7 @@ Christopher：只按「难不难」路由时，一个夹着工资/凭证的简�
 
 ## 13. Signals & Decisions：路由大脑
 
-![Signals & Decisions](slides/23_signals_decisions.jpg)
+![Signals & Decisions](slides/23_signals_decisions.webp)
 
 **Priority-Based Evaluation**（屏幕）：决策按**优先级**评估，**第一条匹配的规则获胜**；安全类规则可在路由决策前 **fire**。
 
@@ -358,7 +358,7 @@ Christopher 强调：落地失败常见原因是**不看置信度、不调锚点
 
 ## 14. 成本优化：锚点、置信度与微调到 98.5%
 
-![Enterprise Cost-Optimized Routing](slides/24_cost_optimization.jpg)
+![Enterprise Cost-Optimized Routing](slides/24_cost_optimization.webp)
 
 ### Home lab 设定（口播）
 
@@ -387,11 +387,11 @@ Christopher 的用例：在 **home lab**（口播提到当时有 **385B** 量级
 
 ## 15. 五级敏感度与 Routing Matrix
 
-![2D Routing：复杂度 × 敏感度](slides/25_sensitivity_matrix_intro.jpg)
+![2D Routing：复杂度 × 敏感度](slides/25_sensitivity_matrix_intro.webp)
 
 屏幕标题 **2D ROUTING / Two Dimensions for Every Request**：每个请求在两轴上打分——**Complexity（SIMPLE→REASONING）** 与 **Sensitivity（PUBLIC→NEVER_EGRESS）**。侧栏金句：**Complexity tells you where to route. Sensitivity tells you whether you can.** 由此形成 **4 × 5** 的路由矩阵，决定「脱敏后仍可上 SaaS」还是「必须留本地 / 阻断」。客户落地时，不再是一维「难不难」。
 
-![Five Sensitivity Levels 与两阶段检测](slides/26_sensitivity_levels.jpg)
+![Five Sensitivity Levels 与两阶段检测](slides/26_sensitivity_levels.webp)
 
 **五级敏感度**（屏幕 + 口播对齐）：
 
@@ -408,7 +408,7 @@ Christopher 的用例：在 **home lab**（口播提到当时有 **385B** 量级
 
 可配置动作：**REDACT**（脱敏后仍可走 SaaS）或 **NEVER_EGRESS**（直接挡）。屏幕称在 **125** 条测试 prompt 上 **100%** 准确；敏感度相关微调从约 **88.8%** 基线抬起（**以屏幕为准**）。
 
-![The Routing Matrix](slides/27_routing_matrix.jpg)
+![The Routing Matrix](slides/27_routing_matrix.webp)
 
 矩阵：**行 = 复杂度（Simple / Medium / Complex / Reasoning）** × **列 = 敏感度（Public / Internal / Confidential / Regulated / Never）** → 每格是策略：
 
@@ -429,11 +429,11 @@ Christopher 的用例：在 **home lab**（口播提到当时有 **385B** 量级
 
 ## 16. Trust Boundary、脱敏流水线与 Defense in Depth
 
-![Trust Boundary on OpenShift](slides/28_trust_boundary.jpg)
+![Trust Boundary on OpenShift](slides/28_trust_boundary.webp)
 
 **Trusted Zone**（如 **OpenShift** 集群）：应用控制是纵深的一层；**NetworkPolicy default-deny egress**——只有带正确角色/标签的 **redaction service** 能出站。即使应用层检查失败，网络层仍挡住意外 SaaS 调用。
 
-![How Redaction Works](slides/29_redaction_pipeline.jpg)
+![How Redaction Works](slides/29_redaction_pipeline.webp)
 
 流水线（屏幕）：**Input → Classify → Redact → Egress Guard → SaaS → Output Scan**
 
@@ -442,7 +442,7 @@ Christopher 的用例：在 **home lab**（口播提到当时有 **385B** 量级
 - **确定性占位符**（如 `<PERSON_1>`、`<MONEY_1>`）——可逆、无数据丢失；SaaS 看到稳定别名；
 - 屏幕：**98.5%** entity detection recall；**100%** roundtrip fidelity。
 
-![Defense in Depth — Three Independent Layers](slides/30_defense_in_depth.jpg)
+![Defense in Depth — Three Independent Layers](slides/30_defense_in_depth.webp)
 
 三层（屏幕）：
 
@@ -456,7 +456,7 @@ Christopher 的用例：在 **home lab**（口播提到当时有 **385B** 量级
 
 ## 17. 基准数字与生产架构（含 llm-d）
 
-![Benchmark Results](slides/31_benchmarks.jpg)
+![Benchmark Results](slides/31_benchmarks.webp)
 
 屏幕汇总：
 
@@ -472,7 +472,7 @@ Christopher 的用例：在 **home lab**（口播提到当时有 **385B** 量级
 
 口播谨慎：对客户说「100%」容易变成合同承诺；合成约 **1400** 锚点问题，约 **20%** 作验证。完整企业若面对成千上万渗透点，更现实的目标是行业常说的 **「5 个 9」**（**99.999%**）量级——他想证明的是：**正确配置时，五个九是可能的方向**。
 
-![Production Architecture with llm-d](slides/32_production_architecture.jpg)
+![Production Architecture with llm-d](slides/32_production_architecture.webp)
 
 生产示意：
 
@@ -487,17 +487,17 @@ Christopher 的用例：在 **home lab**（口播提到当时有 **385B** 量级
 
 ## 18. AI Platform、Agent Gateway 与 Live Demo
 
-![The AI Platform 示意](slides/33_ai_platform.jpg)
+![The AI Platform 示意](slides/33_ai_platform.webp)
 
 把 routing-services、redaction-services（Presidio + GLiNER）、模型/SaaS、平台策略收成一张「AI Platform」图（屏幕标题区亦出现 Practice / Praxis 语境——与后续 #58 的 Praxis 叙事相关，**本场以架构图为准**）。
 
-![Semantic Router in agentgateway](slides/34_agent_gateway.jpg)
+![Semantic Router in agentgateway](slides/34_agent_gateway.webp)
 
 屏幕架构：**CLIENT**（`model: "auto"`）→ **agentgateway**（Gateway API 代理，缓冲 body）经虚线 callout 调 **vLLM Semantic Router ExtProc（gRPC :50051）**——分类域（math/law/science…）、检测 PII/jailbreak、选定 model/LoRA——再把变异后的请求（如 `model: math-expert`）打到 **vLLM backend**（base + 多个 LoRA）。侧栏：**路由逻辑在网关，不在客户端**；平台可集中改模型/适配器/安全策略；PII & jailbreak 在到达任何模型或外部边界前执行。「One endpoint, many specialists—the router decides, the gateway enforces.」视频描述亦强调其 **upstream integration into Agent Gateway**。Christopher：会另发可下载投影片与链接（交互 demo 本身不便打包）。
 
 ### Live Demo（home lab）
 
-![Live Demo 菜单：五类样例](slides/35_live_demo_menu.jpg)
+![Live Demo 菜单：五类样例](slides/35_live_demo_menu.webp)
 
 样例按钮（屏幕）：
 
@@ -509,11 +509,11 @@ Christopher 的用例：在 **home lab**（口播提到当时有 **385B** 量级
 
 口播彩蛋：当天早上 home lab **断电**，演示前一直在祈祷服务恢复——最终连上，请求真实打到 lab API。
 
-![PUBLIC 样例：复杂度与路由决策面板](slides/36_demo_public_cap.jpg)
+![PUBLIC 样例：复杂度与路由决策面板](slides/36_demo_public_cap.webp)
 
 公开/低敏感问题：复杂度分类（如 SIMPLE）后走相应路由；面板展示 Classification / Routing Decision / 可选 Redaction。
 
-![CONFIDENTIAL HR：脱敏前后对照](slides/37_demo_confidential_hr.jpg)
+![CONFIDENTIAL HR：脱敏前后对照](slides/37_demo_confidential_hr.webp)
 
 示例（屏幕）：
 
@@ -522,7 +522,7 @@ Christopher 的用例：在 **home lab**（口播提到当时有 **385B** 量级
 
 随后 **Egress Guard Verification** 与最终 Result。脱敏后的请求才允许出站（或按矩阵改走本地）。
 
-![NEVER_EGRESS：安全事件被挡在本地](slides/38_demo_never_egress.jpg)
+![NEVER_EGRESS：安全事件被挡在本地](slides/38_demo_never_egress.webp)
 
 示例涉及活跃利用的 CVE、auth 服务、incident response 等。屏幕分类：
 
@@ -536,11 +536,11 @@ Christopher：演示结束；会分享静态幻灯片与链接；需整点离开
 
 ## 19. 收束与社区 CTA
 
-![Get involved with the vLLM Community](slides/39_get_involved.jpg)
+![Get involved with the vLLM Community](slides/39_get_involved.webp)
 
 贡献 PR / 评论 RFC / `good first issue`；给 Office Hours 反馈；加入 **slack.vllm.ai**；Red Hat 招聘 vLLM 工程师。
 
-![Thank you — see you in two weeks](slides/40_thank_you.jpg)
+![Thank you — see you in two weeks](slides/40_thank_you.webp)
 
 感谢页四人：Michael、Saša、Christopher、Cedric。  
 Michael 收尾确认：**July 9** 休息；约 **July 16** 回归并有特别嘉宾。

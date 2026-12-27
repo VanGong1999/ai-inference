@@ -64,7 +64,7 @@
 
 ## 1. 开场：课程交叉与嘉宾
 
-![开场：双人连线画面](slides/01_intro_speakers.jpg)
+![开场：双人连线画面](slides/01_intro_speakers.webp)
 
 Nathan 把本场定位为 **Interconnects 对话** 与 **Post-Training Course** 的交叉内容，偏课程的 **进阶端**：不是单讲公式，而是把「前沿实验室现在真正怎么做后训练」摊开。
 
@@ -78,7 +78,7 @@ Nathan 把本场定位为 **Interconnects 对话** 与 **Post-Training Course** 
 
 核心收敛点先抛出：**multi-teacher on-policy distillation（MOPD）**——名字很长，但正是当下领域在 **收敛到的新范式**。
 
-![Olmo / 组织与配方的分叉](slides/02_olmo_reflections.jpg)
+![Olmo / 组织与配方的分叉](slides/02_olmo_reflections.webp)
 
 ---
 
@@ -122,9 +122,9 @@ Finbarr：从 R1 到 Olmo 3 大约 **九个月** 回合，以他过往模型周�
 
 ## 4. 鸟瞰：后训练「范式」四年内换了几轮
 
-![标题页：Frontier Post-Training Recipe Survey](slides/03_title_survey.jpg)
+![标题页：Frontier Post-Training Recipe Survey](slides/03_title_survey.webp)
 
-![Canonical recipes over time](slides/04_canonical_over_time.jpg)
+![Canonical recipes over time](slides/04_canonical_over_time.webp)
 
 屏幕总括（**以屏幕为准**）：后训练配方的「形状」，**过去一年的变化大于此前三年**。
 
@@ -153,7 +153,7 @@ Nathan：**distillation 一词严重过载**；MOPD 细节可稍后用支撑页�
 
 ## 5. 新主角：MOPD 是什么、为何出现
 
-![The new thing: MOPD](slides/05_mopd_definition.jpg)
+![The new thing: MOPD](slides/05_mopd_definition.webp)
 
 屏幕定义 **Multi-teacher On-Policy Distillation（MOPD）**：
 
@@ -163,7 +163,7 @@ Nathan：**distillation 一词严重过载**；MOPD 细节可稍后用支撑页�
 
 页脚 lineage（**以屏幕为准**）：**MiMo Flash v2 提出 → DeepSeek V4 & Nemotron 3 Ultra 扩到 >10 教师**。
 
-![Why did MOPD emerge?](slides/06_why_mopd.jpg)
+![Why did MOPD emerge?](slides/06_why_mopd.webp)
 
 为何出现（屏幕三点）：
 
@@ -173,13 +173,13 @@ Nathan：**distillation 一词严重过载**；MOPD 细节可稍后用支撑页�
 
 口播补充（后文展开）：MOPD **嵌在已有 RL 框架里**——学生 rollout → 路由教师 → **蒸馏 KL**；可与 **可验证奖励** 等 RL loss 并存；实现上往往是对 **learner 的一组 tweaks**，并非推倒重来。
 
-![The path to today 章节页](slides/06b_path_to_today.jpg)
+![The path to today 章节页](slides/06b_path_to_today.webp)
 
 ---
 
 ## 6. InstructGPT：经典三步
 
-![InstructGPT canonical 3 steps](slides/07_instructgpt.jpg)
+![InstructGPT canonical 3 steps](slides/07_instructgpt.webp)
 
 **InstructGPT（2022-03）**：ChatGPT 出世前后人们默认的「后训练」：
 
@@ -199,7 +199,7 @@ Finbarr：InstructGPT 时尚可 **小团队甚至单团队** 做完；到 Llama 
 
 ## 7. Llama 2 / Llama 3：迭代与去在线 RL
 
-![Llama 2 multi-stage RLHF](slides/08_llama2.jpg)
+![Llama 2 multi-stage RLHF](slides/08_llama2.webp)
 
 **Llama 2（2023-07）**（屏幕）：
 
@@ -207,7 +207,7 @@ Finbarr：InstructGPT 时尚可 **小团队甚至单团队** 做完；到 Llama 
 - 每轮：**rejection sampling → PPO**（口播 ASR 常把 rejection 听成 “projection”，**以屏幕为准**）  
 - **两个 RM**：helpfulness / safety 分开  
 
-![Llama 3 multi-stage with simpler optimizers](slides/09_llama3.jpg)
+![Llama 3 multi-stage with simpler optimizers](slides/09_llama3.webp)
 
 **Llama 3（2024-07）**（屏幕）：
 
@@ -220,13 +220,13 @@ Nathan：轮次变多，多半因为 **更有动力把模型榨干**，把流程
 
 ## 8. Tülu 3 与 Olmo 3：开放侧的「简单但强」
 
-![Tülu 3 three-stage](slides/10_tulu3.jpg)
+![Tülu 3 three-stage](slides/10_tulu3.webp)
 
 **Tülu 3（2024-11）**：策展 prompts → **SFT → DPO → RLVR**（**RL with verifiable rewards** 这一缩写在该文提出）。
 
 Nathan：Ai2 做 Tülu 3 / 后续，很大动机是要在 **组织扩不动** 的前提下追 **Llama 3 级后训练结果**——所以工作流更干净：三阶段、目标略不同、互相叠加。论文很少明说，但他认为 **org chart 对配方形状的影响极强**，这是 **全开放工作** 与 **工业半开放技术报告** 之间的重要差值。
 
-![Olmo 3 reasoning update to Tülu recipe](slides/11_olmo3.jpg)
+![Olmo 3 reasoning update to Tülu recipe](slides/11_olmo3.webp)
 
 **Olmo 3（2025-12，屏幕；口播发布约 2025-11）**：在 Tülu 3 骨架上做 reasoning 更新——Pretrain → Midtrain → Long context，再分 **Think / Instruct / RL-Zero** 等分支，各走 **SFT → DPO → RLVR**。口播：组织扩容能力没本质变化，只能在旧骨架上做到最好；Think/Instruct 有一点拆分，但没有大改组。
 
@@ -236,7 +236,7 @@ Finbarr：域专家 / 多教师路线则 **天然适合横向加编制**——�
 
 ## 9. DeepSeek R1：把大规模 RL 推到中心
 
-![DeepSeek R1 recipe](slides/12_deepseek_r1.jpg)
+![DeepSeek R1 recipe](slides/12_deepseek_r1.webp)
 
 **DeepSeek R1（2025-01）** 是配方史上的 **大拐点**（屏幕）：
 
@@ -255,7 +255,7 @@ Finbarr 两点：
 
 ## 10. DeepSeek 线：从 V3 到 V4 的配方微缩史
 
-![DeepSeek evolution after V3](slides/13_deepseek_evolution.jpg)
+![DeepSeek evolution after V3](slides/13_deepseek_evolution.webp)
 
 屏幕时间线（**以屏幕为准**）：
 
@@ -295,11 +295,11 @@ Finbarr：
 
 ## 12. 2026 风格：多教师合炉
 
-![2026-style recipes 章节页](slides/14_section_2026.jpg)
+![2026-style recipes 章节页](slides/14_section_2026.webp)
 
 进入 Nathan 所称的 **2026-style recipes**：多教师灌知识；有的用 **on-policy distillation**，有的不用。开放问题：**没有 on-policy 蒸馏，还能不能在 frontier 跟住？**
 
-![MOPD 定义页再出示](slides/15_mopd_recap.jpg)
+![MOPD 定义页再出示](slides/15_mopd_recap.webp)
 
 口播再讲一遍机制（与屏幕一致）：
 
@@ -313,7 +313,7 @@ Finbarr：
 
 ## 13. MiMo Flash v2：命名并落地 MOPD
 
-![MiMo Flash v2](slides/16_mimo_flash_v2.jpg)
+![MiMo Flash v2](slides/16_mimo_flash_v2.webp)
 
 **MiMo Flash v2（2026-01；口播模型或更早至 2025-12，论文 1 月）**——屏幕：
 
@@ -329,7 +329,7 @@ Finbarr：对研究者日常而言，仍是「base + RL 设定，两边迭代」
 
 ## 14. Nemotron 3 Ultra：两轮 MOPD 与教师对齐难题
 
-![Nemotron 3 Ultra](slides/17_nemotron3.jpg)
+![Nemotron 3 Ultra](slides/17_nemotron3.webp)
 
 **Nemotron 3 Ultra（2026-06）**（屏幕）：
 
@@ -353,7 +353,7 @@ Nathan：这正是开放研究该做的——若 NVIDIA 能开放教师与中间
 
 ## 15. MAI-Thinking-1：更「保守」的 R1 系配方
 
-![MAI-Thinking-1](slides/18_mai_thinking1.jpg)
+![MAI-Thinking-1](slides/18_mai_thinking1.webp)
 
 **MAI-Thinking-1（2026-06）**（屏幕）：
 
@@ -369,11 +369,11 @@ Nathan：这正是开放研究该做的——若 NVIDIA 能开放教师与中间
 
 ## 16. Kimi K2.5 与 GLM-5：没有 MOPD 也能冲
 
-![Kimi K2.5](slides/21_kimi_k25.jpg)
+![Kimi K2.5](slides/21_kimi_k25.webp)
 
 **Kimi K2.5（2026-01）**（屏幕）：**text-only SFT → 联合 text–vision RL**（coding / vision / reasoning / agentic）；**未提 MOPD**。口播还提到 agent swarm / 编排向能力（图示 **以屏幕为准**）。
 
-![GLM-5 staged RL](slides/20_glm5.jpg)
+![GLM-5 staged RL](slides/20_glm5.webp)
 
 **GLM-5（2026-02）**（屏幕）：Base → SFT → **Reasoning RL → Agentic RL → General RL**；跨阶段蒸馏。屏幕结语：**MOPD 尚未一统江湖，但势头猛。**
 
@@ -384,7 +384,7 @@ Nathan：这正是开放研究该做的——若 NVIDIA 能开放教师与中间
 - Nathan：中国实验室更愿意公开 **抠细节**；NVIDIA 文则常是长篇「如何造教师」清单，有用但读感不同。  
 - 架构分叉口播：中方多收敛 **sparse attention**（DeepSeek DSA、MiMo sparse attention 等）；美方例（NVIDIA / Ai2）更多 **hybrid / Mamba 类**——**有趣分叉，两人未深挖结论**。
 
-![So, where are we going from here?](slides/22_where_next.jpg)
+![So, where are we going from here?](slides/22_where_next.webp)
 
 收束投影片后进入开放讨论。
 
@@ -392,7 +392,7 @@ Nathan：这正是开放研究该做的——若 NVIDIA 能开放教师与中间
 
 ## 17. 开放讨论：environments、Tinker 与商业模式
 
-![开放讨论画面](slides/23_open_discussion.jpg)
+![开放讨论画面](slides/23_open_discussion.webp)
 
 > **说明**：Interconnects 发布文稿在约 **39:12–45:51** 有缺口；以下该段要点主要来自本地 whisper 补记（英文 ASR，专名可能不准），并与缺口前后 Interconnects 文稿衔接。
 
@@ -433,7 +433,7 @@ Nathan：还有别的后训练热评吗？→ 转入职业话题。
 
 ## 18. 职业建议：探索 vs 收割
 
-![职业讨论画面](slides/24_career_advice.jpg)
+![职业讨论画面](slides/24_career_advice.webp)
 
 Finbarr 好奇（自认非资本/算力分配者）：实验室如何在 **预训练 vs 后训练** 间分配算力与编制？公开极少——Nathan：这是最难套话的决策，直接暴露「他们认为下一美元进步从哪来 / 自己哪弱」。
 

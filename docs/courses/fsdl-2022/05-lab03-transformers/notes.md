@@ -50,13 +50,13 @@
 
 ## 1. 开场：进入 Lab 03
 
-![开场：讲者在终端监控画面前介绍 Lab 03](slides/01_intro_speaker.png)
+![开场：讲者在终端监控画面前介绍 Lab 03](slides/01_intro_speaker.webp)
 
 **00:00** 讲者开场：**大家好，欢迎回到 Full Stack Deep Learning 2022 版的实验课。我们现在来到第三个实验（lab three）。** 这一节要介绍 **Transformer 架构**，以及文字识别系统里会用到的 **ResNet Transformer 模型**，并把它应用到**手写文本段落**上。
 
 开场画面是讲者的圆形摄像头叠在终端壁纸上。壁纸里能看到 `htop` 进程列表和 `nvidia-smi` 等监控输出。这只是背景，不是本集讲解内容。
 
-![GitHub 仓库页，左下角叠加大号链接 fsdl.me/2022-repo-labs](slides/02_github_repo_link_overlay.png)
+![GitHub 仓库页，左下角叠加大号链接 fsdl.me/2022-repo-labs](slides/02_github_repo_link_overlay.webp)
 
 和之前的实验一样，**从 labs 的 GitHub 仓库开始**。屏幕左下角叠加大号橙色链接 **fsdl.me/2022-repo-labs**。仓库页面上能看到：
 
@@ -69,7 +69,7 @@
 - 根目录可见 `.github`、`data/raw`、`lab01`、`lab02`、`lab03`、`requirements`、`setup`，以及 `README.md` 等
 - README 标题：**Full Stack Deep Learning Fall 2022 Labs**
 
-![README 底部的 Colab 徽章，红色箭头指向 Lab 03 的 Open in Colab](slides/03_readme_colab_badges.png)
+![README 底部的 Colab 徽章，红色箭头指向 Lab 03 的 Open in Colab](slides/03_readme_colab_badges.webp)
 
 讲者说：如果在 **Colab** 上运行实验，**滚动到页面底部，点击这个打开 Colab 的链接**。README 底部写着 **Click the badges below to access individual lab notebooks on Colab**，列出的实验是：
 
@@ -83,7 +83,7 @@
 
 屏幕上的**红色箭头指向 Lab 03 那一行的 Open in Colab 徽章**。
 
-![本地终端，提示符 ~/fsdl/fsdl-text-recognizer-2022-labs，已执行 conda activate fsdl-text-recognizer-2022](slides/04_conda_activate.png)
+![本地终端，提示符 ~/fsdl/fsdl-text-recognizer-2022-labs，已执行 conda activate fsdl-text-recognizer-2022](slides/04_conda_activate.webp)
 
 讲者接着说，他也想展示**在自己的机器上运行实验**是什么样子。画面切到一台**带 GPU 的 Linux 机器**上的终端：提示符是 **`~/fsdl/fsdl-text-recognizer-2022-labs`**，tmux 状态栏显示会话 **[lab03]**。已经执行：
 
@@ -93,7 +93,7 @@ conda activate fsdl-text-recognizer-2022
 
 讲者说已经**激活了课程的 conda 环境 fsdl-text-recognizer-2022**，并提醒：**确保你已经按本地安装说明（local setup instructions）准备好**。
 
-![Jupyter 启动日志：Serving notebooks from local directory，运行在 http://0.0.0.0:11701/](slides/05_jupyter_launch.png)
+![Jupyter 启动日志：Serving notebooks from local directory，运行在 http://0.0.0.0:11701/](slides/05_jupyter_launch.webp)
 
 然后**启动 Jupyter 服务**。讲者说：如果机器连着屏幕，浏览器应该会自动打开；否则同样去看本地开发环境的安装说明，了解怎样把 Jupyter 跑起来。终端里输入的命令和日志是：
 
@@ -106,11 +106,11 @@ $ jupyter notebook --port 11701 --ip 0.0.0.0
 [I ... ] No web browser found: could not locate runnable browser.
 ```
 
-![Jupyter 文件浏览器根目录：data、lab01、lab02、lab03、requirements、setup](slides/06_jupyter_file_browser.png)
+![Jupyter 文件浏览器根目录：data、lab01、lab02、lab03、requirements、setup](slides/06_jupyter_file_browser.webp)
 
 浏览器打开 Jupyter 文件列表，地址栏是 **73.162.106.180:11701/tree**。根目录下的文件夹有 **data**、**lab01**、**lab02**、**lab03**、**requirements**、**setup**。
 
-![lab03/notebooks 目录：lab01_pytorch.ipynb、lab02a_lightning.ipynb、lab02b_cnn.ipynb、lab03_transformers.ipynb、bootstrap.py](slides/07_lab03_notebooks.png)
+![lab03/notebooks 目录：lab01_pytorch.ipynb、lab02a_lightning.ipynb、lab02b_cnn.ipynb、lab03_transformers.ipynb、bootstrap.py](slides/07_lab03_notebooks.webp)
 
 讲者说：**从仓库根目录进入 lab 3 的 notebooks，打开 transformers notebook**，也就是这次新增的 **Lab 3 notebook**。目录 `lab03/notebooks` 里能看到：
 
@@ -120,7 +120,7 @@ $ jupyter notebook --port 11701 --ip 0.0.0.0
 - **`lab03_transformers.ipynb`**
 - `bootstrap.py`
 
-![notebook 顶部：Lab 03: Transformers and Paragraphs，What You Will Learn，Setup 与 In [1] 安装单元](slides/08_notebook_title_setup.png)
+![notebook 顶部：Lab 03: Transformers and Paragraphs，What You Will Learn，Setup 与 In [1] 安装单元](slides/08_notebook_title_setup.webp)
 
 打开后是 notebook 顶部。标题 **Lab 03: Transformers and Paragraphs**，**What You Will Learn** 列出三点：
 
@@ -130,7 +130,7 @@ $ jupyter notebook --port 11701 --ip 0.0.0.0
 
 **Setup** 部分写着：如果在 Google Colab 上运行，下面的单元会完成完整的环境安装，**大约需要三分钟**。安装单元 **In [1]** 开头是 `lab_idx = 3`，其中会下载 `https://fsdl.me/gist-bootstrap` 到 `bootstrap.py`，再切换到对应实验目录，并打开 `%autoreload 2` 和 `%matplotlib inline`。
 
-![安装单元执行后的输出，路径末尾是 lab3，下面是 Why Transformers? 标题](slides/09_setup_cell_executed.png)
+![安装单元执行后的输出，路径末尾是 lab3，下面是 Why Transformers? 标题](slides/09_setup_cell_executed.webp)
 
 讲者强调：**一定要先运行第一个安装单元（setup cell），并且在通读 notebook 时总体上从上到下依次运行各个单元。** 安装单元执行后，`!pwd` 的输出路径末尾是 **lab3**。下面就是 **Why Transformers?** 标题和它的开头几段。
 
@@ -147,7 +147,7 @@ notebook 里 “Why Transformers?” 之后关于为什么不用卷积、为什�
 
 **01:43** 讲者说：这个实验引入的最重要的东西之一，是一个新模型——**Resnet Transformer**。它用一个**小的 ResNet 编码输入图像**，再用一个 **Transformer 把图像解码成一个序列**。
 
-![forward 之前的说明：编码器一次性产生编码，解码器使用 softmax 和 argmax 之后的输出](slides/10_forward_explanation.png)
+![forward 之前的说明：编码器一次性产生编码，解码器使用 softmax 和 argmax 之后的输出](slides/10_forward_explanation.webp)
 
 notebook 在展示 `forward` 之前先对照 Transformer 结构图：
 
@@ -177,7 +177,7 @@ ResnetTransformer.forward??
 
 讲者的口播：**来看看这个 Resnet Transformer 的 forward 方法。如果你直接调用模型，被调用的就是它。** `forward` 方法**以图像为输入**，**返回一串类别标签**，这些标签**可以解释为输入图像中的一串字符**。
 
-![ResnetTransformer.forward 源码上半部分：签名、encode、初始化 start token、解码循环](slides/11_forward_pager_top.png)
+![ResnetTransformer.forward 源码上半部分：签名、encode、初始化 start token、解码循环](slides/11_forward_pager_top.webp)
 
 分页器里 `forward` 的上半部分：
 
@@ -210,7 +210,7 @@ def forward(self, x: torch.Tensor) -> torch.Tensor:
         output_tokens[:, Sy] = output[-1]  # Set the last output token
 ```
 
-![ResnetTransformer.forward 源码下半部分：提前停止、把结束符之后的位置设为 padding、返回](slides/12_forward_pager_bottom.png)
+![ResnetTransformer.forward 源码下半部分：提前停止、把结束符之后的位置设为 padding、返回](slides/12_forward_pager_bottom.webp)
 
 下半部分：
 
@@ -252,7 +252,7 @@ Type:      function
 
 讲者说：**transformer lit model 是包在我们基础 PyTorch 模块外面的 Lightning 模块，让我们能够训练它。**
 
-![training_step 分页器：截断反向传播说明，以及调用 teacher_forward 的源码](slides/13_training_step_source.png)
+![training_step 分页器：截断反向传播说明，以及调用 teacher_forward 的源码](slides/13_training_step_source.webp)
 
 notebook 运行：
 
@@ -297,7 +297,7 @@ Type:      function
 
 notebook 在单元格下面写着：**Notice that we call `.teacher_forward` on the inputs, instead of `model.forward`.**
 
-![teacher_forward 源码：encode、用 y 做一次 decode、permute 成 (B, C, Sy)](slides/14_teacher_forward_source.png)
+![teacher_forward 源码：encode、用 y 做一次 decode、permute 成 (B, C, Sy)](slides/14_teacher_forward_source.webp)
 
 接着 notebook 说 **Let's look at `.teacher_forward`**，并运行 `TransformerLitModel.teacher_forward??`。源码是：
 
@@ -356,7 +356,7 @@ Type:      function
 
 **在这里使用这种架构的主要原因，是我们希望对固定尺寸的输入得到可变长度的输出。** 我们希望**把输入有多大**和**输出有多大****解耦**。之前看过的**多层感知机（全连接）架构**和**卷积架构**都**做不到这一点**。
 
-![Using Transformers to read paragraphs of text：LineCNNSimple 回顾、IAMParagraphs 加载与数据集统计](slides/15_iam_paragraphs_dataset.png)
+![Using Transformers to read paragraphs of text：LineCNNSimple 回顾、IAMParagraphs 加载与数据集统计](slides/15_iam_paragraphs_dataset.webp)
 
 notebook 标题是 **Using Transformers to read paragraphs of text**。文字说明：
 
@@ -412,7 +412,7 @@ Train Batch y stats: (torch.Size([128, 682]), torch.int64, tensor(1), tensor(83)
 
 **输入图像的尺寸是固定的 (1, 576, 640)**，而**输出序列的长度可以变化**，最长到 **682**。这正是讲者说的“固定尺寸输入、可变长度输出”。
 
-![第一条段落样例：Some thought that the result would be all sorts of horrible illnesses … Box Tunnel](slides/16_paragraph_sample_1.png)
+![第一条段落样例：Some thought that the result would be all sorts of horrible illnesses … Box Tunnel](slides/16_paragraph_sample_1.webp)
 
 讲者说：**来看看我们的一些数据，就知道为什么需要这一点。这个单元从 batch 里随机抽取元素并展示出来。** 展示单元 **In [19]**：
 
@@ -450,7 +450,7 @@ proposed to build the Box Tunnel.<E>
 
 讲者读了其中一部分：*some thought the result would be all sorts of horrible illnesses brought on by the confined atmosphere. the shareholders who travel by it will be so heartily sick, etc.* 他说：**这张图像里有这一整段文字。**
 
-![第二条段落样例：One of the greatest steps forward that has been made this century … the twentieth century](slides/17_paragraph_sample_2.png)
+![第二条段落样例：One of the greatest steps forward that has been made this century … the twentieth century](slides/17_paragraph_sample_2.webp)
 
 **如果再次运行这个单元，得到一个新的输入，可以看到图像尺寸相同，但段落的长度不同。** 第二次抽到的样例（这一次输出编号是 **Out[35]**）：
 
@@ -467,7 +467,7 @@ the diverse pattern which is the twentieth
 century.<E>
 ```
 
-![第三次段落样例：The most convenient one for the authors has been the text of A. Souter … which text is used](slides/18_paragraph_sample_3.png)
+![第三次段落样例：The most convenient one for the authors has been the text of A. Souter … which text is used](slides/18_paragraph_sample_3.webp)
 
 **再运行一次。** 第三次抽到的样例（输出编号 **Out[36]**）：
 
@@ -484,7 +484,7 @@ it is not a matter of the greatest importance
 which text is used.<E>
 ```
 
-![快速滚过的模型构造单元：ResnetTransformer、搬到 GPU、ResNet 编码的一个通道热力图](slides/20_resnet_embedding_channel.png)
+![快速滚过的模型构造单元：ResnetTransformer、搬到 GPU、ResNet 编码的一个通道热力图](slides/20_resnet_embedding_channel.webp)
 
 在第三次和第四次样例之间，**约 05:36**，页面向下快速滚过一段构造模型的单元，然后又回到样例。这一小段能看到的内容是：
 
@@ -517,7 +517,7 @@ plt.axis("off"); plt.colorbar(fraction=0.05);
 
 输出是一张灰度热力图，显示 ResNet 编码的**某一个通道**；右侧色条刻度从 **0** 到 **5**，依次标出 **0、1、2、3、4、5**。注释说**重新执行可以查看另一个通道**。视频在这里没有停留讲解，随后回到数据样例。
 
-![第四条段落样例：Then the whole earth will be His Altar … there is something deficient](slides/19_paragraph_sample_4.png)
+![第四条段落样例：Then the whole earth will be His Altar … there is something deficient](slides/19_paragraph_sample_4.webp)
 
 第四次抽到的样例（输出编号 **Out[37]**）：
 
@@ -541,7 +541,7 @@ is something deficient.<E>
 
 **这个模型比之前用过的模型大不少。** 我们使用的 **ResNet 比之前用过的卷积网络大得多**，**现在又在上面接了一个 Transformer**。**从现在开始，我们肯定需要 GPU 加速**，而且**需要一些技巧，确保训练和实验能足够快地完成**。
 
-![Training the ResNetTransformer：混合精度说明、In [29] 的 nvidia-smi 输出](slides/21_training_section_nvidia_smi.png)
+![Training the ResNetTransformer：混合精度说明、In [29] 的 nvidia-smi 输出](slides/21_training_section_nvidia_smi.webp)
 
 notebook 标题是 **Training the ResNetTransformer**，文字说明：
 
@@ -590,7 +590,7 @@ Sat Aug  6 12:18:09 2022
 
 下面还有说明：**即使在 Tesla P100 这样的 GPU 上，训练一个 epoch 也可能超过 10 分钟。** 因此可以使用 **`--limit_{train/val/test}_batches`** 标志。
 
-![训练单元 In [*] 运行前：run_experiment 命令，下面是 Exercises 标题](slides/22_training_cell_before_run.png)
+![训练单元 In [*] 运行前：run_experiment 命令，下面是 Exercises 标题](slides/22_training_cell_before_run.webp)
 
 讲者说：**这就是运行训练的单元，它给我们的 run experiment 脚本传了一些标志，用来让训练更快。** 我先让它开始运行，然后开始解释这些标志。
 
@@ -626,7 +626,7 @@ Sat Aug  6 12:18:09 2022
 
 限制 batch 数的目的：让我们**先摆弄一下这个模型和这些标志，熟悉它们**，再在后续实验中启动完整的长时间训练任务。
 
-![训练开始后的输出：Using 16bit native Automatic Mixed Precision (AMP)，以及模型摘要上半部分](slides/23_training_startup_logs.png)
+![训练开始后的输出：Using 16bit native Automatic Mixed Precision (AMP)，以及模型摘要上半部分](slides/23_training_startup_logs.webp)
 
 训练启动后，输出开头是：
 
@@ -643,7 +643,7 @@ IAMParagraphs.setup(fit): Loading IAM paragraph regions and lines...
 
 第一行正是讲者提到的 **Using 16bit native Automatic Mixed Precision (AMP)**。**GPU available: True, used: True**；TPU、IPU、HPU 都不可用。
 
-![模型摘要：ResnetTransformer 共 14.0 M 参数，resnet 占 11.2 M，transformer_decoder 占 2.6 M](slides/24_model_summary.png)
+![模型摘要：ResnetTransformer 共 14.0 M 参数，resnet 占 11.2 M，transformer_decoder 占 2.6 M](slides/24_model_summary.webp)
 
 模型摘要：
 
@@ -680,7 +680,7 @@ LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
 - 指标里除了 accuracy，还有 **`val_cer`** 和 **`test_cer`**，类型是 **CharacterErrorRate**。
 - 整个模型 **14.0 M** 参数全部可训练，估计大小 **27.978 MB**。
 
-![epoch 结束与验证：12/12，validation/loss=3.360，validation/cer=1.790，测试 DataLoader 开始](slides/25_epoch_and_validation_progress.png)
+![epoch 结束与验证：12/12，validation/loss=3.360，validation/cer=1.790，测试 DataLoader 开始](slides/25_epoch_and_validation_progress.webp)
 
 训练跑完一个 epoch 后，进度条显示：
 
@@ -697,7 +697,7 @@ Testing DataLoader 0:   0%
 
 原因是：**在验证和测试期间，我们按照模型在生产环境推理时的方式运行模型。我们不用 `teacher_forward` 方法，而是用普通的 `forward` 方法。所以验证和测试跑得更慢。**
 
-![测试完成：Testing DataLoader 1/1，test/cer 1.7388653755187988，test/loss 3.285749673843384，红色箭头指向测试表](slides/26_test_metrics.png)
+![测试完成：Testing DataLoader 1/1，test/cer 1.7388653755187988，test/loss 3.285749673843384，红色箭头指向测试表](slides/26_test_metrics.webp)
 
 测试结束后：
 
@@ -713,7 +713,7 @@ Testing DataLoader 0: 100%  1/1 [00:30<00:00, 30.64s/it]
 
 **测试只跑了 1 个 batch**，却用了 **00:30**，**30.64s/it**，比训练时的 **5.86s/it** 慢得多，和讲者说的“验证和测试更慢”一致。屏幕上的红色箭头指向这张测试指标表。
 
-![测试指标与保存的最佳模型 checkpoint 路径](slides/27_test_metrics_and_checkpoint.png)
+![测试指标与保存的最佳模型 checkpoint 路径](slides/27_test_metrics_and_checkpoint.webp)
 
 最后打印 checkpoint 路径：
 
@@ -735,7 +735,7 @@ Best model saved at: /home/charles/fsdl/fsdl-text-recognizer-2022-labs/lab03/tra
 
 ## 6. Exercises：梯度累积与过拟合单个 batch
 
-![Exercises：梯度累积与训练技巧，以及找出仍能拟合单个 16 样本 batch 的最小模型](slides/28_exercises.png)
+![Exercises：梯度累积与训练技巧，以及找出仍能拟合单个 16 样本 batch 的最小模型](slides/28_exercises.webp)
 
 **09:17** 讲者说：**这一节的练习并不要求你真的去训练这个模型**，那会花相当多的时间。我们要开始学习的是：**用 PyTorch Lightning 训练模型**，通过**命令行标志**试用 **PyTorch Lightning Trainer 内置的一些训练技巧**，以及试用机器学习工程中一个**非常重要的技巧或工作流程：过拟合单个 batch（overfitting a single batch）**，也就是**让模型只对一个 batch 的输出做出完美预测**。
 

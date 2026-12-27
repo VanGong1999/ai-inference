@@ -41,11 +41,11 @@
 
 总趋势是：从**大量较低质量**走向**少量高质量**。术语上，**基座模型**是预训练 + 中期训练之后的模型；**指令 / 聊天模型**是后训练之后的模型。屏幕特别写：基座模型越来越不单独发布，例如 **Qwen3.5-397B-A17B** 就是一个 instruct 模型。
 
-![数据最重要，但 Llama 3 对数据几乎不透明](../slides/13/13-00-00-45.jpg)
+![数据最重要，但 Llama 3 对数据几乎不透明](../slides/13/13-00-00-45.webp)
 
 **图：`13-00-00-45.jpg`（00:00:45）。** 黄条是 *...and even training procedures*，下一行是 *but basically no information on data*。底下引用的是 Llama 3 论文 3.1 节那句几乎不披露来源的话。
 
-![三段训练、基座 / 指令模型，以及 OLMo 2 预训练表的开头](../slides/13/13-00-03-42.jpg)
+![三段训练、基座 / 指令模型，以及 OLMo 2 预训练表的开头](../slides/13/13-00-03-42.webp)
 
 **图：`13-00-03-42.jpg`（00:03:42）。** 趋势、术语和 Qwen3.5-397B-A17B 以屏幕为准。表头已开始出现 DCLM-Baseline 与 StarCoder 的规模。
 
@@ -64,7 +64,7 @@ AI2 的 **OLMo 2** 是把三段都写清楚的例子。预训练配料表（*Pre
 
 屏幕把来源写成 *peS2o*。本讲后面要问的就是：这些数据集到底是什么、怎么被选出来、怎么被加工？
 
-![OLMo 2 预训练表的完整合计：3.90T tokens](../slides/13/13-00-04-05.jpg)
+![OLMo 2 预训练表的完整合计：3.90T tokens](../slides/13/13-00-04-05.webp)
 
 **图：`13-00-04-05.jpg`（00:04:05）。** 合计 **3.90T / 3.48T / 22.38T / 3.08B** 以屏幕为准。下方 *Mid-Training + Dolmino High Quality Subset* 的表头刚刚出现。
 
@@ -81,13 +81,13 @@ AI2 的 **OLMo 2** 是把三段都写清楚的例子。预训练配料表（*Pre
 | GSM8K（Train split） | Math | 2.74M | 3.00M | 25.3M | 17.6K |
 | **Math total** |  | **10.7B** | **9.73B** | **45.9B** | **21.37M** |
 
-![中期训练：高质量合计 832.6B，数学混合 10.7B](../slides/13/13-00-04-12.jpg)
+![中期训练：高质量合计 832.6B，数学混合 10.7B](../slides/13/13-00-04-12.webp)
 
 **图：`13-00-04-12.jpg`（00:04:12）。** High quality total 与 Math total 全部按屏幕。数学混合里最大的单项是 TinyGSM-MIND 的 6.48B tokens。
 
 后训练用的是 **Tülu 3** 的配料表（Lambert+ 2024）。屏幕按 General、Knowledge Recall、Math Reasoning、Coding、Safety & Non-Compliance、Multilingual、Precise IF 分类，列出 Count 以及实际用于 SFT / DPO 的条数。合计一行是 **Total：23,327,961 / 939,344 / 425,145**（Count / Prompts used in SFT / Prompts used in DPO）。也就是说，原始条数可以到两千万量级，真正进 SFT 的只有约 **93.9 万**，进 DPO 的约 **42.5 万**。例如 OpenMathInstruct 2 的 Count 是 21,972,791，但 SFT 只用了 50,000、DPO 用了 26,356。
 
-![Tülu 3 后训练表：合计 23,327,961 / 939,344 / 425,145](../slides/13/13-00-04-15.jpg)
+![Tülu 3 后训练表：合计 23,327,961 / 939,344 / 425,145](../slides/13/13-00-04-15.webp)
 
 **图：`13-00-04-15.jpg`（00:04:15）。** 分类、数据集名和合计三列以屏幕为准。不必把每一格都抄进正文；记住「后训练是少量、分好用途的指令数据」。
 
@@ -102,25 +102,25 @@ AI2 的 **OLMo 2** 是把三段都写清楚的例子。预训练配料表（*Pre
 - **技术限制**：`robots.txt`（自愿遵守；屏幕给了 NYTimes 的例子链接）、Cloudflare 的机器人检测和验证码、按 IP / 国家封锁、速率限制。
 - **法律限制**：服务条款（ToS）可能禁止用机器人下载；你可能没有复制这些网页（用于训练）的许可。
 
-![动态内容、认证、技术限制与法律限制](../slides/13/13-00-08-35.jpg)
+![动态内容、认证、技术限制与法律限制](../slides/13/13-00-08-35.webp)
 
 **图：`13-00-08-35.jpg`（00:08:35）。** 四类障碍的条目以屏幕为准。黄条停在 `robots.txt`（自愿遵守）。
 
 一份研究 *Decline of consent*（Longpre+ 2024）检查了 C4、RefinedWeb、Dolma 等常见数据集里的 URL 所对应的 robots.txt 和 ToS，发现限制随时间在增加。课上放了三张图：上方两张是 robots.txt 限制的构成（Fully restricted、Pattern-based、Disallow private directories、Crawl delay、Sitemap provided、No robots.txt 等），能看到 2023–2024 年 ChatGPT、GPT-4、GPTBot、G-Ext 等时间点之后，限制明显抬头；最下面一张是按组织 / Agent 划分的 ToS 限制（No Crawling & AI、No AI、Non-Commercial Use 等），对数坐标，预测线伸到 2025。
 
-![Decline of consent：robots.txt 与 ToS 限制随时间上升](../slides/13/13-00-11-32.jpg)
+![Decline of consent：robots.txt 与 ToS 限制随时间上升](../slides/13/13-00-11-32.webp)
 
 **图：`13-00-11-32.jpg`（00:11:32）。** 三张图的图例、年份轴和 ChatGPT / GPT-4 / GPTBot 等标注以屏幕为准。不必读出每一根线的精确百分比，抓住「限制在 2023 年之后明显变严」即可。
 
 爬虫如果表现不好，还会违反 ToS、无视 robots.txt、把对方服务器打满——既影响服务，也让网站付钱。课堂上贴了 2024 年 7 月 24 日的两则投诉：Kyle Wiens 问 Anthropic 是否真的需要在 24 小时内打他的服务器一百万次，而且是「既不付费拿内容，还把 devops 资源占满」；Eric Holscher 说 @readthedocs 也被同样锤过，并担心这种行为会让**所有** AI 爬虫被封，原因甚至还不是版权，而是滥用。屏幕把要考虑的因素写成：ToS、robots.txt、服务器负载（降低服务质量、让网站花钱）。这些还没算版权。
 
-![爬虫不守规矩时，站点会公开投诉](../slides/13/13-00-11-42.jpg)
+![爬虫不守规矩时，站点会公开投诉](../slides/13/13-00-11-42.webp)
 
 **图：`13-00-11-42.jpg`（00:11:42）。** 两条帖子的原文以屏幕为准。日期都是 2024 年 7 月 24 日。
 
 **影子图书馆**在技术上属于网页的一部分：Library Genesis（LibGen）、Z-Library、Anna's Archive、Sci-Hub。它们绕过版权和付费墙（例如 Elsevier），在多个国家被下令下架、起诉或屏蔽，但通常会换服务器继续。有人认为这是在让「本该免费」的知识自由可得；从法律角度看，这就是盗版和侵权。屏幕写：LibGen 约有 **400 万**本书（2019），Sci-Hub 约有 **8800 万**篇论文（2022）。
 
-![影子图书馆：LibGen 约 400 万本书，Sci-Hub 约 8800 万篇论文](../slides/13/13-00-13-48.jpg)
+![影子图书馆：LibGen 约 400 万本书，Sci-Hub 约 8800 万篇论文](../slides/13/13-00-13-48.webp)
 
 **图：`13-00-13-48.jpg`（00:13:48）。** 例子名单、法律定性以及 ~4M / ~88M 以屏幕为准。
 
@@ -141,7 +141,7 @@ AI2 的 **OLMo 2** 是把三段都写清楚的例子。预训练配料表（*Pre
 
 结论被写成一句硬话：*basically everything on the Internet are copyrighted.* 要用受版权保护的作品，只有两条路：**拿到许可**，或主张 **合理使用（fair use，第 107 条）**。
 
-![版权登记 65 美元，课上说保护期 75 年](../slides/13/13-00-18-00.jpg)
+![版权登记 65 美元，课上说保护期 75 年](../slides/13/13-00-18-00.webp)
 
 **图：`13-00-18-00.jpg`（00:18:00）。** 黄条是 *Lasts for 75 years...*，$65 和 75 年都以屏幕为准。这是课上的简化说法。
 
@@ -156,7 +156,7 @@ AI2 的 **OLMo 2** 是把三段都写清楚的例子。预训练配料表（*Pre
 
 例子：看完电影写一篇梗概；实现算法（思想）而不是抄代码（表达）；Google Books 索引并展示片段（Authors Guild v. Google，2002–2013，审了约 11 年）。版权不只是「有没有逐字记住」：情节和角色（例如哈利·波特）也可以受保护；戏仿通常更可能是合理使用。版权关心的是语义，也是经济。
 
-![合理使用的四个因素，以及课上举的例子](../slides/13/13-00-23-42.jpg)
+![合理使用的四个因素，以及课上举的例子](../slides/13/13-00-23-42.webp)
 
 **图：`13-00-23-42.jpg`（00:23:42）。** 四条因素的原文以屏幕为准。屏幕把第二条例子写成 *Reimplement an algorithm*。Google Books 和「版权不是逐字记忆」那几行在这帧里还略淡，口播和后续画面都讲到了。
 
@@ -170,7 +170,7 @@ AI2 的 **OLMo 2** 是把三段都写清楚的例子。预训练配料表（*Pre
 
 小结：到上课时为止，**训练在具体案件里被认定为合理使用，但不能一般化**；盗版书籍则明确违法。这仍是非常活跃、还在演变的领域。屏幕两处都把 plaintiff's 拼成 *paintiff's*，按原告理解即可。
 
-![诉讼：训练在具体案件里是合理使用，盗版不是；Anthropic 和解 15 亿美元](../slides/13/13-00-29-20.jpg)
+![诉讼：训练在具体案件里是合理使用，盗版不是；Anthropic 和解 15 亿美元](../slides/13/13-00-29-20.webp)
 
 **图：`13-00-29-20.jpg`（00:29:20）。** 三条案件和 $1.5B 以屏幕为准。口播的「每本约 3000 美元」不在这页上。
 
@@ -178,13 +178,13 @@ AI2 的 **OLMo 2** 是把三段都写清楚的例子。预训练配料表（*Pre
 
 Common Crawl 是 2007 年成立的非营利组织。屏幕给出的规模是：大约每月爬 **30–50 亿**页，累计已爬约 **3000 亿**页；Google 搜索索引「至少 **100 PB**」；**2026 年 4 月**这一爬是 **2.19 billion pages (372.2 TB)**。口播把单次爬说成「大约 20 亿页、372 TB」，以屏幕的 2.19B / 372.2 TB 为准。口播还算过：每月 3–5B 乘以年数到不了 300B，因为各次爬有重叠。
 
-![Common Crawl 的统计：累计 3000 亿页，2026 年 4 月这一爬是 2.19B / 372.2 TB](../slides/13/13-00-33-22.jpg)
+![Common Crawl 的统计：累计 3000 亿页，2026 年 4 月这一爬是 2.19B / 372.2 TB](../slides/13/13-00-33-22.webp)
 
 **图：`13-00-33-22.jpg`（00:33:22）。** 非营利、2007、每月 3–5B、累计 300B、Google 至少 100 PB、April 2026 Crawl 2.19B / 372.2 TB，全部按屏幕。
 
 爬取用的是 Apache Nutch。结构图很清楚：万维网把网页送给多线程下载器，下载器把「文本和元数据」写入存储，同时把发现的 URL 送回队列，再由调度器把 URL 派给下载器。策略上：从至少数亿的种子 URL 出发生成队列；弹出一个 URL、下载、把超链接加回队列。还有选择策略（下哪些页）、礼貌策略（遵守 robots.txt、不要压垮服务器）、重访策略（隔多久再看页面有没有变）；难点是 URL 动态、很多不同 URL 指向几乎同一内容。
 
-![Apache Nutch 的爬取结构：调度器、队列、多线程下载器、存储](../slides/13/13-00-33-48.jpg)
+![Apache Nutch 的爬取结构：调度器、队列、多线程下载器、存储](../slides/13/13-00-33-48.webp)
 
 **图：`13-00-33-48.jpg`（00:33:48）。** 图上仍能看到 April 2026 Crawl 的 2.19B / 372.2 TB。框图以屏幕为准。种子「至少数亿」在这帧下沿还略淡，口播和后续条目都讲到了。
 
@@ -198,7 +198,7 @@ Common Crawl 是 2007 年成立的非营利组织。屏幕给出的规模是：�
 
 也就是说，自己从 HTML 用 trafilatura / resiliparse 抽，比直接用 WET 更好；CORE 上 trafilatura 略高，EXTENDED 上 resiliparse 略高，WET 两项都最低。常用工具就是这两类。这些加工细节第 14 讲还会再讲。
 
-![HTML 转文本会改变下游准确率：WET 明显更差](../slides/13/13-00-36-32.jpg)
+![HTML 转文本会改变下游准确率：WET 明显更差](../slides/13/13-00-36-32.webp)
 
 **图：`13-00-36-32.jpg`（00:36:32）。** 工具名单和 CORE / EXTENDED 三行数字以屏幕为准。加粗的是 trafilatura 的 24.5 与 resiliparse 的 13.4。下方维基百科一节刚刚出现，统计数字在下一帧。
 
@@ -206,7 +206,7 @@ Common Crawl 是 2007 年成立的非营利组织。屏幕给出的规模是：�
 
 **维基百科**（2001 年创立）：到 **2026 年 5 月**，有 **6700 万**篇文章、覆盖 **361** 种语言版本（英、西、德、法最多）。范围上不收录原创观点、宣传和个人主页，条目要满足显著性（来自可靠来源的显著报道）。任何人都能编辑，破坏会被管理员回滚；少数维基人贡献了大部分编辑（屏幕举 Steven Pruitt，讲义写成 *Pruit*，**500 万**次编辑）。数据不必爬，官方每隔几周就有一次 dump。
 
-![维基百科：2026 年 5 月 6700 万篇、361 种语言](../slides/13/13-00-36-48.jpg)
+![维基百科：2026 年 5 月 6700 万篇、361 种语言](../slides/13/13-00-36-48.webp)
 
 **图：`13-00-36-48.jpg`（00:36:48）。** 创立年份、67 million / 361 language editions 以及「不含原创观点」以屏幕为准。Steven Pruitt 的 5M 次编辑在这帧下沿还略淡，稍后的画面和口播都给出了这个数字。
 
@@ -214,7 +214,7 @@ Common Crawl 是 2007 年成立的非营利组织。屏幕给出的规模是：�
 
 **GitHub**（2008，2018 年被微软收购）：到 2026 年 5 月有 **4.20 亿+** 个仓库，其中 **2800 万**是公开的。代码不仅对编程任务有用，按课堂上的「民间说法」也对推理有帮助。每个仓库包含目录结构、提交历史、issue、PR、评论等，重复极多（复制的代码、fork）。通常只应在带宽松许可（MIT、Apache 等）的公开仓库上训练。仓库本身用 git 协议下载，不要去爬 GitHub 网站；元数据（issue、PR、评论）走 GitHub API，事件流的每小时快照在 GitHub Archive。
 
-![维基百科的投毒旁注，以及 GitHub 的 4.20 亿 / 2800 万](../slides/13/13-00-40-22.jpg)
+![维基百科的投毒旁注，以及 GitHub 的 4.20 亿 / 2800 万](../slides/13/13-00-40-22.webp)
 
 **图：`13-00-40-22.jpg`（00:40:22）。** 投毒条目（Carlini+ 2023、Wallace+ 2020）和 GitHub「420M+ repositories (28M public)」以屏幕为准。讲义把 Steven Pruitt 写成 *Steven Pruit*。下面关于重复和宽松许可的条目在这帧里还略淡，口播补全了。
 
@@ -222,7 +222,7 @@ Common Crawl 是 2007 年成立的非营利组织。屏幕给出的规模是：�
 
 **arXiv**（1991）：物理起家，后来扩展到数学、CS、统计等，约 **300 万**份投稿。提交含元数据、PDF、可选的 LaTeX 源；审核很轻，不是同行评审。作者可选保留全部权利或采用 CC（例如 CC-BY）；标题和摘要的元数据是宽松的 **CC0**。可以从 Amazon S3 批量下载，不必爬。
 
-![Software Heritage 的 28.8M 个源文件，以及 arXiv 约 300 万份投稿](../slides/13/13-00-42-25.jpg)
+![Software Heritage 的 28.8M 个源文件，以及 arXiv 约 300 万份投稿](../slides/13/13-00-42-25.webp)
 
 **图：`13-00-42-25.jpg`（00:42:25）。** Software Heritage 的定位和 28.8M、arXiv 的 1991、领域和 ~3M submissions 以屏幕为准。许可和 S3 批量下载在这帧下沿还略淡，口播都讲到了。
 
@@ -238,19 +238,19 @@ Common Crawl 是 2007 年成立的非营利组织。屏幕给出的规模是：�
 
 **C4**（Colossal Clean Crawled Corpus，T5 论文的重要副产品，Raffel et al., 2019）：观察是 Common Crawl 里大部分并不是有用的自然语言。他们从 **2019 年 4 月**的一次快照出发（**1.4 万亿** token），用一套手工规则：只保留以标点结尾且不少于 5 个词的行；去掉不足 3 句的页面；去掉含任何「bad words」的页面；去掉含 `{`（不要代码）、`lorem ipsum`、`terms of use` 等的页面；再用 langdetect 只留英语概率 ≥ 0.99 的文本。最终是 **806 GB** 文本、**1560 亿** token。Dodge+ 2021 后来分析了 C4 里的域名分布（屏幕上出现了 `.com` / `.org` 等顶级域，以及 patents.google.com、en.wikipedia.org 等具体站点的条形图）。他们另外做了一个 WebText 风格的子集：用 12 次 dump，只保留 OpenWebText 那些外链，得到 **17 GB**——而 WebText 是 40 GB，说明 Common Crawl 本身并不完整。这个子集在 GLUE、SQuAD 等上有帮助。
 
-![C4：从 1.4T token 滤到 806 GB / 1560 亿 token](../slides/13/13-00-51-32.jpg)
+![C4：从 1.4T token 滤到 806 GB / 1560 亿 token](../slides/13/13-00-51-32.webp)
 
 **图：`13-00-51-32.jpg`（00:51:32）。** 起点 1.4T、五条手工规则、*End result: 806 GB of text (156 billion tokens)* 全部按屏幕。下方 *Analysis of C4 [Dodge+ 2021]* 的域名条形图在这帧里刚出现，左图（顶级域）比右图（具体站点）更清楚。
 
 **GPT-3**（Brown+ 2020）的数据是加工过的 Common Crawl、扩展后的 WebText2、语焉不详的互联网书籍库 Books1 / Books2，再加维基百科，一共 **570 GB、4000 亿** token。Common Crawl 的加工是：训一个质量分类器，用来区分 {WebText, Wikipedia, Books1, Books2} 和其余部分，再做文档级的模糊去重（包括与 WebText 和基准的重叠）。
 
-![GPT-3：570 GB、4000 亿 token](../slides/13/13-00-53-25.jpg)
+![GPT-3：570 GB、4000 亿 token](../slides/13/13-00-53-25.webp)
 
 **图：`13-00-53-25.jpg`（00:53:25）。** 黄条是 *Result: 570 GB (400 billion tokens)*。上方还能看到 C4 的 WebText 风格子集：12 次 dump 得到 17 GB，对照 WebText 的 40 GB。
 
 **The Pile**（EleutherAI，Gao+ 2020/2021）是对 GPT-3 不公开数据的反应，由大量志愿者在 Discord 上协作，策划了 **22** 个高质量域。屏幕上的合计行是 **The Pile：825.18 GiB**（有效大小 **1254.20 GiB**，平均文档 **5.91 KiB**），正文写 **825 GB of text (~275B tokens)**。Pile-CC 用 WARC + jusText 转文本（优于 WET）；PubMed Central 有约 **500 万**篇 NIH 资助、被要求公开的论文；arXiv 用 LaTeX；还有安然邮件：**15 万**用户里 **150** 位高管的 **50 万**封邮件，调查期间被公开。表的末几行还能读到 Ubuntu IRC、BookCorpus2、EuroParl、HackerNews、YoutubeSubtitles、PhilPapers、NIH ExPorter、Enron Emails 等分量。
 
-![The Pile：825.18 GiB，约 2750 亿 token](../slides/13/13-00-55-00.jpg)
+![The Pile：825.18 GiB，约 2750 亿 token](../slides/13/13-00-55-00.webp)
 
 **图：`13-00-55-00.jpg`（00:55:00）。** 合计行 825.18 GiB / 1254.20 GiB / 5.91 KiB，以及黄条 *825 GB of text (~275B tokens)* 以屏幕为准。下面 Pile-CC、PubMed、arXiv、Enron 的说明在这帧里还略淡，口播都讲到了。
 
@@ -258,7 +258,7 @@ Common Crawl 是 2007 年成立的非营利组织。屏幕给出的规模是：�
 
 **Books3**（Presser, 2020）来自影子图书馆 Bibliotik 的 **19.6 万**本书，含史蒂芬·金、闵锦兰、扎迪·史密斯等在版权期内的作品，后来因侵权诉讼被下架。口播明确说：现在不该再用 Books3。它出现在 The Pile 里，也进了后来的 LLaMA 数据，并给 Meta 带来不少麻烦；RedPajama 最初也含 Books3，后来被剔除。
 
-![Project Gutenberg 约 7.5 万本，Books3 是 19.6 万本来自 Bibliotik 的书](../slides/13/13-00-56-12.jpg)
+![Project Gutenberg 约 7.5 万本，Books3 是 19.6 万本来自 Bibliotik 的书](../slides/13/13-00-56-12.webp)
 
 **图：`13-00-56-12.jpg`（00:56:12）。** Gutenberg 的 1971、~75K、公有领域清理，以及 Books3 的 196K / Bibliotik 以屏幕为准。作者例子和「因侵权被下架」在这帧下沿还略淡，口播补全了。
 
@@ -268,19 +268,19 @@ Common Crawl 是 2007 年成立的非营利组织。屏幕给出的规模是：�
 
 **MassiveText** 是 Gopher 的训练数据（Rae+ 2021；Gopher 后来被 Chinchilla 取代，模型也从未开源，但数据描述写得清楚）：MassiveWeb、C4，以及几乎没给细节的 Books、News、GitHub、Wikipedia。MassiveWeb 的过滤是：留英语、去重、处理训练–测试重叠；质量用手工规则而不是分类器（例如 80% 的词至少含一个字母）；毒性用 Google SafeSearch 而不是词表。结果是 **10.5 TB** 文本，但 Gopher 只训了其中 **3000 亿** token（约 **12%**）。
 
-![Gopher 的 MassiveText：10.5 TB 文本，只训了 3000 亿 token（12%）](../slides/13/13-01-01-12.jpg)
+![Gopher 的 MassiveText：10.5 TB 文本，只训了 3000 亿 token（12%）](../slides/13/13-01-01-12.webp)
 
 **图：`13-01-01-12.jpg`（01:01:12）。** MassiveWeb 的三条过滤和 *Result: 10.5 TB of text (though Gopher only trained on 300B tokens - 12%)* 以屏幕为准。下方已经开始出现 LLaMA 的配方，1.2T 的结果行在下一帧。
 
 **LLaMA**（Touvron+ 2023）的配方：Common Crawl 经 CCNet 处理，并分类「是否被维基百科引用」；再加更多样的 C4；GitHub 只留宽松许可并加手工规则；维基百科是 2022 年 6–8 月、20 种语言、再手工过滤；Gutenberg 和来自 The Pile 的 Books3；arXiv 去掉注释、展开宏、去掉参考文献表；Stack Exchange 取最大的 28 个站点，回答按分数排序。一共 **1.2 万亿** token。Together 的 RedPajama v1 做了复现；Cerebras 的 SlimPajama 是对 RedPajama v1 做 MinHashLSH 去重后的 **6270 亿** token 子集。
 
-![LLaMA：1.2T tokens，配方里含 Books3](../slides/13/13-01-01-22.jpg)
+![LLaMA：1.2T tokens，配方里含 Books3](../slides/13/13-01-01-22.webp)
 
 **图：`13-01-01-22.jpg`（01:01:22）。** 黄条是 *Result: 1.2T tokens*。配方各条以屏幕为准。RedPajama / SlimPajama 627B 在这帧下沿还略淡，口播给出了 627B 这个数字。
 
 **RefinedWeb**（Penedo+ 2023）的论点是「网页数据就够了」：用 trafilatura 从 WARC 抽正文，过滤跟 Gopher 规则，刻意避免基于模型的过滤以免引入偏见，再用 5-gram 上的 MinHash 做模糊去重。发布了 **6000 亿** token（总共有 **5 万亿**）。Hugging Face 的 **FineWeb** 从复现 RefinedWeb 出发又做了改进：95 次 Common Crawl dump，URL 过滤，语种识别（保留 p(en) > 0.65），Gopher / C4 / 更多手工规则，MinHash 去重，并匿名化电子邮件和公网 IP，最终 **15 万亿** token。
 
-![FineWeb：15T tokens；RefinedWeb 发布了 5T 中的 600B](../slides/13/13-01-03-22.jpg)
+![FineWeb：15T tokens；RefinedWeb 发布了 5T 中的 600B](../slides/13/13-01-03-22.webp)
 
 **图：`13-01-03-22.jpg`（01:03:22）。** 上沿是 RefinedWeb 的 *Released 600B (out of 5T) tokens*；黄条是 FineWeb 的 *Result: 15T tokens*。95 次 dump、p(en) > 0.65、PII 匿名化都以屏幕为准。下方 Dolma 表刚刚出现，规模在下一节。
 
@@ -288,13 +288,13 @@ Common Crawl 是 2007 年成立的非营利组织。屏幕给出的规模是：�
 
 **DataComp-LM（DCLM）** 的目标是给数据加工算法提供一个标准池：先把 Common Crawl 加工成 **DCLM-pool（240 万亿** token），再用质量分类器滤成 DCLM-baseline。管道图上能看到启发式清洗、去重、基于模型的过滤等阶段（例如启发式一段标了 19.9%）。分类器的正例是各 **20 万**条：OpenHermes-2.5（大多是 GPT-4 生成的指令数据）和 Reddit 的 ELI5；负例是 RefinedWeb 里的 **20 万**条。结果 **3.8 万亿** token。他们训的是 fastText，并报告这套质量分类器优于其它过滤方法。
 
-![Dolma 的 3T，以及 DCLM-pool 的 240T](../slides/13/13-01-05-22.jpg)
+![Dolma 的 3T，以及 DCLM-pool 的 240T](../slides/13/13-01-05-22.webp)
 
 **图：`13-01-05-22.jpg`（01:05:22）。** Dolma *Result: 3T tokens*；DCLM-pool **240T tokens**。下方管道图的百分比以屏幕为准。口播后来说「你愿意的话可以从 Common Crawl 拿到 200 万亿 / 240 万亿」，以屏幕 240T 为准。
 
 **Nemotron-CC**（NVIDIA，Su et al., 2024）认为 FineWebEdu 和 DCLM 过滤太狠，去掉了 **90%** 的数据，需要「更多 token，但还要保住质量」（屏幕写成 *Need moar tokens*）。HTML→文本他们改用 **jusText** 而不是 trafilatura，因为能多留 token。做法是分类器集成：用 Nemotron-340B-instruct 按教育价值给 FineWeb 文档打分，再蒸馏成更快的模型，并加上 DCLM 分类器；再加合成改写——低质量数据让 LM 复述，高质量数据让 LM 生成任务（问答、抽取要点等）。结果：**6.3 万亿** token（高质量子集 **1.1 万亿**）。参照：Llama 3 训在 **15T**，Qwen3 训在 **36T**。口播说「6 万亿」，以屏幕 **6.3T** 为准。
 
-![Nemotron-CC：6.3T（高质量子集 1.1T），对照 Llama 3 的 15T 与 Qwen3 的 36T](../slides/13/13-01-09-08.jpg)
+![Nemotron-CC：6.3T（高质量子集 1.1T），对照 Llama 3 的 15T 与 Qwen3 的 36T](../slides/13/13-01-09-08.webp)
 
 **图：`13-01-09-08.jpg`（01:09:08）。** 90%、jusText、6.3T / 1.1T、15T / 36T 全部按屏幕。对照表的具体分数在稍晚的画面里更完整。
 
@@ -310,7 +310,7 @@ Common Crawl 是 2007 年成立的非营利组织。屏幕给出的规模是：�
 
 高质量子集的平均分最高（60.1），完整的 6.3T 版本（57.8）也略高于 DCLM（57.0）。要注意这是课上这张表的数字，不能直接外推成「更多过滤一定更好」或「更少过滤一定更好」。
 
-![Nemotron-CC-HQ 平均 60.1；The Stack 克隆了 1.37 亿个仓库](../slides/13/13-01-11-22.jpg)
+![Nemotron-CC-HQ 平均 60.1；The Stack 克隆了 1.37 亿个仓库](../slides/13/13-01-11-22.webp)
 
 **图：`13-01-11-22.jpg`（01:11:22）。** 上表全部按屏幕（加粗格子也按屏幕）。下方 The Stack：从 GitHub Archive（2015–2022）取仓库名，`git clone` 了 **1.37 亿** 个仓库、**510 亿** 个文件（其中仅 **50 亿** 个是唯一的）。宽松许可和 3.1 TB 的结果行在这帧下沿还略淡，口播补全了。
 
@@ -330,7 +330,7 @@ Common Crawl 是 2007 年成立的非营利组织。屏幕给出的规模是：�
 
 结果图比较了 Comma v0.1-1T、LLaMA、MPT、RPJ-INCITE、Qwen3 等。结论是：可以做得还不错，但没有更多 token 就很难竞争。
 
-![CommonPile：8 TB 宽松许可数据，以及许可上的三点微妙之处](../slides/13/13-01-18-18.jpg)
+![CommonPile：8 TB 宽松许可数据，以及许可上的三点微妙之处](../slides/13/13-01-18-18.webp)
 
 **图：`13-01-18-18.jpg`（01:18:18）。** *Collected 8TB dataset of permissively licensed data* 和三条 Subtleties 以屏幕为准。上下两张条形图的来源名和模型名以原图为准，不必把每根柱子的数值都读进正文。
 
@@ -342,7 +342,7 @@ Common Crawl 是 2007 年成立的非营利组织。屏幕给出的规模是：�
 - 这里有法律和伦理问题（例如版权和隐私）；
 - 这条管道里很多步骤仍是启发式的，改进空间很大。
 
-![本讲收束：数据不会从天上掉下来](../slides/13/13-01-20-00.jpg)
+![本讲收束：数据不会从天上掉下来](../slides/13/13-01-20-00.webp)
 
 **图：`13-01-20-00.jpg`（01:20:00）。** Summary 的前两条已经完整显示；后三条在这帧里还略淡，口播按上面五条讲完。上方是本讲讲过的数据集函数清单，可当作目录。
 

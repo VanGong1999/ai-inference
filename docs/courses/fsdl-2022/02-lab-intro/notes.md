@@ -61,7 +61,7 @@
 
 ## 1. 开场：实验课部分要做什么
 
-![00:10 开场：讲者在终端风格背景前介绍实验课部分](slides/01_intro_speaker.jpg)
+![00:10 开场：讲者在终端风格背景前介绍实验课部分](slides/01_intro_speaker.webp)
 
 讲者开场：“欢迎来到 **Full Stack Deep Learning 2022** 课程的**实验课（lab）部分**。”本视频会做三件事：
 
@@ -73,7 +73,7 @@
 
 ## 2. 从 GitHub 仓库进入实验：README 与 Open in Colab
 
-![00:28 GitHub 仓库 full-stack-deep-learning/fsdl-text-recognizer-2022-labs 的文件列表](slides/02_github_repo.jpg)
+![00:28 GitHub 仓库 full-stack-deep-learning/fsdl-text-recognizer-2022-labs 的文件列表](slides/02_github_repo.webp)
 
 讲者从**实验课的 GitHub 仓库**开始，链接在视频描述里。**所有实验材料都保存在这个仓库**。屏幕上的仓库是：
 
@@ -85,7 +85,7 @@
 - 右侧 About：**Complete deep learning project developed in Full Stack Deep Learning 2022 edition. Generated automatically from https://github.com/full-stack-deep-learning/fsdl-text-recognizer-2022**；链接 **fullstackdeeplearning.com/course**；标签 **machine learning**、**deep-neural-networks**、**mlops**；**37 stars**、**2 watching**、**8 forks**；
 - Languages：**Jupyter Notebook 77.6%**、**Makefile 0.3%**。
 
-![00:50 README：技术栈列表、Open in Colab 徽章与各实验 notebook 表格](slides/03_readme_colab_badges.jpg)
+![00:50 README：技术栈列表、Open in Colab 徽章与各实验 notebook 表格](slides/03_readme_colab_badges.webp)
 
 往下滚到 **README**：
 
@@ -114,7 +114,7 @@
 
 ## 3. 在 Colab 上使用 Jupyter notebook
 
-![01:00 Colab 中打开的 Lab 00 - Overview.ipynb：标题、课程目标与嵌入应用的 IFrame 代码](slides/04_colab_lab00_title.jpg)
+![01:00 Colab 中打开的 Lab 00 - Overview.ipynb：标题、课程目标与嵌入应用的 IFrame 代码](slides/04_colab_lab00_title.webp)
 
 点击后进入由 **Google 托管的 Jupyter notebook 环境**。讲者强调：
 
@@ -146,7 +146,7 @@ IFrame(app_url, width=1024, height=896)
 
 讲者演示运行代码：点击该单元，然后按单元左侧的**播放按钮**，或按 **Shift+Enter**。等它连接一会儿后，代码执行，把**应用拉进来并显示在 notebook 内部**。
 
-![01:50 运行后 notebook 中嵌入的 Text Recognizer 界面](slides/05_embedded_text_recognizer.jpg)
+![01:50 运行后 notebook 中嵌入的 Text Recognizer 界面](slides/05_embedded_text_recognizer.webp)
 
 随后讲者用**方向键上下移动**，演示**高亮框在 notebook 的不同单元之间移动**。他解释 Jupyter notebook 的结构：
 
@@ -166,7 +166,7 @@ IFrame(app_url, width=1024, height=896)
 
 ## 4. 使用 Text Recognizer：Gradio 前端演示
 
-![02:55 独立网页上的 Text Recognizer：提交示例手写段落后的识别结果，其中 standard 被识别成 standerd](slides/06_gradio_prediction_error.jpg)
+![02:55 独立网页上的 Text Recognizer：提交示例手写段落后的识别结果，其中 standard 被识别成 standerd](slides/06_gradio_prediction_error.webp)
 
 notebook 里嵌入应用是用 iframe，但为了强调“**我们在构建一个 Web 应用**”，讲者**打开应用链接**，进入独立网页（地址栏 **fsdl-text-recognizer/gradio.io**）。“这就是我们要构建的网页，一个长这样的网页。”
 
@@ -199,11 +199,11 @@ never were." Interrupted by angry Tories, Mr. Brown retorted:
 4. 讲者指出：“**there is an e there**”（那里多了一个 / 写成了 e）——即 **standard** 被识别成了 **standerd**。所以**模型并不完美，会犯一些错误**，但**对这个输入来说做得还不错**。
 5. 下面还有其他样例；如果愿意，也可以**上传自己的输入**，或**编辑现有输入**。
 
-![03:28 用 Gradio 图片编辑器裁剪输入，只保留含出错位置的上半部分](slides/07_crop_input_editor.jpg)
+![03:28 用 Gradio 图片编辑器裁剪输入，只保留含出错位置的上半部分](slides/07_crop_input_editor.webp)
 
 讲者接着问：“如果我们**放大（裁剪）之前出错的那一段**会怎样？”他用图片右上角的编辑工具，把图片裁成只剩上面两行左右。
 
-![03:36 裁剪后重新提交：输出只剩两行，standard 拼写正确](slides/08_cropped_prediction.jpg)
+![03:36 裁剪后重新提交：输出只剩两行，standard 拼写正确](slides/08_cropped_prediction.webp)
 
 重新提交后，输出变为：
 
@@ -220,7 +220,7 @@ at the point of need and with one standard for all sick
 
 ## 5. 前端与后端：用 Python 直接请求模型后端
 
-![03:52 Frontend and Backend 小节：Gradio 前端、Gantry 反馈、JSON API 分隔的 AWS Lambda + Docker 后端](slides/09_frontend_backend_text.jpg)
+![03:52 Frontend and Backend 小节：Gradio 前端、Gantry 反馈、JSON API 分隔的 AWS Lambda + Docker 后端](slides/09_frontend_backend_text.webp)
 
 回到 Jupyter notebook 继续往下，看这个应用是怎么构建的。讲者提醒：
 
@@ -252,7 +252,7 @@ at the point of need and with one standard for all sick
 - 讲者：前后端区分中**最重要的一点**是——**前端和后端彼此独立**。所以，虽然我们做了一个刚才那样的 Python 前端，**并不意味着只能在那个场景下使用模型**。
 - notebook：“The backend operates completely independently of the frontend, which means it can be used in multiple contexts.” 下面运行单元，**直接向后端的模型发送一个查询**。
 
-![05:28 后端请求代码单元与打印出的预测文本](slides/10_backend_request_code_output.jpg)
+![05:28 后端请求代码单元与打印出的预测文本](slides/10_backend_request_code_output.webp)
 
 请求后端的代码（屏幕与 notebook 一致）：
 
@@ -289,7 +289,7 @@ Image(url=image_url, width=512)
 
 讲者：这个单元**向后端模型快速 ping 一下**，（通过 URL）**发送一张图片**，然后**等待返回预测文本**。这里用了一些**为 Web 服务设计的 Python 库**，细节可以看代码里的注释。**我们发送一个图片 URL，取回图片中的文本。**
 
-![05:34 后端返回的预测字符串与对应的手写图片 a01-077.png](slides/11_backend_prediction_and_image.jpg)
+![05:34 后端返回的预测字符串与对应的手写图片 a01-077.png](slides/11_backend_prediction_and_image.webp)
 
 打印出的预测（屏幕原文）：
 
@@ -322,17 +322,17 @@ diagram_url = "https://miro.com/app/live-embed/uXjVOrOHcOg=/?moveToViewport=-121
 IFrame(diagram_url, width=1024, height=512)
 ```
 
-![06:16 Miro 架构图全览（17%）：Experiment Tracking、GPU Cloud、Monitoring、Model Serving](slides/12_miro_diagram_overview.jpg)
+![06:16 Miro 架构图全览（17%）：Experiment Tracking、GPU Cloud、Monitoring、Model Serving](slides/12_miro_diagram_overview.webp)
 
 讲者：为了看这些部分如何组合、如何与应用其余部分关联，我们调出一张图。这是用 **Miro** 构建的**交互式图表**，Miro 是一个很好的可视化工具，能清楚地展示各部分如何组合。它**嵌入在这个 Jupyter notebook 里**，**甚至不用跳到另一个网页**。
 
 全览图的四个大区块：**Experiment Tracking**（左上，含 **W&B**）、**GPU Cloud**（左下，标有 **Lambda**）、**Monitoring**（右上，**Gantry**）、**Model Serving**（右下，**AWS**）。当前缩放 **17%**。
 
-![06:22 Miro 放大到 58%：User Session、Gantry 中的 User Feedback 与 Model Behavior、左侧 Generic Developer Infra 的 Model Deployment](slides/13_miro_user_frontend_gantry.jpg)
+![06:22 Miro 放大到 58%：User Session、Gantry 中的 User Feedback 与 Model Behavior、左侧 Generic Developer Infra 的 Model Deployment](slides/13_miro_user_frontend_gantry.webp)
 
 讲者**从 User Session 开始**：这是**与模型交互的人**。图上有一支粉色箭头从左侧指向 **User Session**。User Session 与**用 Python 和 Gradio 库构建的前端服务器（Frontend Server）**通信。
 
-![06:46 Miro 58%：Frontend Server、AWS 中的 Container Registry 与 Serverless Prediction Backend、Gantry 的 User Feedback 与 Model Behavior，左侧 Generic Developer Infra 下的 Model Deployment](slides/14_miro_aws_serving.jpg)
+![06:46 Miro 58%：Frontend Server、AWS 中的 Container Registry 与 Serverless Prediction Backend、Gantry 的 User Feedback 与 Model Behavior，左侧 Generic Developer Infra 下的 Model Deployment](slides/14_miro_aws_serving.webp)
 
 讲者继续讲解：
 
@@ -343,7 +343,7 @@ IFrame(diagram_url, width=1024, height=512)
 
 图中 AWS 区块内可见：**Container Registry** → **Serverless Prediction Backend**（Lambda 图标）→ 向上连到 **Frontend Server**；Frontend Server 再分别连向 **User Session** 与 **Gantry**；左侧 **Generic Developer Infra** 里的 **Model Deployment** 连到 Container Registry。
 
-![07:28 Miro 52%：训练侧 GPU Cloud 中的 Model Training、Model Staging、Generic Developer Infra、Model Deployment 与上方 W&B](slides/15_miro_training_side.jpg)
+![07:28 Miro 52%：训练侧 GPU Cloud 中的 Model Training、Model Staging、Generic Developer Infra、Model Deployment 与上方 W&B](slides/15_miro_training_side.webp)
 
 随后讲者把视角移到图的**训练一侧**：Lambda **GPU Cloud** 中的 **Model Training**（周围有 nvidia、PyTorch、Lightning 等工具图标），输出到 **Model Staging**，再经 **Generic Developer Infra** 到 **Model Deployment**；上方 **W&B** 所在的 Experiment Tracking 与训练过程相连。
 
@@ -351,7 +351,7 @@ IFrame(diagram_url, width=1024, height=512)
 
 ## 7. 模型训练基础设施：GPU、Python、PyTorch 与 PyTorch Lightning
 
-![07:40 Model Training 小节：ResNet 编码器 + Transformer 解码器、GPU、Lambda Labs GPU Cloud、Colab](slides/16_model_training_text.jpg)
+![07:40 Model Training 小节：ResNet 编码器 + Transformer 解码器、GPU、Lambda Labs GPU Cloud、Colab](slides/16_model_training_text.webp)
 
 讲者：此时最好**停下来、缩小视角、从头再来**——从**模型训练**开始。如果你上过讲深度学习、用 PyTorch 构建模型、在 GPU 上训练的课，这部分会很熟悉；然后经历**迭代构建模型**的过程，直到准备好把它投入生产。“我们从另一个方向来处理这个交接。”
 
@@ -374,7 +374,7 @@ notebook 原文：“Let's start back at the beginning -- developing a model. We
 - 对**较小的工作**，如调试和快速实验，可以用 **Google Colaboratory**，它在一个**临时（ephemeral）环境**中提供**有限的免费 GPU（和 TPU）**算力；
 - 小字备注：对中小规模深度学习任务，**Colab Pro（\$10/mo.）**和 **Colab Pro+（\$50/mo.）**可以与大型云厂商竞争。
 
-![08:09 Colab Notebook settings：Hardware accelerator 设为 GPU](slides/17_colab_gpu_settings.jpg)
+![08:09 Colab Notebook settings：Hardware accelerator 设为 GPU](slides/17_colab_gpu_settings.webp)
 
 讲者演示如何在 Colab 中设置 GPU：**Runtime → Change runtime type → 选择硬件加速器 → 选 GPU**。这个实验应该已经默认如此。屏幕上的对话框标题是 **Notebook settings**：
 
@@ -384,7 +384,7 @@ notebook 原文：“Let's start back at the beginning -- developing a model. We
 - **Omit code cell output when saving this notebook**：未勾选；
 - 按钮 **Cancel** / **Save**。
 
-![08:25 !nvidia-smi 输出：Tesla P100-PCIE，CUDA 11.2，0MiB / 16280MiB，No running processes found](slides/18_nvidia_smi.jpg)
+![08:25 !nvidia-smi 输出：Tesla P100-PCIE，CUDA 11.2，0MiB / 16280MiB，No running processes found](slides/18_nvidia_smi.webp)
 
 notebook：“If you're running this notebook on a machine with a GPU, e.g. on Colab, running the cell below will show some basic information on the GPU's state.” 代码：
 
@@ -427,7 +427,7 @@ Tue Aug  2 23:59:29 2022
 - 深度学习的首选语言是 **Python**；
 - 讲者：既然所有繁重工作都在 GPU 上做，我们其实不需要用某种快速语言写大部分模型开发代码，反正最终都是用底层库在 GPU 上运行。所以用**更容易编写**的语言很合理，即使它稍慢一些，因为**性能瓶颈是 GPU 上用 C++ 发生的那些计算**。深度学习中人们使用的语言是 Python。
 
-![09:29 import this 输出 The Zen of Python, by Tim Peters](slides/19_zen_of_python.jpg)
+![09:29 import this 输出 The Zen of Python, by Tim Peters](slides/19_zen_of_python.webp)
 
 notebook 在这里放了一个单元：
 
@@ -466,7 +466,7 @@ Namespaces are one honking great idea -- let's do more of those!
 - notebook：我们不想从零写自己的 Python GPU 加速库，尤其因为我们还需要自动微分——即**对神经网络求导**的能力。Python/C++ 库 **PyTorch** 提供带自动微分的 GPU 加速数组运算，以及专门的神经网络基本组件和架构；
 - 小字备注：PyTorch 在提供加速、可微数组运算方面有两个主要替代品，**都来自 Google**：早期进入者 **TensorFlow** 和较新的 **JAX**。前者在某些较大、较老的企业环境中更常见，后者在某些前沿研究环境中更常见。我们选择 PyTorch 来**取两者之中**，但可以自信地推荐这三者。
 
-![09:45 PyTorch 张量、计算图与 autograd 求梯度，输出 tensor([3.], device='cuda:0')](slides/20_pytorch_autograd.jpg)
+![09:45 PyTorch 张量、计算图与 autograd 求梯度，输出 tensor([3.], device='cuda:0')](slides/20_pytorch_autograd.webp)
 
 讲者：这个单元演示与 torch 交互的基本方式——**创建张量（即数组）**、**对它们做数学运算**，然后**请求梯度**。
 
@@ -505,7 +505,7 @@ tensor([3.], device='cuda:0')
 - notebook：PyTorch 提供了创建深度神经网络所需的许多功能，但不包含用于训练的高层框架，也不包含许多相关工程任务，如**指标计算**或**模型 checkpoint**；
 - 小字备注：PyTorch Lightning 是 PyTorch 中通用深度学习的首选框架，但在**自然语言处理**中，很多人改用 **Hugging Face** 的库。**Keras** 是 TensorFlow 的首选框架。在某些方面，**Flax** 对 JAX 也是如此；在另一些方面，**截至 2022 年 7 月**，JAX 还没有高层训练框架。
 
-![10:09 嵌入的 PyTorch Lightning 视频 “Converting from PyTorch to PyTo...”](slides/21_lightning_video.jpg)
+![10:09 嵌入的 PyTorch Lightning 视频 “Converting from PyTorch to PyTo...”](slides/21_lightning_video.webp)
 
 ```python
 from IPython.display import YouTubeVideo
@@ -520,7 +520,7 @@ YouTubeVideo(lit_video_id, modestbranding=True, rel=False, width=512)
 
 ## 8. 实验追踪与制品管理：Weights & Biases
 
-![10:49 Experiment and Artifact Tracking 小节文字与嵌入 W&B 实验页、仪表盘的代码](slides/22_experiment_tracking_text.jpg)
+![10:49 Experiment and Artifact Tracking 小节文字与嵌入 W&B 实验页、仪表盘的代码](slides/22_experiment_tracking_text.webp)
 
 讲者：现在我们有了构建模型所需的库，**缺少的是围绕模型构建的开发者工具**。
 
@@ -554,7 +554,7 @@ experiment_url = "https://wandb.ai/cfrye59/fsdl-text-recognizer-2021-training/ru
 IFrame(experiment_url, width=1024, height=768)
 ```
 
-![11:21 W&B 实验页：Loss over Wall Time、Loss over Epochs、Log-Loss over Wall Time、Log-Loss over Epochs](slides/23_wandb_loss_curves.jpg)
+![11:21 W&B 实验页：Loss over Wall Time、Loss over Epochs、Log-Loss over Wall Time、Log-Loss over Epochs](slides/23_wandb_loss_curves.webp)
 
 讲者把一个 W&B 页面拉下来，像嵌入应用那样嵌入 notebook。页面标题 **Weights & Biases**，分区 **Performance Metrics over Training**（**6** 个面板），右上 **Add Panel**。可见四张图：
 
@@ -565,7 +565,7 @@ IFrame(experiment_url, width=1024, height=768)
 
 讲者：可以看到这里有大量信息，有图表说明模型**随时间**和**跨 epoch** 的表现。
 
-![11:29 W&B Latest Predictions：train/predictions 表格中的 input_image、ground_truth_string、predicted_string，2 of 16](slides/24_wandb_predictions_table.jpg)
+![11:29 W&B Latest Predictions：train/predictions 表格中的 input_image、ground_truth_string、predicted_string，2 of 16](slides/24_wandb_predictions_table.webp)
 
 继续向下滚动，分区 **Latest Predictions**（**2** 个面板）：
 
@@ -586,7 +586,7 @@ homoeopathy had been brought to his notice.
 
 讲者：这里有模型的**输入和输出**、**真实标签（ground truth）**。
 
-![11:37 W&B 系统指标：Process Memory In Use (non-swap) (MB) 与 Process Memory In Use (non-swap) (%)](slides/25_wandb_process_memory.jpg)
+![11:37 W&B 系统指标：Process Memory In Use (non-swap) (MB) 与 Process Memory In Use (non-swap) (%)](slides/25_wandb_process_memory.webp)
 
 再往下是系统指标图：
 
@@ -605,7 +605,7 @@ dashboard_url= "https://wandb.ai/cfrye59/fsdl-text-recognizer-2021-training/repo
 IFrame(dashboard_url, width=1024, height=768)
 ```
 
-![11:45 W&B 报告 Training Run - 2022-06-02：tl;dr、Optimization Progress、Current Epoch 1500](slides/26_wandb_dashboard_header.jpg)
+![11:45 W&B 报告 Training Run - 2022-06-02：tl;dr、Optimization Progress、Current Epoch 1500](slides/26_wandb_dashboard_header.webp)
 
 仪表盘内容：
 
@@ -615,11 +615,11 @@ IFrame(dashboard_url, width=1024, height=768)
   - **Best Final Validation CER**，对应运行 **training-run-2022-06-02-lambda-8xV100**；
   - **Current Epoch**，同一运行名，大字 **1500**。
 
-![11:55 仪表盘向下滚动后完整显示 Best Final Validation CER = 0.02471](slides/27_wandb_dashboard_cer.jpg)
+![11:55 仪表盘向下滚动后完整显示 Best Final Validation CER = 0.02471](slides/27_wandb_dashboard_cer.webp)
 
 继续滚动后，**Best Final Validation CER** 的数值完整显示为 **0.02471**。
 
-![12:01 仪表盘中的 CER 曲线与 CER - log scale 曲线，悬停显示 baseline 与当前运行的数值](slides/28_wandb_cer_log_scale.jpg)
+![12:01 仪表盘中的 CER 曲线与 CER - log scale 曲线，悬停显示 baseline 与当前运行的数值](slides/28_wandb_cer_log_scale.webp)
 
 再往下：
 
@@ -633,7 +633,7 @@ IFrame(dashboard_url, width=1024, height=768)
 
 ## 9. 从训练交接给生产：checkpoint、TorchScript 与制品血缘
 
-![12:09 The Handoff to Production 小节：Lightning checkpoints、TorchScript、制品元数据](slides/29_handoff_to_production_text.jpg)
+![12:09 The Handoff to Production 小节：Lightning checkpoints、TorchScript、制品元数据](slides/29_handoff_to_production_text.webp)
 
 讲者：训练并开发好模型、跑完实验之后，需要把它变成**能在生产中使用的东西**。
 
@@ -657,7 +657,7 @@ artifact_url = "https://wandb.ai/cfrye59/fsdl-text-recognizer-2021-training/arti
 IFrame(artifact_url, width=1024, height=768)
 ```
 
-![12:33 W&B 制品页 paragraph-text-recognizer Version 8 的 Overview：类型 prod-ready，大小 436.2MB](slides/30_artifact_overview.jpg)
+![12:33 W&B 制品页 paragraph-text-recognizer Version 8 的 Overview：类型 prod-ready，大小 436.2MB](slides/30_artifact_overview.webp)
 
 讲者：因为我们把制品存在 Weights & Biases 上，所以可以查看它。**模型文件与大量非常有用的元数据和其他信息一起保存。**
 
@@ -684,13 +684,13 @@ IFrame(artifact_url, width=1024, height=768)
 | Upstream Artifacts | **model-1vrnrd8p:v41** |
 | Description（Version） | What changed in this version? |
 
-![12:41 制品 Lineage：train (1) → model (60) → stage (2) → prod-ready (2)](slides/31_artifact_lineage.jpg)
+![12:41 制品 Lineage：train (1) → model (60) → stage (2) → prod-ready (2)](slides/31_artifact_lineage.webp)
 
 讲者：我们可以看到这个制品的**血缘（lineage）**——创建它的过程中**沿途生成了哪些其他制品**，以及为了创建它们**运行了哪些作业**。
 
 Lineage 视图中的链路：**train (1)** → **model (60)** → **stage (2)** → **prod-ready (2)**。右上有 **Explode** 开关和 **Include generated Artifacts** 开关。
 
-![12:49 展开后的血缘图：training-run-2022-06-02-lambda-8xV100 连接到 model:model-1vrnrd8p:v24、v25 等](slides/32_lineage_training_run.jpg)
+![12:49 展开后的血缘图：training-run-2022-06-02-lambda-8xV100 连接到 model:model-1vrnrd8p:v24、v25 等](slides/32_lineage_training_run.webp)
 
 展开后可以看到训练运行 **training-run-2022-06-02-lambda-8xV100**，它与多个模型制品相连，屏幕上可读的有 **model:model-1vrnrd8p:v24**、**model:model-1vrnrd8p:v25**。
 
@@ -700,7 +700,7 @@ notebook 接着说明部署路径：“We can pull this file down, package it in
 
 ## 10. 总结与后续实验
 
-![13:05 Application Diagram, Redux：再次显示 Miro 架构图全览（26%）](slides/33_diagram_redux.jpg)
+![13:05 Application Diagram, Redux：再次显示 Miro 架构图全览（26%）](slides/33_diagram_redux.webp)
 
 讲者：现在我们已经走完了**整个应用**——从**训练模型**，一直到**把它投入生产**，并以**用户身份与它交互**。所以我们**再看一次那张图**。
 

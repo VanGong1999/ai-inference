@@ -27,11 +27,11 @@
 
 ## 1. 开场与前情提要：Diffusion Model 的基本概念
 
-![课程标题页 Diffusion Model 背后的数学原理](slides/01_title.jpg)
+![课程标题页 Diffusion Model 背后的数学原理](slides/01_title.webp)
 
 老师开场：「两周前我们讲了 Diffusion Model 的概念，今天我们继续讲 **Diffusion Model 背后的数学原理**。」
 
-![Diffusion 基本概念 Forward Process 与 Reverse Process](slides/02_basic_concept.jpg)
+![Diffusion 基本概念 Forward Process 与 Reverse Process](slides/02_basic_concept.webp)
 
 Diffusion Model 的概念**非常直观**，由两个过程组成：
 
@@ -44,7 +44,7 @@ Diffusion Model 的概念**非常直观**，由两个过程组成：
 
 ## 2. Diffusion Model 与 VAE 的对应关系
 
-![VAE vs Diffusion Model 结构对比](slides/03_vae_vs_diffusion.jpg)
+![VAE vs Diffusion Model 结构对比](slides/03_vae_vs_diffusion.webp)
 
 老师说，等一下讲数学原理时，会**先稍微讲一下 VAE，再讲 Diffusion Model**，因为两者**非常像**。这一页先说明它们的关联：
 
@@ -77,14 +77,14 @@ $$
 
 ## 3. DDPM 原始论文的两个算法：暗藏玄机
 
-![DDPM 论文 Algorithm 1 Training 与 Algorithm 2 Sampling](slides/04_ddpm_algorithms.jpg)
+![DDPM 论文 Algorithm 1 Training 与 Algorithm 2 Sampling](slides/04_ddpm_algorithms.webp)
 
 老师说，上次留了一个伏笔：**Diffusion Model 的算法非常简单**。在 **DDPM（Denoising Diffusion Probabilistic Models）** 这篇原始论文里面，**就是这样两张图，就是 Diffusion Model 算法的全部**：
 
 - 左边 **Algorithm 1 Training**
 - 右边 **Algorithm 2 Sampling**
 
-![DDPM 两个算法下方标注 暗藏玄机](slides/05_hidden_mystery.jpg)
+![DDPM 两个算法下方标注 暗藏玄机](slides/05_hidden_mystery.webp)
 
 但是两周前留的伏笔是：**这个算法里面其实暗藏玄机**。如果仔细读一下这个算法，会发现它**似乎跟两周前讲的概念有一些不一样的地方**。接下来就先看看这个算法里面在做什么。
 
@@ -127,7 +127,7 @@ $$
 
 ### 4.2 第 2 行：抽一张干净的图 $\mathbf{x}_0$
 
-![训练算法第 2 行 采样干净图像 x0](slides/06_training_x0.jpg)
+![训练算法第 2 行 采样干净图像 x0](slides/06_training_x0.webp)
 
 第 2 行：
 
@@ -141,7 +141,7 @@ $$
 
 ### 4.3 第 3 行：抽一个时间步 $t$
 
-![训练算法第 3 行 从 1 到 T 均匀采样时间步 t](slides/07_training_t.jpg)
+![训练算法第 3 行 从 1 到 T 均匀采样时间步 t](slides/07_training_t.webp)
 
 第 3 行：
 
@@ -165,7 +165,7 @@ $$
 - 这个正态分布的**均值是 $0$**；**每一个维度的 variance（方差）都固定是 $1$**，即协方差为单位矩阵 $\mathbf{I}$；
 - $\boldsymbol{\epsilon}$ 的**大小会跟 image 一样大**（形状相同），不过它里面**全部都是噪声**，所以**看不到任何有意义的图**。
 
-![训练算法第 4 行 采样噪声 epsilon 并与干净图加权混合得到 noisy image](slides/08_training_noise_mixing.jpg)
+![训练算法第 4 行 采样噪声 epsilon 并与干净图加权混合得到 noisy image](slides/08_training_noise_mixing.webp)
 
 PPT 右上角出现噪声图，标注「$\boldsymbol{\epsilon}$: noise」「sample a noise」；第 5 行公式里的
 
@@ -192,7 +192,7 @@ $$
 
 - 把 $\mathbf{x}_0$ 跟 $\boldsymbol{\epsilon}$ 做加权和以后，得到的就是一个**有噪声的图（noisy image）**；也就是把 $\mathbf{x}_0$ 跟 $\boldsymbol{\epsilon}$ **按某种比例混合起来**，得到一张有噪声的图。
 
-![训练算法 预先定义的 alpha bar 序列由大到小](slides/09_training_schedule_smaller.jpg)
+![训练算法 预先定义的 alpha bar 序列由大到小](slides/09_training_schedule_smaller.webp)
 
 - $\bar{\alpha}_1$ 到 $\bar{\alpha}_T$ **通常的设计就是由大到小**（PPT 右侧 $\bar{\alpha}_1,\bar{\alpha}_2,\ldots,\bar{\alpha}_T$ 下方画了一个向右的箭头，标注 **smaller**）；
 - 式子里是把 $\mathbf{x}_0$ 乘以 $\sqrt{\bar{\alpha}_t}$，加上 $\boldsymbol{\epsilon}$ 乘以 $\sqrt{1-\bar{\alpha}_t}$；
@@ -208,7 +208,7 @@ $$
 
 ### 4.6 第 5 行后半：Noise Predictor 与它的学习目标
 
-![训练算法 标注 Noise Predictor 与 Target Noise 正确答案是当初采样的噪声](slides/10_training_target_noise.jpg)
+![训练算法 标注 Noise Predictor 与 Target Noise 正确答案是当初采样的噪声](slides/10_training_target_noise.webp)
 
 得到一张 noisy image 以后，接下来看式子：
 
@@ -253,14 +253,14 @@ Algorithm 1  Training
 
 老师说：「如果看这个算法你没有看懂的话，这边画个图跟你说明一下。」
 
-![训练流程图解 准备 alpha bar 序列 干净图 x0 噪声 epsilon 与采样的 t](slides/11_diagram_samples.jpg)
+![训练流程图解 准备 alpha bar 序列 干净图 x0 噪声 epsilon 与采样的 t](slides/11_diagram_samples.webp)
 
 1. 先**准备好一排数值** $\bar{\alpha}_1,\bar{\alpha}_2,\ldots,\bar{\alpha}_T$；
 2. 从数据库里面**抽一张图 $\mathbf{x}_0$** 出来；
 3. **sample 一个 noise $\boldsymbol{\epsilon}$** 出来；
 4. **sample 一个整数 $t$** 出来。
 
-![训练流程图解 干净图与噪声按比例加权得到 noisy image](slides/12_diagram_noisy_image.jpg)
+![训练流程图解 干净图与噪声按比例加权得到 noisy image](slides/12_diagram_noisy_image.webp)
 
 5. 把 sample 到的干净图**乘一个比例**，加上噪声**乘一个比例**：
 
@@ -272,7 +272,7 @@ $$
 
 > **PPT 显示 bug**：讲到这里时老师发现，PPT 上本应显示噪声图的位置出了问题（截图中 $\boldsymbol{\epsilon}$ 的位置显示成了 $\bar{\alpha}_1,\bar{\alpha}_2,\ldots,\bar{\alpha}_T$ 这串符号，而不是噪声图）：「我不知道为什么会这个样子，这是一个 PowerPoint 的 bug」「这边其实要画的是一张 noisy image，但我不知道为什么每次存档以后它就会变成这个样子」「所有的 noisy image，不知道为何都变成了这一串数字」「你要想象说这个就是一个 noise」。老师还说「希望等一下后面的图不要变成这样」。也就是说，**图上那些位置本来都应该是噪声图或加噪后的图**，只是显示成了别的内容；理解时把它们当作噪声图即可。
 
-![训练流程图解 Noise Predictor 输入 noisy image 与 t 输出预测的噪声并与目标 epsilon 比较](slides/13_diagram_noise_predictor.jpg)
+![训练流程图解 Noise Predictor 输入 noisy image 与 t 输出预测的噪声并与目标 epsilon 比较](slides/13_diagram_noise_predictor.webp)
 
 6. 接下来**训练 Noise Predictor**：
    - 它**吃**这个**混入了噪声的图**，**加上一个数值（整数 $t$）**；
@@ -287,7 +287,7 @@ $$
 
 老师说：「如果你回忆起我们上次上课讲的东西，你会发现其实是**有点不太一样**。上次讲的是一个**概念中的讲法**。」
 
-![想象中与实际上的对比 干净图逐步加噪声 Step 1 Step 2](slides/14_imagine_vs_actual.jpg)
+![想象中与实际上的对比 干净图逐步加噪声 Step 1 Step 2](slides/14_imagine_vs_actual.webp)
 
 ### 6.1 想象中（上次课的概念讲法）
 
@@ -297,13 +297,13 @@ $$
 - 每一次训练 Noise Predictor 的时候，它把**有噪声的 image 当作输入**，再给它一个数值 $t$，**预测的是混入的噪声**；
 - 但是**还原的结果**，是要把**有噪声的图还原成「没有那么多噪声」的图**——**它还是有噪声的**，只是少了一点。
 
-![想象中的逐步加噪 标出 Step 2 的 input 与该步加入噪声的 ground truth](slides/15_imagine_input_groundtruth.jpg)
+![想象中的逐步加噪 标出 Step 2 的 input 与该步加入噪声的 ground truth](slides/15_imagine_input_groundtruth.webp)
 
 PPT 在上排用**蓝框**标出 Step 2 之后的噪声图是 Noise Predictor 的 **input**，用**红框**标出 Step 2 加入的那一份随机噪声是 **ground truth**：也就是「想象中」每一步只预测**这一步新加入的那一点噪声**，去掉它之后得到上一步的、噪声稍少的图。
 
 ### 6.2 实际上（DDPM 算法）
 
-![实际上的一步加噪 干净图直接加权混入噪声 噪声为 ground truth 噪声图为 input](slides/16_actual_input_groundtruth.jpg)
+![实际上的一步加噪 干净图直接加权混入噪声 噪声为 ground truth 噪声图为 input](slides/16_actual_input_groundtruth.webp)
 
 - 实际上，DDPM 的算法做的事情是：**干净的图直接混入一个噪声**；
 - 这个噪声的大小，**透过 $\bar{\alpha}_t$ 决定**；
@@ -337,7 +337,7 @@ PPT 在上排用**蓝框**标出 Step 2 之后的噪声图是 Noise Predictor �
 
 ## 8. 采样算法 Algorithm 2（Sampling）逐行解读
 
-![采样算法 Algorithm 2 从纯噪声 xT 开始](slides/17_sampling_algorithm.jpg)
+![采样算法 Algorithm 2 从纯噪声 xT 开始](slides/17_sampling_algorithm.webp)
 
 接下来看**产生图的过程**。
 
@@ -361,7 +361,7 @@ $$
 
 ### 8.3 第 3 行：每一步又 sample 一个噪声 $\mathbf{z}$（第二处玄机）
 
-![采样算法第 3 行 红框标出再次采样噪声 z 旁边标注 sample a noise](slides/18_sampling_extra_noise.jpg)
+![采样算法第 3 行 红框标出再次采样噪声 z 旁边标注 sample a noise](slides/18_sampling_extra_noise.webp)
 
 $$
 \mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}) \ \text{if } t > 1,\ \text{else } \mathbf{z} = \mathbf{0}
@@ -407,29 +407,29 @@ Algorithm 2  Sampling
 
 老师说：「如果这个式子你看得有点模糊的话，下面就用图的方式来呈现它。」
 
-![采样图解 上一步产生的 xt 为噪声图](slides/19_sampling_xt.jpg)
+![采样图解 上一步产生的 xt 为噪声图](slides/19_sampling_xt.webp)
 
 - 上一个 iteration 产生出来的图叫 $\mathbf{x}_t$（PPT 左下画出一张噪声很多的图）；
 - 你要**准备好两组数值序列**：$\bar{\alpha}_1,\bar{\alpha}_2,\ldots,\bar{\alpha}_T$ 和 $\alpha_1,\alpha_2,\ldots,\alpha_T$（PPT 右侧列出）。
 
-![采样图解 xt 与 t 输入 Noise Predictor 预测噪声 乘以系数后从 xt 中减去](slides/20_sampling_predict_subtract.jpg)
+![采样图解 xt 与 t 输入 Noise Predictor 预测噪声 乘以系数后从 xt 中减去](slides/20_sampling_predict_subtract.webp)
 
 - **Noise Predictor** 以 $\mathbf{x}_t$ 这张图和 $t$ 作为输入，产生一个 **noise prediction** 的结果，也就是**预测出一个 noise**；
 - 然后把这个（加权后的）noise 从 $\mathbf{x}_t$ 中**减掉**（图中的「$-$」节点）；
 - 减之前，这个预测出来的 noise 要**乘上一个常数** $\dfrac{1-\alpha_t}{\sqrt{1-\bar{\alpha}_t}}$；
 - **这一项的大小取决于现在在第几个 step**（取决于 $t$）。
 
-![采样图解 相减结果乘以 1 除以根号 alpha t 得到较干净的图](slides/21_sampling_rescale.jpg)
+![采样图解 相减结果乘以 1 除以根号 alpha t 得到较干净的图](slides/21_sampling_rescale.webp)
 
 - 相减完之后，要**乘上** $\dfrac{1}{\sqrt{\alpha_t}}$，得到一张看起来更清楚的猫图；
 - **但是这居然不是我们最终的结果。**
 
-![采样图解 再采样一个噪声 z 加到图像上](slides/22_sampling_add_z.jpg)
+![采样图解 再采样一个噪声 z 加到图像上](slides/22_sampling_add_z.webp)
 
 - 本来在我们的想象里面，我们就是把 noise 预测出来，然后把有噪声的图**减掉噪声**，就应该得到**更干净的图**；照理说应该就是这个样子就结束了；
 - 但这边有个奇怪的玄机：**不知道为什么还要再 sample 一个噪声 $\mathbf{z}$**，把这个噪声**再加到图像里面去**（图中的「$+$」节点），得到最终的输出。
 
-![采样图解完整一步 xt 减预测噪声 缩放 再加 sigma t 乘 z 得到 x t-1](slides/23_sampling_full_diagram.jpg)
+![采样图解完整一步 xt 减预测噪声 缩放 再加 sigma t 乘 z 得到 x t-1](slides/23_sampling_full_diagram.webp)
 
 - 老师评价：「**这个也是一个令人匪夷所思的操作。**」
 - 「所以我就说，这个 DDPM 其实它的算法里面是**暗藏玄机**的。」

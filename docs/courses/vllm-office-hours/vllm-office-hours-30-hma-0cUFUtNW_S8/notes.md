@@ -67,7 +67,7 @@
 
 ## 1. 开场、嘉宾与互动规则
 
-![标题页：Office Hours 30 与两位嘉宾](slides/01_title.jpg)
+![标题页：Office Hours 30 与两位嘉宾](slides/01_title.webp)
 
 **Saša** 开场：欢迎来到第 **30** 场 Office Hours。自我介绍为 Red Hat developer marketing；同场有 **Michael Goin**（vLLM committer）。特邀 **Chen Zhang**（UC Berkeley postdoc、vLLM committer），本场专题是她主导的 **Hybrid Memory Allocator Architecture**。
 
@@ -82,7 +82,7 @@
 
 ## 2. Welcome 与 Meetup 预告
 
-![Welcome：互动规则与 Meetup](slides/02_welcome.jpg)
+![Welcome：互动规则与 Meetup](slides/02_welcome.webp)
 
 幻灯 **Welcome!** 要点：
 
@@ -104,7 +104,7 @@
 
 ## 3. 近两周更新总览
 
-![What’s new in the past two weeks](slides/03_whats_new.jpg)
+![What’s new in the past two weeks](slides/03_whats_new.webp)
 
 **Michael**：自上场 Office Hours 以来**还没有**正式 vLLM release（稳定分支还在赶）；同时 **CI** 一度很不稳定——后面单独讲。
 
@@ -130,7 +130,7 @@
 
 ## 4. What is vLLM
 
-![About vLLM：GitHub / 安装 / 生态](slides/04_about_vllm_github.jpg)
+![About vLLM：GitHub / 安装 / 生态](slides/04_about_vllm_github.webp)
 
 幻灯页：
 
@@ -142,7 +142,7 @@
 - 模型族示意：Llama / Granite / Gemma / Qwen / DeepSeek / Mistral
 - 后端示意：CUDA / ROCm / Gaudi·XPU / TPU / Neuron / CPU
 
-![About vLLM：功能覆盖](slides/05_about_vllm_features.jpg)
+![About vLLM：功能覆盖](slides/05_about_vllm_features.webp)
 
 口播要点（与屏互补）：
 
@@ -157,7 +157,7 @@
 
 ## 5. Red Hat 对 vLLM 的贡献
 
-![Red Hat’s vLLM contributions](slides/06_redhat_contributions.jpg)
+![Red Hat’s vLLM contributions](slides/06_redhat_contributions.webp)
 
 幻灯分五块（口播：Red Hat 是 top commercial contributor，并做企业发行）：
 
@@ -173,7 +173,7 @@
 
 ## 6. vLLM Beijing Meetup
 
-![vLLM Beijing Meetup (Aug 7th)](slides/07_beijing_meetup.jpg)
+![vLLM Beijing Meetup (Aug 7th)](slides/07_beijing_meetup.webp)
 
 - 博客：https://pytorch.org/blog/vllm-beijing-meetup-advancing-large-scale-llm-deployment
 - 屏上：**A total of 260 developers, engineers, and industry experts!**
@@ -194,7 +194,7 @@
 
 ## 7. gpt-oss Day-0 支持
 
-![vLLM ❤ gpt-oss](slides/08_gpt_oss.jpg)
+![vLLM ❤ gpt-oss](slides/08_gpt_oss.webp)
 
 屏上标题：**Day 0 support as the reference implementation**。
 
@@ -211,7 +211,7 @@
 
 ## 8. CUDA Debugging Tips
 
-![CUDA Debugging Tips From The Pros](slides/09_cuda_debugging.jpg)
+![CUDA Debugging Tips From The Pros](slides/09_cuda_debugging.webp)
 
 - 博客：https://blog.vllm.ai/2025/08/11/cuda-debugging.html
 - 作者口播：**Kaichow**，与 NVIDIA 团队协作。
@@ -222,7 +222,7 @@ Michael：即便写了多年 CUDA kernel，文里仍有大量以前不知道的 
 
 ## 9. CI 稳定性与加速
 
-![vLLM CI Status](slides/10_ci_status.jpg)
+![vLLM CI Status](slides/10_ci_status.webp)
 
 屏上三栏：
 
@@ -244,9 +244,9 @@ Michael：即便写了多年 CUDA kernel，文里仍有大量以前不知道的 
 
 ## 10. 专题交接：Hybrid Memory Allocator
 
-![Today’s special topic：Chen Zhang](slides/11_special_topic_chen.jpg)
+![Today’s special topic：Chen Zhang](slides/11_special_topic_chen.webp)
 
-![现场：Chen 开讲，右侧摄像头条](slides/29_live_chen_topic_intro.jpg)
+![现场：Chen 开讲，右侧摄像头条](slides/29_live_chen_topic_intro.webp)
 
 约 **18:44** 共享屏接通。Chen 自我介绍：UC Berkeley postdoc，参与 **Hybrid Memory Allocator** 设计。
 
@@ -254,7 +254,7 @@ Michael：即便写了多年 CUDA kernel，文里仍有大量以前不知道的 
 
 ## 11. 动机：长上下文 → 异构模型
 
-![Motivation：1M tokens 与 ~150 GB KV](slides/12_motivation_long_context.jpg)
+![Motivation：1M tokens 与 ~150 GB KV](slides/12_motivation_long_context.webp)
 
 屏上三条：
 
@@ -262,7 +262,7 @@ Michael：即便写了多年 CUDA kernel，文里仍有大量以前不知道的 
 2. **KV cache** 成新瓶颈：**1M tokens → ~150 GB KV cache**（假设 **8 kv heads，hidden_size 128，40 layers**）。
 3. 近期模型用 **sparse attention**（如 **sliding window**）削减 KV。
 
-![异构架构图 (a)/(b)](slides/13_heterogeneous_models.jpg)
+![异构架构图 (a)/(b)](slides/13_heterogeneous_models.webp)
 
 异构做法（屏）：
 
@@ -284,7 +284,7 @@ Michael：即便写了多年 CUDA kernel，文里仍有大量以前不知道的 
 
 ## 12. KV 管理的两大难题
 
-![Problems of KV cache management](slides/14_kv_management_problems.jpg)
+![Problems of KV cache management](slides/14_kv_management_problems.webp)
 
 | 柱 | 挑战 |
 | --- | --- |
@@ -297,9 +297,9 @@ Michael：即便写了多年 CUDA kernel，文里仍有大量以前不知道的 
 
 ## 13. 回顾 v0 BlockManager
 
-![v0 BlockManager：按 16 tokens 一块](slides/15_v0_blockmanager.jpg)
+![v0 BlockManager：按 16 tokens 一块](slides/15_v0_blockmanager.webp)
 
-![有 SW 时的 wasted memory](slides/16_v0_memory_waste.jpg)
+![有 SW 时的 wasted memory](slides/16_v0_memory_waste.webp)
 
 v0 思路（屏）：
 
@@ -319,7 +319,7 @@ Michael 补充：块太小还会伤 attention kernel 对 **不连续内存** 的
 
 ## 14. 设计决策：同物理块大小、不同层块数
 
-![KV Cache Allocation: design decision](slides/17_design_decision.jpg)
+![KV Cache Allocation: design decision](slides/17_design_decision.webp)
 
 两条核心决策（屏 + 口播）：
 
@@ -333,7 +333,7 @@ Michael 补充：块太小还会伤 attention kernel 对 **不连续内存** 的
 
 ## 15. 朴素按层分配与开销
 
-![Allocation: naive per-layer allocation](slides/18_naive_per_layer.jpg)
+![Allocation: naive per-layer allocation](slides/18_naive_per_layer.webp)
 
 朴素方案：
 
@@ -354,7 +354,7 @@ Chen：可以，但要管 **外部碎片**；对接 **KV connector / PD** 时对
 
 ## 16. Layer Groups
 
-![Allocation: layer groups](slides/19_layer_groups.jpg)
+![Allocation: layer groups](slides/19_layer_groups.webp)
 
 观察（屏）：sparse : full 常呈 **n:1**：
 
@@ -375,7 +375,7 @@ Chen：可以，但要管 **外部碎片**；对接 **KV connector / PD** 时对
 
 ## 17. Padding：打破 n:1 / 统一 hidden 的假设
 
-![Allocation: padding](slides/20_padding.jpg)
+![Allocation: padding](slides/20_padding.webp)
 
 要让「每块物理大小相同」成立，隐含两条假设：
 
@@ -399,7 +399,7 @@ Chen：团队讨论过；主要顾虑是 **不想在 vLLM 内做过于复杂的�
 
 ## 18. Prefix Caching 的新挑战
 
-![Prefix caching challenges](slides/21_prefix_caching_challenges.jpg)
+![Prefix caching challenges](slides/21_prefix_caching_challenges.webp)
 
 两类问题：
 
@@ -415,7 +415,7 @@ Chen：团队讨论过；主要顾虑是 **不想在 vLLM 内做过于复杂的�
 
 ## 19. 检测 cache hit length
 
-![Full vs Sliding window 的 hit 规则](slides/22_prefix_hit_full_vs_sw.jpg)
+![Full vs Sliding window 的 hit 规则](slides/22_prefix_hit_full_vs_sw.webp)
 
 ### Full attention
 
@@ -428,7 +428,7 @@ Chen：团队讨论过；主要顾虑是 **不想在 vLLM 内做过于复杂的�
 - 图：`window size 4` → 标注 **cache hit: 10 tokens (because of cache hit at 7, 8, 9)**。  
   口播解释：只要窗口所需的最后 **3** 个 token 的 KV 还在，就能继续生成。
 
-![Hybrid：先 full 后 SW](slides/23_prefix_hit_hybrid.jpg)
+![Hybrid：先 full 后 SW](slides/23_prefix_hit_hybrid.webp)
 
 ### Full + Sliding window（异构）
 
@@ -446,7 +446,7 @@ Chen：团队讨论过；主要顾虑是 **不想在 vLLM 内做过于复杂的�
 
 ## 20. Cache Eviction
 
-![Prefix caching: cache eviction](slides/24_cache_eviction.jpg)
+![Prefix caching: cache eviction](slides/24_cache_eviction.webp)
 
 - **所有 layer groups 共用一条 LRU 队列**  
 - 「最近使用」= **block 被 free 的时间**  
@@ -458,7 +458,7 @@ Chen：团队讨论过；主要顾虑是 **不想在 vLLM 内做过于复杂的�
 
 ## 21. Benchmarking
 
-![Benchmarking 吞吐与 max-model-len](slides/25_benchmarking.jpg)
+![Benchmarking 吞吐与 max-model-len](slides/25_benchmarking.webp)
 
 > 注意：幻灯标题写 **「Throught」**，应为 **Throughput**。
 
@@ -487,7 +487,7 @@ Chen：团队讨论过；主要顾虑是 **不想在 vLLM 内做过于复杂的�
 
 ## 22. Next Steps
 
-![Next steps](slides/26_next_steps.jpg)
+![Next steps](slides/26_next_steps.webp)
 
 屏上四条：
 
@@ -496,9 +496,9 @@ Chen：团队讨论过；主要顾虑是 **不想在 vLLM 内做过于复杂的�
 3. **Reduce overhead**（尤其短序列有人反馈开销）  
 4. **Improve flexibility for future new models**（当前为降复杂度做了若干与「现有模型形态」绑定的假设，未来可能被打破）
 
-![Let’s have a discussion](slides/27_discussion.jpg)
+![Let’s have a discussion](slides/27_discussion.webp)
 
-![Get involved with the vLLM Community](slides/28_get_involved.jpg)
+![Get involved with the vLLM Community](slides/28_get_involved.webp)
 
 社区页四块：Contribute / Feedback / Developer Slack / Red Hat vLLM Mission（招人）。
 
@@ -508,7 +508,7 @@ Chen：团队讨论过；主要顾虑是 **不想在 vLLM 内做过于复杂的�
 
 问答阶段共享屏主要停在 **Next steps** / **Benchmarking**（右侧为摄像头条或当时打开的聊天栏）。**不用** Thank you 收尾页当问答图。
 
-![答疑开始：停在 Next steps](slides/30_qa_next_steps_chat.jpg)
+![答疑开始：停在 Next steps](slides/30_qa_next_steps_chat.webp)
 
 ### Q1. Overhead 是架构问题还是实现未调优？（Michael）
 
@@ -524,11 +524,11 @@ Metadata：口播提到社区（*Locus* 等）在做——多数属性跨 group 
 
 Chen：会逐步落地其中关键点；例如可能按该思路改进 **sliding window 的 cache hit**；是否优先取决于社区需求。
 
-![问答：Benchmarking 页 + Michael / Chen](slides/31_qa_benchmarking_speakers.jpg)
+![问答：Benchmarking 页 + Michael / Chen](slides/31_qa_benchmarking_speakers.webp)
 
 ### Q3. 能期待多少性能 / 省多少内存？（Vikram）
 
-![问答：聊天里的效率问题](slides/32_qa_benchmarking_perf_question.jpg)
+![问答：聊天里的效率问题](slides/32_qa_benchmarking_perf_question.webp)
 
 Chen：
 
@@ -553,7 +553,7 @@ SSM / Mamba：目前每请求大约只分配 **一块** 状态；**prefix cachin
 
 Michael 复述：窗口满则命中结束；否则可能要重算 prefill，并希望外部缓存里还留着中间段。对 **gpt-oss** 一类激进窗口，语义与「全前缀命中」完全不同。
 
-![问答后段讨论现场](slides/33_qa_later_discussion.jpg)
+![问答后段讨论现场](slides/33_qa_later_discussion.webp)
 
 收尾：Michael 感谢 Chen；预告 docs / 图示甚至博客会落到 vLLM 文档站；欢迎继续在 GitHub / Slack 反馈。约 **57 分** 结束。
 

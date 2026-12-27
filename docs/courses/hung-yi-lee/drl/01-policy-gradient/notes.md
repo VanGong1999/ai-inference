@@ -35,7 +35,7 @@
 
 片头是台湾大学人工智能中心的标题卡，随后老师开场。
 
-![PPO 标题页与本系列路线：Policy Gradient → On-policy → Off-policy → Add constraint](slides/01_ppo_title_roadmap.jpg)
+![PPO 标题页与本系列路线：Policy Gradient → On-policy → Off-policy → Add constraint](slides/01_ppo_title_roadmap.webp)
 
 - **[00:36]** 这一堂要讲的是 **policy gradient 的进阶版**，技术名称是 **Proximal Policy Optimization (PPO)**。
 - **[00:47]** 老师强调 PPO 的地位：幻灯片副标题写着 **“default reinforcement learning algorithm at OpenAI”**，也就是 OpenAI 把这个方法当作他们的**默认强化学习算法**。所以**如果要自己实现强化学习，PPO 也许是第一个可以尝试的方法**。
@@ -51,7 +51,7 @@
 
 幻灯片标题 **DeepMind**，右上角链接 **https://youtu.be/gn4nRCC9TwQ**。视频来自 TECH INSIDER，画面是仿真环境里的人形、多足等模型。
 
-![DeepMind 演示开头，字幕 “It might look goofy …”](slides/02_deepmind_demo_goofy.jpg)
+![DeepMind 演示开头，字幕 “It might look goofy …”](slides/02_deepmind_demo_goofy.webp)
 
 演示中依次出现的字幕（按出现顺序整理）：
 
@@ -66,9 +66,9 @@
 - “The AI worked with three different models” / “The four-legged model was especially efficient at jumping” / “The humanoid model had an interesting take on walking” / “Maybe it knows something we don't!”
 - 片尾字幕：Producer David Anderson @DavidAndersonTV；Sources DeepMind。
 
-![DeepMind 演示：模型获得关于周围其他物体的信息](slides/03_deepmind_demo_objects_around.jpg)
+![DeepMind 演示：模型获得关于周围其他物体的信息](slides/03_deepmind_demo_objects_around.webp)
 
-![DeepMind 演示：摔倒等失误帮助它学习](slides/04_deepmind_demo_mistakes_help_it_learn.jpg)
+![DeepMind 演示：摔倒等失误帮助它学习](slides/04_deepmind_demo_mistakes_help_it_learn.webp)
 
 要点：**模型只被给予虚拟传感器**（告诉它自身朝向，以及周围其他物体的信息），程序员**只奖励它从 A 点走到 B 点**，**从来没有给它看过走路是什么样子**，步态是它自己摸索出来的。它能在崎岖地面奔跑、翻越障碍、被推时保持平衡；失败的动作也帮助它学习。演示用了**三种不同的模型**。
 
@@ -78,7 +78,7 @@
 
 幻灯片标题 **OpenAI**，右上角链接 **https://blog.openai.com/openai-baselines-ppo/**（画面上换行显示为 “o / penai-baselines-ppo/”）。
 
-![OpenAI 演示：人形机器人在绿色球场上奔跑](slides/05_openai_demo_kick_and_defend.jpg)
+![OpenAI 演示：人形机器人在绿色球场上奔跑](slides/05_openai_demo_kick_and_defend.webp)
 
 ![OpenAI 演示：机器人被撞倒在地](slides/06_openai_demo_fallen.jpg)
 
@@ -86,11 +86,11 @@
 
 ## 3. 强化学习的三个组成部分
 
-![章节页：Policy Gradient (Review)](slides/07_policy_gradient_review_title.jpg)
+![章节页：Policy Gradient (Review)](slides/07_policy_gradient_review_title.webp)
 
 **[06:00]** 进入正题：**复习 policy gradient**，PPO 是它的一个变体。
 
-![Basic Components：Actor、Env、Reward Function；Env 与 Reward Function 上方标注 “You cannot control”](slides/08_basic_components_cannot_control.jpg)
+![Basic Components：Actor、Env、Reward Function；Env 与 Reward Function 上方标注 “You cannot control”](slides/08_basic_components_cannot_control.webp)
 
 **[06:09]** 强化学习有 **3 个组成部分**：**Actor**、**Environment（Env）**、**Reward Function**。
 
@@ -106,7 +106,7 @@
 
 ## 4. Actor 的策略：策略网络
 
-![Policy of Actor：策略 π 是带参数 θ 的网络](slides/09_policy_of_actor.jpg)
+![Policy of Actor：策略 π 是带参数 θ 的网络](slides/09_policy_of_actor.webp)
 
 **[07:33]** 策略（policy）是**把外部输入映射到动作**的东西。幻灯片要点：
 
@@ -116,7 +116,7 @@
 
 老师补充：**策略能看到什么，会影响它好不好训练**。比如可以只看当前画面，也可以用 RNN 把从游戏开始到现在的所有画面都当作输入，后者更难。作业 HW 4-1 中助教会给出哪些观测有用的提示。
 
-![策略网络输出各动作的分数：left 0.7、right 0.2、fire 0.1](slides/10_policy_network_action_scores.jpg)
+![策略网络输出各动作的分数：left 0.7、right 0.2、fire 0.1](slides/10_policy_network_action_scores.webp)
 
 **[08:57]** 具体例子：输入是 **pixels**，经过网络后输出三个动作的分数：
 
@@ -130,7 +130,7 @@
 
 ## 5. 例子：玩电子游戏，episode 与 total reward
 
-![开始观测 s1，动作 a1 为 “right”，得到 reward r1 = 0](slides/11_game_start_s1_right_r1.jpg)
+![开始观测 s1，动作 a1 为 “right”，得到 reward r1 = 0](slides/11_game_start_s1_right_r1.webp)
 
 **[09:59]** 交互过程：
 
@@ -140,13 +140,13 @@
 
 **[10:53]** 老师说明记号：有的文献把第一次得到的奖励叫 r₂，**叫 r₁ 或 r₂ 都可以**。
 
-![观测 s2，动作 a2 为 “fire”，得到 reward r2 = 5（kill an alien）](slides/12_game_s2_fire_r2.jpg)
+![观测 s2，动作 a2 为 “fire”，得到 reward r2 = 5（kill an alien）](slides/12_game_s2_fire_r2.webp)
 
 4. 画面变成 **Observation s₂**。
 5. Actor 选择 **Action a₂：“fire”**，可能打死一只外星人，幻灯片标注 **(kill an alien)**。
 6. 得到 **Obtain reward r₂ = 5**。
 
-![多回合后 Game Over，一个 episode 的 total reward R = Σ r_t](slides/13_game_episode_total_reward.jpg)
+![多回合后 Game Over，一个 episode 的 total reward R = Σ r_t](slides/13_game_episode_total_reward.webp)
 
 **[11:30]** 游戏一直进行下去，直到**环境决定游戏结束**，例如飞船被摧毁（**Game Over (spaceship destroyed)**），或者所有怪兽都被消灭。最后一步有 **Action a_T**、**Obtain reward r_T**。
 
@@ -156,7 +156,7 @@
 
 ## 6. Trajectory 及其概率
 
-![Actor、Environment 的交互链与 Trajectory 定义](slides/14_actor_env_trajectory.jpg)
+![Actor、Environment 的交互链与 Trajectory 定义](slides/14_actor_env_trajectory.webp)
 
 **[11:52]** 用图形看交互：
 
@@ -168,7 +168,7 @@ $$
 \tau = \{s_1, a_1, s_2, a_2, \cdots, s_T, a_T\}
 $$
 
-![给定 θ 时轨迹 τ 的概率](slides/15_trajectory_probability.jpg)
+![给定 θ 时轨迹 τ 的概率](slides/15_trajectory_probability.webp)
 
 **[12:54]** **给定参数 θ，可以计算某一条轨迹出现的概率**：
 
@@ -196,7 +196,7 @@ $$
 
 ## 7. 奖励函数与期望奖励
 
-![奖励函数：由 (s, a) 得到 r，总奖励 R(τ) = Σ r_t](slides/16_reward_function_total_reward.jpg)
+![奖励函数：由 (s, a) 得到 r，总奖励 R(τ) = Σ r_t](slides/16_reward_function_total_reward.webp)
 
 **[15:49]** 第三个角色是 **Reward Function**：给定状态和动作，返回一个分数。
 
@@ -209,7 +209,7 @@ $$
 R(\tau) = \sum_{t=1}^{T} r_t
 $$
 
-![Actor 被标注 “updated”，期望奖励的定义](slides/17_expected_reward.jpg)
+![Actor 被标注 “updated”，期望奖励的定义](slides/17_expected_reward.webp)
 
 **[16:27]** 我们要**调整 θ，让 R 变大**。幻灯片在两个 Actor 上标了 **“updated”**。但 **R 是随机变量**：Actor 在给定状态下采取的动作是随机采样的，环境给出的观测也可能是随机的。所以要计算的是**给定 θ 时 R 的期望**：
 
@@ -226,7 +226,7 @@ $$
 
 **[18:16]** 要**最大化期望奖励**，用的是 **gradient ascent（梯度上升）**，不是梯度下降：**更新时是加上梯度，而不是减去梯度**。因此需要求 R̄_θ 的梯度。老师说这部分和之前讲 GAN 生成序列时的推导一样，所以讲得比较快。
 
-![Policy Gradient：对期望奖励求导，并指出 R(τ) 不必可微](slides/18_gradient_of_expected_reward.jpg)
+![Policy Gradient：对期望奖励求导，并指出 R(τ) 不必可微](slides/18_gradient_of_expected_reward.webp)
 
 $$
 \bar{R}_\theta = \sum_\tau R(\tau) p_\theta(\tau), \qquad \nabla \bar{R}_\theta = ?
@@ -240,7 +240,7 @@ $$
 
 第二步是**在分子和分母上同时乘以 p_θ(τ)**，这样就把 ∇p_θ(τ) 变成了 ∇p_θ(τ)/p_θ(τ)。
 
-![Policy Gradient 完整推导：log 技巧、期望、采样近似，以及按时间步展开](slides/19_policy_gradient_derivation.jpg)
+![Policy Gradient 完整推导：log 技巧、期望、采样近似，以及按时间步展开](slides/19_policy_gradient_derivation.webp)
 
 **[19:21]** 利用 **∇p_θ(τ)/p_θ(τ) = ∇ log p_θ(τ)**。幻灯片右侧蓝框给出要记住的恒等式：
 
@@ -274,7 +274,7 @@ $$
 
 ## 9. 采样、更新与训练循环
 
-![Gradient ascent 更新公式](slides/20_gradient_ascent_update.jpg)
+![Gradient ascent 更新公式](slides/20_gradient_ascent_update.webp)
 
 **[22:12]** 实现时用梯度上升更新参数：
 
@@ -287,7 +287,7 @@ $$
 
 这一页上半部分就是上面的更新式和采样梯度，下半部分开始画实现图。
 
-![训练循环：在给定策略下收集数据，再更新模型](slides/21_pg_training_loop.jpg)
+![训练循环：在给定策略下收集数据，再更新模型](slides/21_pg_training_loop.webp)
 
 **[22:41]** 数据怎么来：
 
@@ -299,13 +299,13 @@ $$
 
 注意幻灯片数据框里，同一条轨迹的每一个 (s, a) 后面写的都是**同一场游戏的总奖励** R(τ¹) 或 R(τ²)，这正是后面 Tip 2 要改进的地方。
 
-![数据框下出现红色标注 “only used once”](slides/22_data_only_used_once.jpg)
+![数据框下出现红色标注 “only used once”](slides/22_data_only_used_once.webp)
 
 **[25:05]** 老师指出：**一般的 policy gradient 中，采样到的数据只用一次**，幻灯片用红字写 **“only used once”**。更新之后这批数据就丢掉，要再更新就得重新采样。**这个问题会在后面解决**：把 on-policy 变成 off-policy，进而得到 PPO。
 
 ## 10. 实现：把强化学习当成分类问题
 
-![Implementation：把强化学习看作分类问题，目标动作为 left，目标 1、0、0](slides/23_implementation_as_classification.jpg)
+![Implementation：把强化学习看作分类问题，目标动作为 left，目标 1、0、0](slides/23_implementation_as_classification.webp)
 
 **[25:22]** 实现细节：**把强化学习当成分类问题（Consider as classification problem）**。老师说大家都会用 TensorFlow 实现 MNIST 分类（提到电机营）。分类问题是：输入一张图片，输出 10 个类别之一，需要输入和输出的配对数据。
 
@@ -318,7 +318,7 @@ $$
 - 注意：**采样到 left，并不代表 left 当时的概率是最高的**。训练相当于告诉网络：看到这个状态，就往左走。
 - 右上角黄色标签 **s_t^n  a_t^n  R(τ^n)** 表示一条训练样本由状态、动作和该场游戏的总奖励组成。
 
-![分类目标与强化学习目标的对比，两者都经 TF、pyTorch 得到梯度](slides/24_classification_vs_rl_objective.jpg)
+![分类目标与强化学习目标的对比，两者都经 TF、pyTorch 得到梯度](slides/24_classification_vs_rl_objective.webp)
 
 **[27:33]** 分类问题的目标是**最小化交叉熵，等价于最大化对数似然**。在 TensorFlow 里有现成的 loss，调用一个函数即可，然后由框架算梯度。分类目标写成最大化形式：
 
@@ -342,7 +342,7 @@ $$
 
 ## 11. Tip 1：加一个 baseline
 
-![Tip 1：奖励可能总是正的；理想情况下各动作的概率都上升但幅度不同](slides/25_baseline_ideal_case.jpg)
+![Tip 1：奖励可能总是正的；理想情况下各动作的概率都上升但幅度不同](slides/25_baseline_ideal_case.webp)
 
 **[29:36]** 第一个技巧：**Add a Baseline**。
 
@@ -355,13 +355,13 @@ $$
 - 三根蓝色柱子表示当前概率，**b 最高，a 居中，c 最矮**；
 - 三根柱子上都有绿色向上箭头，**b 的箭头最高，a 次之，c 最低**，表示三个动作的 log 概率都被提高，但权重 R 不同：**权重小的上升得少，权重大的上升得多**。
 
-![采样情况下，没被采样到的动作 a 的概率反而下降](slides/26_baseline_sampling_problem.jpg)
+![采样情况下，没被采样到的动作 a 的概率反而下降](slides/26_baseline_sampling_problem.webp)
 
 因为输出是概率（右侧写 **“It is probability …”**），概率之和为 1，归一化之后，**上升得少的动作实际上会下降，上升得多的动作仍然上升**。理想情况下右图中 a、b 的柱子较高且接近，c 较矮。
 
 **[31:58]** 但**实际是采样，不是完整的期望**。有些动作可能**从来没有被采样到**。在某个状态下有 a、b、c 三个动作，可能只采样到 b 或 c，**没有采样到 a**（图上 a 标红 **“Not sampled”**）。如果奖励全是正的，被采样到的 b、c 概率上升，归一化后**没被采样到的 a 的概率就会下降**，即使 a 并不差，**只是运气不好没被采样到**。这就是问题。
 
-![baseline 公式：权重改为 R(τ^n) − b，b ≈ E[R(τ)]](slides/27_baseline_formula.jpg)
+![baseline 公式：权重改为 R(τ^n) − b，b ≈ E[R(τ)]](slides/27_baseline_formula.webp)
 
 黄色框总结：**“The probability of the actions not sampled will decrease.”**
 
@@ -384,7 +384,7 @@ $$
 
 ## 12. Tip 2：给每个动作合适的 credit
 
-![Tip 2：同一场游戏中的每个 (s, a) 都乘上相同的整场总奖励](slides/28_credit_whole_episode_reward.jpg)
+![Tip 2：同一场游戏中的每个 (s, a) 都乘上相同的整场总奖励](slides/28_credit_whole_episode_reward.webp)
 
 **[34:51]** 第二个技巧 **Assign Suitable Credit**，老师说这个在之前的机器学习课程里没有讲，前面的内容讲过。
 
@@ -403,7 +403,7 @@ $$
 
 **[37:31]** 理想情况下，**采样次数足够多就能解决这个问题**。假设 (s_b, a₂) 被采样了很多次：一场得到 +3，另一场得到 −7。−7 是因为在 (s_b, a₂) 之前，在 s_a 执行了 a₂，得到 **−5**。**这个 −5 不一定是 (s_b, a₂) 的错，因为它发生在更早的时候**；(s_b, a₂) 可能只造成了后面的 **−2**，与前面的 −5 无关。如果采样够多，把所有出现 (s_b, a₂) 的情况加总，可能就不是问题。**但现在采样次数不够多**，所以需要给每个 state-action pair **合理的 credit**，让大家知道它对这些分数的**实际贡献**有多大。
 
-![合适的 credit：动作之后的奖励才算它的贡献，(s_b, a₂) 与 (s_c, a₃) 的权重改为 ×−2](slides/29_credit_reward_after_action.jpg)
+![合适的 credit：动作之后的奖励才算它的贡献，(s_b, a₂) 与 (s_c, a₃) 的权重改为 ×−2](slides/29_credit_reward_after_action.webp)
 
 **[38:57]** 做法：**计算某个 pair 真正的 reward 时，不把整场游戏的 reward 全部加起来，只计算从这个 action 执行以后得到的 reward**。因为**在执行这个动作之前发生的事情，与这个动作无关**，前面的事情已经发生了，之前得到多少 reward **都不能算作这个动作的功劳**；**与这个动作有关的，只有执行它之后发生的所有 reward**，把它们加起来，才比较可能是它真正的贡献。
 
@@ -422,7 +422,7 @@ $$
 
 每场的第一个动作发生在游戏开始，之后的奖励之和就是整场总分，所以权重不变；后面的动作只累计它之后的奖励。
 
-![公式：划掉 R(τ^n)，改为从时间 t 到结束的奖励之和](slides/30_reward_to_go_formula.jpg)
+![公式：划掉 R(τ^n)，改为从时间 t 到结束的奖励之和](slides/30_reward_to_go_formula.webp)
 
 **[40:24]** 写成式子：原来的权重 R(τ^n) 是整场游戏奖励的总和，现在把它**划掉**，改成**从该动作执行的时间 t 开始，一直到游戏结束的所有奖励之和**：
 
@@ -434,7 +434,7 @@ $$
 
 ## 13. 折扣因子与 Advantage Function
 
-![加入折扣因子 γ < 1，越往后的奖励乘上越多的 γ](slides/31_discount_factor.jpg)
+![加入折扣因子 γ < 1，越往后的奖励乘上越多的 γ](slides/31_discount_factor.webp)
 
 **[41:06]** 再进一步：**把比较未来的 reward 做一个 discount（折扣）**。
 
@@ -459,7 +459,7 @@ $$
 
 **[43:38]** 老师说，如果大家能接受这样的做法，**实际实现就是这样实现的**。关于 **b**，它**可以是 state-dependent（依赖于状态）的**；**事实上 b 通常是由一个网络估计出来的**，是网络的输出，比较复杂，之后再讲。
 
-![Advantage Function A^θ(s_t, a_t)，b 可以依赖于状态](slides/32_advantage_function.jpg)
+![Advantage Function A^θ(s_t, a_t)，b 可以依赖于状态](slides/32_advantage_function.webp)
 
 **[43:59]** 把“折扣后的回报减去 b”这一项合起来，统称为 **Advantage Function（优势函数）**，用 **A** 表示，幻灯片框中写 **A^θ(s_t, a_t)**：
 

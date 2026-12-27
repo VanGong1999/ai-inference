@@ -41,11 +41,11 @@
 
 ## 1. 片头与议程边界
 
-![Neural Magic 开场品牌页](slides/01_title_neural_magic.jpg)
+![Neural Magic 开场品牌页](slides/01_title_neural_magic.webp)
 
 片头是 Neural Magic 品牌页（口号 **The Future of AI is Open**）。本场是双周 **vLLM Open Office Hours**：嘉宾专题在前，随后 Michael 快速过完 **v0.5.5 / v0.6.0**，并以预先收集 + 现场举手问题收尾。
 
-![议题范围：会讲与不会讲](slides/02_agenda_scope.jpg)
+![议题范围：会讲与不会讲](slides/02_agenda_scope.webp)
 
 Tyler 用一张「会 / 不会」幻灯片定边界（自称约 **14 页**、每页约一分钟，可随时放慢）：
 
@@ -68,7 +68,7 @@ Tyler 用一张「会 / 不会」幻灯片定边界（自称约 **14 页**、每
 
 ## 2. 为何量化线性层：解码时间拆解
 
-![线性层量化目标与 Llama-3-8B 解码拆解柱状图](slides/03_quantize_linear_layers.jpg)
+![线性层量化目标与 Llama-3-8B 解码拆解柱状图](slides/03_quantize_linear_layers.webp)
 
 ### 目标
 
@@ -111,7 +111,7 @@ Tyler 用一张「会 / 不会」幻灯片定边界（自称约 **14 页**、每
 
 ## 3. vLLM 中的线性层与 GEMM 维度
 
-![Linear Layers in vLLM：GEMM 示意图与 Llama 3.1 8B 尺寸](slides/04_linear_layers_gemm.jpg)
+![Linear Layers in vLLM：GEMM 示意图与 Llama 3.1 8B 尺寸](slides/04_linear_layers_gemm.webp)
 
 ### 术语
 
@@ -149,7 +149,7 @@ Tyler 用一张「会 / 不会」幻灯片定边界（自称约 **14 页**、每
 
 ## 4. 为何要做 W8A8：带宽 vs 算力
 
-![W8A8 动机：H100 峰值表 + GEMM 随 M 扫描曲线](slides/05_why_w8a8_sweep.jpg)
+![W8A8 动机：H100 峰值表 + GEMM 随 M 扫描曲线](slides/05_why_w8a8_sweep.webp)
 
 命名：**W8A8** = 8-bit weights + 8-bit activations（口播 / ASR 常糊成 “WA8A8”）。
 
@@ -186,7 +186,7 @@ Tyler 用一张「会 / 不会」幻灯片定边界（自称约 **14 页**、每
 
 ## 5. Roofline：把同一组数字画成屋顶线
 
-![H100 Roofline：带宽斜坡与 INT8/FP8、FP16/BF16 水平屋顶](slides/06_roofline.jpg)
+![H100 Roofline：带宽斜坡与 INT8/FP8、FP16/BF16 水平屋顶](slides/06_roofline.webp)
 
 ### 三参数模型
 
@@ -223,7 +223,7 @@ Tyler：本页没有；**后面有 `torch.scaled_mm` 对比**。多数 shape 上
 
 ## 6. 实际 serving 里 \(M\) 会取什么值
 
-![Arithmetic Intensity in vLLM：ShareGPT 上每步 token 直方图](slides/07_arithmetic_intensity_m.jpg)
+![Arithmetic Intensity in vLLM：ShareGPT 上每步 token 直方图](slides/07_arithmetic_intensity_m.webp)
 
 问题：理论知道「大 \(M\) 好吃算力」，真实系统 \(M\) 分布如何？
 
@@ -249,7 +249,7 @@ Chunked prefill 与 speculative decoding 被描述为「未来继续把算术强
 
 ## 7. CUTLASS 是什么、为何选它
 
-![What is CUTLASS：模板积木、CuTe、epilogue fusion](slides/08_what_is_cutlass.jpg)
+![What is CUTLASS：模板积木、CuTe、epilogue fusion](slides/08_what_is_cutlass.webp)
 
 屏幕要点：
 
@@ -264,7 +264,7 @@ Chunked prefill 与 speculative decoding 被描述为「未来继续把算术强
 
 ## 8. GEMM 融合机会与 epilogue fusion
 
-![Opportunities for Fusion in GEMM：BLIS 分块图 + epilogue 定义](slides/09_fusion_gemm.jpg)
+![Opportunities for Fusion in GEMM：BLIS 分块图 + epilogue 定义](slides/09_fusion_gemm.webp)
 
 ### Fusion
 
@@ -286,7 +286,7 @@ Chunked prefill 与 speculative decoding 被描述为「未来继续把算术强
 
 ## 9. 对称量化：尺度在 epilogue 里乘
 
-![Epilogue Fusion - Symmetric Quantization：公式与粒度组合](slides/10_epilogue_symmetric.jpg)
+![Epilogue Fusion - Symmetric Quantization：公式与粒度组合](slides/10_epilogue_symmetric.webp)
 
 ### 对称情形（概念）
 
@@ -313,7 +313,7 @@ Y = S_X S_W\,(\hat X\,\hat W)
 
 ## 10. 非对称量化：零点与外积
 
-![Epilogue Fusion - Zero Points：静态 per-tensor 与动态 per-token](slides/11_epilogue_zero_points.jpg)
+![Epilogue Fusion - Zero Points：静态 per-tensor 与动态 per-token](slides/11_epilogue_zero_points.webp)
 
 ### 零点形式（口播）
 
@@ -344,7 +344,7 @@ X = S_X\,(\hat X - z_X \circ J_X)
 
 ## 11. 融合 GEMM 性能：相对 `torch.scaled_mm`
 
-![Fused GEMM Performance：per-tensor vs per-token/channel 扫描](slides/12_fused_gemm_perf.jpg)
+![Fused GEMM Performance：per-tensor vs per-token/channel 扫描](slides/12_fused_gemm_perf.webp)
 
 ### 要展示的重点（口播）
 
@@ -365,7 +365,7 @@ X = S_X\,(\hat X - z_X \circ J_X)
 
 ## 12. 二进制体积：模板爆炸与 4× 节省
 
-![Epilogue Fusion - Saving Binary Size：两招省体积](slides/13_binary_size.jpg)
+![Epilogue Fusion - Saving Binary Size：两招省体积](slides/13_binary_size.webp)
 
 ### 约束
 
@@ -387,7 +387,7 @@ X = S_X\,(\hat X - z_X \circ J_X)
 
 ## 13. 端到端：Llama 3.1 FP8 与路线图
 
-![Llama 3.1 FP8：405B 准备度与 70B TPOT vs QPS](slides/14_llama31_fp8_e2e.jpg)
+![Llama 3.1 FP8：405B 准备度与 70B TPOT vs QPS](slides/14_llama31_fp8_e2e.webp)
 
 ### 为何 405B FP8「碰巧」顺利
 
@@ -402,7 +402,7 @@ X = S_X\,(\hat X - z_X \circ J_X)
 
 **Llama 3.1 70B Time Per Output Token（TTFT < 5s 条件）**，横轴 QPS。口播：低 QPS 时小 \(M\)、带宽绑，**weight-only** 更占优；QPS ↑、算术强度 ↑ 后 **W8A8** 主导。终极方向口播点到 **W4A8**（两者都要）。
 
-![Acknowledgements and Next Steps](slides/15_whats_next_cutlass.jpg)
+![Acknowledgements and Next Steps](slides/15_whats_next_cutlass.webp)
 
 ### What’s next for vLLM + CUTLASS
 
@@ -418,7 +418,7 @@ Lucas Wilkinson、Varun Sundar Rabindranath、Luka Govedic 等对演示与 CUTLA
 
 ## 14. 用 llm-compressor 做出 INT8 / FP8 模型
 
-![llm-compressor：INT8 W8A8 与 FP8 W8A8 示例代码](slides/16_llm_compressor.jpg)
+![llm-compressor：INT8 W8A8 与 FP8 W8A8 示例代码](slides/16_llm_compressor.webp)
 
 Michael 接手：若要自己产带激活量化的 checkpoint，看 **`llm-compressor`**（vLLM 项目下，文档也在 vLLM docs）。
 
@@ -434,7 +434,7 @@ Michael 接手：若要自己产带激活量化的 checkpoint，看 **`llm-compr
 
 ## 15. What’s New：v0.5.5
 
-![What's New in vLLM v0.5.5 四象限](slides/17_whats_new_v055.jpg)
+![What's New in vLLM v0.5.5 四象限](slides/17_whats_new_v055.webp)
 
 Michael 快过（细节 / PR 号 **以屏幕为准**；OCR 有噪声）：
 
@@ -464,7 +464,7 @@ Michael 快过（细节 / PR 号 **以屏幕为准**；OCR 有噪声）：
 
 ## 16. What’s New：v0.6.0
 
-![What's New in vLLM v0.6.0 四象限](slides/18_whats_new_v060.jpg)
+![What's New in vLLM v0.6.0 四象限](slides/18_whats_new_v060.webp)
 
 口播：v0.6.0「昨晚/今早」刚发，是过去约一个月性能攻坚的阶段性收官；博文紧随其后。
 
@@ -497,7 +497,7 @@ Michael 快过（细节 / PR 号 **以屏幕为准**；OCR 有噪声）：
 
 ## 17. 博文深潜：2.7× 吞吐与 5× 延迟
 
-![博文数字：2.7× / 对比柱状图 + API/Engine 进程拆分](slides/19_blog_throughput.jpg)
+![博文数字：2.7× / 对比柱状图 + API/Engine 进程拆分](slides/19_blog_throughput.webp)
 
 ### 头条数字（描述 / 博文 / 口播一致）
 
@@ -522,7 +522,7 @@ Llama 3 8B · 1×H100 profiling（博文）：
 
 ### 三大系统改动
 
-![Multi-step scheduling 与 Asynchronous output processing 示意](slides/20_blog_multistep_async.jpg)
+![Multi-step scheduling 与 Asynchronous output processing 示意](slides/20_blog_multistep_async.webp)
 
 1. **API server 与 inference engine 分进程**（PR **#6883**，Rob Shaw 等）  
    - 用 **ZMQ** 相连；避免 HTTP/JSON/tokenization 与 engine 抢同一进程的 **GIL**  
@@ -539,7 +539,7 @@ Llama 3 8B · 1×H100 profiling（博文）：
 
 ## 18. Q&A 全记录
 
-![预先收集问题列表](slides/21_qa_slide.jpg)
+![预先收集问题列表](slides/21_qa_slide.webp)
 
 下列按会议真实推进整理；ASR 姓名/专名已尽量按语境校正，不确定处标「以屏幕/提问原文为准」。
 
@@ -620,14 +620,14 @@ Michael：llm-compressor 以 PTQ 为主，也有训练感知 / sparse fine-tune 
 
 ## 19. 收尾、社区与招聘
 
-![Get Involved：贡献、反馈、活动与招聘](slides/22_get_involved.jpg)
+![Get Involved：贡献、反馈、活动与招聘](slides/22_get_involved.webp)
 
 - 贡献：找 **good first issue**，或 speculative decoding / `torch.compile` 等专题  
 - 反馈：Office Hours、Discord；点名缺哪块文档更有用  
 - 活动（屏幕）：AI Conference SF（Sept 10–11）、Ray Summit（Sept 30–Oct 2）、NeurIPS Vancouver（Dec 9–15）  
 - Neural Magic 招聘直接做 vLLM 的系统 / HPC 工程师；可邮件联系 Michael  
 
-![Thank You：Michael Goin 与 Tyler Michael Smith](slides/23_thank_you.jpg)
+![Thank You：Michael Goin 与 Tyler Michael Smith](slides/23_thank_you.webp)
 
 幻灯片在聊天中；录制约两天后上线。整场显著超时，主讲致谢听众。
 

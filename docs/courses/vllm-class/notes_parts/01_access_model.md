@@ -38,13 +38,13 @@
 
 ## 开场：这一讲要干什么 `[0:00:00]` – `[0:03:00]`
 
-![标题页：vLLM 模型接入指南](../slides/01_00-00-00.jpg)
+![标题页：vLLM 模型接入指南](../slides/01_00-00-00.webp)
 
 *课堂画面截图，时间戳 `[0:00:00]`。课件封面：**vLLM 模型接入指南**，副标题「从零开始：把你的模型搬上 vLLM 推理引擎」。五个入口标签是 **基础接入**、**张量并行**、**权重加载**、**多模态**、**ASR / 语音**。底部写「循序渐进 · 抓住重点 · 代码示例」，右下角「20 张幻灯片 · 中文版」。讲者是在本地放映软件里共享屏幕，画面上下有黑边，中间是 16:9 课件。*
 
 嘉宾说明：想把模型接到 vLLM，**优先看官方 Developer Guide**，这份 PPT 是文档的中文讲解版，并补上他的工程经验。`[0:01:19]` 他还在浏览器里搜 / 打开了 `docs.vllm.ai` 上的开发者指南。
 
-![浏览器里打开 vLLM developer guide](../slides/01_00-01-15.jpg)
+![浏览器里打开 vLLM developer guide](../slides/01_00-01-15.webp)
 
 *课堂画面截图，时间戳 `[0:01:15]`。标题课件上面叠着浏览器窗口，地址栏搜索 **vllm developer guide**，可见 docs.vllm.ai 相关结果。*
 
@@ -77,7 +77,7 @@
 - 价值：**高吞吐推理**（PagedAttention 提高 KV Cache 利用率，单卡能服务更多请求）、**张量并行**（内置 Row / Column / QKV ParallelLinear，几行替换即可拆到多卡）、**统一接口**（OpenAI 兼容的 `/v1/chat`、`/v1/audio/transcriptions` 等）、**生态完善**（已有 Llama、Qwen、Whisper、LLaVA 等可参考）。
 - 接入意味着：把 HF 的 `modeling_*.py` 改写成 vLLM 风格；把 `nn.Linear` / `nn.Embedding` 换成并行版本；实现 `load_weights`，把 HF checkpoint 装进来；在 **ModelRegistry** 注册（内置或外部插件）；可选再做多模态 / ASR / 滑动窗口 / Mamba。
 
-![接入流程：五步走](../slides/01_00-06-25.jpg)
+![接入流程：五步走](../slides/01_00-06-25.webp)
 
 *课堂课件截图，时间戳 `[0:06:25]`。标题 **接入流程：五步走**（第 4 / 20 页）。五步是：① **引入模型代码**（从 HF 复制 `modeling_*.py`）；② **兼容 vLLM**（改 prefix、改 forward）；③ **张量并行**（替换 Linear / Embedding 层）；④ **权重加载**（实现 `load_weights`）；⑤ **注册模型**（ModelRegistry 或插件）。下方「建议工作流」：先在 `vllm/model_executor/models/` 里找一个最像的模型（如 `llama.py`），`cp` 出一份再改；**先跑通 `load_weights` 和单 GPU forward，再做并行**；用 `tests/models/registry.py` 注册测试用例，**dummy weights 跑通即可合入**。*
 
@@ -116,7 +116,7 @@
 
 ### prefix：每个模块的「身份证」 `[0:12:00]`
 
-![prefix 参数说明页](../slides/01_00-12-15.jpg)
+![prefix 参数说明页](../slides/01_00-12-15.webp)
 
 *课堂课件截图，时间戳 `[0:12:15]`。第 6 / 20 页，标题 **prefix 参数：每个模块的「身份证」**。vLLM 要求所有内部模块在 `__init__` 里接收一个 **prefix** 字符串，通常等于该模块在 `state_dict` 中的全名。两个用途：① **运行时支持**：Attention 算子按全名注册，每个 attention 必须有唯一 prefix，避免冲突；② **量化支持**：运行时根据 prefix 匹配量化配置，决定该层是否走量化路径，从而支持非均匀量化。右侧是调用链示意：最外层 `MyModelForCausalLM(prefix="")` → `MyModel(prefix="model")` → `MyDecoderLayer(prefix="model.layers.0")` → `MyAttention` / `MyMLP`。注意：Attention 算子的 prefix 必须全局唯一；命名常用 `f"{prefix}.layers.{i}"`，与 HF 权重 key 对齐。*
 
@@ -143,7 +143,7 @@ MyModelForCausalLM(prefix="")
 
 ### 重写 forward，加上 embed_input_ids `[0:14:30]`
 
-![forward 与 embed_input_ids](../slides/01_00-15-00.jpg)
+![forward 与 embed_input_ids](../slides/01_00-15-00.webp)
 
 *课堂课件截图，时间戳 `[0:15:00]`。第 8 / 20 页。左侧：添加 **embed_input_ids**，提供统一的文本嵌入入口，多模态组合模型也用同一接口，内部 `return self.embed_tokens(input_ids)`。右侧：重写 **forward**——`input_ids` 与 `positions` 都是**扁平张量**（没有 max-seq 那一维），删除训练相关代码。底部对比表：Hugging Face 输入是 `(batch, seq_len)`，保留 loss / labels，自己实现 SDPA / FlashAttention；**vLLM 输入是 `(total_tokens,)` 扁平，训练逻辑全部移除，Attention 调用 vLLM 的 Attention 算子**。*
 
@@ -209,7 +209,7 @@ TP 要替换哪些层，**开发者文档里全都有**，属于「必须支持�
 
 ## 第 6 章 两种注册方式：内置与插件 `[0:25:26]` – `[0:32:00]`
 
-![注册模型：内置与外部插件](../slides/01_00-26-45.jpg)
+![注册模型：内置与外部插件](../slides/01_00-26-45.webp)
 
 *课堂课件截图，时间戳 `[0:26:45]`。第 12 / 20 页，标题 **注册模型：让 vLLM 找到你的实现**。左侧 **内置（Built-in）**、合入 vLLM 主仓库：Fork 仓库并从源码编译；把模型放进 `vllm/model_executor/models/`；在 `registry.py` 的 `_VLLM_MODELS` 中注册；**保持字典字母序**；在 `supported_models` 文档中加入。右侧 **外部（Out-of-tree）**、通过插件加载：无需修改 vLLM 代码；在插件入口调用 `ModelRegistry.register_model`；若 `import` 会触发 CUDA 初始化，使用**懒加载字符串形式**；适合实验性 / 私有模型；多模态记得实现 **SupportsMultiModal**。*
 
@@ -246,7 +246,7 @@ TP 要替换哪些层，**开发者文档里全都有**，属于「必须支持�
 
 课堂上后半段还结合源码看了 Qwen2-VL 等文件里的 processor（`Qwen2VLProcessingInfo`、`get_hf_processor`、`get_image_processor` 等），以及 `supported_models` 文档。讲者会在 VS Code 里来回跳转，属于「对着代码讲接口」而不是再放一张新 PPT。
 
-![VS Code 中查看 Qwen2-VL 的 processor 实现](../slides/01_00-45-10.jpg)
+![VS Code 中查看 Qwen2-VL 的 processor 实现](../slides/01_00-45-10.webp)
 
 *课堂画面截图，时间戳 `[0:45:10]`。VS Code 打开 `qwen2_vl.py`，可见 `Qwen2VLProcessingInfo`、`get_hf_processor`（构造 tokenizer / image_processor / video_processor / chat_template 等）、`get_image_processor`。右侧是 `supported_models.md` 与终端报错（本机未找到 `go` 等，与讲解主题无关）。这是在演示：多模态接入最终要落到这些处理器接口上。*
 
@@ -303,7 +303,7 @@ TP 要替换哪些层，**开发者文档里全都有**，属于「必须支持�
 
 尾声是常规的告别：「下个礼拜再见」，大约 `[1:12:15]`–`[1:12:23]` 结束。查找维护者、Omni 现状等更细的问答，转写里有一段口误和杂音较多，**个别具体人名、渠道名称未能从语音中可靠还原**，请以直播回放和官方社区入口为准。
 
-![收尾时桌面上的文档搜索](../slides/01_01-08-00.jpg)
+![收尾时桌面上的文档搜索](../slides/01_01-08-00.webp)
 
 *课堂画面截图，时间戳 `[1:08:00]`。讲者桌面上的浏览器再次搜索 **vllm developer guide**、vllm-project 文档与相关页面。结合收尾：接入工作最终仍要回到官方开发者指南和主仓示例代码。*
 

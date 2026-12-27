@@ -25,7 +25,7 @@
 
 ## 1. 开场与本讲在课程中的位置
 
-![课程大纲，红框标出本讲主题 Q-Learning for Continuous Actions](slides/01_00m12s.png)
+![课程大纲，红框标出本讲主题 Q-Learning for Continuous Actions](slides/01_00m12s.webp)
 
 开场画面就是 **Outline**，三项依次是：
 
@@ -79,7 +79,7 @@
 
 所以很多时候，**action 不是一个离散的东西，而是一个 vector（向量）**。这个向量的**每一个 dimension 都有一个对应的 value，而且都是 real number（实数）**，因此是连续的。
 
-![Continuous Actions：动作是连续向量，关键一步是解 arg max](slides/02_03m22s.png)
+![Continuous Actions：动作是连续向量，关键一步是解 arg max](slides/02_03m22s.webp)
 
 这一页标题是 **Continuous Actions**，屏幕上写出：
 
@@ -99,7 +99,7 @@
 
 ## 4. Solution 1：采样一批动作，挑 Q 最大的
 
-![Solution 1：采样 N 个动作，看哪个得到最大的 Q value](slides/03_04m12s.png)
+![Solution 1：采样 N 个动作，看哪个得到最大的 Q value](slides/03_04m12s.webp)
 
 屏幕在 Solution 1 下逐步写出两行：
 
@@ -119,7 +119,7 @@
 
 ## 5. Solution 2：把动作当参数，用梯度上升
 
-![Solution 2：用 gradient ascent 解这个优化问题](slides/04_05m42s.png)
+![Solution 2：用 gradient ascent 解这个优化问题](slides/04_05m42s.webp)
 
 屏幕在 Solution 2 下写出：
 
@@ -147,7 +147,7 @@
 - **特别 design 一个 network 的架构，特别 design 你的 Q-function，使得解那个 arg max 的 problem 变得非常容易。**
 - 也就是说，这里的 Q-function **不是一个 general 的 Q-function**，而是**特别设计它的样子**，让“找哪一个 \(a\) 能让 Q 最大”这件事变得非常容易。
 
-![Solution 3：网络由状态输出 μ(s)、Σ(s)、V(s)，再与动作合成 Q](slides/05_06m42s.png)
+![Solution 3：网络由状态输出 μ(s)、Σ(s)、V(s)，再与动作合成 Q](slides/05_06m42s.webp)
 
 这一页的标题仍是 **Continuous Actions**，小节是：
 
@@ -177,13 +177,13 @@ Q(s,a)=-(a-\mu(s))^{T}\Sigma(s)(a-\mu(s))+V(s)
 - **到目前为止，这个网络只吃 \(s\)，还没有把 \(a\) 吃进来。** \(a\) 是在网络吐出 \(\mu\)、\(\Sigma\) 和 \(V\) 之后才引入的，**用 \(a\) 和这 3 个东西互相作用**，才算出最终的 Q value。
 - 实际运作顺序：**先 input \(s\)，得到 \(\mu\)、\(\Sigma\)、\(V\)；然后再 input \(a\)**，按底部公式计算。
 
-![写出 Q(s,a) 的二次型公式](slides/06_07m22s.png)
+![写出 Q(s,a) 的二次型公式](slides/06_07m22s.webp)
 
 这一帧公式已经完整出现，讲者开始解释 \(a\) 怎样和三个输出相互作用。
 
 ### 6.1 公式里每一项的形状
 
-![用色块标出动作向量、转置后的行向量和矩阵](slides/07_07m52s.png)
+![用色块标出动作向量、转置后的行向量和矩阵](slides/07_07m52s.webp)
 
 动画用色块标出各项的形状：
 
@@ -215,7 +215,7 @@ Q(s,a)=-(a-\mu(s))^{T}\Sigma(s)(a-\mu(s))+V(s)
 
 ### 6.2 为什么最优动作就是 \(\mu(s)\)
 
-![结论：μ(s) 就是使 Q(s,a) 最大的动作](slides/08_08m52s.png)
+![结论：μ(s) 就是使 Q(s,a) 最大的动作](slides/08_08m52s.webp)
 
 这一帧补全了：
 
@@ -274,11 +274,11 @@ Q(s,a)=-(a-\mu(s))^{T}\Sigma(s)(a-\mu(s))+V(s)
 - 作者：**Shixiang Gu, Ethan Holly, Timothy Lillicrap, Sergey Levine**
 - 链接一直显示在画面下方：**https://www.youtube.com/watch?v=ZhsEKTo7V04**
 
-![演示片标题 Deep Reinforcement Learning for Robotic Manipulation](slides/09_12m07s.png)
+![演示片标题 Deep Reinforcement Learning for Robotic Manipulation](slides/09_12m07s.webp)
 
 ### 8.1 任务：用一个或两个机器人学习开门
 
-![用一个或两个 robot workers 训练开门策略](slides/10_12m10s.png)
+![用一个或两个 robot workers 训练开门策略](slides/10_12m10s.webp)
 
 画面文字：
 
@@ -288,7 +288,7 @@ Q(s,a)=-(a-\mu(s))^{T}\Sigma(s)(a-\mu(s))+V(s)
 
 ### 8.2 学习曲线：两个 worker 学得更快
 
-![test reward 随训练小时数变化，蓝线为 1 worker，绿线为 2 workers](slides/11_12m17s.png)
+![test reward 随训练小时数变化，蓝线为 1 worker，绿线为 2 workers](slides/11_12m17s.webp)
 
 坐标轴上印出的刻度：
 
@@ -320,11 +320,11 @@ Q(s,a)=-(a-\mu(s))^{T}\Sigma(s)(a-\mu(s))+V(s)
 
 ### 8.3 单个 worker 训练 4 小时
 
-![红圈标在 1 worker 曲线约 4.0 小时处](slides/12_12m21s.png)
+![红圈标在 1 worker 曲线约 4.0 小时处](slides/12_12m21s.webp)
 
 红色圆圈和向上的箭头标在**蓝色 1 worker 曲线、约 4.0 hours** 的位置，该处 test reward **大约 0.1，略高于 0.1 刻度线**。接着播放这个策略的实际表现。
 
-![Single Worker - 4 hours，播放速度 1.5x](slides/13_12m28s.png)
+![Single Worker - 4 hours，播放速度 1.5x](slides/13_12m28s.webp)
 
 画面标注：
 
@@ -333,7 +333,7 @@ Q(s,a)=-(a-\mu(s))^{T}\Sigma(s)(a-\mu(s))+V(s)
 
 机械臂伸向门，抓住并转动门上的机构，把门打开。讲者前面说这是在学习开门。
 
-![单个 worker 仍然不够鲁棒，成功率低于 20%](slides/14_12m36s.png)
+![单个 worker 仍然不够鲁棒，成功率低于 20%](slides/14_12m36s.webp)
 
 随后出现黑底字幕：
 
@@ -343,27 +343,27 @@ Q(s,a)=-(a-\mu(s))^{T}\Sigma(s)(a-\mu(s))+V(s)
 
 ### 8.4 两个 worker 训练 2.5 小时
 
-![Two Workers - 2.5 hours - Ep1，1.5x](slides/15_12m46s.png)
+![Two Workers - 2.5 hours - Ep1，1.5x](slides/15_12m46s.webp)
 
 标注：**Two Workers - 2.5 hours - Ep1　1.5x**。前景机械臂在开门，门后还能看到另一台机械臂。
 
-![Two Workers - 2.5 hours - Ep2，1.5x](slides/16_12m56s.png)
+![Two Workers - 2.5 hours - Ep2，1.5x](slides/16_12m56s.webp)
 
 标注：**Two Workers - 2.5 hours - Ep2　1.5x**。这是两个 worker、训练 2.5 小时后的第二次演示。
 
 ### 8.5 单个 worker 训练 2.5 小时作为对照
 
-![红圈标在 1 worker 曲线的 2.5 小时处](slides/17_13m00s.png)
+![红圈标在 1 worker 曲线的 2.5 小时处](slides/17_13m00s.webp)
 
 红色圆圈标在**蓝色 1 worker 曲线、2.5 hours** 处。该处略低于 **0.0** 刻度线，test reward **大约 −0.02**。
 
-![Single Worker - 2.5 hours，1.5x](slides/18_13m10s.png)
+![Single Worker - 2.5 hours，1.5x](slides/18_13m10s.webp)
 
 标注：**Single Worker - 2.5 hours　1.5x**。这一段用来对照：同样训练 2.5 小时，单个 worker 的表现还停留在较低的 test reward。
 
 ### 8.6 加入噪声后的训练阶段
 
-![接下来看加入噪声后的训练阶段](slides/19_13m24s.png)
+![接下来看加入噪声后的训练阶段](slides/19_13m24s.webp)
 
 黑底字幕：
 
@@ -371,37 +371,37 @@ Q(s,a)=-(a-\mu(s))^{T}\Sigma(s)(a-\mu(s))+V(s)
 
 接下来看**加入噪声（added noise）之后，训练的各个阶段**。
 
-![曲线早期，约 0.5 小时处的红圈](slides/20_13m28s.png)
+![曲线早期，约 0.5 小时处的红圈](slides/20_13m28s.webp)
 
 红色箭头指向曲线左侧的红圈，位置在 **0.5 hours** 附近、两条曲线刚分开之后。红圈落在略低于 **0.0** 的位置，test reward **大约 −0.06**。这对应训练很早的阶段。
 
-![Training - 30 minutes，1.5x](slides/21_13m32s.png)
+![Training - 30 minutes，1.5x](slides/21_13m32s.webp)
 
 标注：**Training - 30 minutes**，左侧速度 **1.5x**。机械臂在门前摸索，动作还不成形。
 
-![Training - 1 hour，1.5x](slides/22_13m48s.png)
+![Training - 1 hour，1.5x](slides/22_13m48s.webp)
 
 标注：**Training - 1 hour**，左侧速度 **1.5x**。机械臂的末端靠近门把手一带，仍在尝试。
 
-![红圈标在 2 workers 曲线约 2.5 小时处](slides/23_13m54s.png)
+![红圈标在 2 workers 曲线约 2.5 小时处](slides/23_13m54s.webp)
 
 红色圆圈和向上箭头标在**绿色 2 workers 曲线、约 2.5 hours** 的位置，test reward **大约 0.29，略低于 0.3 刻度线**。
 
-![Training - 2.5 hours，1.5x](slides/24_13m58s.png)
+![Training - 2.5 hours，1.5x](slides/24_13m58s.webp)
 
 标注：**Training - 2.5 hours**，左侧速度 **1.5x**。对应上面绿线在 2.5 小时附近的阶段，机械臂已经能把手伸到门上操作。
 
 ### 8.7 扰动测试与多台机械臂
 
-![Disturbance - Held Door，1x](slides/25_14m08s.png)
+![Disturbance - Held Door，1x](slides/25_14m08s.webp)
 
 标注：**Disturbance - Held Door**，左侧速度 **1x**。测试扰动：门被按住（held door）时，机械臂仍尝试开门。
 
-![Disturbance - Pushed Arm，1x](slides/26_14m18s.png)
+![Disturbance - Pushed Arm，1x](slides/26_14m18s.webp)
 
 标注：**Disturbance - Pushed Arm**，左侧速度 **1x**。测试扰动：机械臂被推动（pushed arm）时的表现。这一段讲者有口头评论，大意是在看外界干扰策略，但这段没有字幕，具体措辞无法可靠还原；画面标注本身是清楚的。
 
-![一排机械臂，Reaching Up，3x](slides/27_14m24s.png)
+![一排机械臂，Reaching Up，3x](slides/27_14m24s.webp)
 
 标注：**Reaching Up**，左侧速度 **3x**。画面是**一排机械臂**同时做向上够取的动作。讲者说：看起来蛮强的，有一大堆机器手臂；**所以看起来用这招还是可以用**。
 
@@ -411,7 +411,7 @@ Q(s,a)=-(a-\mu(s))^{T}\Sigma(s)(a-\mu(s))+V(s)
 
 ## 9. Solution 4：不用 Q-learning，走向 Actor-Critic
 
-![Solution 4：Don't use Q-learning](slides/28_14m32s.png)
+![Solution 4：Don't use Q-learning](slides/28_14m32s.webp)
 
 屏幕：
 
@@ -422,15 +422,15 @@ Q(s,a)=-(a-\mu(s))^{T}\Sigma(s)(a-\mu(s))+V(s)
 - **第四招就是不要用 Q-learning。**
 - **用 Q-learning 处理 continuous 的 action 还是比较麻烦。**
 
-![先出现 Policy-based](slides/29_14m44s.png)
+![先出现 Policy-based](slides/29_14m44s.webp)
 
 动画先画出左边的圆，里面写 **Policy-based**。
 
-![Policy-based 与 Value-based 两个圆相交](slides/30_14m48s.png)
+![Policy-based 与 Value-based 两个圆相交](slides/30_14m48s.webp)
 
 随后画出右边的圆 **Value-based**，两个圆相交。
 
-![交集是 Actor + Critic，下一讲讲解](slides/31_14m53s.png)
+![交集是 Actor + Critic，下一讲讲解](slides/31_14m53s.webp)
 
 最后补上三个箭头和文字：
 

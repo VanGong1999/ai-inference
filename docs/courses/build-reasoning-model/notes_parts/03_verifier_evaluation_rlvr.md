@@ -67,7 +67,7 @@
 `[0:00:00]` 上一集已经：配好计算环境、加载 **Qwen3** 预训练权重、写出基本文本生成函数。这些都不会浪费——本集评估会 **原样复用** 那个常规 LLM 和那些生成函数。`[0:00:22]`–`[0:00:41]`
 
 
-![课程地图：本集进入第 2 部分 Evaluation；第 1 部分的加载权重和文本生成已打勾](../slides/03-00-00-00.jpg)
+![课程地图：本集进入第 2 部分 Evaluation；第 1 部分的加载权重和文本生成已打勾](../slides/03-00-00-00.webp)
 
 *`[0:00:00]` 开场课件（文件名 `03_eval.key`）。四段主线：① Conventional LLM（Loading pre-trained weights、Text generation，已打勾）→ ② Evaluation（Benchmark-based / Judgment-based）→ ③ Inference techniques（Advanced text generation and voting、Self-refinement）→ ④ Training techniques（Reinforcement learning、Distillation）。右下角是书封 *Build a Reasoning Model*。*
 
@@ -88,7 +88,7 @@
 加起来大约是 **四大类**。它们各有长短，实践中往往要一起看，没有哪一种永远最好。`[0:01:37]`–`[0:02:18]`
 
 
-![带标注的课程地图：本集（第 3 章）聚焦 benchmark-based 里的 Verifiers](../slides/03-00-01-28.jpg)
+![带标注的课程地图：本集（第 3 章）聚焦 benchmark-based 里的 Verifiers](../slides/03-00-01-28.webp)
 
 *`[0:01:28]` 同一张地图加上标注。Stage 1: LLM Basics（Chapter 2）；Stage 2: Measuring Performance（Chapter 3），本集焦点；Stage 3: Reasoning without Training（Chapters 4 and 5）；Stage 4: Reasoning with Training（Chapters 6 to 8）。Benchmark-based 再分成 Multiple choice 和标了星的 **Verifiers**；Judgment-based 再分成 Leaderboards 和 LLM judges。图注原文：Specifically, this chapter covers a benchmark-based evaluation method: “verifiers”。*
 
@@ -116,7 +116,7 @@ Verifier 的缺点也很清楚：**不是所有题都能这样验证**。有些�
 若把四种都讲完，会变成另一本书。Verifier 这一种技术本身就已经很长（他估计大约 **40 页**）。若想看更完整的利弊和简单代码，他写了一章较长但仍相对集中的附录：**Appendix F, Common Approaches to Model Evaluation**（大约 30–40 页）。他在 Manning **livebook** 里点开附录 F 给观众看：里面有讨论，也有简单代码示例，属于书的正文之外的 **bonus**。`[0:05:54]`–`[0:07:11]`
 
 
-![Manning livebook 打开 Appendix F：Common approaches to model evaluation，左侧能看到全书目录](../slides/03-00-07-00.jpg)
+![Manning livebook 打开 Appendix F：Common approaches to model evaluation，左侧能看到全书目录](../slides/03-00-07-00.webp)
 
 *`[0:07:00]` 他在 livebook 里打开附录 F。页面上可见一节 **F.5.2 Evaluating responses with a grading rubric**，以及用本地 Ollama（例子里是 `gpt-oss:20b`）调用 `query_model` 问 “What is 1+2” 得到 3 的示例代码。左侧目录是现场屏幕上出现的全书结构（1–8 章及附录 A–F 的条目），笔记不从目录里补未在视频中讲解的章节内容。*
 
@@ -128,7 +128,7 @@ Verifier 的缺点也很清楚：**不是所有题都能这样验证**。有些�
 回到「评估推理模型 / 第 3 章」。选 verifier，首先是因为它更 **客观**：每道题有硬的标准答案。其次，后面做强化学习时会 **直接复用** 同一套东西。推理模型常用的那套循环叫 **RLVR：Reinforcement Learning with Verifiable Rewards（带可验证奖励的强化学习）**。`[0:07:11]`–`[0:07:47]`
 
 
-![livebook 第 3 章开头：Evaluating reasoning models（页面标注 published june 2026）](../slides/03-00-07-18.jpg)
+![livebook 第 3 章开头：Evaluating reasoning models（页面标注 published june 2026）](../slides/03-00-07-18.webp)
 
 *`[0:07:18]` 第 3 章 livebook 开头。屏幕上的章节要点包括：从 LLM 回复里可靠地抽出最终答案；用符号数学求解器把模型输出和参考答案比较；跑完整评估流水线（加载预训练模型、生成、对数据集打分）。文中还写到：verifier 不仅能评估数学任务，也引入了第 6 章强化学习会用到的 **verifiable rewards** 原则。具体措辞以屏幕为准。*
 
@@ -142,7 +142,7 @@ Verifier 的缺点也很清楚：**不是所有题都能这样验证**。有些�
 
 奖励怎么算，是关键。推理场景里常用 **数学、代码，或两者都用** 来得到可验证奖励。以数学为例：模型做一道题；用计算器、**Wolfram Alpha**、**SymPy** 等工具算出正确答案，和模型最终答案比较。循环图的标题是 **Main RL loop in reasoning RL (RLVR)**：
 
-![RLVR 主循环：Prompt → Policy output → Reward（在这里用 verifier）→ Update → Better policy](../slides/03-00-08-28.jpg)
+![RLVR 主循环：Prompt → Policy output → Reward（在这里用 verifier）→ Update → Better policy](../slides/03-00-08-28.webp)
 
 *`[0:08:28]` 五个框：① Prompt → ② Policy output → ③ Reward（绿色，标注 Use verifier here）→ ④ Update → ⑤ Better policy，再回到 Prompt。Reward 旁边是一个计算器。口播说 “five times three plus four”；屏幕上计算器显示的是 **5×(3+4)=35**。**以屏幕为准**：这是带括号的 5×(3+4)，结果 35，不是 5×3+4。对得上就给奖励 **1**，否则 **0**。*
 
@@ -183,7 +183,7 @@ Verifier 的缺点也很清楚：**不是所有题都能这样验证**。有些�
 流程很简单：LLM 拿到一道 **数学题**，输出一段 **解释 + 最终答案**。此时他们还没有自己的推理模型，但基座模型看起来已经会写步骤了。他提前说明原因：若倒回几年，用很基础的模型做数学题，它可能 **只输出最终答案**；即便今天，没经过微调的现代预训练模型有时仍会这样。但预训练语料越来越大，人们现在预训练 LLM 时，数据里已经有很多 **推理轨迹（reasoning traces）和解释**。所以即便还没有专门微调，**基座 / 纯预训练模型有时已经会写出相当好、相当完整的解释和最终答案**——只是 **不可靠**，不是每次都这样，正确率也还比不上后面要训练的推理模型。这也正是要先做 verifier 的原因：要量化基座在这些数学题上的准确率，以便日后和自己训练的推理模型比较。`[0:14:11]`–`[0:15:45]`
 
 
-![总览图：数据集里的问答对进入 LLM，抽出最终答案再和参考答案核对](../slides/03-00-14-05.jpg)
+![总览图：数据集里的问答对进入 LLM，抽出最终答案再和参考答案核对](../slides/03-00-14-05.webp)
 
 *`[0:14:05]` 书中总览图。左边是来自基准数据集的 Question-answer pair：题目是 “If a + b = 3 and ab = …, what is the value of a² + b²？”——图上写的分数看起来像 11/9，但后面笔记本里实际使用的 prompt 是 **ab = 13/6**（按恒等式 (a+b)² − 2ab 才能得到参考答案 14/3）。**题目里的具体分数以笔记本屏幕为准**；图上若是 11/9，和 14/3 对不上，可能是排版问题。右边 Output 里模型写了恒等式 a² + b² = (a+b)² − 2ab，Final Answer 装在盒子里是 14/3。下方把抽出的 14/3 和数据集提供的 Reference answer 14/3 做 Verify。*
 
@@ -198,7 +198,7 @@ Verifier 的缺点也很清楚：**不是所有题都能这样验证**。有些�
 
 抽出和验证会拆成 **八步**（图 3.3）。1、2 步上一集已经做完，本集主要是加载已有代码：
 
-![图 3.3：搭建并应用数学 verifier 的八步流程](../slides/03-00-17-35.jpg)
+![图 3.3：搭建并应用数学 verifier 的八步流程](../slides/03-00-17-35.webp)
 
 *`[0:17:35]` Figure 3.3。左边八步是：① Load pretrained LLM；② Ask LLM to generate answer；③ Extract final answer box；④ Normalize extracted answer；⑤ Verify equivalence；⑥ Grade answers；⑦ Load MATH-500 dataset；⑧ Evaluate the model。右边示例：模型输出经规范化后变成 (14)/(3)，和 Ground truth 14/3 比较，Are equal? True。图注写明：对更大的 MATH-500，会把第 2–6 步应用到多道题上，以评估整体表现。屏幕底部的英文说明以画面为准。*
 
@@ -224,7 +224,7 @@ MATH-500 是流行基准之一，他认为是高中数学，既不是送分，�
 
 屏幕上的函数名就是 **`load_model_and_tokenizer(which_model, device, use_compile, local_dir="qwen3")`**。
 
-![`load_model_and_tokenizer`：base 与 reasoning 两路下载不同的分词器和 `.pth` 权重](../slides/03-00-20-18.jpg)
+![`load_model_and_tokenizer`：base 与 reasoning 两路下载不同的分词器和 `.pth` 权重](../slides/03-00-20-18.webp)
 
 *`[0:20:18]` 基座分支：`download_qwen3_small(kind="base", ...)`，分词器是 `tokenizer-base.json`，权重是 `qwen3-0.6B-base.pth`，用 `Qwen3Tokenizer` 加载。推理分支：`kind="reasoning"`，文件是 `tokenizer-reasoning.json` 和 `qwen3-0.6B-reasoning.pth`，创建分词器时带上 **`apply_chat_template=True`**（后面还会打开 thinking；完整参数以屏幕滚动后的代码为准）。默认 `local_dir="qwen3"`。*
 
@@ -289,7 +289,7 @@ If $a+b=3$ and $ab=\tfrac{13}{6}$, what is the value of $a^2+b^2$?
 - **concat（concatenation）**：把 token **拼接、收集起来**，除了打印之外还 **作为返回值**。
 
 
-![第 3.3 节：包装函数 `generate_text_stream_concat`，内部调用带 KV cache 的 `generate_text_basic_stream_cache`](../slides/03-00-29-45.jpg)
+![第 3.3 节：包装函数 `generate_text_stream_concat`，内部调用带 KV cache 的 `generate_text_basic_stream_cache`](../slides/03-00-29-45.webp)
 
 *`[0:29:45]` 上一格还用 `display(Math(r"\dfrac{14}{3}"))` 把分数渲染成好看的 14/3。函数签名为 `generate_text_stream_concat(model, tokenizer, prompt, device, max_new_tokens, verbose=False)`：先 `tokenizer.encode(prompt)`，变成 `torch.tensor`，`.unsqueeze(0)` 补上 batch 维，再在 `for token in generate_text_basic_stream_cache(...)` 里收集 `generated_ids`。`verbose` 默认 False。上方那一格的生成代码同样使用 `generate_text_basic_stream_cache`，`max_new_tokens=2048`，并打印解码后的 token。*
 
@@ -311,7 +311,7 @@ If $a+b=3$ and $ab=\tfrac{13}{6}$, what is the value of $a^2+b^2$?
 为了好讲，他不用刚才那段很长的真实输出，而改用一段 **缩短、中间用省略号代替** 的示例答案，目标是抽出其中那一部分。写出真正稳健的抽取花了他不少时间。函数是 **`get_last_boxed`**：如果答案里有 **多个** 盒子（例如中间步骤也装箱），就取 **最后一个**。实现上会用例如 **`rfind`** 找到 boxed 段的字符位置；Python 里每个字符都有一个位置。找不到就返回 **-1**，函数则返回 **None**。还要处理 **嵌套花括号**（盒子里还有一层 `{}`），解析工作量不小。他不想在视频里把这段讲得很细（「超级无聊」），但按他的实验，这版已经比较稳健。跑一下，抽出的是分数 **14/3（14 over three）**。`[0:35:10]`–`[0:37:29]`
 
 
-![第 3.4 节：`get_last_boxed` 用 `rfind(r"\boxed")` 定位最后一个盒子](../slides/03-00-35-45.jpg)
+![第 3.4 节：`get_last_boxed` 用 `rfind(r"\boxed")` 定位最后一个盒子](../slides/03-00-35-45.webp)
 
 *`[0:35:45]` 示例 `model_answer` 是一段 raw 字符串，结尾是 `\boxed{\dfrac{14}{3}}`。函数先 `text.rfind(r"\boxed")`；若结果为 -1 则返回 `None`；否则从 `\boxed` 之后开始，先跳过空白，再解析后面的花括号内容（完整实现在滚动区域里，口播强调还要处理嵌套 `{}`）。*
 
@@ -374,7 +374,7 @@ If $a+b=3$ and $ab=\tfrac{13}{6}$, what is the value of $a^2+b^2$?
 把前面几步串起来：抽盒子 → 规范化（去掉 `dfrac` 一类格式字符）→ 送进 SymPy parser。演示中，结果变成 **14/3**。规范化后的字符串表示，和 SymPy 内部的符号形式不是一回事：看起来只是打印出来，底层其实做了真正的解析——有点像你在纸上写下一个数，对计算机来说那只是像素或文本，还要再送进计算器里解析一遍。`[0:50:34]`–`[0:52:24]`
 
 
-![把 `extract_final_candidate` → `normalize_text` → `sympy_parser` 串起来，得到 14/3](../slides/03-00-52-25.jpg)
+![把 `extract_final_candidate` → `normalize_text` → `sympy_parser` 串起来，得到 14/3](../slides/03-00-52-25.webp)
 
 *`[0:52:25]` 屏幕上能看到 parser 的部分实现注释：允许省略乘号（例如 `2x` → `2*x`，`spp.implicit_multiplication_application`）；解析时 `evaluate=True`，让简单常量先算掉（例如 `2+3` → `5`）。若出现 `SympifyError`、`SyntaxError`、`TypeError`、`AttributeError`、`IndexError`、`TokenError`、`ValueError`、`PolynomialError`，就 `return None`，避免整个进程崩溃。调用是 `sympy_parser(normalize_text(extract_final_candidate(model_answer)))`，输出 `14/3`。*
 
@@ -416,7 +416,7 @@ If $a+b=3$ and $ab=\tfrac{13}{6}$, what is the value of $a^2+b^2$?
 
 正式评估用 **MATH-500**。屏幕上的说明是：这是推理模型里广泛使用的基准，是从 **原始 MATH 数据集** 里挑选出的 500 道题的精选集合，链接为 `https://huggingface.co/datasets/HuggingFaceH4/MATH-500`。口播说它「从另一个数据集里抽取、再过滤」，并说完整集合大约有 **80 万** 道——**「80 万」以口播为准，屏幕上没有这个数字，很可能是口误**；屏幕只写了 sampled from the original MATH dataset。500 道相对有挑战，他觉得是 **高中数学**，既不是送分也不是极端竞赛。`[1:03:18]`–`[1:04:03]`
 
-![加载 MATH-500：前 6 步已完成，接下来是第 7 步加载数据、第 8 步评估模型](../slides/03-01-03-18.jpg)
+![加载 MATH-500：前 6 步已完成，接下来是第 7 步加载数据、第 8 步评估模型](../slides/03-01-03-18.webp)
 
 *`[1:03:18]` 左列 ①–⑥ 已打勾，⑦ 是 Load MATH-500 dataset，⑧ 是 Evaluate the model。右边示意多道题的 JSON 片段（index、problem 等，题面做了缩写）。图注 Figure 3.9：前面各节完成了第 2–6 步，剩下两步是加载完整数据集并在全部题目上重复同一流程。*
 
@@ -453,7 +453,7 @@ Question:
 Answer:
 ```
 
-![第 3.9 节：`render_prompt` 把「有帮助的数学助手 + boxed 最终结果」和题目拼在一起](../slides/03-01-09-52.jpg)
+![第 3.9 节：`render_prompt` 把「有帮助的数学助手 + boxed 最终结果」和题目拼在一起](../slides/03-01-09-52.webp)
 
 *`[1:09:52]` 上一格 pprint 出来的数据字段可见 `'subject': 'Precalculus'`、`'unique_id': 'test/precalculus/807.json'`。`render_prompt` 用普通字符串拼模板，`\boxed{ANSWER}` 在源码里写成 `"\\boxed{ANSWER}\n\n"`，再把题目填进 `Question:` 和 `Answer:` 之间。*
 
@@ -480,7 +480,7 @@ Answer:
 现场跑在 **MPS** 上：模型给出 **1/3**，标准答案是 **2/3**，这道题判错。可以把这套流程放大。`[1:15:09]`–`[1:15:40]`
 
 
-![迷你评估演示 `mini_eval_demo`：MPS 上预测 1/3，标准答案 2/3，Correct: False](../slides/03-01-15-20.jpg)
+![迷你评估演示 `mini_eval_demo`：MPS 上预测 1/3，标准答案 2/3，Correct: False](../slides/03-01-15-20.webp)
 
 *`[1:15:20]` 代码里 `max_new_tokens=64`；`pred_answer = extract_final_candidate(gen_text)`（注释写 Extract and normalize answer）；`is_correct = grade_answer(pred_answer, ex["answer"])`。打印 Device / Prediction / Ground truth / Correct。输出：Device: mps，Prediction: 1/3，Ground truth: 2/3，Correct: False。*
 
@@ -502,7 +502,7 @@ Answer:
 
 评估函数在屏幕上叫 **`evaluate_math500_stream`**。现场调用是：`math_data=math_data[:10]`，`max_new_tokens=2048`，`verbose=False`。
 
-![现场 10 题评估：基座模型，MPS，准确率 20.0%（2/10），耗时 0.3 分钟，日志写入 `math500-mps.jsonl`](../slides/03-01-20-00.jpg)
+![现场 10 题评估：基座模型，MPS，准确率 20.0%（2/10），耗时 0.3 分钟，日志写入 `math500-mps.jsonl`](../slides/03-01-20-00.webp)
 
 *`[1:20:00]` 打印结果：Model: base，Device: mps，MATH-500: 10/10，Accuracy: 20.0% (2/10)，Total time: 0.3 min，Logs written to: **math500-mps.jsonl**（是 JSONL，不是普通 JSON）。函数末尾用 `seconds_elapsed/60` 打印分钟数，并返回 `num_correct, num_examples, acc`。*
 
@@ -511,7 +511,7 @@ Answer:
 
 完整对照表就在笔记本里，必须 **以屏幕为准**（这些数字是在 **PyTorch 2.8** 下测的，换版本可能不同）：
 
-![10 题与全量 500 题的准确率和耗时对照表（CPU / MPS / CUDA / XPU）](../slides/03-01-24-10.jpg)
+![10 题与全量 500 题的准确率和耗时对照表（CPU / MPS / CUDA / XPU）](../slides/03-01-24-10.webp)
 
 *`[1:24:10]` 表分成两块。上面是 MATH-500 size = 10，下面是 500。左侧文件树可见 `ch03_main.ipynb`、`math500-mps.jsonl`、`math500_test.json` 等。同一张表稍早出现在 `[1:20:48]`（`03-01-20-48.jpg`），内容相同。*
 

@@ -34,7 +34,7 @@
 
 ## 1. 开场：本讲讲什么，依据哪篇论文
 
-![课程标题页 Diffusion Model，标注 DDPM 论文](slides/slide_01.jpg)
+![课程标题页 Diffusion Model，标注 DDPM 论文](slides/slide_01.webp)
 
 老师开场说明：这堂课**简略介绍 Diffusion Model 的基本概念**。
 
@@ -47,7 +47,7 @@
 
 ## 2. Diffusion Model 是如何运作的：从一张纯噪声图开始
 
-![Diffusion Model 是如何运作的：先采样一张全是噪声的图片](slides/slide_02.jpg)
+![Diffusion Model 是如何运作的：先采样一张全是噪声的图片](slides/slide_02.webp)
 
 老师接着问：**Diffusion Model 是怎么运作的？** 他从“它怎么生成一张图片”讲起。
 
@@ -64,7 +64,7 @@
 
 ## 3. 逐步去噪与步骤编号：Reverse Process
 
-![第一步去噪：纯噪声经过 Denoise 后出现猫的轮廓](slides/slide_03.jpg)
+![第一步去噪：纯噪声经过 Denoise 后出现猫的轮廓](slides/slide_03.webp)
 
 接下来引入一个 **Denoise 的 Module（去噪模组）**，也叫 **Denoise 的 Network**。老师说稍后会讲这个 Network 内部长什么样。
 
@@ -73,7 +73,7 @@
 - **再做一次 Denoise，猫的形状就逐渐出来。**
 - **Denoise 做得越多，期待最终看到一张清晰的图片。**
 
-![完整的 Reverse Process：Step 1000、Step 999 …… Step 2、Step 1](slides/slide_04.jpg)
+![完整的 Reverse Process：Step 1000、Step 999 …… Step 2、Step 1](slides/slide_04.webp)
 
 **Denoise 的次数是事先定好的。** 通常会给每一个去噪步骤一个编号：
 
@@ -88,7 +88,7 @@
 
 ## 4. 米开朗基罗的比喻：雕像本来就在大理石里
 
-![米开朗基罗名言与 Midjourney 生成的雕塑半成品](slides/slide_05.jpg)
+![米开朗基罗名言与 Midjourney 生成的雕塑半成品](slides/slide_05.webp)
 
 老师用一个概念上的比喻来说明 Reverse Process。幻灯片引用米开朗基罗的话：
 
@@ -113,7 +113,7 @@
 
 ## 5. 同一个 Denoise 模型反复使用，并额外输入步骤编号
 
-![同一个 Denoise 模型在 Step 1000 和 Step 1 分别额外输入 1000 和 1](slides/slide_06.jpg)
+![同一个 Denoise 模型在 Step 1000 和 Step 1 分别额外输入 1000 和 1](slides/slide_06.webp)
 
 老师提出问题：**从图上看，这些 Denoise 的 Model 是不是同一个？是不是同一个 Denoise Model 反复用很多次？**
 
@@ -139,7 +139,7 @@ Denoise Model 就可以**根据当前处于第几个 Step 的信息，做出不�
 
 ## 6. Denoise 模组内部：Noise Predictor 与“减掉噪声”
 
-![Denoise 模组内部完全展开：Noise Predictor 预测噪声，再从输入图片中减去](slides/slide_07.jpg)
+![Denoise 模组内部完全展开：Noise Predictor 预测噪声，再从输入图片中减去](slides/slide_07.webp)
 
 老师接着讲 **Denoise Model 内部实际做的事情**。
 
@@ -180,7 +180,7 @@ $$
 
 ## 8. 如何训练 Noise Predictor：训练需要成对资料
 
-![如何训练 Noise Predictor：输出应该是噪声，但 ground truth 是问号](slides/slide_08.jpg)
+![如何训练 Noise Predictor：输出应该是噪声，但 ground truth 是问号](slides/slide_08.webp)
 
 接下来的问题是：**怎么训练这个 Noise Predictor？**
 
@@ -201,7 +201,7 @@ $$
 
 ## 9. Forward Process（Diffusion Process）：人为加噪制造训练资料
 
-![Forward Process / Diffusion Process：对猫和人像逐步加噪](slides/slide_09.jpg)
+![Forward Process / Diffusion Process：对猫和人像逐步加噪](slides/slide_09.webp)
 
 **Noise Predictor 的训练资料是我们人为创造出来的。**
 
@@ -227,7 +227,7 @@ $$
 
 ## 10. 训练资料的构造：输入与 ground truth
 
-![训练资料构造：加噪后的图片与 Step 2 是输入，加入的噪声是 ground truth](slides/slide_10.jpg)
+![训练资料构造：加噪后的图片与 Step 2 是输入，加入的噪声是 ground truth](slides/slide_10.webp)
 
 **做完 Diffusion Process 以后，就有了 Noise Predictor 的训练资料。**
 
@@ -251,7 +251,7 @@ $$
 
 ## 11. 加入文字：Text-to-Image 需要图文成对资料
 
-![Text-to-Image：输入 A cat in the snow，输出雪地里的猫](slides/slide_11.jpg)
+![Text-to-Image：输入 A cat in the snow，输出雪地里的猫](slides/slide_11.webp)
 
 老师转折：**我们要的不只是生成图片而已。** 刚才讲的好像只是从噪声里生成图片，**还没有把文字考虑进来**。
 
@@ -265,7 +265,7 @@ $$
 
 ## 12. 训练资料规模：HW6、ImageNet 与 LAION
 
-![资料规模对比：HW6 70k、ImageNet 1M、LAION 5.85B](slides/slide_12.jpg)
+![资料规模对比：HW6 70k、ImageNet 1M、LAION 5.85B](slides/slide_12.webp)
 
 **需要多少成对的资料呢？** 老师用圆圈大小来代表图片数量：
 
@@ -283,7 +283,7 @@ $$
 
 ## 13. LAION 搜索平台：多语言与名人照片
 
-![LAION 搜索 Demo：搜索 french cat 得到的结果，包含中文说明的图片](slides/slide_13.jpg)
+![LAION 搜索 Demo：搜索 french cat 得到的结果，包含中文说明的图片](slides/slide_13.webp)
 
 **LAION 有一个搜索 Demo 平台**，可以进去看看里面有什么样的图片。老师说里面**真的什么都有**。
 
@@ -299,7 +299,7 @@ $$
 
 ## 14. 文字条件的去噪过程
 
-![文字条件的 Reverse Process：每个 Denoise 都额外输入 A cat in the snow](slides/slide_14.jpg)
+![文字条件的 Reverse Process：每个 Denoise 都额外输入 A cat in the snow](slides/slide_14.webp)
 
 有了文字和影像成对的资料以后，先看**去噪的时候怎么做**。
 
@@ -314,7 +314,7 @@ $$
 
 ## 15. Denoise 模组内部如何加入文字
 
-![文字条件的 Denoise 模组内部：Noise Predictor 额外接收 A cat in the snow](slides/slide_15.jpg)
+![文字条件的 Denoise 模组内部：Noise Predictor 额外接收 A cat in the snow](slides/slide_15.webp)
 
 **Denoise Module 里面的 Noise Predictor 要怎么改？**
 
@@ -326,7 +326,7 @@ $$
 
 ## 16. 文字条件下的训练
 
-![文字条件的训练：原图带有文字 A cat in the snow，Noise Predictor 接收图片、文字和步骤 2](slides/slide_16.jpg)
+![文字条件的训练：原图带有文字 A cat in the snow，Noise Predictor 接收图片、文字和步骤 2](slides/slide_16.webp)
 
 **训练的部分要怎么改？**
 
@@ -341,7 +341,7 @@ $$
 
 ## 17. DDPM 原论文的完整算法
 
-![DDPM 原论文算法：Algorithm 1 Training 与 Algorithm 2 Sampling](slides/slide_17.jpg)
+![DDPM 原论文算法：Algorithm 1 Training 与 Algorithm 2 Sampling](slides/slide_17.webp)
 
 老师说：**这就是 DDPM 完整的算法，直接从原始论文里截出来的，就这样，没有更多东西了。** 但是**这两个 Algorithm 里其实还暗藏一些玄机，留到下次再讲**。
 

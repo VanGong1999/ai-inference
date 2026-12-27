@@ -58,7 +58,7 @@
 
 最好的学习方式，甚至比听这堂课更好，是自己去训模型、试不同架构，这也是这门课的哲学。可是完整设计空间既没有那么多算力，也没有那么多时间去穷举。所以他认为 **第二好的办法，是学习别人的经验**：别人做了哪些选择？哪些选择在所有有效架构里几乎固定？哪些改了也不怎么伤性能？
 
-![本讲目标：先看现代 Transformer，再看大家的共同点与可变动的部分](../slides/03/03-00-01-45.jpg)
+![本讲目标：先看现代 Transformer，再看大家的共同点与可变动的部分](../slides/03/03-00-01-45.webp)
 
 *`[0:01:45]` 屏幕 Outline and goals：Quick recap of a modern transformer（就是作业里要实现的那个）；What do most of the large LMs have in common?；What are common variations to the architecture / training process?。Today’s theme：the best way to learn is hands-on experience；the second best way is to try to learn from others’ experience。*
 
@@ -77,13 +77,13 @@
 
 为什么挑这些？一个直白的原因是：**很多是从 Llama 抄来的，而且大家都这么抄。** 真要自己训一个语言模型，马上就会撞上「这么多旋钮，到底选哪个」。
 
-![作业 1 的现代变体：pre-norm、RoPE、SwiGLU、无 bias](../slides/03/03-00-02-20.jpg)
+![作业 1 的现代变体：pre-norm、RoPE、SwiGLU、无 bias](../slides/03/03-00-02-20.webp)
 
 *`[0:02:20]` 左图是整体栈（Token Embedding → 若干 Transformer Block → Norm → Linear / Softmax）。中间放大一个 block：残差主干上先 Norm，再 Causal Multi-Head Self-Attention w/ RoPE，Add 回去；再 Norm，再 Position-Wise Feed-Forward，再 Add。右侧 Differences 四条与上文一致，并问：Why did we pick these? What should you pick?*
 
 他看待架构的方式，是把每年新出来的模型铺在桌上，看能挑什么、该挑什么。Percy 会因此开他玩笑，但他每年都为这堂课扫一遍。去年本以为只有几篇，结果 **Qwen2、Gemma 3、InternLM2、Nemotron-4** 等加起来有 **19 个新的稠密模型**。今年他以为不会再有那么多稠密 LLM 发布——稠密模型确实少了一些——先看到 Qwen3、**上周四刚出的 Gemma 4**、OLMo 3，还向 Percy 用 Marin 训的 AP 模型打了招呼，结果再一看仍有一大堆，而且 **其中多数其实是 MoE**。MoE 他说明天（第 4 讲）再讲。正因为模型如此多样，才能比较清楚地看见有哪些选择。
 
-![2024–2025 年仍在不断出现新的稠密模型与技术报告](../slides/03/03-00-03-22.jpg)
+![2024–2025 年仍在不断出现新的稠密模型与技术报告](../slides/03/03-00-03-22.webp)
 
 *`[0:03:22]` 屏幕标题 How should we think about architectures? Lots of architecture. Just in 2024-2025.. 贴了 Command A、OLMo 2、Phi-4 / Phi-3、SmolLM2 等报告封面。口播强调去年光稠密模型就有约 19 个新发布。*
 
@@ -103,7 +103,7 @@
 
 历史上的粗线条是：从原版 Transformer 到大约 GPT-3，大家在做各种实验，还没有统一的金标准；**Llama 2** 出来之后，几乎所有人都想训一个「自己的 Llama 2」，只做很小的改动；去年开始出现一批 **让训练更稳** 的架构修改；今年则有很多朝 **更长上下文** 走的变体。Llama 2 是一个明显的分水岭，之后探索又重新打开。
 
-![今天三块：架构积木、超参数、稳定性技巧](../slides/03/03-00-04-58.jpg)
+![今天三块：架构积木、超参数、稳定性技巧](../slides/03/03-00-04-58.webp)
 
 *`[0:04:58]` Common architecture variations：Activations, FFN；Attention variants；Position embeddings。Hyperparameters that (do or don’t) matter：What is ff_dim? Do multi_head dims always sum to model_dim?；How many vocab elements? 最后一项是 Stability tricks。*
 
@@ -117,7 +117,7 @@
 
 **几乎所有现代语言模型都把 LayerNorm 推出残差流。** 一个有点好笑的例外是 **OPT-350M**：OPT 整体已经相当混乱，350M 这个规格更是在残差流里用了 post LayerNorm，他也不知道为什么只有这一档如此。屏幕还写：BERT 是 post-norm。图来自 **Xiong 2020**。要点是：把 LayerNorm 布置成 **不干扰左边那条主残差信号通路**。
 
-![Pre-norm 把 LayerNorm 放到残差流之外、计算之前；现代模型几乎都这样做](../slides/03/03-00-07-30.jpg)
+![Pre-norm 把 LayerNorm 放到残差流之外、计算之前；现代模型几乎都这样做](../slides/03/03-00-07-30.webp)
 
 *`[0:07:30]` 左列是残差路上带 LayerNorm 的 post-norm（棕底主干被切断）；右列是 prenorm：主干直通，LayerNorm 在 FFN / Multi-Head Attention 之前。右侧对照了 Post-LN Transformer 与 Pre-LN Transformer 的公式。底部：Almost all modern LMs use pre-norm (but BERT was post-norm)。括号里的例外是 OPT350M。*
 
@@ -127,7 +127,7 @@
 
 实验上也看到，prenorm 下梯度尖峰的幅度和频率都更好。这是 **Salazar and Ngyuen**（屏幕如此拼写）较早仔细研究过的现象。稳定、以及能够把网络做深，对现代大模型都极其重要，所以「把 LayerNorm 移出残差流」被几乎所有人采用。
 
-![早期数据：prenorm 即使不做 warm-up 也收敛得更好](../slides/03/03-00-09-42.jpg)
+![早期数据：prenorm 即使不做 warm-up 也收敛得更好](../slides/03/03-00-09-42.webp)
 
 *`[0:09:42]` 左图 English-Vietnamese development BLEU，来自 Salazar and Ngyuen 2019：紫色虚线 PostNorm+LayerNorm 明显偏低，若干 prenorm 变体更高。右上是 Xiong 2020 的 IWSLT 验证损失与 BLEU：Pre-LN（有无 warm-up）都优于 Post-LN。右下是 BERT 上的验证损失，Pre-LN 同样更好。口播特别提到紫色虚线是「原版 transformer 那种 postnorm + layer norm」。*
 
@@ -139,7 +139,7 @@
 
 还有模型干脆 **到处都放**：计算前放一个，计算后再放一个（double norm）。后面讲稳定性时还会回来。另一条一直站得住的经验是：如果遇到稳定性问题，**可以把 LayerNorm 洒得到处都是**，通常会更稳。听起来荒唐，但每次有人遇到不稳，试着「在注意力里再扔一个 LayerNorm」，往往真的有用。QK-norm 就是后面会讲的例子。
 
-![残差外的 post-norm / double norm：Grok、Gemma 2；OLMo 2 只做非残差的 post-norm](../slides/03/03-00-12-52.jpg)
+![残差外的 post-norm / double norm：Grok、Gemma 2；OLMo 2 只做非残差的 post-norm](../slides/03/03-00-12-52.webp)
 
 *`[0:12:52]` 标题 New things – ‘double’ norm or non-residual postnorm。问句：If putting LayerNorms in residual streams is bad.. Why not post-norm outside the stream? 左图主干上仍有 LayerNorm（经典 residual post-norm）；右图主干干净，LayerNorm 在 Attention / FFN 之后。底部点名 Grok、Gemma 2，以及 OLMo 2 只做非残差 post-norm。*
 
@@ -153,11 +153,11 @@ LayerNorm 的表达能力其实更强，并没有「必须用 RMSNorm」的表�
 
 你也许会问：这不就是个只占 **0.17% 总 FLOPs** 的小操作吗？但 **FLOPs 不是运行时间**。统计归一化即便只有 0.17% 的 FLOPs，在某些负载下可以占到大约 **25% 的运行时间**（屏幕表是 **25.5%**）。小模型上更夸张，因为仍要把这些参数在快慢内存之间搬来搬去。
 
-![为什么 RMSNorm：运算更少、参数更少；但只看 FLOPs 会误导](../slides/03/03-00-14-38.jpg)
+![为什么 RMSNorm：运算更少、参数更少；但只看 FLOPs 会误导](../slides/03/03-00-14-38.webp)
 
 *`[0:14:38]` Modern explanation – it’s faster (and just as good)。Fewer operations（不算均值）；Fewer parameters（没有 bias 要存）。右侧先给出的是 LayerNorm 公式 \(y=(x-\mathbb{E}[x])/\sqrt{\mathrm{Var}[x]+\epsilon}\cdot\gamma+\beta\)。表（Ivanov et al 2023）：Tensor contraction **99.80%** 的 FLOP；Stat. normalization **0.17%**；Element-wise **0.03%**。底部：Matrix multiplies are the vast majority of FLOPs (and memory)。口播的要点是：别被这张「几乎全是 MatMul」的 FLOP 表骗了，真正的时间账在下一页。*
 
-![FLOPs 不是 runtime：统计归一化只占 0.17% FLOP，却可占 25.5% 运行时间](../slides/03/03-00-16-55.jpg)
+![FLOPs 不是 runtime：统计归一化只占 0.17% FLOP，却可占 25.5% 运行时间](../slides/03/03-00-16-55.webp)
 
 *`[0:16:55]` 重要课：FLOPS are not runtime! 表补充了 % Runtime：Tensor contraction 99.80% FLOP / **61.0%** runtime；Stat. normalization 0.17% / **25.5%**；Element-wise 0.03% / **13.5%**。右侧框图里，左侧数字（如 43G）是 FLOPS，右侧（如 153）是 FLOP-to-memory ratio（算术强度）。LayerNorm 的强度很低。出处仍是 Ivanov et al 2023。口播提醒：这个 runtime 占比在很小的、不太像现代负载的模型上会特别极端，但足以说明这是一次「几乎免费」的系统优化。*
 
@@ -165,7 +165,7 @@ LayerNorm 的表达能力其实更强，并没有「必须用 RMSNorm」的表�
 
 **Narang et al 2020**（他认为是 Google 的论文）在约 **2 亿** 参数的小 Transformer 上做了对照。屏幕上模型是 **223M** 参数、**11.1T** ops。切到 RMSNorm 后，每秒步数从 Vanilla 的 **3.50** 升到 **3.68**，而且最终损失和多项下游指标还更好（不是总能保证的，但是个不错的彩蛋）。于是几乎所有人都转过去了。
 
-![Narang et al 2020：223M 的 Transformer 改用 RMSNorm 后，步速和多项指标都更好](../slides/03/03-00-18-00.jpg)
+![Narang et al 2020：223M 的 Transformer 改用 RMSNorm 后，步速和多项指标都更好](../slides/03/03-00-18-00.webp)
 
 *`[0:18:00]` Vanilla Transformer：Step/s 3.50，Final loss 1.838，SGLUE 71.66，XSum 17.78，WebQ 23.02，WMT EnDe 26.62。**RMS Norm**：Step/s **3.68**，Final loss **1.821**，SGLUE **75.45**，XSum **17.94**，WebQ **24.07**，WMT EnDe **27.14**（这些更好的格子在屏幕上加了粗体）。同表还有 Rezero、Fixup 等变体，整体不如 RMSNorm。口播说的「第三列 steps per second」和「更好的 performance」与这张表一致。*
 
@@ -190,7 +190,7 @@ LayerNorm 这一段的小结：
 
 `[0:20:15]` 激活函数是一个「动物园」：ReLU、GeLU、Swish、ELU、GLU、GeGLU、ReGLU、SeLU、SwiGLU、LiGLU……Tatsu 说自己以前学统计机器学习时，曾把「永远不知道 SwiGLU 是什么」当成一种骄傲，但现在必须弄清这些名字里 **哪些部分真的影响性能**。
 
-![激活函数的动物园：哪些名字真正要紧？](../slides/03/03-00-20-10.jpg)
+![激活函数的动物园：哪些名字真正要紧？](../slides/03/03-00-20-10.webp)
 
 *`[0:20:10]` A whole zoo of activations .. 列出 ReLU, GeLU, Swish, ELU, GLU, GeGLU, ReGLU, SeLU, SwiGLU, LiGLU。下面三个问题：What are these things? What do people use? Does it matter?*
 
@@ -204,7 +204,7 @@ LayerNorm 这一段的小结：
 
 一个后面还会用到的「半重要 trivia」：门控多了一个 \(V\)，参数从两个矩阵变成三个。为了保持总参数量不变，通常把前馈维数再乘上 **2/3**。这是经验规则，不是铁律。
 
-![GeGLU 与 SwiGLU 的公式，以及把门控维数按 2/3 缩小](../slides/03/03-00-23-20.jpg)
+![GeGLU 与 SwiGLU 的公式，以及把门控维数按 2/3 缩小](../slides/03/03-00-23-20.webp)
 
 *`[0:23:20]` \(\mathrm{FFN_{GeGLU}}(x,W,V,W_2)=(\mathrm{GELU}(xW)\otimes xV)W_2\)，代表模型：T5 v1.1, mT5, LaMDA, Phi3, Gemma 2, Gemma 3, Gemma 4。\(\mathrm{FFN_{SwiGLU}}=( \mathrm{Swish}_1(xW)\otimes xV)W_2\)，并注明 swish is \(x * \mathrm{sigmoid}(x)\)；代表模型：LLaMa 1/2/3, PaLM, Mistral, OLMo, most models post 2023。底部 Note：Gated models use smaller dimensions for the \(d_{ff}\) by 2/3。*
 
@@ -235,7 +235,7 @@ LayerNorm 这一段的小结：
 - **相对位置嵌入**：不往词向量里加，而是往注意力计算里加一个与相对位移有关的向量（T5、Gopher、Chinchilla）；
 - **RoPE**：2024 年之后大多数模型都用它。它某种程度上「从天而降」：最初也和 GPT-J 有关，来自一位中国作者不太出名的博客 / 论文组合，但想法非常漂亮。
 
-![四类位置编码：正弦、绝对、相对，以及即将展开的 RoPE](../slides/03/03-00-32-40.jpg)
+![四类位置编码：正弦、绝对、相对，以及即将展开的 RoPE](../slides/03/03-00-32-40.webp)
 
 *`[0:32:40]` Sine：\(\mathrm{Embed}(x,i)=v_x+PE_{pos}\)，\(PE_{(pos,2i)}=\sin(pos/10000^{2i/d_{model}})\)，余弦同理；代表模型 Original transformer。Absolute：\(\mathrm{Embed}(x,i)=v_x+u_i\)；GPT1/2/3, OPT。Relative：\(e_{ij}=x_i W^Q (x_j W^K + a_{ij}^K)^T / \sqrt{d_z}\)；T5, Gopher, Chinchilla。RoPE 预告：GPTJ, PaLM, LLaMA, Most 2024+ models。屏幕把 RoPE 写成 Rope。*
 
@@ -245,7 +245,7 @@ RoPE 是一种相对位置嵌入。它的立场是：**不该关心词的绝对�
 
 二维里旋转的选择很少；高维里旋转的方式有无穷多种。RoPE 用了最简单、也够用的办法：把 \(D\) 维切成一对对的二维，每对单独旋转；有的频率很低（转得慢，捕捉长程），有的很快（捕捉是否相邻）。论文里有一套用复数的复杂动机，但直觉就是「把问题化成二维旋转」。**Gemma 4**（上周四发布）还有一种 **p-RoPE / proportional RoPE**：只转前两个坐标（屏幕写 Gemma 4 alternative: just first 2）。这是给很小、hidden 维不多的模型省空间的一种变体——低频部分本来也几乎不转，可以丢掉。有人问有没有真正的高维旋转流形方案，他说没见过。
 
-![RoPE：把坐标两两配对，在二维里按位置旋转；Gemma 4 可以只转前两维](../slides/03/03-00-36-05.jpg)
+![RoPE：把坐标两两配对，在二维里按位置旋转；Gemma 4 可以只转前两维](../slides/03/03-00-36-05.webp)
 
 *`[0:36:05]` 上半：一对 \((x_1,x_2)\) 按位置 \(m\) 转过 \(m\theta_1\) 得到位置编码后的 query/key。下半：把整段 hidden 切成 \(\theta_1,\theta_2,\ldots,\theta_{d/2}\) 若干对，按位置 1,2,3,… 分别旋转。右侧示意「只转高频对」以及 Gemma 4 的「just first 2」。出处 Su et al 2021。底部：Just pair up the coordinates and rotate them in 2d (motivation: complex numbers)。*
 
@@ -265,7 +265,7 @@ d_{ff} = 4\, d_{model}.
 
 这条规则出奇地好用，极端的例外最后往往还会退回来。
 
-![几乎总是成立的经验法则：d_ff = 4 d_model](../slides/03/03-00-45-22.jpg)
+![几乎总是成立的经验法则：d_ff = 4 d_model](../slides/03/03-00-45-22.webp)
 
 *`[0:45:22]` Surprising (?) consensus hyperparameter 1。先写出带 bias 的 FFN 公式，再强调两个相关维数 \(d_{ff}\) 与 \(d_{model}\)，黑体给出 \(d_{ff}=4\,d_{model}\)。This is almost always true. There’s just a few exceptions.*
 
@@ -275,7 +275,7 @@ d_{ff} = 4\, d_{model}.
 
 **Kaplan+ 2020** 的缩放律论文里有一组并非主题、但很有用的扫描：在约 **50M** 参数的小模型上改前馈比，会看到大约 **1 到 10** 是一块很平的盆地，相对最优损失几乎不掉；到了 10 到 100，损失开始明显变差。2.6 到 4 都落在这块盆里，所以选这些数是安全的。T5 那种激进选择「能用」，但大概计算效率不好。
 
-![Kaplan 2020：前馈比在大约 1–10 之间有一块平坦的近优盆地](../slides/03/03-00-48-58.jpg)
+![Kaplan 2020：前馈比在大约 1–10 之间有一块平坦的近优盆地](../slides/03/03-00-48-58.webp)
 
 *`[0:48:58]` 纵轴是 Loss Increase，横轴是 Feed-Forward Ratio (\(d_{ff}/d_{model}\))，模型 50M Parameters。两条曲线分别是 \(n_{head}=8\) 和 \(d_{model}/n_{head}=64\)。大约从 1 到略大于 10，损失增加接近 0；再往右（几十到上百）明显抬升。出处 Kaplan+ 2020。屏幕标题：Empirically, there’s a basin between 1-10 where this hyperparameter is near-optimal。*
 
@@ -293,7 +293,7 @@ n_{\mathrm{head}} \times d_{\mathrm{head}} = d_{model},
 
 也就是每个头的维是 \(d/h\)。这并非必须如此，头维和模型维的比完全可以改，但大多数模型都遵守，而且效果不错。
 
-![多头时通常让头维 × 头数等于模型维；矩阵大小因此不变](../slides/03/03-00-50-48.jpg)
+![多头时通常让头维 × 头数等于模型维；矩阵大小因此不变](../slides/03/03-00-50-48.webp)
 
 *`[0:50:48]` Surprising (?) consensus hyperparameter 2：Head-dim*num-heads to model-dim ratio（224n 的复习页）。框里解释：虽然算 \(h\) 个头，但先算 \(XQ\in\mathbb{R}^{n\times d}\)，再 reshape 成 \(\mathbb{R}^{n\times h\times d/h}\)，转置后把头维当成 batch，矩阵大小不变。下面写：This doesn’t have to be true: we can have head-dimensions > model-dim / num-heads. But most models do follow this guideline。*
 
@@ -303,19 +303,19 @@ n_{\mathrm{head}} \times d_{\mathrm{head}} = d_{model},
 
 考虑部分是表达力、部分是硬件。极深的模型很难并行：按层切开就是 **流水线并行（pipeline parallel）**，多数人非常不想碰；变宽则容易做 **张量并行（tensor parallel）**。所以系统上有动机走宽，表达力上有动机走深，最后折在大约 100。
 
-![多数模型的 d_model / n_layer 落在大约 60–200，甜区靠近 100](../slides/03/03-00-51-12.jpg)
+![多数模型的 d_model / n_layer 落在大约 60–200，甜区靠近 100](../slides/03/03-00-51-12.webp)
 
 *`[0:51:12]` 表（屏幕标了 Sweet spot?）：BLOOM 205；T5 v1.1 171；PaLM (540B) 156；GPT3/OPT/Mistral/Qwen/OLMo 3 为 **128**；LLaMA / LLaMA2 为 **102**；Gemma 3 为 87；Gemma 4 为 61；T5 (11B) 为 33。口播说「大约 100」，与 Llama 的 102、GPT-3 一组的 128 相符；T5 11B 明显更「深」（比值更小），BLOOM 更「浅／宽」。*
 
 Kaplan et al 2020 对不同规模做了扫描：不论模型大小，最优纵横比都差不多，大约在百这个量级（或略小），「靠近 100」是安全选择。**Tay et al 2021**（口播名字含混，屏幕是 Tay）的一组实验则表明：深度–宽度可以有很多种，但真正主导的往往是 **FLOPs**——算力上去，模型就变好，纵横比本身不是主效应。于是形成了一种图景：超参数有一条相当宽容的带子，人们主要担心的是系统利用率，而不是很难先验推理的表达力。
 
-![不同规模下，纵横比在很宽的范围内表现相近；主导因素常常是 FLOPs](../slides/03/03-00-54-38.jpg)
+![不同规模下，纵横比在很宽的范围内表现相近；主导因素常常是 FLOPs](../slides/03/03-00-54-38.webp)
 
 *`[0:54:38]` 左图 Kaplan et al 2020：50M / 274M / 1.5B 三条曲线，横轴 Aspect Ratio (\(d_{model}/n_{layer}\))，中间一段标了 A wide range of architectures achieve similar performance。右图 Tay et al 2021：随 FLOPs 增加，不同深度/宽度配置的点大致一起变好。*
 
 最后是 **词表大小**，这里能看到两类模型的清晰分界。
 
-![典型词表：单语大约 30–50k，多语 / 生产系统大约 100–250k](../slides/03/03-00-55-12.jpg)
+![典型词表：单语大约 30–50k，多语 / 生产系统大约 100–250k](../slides/03/03-00-55-12.webp)
 
 *`[0:55:12]` 左侧 Monolingual models – 30-50k vocab：Original transformer **37000**；GPT **40257**；GPT2/3 **50257**；T5/T5v1.1 **32128**；LLaMA **32000**。右侧 Multilingual / production systems 100-250k：mT5 **250000**；PaLM **256000**；GPT4 **100276**；Gemma 4 **262144**；DeepSeek **100000**；Qwen 15B **152064**；Yi **64000**。底部：Monolingual vocabs don’t need to be huge, but multilingual ones do。口播把生产系统说成大约 10 万到 20 万，屏幕上 Gemma 4 / PaLM / mT5 已经到 25–26 万，笔记以屏幕为准。表里的 LLaMA 32000 指的是偏单语的早期 Llama；口播说 Llama 谱系后来大约 10 万，两者并不矛盾。*
 
@@ -329,7 +329,7 @@ Kaplan et al 2020 对不同规模做了扫描：不论模型大小，最优纵�
 
 `[0:59:33]` 从 Machine Learning 101 的直觉出发，这件事会非常反直觉。标准论证是：语言建模数据极多，常常比能处理的还多（「互联网数据比 FLOPs 还多」），多数时候是 **在语料上只走一遍** 的、计算受限的训练。单遍 SGD 很难真正记住数据，所以过拟合几乎不是问题。有人甚至只看训练损失，因为他们非常相信单遍 SGD 不会过拟合。那还要不要 dropout 或权重衰减？
 
-![预训练要不要正则？反对的理由：数据极多，而且往往只走一遍](../slides/03/03-00-56-45.jpg)
+![预训练要不要正则？反对的理由：数据极多，而且往往只走一遍](../slides/03/03-00-56-45.webp)
 
 *`[0:56:45]`（同一页在 0:59 附近仍在讲）Arguments against：There is a lot of data (trillions of tokens), more than parameters；SGD only does a single pass on a corpus (hard to memorize)。底部：This is all quite reasonable.. but what do people do in practice?*
 
@@ -359,7 +359,7 @@ L=\sum_i \bigl[\log P(x_i)-\alpha(\log Z(x_i)-0)^2\bigr]=\sum_i \bigl[\log P(x_i
 
 这叫 **z-loss**。PaLM 用了它，辅助损失是 \(z\_loss=10^{-4}\cdot\log^2 Z\)，目的是让 \(\log Z\) 靠近 0，从而提升训练稳定性。开源里他觉得 **Baichuan** 是较早采用的；之后还有 DCLM、OLMo 等。
 
-![z-loss：惩罚 log Z 远离 0，以稳定输出 softmax；PaLM 用 1e-4 的系数](../slides/03/03-01-08-55.jpg)
+![z-loss：惩罚 log Z 远离 0，以稳定输出 softmax；PaLM 用 1e-4 的系数](../slides/03/03-01-08-55.webp)
 
 *`[1:08:55]` 左侧是 softmax / \(Z(x)\) 的定义。右侧给出带 \(\alpha\log^2 Z\) 的损失，出处 From Devlin 2014。中间引用 PaLM：We additionally use an auxiliary loss of \(z\_loss=10^{-4}\cdot\log^2 Z\) … increases the stability of training。Other examples：Baichuan 2 (2023), DCLM (2024), OLMo 2 (2025), OLMo 3 (2025)。*
 
@@ -373,7 +373,7 @@ L=\sum_i \bigl[\log P(x_i)-\alpha(\log Z(x_i)-0)^2\bigr]=\sum_i \bigl[\log P(x_i
 
 并把 self-attention 的 `soft_cap` 设为 **50.0**、最后一层设为 **30.0**。Gemma 2、3、4 都用了 logit soft cap。NVIDIA 方面有系统对照：相对 bf16 baseline，**QK-norm 略好**（还可以把学习率稍微开大）；**只做 soft-capping 反而掉点**——这是很强的约束，softmax 再也不能表达超过某个阈值的「非常自信」的信号。它很安全，但有质量代价。
 
-![Soft-capping：用 tanh 把 logits 限制在 ±soft_cap；单用会掉点，QK-norm 更划算](../slides/03/03-01-13-05.jpg)
+![Soft-capping：用 tanh 把 logits 限制在 ±soft_cap；单用会掉点，QK-norm 更划算](../slides/03/03-01-13-05.webp)
 
 *`[1:13:05]` Soft-capping the logits to some maximum value via Tanh。引用框给出 Bello et al. 2016 的公式，以及 50.0 / 30.0 的设定。底部问：Prevents logits from blowing up, but also might have perf issues? 表（Table 4，PPL，95% 置信区间 ±0.1）：bf16 baseline **11.19**；soft_cap **11.24**（略差）；QKV_norm **10.85**；QK_norm.cap **11.00**；QK_norm **10.84**；QK_FC_norm **10.87**。与口播「QK-norm 略好、soft-capping 单独用会掉点」一致。*
 
@@ -391,7 +391,7 @@ L=\sum_i \bigl[\log P(x_i)-\alpha(\log Z(x_i)-0)^2\bigr]=\sum_i \bigl[\log P(x_i
 
 **GQA（Grouped Query Attention，Ainslie 2023）** 是折中：不要把 KV 收到只剩一组，而是让 KV 头少于 Q 头，用「KV 头数 / Q 头数」这只旋钮在表达力和推理效率之间调节。**DeepSeek V2** 的 **MLA（multihead latent attention）** 是另一种分解，他点到为止，细节留到下一讲。实践上 GQA 的权衡非常合算：相对完整多头，推理成本下来、性能几乎不掉；相对 MQA，表达力保住得多。这也是今天几乎所有模型都采用 GQA 的原因。MQA 不只是推理时的改法，**训练时就要按这个重复结构来训**。
 
-![GQA：不要把 KV 收到只剩一组，用 KV 头数作为旋钮；顺便提到 DeepSeek V2 的 MLA](../slides/03/03-01-21-52.jpg)
+![GQA：不要把 KV 收到只剩一组，用 KV 头数作为旋钮；顺便提到 DeepSeek V2 的 MLA](../slides/03/03-01-21-52.webp)
 
 *`[1:21:52]` 三列示意：Multi-head（每个头都有独立的 Q、K、V）；Grouped-query（若干 Q 共享一组 K、V）；Multi-query（所有 Q 共享同一组 K、V）。底部：Simple knob to control expressiveness (key-query ratio) and inference efficiency。More recently – MLA (multihead latent attention) from deepseek v2。*
 
@@ -405,13 +405,13 @@ L=\sum_i \bigl[\log P(x_i)-\alpha(\log Z(x_i)-0)^2\bigr]=\sum_i \bigl[\log P(x_i
 
 开源里他较早注意到的是 **Cohere Command A**：每 4 层里有一层做全局全注意力，中间三层用只能看局部的滑动窗口。信息会沿块向上（他们的图是往下画的）聚合，局部层因此也能间接用到更全局的信息，却不必为整段超长上下文一直付二次代价，也不必立刻上状态空间模型。还有一种变化是：长程信息干脆 **去掉 RoPE（NoPE）**，几乎像袋子一样看；短程仍然保留位置信息。
 
-![稀疏 / 滑动窗口：用结构化的注意力图案换运行时间](../slides/03/03-01-25-12.jpg)
+![稀疏 / 滑动窗口：用结构化的注意力图案换运行时间](../slides/03/03-01-25-12.webp)
 
 *`[1:25:12]` Attending to the entire context can be expensive (quadratic)。Build sparse / structured attention that trades off expressiveness vs runtime (GPT3, GPT-OSS, Gemma4)。三组图案来自 Child et al 2019：(a) Transformer（因果下三角）；(b) Sparse Transformer (strided)； (c) Sparse Transformer (fixed)。*
 
 这件事——如何在长上下文成本和性能之间做权衡——仍是当前架构工作最活跃的地方。更多模型在跟：**LLaMA 4、Gemma 4、OLMo 3** 都做滑动窗口加全注意力的组合；屏幕还写了 Gemma 3，并注明这些模型用的是 **SWA + Full RoPE**（相对 Command A 那种长程 NoPE、短程 RoPE+SWA）。**Qwen3.5 / Qwen 3 Next** 结构类似，但便宜的那一层换成了叫做 **gated delta net** 的状态空间模型，仍然是每四层一次全注意力。主题是：**混合**——既不是纯粹全局，也不是纯粹便宜层。这在过去一年的开源模型里效果相当好。细节中的 SSM，留到第 4 讲。
 
-![当前标准技巧：每四层一次全注意力，其余用滑动窗口；Command A 的长程用 NoPE](../slides/03/03-01-27-15.jpg)
+![当前标准技巧：每四层一次全注意力，其余用滑动窗口；Command A 的长程用 NoPE](../slides/03/03-01-27-15.webp)
 
 *`[1:27:15]` Current standard trick – interleave ‘full’ and ‘LR’ attention。From Cohere Command A – Every 4th layer is a full attention。图里 SWA block 带 RoPE，Full block 写 No positional embeddings。底部：Long-range info via NoPE, short-range info via RoPE + SWA。Other models – LLaMA 4, Gemma 3, Gemma 4, OLMo 3 does SWA+Full RoPE。口播也强调它们用 full RoPE 而不是 NoPE。*
 

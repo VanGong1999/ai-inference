@@ -34,7 +34,7 @@
 
 ## 第 1 章 封面：Day-0 接入，追 SOTA 性能
 
-![封面](../slides/23_00-00-00.jpg)
+![封面](../slides/23_00-00-00.webp)
 
 *视频约 `[0:00:00]` 起。这页一直放到约 `[0:01:00]`。*
 
@@ -44,7 +44,7 @@
 
 ## 第 2 章 背景：RSI 从「证明」走到「测量」
 
-![RSI 从证明走向测量](../slides/23_00-01-15.jpg)
+![RSI 从证明走向测量](../slides/23_00-01-15.webp)
 
 *视频约 `[0:01:15]`，课件第 2 页。这页讲到约 `[0:04:15]`。*
 
@@ -74,7 +74,7 @@
 
 ## 第 3 章 同一个循环，三块还没谈拢的部分
 
-![同一个循环与三块未定部分](../slides/23_00-04-30.jpg)
+![同一个循环与三块未定部分](../slides/23_00-04-30.webp)
 
 *视频约 `[0:04:30]`，课件第 3 页。这页停留很久，大约讲到 `[0:22:30]`。主持人汪志鹏和分享人董佳文会轮流出现在画中画里。*
 
@@ -106,7 +106,7 @@
 
 ## 第 4 章 总览：三个模块，三个还开着的方向
 
-![三个模块与三个开放方向](../slides/23_00-22-45.jpg)
+![三个模块与三个开放方向](../slides/23_00-22-45.webp)
 
 *视频约 `[0:22:45]`，课件第 4 页。*
 
@@ -128,7 +128,7 @@
 
 ## 第 5 章 工作流：你的 agent 改代码，InferRSI 评估并记录
 
-![InferRSI 工作流](../slides/23_00-25-30.jpg)
+![InferRSI 工作流](../slides/23_00-25-30.webp)
 
 *视频约 `[0:25:30]`，课件第 5 页。这页讲到约 `[0:28:15]`。*
 
@@ -149,7 +149,7 @@
 
 ## 第 6 章 结果：六个超过 20% 的收益，四个一周内合入
 
-![六个超过 20% 的收益](../slides/23_00-28-30.jpg)
+![六个超过 20% 的收益](../slides/23_00-28-30.webp)
 
 *视频约 `[0:28:30]`，课件第 6 页。*
 
@@ -176,7 +176,7 @@
 
 ## 第 7 章 Day-0 接入：两次判断失误后来都写成了技能
 
-![Day-0 接入与两次失误](../slides/23_00-32-00.jpg)
+![Day-0 接入与两次失误](../slides/23_00-32-00.webp)
 
 *视频约 `[0:32:00]`，课件第 7 页。讲到约 `[0:37:30]`。*
 
@@ -200,7 +200,7 @@
 
 ## 第 8 章 Knowledge：没有条件的教训只是传闻
 
-![没有条件的教训只是传闻](../slides/23_00-37-45.jpg)
+![没有条件的教训只是传闻](../slides/23_00-37-45.webp)
 
 *视频约 `[0:37:45]`，课件第 8 页。中间约 `[0:39:15]` 切到 GitHub 仓库演示，约 `[0:39:45]` 又回到这一页。*
 
@@ -229,11 +229,11 @@ infersi find 'cache per-step masks ran out of device memory'
 - 正确类型出现在 top 3 的比例是 **22/34**；
 - case 查询命中率是 **3/10**。
 
-![仓库里的 knowledge 目录](../slides/23_00-39-15.jpg)
+![仓库里的 knowledge 目录](../slides/23_00-39-15.webp)
 
 *视频约 `[0:39:15]`。浏览器打开 [github.com/InferMatrixLab/InferRSI](https://github.com/InferMatrixLab/InferRSI) 的 `src/inferrsi/knowledge/`。能看到 `data/skill_library`、`_skill_selection.py`、`catalog.py`、`channels.py`、`context_projection.py`、`knowledge_find.py` 等。一次提交说明是 Unify inference knowledge in skill_library with seven task routes。旁边还开着 vllm-project 的 Pull requests 标签页。*
 
-![一条测量用的 SKILL.md](../slides/23_00-39-30.jpg)
+![一条测量用的 SKILL.md](../slides/23_00-39-30.webp)
 
 *视频约 `[0:39:30]`。打开的是 `src/inferrsi/knowledge/data/skill_library/playbooks/measurement/audit-fixed-workload-claim/SKILL.md`（约 98 行 / 85 loc / 6.04 KB）。开头写 Status: candidate。这份流程只解释提交上来的证据，**它本身并不构成一次已测到的改进**。可见章节包括 Recover the declared decision（从合同里取出指标、单位、计时边界、改进方向、聚合规则和阈值，合同没写清楚时要暴露歧义，而不是选对自己有利的解释）、Preserve the observation hierarchy（观察要留在原来的 trial / workload 分组里，不要因为失败或离群就丢掉；按合同规定的顺序做归约，例如先对每次 trial 内的请求取平均再取中位数，这和「把所有请求混在一起取中位数」不是同一个统计量；百分比公式也按越高越好 / 越低越好分开写，分母未定义就不能声称百分比）。*
 
@@ -241,7 +241,7 @@ infersi find 'cache per-step masks ran out of device memory'
 
 ## 第 9 章 Knowledge：先按任务组织，再分层交付
 
-![按任务组织再分层交付](../slides/23_00-41-15.jpg)
+![按任务组织再分层交付](../slides/23_00-41-15.webp)
 
 *视频约 `[0:41:15]`，课件第 9 页。*
 
@@ -267,7 +267,7 @@ infersi find 'cache per-step masks ran out of device memory'
 
 ## 第 10 章 Harness：不能把我们挡下来的门，就不是门
 
-![不能拒绝我们的门不是门](../slides/23_00-47-30.jpg)
+![不能拒绝我们的门不是门](../slides/23_00-47-30.webp)
 
 *视频约 `[0:47:30]`，课件第 10 页。*
 
@@ -291,7 +291,7 @@ infersi find 'cache per-step masks ran out of device memory'
 
 ## 第 11 章 Harness：下一步是并行搜索，并跨循环学习
 
-![并行搜索与跨循环学习](../slides/23_00-48-45.jpg)
+![并行搜索与跨循环学习](../slides/23_00-48-45.webp)
 
 *视频约 `[0:48:45]`，课件第 11 页（按第 10 页之后、第 12 页之前的顺序；页码在这一帧里不够清楚，这里按前后页推断）。*
 
@@ -309,7 +309,7 @@ infersi find 'cache per-step masks ran out of device memory'
 
 ## 第 12 章 Benchmark：经验有没有帮助？两边都还没被证明
 
-![八组单次对比](../slides/23_00-51-15.jpg)
+![八组单次对比](../slides/23_00-51-15.webp)
 
 *视频约 `[0:51:15]`，这一页在 `[0:55:00]` 又出现过一次。按第 3 页的目录，Benchmark 是 p. 12–13。*
 
@@ -334,7 +334,7 @@ infersi find 'cache per-step masks ran out of device memory'
 
 ## 第 13 章 Benchmark：更省时间、更少 token，但加速比还没有更好
 
-![省时间省 token 的那组记录](../slides/23_00-53-45.jpg)
+![省时间省 token 的那组记录](../slides/23_00-53-45.webp)
 
 *视频约 `[0:53:45]`，课件第 13 页。`[0:57:45]` 再次停留在这一页。*
 
@@ -363,7 +363,7 @@ infersi find 'cache per-step masks ran out of device memory'
 
 ## 第 14 章 怎么上手
 
-![让你的 agent 用上 InferRSI](../slides/23_00-59-15.jpg)
+![让你的 agent 用上 InferRSI](../slides/23_00-59-15.webp)
 
 *视频约 `[0:59:15]`，课件第 14 页。标题按屏幕写的是 *Let you agent have fun with InferRSI!*（you / your 按原文）。*
 
@@ -390,7 +390,7 @@ Wheel 来自 Releases，**不在 PyPI 上**。需要 Python 3.10+ 和 Git。这�
 
 ## 第 15 章 协作方式：人在 issue 里做决定，agent 写 PR
 
-![人做决定，agent 写 PR](../slides/23_01-00-45.jpg)
+![人做决定，agent 写 PR](../slides/23_01-00-45.webp)
 
 *视频约 `[1:00:45]`，课件第 15 页。*
 
@@ -404,7 +404,7 @@ Wheel 来自 Releases，**不在 PyPI 上**。需要 Python 3.10+ 和 Git。这�
 
 ## 第 16 章 三条带走的结论，以及社区入口
 
-![三条 take-away](../slides/23_01-01-45.jpg)
+![三条 take-away](../slides/23_01-01-45.webp)
 
 *视频约 `[1:01:45]`，课件第 16 页。*
 
@@ -416,7 +416,7 @@ Wheel 来自 Releases，**不在 PyPI 上**。需要 Python 3.10+ 和 Git。这�
 
 致谢写了 vLLM 社区，以及 InferRSI contributors（标注 16 人，列出 Dong1817、david6666666、zengchuang-hw、amy-why-3459、hsliuustc0106、jiangkuaixue123、jiaran-king、Bounty-hunter、BLANKETUsers、BeatSeat、fake0Fan、lirx-pd、Rohank143、linyueqian、cacheline999、zuiho-kai）和 Agent contributors（标注 16，屏幕上列出的是 JiuwenSwarm、ChatGPT、DeepSeek、Cursor、ClaudeCode）。仓库再次指向 [github.com/InferMatrixLab/InferRSI](https://github.com/InferMatrixLab/InferRSI)。路线图是 **Dev Roadmap #61、#316**，以及 **vLLM-Omni Model Optimization Roadmap #416**。
 
-![项目与社区二维码](../slides/23_01-02-30.jpg)
+![项目与社区二维码](../slides/23_01-02-30.webp)
 
 *视频约 `[1:02:30]`。欢迎来群里聊推理瓶颈，也欢迎分享试过的优化方法。三个入口分别是 InferRSI 仓库、[vLLM-Omni](https://github.com/vllm-project/vllm-omni)，以及微信群（画面写明二维码在 **11 月 25 日前有效**）。*
 
@@ -424,7 +424,7 @@ Wheel 来自 Releases，**不在 PyPI 上**。需要 Python 3.10+ 和 Git。这�
 
 ## 第 17 章 备用页 B2：H3 Ref2VA 在 950PR 上很快，但只是历史记录
 
-![备用页：H3 Ref2VA on 950PR](../slides/23_01-05-30.jpg)
+![备用页：H3 Ref2VA on 950PR](../slides/23_01-05-30.webp)
 
 *视频约 `[1:05:30]`，课件第 19 页，标记为 BACKUP · B2。这解释了第 6 页脚注里那条 INCONCLUSIVE 的 H3 Ref2VA on 950PR。录屏里这一段没有再翻到注明为 B3 的 DeepSeek A3 页，那组 +20.8% / +54.5% / +36.1% 只出现在第 6 页脚注。*
 
@@ -445,13 +445,13 @@ Wheel 来自 Releases，**不在 PyPI 上**。需要 Python 3.10+ 和 Git。这�
 
 ## 第 18 章 现场打开的 GitHub issue
 
-![Issue #500：分层披露与搜索空间索引](../slides/23_01-06-45.jpg)
+![Issue #500：分层披露与搜索空间索引](../slides/23_01-06-45.webp)
 
 *视频约 `[1:06:45]`。打开的是 [InferRSI issue #500](https://github.com/InferMatrixLab/InferRSI/issues/500)，标题是「[Tracking] 高效知识表达：知识目录（含 Skill）的分层披露与搜索空间索引」。状态 Open，标签 area:knowledge、kind:rfc，项目 InferRSI Dev Proj / Backlog。*
 
 屏幕上能看清的要点包括：这条 issue 是 **agent 代 @Dong1017 开的**（贡献者名单里写成 Dong1817，这里按 issue 页面的账号记录），并写明是 *opened for discussion, not an accepted plan*。核对基线写的是 main **cf671a88**（2026-11-18）。Current state 标明 **Proposed**，知识目录在 `src/inferrsi/knowledge/data`（含 Skill 库），已经有 find → read → 读入 resource 的三步读法（#466 起为默认入口），但层与层之间装什么还没有约定。Decision needed 和 Next action 要求维护者确认父 issue、四层划分、搜索空间坐标，以及各技术点的范围与负责人。画面还写了：**本 issue 不授权实现、实验、付费调用或合并。** 正文下面能看到「1. Goal and acceptance」一节的开头。细节以仓库里的 issue 原文为准，这里不把看不清的句子补全。
 
-![Issue #416：vLLM-Omni 模型优化路线图](../slides/23_01-15-45.jpg)
+![Issue #416：vLLM-Omni 模型优化路线图](../slides/23_01-15-45.webp)
 
 *视频约 `[1:15:45]`，已经进入收尾问答阶段时打开。地址是 [InferRSI issue #416](https://github.com/InferMatrixLab/InferRSI/issues/416)，标题「[Roadmap] vLLM-Omni Model Optimization」。由 amy-why-3459 开启，标签 area:harness、area:knowledge、kind:roadmap、status:proposed。*
 
@@ -459,7 +459,7 @@ Wheel 来自 Releases，**不在 PyPI 上**。需要 Python 3.10+ 和 Git。这�
 
 目标范围：在图像生成 / 编辑、视频 / 音频生成、TTS 和多模态 / Omni serving 上优化 vLLM-Omni，按 **model × scenario × hardware** 组织工作。交付对象是 `vllm-project/vllm-omni`，再加上可复现的端到端测量、质量验证和部署指导。InferRSI 提供实验跟踪、评估和可复用的教训；**#316 / #61 仍然是平台路线图**。官方实现、Diffusers、SGLang 和独立引擎可以作参照或比较，只有当相应工作已经交付并在 vLLM-Omni 里取得资格时，才计入这条路线图。纯文本的 Qwen3.8（#53 / #54 / #67，屏幕如此书写）以及 DeepSeek V4.1 Flash（#353）被写成交界的 InferRSI 工作，不在这张模型表里，现有状态和目标不变。
 
-![#416 表格里的两行](../slides/23_01-16-00.jpg)
+![#416 表格里的两行](../slides/23_01-16-00.webp)
 
 *视频约 `[1:16:00]`。表格右侧被 GitHub 边栏挡住一部分，下面只记能看清的单元格。*
 
@@ -470,7 +470,7 @@ Wheel 来自 Releases，**不在 PyPI 上**。需要 Python 3.10+ 和 Git。这�
 
 ## 第 19 章 演示：Qwen-Image-2.1-Turbo 在昇腾 A2 单卡上压生图时延
 
-![演示准备页](../slides/23_01-10-15.jpg)
+![演示准备页](../slides/23_01-10-15.webp)
 
 *视频约 `[1:10:15]`。标题是「InferRSI · 演示准备 / 准备项目与运行环境」。任务设定： **Qwen-Image-2.1-Turbo · Ascend A2 单卡 · 1280×704**。*
 
@@ -482,13 +482,13 @@ Wheel 来自 Releases，**不在 PyPI 上**。需要 Python 3.10+ 和 Git。这�
 
 底部说明：演示从一句自然语言请求开始，接下来会展示基线测量、多轮方案尝试和结果优选。
 
-![Dashboard 等待结算](../slides/23_01-10-45.jpg)
+![Dashboard 等待结算](../slides/23_01-10-45.webp)
 
 *视频约 `[1:10:45]`。深色 Dashboard，标题是「曲线 · 单张生图耗时」，图例是原始基线 vs 候选 / 复测。此时还在等待当轮实测结算，**不提前显示结果**，已完成 0/3 轮。*
 
 右侧「原 Codex 会话状态」显示执行中。Agent 最新可见反馈写的是：本次会新建独立实验记录，从固定提交 **f69b1f2** 的原始源码重新测基线，再实际运行至少 3 轮候选和最终复测；历史结果只作研究参考，**本次质量、耗时和取舍都以新运行凭证为准**，并持续记录到实时 Dashboard。三轮方案槽位都还是「等待方案记录 / 待开始」，并写了要保留空位、避免展示未来结论。
 
-![预先录好的 Dashboard 回放](../slides/23_01-11-00.jpg)
+![预先录好的 Dashboard 回放](../slides/23_01-11-00.webp)
 
 *视频约 `[1:11:00]`。注意屏幕底部出现了播放器进度条（约 **01:28 / 02:46**），说明这时是在直播里播放一段已经录好的 Dashboard 回放，不是另一次当场重新跑完的实验。页脚还能看到「原生 Dashboard 资格仍为 unverified；采用记录不等于产品资格通过」。*
 

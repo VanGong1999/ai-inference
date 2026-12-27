@@ -72,11 +72,11 @@
 
 ## 1. 开场：NeurIPS 空档、网站与一月周会
 
-![vLLM Office Hours 38 标题页](slides/01_title.jpg)
+![vLLM Office Hours 38 标题页](slides/01_title.webp)
 
 **Saša** 开场：直播在 **X / YouTube / Google Meet**。上一场空了——他和 **Mike** 在 **NeurIPS**，NVIDIA 嘉宾也因「很开心的事」撞期。本场是他最喜欢的专题之一：**Simon Mo**（UC Berkeley / **vLLM Lead**）做 **2025 回顾 + 2026 路线图**。会录屏、发录像、再写博客。
 
-![议程与后续场次](slides/02_agenda.jpg)
+![议程与后续场次](slides/02_agenda.webp)
 
 因排期冲突，原计划没有丢掉，而是整体挪到 **一月每周一场**：
 
@@ -89,9 +89,9 @@
 
 左侧「过去两周」项目更新条目标：**vLLM v0.11.[1,2] + v0.12.0**、**vLLM-Omni**、**vLLM Router**、**Speculators v0.3.0**。
 
-![vllm.ai 网站](slides/03_website_vllmai.jpg)
+![vllm.ai 网站](slides/03_website_vllmai.webp)
 
-![Events Calendar](slides/04_events_calendar.jpg)
+![Events Calendar](slides/04_events_calendar.webp)
 
 **Saša / Michael** 强调新站 **https://vllm.ai**，尤其 **https://vllm.ai/events**：Office Hours、meetup、会议的统一日历。欢迎到 Slack 提改进。
 
@@ -99,7 +99,7 @@
 
 ## 2. What is vLLM
 
-![What is vLLM 总览页](slides/05_what_is_vllm.jpg)
+![What is vLLM 总览页](slides/05_what_is_vllm.webp)
 
 **Michael** 用更新后的总览页铺垫（Simon 后面会更深）：vLLM 是 **Apache 2.0** 开源 LLM **推理与服务**引擎，约 **2.5** 年里快速普及。
 
@@ -125,7 +125,7 @@
 
 ## 3. 博客浪潮与四大亮点博客
 
-![We have been blogging a lot](slides/06_blogging.jpg)
+![We have been blogging a lot](slides/06_blogging.webp)
 
 过去约一个月，核心团队与社区伙伴发了 **dozen+** 篇博客。欢迎给 **https://github.com/vllm-project/vllm-project.github.io** 提 PR。页上两列博客标题（以屏幕为准）：
 
@@ -151,7 +151,7 @@
 
 ### 3.1 vLLM-Omni
 
-![vLLM-Omni 博客页](slides/07_vllm_omni.jpg)
+![vLLM-Omni 博客页](slides/07_vllm_omni.webp)
 
 **https://blog.vllm.ai/2025/11/30/vllm-omni.html** · **https://github.com/vllm-project/vllm-omni**
 
@@ -159,7 +159,7 @@
 
 ### 3.2 vLLM Router
 
-![vLLM Router 博客页](slides/08_vllm_router.jpg)
+![vLLM Router 博客页](slides/08_vllm_router.webp)
 
 **https://blog.vllm.ai/2025/12/13/vllm-router-release.html** · **https://github.com/vllm-project/router**
 
@@ -167,7 +167,7 @@
 
 ### 3.3 Speculators v0.3.0
 
-![Speculators v0.3.0](slides/09_speculators_v030.jpg)
+![Speculators v0.3.0](slides/09_speculators_v030.webp)
 
 **https://blog.vllm.ai/2025/12/13/speculators-v030.html**
 
@@ -175,7 +175,7 @@
 
 ### 3.4 Encoder Disaggregation (EPD)
 
-![Encoder Disaggregation EPD](slides/10_encoder_disagg_epd.jpg)
+![Encoder Disaggregation EPD](slides/10_encoder_disagg_epd.webp)
 
 **https://blog.vllm.ai/2025/12/15/vllm-epd.html**
 
@@ -185,7 +185,7 @@
 
 ## 4. Blackwell ~33%：InferenceMAX 曲线
 
-![Blackwell throughput 约 33%](slides/11_blackwell_throughput.jpg)
+![Blackwell throughput 约 33%](slides/11_blackwell_throughput.webp)
 
 标题：**vLLM continuously improves performance**  
 副标题（以屏幕为准）：**From just 0.11.0 → 0.11.2, we've worked with NVIDIA to increase Blackwell throughput by ~33%**
@@ -208,7 +208,7 @@
 
 ## 5. v0.11.[1,2] 关键亮点
 
-![v0.11 1,2 关键亮点](slides/12_v011_highlights.jpg)
+![v0.11 1,2 关键亮点](slides/12_v011_highlights.webp)
 
 横幅（以屏幕为准）：**🎉 1456 commits from 449 contributors, including 184 new contributors! 🎉**
 
@@ -232,7 +232,7 @@
 
 ### 6.1 Model Support & Engine Core
 
-![v0.12.0 Model / Engine](slides/13_v012_model_engine.jpg)
+![v0.12.0 Model / Engine](slides/13_v012_model_engine.webp)
 
 **Model Support**
 
@@ -258,7 +258,7 @@
 
 ### 6.2 Hardware & Quantization
 
-![v0.12.0 Hardware / Quant](slides/14_v012_hardware_quant.jpg)
+![v0.12.0 Hardware / Quant](slides/14_v012_hardware_quant.webp)
 
 **NVIDIA**
 
@@ -283,7 +283,7 @@
 
 ### 6.3 API & Frontend
 
-![v0.12.0 API / Frontend](slides/15_v012_api_frontend.jpg)
+![v0.12.0 API / Frontend](slides/15_v012_api_frontend.webp)
 
 - **Responses API**：非 harmony 多轮 (#29175)；reasoning item 解析 (#28248)
 - **Tool calling**：parsed tool args；`parallel_tool_calls`；ToolServer 过滤
@@ -299,9 +299,9 @@
 
 ## 7. 专题开场：Simon 与 2025 State
 
-![Special topic Simon Mo](slides/16_special_topic_simon.jpg)
+![Special topic Simon Mo](slides/16_special_topic_simon.webp)
 
-![State of vLLM 2025](slides/17_state_of_vllm_2025.jpg)
+![State of vLLM 2025](slides/17_state_of_vllm_2025.webp)
 
 **Simon Mo**：不讲「过去一个月」，而讲 **一整年**，并为 **2026** 定调。先用 **匿名、可 opt-out** 的用量采样立框架——用途包括：看量化方法、GPU、架构，决定能否 deprecate、能否把某硬件挪到 plugin。强调：**高度有偏的子集**，多数用户会 opt-out，**不是全球部署总量**。
 
@@ -311,7 +311,7 @@
 
 ### 8.1 实例增长
 
-![Usage growth 80% / 30%](slides/18_usage_growth_chart.jpg)
+![Usage growth 80% / 30%](slides/18_usage_growth_chart.webp)
 
 - 标题：**vLLM usage sample growth: 80% in Q1/Q2, 30% in Q3**
 - Y 轴：**Number of vLLM Instances (>1hr Lifetime)**，刻度至 **3,400,000**（步长约 **200,000**）
@@ -323,7 +323,7 @@
 
 ### 8.2 模型架构份额
 
-![Models chart Qwen-dominated](slides/19_models_chart.jpg)
+![Models chart Qwen-dominated](slides/19_models_chart.webp)
 
 - 标题：**vLLM Models: Qwen, Llama, Mistral, Gpt-OSS, DeepSeek**
 - 图：**vLLM Long Running Instances by Model Architectures**（Top 25 堆叠）
@@ -333,12 +333,12 @@
 
 ### 8.3 硬件份额
 
-![Hardware AMD single-digit %](slides/20_hardware_chart.jpg)
+![Hardware AMD single-digit %](slides/20_hardware_chart.webp)
 
 - 标题：**vLLM Hardware: AMD GPU single digit % instances**
 - 口播：NVIDIA 仍主导；AMD 数据中心 GPU 在推理侧起量，采样里可见 **个位数百分点** 的份额上升；与 InferenceMAX 上 AMD 精度可用、性能追赶的观感一致；用户开始在 **ROCm** 上跑生产
 
-![五大支柱总览](slides/21_five_pillars.jpg)
+![五大支柱总览](slides/21_five_pillars.webp)
 
 随后进入五大趋势：**API → Agentic & RL**、**SOTA 模型生态**、**引擎核心重写**、**硬件多样性与前沿**、**分布式规模化与可运维**。
 
@@ -346,11 +346,11 @@
 
 ## 9. 支柱 1：API → Agentic & RL
 
-![API Towards Agentic & RL](slides/22_api_towards_agentic_rl.jpg)
+![API Towards Agentic & RL](slides/22_api_towards_agentic_rl.webp)
 
 ### 9.1 LLM class（离线批推理）
 
-![LLM class API](slides/23_api_llm_class.jpg)
+![LLM class API](slides/23_api_llm_class.webp)
 
 ```python
 from vllm import LLM
@@ -363,7 +363,7 @@ outputs = llm.generate(prompts)  # also llm.chat(messages)
 
 ### 9.2 OpenAI-compatible server
 
-![OpenAI-compatible server](slides/24_api_openai_server.jpg)
+![OpenAI-compatible server](slides/24_api_openai_server.webp)
 
 ```bash
 $ vllm serve openai/gpt-oss-20b
@@ -376,7 +376,7 @@ $ curl http://localhost:8000/v1/responses \
 
 ### 9.3 2025：Universal Drop-in APIs
 
-![Universal Drop-in Compatible Server](slides/25_universal_dropin_apis.jpg)
+![Universal Drop-in Compatible Server](slides/25_universal_dropin_apis.webp)
 
 屏幕清单（以屏幕为准）：
 
@@ -401,7 +401,7 @@ $ curl http://localhost:8000/v1/responses \
 
 ### 9.4 Native RL 生态
 
-![Native Support for Reinforcement Learning](slides/26_rl_frameworks.jpg)
+![Native Support for Reinforcement Learning](slides/26_rl_frameworks.webp)
 
 页上 logo 按屏幕排布：**verl、Open Instruct、SkyRL、PRIME-RL、unsloth、OpenRLHF、Pipeline RL、NVIDIA Cosmos、TRL（Transformer Reinforcement Learning）、AReaL lite（Lightning-Fast RL）、RLinf、Nemo RL、ROLL**。社区角色：vLLM 作为一等公民，承担快 **rollout**、快敏感数据生成、**in-flight weight updates**，并把前沿优化落到这些框架。
 
@@ -409,13 +409,13 @@ $ curl http://localhost:8000/v1/responses \
 
 ## 10. 支柱 2：SOTA 模型生态
 
-![Model ecosystem section](slides/27_model_ecosystem.jpg)
+![Model ecosystem section](slides/27_model_ecosystem.webp)
 
-![Broad Model Support](slides/28_broad_model_support.jpg)
+![Broad Model Support](slides/28_broad_model_support.webp)
 
 几乎覆盖主流文本生成模型；与模型实验室 day-0 协作。页上亮点含 **Kimi-K2、DeepSeek 3.2、GPT-OSS、GLM-4.6** 等，以及 Qwen3-Next / hybrid 高效内核相关致谢与博客链。
 
-![Transformers backend](slides/29_transformers_backend.jpg)
+![Transformers backend](slides/29_transformers_backend.webp)
 
 无原生实现时的退路：**Transformers backend**——模型写在 Transformers，仍用 vLLM 的 KV 管理与 continuous batching；视觉/语言均可；性能可接近纯 vLLM。推荐模型厂商走 out-of-tree registration 文档。博客：https://blog.vllm.ai/2025/04/11/transformers-backend.html
 
@@ -425,7 +425,7 @@ $ curl http://localhost:8000/v1/responses \
 
 ## 11. 准确率与性能 / CI
 
-![vLLM Prioritizes Accuracy](slides/30_prioritizes_accuracy.jpg)
+![vLLM Prioritizes Accuracy](slides/30_prioritizes_accuracy.webp)
 
 准确率流程：与模型方核对 **逐层 hidden states → 最终 logprobs → 宏观 benchmark**。左侧拼贴标题是 **gpt-oss Verified Correctness on vLLM**。屏幕上的评测命令与部署示例：
 
@@ -475,7 +475,7 @@ AIME 2025 (no tools) 一行在屏幕上用黄色底标出。
 
 口播：batch invariance / pairwise equivalence 帮助把训练与推理、不同 batch 之间的数值差钉死到实现错误。
 
-![vLLM Prioritizes Performance / CI](slides/31_prioritizes_performance_ci.jpg)
+![vLLM Prioritizes Performance / CI](slides/31_prioritizes_performance_ci.webp)
 
 左侧：**vLLM benchmark dashboard**（PyTorch HUD）  
 链接：https://hud.pytorch.org/benchmark/llms?repoName=vllm-project%2Fvllm  
@@ -498,14 +498,14 @@ AIME 2025 (no tools) 一行在屏幕上用黄色底标出。
 
 ## 12. 多模态与视觉模型
 
-![State of art vision model support](slides/32_vision_model_support.jpg)
+![State of art vision model support](slides/32_vision_model_support.webp)
 
 拼贴推文要点（OCR/屏幕）：
 
 - **Qwen3-VL** 系列（含 2B / 32B 等）day-0 支持
 - **DeepSeek-OCR**：光学上下文压缩；推文写明在 vLLM 上约 **~2500 tokens/s on A100-40G**，并写 **powered by vllm==0.8.5** 做 day-0 支持。视觉上下文可压到约 **20×**，**<10×** 时 OCR 准确率约 **97%**。还写明在 OmniDocBench 上用更少 vision tokens 超过 **GOT-OCR2.0** 与 **MinerU2.0**。vLLM 团队正与 DeepSeek 合作，把官方 DeepSeek-OCR 支持带进下一版。
 
-![Multi-Modality Trend in 2025](slides/33_multimodality_trend.jpg)
+![Multi-Modality Trend in 2025](slides/33_multimodality_trend.webp)
 
 趋势：
 
@@ -516,29 +516,29 @@ AIME 2025 (no tools) 一行在屏幕上用黄色底标出。
 
 ## 13. 支柱 3：引擎核心重写 V0→V1
 
-![Engine Revamping](slides/34_engine_revamping.jpg)
+![Engine Revamping](slides/34_engine_revamping.webp)
 
-![V1 blog announce](slides/35_v1_blog_announce.jpg)
+![V1 blog announce](slides/35_v1_blog_announce.webp)
 
 **2025-01-27** 博客：V1 alpha——基于约 **1.5 年** 经验重访设计、合并特性、简化代码；当时可用 `VLLM_USE_V1=1` 无感切换；目标成为默认引擎。口播/后续博客：到 **v0.11.0** 已移除最后的 V0 代码，完成迁移。
 
-![Key Challenge](slides/36_key_challenge_combine_opts.jpg)
+![Key Challenge](slides/36_key_challenge_combine_opts.webp)
 
 核心难题：**如何把大量彼此「理论上正交」的推理优化真正组合起来？**
 
-![Inference Optimizations list](slides/37_inference_optimizations.jpg)
+![Inference Optimizations list](slides/37_inference_optimizations.webp)
 
 调度相关与其它优化清单（屏幕）：Prefix Caching、Speculative Decoding、Chunked Prefills、Disaggregated Serving、Streaming Prefills、Jump-forward Decoding、Quantization、Cascade Attention、Structured Outputs、CPU KV Cache Offloading、Multi-LoRA Serving …
 
-![V0 feature matrix problem](slides/38_v0_feature_matrix_problem.jpg)
+![V0 feature matrix problem](slides/38_v0_feature_matrix_problem.webp)
 
 V0 **下三角/稀疏** 特性矩阵：很多组合是 ❌——理论上正交，工程上组合爆炸。
 
-![V0 vs V1 feature matrix](slides/39_v0_vs_v1_feature_matrix.jpg)
+![V0 vs V1 feature matrix](slides/39_v0_vs_v1_feature_matrix.webp)
 
 V1 侧大量变为 ✅，并扩展 Cascade Attention、Jump Decoding*、CPU Offloading*、Streaming Prefills* 等行。**两处黄色圆点（不是绿勾）**：① **Structured Outputs 行 × Multi-LoRA 列**；② **Jump Decoding* 行 × Multi-LoRA 列**。这两格表示部分支持或进行中，不能读成完整可用。口播：V1 的目标就是让「该开的优化能一起开」。
 
-![V1 Engine Highlights](slides/40_v1_engine_highlights.jpg)
+![V1 Engine Highlights](slides/40_v1_engine_highlights.webp)
 
 - Optimized Execution Loop & API Server  
 - Simple & Flexible Scheduler  
@@ -553,11 +553,11 @@ V1 侧大量变为 ✅，并扩展 Cascade Attention、Jump Decoding*、CPU Offl
 
 ## 14. Hybrid Allocator 与 KV Connector
 
-![Hybrid Allocator / Jenga](slides/41_hybrid_allocator_jenga.jpg)
+![Hybrid Allocator / Jenga](slides/41_hybrid_allocator_jenga.webp)
 
 长上下文常是 **full attention** 与 sliding window / linear / sparse / mamba 等 **交错** 的 hybrid。问题：异构显存如何管？引用 **Chen Zhang et al., Jenga: Effective Memory Management for Serving LLM with Heterogeneity, SOSP 2025**——图中有 per-request customized pages、各类 allocator/evictor。
 
-![KV Connector](slides/42_kv_connector.jpg)
+![KV Connector](slides/42_kv_connector.webp)
 
 灵活接口对接引擎内 KV；支持 **Custom KV connector**（外部缓存、传输、策略）。为 Disagg PD、多节点、prefix 共享等铺路。
 
@@ -565,9 +565,9 @@ V1 侧大量变为 ✅，并扩展 Cascade Attention、Jump Decoding*、CPU Offl
 
 ## 15. 支柱 4：硬件多样性与前沿
 
-![Hardware Diversity section](slides/43_hardware_diversity.jpg)
+![Hardware Diversity section](slides/43_hardware_diversity.webp)
 
-![InferenceMAX frontier hardware](slides/44_frontier_hardware_inferencemax.jpg)
+![InferenceMAX frontier hardware](slides/44_frontier_hardware_inferencemax.webp)
 
 **Enhanced Support for Frontier Hardware**——又一张 SemiAnalysis **InferenceMAX™** 图：
 
@@ -580,7 +580,7 @@ V1 侧大量变为 ✅，并扩展 Cascade Attention、Jump Decoding*、CPU Offl
 
 口播：NVIDIA Hopper→Blackwell；AMD MI300→325→355，TCO/性能叙事同步改善。vLLM 是 InferenceMAX 里的实现之一。
 
-![Hardware Plugin Ecosystems](slides/45_hardware_plugins.jpg)
+![Hardware Plugin Ecosystems](slides/45_hardware_plugins.webp)
 
 插件生态示例（屏幕）：**vllm-ascend、vllm-spyre、vllm-neuron、vllm-gaudi、vllm-metax、vllm-openvino、…**；另突出 **vLLM-TPU**——2025 年初启动、约 Q4 发布，面向 TPU 的编译器/编程范式重写（与 GPU 路径差异很大）。
 
@@ -588,13 +588,13 @@ V1 侧大量变为 ✅，并扩展 Cascade Attention、Jump Decoding*、CPU Offl
 
 ## 16. 支柱 5：分布式规模化与可运维
 
-![Distributed Scale Out](slides/46_distributed_scaleout.jpg)
+![Distributed Scale Out](slides/46_distributed_scaleout.webp)
 
-![Reference Architectures llm-d / Dynamo](slides/47_ref_arch_llmd_dynamo.jpg)
+![Reference Architectures llm-d / Dynamo](slides/47_ref_arch_llmd_dynamo.webp)
 
 参考架构对照：**llm-d** 与 **NVIDIA Dynamo**——Inference Gateway / Pool、Prefill vs Decode 变体、KV cache-aware routing、共享/独立 prefix caching、autoscaler 等（图密，细节以屏幕为准）。
 
-![Blogs Wide-EP and Router](slides/48_blogs_wide_ep_router.jpg)
+![Blogs Wide-EP and Router](slides/48_blogs_wide_ep_router.webp)
 
 并排博客截图要点：
 
@@ -612,7 +612,7 @@ V1 侧大量变为 ✅，并扩展 Cascade Attention、Jump Decoding*、CPU Offl
 - Rust、轻量；fork 自 SGLang gateway 并简化；可能回并主仓；大规模 gateway 能力或与 SGLang 侧再统一  
 - 智能负载均衡 + Prefill/Decode disagg 支持
 
-![State recap pillars](slides/49_state_recap_pillars.jpg)
+![State recap pillars](slides/49_state_recap_pillars.webp)
 
 五条回顾：**Towards Agentic & RL Workflow · Ecosystem of SOTA Models · Revamping of the Core · Diversity and the Frontier · Scale Out, Usability, and Operability**。
 
@@ -620,7 +620,7 @@ V1 侧大量变为 ✅，并扩展 Cascade Attention、Jump Decoding*、CPU Offl
 
 ## 17. 2026：通往 v1.0.0
 
-![2026 Focus path to v1.0.0](slides/50_2026_focus_v1.jpg)
+![2026 Focus path to v1.0.0](slides/50_2026_focus_v1.webp)
 
 标题：**2026 Focus: A path for v1.0.0**
 
@@ -638,18 +638,18 @@ V1 侧大量变为 ✅，并扩展 Cascade Attention、Jump Decoding*、CPU Offl
 
 ## 18. 收束与 Get Involved
 
-![Mission links](slides/51_mission_links.jpg)
+![Mission links](slides/51_mission_links.webp)
 
 链接：GitHub / Twitter / Slack / Open Collective / LinkedIn。
 
-![Get involved](slides/52_get_involved.jpg)
+![Get involved](slides/52_get_involved.webp)
 
 - Contribute：评 PR、RFC、good first issue  
 - Feedback：录像邮件回复；或直接评本页  
 - Slack：slack.vllm.ai  
 - Red Hat 招人：把开源 LLM + vLLM 带进企业
 
-![Thank you](slides/53_thank_you.jpg)
+![Thank you](slides/53_thank_you.webp)
 
 **Thank you, and see you in two weeks!**（本页仅作收束，不当问答图。）
 
@@ -661,7 +661,7 @@ V1 侧大量变为 ✅，并扩展 Cascade Attention、Jump Decoding*、CPU Offl
 
 ### Q1：vLLM-Omni 的 DiT / diffusion engine 时间表？
 
-![Q&A Omni DiT](slides/54_qa_omni_dit.jpg)
+![Q&A Omni DiT](slides/54_qa_omni_dit.webp)
 
 - Michael 理解：问的是 **diffusion transformer 引擎本身**，而不是「Omni 能不能跑这类模型」（已经能支持一部分）。  
 - Simon：Omni 已有 **diffuser backend**，并在接更多优化引擎（如 **FastVideo** 等）；是否大量复用「VL 侧」代码仍开放。Omni **刻意放在主仓外**，当作实验/原型，架构可剧烈演变。  
@@ -669,21 +669,21 @@ V1 侧大量变为 ✅，并扩展 Cascade Attention、Jump Decoding*、CPU Offl
 
 ### Q2：CPU 镜像会上 Docker Hub 吗？
 
-![Q&A CPU Docker Hub](slides/55_qa_cpu_dockerhub.jpg)
+![Q&A CPU Docker Hub](slides/55_qa_cpu_dockerhub.webp)
 
 聊天可见类似 *will we have cpu images finally available on dockerHub…*  
 **答：会。** 也在做更好的 **PyPI** 体验；已有 **vllm-tpu** 包思路；还在推进 **ROCm / AMD** 等可 pip 安装的 UX，把各硬件后端用起来更容易。
 
 ### Q3：2026 还会有大量 rewrite 吗？（Zhyfra / 混合模型用户）
 
-![Q&A rewrites 2026](slides/56_qa_rewrites_2026.jpg)
+![Q&A rewrites 2026](slides/56_qa_rewrites_2026.webp)
 
 听众：内部用 vLLM 跑 hybrid；去年贡献过模型；V0→V1 增加了内部管理复杂度。  
 Simon：2026 **会有重写，但不会再像 V0→V1 那样整引擎翻掉**；按硬件变化（CPU 相对 GPU 更「慢」）、分布式、**全 hybrid / streaming input** 等需求做 **小范围、边界清晰** 的改动（如 MoE、DP）。路线图强调 **接口稳定（尤其模型侧）**；引擎侧若能换来更好准确率/稳定性/性能仍会动。
 
 ### Q4：Triton attention 与其它 backend 的规划？
 
-![Q&A attention backends](slides/57_qa_attention_backends.jpg)
+![Q&A attention backends](slides/57_qa_attention_backends.webp)
 
 - 文档可能过时；已有正式 **attention backend / attention config**；**Triton** 已列入且常用。  
 - FlashAttention 仍用于 float32、怪异特性、encoder-only 等。  
@@ -692,13 +692,13 @@ Simon：2026 **会有重写，但不会再像 V0→V1 那样整引擎翻掉**；
 
 ### Q5：FlexAttention 会变快吗？
 
-![Q&A FlexAttention](slides/58_qa_flex_attention.jpg)
+![Q&A FlexAttention](slides/58_qa_flex_attention.webp)
 
 Michael：主要靠 **PyTorch / torch.compile** 团队；灵活性与极致性能难兼得，新 GPU 上连 Triton 都吃力。FlexAttention 新加 **cute DSL** 后端，比 Triton 生成路径更乐观；vLLM 侧做的人不多。
 
 ### Q6：flag 老改怎么办？（迪拜 MLOps，chunk prefill 等）
 
-![Q&A flags stability](slides/59_qa_flags_stability.jpg)
+![Q&A flags stability](slides/59_qa_flags_stability.webp)
 
 用户：同一能力在不同版本有 **3–4 个 flag**，希望跨大版本保持一个名字。  
 Michael：同意有时改太勤；有正式 **deprecation policy**——旧 flag 警告并至少保留 **两个 release**。**Chunk prefill** 在 V1 已是一等公民、默认开启，完整「关掉」的支持本身就暧昧，在 Disagg PD 的 prefill 节点也仍合理。愿在 **1.0** 对用户接口更严格。  
@@ -706,7 +706,7 @@ Michael：同意有时改太勤；有正式 **deprecation policy**——旧 flag
 
 ### 结束
 
-![Closing](slides/60_closing.jpg)
+![Closing](slides/60_closing.webp)
 
 感谢全年参与；祝假期、欢迎 side project hacking；**See you next year**（一月周会见）。
 

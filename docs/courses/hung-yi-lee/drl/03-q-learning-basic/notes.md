@@ -38,11 +38,11 @@
 
 ## 1. 开场与课程大纲
 
-![标题页：Q-Learning, Hung-yi Lee](slides/01_title.jpg)
+![标题页：Q-Learning, Hung-yi Lee](slides/01_title.webp)
 
 老师开场说明：**Q-learning 是什么**。在 machine learning 那门课里其实已经简单介绍过 Q-learning，今天先**很快地复习一下**，接下来会讲一些**之前没有讲过的 Q-learning tips**，最后讲 **Q-learning 怎么用在 continuous 的 action 上**。
 
-![课程大纲 Outline](slides/02_outline.jpg)
+![课程大纲 Outline](slides/02_outline.webp)
 
 大纲页列出三部分：
 
@@ -56,7 +56,7 @@
 
 ## 2. Critic 与状态价值函数 $V^\pi(s)$
 
-![Critic：V^π 的定义与 Space Invaders 例子，右上角橙色提示框](slides/03_critic_space_invaders.jpg)
+![Critic：V^π 的定义与 Space Invaders 例子，右上角橙色提示框](slides/03_critic_space_invaders.webp)
 
 ### 2.1 Q-learning 是 value-based 的方法
 
@@ -101,7 +101,7 @@ $V^\pi(s)$ 的意思是：拿 $\pi$ 去跟环境互动，当 actor $\pi$ **看�
 
 ## 3. 漫画例子：《棋魂》中的阿光与“大马步飞”
 
-![Critic 漫画页：左侧板书两行 V(大马步飞) = bad / good](slides/04_critic_hikaru_no_go.jpg)
+![Critic 漫画页：左侧板书两行 V(大马步飞) = bad / good](slides/04_critic_hikaru_no_go.webp)
 
 老师接着用《棋魂》的一段漫画来说明“critic 的输出和 actor 有关”。（这一段约 03:31–04:40，字幕没有收录，以下根据音频和画面整理。）
 
@@ -128,7 +128,7 @@ $V^\pi(s)$ 的意思是：拿 $\pi$ 去跟环境互动，当 actor $\pi$ **看�
 
 ## 4. 如何估计 $V^\pi(s)$：Monte-Carlo（MC）方法
 
-![How to estimate V^π(s)：Monte-Carlo (MC) based approach](slides/05_estimate_v_monte_carlo.jpg)
+![How to estimate V^π(s)：Monte-Carlo (MC) based approach](slides/05_estimate_v_monte_carlo.webp)
 
 老师提出问题：**怎么衡量这个 state value function？怎么衡量 $V^\pi(s)$？有两种不同的做法。** 他还预告：这种 critic 怎么演变成可以真的拿来采取 action，是等一下要讲的内容；现在先问**怎么 estimate 这些 critic**。
 
@@ -146,7 +146,7 @@ $V^\pi(s)$ 的意思是：拿 $\pi$ 去跟环境互动，当 actor $\pi$ **看�
 
 ## 5. 如何估计 $V^\pi(s)$：Temporal-difference（TD）方法
 
-![How to estimate V^π(s)：Temporal-difference (TD) approach](slides/06_estimate_v_td.jpg)
+![How to estimate V^π(s)：Temporal-difference (TD) approach](slides/06_estimate_v_td.webp)
 
 第二种：**Temporal-difference (TD) approach**。
 
@@ -181,7 +181,7 @@ $$V^\pi(s_t) - V^\pi(s_{t+1}) \longleftrightarrow r_t$$
 
 ## 6. MC 与 TD 的比较
 
-![MC v.s. TD：Larger variance / Smaller variance / May be inaccurate](slides/07_mc_vs_td.jpg)
+![MC v.s. TD：Larger variance / Smaller variance / May be inaccurate](slides/07_mc_vs_td.webp)
 
 ### 6.1 MC 的问题：方差大
 
@@ -206,7 +206,7 @@ $$V^\pi(s_t) - V^\pi(s_{t+1}) \longleftrightarrow r_t$$
 
 ## 7. MC 与 TD 的例子（Sutton, Example 6.4）
 
-![MC v.s. TD 例子：[Sutton, v2, Example 6.4]](slides/08_mc_vs_td_sutton_example.jpg)
+![MC v.s. TD 例子：[Sutton, v2, Example 6.4]](slides/08_mc_vs_td_sutton_example.webp)
 
 这张图用来说明 TD 和 MC 的差异。右上角标注 **[Sutton, v2, Example 6.4]**。
 
@@ -257,7 +257,7 @@ $s_b$ 在 **8 场游戏里都出现过**，其中 **6 场得到 reward 1**，**2
 
 ## 8. 另一种 Critic：状态-动作价值函数 $Q^\pi(s,a)$
 
-![Another Critic：Q^π(s,a) 的两种网络写法](slides/09_another_critic_q_function.jpg)
+![Another Critic：Q^π(s,a) 的两种网络写法](slides/09_another_critic_q_function.webp)
 
 ### 8.1 定义
 
@@ -284,7 +284,7 @@ $s_b$ 在 **8 场游戏里都出现过**，其中 **6 场得到 reward 1**，**2
 
 ## 9. Pong 例子：不同状态下各动作的 Q 值
 
-![State-action value function：Pong 四个画面与 Action-Values (Q) 柱状图](slides/10_pong_state_action_value.jpg)
+![State-action value function：Pong 四个画面与 Action-Values (Q) 柱状图](slides/10_pong_state_action_value.webp)
 
 老师说这是文献上的结果。关于作业他提到：**作业 4-1 是 Pong 这个游戏**，并更正说**作业 4-2 不是玩这个，是玩打砖块**。如果在作业 4-1 的 Pong 游戏里 estimate Q function，看到的结果可能就像这张图。
 
@@ -317,7 +317,7 @@ $s_b$ 在 **8 场游戏里都出现过**，其中 **6 场得到 reward 1**，**2
 
 ## 10. Q-learning 的基本循环
 
-![Another Way to use Critic: Q-Learning 循环图](slides/11_q_learning_cycle.jpg)
+![Another Way to use Critic: Q-Learning 循环图](slides/11_q_learning_cycle.webp)
 
 虽然表面上 learn 一个 Q function 只能拿来评估某个 actor $\pi$ 的好坏，**但实际上只要有了这个 Q function，就可以做 reinforcement learning，就可以决定要采取哪一个 action**。
 
@@ -334,7 +334,7 @@ $s_b$ 在 **8 场游戏里都出现过**，其中 **6 场得到 reward 1**，**2
 
 ## 11. “更好”的定义与 $\pi'(s)=\arg\max_a Q^\pi(s,a)$
 
-![Q-Learning：更好的定义、argmax 公式与两条补充说明](slides/12_q_learning_better_policy.jpg)
+![Q-Learning：更好的定义、argmax 公式与两条补充说明](slides/12_q_learning_better_policy.webp)
 
 休息后继续讲这一页。
 
@@ -364,7 +364,7 @@ $$\pi'(s) = \arg\max_a Q^\pi(s,a)$$
 
 ## 12. 证明：$\pi'$ 一定比 $\pi$ 好
 
-![Q-Learning 证明页（完整）](slides/13_q_learning_proof.jpg)
+![Q-Learning 证明页（完整）](slides/13_q_learning_proof.webp)
 
 老师先说明：下一页要证明**为什么用 Q function 决定出来的 $\pi'$ 一定比 $\pi$ 好**。**如果觉得没办法 follow，也没关系，只要记得这个结果。**
 
@@ -418,7 +418,7 @@ $$\le E[r_{t+1} + r_{t+2} + Q^\pi(s_{t+2}, \pi'(s_{t+2})) \mid \cdots]\ \cdots\ 
 
 ## 13. Tip 1：Target Network
 
-![Target Network：左边 Q 更新，右边 target network 固定](slides/14_target_network.jpg)
+![Target Network：左边 Q 更新，右边 target network 固定](slides/14_target_network.webp)
 
 老师开始讲 Q-learning 中 **typically 一定会用到的 tips**，第一个是 **target network**。
 
@@ -463,7 +463,7 @@ learn Q function 时也会用到 TD 的概念：收集到一笔 data，在 $s_t$
 
 ## 14. Tip 2：Exploration（$\varepsilon$-greedy 与 Boltzmann Exploration）
 
-![Exploration：a1/a2/a3 的 Q 值示意、Epsilon Greedy 与 Boltzmann Exploration](slides/15_exploration.jpg)
+![Exploration：a1/a2/a3 的 Q 值示意、Epsilon Greedy 与 Boltzmann Exploration](slides/15_exploration.webp)
 
 ### 14.1 Q function 的 policy 是确定性的
 
@@ -521,7 +521,7 @@ $$P(a \mid s) = \frac{\exp(Q(s,a))}{\sum_a \exp(Q(s,a))}$$
 
 ## 15. Tip 3：Replay Buffer 与 Off-policy
 
-![Replay Buffer：Buffer 中的 exp，Sample a batch，Off-policy](slides/16_replay_buffer.jpg)
+![Replay Buffer：Buffer 中的 exp，Sample a batch，Off-policy](slides/16_replay_buffer.webp)
 
 ### 15.1 做法
 
@@ -566,7 +566,7 @@ $$P(a \mid s) = \frac{\exp(Q(s,a))}{\sum_a \exp(Q(s,a))}$$
 
 ## 16. Typical Q-Learning Algorithm
 
-![Typical Q-Learning Algorithm](slides/17_typical_q_learning_algorithm.jpg)
+![Typical Q-Learning Algorithm](slides/17_typical_q_learning_algorithm.webp)
 
 幻灯片原文：
 

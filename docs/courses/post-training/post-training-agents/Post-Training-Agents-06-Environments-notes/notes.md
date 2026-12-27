@@ -106,15 +106,15 @@
 
 ## 1. 开场与系列位置
 
-![标题页：Training Agents Class 4 agent environments](slides/01_title.jpg)
+![标题页：Training Agents Class 4 agent environments](slides/01_title.webp)
 
-![直播开场画面](slides/l01_live_title.jpg)
+![直播开场画面](slides/l01_live_title.webp)
 
 Ben 开场：这是 **Training Agents** 系列的 **第四场**，主题是 **agent / RL environments**。格式与前几场相同——他先讲概念，**Sergio Paniego** 再带可复现实验与产物链接。Sergio 会先退到各平台评论区答疑。
 
-![系列进度：SFT → Distillation → GRPO → RL Envs](slides/02_series_so_far.jpg)
+![系列进度：SFT → Distillation → GRPO → RL Envs](slides/02_series_so_far.webp)
 
-![直播：系列进度页](slides/l02_live_series.jpg)
+![直播：系列进度页](slides/l02_live_series.webp)
 
 投影片主句：
 
@@ -133,7 +133,7 @@ Ben 开场：这是 **Training Agents** 系列的 **第四场**，主题是 **ag
 
 ## 2. Class 3 回顾：稀疏奖励与组内变异
 
-![Recap of Class 3](slides/03_recap_class3.jpg)
+![Recap of Class 3](slides/03_recap_class3.webp)
 
 投影片三点（与口播一致）：
 
@@ -147,9 +147,9 @@ Ben 开场：这是 **Training Agents** 系列的 **第四场**，主题是 **ag
 
 ## 3. 为何需要环境
 
-![Why environments](slides/04_why_environments.jpg)
+![Why environments](slides/04_why_environments.webp)
 
-![直播：Why environments](slides/l03_live_why_env.jpg)
+![直播：Why environments](slides/l03_live_why_env.webp)
 
 投影片时间线：**Pretraining（whole web）→ SFT（curated data）→ RLHF（humans judge）→ RLVR/GRPO（verifiers judge）**。
 
@@ -165,9 +165,9 @@ Ben 开场：这是 **Training Agents** 系列的 **第四场**，主题是 **ag
 
 ## 4. 环境是什么：观测、工具、奖励
 
-![What's an environment](slides/05_whats_an_environment.jpg)
+![What's an environment](slides/05_whats_an_environment.webp)
 
-![a world that an actor acts in](slides/06_world_actor_acts.jpg)
+![a world that an actor acts in](slides/06_world_actor_acts.webp)
 
 Ben 给的工作定义（口播大意）：
 
@@ -183,9 +183,9 @@ Ben 给的工作定义（口播大意）：
 
 ## 5. 实例：把 GitHub PR 拆成环境
 
-![git pull request as environment](slides/07_git_pr_as_env.jpg)
+![git pull request as environment](slides/07_git_pr_as_env.webp)
 
-![直播：PR 作环境](slides/l04_live_pr_env.jpg)
+![直播：PR 作环境](slides/l04_live_pr_env.webp)
 
 常见做法：把一次 **pull request** 拆成强化学习环境。
 
@@ -201,11 +201,11 @@ Ben 给的工作定义（口播大意）：
 
 ## 6. 能力循环：从 harness 发现到训练
 
-![what does the ecosystem look like today?](slides/08_ecosystem_today.jpg)
+![what does the ecosystem look like today?](slides/08_ecosystem_today.webp)
 
-![capability / MATTER cycle](slides/09_capability_cycle.jpg)
+![capability / MATTER cycle](slides/09_capability_cycle.webp)
 
-![直播：能力循环](slides/l05_live_matter.jpg)
+![直播：能力循环](slides/l05_live_matter.webp)
 
 Ben 把生态描述成 **capability cycle**（投影片注明灵感来自 Pustejovsky & Stubbs 的 **MATTER Cycle**，以及「水循环」类比）：
 
@@ -220,13 +220,13 @@ Ben 把生态描述成 **capability cycle**（投影片注明灵感来自 Pustej
 
 ## 7. Agentic 执行环境与训练环
 
-![Agentic execution environment](slides/10_agentic_execution_env.jpg)
+![Agentic execution environment](slides/10_agentic_execution_env.webp)
 
-![The agentic training loop](slides/11_agentic_training_loop.jpg)
+![The agentic training loop](slides/11_agentic_training_loop.webp)
 
-![直播：训练环](slides/l06_live_training_loop.jpg)
+![直播：训练环](slides/l06_live_training_loop.webp)
 
-![直播：sandbox 与 verifier 分离](slides/l07_live_sandbox_verifier.jpg)
+![直播：sandbox 与 verifier 分离](slides/l07_live_sandbox_verifier.webp)
 
 口播关键结构：
 
@@ -246,7 +246,7 @@ Ben 把生态描述成 **capability cycle**（投影片注明灵感来自 Pustej
 2. **Runtime**：算力、软件依赖、代码树等。  
 3. **Grading**：verifier / reward / rubric → 学习信号。
 
-![Same idea, for LLM agents](slides/14_same_idea_llm_agents.jpg)
+![Same idea, for LLM agents](slides/14_same_idea_llm_agents.webp)
 
 投影片映射：
 
@@ -262,15 +262,15 @@ Ben 把生态描述成 **capability cycle**（投影片注明灵感来自 Pustej
 
 ## 8. 环境的三种用法：评测 / RL / 蒸馏
 
-![how can I use an RL environment?](slides/15_how_use_env.jpg)
+![how can I use an RL environment?](slides/15_how_use_env.webp)
 
-![1 · Evaluation](slides/16_use_evaluation.jpg)
+![1 · Evaluation](slides/16_use_evaluation.webp)
 
-![2 · Reinforcement learning](slides/17_use_rl.jpg)
+![2 · Reinforcement learning](slides/17_use_rl.webp)
 
-![3 · Distillation](slides/18_use_distillation.jpg)
+![3 · Distillation](slides/18_use_distillation.webp)
 
-![直播：用法总览](slides/l08_live_uses.jpg)
+![直播：用法总览](slides/l08_live_uses.webp)
 
 口播建议的起步顺序：
 
@@ -285,9 +285,9 @@ Ben 把生态描述成 **capability cycle**（投影片注明灵感来自 Pustej
 
 ## 9. 合同：reset() 与 step()
 
-![The simple contract: reset() and step()](slides/20_reset_step_contract.jpg)
+![The simple contract: reset() and step()](slides/20_reset_step_contract.webp)
 
-![直播：reset / step](slides/l09_live_reset_step.jpg)
+![直播：reset / step](slides/l09_live_reset_step.webp)
 
 投影片：合同由 **OpenAI Gym（2016）** 定义；仓库已归档，API 由 **Gymnasium** 延续。几乎一切后续系统都说某种方言。
 
@@ -303,9 +303,9 @@ Ben 把生态描述成 **capability cycle**（投影片注明灵感来自 Pustej
 
 ## 10. OpenEnv：公共插座与 CLI
 
-![OpenEnv: the common socket](slides/21_openenv.jpg)
+![OpenEnv: the common socket](slides/21_openenv.webp)
 
-![直播：OpenEnv](slides/l10_live_openenv.jpg)
+![直播：OpenEnv](slides/l10_live_openenv.webp)
 
 投影片要点：
 
@@ -321,7 +321,7 @@ Ben 把生态描述成 **capability cycle**（投影片注明灵感来自 Pustej
 - Hub 上可见从 Atari / **Wordle** / Pong，到自动驾驶、邮件分拣、项目管理、编码、终端等；口播称大约有 **约 4000** 个环境可浏览（数量随时间变，**以 Hub 为准**）。  
 - 提到当日 **DeepSeek 类论文**里「自动判断任务是否可做成环境 → 生成 → 校验 → 训练」的流水线；OpenEnv CLI 正朝「让 agent 帮你建环境」的方向靠。
 
-![Build an env: a tool + a reward](slides/22_build_tool_reward.jpg)
+![Build an env: a tool + a reward](slides/22_build_tool_reward.webp)
 
 构建形态：
 
@@ -329,9 +329,9 @@ Ben 把生态描述成 **capability cycle**（投影片注明灵感来自 Pustej
 - **Rubric 给结局打分**。  
 - 另一形态是 **单一 typed action**（Demo 环境采用这种）。
 
-![openenv CLI](slides/23_openenv_cli.jpg)
+![openenv CLI](slides/23_openenv_cli.webp)
 
-![直播：CLI](slides/l11_live_cli.jpg)
+![直播：CLI](slides/l11_live_cli.webp)
 
 ```text
 openenv init       # 创建新环境（可跑通的样板 + 基础奖励）
@@ -368,7 +368,7 @@ Ben 的回答（口播大意，**无银弹**）：
 
 ## 12. Sergio：相对 Class 3 只加一个盒子
 
-![Same loop as Class 3, one new box](slides/24_same_loop_plus_env.jpg)
+![Same loop as Class 3, one new box](slides/24_same_loop_plus_env.webp)
 
 Sergio：系列主线仍是 **coding agents**。相对 Class 3：
 
@@ -380,9 +380,9 @@ Sergio：系列主线仍是 **coding agents**。相对 Class 3：
 
 ## 13. TRL 白盒连接：environment_factory
 
-![TRL: the simple connection](slides/25_trl_simple_connection.jpg)
+![TRL: the simple connection](slides/25_trl_simple_connection.webp)
 
-![直播：environment_factory 代码](slides/l12_live_trl_env_factory.jpg)
+![直播：environment_factory 代码](slides/l12_live_trl_env_factory.webp)
 
 投影片：
 
@@ -397,9 +397,9 @@ Sergio：系列主线仍是 **coding agents**。相对 Class 3：
 
 ## 14. Demo 1：Qwen3-1.7B × MBPP
 
-![Demo: the simple connection](slides/26_demo_simple_mbpp.jpg)
+![Demo: the simple connection](slides/26_demo_simple_mbpp.webp)
 
-![直播：Demo 1 投影片](slides/l13_live_demo1_slide.jpg)
+![直播：Demo 1 投影片](slides/l13_live_demo1_slide.webp)
 
 | 项 | 内容（以屏幕 / README 为准） |
 | --- | --- |
@@ -418,15 +418,15 @@ Sergio：系列主线仍是 **coding agents**。相对 Class 3：
 - Trackio：`sergiopaniego/trackio-training-agents-4`  
 - 模型：`sergiopaniego/qwen3-1.7b-mbpp-grpo`
 
-![直播：MBPP 数据集页](slides/l14_live_mbpp_dataset.jpg)
+![直播：MBPP 数据集页](slides/l14_live_mbpp_dataset.webp)
 
 现场：环境部署在 **HF Space（CPU 即可）**，可并行多会话；代码在隔离会话里跑，跑完销毁。
 
 ### 读曲线：为什么 train/reward 会「抖」
 
-![直播：Trackio eval 上升](slides/l15_live_trackio_eval.jpg)
+![直播：Trackio eval 上升](slides/l15_live_trackio_eval.webp)
 
-![直播：train reward 上下跳](slides/l16_live_trackio_train_bounce.jpg)
+![直播：train reward 上下跳](slides/l16_live_trackio_train_bounce.webp)
 
 Sergio 强调（与脚本 README 一致）：
 
@@ -440,9 +440,9 @@ README 补充（建议对照，便于复现）：同一次 run 上 `train/reward
 
 ## 15. 白盒 vs 黑盒：谁拥有 loop
 
-![Two kinds of connections: white/black box](slides/27_white_black_box.jpg)
+![Two kinds of connections: white/black box](slides/27_white_black_box.webp)
 
-![直播：白盒 / 黑盒](slides/l17_live_white_black.jpg)
+![直播：白盒 / 黑盒](slides/l17_live_white_black.webp)
 
 | | **White box** | **Black box** |
 | --- | --- | --- |
@@ -457,9 +457,9 @@ README 补充（建议对照，便于复现）：同一次 run 上 `train/reward
 
 ## 16. Capture proxy 与 AsyncGRPO
 
-![How the capture works](slides/28_capture_proxy.jpg)
+![How the capture works](slides/28_capture_proxy.webp)
 
-![直播：capture proxy](slides/l18_live_capture_proxy.jpg)
+![直播：capture proxy](slides/l18_live_capture_proxy.webp)
 
 黑盒关键技巧：**transparent capture proxy** 插在 harness 与 **vLLM** 之间：
 
@@ -467,9 +467,9 @@ README 补充（建议对照，便于复现）：同一次 run 上 `train/reward
 - Proxy **记录每次调用的精确 token ids + logprobs**（不重新 tokenize）。  
 - 轨迹图回传给 trainer，才能 **token-exact** 地做策略更新。
 
-![TRL: the black-box connection](slides/29_trl_black_box.jpg)
+![TRL: the black-box connection](slides/29_trl_black_box.webp)
 
-![直播：AsyncGRPO / harness worker 代码](slides/l19_live_async_code.jpg)
+![直播：AsyncGRPO / harness worker 代码](slides/l19_live_async_code.webp)
 
 投影片强调：
 
@@ -488,11 +488,11 @@ README 补充（建议对照，便于复现）：同一次 run 上 `train/reward
 
 ## 17. Demo 2：OpenCode × DeepCoder × HF Sandboxes
 
-![Demo using a real coding agent](slides/30_demo_opencode.jpg)
+![Demo using a real coding agent](slides/30_demo_opencode.webp)
 
-![直播：DeepCoder 数据](slides/l20_live_deepcoder.jpg)
+![直播：DeepCoder 数据](slides/l20_live_deepcoder.webp)
 
-![直播：Demo 2 奖励曲线](slides/l21_live_demo2_reward.jpg)
+![直播：Demo 2 奖励曲线](slides/l21_live_demo2_reward.webp)
 
 | 项 | 内容（以屏幕为准） |
 | --- | --- |
@@ -521,9 +521,9 @@ README 补充（建议对照，便于复现）：同一次 run 上 `train/reward
 
 ## 18. Harbor：一个入口接多种 coding harness
 
-![Black box: Harbor via OpenEnv](slides/32_harbor_via_openenv.jpg)
+![Black box: Harbor via OpenEnv](slides/32_harbor_via_openenv.webp)
 
-![直播：Harbor](slides/l22_live_harbor.jpg)
+![直播：Harbor](slides/l22_live_harbor.webp)
 
 投影片结构：
 
@@ -539,7 +539,7 @@ README 补充（建议对照，便于复现）：同一次 run 上 `train/reward
 
 ## 19. 投影片：Reward hacking 搬进整个盒子
 
-![Reward hacking moves into the env](slides/33_reward_hacking.jpg)
+![Reward hacking moves into the env](slides/33_reward_hacking.webp)
 
 > 说明：该页在官方投影片与视频描述中明确列出。中段口播用「旁路指标」讨论了如何察觉 hacking；**下列两则具体案例以投影片文字为准**（勿把未听清的口播细节当成现场逐步演示）。
 
@@ -554,7 +554,7 @@ Class 3 可被刷的是 **奖励函数**；在环境里，可被刷的是 **整�
 
 ## 20. 本场收束与系列总图
 
-![What we covered today](slides/34_what_we_covered.jpg)
+![What we covered today](slides/34_what_we_covered.webp)
 
 投影片收束：
 
@@ -564,7 +564,7 @@ Class 3 可被刷的是 **奖励函数**；在环境里，可被刷的是 **整�
 - 训练：用 `environment_factory` 指向 **GRPOTrainer / AsyncGRPOTrainer**，或用 Harbor 数据集做 token-exact rollout。  
 - **信任住在环境里。**
 
-![The series, in one picture](slides/35_series_one_picture.jpg)
+![The series, in one picture](slides/35_series_one_picture.webp)
 
 | 阶段 | 动作词 | 信号 | 模型在做什么 |
 | --- | --- | --- | --- |
@@ -573,7 +573,7 @@ Class 3 可被刷的是 **奖励函数**；在环境里，可被刷的是 **整�
 | GRPO | reward | **每次尝试一个数** | 先行动 |
 | Environments | act | **行动之后一个数** | 先行动 |
 
-![More resources](slides/36_more_resources.jpg)
+![More resources](slides/36_more_resources.webp)
 
 延伸：`AdithyaSK/rl-environments-guide`、Repo2RLEnv、Adithya 的 slides 合集、`HuggingEnvs` 等。
 
@@ -581,7 +581,7 @@ Class 3 可被刷的是 **奖励函数**；在环境里，可被刷的是 **整�
 
 ## 21. 收尾 Q&A
 
-![直播 Q&A](slides/l23_live_qa.jpg)
+![直播 Q&A](slides/l23_live_qa.webp)
 
 **复现**：脚本页写明硬件；OpenCode 示例更复杂，细节见 Sergio 博客。口播称整套实验算力大约 **几美元量级**（**以你账号计价为准**）。
 

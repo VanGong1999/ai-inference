@@ -34,7 +34,7 @@
 - **disable_eagle_block_drop**：投机解码里默认会丢掉最后一个前缀 cache block；打开这个开关后可以保留它。
 - **MXFP4 / MXFP8**：权重和注意力的量化配置。K3 总参数 2.8T 以 MXFP4 计；服务时可以走「MXFP8 attention + MXFP4 experts」的双配置 checkpoint。
 
-![标题页](../slides/15_ppt_01.jpg)
+![标题页](../slides/15_ppt_01.webp)
 
 *官方课件第 1 页。*
 
@@ -44,7 +44,7 @@
 
 `[0:00:00]` 起两位主讲自我介绍。刘子靖称年初加入 Inferact，主要做生产部署与模型上线。黄梓铭称两个月前加入，入职约一个月时就在开源侧做了 Kimi K3 的对接；从 **7 月底到现在**一直在对接之后继续优化，并把 K3 布到他们的生产环境。今天分享的就是这些工作。
 
-![K3 模型结构](../slides/15_ppt_02.jpg)
+![K3 模型结构](../slides/15_ppt_02.webp)
 
 *官方课件第 2 页。*
 
@@ -57,7 +57,7 @@
 
 简化层栈：前面是 ViT，后面在「KDA linear attention + LatentMoE」和「MLA attention + LatentMoE」之间按 **3× / 1×** 重复。
 
-![生产到底要什么](../slides/15_ppt_03.jpg)
+![生产到底要什么](../slides/15_ppt_03.webp)
 
 *官方课件第 3 页。工作负载和 SLA 一起决定 serving envelope。*
 
@@ -77,7 +77,7 @@
 - p50 Throughput（TPS）**> 40**
 - Expected Min Cache Rate **> 80%**
 
-![生产部署全景](../slides/15_ppt_04.jpg)
+![生产部署全景](../slides/15_ppt_04.webp)
 
 *官方课件第 4 页。多集群 GB300，Prefill 与 Decode 分成两个池。*
 
@@ -123,7 +123,7 @@
 
 中间 `[0:19:12]`–`[0:30:52]` 的问答已写在上一节。第 5 页起回到如何在 SLA 约束下判断瓶颈。
 
-![如何理解瓶颈](../slides/15_ppt_05.jpg)
+![如何理解瓶颈](../slides/15_ppt_05.webp)
 
 *官方课件第 5 页。*
 
@@ -134,7 +134,7 @@
 
 口播补充了「为什么要把机器内存连起来」的直觉：大部分用户的 session 会在 **分钟到几小时、十几小时** 内完成，并不是把一个月的历史都存在线上。当你有几十 TB 到 **300 TB** 量级的分布式 KV 时，基本上可以把当前并发用户的历史都留下来。好处有两层：① 不用重算，**TTFT 更短**；② 省下来的计算力可以拿去接新的 session，**整体 QPS 上限被拉高**。第三点是负载均衡，见下。
 
-![分布式 KV：把池子扩大约 100 倍](../slides/15_ppt_06.jpg)
+![分布式 KV：把池子扩大约 100 倍](../slides/15_ppt_06.webp)
 
 *官方课件第 6 页。*
 
@@ -148,7 +148,7 @@
 
 还有一句经验：**缓存命中每提升约 1%，整体 token 吞吐大约提升 2%。** 分布式 KV 还把缓存问题和路由问题解耦。口播把「解耦」讲得很具体：没有分布式 KV 时，路由必须同时考虑两件事——负载要均匀，又想把请求发给 **已经有这份历史 KV** 的实例。一旦某个实例特别「受欢迎」，占用已经到 80%、其他实例还在 50%，就会陷入苦恼：再发给它更不均衡，不发给它又要做很多不必要的重算。有了分布式 KV store，**路由只关心负载，KV 复用交给 store**，两个问题用两个组件分别解决。备忘里补充：共享的 system prompt / 媒体也可以进这层缓存。
 
-![Mooncake Store 部署示例](../slides/15_ppt_07.jpg)
+![Mooncake Store 部署示例](../slides/15_ppt_07.webp)
 
 *官方课件第 7 页。例子是两台 GB300 NVL72 机柜。*
 
@@ -160,7 +160,7 @@ CPU 节点跑 **Mooncake Master（2 副本）+ etcd（3 副本）**，负责 met
 
 ## 第 3 章 图像在多轮智能体请求里怎么缓存 `[0:30:52]` 起（与分布式 KV 同一大段，问答在 `[0:45:51]`）
 
-![一张图从 URL 走到推理](../slides/15_ppt_08.jpg)
+![一张图从 URL 走到推理](../slides/15_ppt_08.webp)
 
 *官方课件第 8 页。智能体流量会反复发送同一批图片 URL（工具输出、截图），同一张图可能跨轮出现，最多大约 **150 张**。*
 
@@ -173,7 +173,7 @@ CPU 节点跑 **Mooncake Master（2 副本）+ etcd（3 副本）**，负责 met
 3. **Encode**：ViT 前向得到 image embeddings。
 4. **Prefill**：embeddings 并入 prompt，做 prefill，写入 KV cache。
 
-![四级 Media Cache](../slides/15_ppt_09.jpg)
+![四级 Media Cache](../slides/15_ppt_09.webp)
 
 *官方课件第 9 页。一张图、四级缓存：bytes → tensor → embedding → KV。L2 / L3 的 key 是图像内容哈希。*
 
@@ -211,7 +211,7 @@ CPU 节点跑 **Mooncake Master（2 副本）+ etcd（3 副本）**，负责 met
 
 `[0:56:56]` 是「性能模式与引擎交接」，随后 `[1:04:01]` 进入预填充并行策略。黄梓铭先交代约束：线上 **95% 以上的 KV 从远端拉**，本地 KV 只要够算当前这一段；模型最长支持 **1M**，他们至少要能支持百万级上下文。
 
-![Prefill 侧并行与后端](../slides/15_ppt_10.jpg)
+![Prefill 侧并行与后端](../slides/15_ppt_10.webp)
 
 *官方课件第 10 页。*
 
@@ -245,7 +245,7 @@ K3 默认会在 **block 粒度** 上做缓存。早期 vLLM 的 block 可以很�
 
 于是出现两个问题。
 
-![Align 模式下的前缀缓存问题](../slides/15_ppt_11.jpg)
+![Align 模式下的前缀缓存问题](../slides/15_ppt_11.webp)
 
 *官方课件第 11 页。*
 
@@ -257,7 +257,7 @@ K3 混合注意力在 **align mode** 下，KDA 状态只在 **block_size 边界*
 
 同样的 token，prefill 工作量变成 2–3 倍，多出来的前向会直接打进 **TTFT**。这些额外前向只是为了把状态重新对齐。口播把最坏情况说得更具体：若以 1536 的 block 为粒度去缓存，可能浪费很多 token，最坏大约要浪费 **1100 多个 token** 再重算；三次前向若再跟其他请求批在一起，这条请求的 TTFT 要把三次都算上，假设每次是 16K 的 chunk，最坏会慢约 **三倍**。
 
-![Checkpoint mode](../slides/15_ppt_12.jpg)
+![Checkpoint mode](../slides/15_ppt_12.webp)
 
 *官方课件第 12 页。*
 
@@ -274,13 +274,13 @@ K3 混合注意力在 **align mode** 下，KDA 状态只在 **block_size 边界*
 
 ## 第 5 章 EAGLE3 与前缀缓存，以及 Decode 侧 `[1:34:15]` – `[1:55:40]`
 
-![EAGLE 左移一格带来的问题](../slides/15_ppt_13.jpg)
+![EAGLE 左移一格带来的问题](../slides/15_ppt_13.webp)
 
 *官方课件第 13 页。*
 
 EAGLE 的 draft 输入相对目标隐藏状态 **左移一个 token**：draft 槽 i 配对的是 `(h_i, x_{i+1})`，不是 `(h_i, x_i)`。于是最后一个槽 N−1 需要的是前缀结束之后才采样出来的 `x_N`，前缀 hash 覆盖不到它。两个请求可以有完全相同的前缀，却采样出不同的 `x_N`；如果把这个槽也做成 cache hit，就会复用过期的 draft KV，把接受率拉下去。理想回退只有 1 个 token，但缓存命中是按 **128-token 的 block** 表达的，所以 vLLM 默认会 **丢掉整整一个 block**。口播提到，如果看过 vLLM 这一块代码，会看到 **drop last block** 的设计，就是在开启前缀缓存时把最后一块丢掉。
 
-![EAGLE3 No-Drop 前缀缓存](../slides/15_ppt_14.jpg)
+![EAGLE3 No-Drop 前缀缓存](../slides/15_ppt_14.webp)
 
 *官方课件第 14 页。*
 
@@ -294,7 +294,7 @@ EAGLE 的 draft 输入相对目标隐藏状态 **左移一个 token**：draft �
 
 也就是说，第二轮命中从 9/80 提到 36/80，草稿接受率几乎不变。口播里还回答了「为什么 Prefill 也要开这个」：Prefill 算完之后，要把输出和 token 结合起来再算 draft 侧状态；前缀缓存要为后面的投机服务，所以这个开关和 Prefill 路径是连在一起的。
 
-![Decode 侧部署](../slides/15_ppt_15.jpg)
+![Decode 侧部署](../slides/15_ppt_15.webp)
 
 *官方课件第 15 页。Decode 是容量受限的——每个 rank 都必须持有 KV。*
 
@@ -303,7 +303,7 @@ EAGLE 的 draft 输入相对目标隐藏状态 **左移一个 token**：draft �
 3. Attention 后端：**FlashInfer MLA** + 融合的 decode KDA kernel。MLA 和 KDA 计算公式不一样，要分别选性能更好的 kernel，实现可以在 vLLM 里查看。
 4. 投机解码：**EAGLE 3.1** 用 K3 自己的隐藏状态起草一个 block，K3 再一次前向验证。口播说投机已经几乎是这类服务的标配；他们先用了 EAGLE3，也尝试过其他草稿（转写像「第…」/ MTP 一类），但在 **比较长的序列** 上接受率比较一般，后面还可能再优化让它能用上。
 
-![MXFP8 Attention 混合量化](../slides/15_ppt_16.jpg)
+![MXFP8 Attention 混合量化](../slides/15_ppt_16.webp)
 
 *官方课件第 16 页。一份 checkpoint、两套量化清单，按原样加载。*
 

@@ -44,7 +44,7 @@
 
 本集主题很大。这一集先讲 **带可验证奖励的强化学习（RLVR）** 的基本训练循环，并实现其中流行的算法 **GRPO（Group Relative Policy Optimization，组相对策略优化）**。他会做一些简化、先留下几块，放到 **下一集** 再讲算法层面的调整（跟踪、KL、clip 等）。再后面还有第三条路：用 **蒸馏** 做更小、更高效的推理模型。`[0:00:43]`–`[0:01:54]`
 
-![课程地图：前三段已完成，箭头指向第 4 部分 Training techniques 里的 Reinforcement learning；标题为 Reinforcement Learning with Verifiable Rewards (RLVR)](../slides/06-00-01-20.jpg)
+![课程地图：前三段已完成，箭头指向第 4 部分 Training techniques 里的 Reinforcement learning；标题为 Reinforcement Learning with Verifiable Rewards (RLVR)](../slides/06-00-01-20.webp)
 
 > 课程地图。常规 LLM、评估、推理期技巧已经打勾。本集进入棕色的 **Training techniques → Reinforcement learning**。蒸馏还在后面。`[0:01:20]`
 
@@ -66,7 +66,7 @@
 
 `[0:08:10]` 起，他用一道「17 × 24 = ?」说明奖励看什么。中间思考可以放进 `<think>…</think>`，最终答案放进 `<answer>…</answer>`（也可以用 boxed）。这些标签只是常见格式，不是必须；也可以再加一个格式奖励，但非必须。
 
-![What the rewards checked：同一道 17×24，两篇都有 think/answer 标签。左边答案 408，准确率奖励=1、格式奖励=1；右边答案 418，准确率奖励=0，格式奖励仍为 1](../slides/06-00-08-35.jpg)
+![What the rewards checked：同一道 17×24，两篇都有 think/answer 标签。左边答案 408，准确率奖励=1、格式奖励=1；右边答案 418，准确率奖励=0，格式奖励仍为 1](../slides/06-00-08-35.webp)
 
 > 提示是 `Solve: 17 * 24 = ?`。左边把 24 拆成 20+4，算成 340+68=408，正确，**Accuracy reward = 1**，标签齐全所以 **Format reward = 1**。右边同样拆项，却把 17×4 错成 78，得到 418，**Accuracy reward = 0（final answer is wrong）**，但标签仍在，格式奖励仍是 1。本集主循环先盯准确率；格式奖励可以以后再加。`[0:08:35]`
 
@@ -82,13 +82,13 @@
 
 **RLVR** 则用第 3 集那个数学 **verifier**（SymPy 等确定性检查）判断抽出的答案对不对，对就给奖励、错就没有。不必再训、再跑一个奖励模型，更快、更便宜。`[0:22:30]`–`[0:23:11]`
 
-![书中 Figure 6.7：从训练技术分支到 RLHF 与 RLVR，再进入本集要实施的「RLVR using GRPO」步骤 4–8](../slides/06-00-23-20.jpg)
+![书中 Figure 6.7：从训练技术分支到 RLHF 与 RLVR，再进入本集要实施的「RLVR using GRPO」步骤 4–8](../slides/06-00-23-20.webp)
 
 > 书里这一节标题是 **RLVR using GRPO**。文中写明：做法类似于 **DeepSeek-R1-Zero**，但规模小得多（更小的模型和更少的数据）；完整复刻那种训练会花掉数十万美元 GPU。本集步骤：概述 → 加载预训练 LLM 与训练集 → 实现 GRPO 各阶段 → 实现训练循环 → 加载并评估训好的模型。`[0:23:20]`
 
 算法上，RLHF 经典常用 **PPO（Proximal Policy Optimization）**。PPO 里通常要跑多个模型：原来的策略（就是正在训的 LLM）、**critic**、以及 **奖励模型**，又贵又复杂。推理模型这波里流行的是 **GRPO**。他提到 GRPO 其实在 DeepSeek R1 之前就已经出现，是 **DeepSeekMath** 那篇工作引入的，后来才被广泛用起来。他另有一篇综述 *The State of Reinforcement Learning for LLM Reasoning*。`[0:23:11]`–`[0:24:40]`
 
-![LLM RL Jargon Cheatsheet：RLHF 圈里套着 PPO；PPO 涉及 Original policy、New policy、Critic、Reward model](../slides/06-00-24-12.jpg)
+![LLM RL Jargon Cheatsheet：RLHF 圈里套着 PPO；PPO 涉及 Original policy、New policy、Critic、Reward model](../slides/06-00-24-12.webp)
 
 > 他在 magazine.sebastianraschka.com 上的术语图。PPO 里模型很多。改用 GRPO 做 RLHF 时，至少可以先去掉 critic，少跑一个模型；再从 RLHF 走到 RLVR，连奖励模型也不要了，又少一个。所以 **用 GRPO 做 RLVR，通常比 PPO 更省显存、更简单**。但他强调：**PPO 也可以用在 RLVR 上，GRPO 也可以用在 RLHF 上**，二者不是互斥绑定。`[0:24:12]`–`[0:25:19]`
 
@@ -96,7 +96,7 @@
 
 ## 5. DeepSeek R1 谱系：本集对应 R1-Zero 那一步
 
-![DeepSeek-V3 671B 出发的三条路线：R1-Zero（纯 RL）、再加 SFT 与人类偏好得到 R1，以及蒸馏到 Qwen / Llama 的 Distill 系列](../slides/06-00-25-38.jpg)
+![DeepSeek-V3 671B 出发的三条路线：R1-Zero（纯 RL）、再加 SFT 与人类偏好得到 R1，以及蒸馏到 Qwen / Llama 的 Distill 系列](../slides/06-00-25-38.webp)
 
 > 他当年为 R1 技术报告画的流程图。起点是 **DeepSeek-V3（671B）**。本集对应的是左边那一步：用 **带准确率与格式奖励的 RL**，得到 **DeepSeek-R1-Zero**（所谓 cold start）。之后他们又加了监督微调（CoT、知识数据等）和基于规则验证加人类偏好的步骤，才得到 **DeepSeek-R1**；再蒸馏出 DeepSeek-R1-Distill-Qwen（1.5B–32B）和 Distill-Llama（8B、70B）。本集做的是简化版的「基座 → RLVR + GRPO」，类似 R1-Zero，没有后面那些 SFT / 偏好步骤。蒸馏留到第 8 集。`[0:25:38]`–`[0:26:32]`
 
@@ -106,19 +106,19 @@
 
 强化学习名词很多，他用「小餐馆厨师」把 Figure 6.8 走一遍。
 
-![Figure 6.8：用厨师类比总览 GRPO。Prompt 是顾客点餐，Rollouts 是尝试多份菜谱，Completions 上菜，Reward 是顾客反馈，Advantages 是菜与菜之间的相对表现；一边算 Logprobs，一边还可以对照原来的菜谱（Reference logprobs）得到 KL 项，再合成总损失并更新「做菜风格」](../slides/06-00-28-20.jpg)
+![Figure 6.8：用厨师类比总览 GRPO。Prompt 是顾客点餐，Rollouts 是尝试多份菜谱，Completions 上菜，Reward 是顾客反馈，Advantages 是菜与菜之间的相对表现；一边算 Logprobs，一边还可以对照原来的菜谱（Reference logprobs）得到 KL 项，再合成总损失并更新「做菜风格」](../slides/06-00-28-20.webp)
 
 > 术语对照：Prompt = 顾客点餐（例如 lasagna）；Rollouts = 生成多份菜谱；Completions = 端上多道菜（在 LLM 里，rollout 常指整个生成过程，completion 是得到的文本，二者几乎混用）；Reward = 顾客反馈；Advantages = 菜与菜的相对表现；Logprobs = 衡量「这道菜有多像自己的风格」；Reference logprobs = 对照原来的菜谱；KL 项 = 风格保持惩罚（别改得太猛）；最后用总损失做基于梯度的重量（权重）更新。`[0:28:20]`–`[0:31:43]`
 
 KL（Kullback-Leibler）散度衡量两个分布有多不同。这里把它当作一种约束：不要让新策略离参考策略太远。
 
-![同一张 Figure 6.8，底部字幕写明：KL divergence = the quantity we want to constrain](../slides/06-00-31-52.jpg)
+![同一张 Figure 6.8，底部字幕写明：KL divergence = the quantity we want to constrain](../slides/06-00-31-52.webp)
 
 > 字幕：**KL divergence = the quantity we want to constrain**（我们想约束的那个量）。本集为了先把主循环讲清楚，**故意不实现 KL 项**；更新只基于奖励 / 优势和策略梯度损失。他提到有不少例子表明，没有 KL 有时也能工作。KL、以及后面的 clip 等，放到第 7 集再加回去。`[0:31:43]`–`[0:35:00]`
 
 下面这张图用具体数字把「不含 / 含 KL」整条链路画出来，本集实现的是虚线框以外的部分。
 
-![同一道「3x−9 的一半等于 x+37」题的 4 条 rollout：两条装箱正确得 1.0、优势 0.8659；一条答案对但没装箱得 0、一条装箱 38 得 0，优势都是 −0.8659。策略梯度损失 −2.5764；虚线框里的 KL 项 −0.0075 留到下一章](../slides/06-00-34-22.jpg)
+![同一道「3x−9 的一半等于 x+37」题的 4 条 rollout：两条装箱正确得 1.0、优势 0.8659；一条答案对但没装箱得 0、一条装箱 38 得 0，优势都是 −0.8659。策略梯度损失 −2.5764；虚线框里的 KL 项 −0.0075 留到下一章](../slides/06-00-34-22.webp)
 
 > 用第 4 集的温度和 top-p 采样，用第 3 集的数学 verifier 给奖励，用第 5 集的方法算每条回答的 logprob。四条回答（从上到下）大约是：`boxed{83}`（1.0 / +0.8659 / logprob −7.9243）；「The correct answer is boxed{83}」（1.0 / +0.8659 / −20.1546）；「The final answer is 83」（**0.0**，答案对但没装箱 / −0.8659 / −16.6130）；「We get boxed{38}」（0.0 / −0.8659 / −23.3677）。把优势和 logprob **逐元素相乘再平均**，得到 **policy gradient loss = −2.5764**。若加上图中的 KL 项 −0.0075，总损失约为 **−2.5839**。本集不用右边虚线框（Reference LLM / KL）。`[0:34:22]`
 
@@ -138,7 +138,7 @@ KL（Kullback-Leibler）散度衡量两个分布有多不同。这里把它当�
 
 为了先看清奖励和优势，他用上面那四条示例文本当作一组 rollout：
 
-![四条示例 rollout：boxed{83}、The correct answer is boxed{83}、The final answer is 83、We get boxed{38}](../slides/06-00-46-28.jpg)
+![四条示例 rollout：boxed{83}、The correct answer is boxed{83}、The final answer is 83、We get boxed{38}](../slides/06-00-46-28.webp)
 
 > 上面一格还在打印带步骤的完整解答和 `<|endoftext|>`。下面用一个列表把四条短回答固定下来，方便手工算奖励和优势。`[0:46:28]`
 
@@ -150,7 +150,7 @@ KL（Kullback-Leibler）散度衡量两个分布有多不同。这里把它当�
 \text{advantages} = \frac{r_i - \mu_r}{\sigma_r + \varepsilon}
 \]
 
-![Figure 6.15 与 Listing 6.8：advantage = (r_i − 平均奖励) / (标准差 + ε)；代码为 (rewards - rewards.mean()) / (rewards.std() + 1e-8)](../slides/06-00-50-28.jpg)
+![Figure 6.15 与 Listing 6.8：advantage = (r_i − 平均奖励) / (标准差 + ε)；代码为 (rewards - rewards.mean()) / (rewards.std() + 1e-8)](../slides/06-00-50-28.webp)
 
 > 符号：\(r_i\) 是第 i 条 rollout 的奖励；\(\mu_r\) 是这一组的平均奖励；\(\sigma_r\) 是标准差；**ε 是为了避免除零的很小常数**（代码里是 **`1e-8`**）。图上那两条奖励为 0 的 rollout，优势都是 **−0.8659**。若一组里所有奖励都相同（全对或全错），分子为 0，优势会全是 0——也就是「大家都一样，这组没有相对学习信号」。他建议把「全对 / 全错时优势为 0 意味着什么」当作练习，答案在习题解答里。`[0:50:28]`–`[0:52:30]`
 
@@ -162,7 +162,7 @@ Log 概率复用第 5 集的计算。他提到 DeepSeek R1 用的是序列级 lo
 
 现场把四条回答的 logprob 算出来，与图上一致：
 
-![第 6.9 节：四条 logprob 为 −7.9243、−20.1546、−16.6130、−23.3677，再 stack 成一个带梯度的张量](../slides/06-01-03-45.jpg)
+![第 6.9 节：四条 logprob 为 −7.9243、−20.1546、−16.6130、−23.3677，再 stack 成一个带梯度的张量](../slides/06-01-03-45.webp)
 
 > 标题是 **6.9 From advantages to policy updates via the GRPO loss**。`logits = torch.stack(rollout_logps)` 之后，张量显示 `grad_fn=StackBackward`，说明这条计算图是连着的。接下来会用优势去加权这些 logprob。`[1:03:45]`
 
@@ -170,7 +170,7 @@ Log 概率复用第 5 集的计算。他提到 DeepSeek R1 用的是序列级 lo
 
 一个现场坑：把 `max_new_tokens` 设得太短（例如 **256**），模型还没写完就被截断，奖励全是 0，优势也全是 0，损失没有信号。
 
-![max_new_tokens=256、num_rollouts=2 时，一条样本 gen_len=256 且文本被截断，rewards 全是 0.0，advantages 全是 0.0；右侧标注 truncated 是因为长度上限太短](../slides/06-01-08-45.jpg)
+![max_new_tokens=256、num_rollouts=2 时，一条样本 gen_len=256 且文本被截断，rewards 全是 0.0，advantages 全是 0.0；右侧标注 truncated 是因为长度上限太短](../slides/06-01-08-45.webp)
 
 > 叠加文字：With "truncated" I mean that the model didn't finish generating the complete answer due to the short **max_new_tokens=256** setting。训练时他后来改用 **512**。`[1:08:45]`
 
@@ -182,7 +182,7 @@ Log 概率复用第 5 集的计算。他提到 DeepSeek R1 用的是序列级 lo
 
 他现场用较小设置跑了开头几步，随即手动打断：
 
-![train_rlvr_grpo：steps=50，num_rollouts=4，max_new_tokens=512，temperature=0.8，top_p=0.9，lr=1e-5，checkpoint_every=5；跑到第 5 步后 KeyboardInterrupt，并保存了 interrupt 检查点](../slides/06-01-24-22.jpg)
+![train_rlvr_grpo：steps=50，num_rollouts=4，max_new_tokens=512，temperature=0.8，top_p=0.9，lr=1e-5，checkpoint_every=5；跑到第 5 步后 KeyboardInterrupt，并保存了 interrupt 检查点](../slides/06-01-24-22.webp)
 
 > 关键超参在屏幕上写得很清楚。日志大意：Step 1/50 loss≈0、reward_avg=0.000、avg_resp_len≈219；Step 2 loss≈−0.90、reward_avg=0.250；后面奖励在 0.25–0.50 间波动。第 5 步存了 `qwen3-0.6B-rlvr-grpo-step00005.pth`，中断后又存了 `…-interrupt.pth`。完整评估和更长的训练要数小时，他不在视频里把 50 步跑完。`[1:24:22]`（这段演示出现在结果表前后，训练循环本身更早讲过。）
 
@@ -194,13 +194,13 @@ Log 概率复用第 5 集的计算。他提到 DeepSeek R1 用的是序列级 lo
 
 他提供了下载函数 **`download_qwen3_grpo_checkpoints`**，例如 `grpo_type="no_kl"`、`step="00050"`，得到 `qwen3-0.6B-rlvr-grpo-step00050.pth`（约 1433 MiB），再用第 3 集的 `evaluate_math500.py` 评估。
 
-![笔记本里的三行对照：Base 15.2% / 78.85 token；Reasoning 48.2% / 1369.79 token；本集 no-KL GRPO 在 50 step、512 token、8 rollout 时为 47.4% / 586.11 token](../slides/06-01-22-52.jpg)
+![笔记本里的三行对照：Base 15.2% / 78.85 token；Reasoning 48.2% / 1369.79 token；本集 no-KL GRPO 在 50 step、512 token、8 rollout 时为 47.4% / 586.11 token](../slides/06-01-22-52.webp)
 
 > 评估脚本允许最多生成 2048 个 token（训练时上限是 512）。这一页先给出本集最关键的三行。`[1:22:52]`
 
 完整表在仓库的章节说明里，一共 10 行（后几行是第 7 集才会讲的变体，这里先按屏幕抄录，方便对照）：
 
-![十行对照表：本集 no-KL 的 50 step 为 47.4%，100 step 已降到 44.0%；第 7 集的「GRPO original」在 100 step 甚至掉到 0.4%](../slides/06-01-23-50.jpg)
+![十行对照表：本集 no-KL 的 50 step 为 47.4%，100 step 已降到 44.0%；第 7 集的「GRPO original」在 100 step 甚至掉到 0.4%](../slides/06-01-23-50.webp)
 
 > 表注：检查点每 50 步保存；KeyboardInterrupt 也会保存最后一步。训练只允许最多 512 个生成 token；表中「Avg # of tokens」是在 MATH-500 上、评估脚本最多 2048 token 时测得的平均长度。训练数据是不与 MATH-500 重叠的 12,000 道题。
 

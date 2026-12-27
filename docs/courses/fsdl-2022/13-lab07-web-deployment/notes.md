@@ -70,11 +70,11 @@ notebook 顶部 **What You Will Learn** 列出了本集三大核心目标：
 
 在 Setup 单元中可以看到 `lab_idx = 7`，随后通过 `bootstrap` 配置 `PYTHONPATH` 以便在 Colab 环境中直接导入仓库模块。左侧目录栏完整展示了本 notebook 的结构（包含 *Compiling models to TorchScript*、*Tracing versus Scripting for TorchScript*、*Alternatives to TorchScript*、*A simple script for compiling and staging models*、*Running our more portable model via a CLI*、*Testing our model development pipeline*、*Cleaning up artifacts*、*Tuning inference performance on CPU and GPU*、*Building a simple model UI*、*Testing our UI*、*Start here, finish anywhere*、*Wrapping a model into a model service*、*Talking to a model service*、*Local in the front, serverless in the back*、*Serving a gradio app with ngrok*、*Launching a server on a cloud instance*）。
 
-![Lab 07 标题页、学习目标与 Setup 单元](slides/slide_01_00m25s_overview.jpg)
+![Lab 07 标题页、学习目标与 Setup 单元](slides/slide_01_00m25s_overview.webp)
 
 接着讲者先展示了一个**成品预览（sneak preview）**：打开浏览器标签页 `https://667277f2920b.ngrok.io`，任何人只要访问这个公网 URL，就能看到名为 **Text Recognizer** 的完整手写段落识别应用——左侧可以拖拽或上传图片、也可以直接点击底部的 4 张手写段落示例图（Examples），点击 **Submit** 即可运行推理并在右侧 **output** 框中返回识别出的字符串。页面底部还附带了 *Full-Paragraph Optical Character Recognition* 说明、GitHub 仓库链接以及 `view api · built with gradio` 入口。
 
-![成品预览：运行在 ngrok 公网地址上的 Gradio Text Recognizer 应用](slides/slide_02_00m55s_sneak_preview.jpg)
+![成品预览：运行在 ngrok 公网地址上的 Gradio Text Recognizer 应用](slides/slide_02_00m55s_sneak_preview.webp)
 
 ---
 
@@ -114,7 +114,7 @@ notebook 的 **A simple script for compiling and staging models** 一节把**训
 | `--ckpt_alias CKPT_ALIAS` | 标识待暂存 checkpoint 的别名，可手动或编程设置（默认 `'best'`） |
 | `--staged_model_name STAGED_MODEL_NAME` | 暂存模型 artifact 的名称（默认 `'paragraph-text-recognizer'`） |
 
-![模型暂存 4 步流程与 stage_model.py --help 输出前半部分](slides/slide_03_01m15s_stage_model_intro.jpg)
+![模型暂存 4 步流程与 stage_model.py --help 输出前半部分](slides/slide_03_01m15s_stage_model_intro.webp)
 
 在本 lab 中，我们不需要自己从头训练或重新编译模型，而是直接用 `--fetch` 拉取已经训练并编译好的 TorchScript 二进制文件（单元 `[8]`）：
 
@@ -130,7 +130,7 @@ notebook 的 **A simple script for compiling and staging models** 一节把**训
 - 记录者（staging run）：`Logged by glad-glitter-429 -- fsdl-text-recognizer-2021-training/cfrye59/2aaexmgd`
 - Run 链接：`https://wandb.ai/cfrye59/fsdl-text-recognizer-2021-training/runs/2aaexmgd`
 
-![stage_model.py 参数默认值与 --fetch 拉取 416.00MB 编译后模型输出](slides/slide_04_02m25s_stage_model_run.jpg)
+![stage_model.py 参数默认值与 --fetch 拉取 416.00MB 编译后模型输出](slides/slide_04_02m25s_stage_model_run.webp)
 
 ### 2.2 在 W&B 中追溯生产模型的完整血缘（Lineage）
 
@@ -140,28 +140,28 @@ notebook 的 **A simple script for compiling and staging models** 一节把**训
    - Type：**`prod-ready`**；Alias Count：**`2`**；Owner Entity：**`cfrye59`**；Owner Project：**`fsdl-text-recognizer-2021-training`**；Created At：**`May 30th, 2022`**。
    - 当前版本哈希 `3e07efa34aec61999c5a`，Aliases 为 **`ci-test`**、**`latest`**、**`v8`**，Digest 为 `311f26bc61d668aa2b79121b6221c4d8`，Created At 为 **`June 7th, 2022`**，Num Consumers 为 **`0`**，Num Files 为 **`1`**，Size 显示为 **`436.2...`** MB（十进制 436.2 MB 对应二进制 416.00 MiB），Created By 指向 **`glad-glitter-429`**。
 
-![W&B 中 prod-ready 类型 artifact paragraph-text-recognizer:v8 的 Overview 页面](slides/slide_05_02m51s_wandb_artifact_overview.jpg)
+![W&B 中 prod-ready 类型 artifact paragraph-text-recognizer:v8 的 Overview 页面](slides/slide_05_02m51s_wandb_artifact_overview.webp)
 
 2. **第一跳——点进创建它的执行记录（`glad-glitter-429`）**：
    - 这是一次**模型暂存运行（tracked execution）**，本身不做训练，因此 *Loss over Wall Time* 和 *Loss over Epochs* 面板显示“There's no data for the selected runs”。
 
-![W&B 中执行编译暂存的运行 glad-glitter-429 页面](slides/slide_06_03m06s_wandb_staging_run.jpg)
+![W&B 中执行编译暂存的运行 glad-glitter-429 页面](slides/slide_06_03m06s_wandb_staging_run.webp)
 
 3. **查看 `glad-glitter-429` 的 Artifacts 标签页**：
    - **Input artifacts**：Type 为 `model`，Name 为 **`model-1vrnrd8p:v41`**，Consumer count 为 **`8`**。
    - **Output artifacts**：Type 为 `prod-ready`，Name 为 **`paragraph-text-recognizer:v8`**，Consumer count 为 **`0`**。
    - 这清晰记录了“输入训练 checkpoint → 输出生产可用 TorchScript 模型”的转换关系。
 
-![glad-glitter-429 的 Input artifacts 与 Output artifacts 血缘对应](slides/slide_07_03m12s_wandb_run_artifacts.jpg)
+![glad-glitter-429 的 Input artifacts 与 Output artifacts 血缘对应](slides/slide_07_03m12s_wandb_run_artifacts.webp)
 
 4. **第二跳——点进输入 checkpoint（`model-1vrnrd8p`）并跳转回训练运行**：
    - `model-1vrnrd8p`（哈希 `32b9585268eb9667cf46`）Type 为 **`model`**，Alias Count 为 **`2`**，Aliases 为 **`best`** 和 **`v41`**，Created At 为 **`June 1st, 2022`**，Num Consumers 为 **`8`**，Num Files 为 **`1`**，Size 为 **`168.1...`** MB，Created By 为 **`training-run-2022-06-02-lambda-8xV100`**。
 
-![W&B 中训练 checkpoint artifact model-1vrnrd8p:v41 的 Overview 页面](slides/slide_08_03m18s_wandb_checkpoint_artifact.jpg)
+![W&B 中训练 checkpoint artifact model-1vrnrd8p:v41 的 Overview 页面](slides/slide_08_03m18s_wandb_checkpoint_artifact.webp)
 
    - 继续点击 `Created By` 即可回到真正的训练运行 **`training-run-2022-06-02-lambda-8xV100`**，直接看到完整训练曲线与全部指标：*Loss over Wall Time*（横轴 Time (minutes) 约 **0 到 515 分钟**，纵轴 0–4，loss 从约 2.55 快速降到 100 分钟时的 0.5 以下并趋于平稳）和 *Loss over Epochs*（横轴 **0 到 1000+ epoch**，训练与验证曲线同步收敛）。
 
-![追溯回原始 8×V100 训练运行 training-run-2022-06-02-lambda-8xV100 的损失曲线](slides/slide_09_03m22s_wandb_training_run.jpg)
+![追溯回原始 8×V100 训练运行 training-run-2022-06-02-lambda-8xV100 的损失曲线](slides/slide_09_03m22s_wandb_training_run.webp)
 
 讲者强调了一个重要工程认知：**当你只跑过几次实验、只维护一两个模型版本时，在 UI 或 API 里维护这些元数据关联似乎并不重要**——毕竟没跑过多少次 10 小时级别的实验，人工也能记住哪个实验产出了线上模型。**但随着团队扩大、模型和应用走向成熟，能够以编程方式（programmatically）追溯线上模型对应的训练实验、超参数、指标和数据版本，会变得至关重要。**
 
@@ -185,7 +185,7 @@ ParagraphTextRecognizer??
 ptr = ParagraphTextRecognizer()
 ```
 
-![Running our more portable model via a CLI 小节与 ParagraphTextRecognizer 导入](slides/slide_10_03m58s_portable_model_cli_intro.jpg)
+![Running our more portable model via a CLI 小节与 ParagraphTextRecognizer 导入](slides/slide_10_03m58s_portable_model_cli_intro.webp)
 
 ### 3.2 `ParagraphTextRecognizer` 源码逐行解析
 
@@ -225,7 +225,7 @@ class ParagraphTextRecognizer:
 
 相比训练阶段初始化数据模块、模型、优化器和回调的庞大代码量，**推理类的代码体积（code footprint）大幅缩小**。
 
-![Colab Help 面板展示 ParagraphTextRecognizer 完整源码](slides/slide_11_04m20s_paragraph_text_recognizer_code.jpg)
+![Colab Help 面板展示 ParagraphTextRecognizer 完整源码](slides/slide_11_04m20s_paragraph_text_recognizer_code.webp)
 
 ### 3.3 在 notebook 与命令行（CLI）中运行推理
 
@@ -244,7 +244,7 @@ Image(example_input)
 
 > `And, since this is election year in West Germany, Dr. Adenauer is in a tough spot. Joyce Egginton cables: President Kennedy at his Washington Press conference admitted he did not know whether America was lagging behind Russia in missile power. He said he was waiting for his senior military aides to come up with the answer on February 20.`
 
-![调用 ptr.predict 对手写段落图像 a01-077.png 执行推理并展示原图与结果](slides/slide_12_04m45s_predict_sample_output.jpg)
+![调用 ptr.predict 对手写段落图像 a01-077.png 执行推理并展示原图与结果](slides/slide_12_04m45s_predict_sample_output.webp)
 
 遵循 FSDL 一贯的代码设计原则——**既可以作为 Python 模块导入并在 Jupyter notebook 中交互实验，也可以直接作为命令行脚本执行以方便自动化**——我们同样可以直接从 CLI 运行它（耗时 **16s**）：
 
@@ -255,7 +255,7 @@ Image(example_input)
 
 屏幕上的 `--help` 说明特别指出：**位置参数 `filename` 不仅可以是本地路径，还可以是 HTTP URL、AWS/GCP/Azure 对象存储 URI、HDFS 路径，或任何 `smart_open` 库支持的资源定位符**。我们不必自己手写各种协议的读取分支，直接借助成熟的 **`smart_open`** 库即可统一处理。
 
-![通过 CLI 运行 paragraph_text_recognizer.py --help 与推理示例，支持 smart_open 多协议路径](slides/slide_13_05m00s_cli_help_and_run.jpg)
+![通过 CLI 运行 paragraph_text_recognizer.py --help 与推理示例，支持 smart_open 多协议路径](slides/slide_13_05m00s_cli_help_and_run.webp)
 
 ---
 
@@ -309,7 +309,7 @@ python training/cleanup_artifacts.py --entity DEFAULT --project "$WANDB_PROJECT"
   --run_ids "$TRAIN_RUN" "$STAGE_RUN" ...
 ```
 
-![端到端模型开发冒烟测试脚本 test_model_development.sh 上半部分](slides/slide_14_05m25s_test_model_dev_top.jpg)
+![端到端模型开发冒烟测试脚本 test_model_development.sh 上半部分](slides/slide_14_05m25s_test_model_dev_top.webp)
 
 脚本的设计亮点包括：
 
@@ -317,7 +317,7 @@ python training/cleanup_artifacts.py --entity DEFAULT --project "$WANDB_PROJECT"
 - **在真实数据上跑极小规模的真实模型类**：使用真实数据类 `IAMParagraphs` 和模型类 `ResnetTransformer`，但把参数缩到极小（`--tf_dim 4 --tf_fc_dim 2 --tf_layers 2 --tf_nhead 2 --batch_size 2`）且每个阶段只跑 1 个 batch（`--limit_train_batches 1 --limit_val_batches 1 --limit_test_batches 1 --num_sanity_val_steps 0`），既验证了真实逻辑又保证了 CI 速度。
 - **串联全流程并自动清理垃圾**：依次执行训练 → 从日志提取 `TRAIN_RUN` → 调用 `stage_model.py` 编译上传为 `test-dummy` → 再用 `--fetch` 拉回本地。**若任何一步出错，则将 `FAILURE=true`、清理本地临时文件、但保留远端 W&B 文件以便排查，并以 `exit 1` 报错；若全部成功，则同时清理本地与远端 W&B 测试 artifact（`training/cleanup_artifacts.py`）**。
 
-![test_model_development.sh 下半部分：暂存、拉取、失败分支与远端 artifact 清理](slides/slide_15_05m45s_test_model_dev_bottom.jpg)
+![test_model_development.sh 下半部分：暂存、拉取、失败分支与远端 artifact 清理](slides/slide_15_05m45s_test_model_dev_bottom.webp)
 
 ---
 
@@ -337,11 +337,11 @@ notebook 在 **Tuning inference performance on CPU and GPU** 一节给出了两�
    - **生产推理阶段**：用户请求是**彼此独立、随用户意愿随时到达**的。在线上凑 batch（动态批处理）很复杂，最简单的服务架构就是来一个请求处理一个（**batch size = 1**）。
    - **GPU 是高度并行处理器，而 batch 是最容易并行的维度**（例如把模型权重加载到显存一次，同时算完一整批样本再释放）。一旦退化到 batch size = 1，**GPU 利用率会断崖式暴跌**。
 
-![Tuning inference performance on CPU and GPU 完整理论阐述](slides/slide_16_06m15s_cpu_vs_gpu_text.jpg)
+![Tuning inference performance on CPU and GPU 完整理论阐述](slides/slide_16_06m15s_cpu_vs_gpu_text.webp)
 
 为了用实测数据说话，notebook 在单元 `[35]` 嵌入了 W&B 报告 **Trace Comparison: Batch Size 16 vs 1**（`https://wandb.ai/cfrye59/fsdl-text-recognizer-2022-labs-lab05_training/reports/Trace-Comparison-Batch-Size-16-vs-1--VmlldzoyNTg2MTU4`），并提供了两份 TensorBoard PyTorch Profiler 链接用于对比。
 
-![notebook 中嵌入的 W&B 报告 Trace Comparison: Batch Size 16 vs 1](slides/slide_17_07m20s_trace_comparison_embed.jpg)
+![notebook 中嵌入的 W&B 报告 Trace Comparison: Batch Size 16 vs 1](slides/slide_17_07m20s_trace_comparison_embed.webp)
 
 ### 5.2 PyTorch Profiler 实测对比：Batch Size 16 vs Batch Size 1
 
@@ -363,7 +363,7 @@ notebook 在 **Tuning inference performance on CPU and GPU** 一节给出了两�
   - **CPU Exec**：`113,012 us`（`4.75%`）
   - **Other**：`67,427 us`（`2.83%`）
 
-![TensorBoard PyTorch Profiler 性能总览：Batch Size 16（GPU 利用率 91.71%）](slides/slide_18_07m45s_profiler_batch16.jpg)
+![TensorBoard PyTorch Profiler 性能总览：Batch Size 16（GPU 利用率 91.71%）](slides/slide_18_07m45s_profiler_batch16.webp)
 
 #### （2）Batch Size 1（Run `cool-violet-13` / `1vj48h6j`）
 
@@ -381,7 +381,7 @@ notebook 在 **Tuning inference performance on CPU and GPU** 一节给出了两�
   - **CPU Exec**：**`168,311 us`**（**`43.01%`**，环形图标注 **`43%`**）
   - **Other**：**`70,376 us`**（**`17.98%`**，环形图标注 **`18%`**）
 
-![TensorBoard PyTorch Profiler 性能总览：Batch Size 1（GPU 利用率跌至 38.47%，CPU Exec 占比高达 43.01%）](slides/slide_19_08m15s_profiler_batch1.jpg)
+![TensorBoard PyTorch Profiler 性能总览：Batch Size 1（GPU 利用率跌至 38.47%，CPU Exec 占比高达 43.01%）](slides/slide_19_08m15s_profiler_batch1.webp)
 
 #### 对比汇总表
 
@@ -414,7 +414,7 @@ notebook 在 **Tuning inference performance on CPU and GPU** 一节给出了两�
 
 然而从零用 Python 写 GUI 并不容易：浏览器是最好的 GUI 载体，但浏览器的通用语言（lingua franca）目前是 **JavaScript**。作为全栈深度学习工程师，我们已经要写带 C/C++ 加速的 Python、用 Bash 胶水脚本串联流程、用 SQL 访问数据库，难道现在还要从头学前端开发吗？notebook 给出建议：**长远来看学点前端很值得（推荐免费的 *The Odin Project*），但在当下，我们可以直接用 `gradio` 库把一个 Python 函数迅速包装成 Web 界面。**
 
-![Building a simple model UI：为什么需要 UI 以及前端技术栈取舍](slides/slide_20_09m05s_building_ui_intro.jpg)
+![Building a simple model UI：为什么需要 UI 以及前端技术栈取舍](slides/slide_20_09m05s_building_ui_intro.webp)
 
 ### 6.2 `app_gradio/app.py` 与 `make_frontend` 源码解析
 
@@ -436,7 +436,7 @@ app.make_frontend??
 frontend = app.make_frontend(ptr.predict)
 ```
 
-![app_gradio/app.py --help 输出与导入 app 模块](slides/slide_21_10m15s_gradio_app_help.jpg)
+![app_gradio/app.py --help 输出与导入 app 模块](slides/slide_21_10m15s_gradio_app_help.webp)
 
 屏幕右侧 Colab Help 面板展示了 `app.make_frontend` 的完整源码（位于 `/content/fsdl-text-recognizer-2022-labs/lab07/app_gradio/app.py`）：
 
@@ -475,7 +475,7 @@ def make_frontend(
 
 核心设计非常直观：**绝大多数 ML 模型本质上就是一个“输入 → 输出”的 Python 函数**，只要把 `fn=ptr.predict`、输入组件（`Image(type="pil")`）、输出组件（`Textbox()`）、示例图列表和标题说明传给 `gr.Interface`，就能立刻得到一个可交互的 MVP。其中 `cache_examples=False` 避免了启动时提前跑完所有示例导致启动过慢，`allow_flagging="never"` 关闭了用户标记按钮（后续监控实验会再讨论如何收集反馈）。
 
-![Colab Help 面板展示 app.make_frontend 完整源码](slides/slide_22_10m55s_make_frontend_code.jpg)
+![Colab Help 面板展示 app.make_frontend 完整源码](slides/slide_22_10m55s_make_frontend_code.webp)
 
 ### 6.3 启动 Gradio、交互演示（裁剪图片推理）与自动生成的 REST API
 
@@ -487,18 +487,18 @@ frontend.launch(share=True, width="100%")
 
 注意此时**模型实际上运行在你的 Colab notebook（或本地机器）进程里**，外部用户只是通过 Gradio 提供的临时公网隧道访问这个界面。
 
-![在 Colab 中运行 frontend.launch(share=True) 嵌入 Gradio 界面并生成 72 小时公网 URL](slides/slide_23_12m08s_gradio_launch_notebook.jpg)
+![在 Colab 中运行 frontend.launch(share=True) 嵌入 Gradio 界面并生成 72 小时公网 URL](slides/slide_23_12m08s_gradio_launch_notebook.webp)
 
 讲者切到浏览器中提前打开的独立 Gradio 标签页（`https://22736.gradio.app`）做现场演示：点击底部第 2 张示例图加载整段手写文字，接着点击输入框右上角的铅笔图标打开内置图片编辑器。
 
-![在独立 Gradio 网页中选中手写示例图并点击编辑按钮](slides/slide_24_12m42s_gradio_demo_crop.jpg)
+![在独立 Gradio 网页中选中手写示例图并点击编辑按钮](slides/slide_24_12m42s_gradio_demo_crop.webp)
 
 用内置裁剪工具只框选中间两行手写文字，点击 **Submit**，右侧 **output** 很快返回了准确的识别结果：
 
 > `people, is good and attainable. "We remain for it. But the Tories`
 > `never were." Interrupted by angry Tories, Mr. Brown retorted:`
 
-![裁剪手写段落中的两行并点击 Submit，右侧输出准确识别结果](slides/slide_25_12m51s_gradio_demo_result.jpg)
+![裁剪手写段落中的两行并点击 Submit，右侧输出准确识别结果](slides/slide_25_12m51s_gradio_demo_result.webp)
 
 **隐藏福利：创建 UI 的同时，Gradio 自动为你生成了一个可编程调用的 REST API！** 点击页面底部的 `view api`（口播说“show API”）即可打开 API 文档页（`API Docs for https://22736.gradio.app/`），完整列出端点 **`POST /api/predict`**、完整地址 `https://22736.gradio.app/api/predict` 以及请求/响应的 **JSON（JavaScript Object Notation）** 格式：
 
@@ -520,7 +520,7 @@ frontend.launch(share=True, width="100%")
   }
   ```
 
-![Gradio 自动生成的 API 文档页面：POST /api/predict 请求与响应格式](slides/slide_26_13m05s_gradio_api_docs.jpg)
+![Gradio 自动生成的 API 文档页面：POST /api/predict 请求与响应格式](slides/slide_26_13m05s_gradio_api_docs.webp)
 
 ### 6.4 用 `base64` + `curl` 从命令行调用 API
 
@@ -542,7 +542,7 @@ import json
 print(json.loads(response)["data"][0])
 ```
 
-![用 base64 和 curl 调用 Gradio REST API 并通过 json.loads 解析返回结果](slides/slide_27_14m00s_curl_base64_api.jpg)
+![用 base64 和 curl 调用 Gradio REST API 并通过 json.loads 解析返回结果](slides/slide_27_14m00s_curl_base64_api.webp)
 
 ### 6.5 为前端 UI 编写轻量级冒烟测试
 
@@ -583,7 +583,7 @@ def test_local_run():
     assert "data" in post_response.json()
 ```
 
-![app_gradio/tests/test_app.py 完整前端冒烟测试源码](slides/slide_28_15m18s_testing_ui.jpg)
+![app_gradio/tests/test_app.py 完整前端冒烟测试源码](slides/slide_28_15m18s_testing_ui.webp)
 
 ---
 
@@ -601,7 +601,7 @@ def test_local_run():
 
 当然，我们也可以单独再起一台常驻服务器专门跑模型（GPU 推理场景需要做队列、缓存等高级优化时常这么做），但**同时养两台 24/7 常驻机器成本直接翻倍，且很难实现水平自动扩缩容**——很快就需要引入 **Kubernetes**、托管版 **Elastic Kubernetes Service（EKS）** 或 **Terraform** 等基础设施自动化工具。
 
-![Wrapping a model into a model service：Model-in-Server 的三大耦合痛点](slides/slide_29_15m50s_wrapping_model_service.jpg)
+![Wrapping a model into a model service：Model-in-Server 的三大耦合痛点](slides/slide_29_15m50s_wrapping_model_service.webp)
 
 ### 7.2 最省心的 Model-as-a-Service 方案：无服务器云函数（AWS Lambda）
 
@@ -645,7 +645,7 @@ def handler(event, _context):
 - **JSON 事件解析与返回**：云函数通过 JSON blob（`event`）通信，`_load_image(event)` 负责从 `event`（或 `event.get("body")`）中同时支持提取 `image_url` 或 base64 编码的 `image`；若两者都没有则返回 `statusCode: 400`；推理完成后把预测字符串包装成 `{"pred": str(pred)}`，**AWS Lambda 会自动将其封装为标准的 HTTP 响应**供 `curl` 或浏览器解析。
 - **结构化日志与指标埋点**：通过 `print` 输出带 `INFO` / `METRIC` 前缀的日志（如图像平均亮度 `image_mean_intensity`、图像面积 `image_area`、预测文本长度 `pred_length` 和预测内容 `pred`），**AWS CloudWatch 会自动收集这些标准输出日志**，为下一集的线上监控与调试打好基础。
 
-![Colab Help 面板展示 api_serverless/api.py 的 AWS Lambda handler 源码](slides/slide_30_17m35s_aws_lambda_code.jpg)
+![Colab Help 面板展示 api_serverless/api.py 的 AWS Lambda handler 源码](slides/slide_30_17m35s_aws_lambda_code.webp)
 
 ### 7.3 用 Python `requests` 调用 AWS Lambda Function URL
 
@@ -673,11 +673,11 @@ print(pred)
 Image(url=image_url, width=512)
 ```
 
-![用 Python requests 库直接向 AWS Lambda Function URL 发送推理请求](slides/slide_31_19m00s_talking_to_model_service.jpg)
+![用 Python requests 库直接向 AWS Lambda Function URL 发送推理请求](slides/slide_31_19m00s_talking_to_model_service.webp)
 
 几秒后（单元实际耗时 12s），云端 Lambda 返回了与本地完全一致的手写段落识别结果，并在下方渲染出远程 S3 图像：
 
-![AWS Lambda 云函数返回完整手写段落预测文本并展示原图](slides/slide_32_19m38s_lambda_response_output.jpg)
+![AWS Lambda 云函数返回完整手写段落预测文本并展示原图](slides/slide_32_19m38s_lambda_response_output.webp)
 
 ### 7.4 “前本地、后无服务器”：无缝切换前端的推理后端
 
@@ -690,7 +690,7 @@ serverless_backend = app.PredictorBackend(url=lambda_url)
 serverless_backend._predict_from_endpoint??
 ```
 
-![Local in the front, serverless in the back：通过 PredictorBackend(url=lambda_url) 解耦前后端](slides/slide_33_19m55s_local_front_serverless_back.jpg)
+![Local in the front, serverless in the back：通过 PredictorBackend(url=lambda_url) 解耦前后端](slides/slide_33_19m55s_local_front_serverless_back.webp)
 
 查看 `_predict_from_endpoint` 源码可以看到，它执行的逻辑与上面测试 Lambda 的代码几乎完全一致——把 PIL 图像做 base64 编码，以 `"image"` 为键 POST 给 `self.url`，再从返回的 JSON 中取出 `"pred"`：
 
@@ -712,7 +712,7 @@ def _predict_from_endpoint(self, image):
     return pred
 ```
 
-![Colab Help 面板展示 serverless_backend._predict_from_endpoint 完整源码](slides/slide_34_20m33s_predict_from_endpoint_code.jpg)
+![Colab Help 面板展示 serverless_backend._predict_from_endpoint 完整源码](slides/slide_34_20m33s_predict_from_endpoint_code.webp)
 
 接着只需要把 `serverless_backend.run` 传给同一个 `app.make_frontend` 并启动（耗时 **7s**，输出新链接 `https://11486.gradio.app`）：
 
@@ -724,7 +724,7 @@ frontend_serverless_backend.launch(share=True)
 
 **Gradio 前端完全不关心推理到底在哪里执行、怎么执行**——它只知道自己调用了一个 Python 函数并等待字符串返回。对用户来说界面外观与交互毫无变化，但如果你查看本机资源占用，会发现本机已经不再运行任何神经网络推理。
 
-![启动接入 AWS Lambda 后端的 Gradio 前端界面](slides/slide_35_20m48s_frontend_serverless_launch.jpg)
+![启动接入 AWS Lambda 后端的 Gradio 前端界面](slides/slide_35_20m48s_frontend_serverless_launch.webp)
 
 ---
 
@@ -743,7 +743,7 @@ frontend_serverless_backend.launch(share=True)
 
 因此更好的做法是：**继续在自己的基础设施上运行前端服务器，并独立为其提供公网 URL**。
 
-![Serving a gradio app with ngrok：Gradio 72 小时限制与 Hugging Face Spaces 优缺点分析](slides/slide_36_21m45s_serving_ngrok_intro.jpg)
+![Serving a gradio app with ngrok：Gradio 72 小时限制与 Hugging Face Spaces 优缺点分析](slides/slide_36_21m45s_serving_ngrok_intro.webp)
 
 ### 8.2 从本地回环地址（`127.0.0.1`）到加密公网访问（HTTPS）
 
@@ -769,7 +769,7 @@ frontend_serverless_backend.local_url
 - **免费版（Free tier）** 已经提供**公网 URL + HTTPS 安全加密通信**。
 - **最大缺点**：每次重启服务（如故障恢复或版本更新）后**公网 URL 都会随机变化**；目前实际上几乎没有靠谱的免费静态公网域名方案。要获得**固定的品牌静态 URL**，需要向云厂商或 ngrok 等服务付费购买。
 
-![查看 local_url（http://127.0.0.1:7861/）、本地 curl 验证及 HTTPS 与 ngrok 介绍](slides/slide_37_22m40s_local_url_and_https.jpg)
+![查看 local_url（http://127.0.0.1:7861/）、本地 curl 验证及 HTTPS 与 ngrok 介绍](slides/slide_37_22m40s_local_url_and_https.webp)
 
 ### 8.3 用 `ngrok` 建立隧道，以及脱离 notebook 的命令行运行方式
 
@@ -796,7 +796,7 @@ print(https_tunnel)
   ngrok $TEXT_RECOGNIZER_PORT https
   ```
 
-![用 pyngrok 将本地 7861 端口映射到 https://667277f2920b.ngrok.io，以及脱离 notebook 的 CLI 启动命令](slides/slide_38_24m20s_ngrok_connect_and_cli.jpg)
+![用 pyngrok 将本地 7861 端口映射到 https://667277f2920b.ngrok.io，以及脱离 notebook 的 CLI 启动命令](slides/slide_38_24m20s_ngrok_connect_and_cli.webp)
 
 ---
 
@@ -817,7 +817,7 @@ print(https_tunnel)
 
 **起步阶段手工配置一台服务器花不了多久，完全可以接受；但一旦开始应对线上宕机恢复，或者团队人数增多，你就必须把环境搭建、依赖版本、启动命令与参数全部自动化、标准化——最正确的工程实践就是容器化（Docker Container）。**
 
-![Launching a server on a cloud instance：从 Colab/本机迁移到 EC2 与容器化的必要性](slides/slide_39_25m30s_launching_cloud_instance.jpg)
+![Launching a server on a cloud instance：从 Colab/本机迁移到 EC2 与容器化的必要性](slides/slide_39_25m30s_launching_cloud_instance.webp)
 
 ### 9.2 逐行解析 `app_gradio/Dockerfile`
 
@@ -850,7 +850,7 @@ COPY ./.aws/config ./.aws/config
 ENTRYPOINT ["python3", "app_gradio/app.py", "--port", "11717"]
 ```
 
-![app_gradio/Dockerfile 完整源码与镜像仓库（Docker Hub / AWS ECR）说明](slides/slide_40_27m15s_dockerfile_full.jpg)
+![app_gradio/Dockerfile 完整源码与镜像仓库（Docker Hub / AWS ECR）说明](slides/slide_40_27m15s_dockerfile_full.webp)
 
 讲者逐段拆解了这份 Dockerfile 中的核心知识点：
 

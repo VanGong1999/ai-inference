@@ -56,7 +56,7 @@
 - 这一集是整套课程的**欢迎视频**，只介绍书、课程和工具，不展开技术推导。
 - 视频描述补充了这套系列的定位：按章节逐章配视频，为书的内容补充更多细节（nuance）；中间穿插回答读者/观众问题的视频，以及与在业界应用这些技术的研究者的对话。
 
-![rlhfbook.com 首页，标题 Reinforcement Learning from Human Feedback，下方是按部分分组的导航](slides/01_website.jpg)
+![rlhfbook.com 首页，标题 Reinforcement Learning from Human Feedback，下方是按部分分组的导航](slides/01_website.webp)
 
 *约 00:10。左半边是 rlhfbook.com 首页：标题 “Reinforcement Learning from Human Feedback”，副标题 “A short introduction to RLHF and post-training focused on language models.”，作者 Nathan Lambert。右半边是讲者摄像头。*
 
@@ -101,11 +101,11 @@
 - **所有格式都公开可得**（“all the formats publicly available”）。
 - **印刷版**：很快会由 **Manning**（ASR 写作 “Banning”）出版，他希望是**今年夏天**，他对此很兴奋。
 
-![PDF 阅读器打开 rlhfbook.com/book.pdf 的标题页，日期 15 March 2026](slides/02_pdf.jpg)
+![PDF 阅读器打开 rlhfbook.com/book.pdf 的标题页，日期 15 March 2026](slides/02_pdf.webp)
 
 *约 00:55。浏览器 PDF 阅读器打开 `rlhfbook.com/book.pdf`。标题页日期为 **15 March 2026**，工具栏显示第 **1 / 220** 页，与口播“几百页”一致。*
 
-![Manning 商品页，The RLHF Book，封面带 MEAP 标志](slides/03_manning.jpg)
+![Manning 商品页，The RLHF Book，封面带 MEAP 标志](slides/03_manning.webp)
 
 *约 01:03。Manning 商品页：书名 “The RLHF Book”，副标题 “Reinforcement learning from human feedback, alignment, and post-training LLMs”，标题旁标注 “you own this product”，封面有 **MEAP** 标志。*
 
@@ -138,7 +138,7 @@
 3. **数据**：第 **10–12** 章，关于数据的一些思考。
 4. **其余内容**：经常出现、也很关键，但需要**独立成章**、不适合归入某个具体训练方法的主题。他的说法是，这是**横向的想法（horizontal ideas）**，而不是某个具体工具；也就是**用核心训练流水线里学到的工具去构建的方向**。屏幕上对应 **Practical Considerations**（第 13–17 章），以及附录。
 
-![课程幻灯片 Lecture 1: Overview，六个方框展示全书章节分组](slides/04_lecture1_overview.jpg)
+![课程幻灯片 Lecture 1: Overview，六个方框展示全书章节分组](slides/04_lecture1_overview.webp)
 
 *约 01:52。浏览器地址为 `rlhfbook.com/teach/course/lec1-chap1-3/#64`，这是课程幻灯片 “Lecture 1: Overview”，页脚 **Lambert 64/70**。*
 
@@ -170,7 +170,7 @@
   - **录像**；
   - 以及他以教学方式做过的**其他 RLHF 讲座**。
 
-![rlhfbook.com/slides 页面，Course 部分列出 Lecture 1: Overview](slides/05_slides_index.jpg)
+![rlhfbook.com/slides 页面，Course 部分列出 Lecture 1: Overview](slides/05_slides_index.webp)
 
 *约 02:00。地址栏为 `rlhfbook.com/slides`。页面标题 “Slides”，说明文字：“Talks and lectures based on the RLHF Book. Click into a deck to navigate through the slides, or open in full screen.”*
 
@@ -181,7 +181,7 @@
   - **Talks**：invited talks and presentations（受邀讲座和报告）
 - **Course** 部分当时只有一项：**Lecture 1: Overview**，副标题 “Chapters 1-3 · Foundations of RLHF and post-training”，右侧有 **PDF** 和 **Slides** 两个按钮。
 
-![Slides 页面下滚到 2026 年的讲座，SALA 2026 缩略图](slides/06_slides_talks.jpg)
+![Slides 页面下滚到 2026 年的讲座，SALA 2026 缩略图](slides/06_slides_talks.webp)
 
 *约 02:11。同一页面往下滚，出现 **2026** 分组。*
 
@@ -203,7 +203,7 @@
   - 他加入了 **BibTeX** 支持，用来放常用引用，还支持图表（charts）等。
 - 他很期待有一个**非常轻量**、大家都能用来做幻灯片的工具。“And all of this has been going in here.”（课程的这些材料都是用它做的。）
 
-![Colloquium GitHub 仓库 README](slides/07_colloquium_readme.jpg)
+![Colloquium GitHub 仓库 README](slides/07_colloquium_readme.webp)
 
 *约 02:25。GitHub 仓库 `natolambert/colloquium`。*
 
@@ -217,7 +217,7 @@
 - **Releases**：**v0.2.0**。
 - **Contributors**：natolambert（Nathan Lambert）和 **Claude**。
 
-![Colloquium README 的 CLI 与 Frontmatter Reference 部分](slides/08_colloquium_cli.jpg)
+![Colloquium README 的 CLI 与 Frontmatter Reference 部分](slides/08_colloquium_cli.webp)
 
 *约 02:39。README 往下滚到 CLI、Frontmatter Reference。*
 
@@ -247,7 +247,7 @@
   2. **reward modeling**（奖励建模）；
   3. **DPO-like algorithms**（类 DPO 算法）。
 
-![GitHub 仓库 rlhf-book/code/policy_gradients 的 README，列出算法表](slides/09_code_policy_gradients.jpg)
+![GitHub 仓库 rlhf-book/code/policy_gradients 的 README，列出算法表](slides/09_code_policy_gradients.webp)
 
 *约 02:56。`github.com/natolambert/rlhf-book/tree/main/code/policy_gradients`，README 标题 “Policy Gradient Methods”。*
 
@@ -265,7 +265,7 @@
 
 左侧文件列表能看到 `configs/`、`README.md`、`__init__.py`、`buffer.py`、`config.py`、`loss.py`、`train.py`、`utils.py`。
 
-![GitHub 仓库 rlhf-book 的 code 目录 README，标题 RLHF Book - Code Examples](slides/10_code_overview.jpg)
+![GitHub 仓库 rlhf-book 的 code 目录 README，标题 RLHF Book - Code Examples](slides/10_code_overview.webp)
 
 *约 02:59。`code/` 目录 README，“RLHF Book - Code Examples”。*
 
@@ -282,7 +282,7 @@
   - **DGX Spark / aarch64**：Flash Attention 在 ARM64/Blackwell 上不可用，代码会**自动回退到 PyTorch SDPA**，而这些系统上 SDPA 因为原生 cuDNN 优化反而更快。
 - 上方提交记录能看到 “Add Code Library (#298)”、“Improve direct-alignment logging and stabilize GRPO/SimPO (#243)”、“Add direct alignment reference runs (#237)”、“Add direct alignment algorithms (DPO, IPO, SimPO, ORPO, KTO) (#228)”，对应口播的第三类 **DPO-like algorithms**。
 
-![代码 README 的 Weights & Biases 日志配置和 Memory requirements 表](slides/11_code_memory.jpg)
+![代码 README 的 Weights & Biases 日志配置和 Memory requirements 表](slides/11_code_memory.webp)
 
 *约 03:02。同一 README 继续下滚：Weights & Biases 日志、其他环境变量、显存需求表。*
 

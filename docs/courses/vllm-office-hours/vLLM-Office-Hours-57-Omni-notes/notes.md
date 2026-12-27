@@ -72,7 +72,7 @@
 
 ## 1. 开场、日程与嘉宾
 
-![Office Hours 57 标题页](slides/01_title_office_hours.jpg)
+![Office Hours 57 标题页](slides/01_title_office_hours.webp)
 
 投影片标题：**vLLM Office Hours #57** · Special topic：**vLLM-Omni project update & demos** · Lightning：**Winning vLLM project from a recent hackathon** · 日期 **September 3, 2026**。五位头像：
 
@@ -90,7 +90,7 @@ Saša 口播要点：
 - 可随时举手 / 聊天框提问；会后也可留 Q&A。录像上 YouTube，通常周末剪完、周一左右上线，并邮件通知。
 - 社区入口：**slack.vllm.ai**（口播 ASR 常写成 VLM Slack，**以屏幕为准**）。
 
-![What's new 议程页](slides/02_whats_new_agenda.jpg)
+![What's new 议程页](slides/02_whats_new_agenda.webp)
 
 议程页两栏：
 
@@ -116,7 +116,7 @@ Michael 接过话筒：两周内容很多——刚办完会议、若干博客与
 
 ## 2. vLLM 生态速览
 
-![vLLM ecosystem metrics](slides/03_vllm_ecosystem.jpg)
+![vLLM ecosystem metrics](slides/03_vllm_ecosystem.webp)
 
 Michael 速览（数字以屏幕为准）：
 
@@ -136,7 +136,7 @@ $ vllm serve deepseek-ai/DeepSeek-V4-Pro -tp 8
 
 ## 3. vLLM Conference 回顾
 
-![Thanks for vLLM Conference](slides/04_conference_thanks.jpg)
+![Thanks for vLLM Conference](slides/04_conference_thanks.webp)
 
 - 时间：**August 24–26**；地点：旧金山 **Ray Summit**（口播 ASR「race summit」，**以屏幕/常识 Ray Summit 为准**）。
 - 主舞台有 Simon 等登场；另有与 **NVIDIA、AMD、DigitalOcean、Google** 等的 mini meetup。
@@ -147,7 +147,7 @@ $ vllm serve deepseek-ai/DeepSeek-V4-Pro -tp 8
 
 ## 4. IsoExec：消除 Trainer–Inference 数值失配
 
-![IsoExec blog slide](slides/05_isoexec.jpg)
+![IsoExec blog slide](slides/05_isoexec.webp)
 
 博客：**vllm.ai/blog/isoexec**（SkyRL 团队）。
 
@@ -161,7 +161,7 @@ $ vllm serve deepseek-ai/DeepSeek-V4-Pro -tp 8
 
 ## 5. RDT：大规模分片权重传输
 
-![RDT weight transfer blog](slides/06_rdt_weight_transfer.jpg)
+![RDT weight transfer blog](slides/06_rdt_weight_transfer.webp)
 
 博客：**vllm.ai/blog/rdt-weight-transfer**（同样来自 SkyRL）。
 
@@ -176,7 +176,7 @@ $ vllm serve deepseek-ai/DeepSeek-V4-Pro -tp 8
 
 ## 6. AgentX 1.0：长上下文 agentic 基准
 
-![AgentX feature](slides/07_agentx.jpg)
+![AgentX feature](slides/07_agentx.webp)
 
 链接（屏幕）：`newsletter.semianalysis.com/p/agentx-inferencexv3-does-cuda-moat`。
 
@@ -191,7 +191,7 @@ $ vllm serve deepseek-ai/DeepSeek-V4-Pro -tp 8
 
 ## 7. MiniMax H3 × FastH3 与 day-zero 模型
 
-![MiniMax H3 on vLLM-Omni with FastH3](slides/08_minimax_fasth3.jpg)
+![MiniMax H3 on vLLM-Omni with FastH3](slides/08_minimax_fasth3.webp)
 
 博客：**vllm.ai/blog/minimax-h3-production-serving**。
 
@@ -199,7 +199,7 @@ $ vllm serve deepseek-ai/DeepSeek-V4-Pro -tp 8
 - vLLM-Omni 侧持续调优，并与 FastVideo **协作 / 赞助集成** FastH3。
 - 目标叙事：生成速度追上甚至超过「观看时长」，支撑连续观看、无限直播等玩法。
 
-![Congrats model releases](slides/09_model_releases.jpg)
+![Congrats model releases](slides/09_model_releases.webp)
 
 近两周 day-zero 支持（口播，专名以社区常见写法 / 屏幕为准）：
 
@@ -214,7 +214,7 @@ $ vllm serve deepseek-ai/DeepSeek-V4-Pro -tp 8
 
 ## 8. vLLM v0.28 Highlights
 
-![v0.28 highlights dense slide](slides/10_v028_highlights.jpg)
+![v0.28 highlights dense slide](slides/10_v028_highlights.webp)
 
 横幅：**584 commits · 270 contributors · 76 new contributors**（两周窗口）。
 
@@ -249,9 +249,9 @@ $ vllm serve deepseek-ai/DeepSeek-V4-Pro -tp 8
 
 ## 9. Lightning：8K EDU 黑客松项目
 
-![Lightning topic title](slides/11_lightning_topic.jpg)
+![Lightning topic title](slides/11_lightning_topic.webp)
 
-![Hackathon presenters live](slides/11_lightning_title_live.jpg)
+![Hackathon presenters live](slides/11_lightning_title_live.webp)
 
 **Andy** 与搭档 **Nick**（黑客松侧的 Nick，与 Omni 的 Nick Cao 不是同一角色介绍语境）介绍获奖项目 **8K EDU**——名字取自 **high-definition education**。
 
@@ -262,19 +262,19 @@ $ vllm serve deepseek-ai/DeepSeek-V4-Pro -tp 8
 
 ### Demo 流程（口播 + 画面）
 
-![Karpathy video widget demo](slides/hackathon_demo_karpathy.jpg)
+![Karpathy video widget demo](slides/hackathon_demo_karpathy.webp)
 
 - 例：Andrej **Karpathy** 教学视频。看到有趣 notebook cell → 用视觉模型抓取当前画面 → 右侧生成**可改参数的交互 widget**。
 - 结合 **视频画面 + transcript 文本**；用户可改数字、导出、分享 widget，做成社区资产。
 
-![Excel alignment widget](slides/hackathon_widget_excel.jpg)
+![Excel alignment widget](slides/hackathon_widget_excel.webp)
 
 - 另一例：Excel 文字对齐教学视频 → 截屏后数值填进 spreadsheet 模板，边看边动手。
 - 口播：比「找一个伪 Excel 克隆网站」更贴合任意视频内容。
 
 ### 用到的 vLLM 能力（口播数字）
 
-![Paged attention chart](slides/hackathon_paged_attn_chart.jpg)
+![Paged attention chart](slides/hackathon_paged_attn_chart.webp)
 
 - 走 **vLLM metal** 路径（口播；具体后端名以他们现场图表为准）。
 - 开启相关特性后，测得工作负载约 **0.17 → 0.47 frames/s**，约 **2.7×**。
@@ -282,7 +282,7 @@ $ vllm serve deepseek-ai/DeepSeek-V4-Pro -tp 8
 
 ### 课程聚合与模型
 
-![Curriculum live page](slides/hackathon_curriculum.jpg)
+![Curriculum live page](slides/hackathon_curriculum.webp)
 
 - Live：**t.perspectivity.co/8k…**（口播拼写；以聊天框链接为准）。
 - 同一概念（房贷计算、强化学习等）可聚合**多位老师**的开放视频帧，做成比单一 Coursera 讲师更「多样、颗粒度更细」的课程视图。
@@ -295,9 +295,9 @@ Saša：欢迎几周后再来分享本地用法——正好接到 Omni 专题。
 
 ## 10. 专题交接：Omni 团队与议程
 
-![Special topic title with three speakers](slides/12_special_topic_omni.jpg)
+![Special topic title with three speakers](slides/12_special_topic_omni.webp)
 
-![Omni speakers on Meet](slides/omni_speakers_live.jpg)
+![Omni speakers on Meet](slides/omni_speakers_live.webp)
 
 - **Ricardo Noriega**（马德里；口播 ASR「Ricarda」）：Red Hat Office of the CTO，**vLLM-Omni Tech Lead**。
 - **Alex Brooks**（科罗拉多）：长期贡献 vLLM，近期主力 Omni。
@@ -309,7 +309,7 @@ Saša：欢迎几周后再来分享本地用法——正好接到 Omni 专题。
 
 ## 11. 为何需要 vLLM-Omni
 
-![Why vLLM-Omni exists architecture](slides/13_why_omni_exists.jpg)
+![Why vLLM-Omni exists architecture](slides/13_why_omni_exists.webp)
 
 Ricardo 带读架构图：
 
@@ -329,13 +329,13 @@ Ricardo 带读架构图：
 
 ## 12. 目标与三大扩展能力
 
-![Our goal](slides/14_our_goal.jpg)
+![Our goal](slides/14_our_goal.webp)
 
 目标文案（屏幕）：
 
 > Build the **fastest and easiest-to-use** **open-source omni-modality model** inference & serving engine
 
-![What vLLM-Omni extends](slides/15_what_omni_extends.jpg)
+![What vLLM-Omni extends](slides/15_what_omni_extends.webp)
 
 三块能力：
 
@@ -349,7 +349,7 @@ Ricardo 带读架构图：
 
 ## 13. 模型覆盖面与 stage 流水线
 
-![Broad model support](slides/16_broad_model_support.jpg)
+![Broad model support](slides/16_broad_model_support.webp)
 
 四类（屏幕列举；口播称约 **88** 个 model families）：
 
@@ -366,7 +366,7 @@ Ricardo 带读架构图：
 
 ## 14. Omni 与 vLLM 的关系：Qwen3-Omni 三阶段例
 
-![Relationship diagram LLMEngine](slides/17_omni_vllm_relationship.jpg)
+![Relationship diagram LLMEngine](slides/17_omni_vllm_relationship.webp)
 
 Alex：先对齐「Omni 怎么用 vLLM」。
 
@@ -374,7 +374,7 @@ Alex：先对齐「Omni 怎么用 vLLM」。
 - Omni 引入 **stage**：不是随便一个组件，而是需要**自己那一套** scheduler / model worker / model runner 的独立单元。
 - 扩散模型内部组件很多，但通常仍应视为 **一个 stage**——因为你往往只想要 **一层** diffusion 调度。
 
-![Qwen Omni serving flow stages](slides/18_qwen_omni_stages.jpg)
+![Qwen Omni serving flow stages](slides/18_qwen_omni_stages.webp)
 
 **Qwen2/3-Omni serving flow**（屏幕写 Qwen2-Omni serving flow；口播讲 Qwen3-Omni，**以讲解与模型卡片为准**）：
 
@@ -390,7 +390,7 @@ Alex：先对齐「Omni 怎么用 vLLM」。
 
 ## 15. vLLM Omni v0.28 新内容
 
-![Omni v0.28 what's new](slides/19_omni_v028_whats_new.jpg)
+![Omni v0.28 what's new](slides/19_omni_v028_whats_new.webp)
 
 横幅：**397 commits · 126 contributors · 44 new**。
 
@@ -410,7 +410,7 @@ Alex：先对齐「Omni 怎么用 vLLM」。
 
 ## 16. Diffusion 101：是什么、有哪些组件
 
-![Diffusion 101 what is it](slides/20_diffusion_what.jpg)
+![Diffusion 101 what is it](slides/20_diffusion_what.webp)
 
 Alex：社区偏 AR，需要建立「为何 diffusion 也要 KV / scheduler」的直觉。
 
@@ -419,7 +419,7 @@ Alex：社区偏 AR，需要建立「为何 diffusion 也要 KV / scheduler」�
 - 输入：**噪声图 + 文本 prompt** → 逐步去噪 → 得到符合 prompt 的干净图。
 - Demo prompt：**「A cat in the kitchen」**：彩虹噪声 → 轮廓 → 细节 → 清晰猫咪。
 
-![Common components](slides/21_diffusion_components.jpg)
+![Common components](slides/21_diffusion_components.webp)
 
 常见共现组件：
 
@@ -431,7 +431,7 @@ Alex：社区偏 AR，需要建立「为何 diffusion 也要 KV / scheduler」�
 
 ## 17. AR-Diffusion：因果文本 + 双向图像
 
-![AR Diffusion causality](slides/22_ar_diffusion_1.jpg)
+![AR Diffusion causality](slides/22_ar_diffusion_1.webp)
 
 动机：统一文本与图像生成时，注意力因果性怎么切？
 
@@ -439,7 +439,7 @@ Alex：社区偏 AR，需要建立「为何 diffusion 也要 KV / scheduler」�
 - 触发图像：到达 **max length**，或模型吐出 **start-of-image**。
 - **图像部分**：文本冻结后，用 **双向注意力 + diffusion** 生成（图源屏幕：`arxiv.org/pdf/2509.23951`，HunyuanImage3 相关）。
 
-![Painting a box of latents](slides/23_ar_diffusion_2.jpg)
+![Painting a box of latents](slides/23_ar_diffusion_2.webp)
 
 关键纠偏：
 
@@ -451,7 +451,7 @@ Alex：社区偏 AR，需要建立「为何 diffusion 也要 KV / scheduler」�
 
 ## 18. 批处理、execute_model 与 paged KV
 
-![Batching / timestep demo](slides/24_diffusion_batching.jpg)
+![Batching / timestep demo](slides/24_diffusion_batching.webp)
 
 现场「Generated with vLLM Omni」逐步解码可视化：每一步把当前 latent decode 回图像，细节逐渐清晰（猫在窗台等）。
 
@@ -465,7 +465,7 @@ Alex：社区偏 AR，需要建立「为何 diffusion 也要 KV / scheduler」�
 - 在 vLLM 里，`execute_model` ≈ 一次 forward、吐下一个 token。
 - Diffusion 侧则把 `execute_model` 拆成 **DiT 的一次 forward**，而不是整段 denoising 循环。
 
-![AR/Diffusion KV reuse](slides/25_ar_diffusion_serving.jpg)
+![AR/Diffusion KV reuse](slides/25_ar_diffusion_serving.webp)
 
 核心工程点：
 
@@ -487,9 +487,9 @@ Alex：社区偏 AR，需要建立「为何 diffusion 也要 KV / scheduler」�
 
 ## 19. Demo：Qwen3-Omni 语音助手
 
-![Demo time](slides/26_demo_time.jpg)
+![Demo time](slides/26_demo_time.webp)
 
-![Voice assistant architecture](slides/27_voice_assistant_arch.jpg)
+![Voice assistant architecture](slides/27_voice_assistant_arch.webp)
 
 **Nick Cao** 演示配置（屏幕）：
 
@@ -501,9 +501,9 @@ Alex：社区偏 AR，需要建立「为何 diffusion 也要 KV / scheduler」�
 
 ### Realtime API 路径
 
-![Realtime voice UI](slides/demo_voice_livekit.jpg)
+![Realtime voice UI](slides/demo_voice_livekit.webp)
 
-![Realtime latency readout](slides/demo_voice_realtime_lat.jpg)
+![Realtime latency readout](slides/demo_voice_realtime_lat.webp)
 
 现场互动（摘要）：
 
@@ -515,14 +515,14 @@ Alex：社区偏 AR，需要建立「为何 diffusion 也要 KV / scheduler」�
 
 对比「Whisper + LLM + TTS」三模型级联：Omni **单模型**延迟更低。Nick 进一步演示风格控制：「用戏剧化方式回答」。
 
-![Dramatic pasta demo](slides/demo_voice_dramatic.jpg)
+![Dramatic pasta demo](slides/demo_voice_dramatic.webp)
 
 - Qwen 对 `***` 等特殊字符不稳；过滤/提示需避开。
 - 重试后得到夸张的煮意面讲解（「水要多到能像芭蕾舞者一样跳舞」等），证明**同一 omni 模型**可做风格化语音，而不仅是 ASR→LLM→TTS 管道。
 
 ### Chat Completions 对比
 
-![Completions higher latency](slides/demo_completions_lat.jpg)
+![Completions higher latency](slides/demo_completions_lat.webp)
 
 - 切到 **chat completions**：需把整段对话（含音频的 base64）增量回传，**延迟明显更高**。
 - 口播：若未开 prefix caching，对话越长延迟越涨。
@@ -533,13 +533,13 @@ Alex：社区偏 AR，需要建立「为何 diffusion 也要 KV / scheduler」�
 
 ## 20. Demo：MiniMax H3 与 Helios 并排视频生成
 
-![Video generation demo title](slides/28_video_gen_demo.jpg)
+![Video generation demo title](slides/28_video_gen_demo.webp)
 
 Ricardo：先以经典「Will Smith 吃意面」AI 视频梗开场，对比近年质量跃迁；然后并排 **MiniMax H3** 与 **Helios（Distilled）**。
 
-![MiniMax card](slides/29_minimax_h3.jpg)
+![MiniMax card](slides/29_minimax_h3.webp)
 
-![Helios distilled card](slides/30_helios_distilled.jpg)
+![Helios distilled card](slides/30_helios_distilled.webp)
 
 | | **MiniMax H3** | **Helios（蒸馏）** |
 | --- | --- | --- |
@@ -547,7 +547,7 @@ Ricardo：先以经典「Will Smith 吃意面」AI 视频梗开场，对比近�
 | API | REST **video sync** | **realtime video** + **WebSocket** |
 | 观感 | 生成较慢、质量「off the charts」 | 块状快速出片，有接缝感 |
 
-![Side by side generation UI](slides/demo_side_by_side_gen.jpg)
+![Side by side generation UI](slides/demo_side_by_side_gen.webp)
 
 流程：
 
@@ -555,7 +555,7 @@ Ricardo：先以经典「Will Smith 吃意面」AI 视频梗开场，对比近�
 2. Prompt 大意：3D 动画，小圆润毛绒生物、大眼睛……（详细版在 UI 里）。
 3. Helios 约每 **33 frames** 一块；块与块之间可见跳跃/怪异感，但**速度极快**。
 
-![MiniMax finished](slides/demo_minimax_done.jpg)
+![MiniMax finished](slides/demo_minimax_done.webp)
 
 - MiniMax 完成后画质显著更高；现场 Google Meet **听不到**片中音乐，Ricardo 表示可发到 **vLLM Slack**。
 - **Q&A（Ryan）**：多少 GPU？
@@ -567,13 +567,13 @@ Ricardo：先以经典「Will Smith 吃意面」AI 视频梗开场，对比近�
 
 ## 21. 收束与社区 CTA
 
-![Keep building](slides/31_keep_building.jpg)
+![Keep building](slides/31_keep_building.webp)
 
 - 参与：评论/审查感兴趣的 PR、RFC、`good first issue`。
 - 加入 **slack.vllm.ai**。
 - Red Hat AI Developer Newsletter / Learning hub。
 
-![Thank you](slides/32_thank_you.jpg)
+![Thank you](slides/32_thank_you.webp)
 
 - 下一场预告页写 **Oct 1**（中间 **Sep 17 Break**）；报名 **red.ht/office-hours**。
 - Michael：欢迎贡献与部署 Omni、弄清这些架构；两周内容很多，休息一轮后再见。

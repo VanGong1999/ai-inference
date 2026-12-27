@@ -23,15 +23,15 @@
 
 ### 1.1 开场：机器不只是「知道」，还要告诉我们「为什么知道」
 
-![Explainable Machine Learning 课程标题页](slides/p1_01_title.jpg)
+![Explainable Machine Learning 课程标题页](slides/p1_01_title.webp)
 
 老师开场说，今天要讲的是 **Explainable Machine Learning（可解释机器学习）**。我们期待做到的事情是：**机器不只是「知道」，还要告诉我们它「为什么知道」**。
 
 大家在之前的课程里已经做过 **classification（分类）** 任务，知道怎么训练一个 classifier。给机器一张图片，它能告诉你图片里有什么，比如「这张图片里有一只猫」。但是今天我们**不只要机器告诉我们图片里有一只猫，还要它告诉我们：它判断图片里有一只猫的理由**。这就是 Explainable ML：**它不只给出答案，还要提供解释**。
 
-![分类器输出 This is a cat，并给出 Because 的理由](slides/p1_03_because_reason.jpg)
+![分类器输出 This is a cat，并给出 Because 的理由](slides/p1_03_because_reason.webp)
 
-![Local Explanation 问 Why do you think this image is a cat，Global Explanation 问 What do you think a cat looks like](slides/p1_04_local_global_explanation.jpg)
+![Local Explanation 问 Why do you think this image is a cat，Global Explanation 问 What do you think a cat looks like](slides/p1_04_local_global_explanation.webp)
 
 PPT 上：一张猫的图片输入 Classifier，机器回答 “This is a “cat”.”，Explainable ML 进一步要求机器补上一句 **“Because …”**。
 
@@ -44,7 +44,7 @@ PPT 上：一张猫的图片输入 Classifier，机器回答 “This is a “cat
 
 ### 1.3 为什么需要 Explainable ML：公平、法律与合规
 
-![Why we need Explainable ML：履历判读、假释判断、金融决策理由与模型诊断](slides/p1_06_why_need_explainable_ml_full.jpg)
+![Why we need Explainable ML：履历判读、假释判断、金融决策理由与模型诊断](slides/p1_06_why_need_explainable_ml_full.webp)
 
 老师举了几个现实场景：
 
@@ -60,7 +60,7 @@ PPT 上：一张猫的图片输入 Classifier，机器回答 “This is a “cat
 
 如果我们能做模型诊断，未来也许就能更进一步，**根据诊断的结果，指出如何继续改进机器学习模型的方向**。
 
-![xkcd 机器学习漫画：把数据倒进一大堆线性代数里，答案错了就搅拌一下](slides/p1_07_ml_comics_stir_pile.jpg)
+![xkcd 机器学习漫画：把数据倒进一大堆线性代数里，答案错了就搅拌一下](slides/p1_07_ml_comics_stir_pile.webp)
 
 老师展示了一张很多人可能都看过的漫画（xkcd）：
 
@@ -86,7 +86,7 @@ PPT 上：一张猫的图片输入 Classifier，机器回答 “This is a “cat
 
 ### 1.6 没有唯一正确的解释：未来的解释应该是个性化的
 
-![My Point of View 与 Personalized explanation in the future：解释的目标是让人觉得舒服、让人觉得爽，未来的解释应该因人而异](slides/p1_10_personalized_explanation.jpg)
+![My Point of View 与 Personalized explanation in the future：解释的目标是让人觉得舒服、让人觉得爽，未来的解释应该因人而异](slides/p1_10_personalized_explanation.webp)
 
 什么才是「正确的解释」？老师认为**并没有所谓「正确的解释」这种东西**，而是**针对不同的人，也许应该有不同的解释**。他相信未来的 Explainable ML 会是 **personalized（个性化的）**：针对不同的人，提供不同的解释（PPT：**Personalized explanation in the future**）。
 
@@ -96,7 +96,7 @@ PPT 上：一张猫的图片输入 Classifier，机器回答 “This is a “cat
 
 ### 1.7 可解释 vs 强大：线性模型、深度网络与黑盒子
 
-![Interpretable v.s. Powerful：线性模型容易解释但不强大；深度网络难解释但更强大](slides/p1_12_deep_network_black_box.jpg)
+![Interpretable v.s. Powerful：线性模型容易解释但不强大；深度网络难解释但更强大](slides/p1_12_deep_network_black_box.webp)
 
 其实有一些 model **本质上就很容易被解释**，对它们不需要提出新的解释技术，因为它们一眼就能被看穿，非常单纯。
 
@@ -106,7 +106,7 @@ PPT 上：一张猫的图片输入 Classifier，机器回答 “This is a “cat
 - 有人就说：**因为 deep learning 是黑盒子，所以我们不该使用它**（PPT 蓝框：**Because deep network is a black box, we don't use it.**，旁边老师批注：**「削足適履 ☹」**）。
 - 但另一方面，deep learning 相较于线性模型是**更 powerful** 的 model。老师认为，对于 deep learning 无法解释这件事，态度应该是：**想办法让 deep model 变得可以解释**。仅仅因为 deep model 是黑盒子就认为不应该用它，根本是**削足适履**（PPT：**Let's make deep network explainable.**）。
 
-![路灯下找钥匙的笑话：可解释模型就像路灯，不应该因为有光就只在路灯下找](slides/p1_13_streetlight_joke.jpg)
+![路灯下找钥匙的笑话：可解释模型就像路灯，不应该因为有光就只在路灯下找](slides/p1_13_streetlight_joke.webp)
 
 这让老师想到一个故事。他听 **Yann LeCun**（口播为「亚马克」，即提出 CNN 的人）的演讲时，LeCun 分享了一个大家都听过的老梗笑话：
 
@@ -118,7 +118,7 @@ PPT 上：一张猫的图片输入 Classifier，机器回答 “This is a “cat
 
 ### 1.8 有没有既可解释又强大的模型？Decision Tree 的局限
 
-![决策树示例：根据是否用鳃呼吸、是否下蛋，把生物分成鱼、鸟、哺乳类](slides/p1_14_decision_tree_example.jpg)
+![决策树示例：根据是否用鳃呼吸、是否下蛋，把生物分成鱼、鸟、哺乳类](slides/p1_14_decision_tree_example.webp)
 
 有人会问：有没有一些 model **既可以被解释，同时又非常强大**？也许 **Decision Tree（决策树）** 是一个可能的选项。在机器学习比赛中，往往最强的就是 decision tree based 的方法，比如 **Random Forest、Gradient Boosting** 等等。
 
@@ -130,7 +130,7 @@ PPT 上：一张猫的图片输入 Classifier，机器回答 “This is a “cat
   - **Decision Tree 也可以很难被解释。** 刚才的例子让你觉得它容易解释，是因为那棵树很简单。如果要解决很困难的问题，一棵树可能非常复杂，你完全看不懂它在做什么。
   - 网络上有人发问：「我有一棵这么复杂的 decision tree，有没有人可以告诉我有什么方法可以让它变得比较 interpretable 呢？」**半年都没有人回他。**
 
-![一棵非常大的决策树，以及森林：实际使用的往往是一片森林](slides/p1_15_tree_terrible_forest.jpg)
+![一棵非常大的决策树，以及森林：实际使用的往往是一片森林](slides/p1_15_tree_terrible_forest.webp)
 
 - 再进一步想：**我们从来不是用单一的 decision tree 得到很好的结果。** 单一的 decision tree 根本没办法得到很好的结果，你可能需要 **500 棵**去做 **Random Forest**，或者做 **Gradient Boosting**，才会得到好的结果。
 - 所以我们手上有的**并不是一棵树，而是一片森林**；而当它是一片森林的时候，它就是「**黑暗森林**」，很黑暗。**我们其实没办法完全了解一片森林里面发生了什么事情。**
@@ -142,13 +142,13 @@ PPT 上：一张猫的图片输入 Classifier，机器回答 “This is a “cat
 
 ### 2.1 Local Explanation 要回答的问题
 
-![Local Explanation: Explain the Decision —— Why do you think this image is a cat?](slides/p2_01_section_local_explanation.jpg)
+![Local Explanation: Explain the Decision —— Why do you think this image is a cat?](slides/p2_01_section_local_explanation.webp)
 
 老师说，接下来分别讲 Local Explanation 和 Global Explanation，先从 **Local Explanation** 开始。假设机器看到一张图片，判断它是一只猫，那么**它到底是看到图片中的什么部分，才觉得看到了一只猫？**
 
 ### 2.2 基本想法：对象由很多 component 组成
 
-![Basic Idea：把对象拆成 component，移除或修改 component 的值，观察决策的变化](slides/p2_03_removing_modifying_components.jpg)
+![Basic Idea：把对象拆成 component，移除或修改 component 的值，观察决策的变化](slides/p2_03_removing_modifying_components.webp)
 
 Local Explanation 的基本精神：
 
@@ -179,7 +179,7 @@ PPT：**Idea: Removing or modifying the values of the components, observing the 
 - **车轮（Car Wheel）**：机器说看到一个车轮。把车轮的位置用灰色方块挡起来，机器就觉得没有看到车轮。显然机器是**看到这个区域**才觉得有车轮。
 - **阿富汗猎犬（Afghan Hound）**：机器看到这张图，觉得看到一只狗。老师说这种狗他也不知道叫什么。问题是：机器是看到狗才觉得是狗，还是看到旁边的人、把人误认为狗？（把人当成狗，真的有可能。）把灰色方块在图上移动，看挪到哪里时机器觉得没有看到狗。结果是：方块挪到**狗**的地方时，机器才觉得没有看到狗。所以它**并不是把这两个人误认为狗，它是真的看到了狗**。
 
-![遮挡法三个例子与灰色方块大小的影响：博美狗、车轮、阿富汗猎犬](slides/p2_06_gray_box_size.jpg)
+![遮挡法三个例子与灰色方块大小的影响：博美狗、车轮、阿富汗猎犬](slides/p2_06_gray_box_size.webp)
 
 来源：Zeiler, M. D., & Fergus, R. (2014). *Visualizing and understanding convolutional networks*. ECCV 2014。
 
@@ -210,7 +210,7 @@ $$
 \left|\frac{\Delta y}{\Delta x}\right| \;\longrightarrow\; \left|\frac{\partial y_k}{\partial x_n}\right|
 $$
 
-![Saliency Map：对每个 pixel 计算偏微分的绝对值，亮度越大代表越重要；狗、猴子、牛的例子](slides/p2_08_saliency_map_examples.jpg)
+![Saliency Map：对每个 pixel 计算偏微分的绝对值，亮度越大代表越重要；狗、猴子、牛的例子](slides/p2_08_saliency_map_examples.webp)
 
 有了这个技术，就可以画一张 **Saliency Map**（PPT 下方蓝字 **Saliency Map**）：
 
@@ -224,7 +224,7 @@ $$
 
 ### 2.5 延伸阅读：其他基于梯度的方法与作业
 
-![To Learn More：Grad-CAM、SmoothGrad、Layer-wise Relevance Propagation、Guided Backpropagation](slides/p2_09_to_learn_more_references.jpg)
+![To Learn More：Grad-CAM、SmoothGrad、Layer-wise Relevance Propagation、Guided Backpropagation](slides/p2_09_to_learn_more_references.webp)
 
 用梯度判断哪些 pixel 重要的方法有很多不同的变体，老师列出 reference 给大家参考：
 
@@ -239,7 +239,7 @@ $$
 
 ### 2.6 基于梯度方法的局限：Gradient Saturation（梯度饱和）
 
-![基于梯度方法的局限：梯度饱和，大象鼻子长度到一定程度后偏微分约为 0](slides/p2_10_gradient_saturation_curve.jpg)
+![基于梯度方法的局限：梯度饱和，大象鼻子长度到一定程度后偏微分约为 0](slides/p2_10_gradient_saturation_curve.webp)
 
 用梯度的方法有一个潜在的问题：**Gradient Saturation（梯度饱和）**。
 
@@ -253,13 +253,13 @@ $$
 
 - 这和我们想要的结果不一样：**鼻子长度显然是判断它是不是大象的很重要的关键指标**；但计算鼻子长度的变化对大象信心分数的影响，会发现没有影响。所以用刚才那种基于梯度的方法，得到的结论可能是「鼻子长度对判断是不是大象没有影响」，但实际上很有可能是有影响的。
 
-![Attack Interpretation 原始图片：Vanilla Gradient 与 Deep LIFT 的卡车 Saliency Map](slides/p2_12_integrated_gradient_deeplift.jpg)
+![Attack Interpretation 原始图片：Vanilla Gradient 与 Deep LIFT 的卡车 Saliency Map](slides/p2_12_integrated_gradient_deeplift.webp)
 
 怎么解决这个问题？老师说不细讲，给一些 reference 参考，例如 **Integrated Gradient** 或 **DeepLIFT** 就是解决这种问题的方法。除了用梯度以外，还有其他方法可以知道图片里每个 pixel 的重要性。
 
 ### 2.7 解释本身也可以被攻击：Attack Interpretation
 
-![Attack Interpretation：加上人眼看不出的噪声后，分类结果不变，但 Saliency Map 改变](slides/p2_14_attack_interpretation_perturbed.jpg)
+![Attack Interpretation：加上人眼看不出的噪声后，分类结果不变，但 Saliency Map 改变](slides/p2_14_attack_interpretation_perturbed.webp)
 
 **Interpretation（解释）这件事情居然也可以被攻击。** 上周讲过怎么 attack 一张图片，让机器完全做出误判；其实也可以让机器做出**错误的 explanation**。
 
@@ -275,7 +275,7 @@ $$
 
 ### 3.1 任务介绍
 
-![Case Study: Pokémon v.s. Digimon](slides/p3_01_case_study_pokemon_digimon.jpg)
+![Case Study: Pokémon v.s. Digimon](slides/p3_01_case_study_pokemon_digimon.webp)
 
 老师举一个实际的例子，看看 Saliency Map 可以带来什么帮助。他想训练一个 image classifier，分辨输入的图片是**神奇宝贝（宝可梦）**还是**数码宝贝**。
 
@@ -286,7 +286,7 @@ $$
 
 总之，它们是两群不同的生物，训练 classifier 判断这两种不同的生物就对了。
 
-![Task：宝可梦与数码宝贝的训练数据来源，以及三张测试图片](slides/p3_03_testing_images.jpg)
+![Task：宝可梦与数码宝贝的训练数据来源，以及三张测试图片](slides/p3_03_testing_images.webp)
 
 - 网络上有宝可梦图片的 database，也有数码宝贝图片的 database。把数据切成 training set 和 testing set，给机器看很多宝可梦，教它这些是宝可梦（老师说现在应该叫它**宝可梦**了，不叫神奇宝贝了，并自嘲暴露了年龄）。
 - 数据来源（PPT）：
@@ -305,7 +305,7 @@ $$
 
 ### 3.3 机器的实验结果：正确率高得「太神啦」
 
-![Experimental Results：Keras 堆叠的 CNN，Training Accuracy 98.9%，Testing Accuracy 98.4%](slides/p3_04_experimental_results.jpg)
+![Experimental Results：Keras 堆叠的 CNN，Training Accuracy 98.9%，Testing Accuracy 98.4%](slides/p3_04_experimental_results.webp)
 
 那么机器能不能做到一样的事情？老师真的训练了一个 model，用 Keras 随便叠了几层 CNN，跑了几个 epoch，正确率就很高。
 
@@ -327,14 +327,14 @@ PPT 上的网络结构（Keras Sequential）：
 
 ### 3.4 用 Saliency Map 分析：机器到底凭什么判断
 
-![Saliency Map：数码宝贝与宝可梦的显著区域落在生物边缘和背景，而不是本体](slides/p3_05_saliency_map_digimon_pokemon.jpg)
+![Saliency Map：数码宝贝与宝可梦的显著区域落在生物边缘和背景，而不是本体](slides/p3_05_saliency_map_digimon_pokemon.webp)
 
 于是老师用 Saliency Map 来分析：机器到底是不是真的可以认出宝可梦或数码宝贝？它凭什么理由看出一个动物是宝可梦还是数码宝贝？
 
 - 随机 sample 一些**数码宝贝**，看它们的 Saliency Map。结果让老师**隐隐觉得不安**：对机器来说，重要的 pixel **并没有落在那些生物的本体上，而是落在生物的边缘**。感觉有点怪怪的。
 - 再拿一些**宝可梦**来看，**更明显**：机器真正在意的是**边缘的部分，而不是宝可梦的本体**。
 
-![What Happened? 宝可梦图片是 PNG，数码宝贝多为 JPEG；PNG 透明背景读档后变成黑底](slides/p3_06_what_happened_background.jpg)
+![What Happened? 宝可梦图片是 PNG，数码宝贝多为 JPEG；PNG 透明背景读档后变成黑底](slides/p3_06_what_happened_background.webp)
 
 为什么呢？老师发现：
 
@@ -351,7 +351,7 @@ PPT 上的网络结构（Keras Sequential）：
 
 ### 4.1 Global Explanation 要回答的问题
 
-![GLOBAL EXPLANATION: EXPLAIN THE WHOLE MODEL —— What do you think a "cat" looks like?](slides/p4_01_section_global_explanation.jpg)
+![GLOBAL EXPLANATION: EXPLAIN THE WHOLE MODEL —— What do you think a "cat" looks like?](slides/p4_01_section_global_explanation.webp)
 
 讲完 Local Explanation，接下来讲 **Global Explanation**：假设机器说它看到了猫，那么**对机器来说，它心里一只 typical（典型）的猫到底长什么样？**
 
@@ -359,7 +359,7 @@ PPT 上的网络结构（Keras Sequential）：
 
 ### 4.2 Activation Maximization 的定义
 
-![Activation Maximization (review)：手写数字辨识网络，输出层对应某个数字的神经元 y_i](slides/p4_02_activation_maximization_network.jpg)
+![Activation Maximization (review)：手写数字辨识网络，输出层对应某个数字的神经元 y_i](slides/p4_02_activation_maximization_network.webp)
 
 录音里提到一个技术：找一张图片，让某一个（输出层的）**neuron 的输出被最大化**。这个技术叫做 **Activation Maximization**。
 
@@ -376,7 +376,7 @@ $$
 
 ### 4.3 直接最大化的结果：像坏掉的电视一样的噪声
 
-![直接做 Activation Maximization 得到的是噪声图，Can we see digits? 深度网络很容易被愚弄](slides/p4_03_activation_maximization_noise.jpg)
+![直接做 Activation Maximization 得到的是噪声图，Can we see digits? 深度网络很容易被愚弄](slides/p4_03_activation_maximization_noise.webp)
 
 之前的录音里说过，画出来的结果**大概像坏掉的电视一样，都是一片杂讯**（PPT：0–8 九张噪声图，标题 **“Can we see digits?”**）。
 
@@ -386,7 +386,7 @@ $$
 
 ### 4.4 加上正则化：让图片「看起来像一个数字」
 
-![加上正则化前后对比：左为噪声，右为加上 R(x) 后出现类似 6、8 的数字形状](slides/p4_04_regularization_digit.jpg)
+![加上正则化前后对比：左为噪声，右为加上 R(x) 后出现类似 6、8 的数字形状](slides/p4_04_regularization_digit.webp)
 
 我们需要加一些**额外的限制**。本来是找一张图片，让某一个 class 的输出几率越大越好；现在不只如此，**同时希望那张图片看起来像一个数字**。
 
@@ -404,7 +404,7 @@ $$
 
 ### 4.5 推广到一般图像：需要更复杂的正则化并调参数
 
-![一般图像上的 Activation Maximization 结果：Flamingo、Pelican、Hartebeest、Billiard Table、Ground Beetle、Indian Cobra、Station Wagon、Black Swan](slides/p4_05_regularization_general_images.jpg)
+![一般图像上的 Activation Maximization 结果：Flamingo、Pelican、Hartebeest、Billiard Table、Ground Beetle、Indian Cobra、Station Wagon、Black Swan](slides/p4_05_regularization_general_images.webp)
 
 同样的技术用在更 **general** 的情况，比如不只是手写数字辨识，而是一般的影像辨识，例如用 ImageNet 训练出来的 network：
 
@@ -433,7 +433,7 @@ $$
 
 ### 5.2 把生成器当作约束：从找最好的 x 变成找最好的 z
 
-![“Regularization” from Generator（简化版）：训练生成器，把 x* = arg max y_i 改成 z* = arg max y_i，再由 x* = G(z*) 得到图片](slides/p5_02_generator_pipeline.jpg)
+![“Regularization” from Generator（简化版）：训练生成器，把 x* = arg max y_i 改成 z* = arg max y_i，再由 x* = G(z*) 得到图片](slides/p5_02_generator_pipeline.webp)
 
 怎么把 image generator 用来**限制**机器画出来的图片？PPT 标注 **(Simplified Version)**。
 
@@ -468,7 +468,7 @@ $$
 
 ### 5.3 结果与课堂问答
 
-![用生成器做正则化的结果：redshank、ant、monastery、volcano](slides/p5_03_generator_results.jpg)
+![用生成器做正则化的结果：redshank、ant、monastery、volcano](slides/p5_03_generator_results.webp)
 
 用这样的方法可以得到什么结果？老师说在文献上看到最好的结果是这样的：问机器「你心里的**蚂蚁（ant）**长什么样子」，它画出一堆蚂蚁；「你心里的**修道院（monastery）**长什么样子」，画出一堆修道院；「心里的**火山（volcano）**长什么样子」，画出一堆火山。PPT 上还有 **redshank（红脚鹬）**。
 
@@ -494,7 +494,7 @@ $$
 
 ### 6.1 用可解释模型模仿不可解释模型
 
-![Using a Model to Explain Another：有些模型更容易解释，用可解释模型模仿不可解释模型](slides/p6_01_section_using_model.jpg)
+![Using a Model to Explain Another：有些模型更容易解释，用可解释模型模仿不可解释模型](slides/p6_01_section_using_model.webp)
 
 老师接下来分享的是：**用一个机器学习模型去解释另外一个机器学习模型**。
 
@@ -502,7 +502,7 @@ $$
 - 那么，能不能**用一个可以被解释的 model 去解释另外一个不能被解释的 model**？
 - 概念是：用一个**可解释的 model 去模拟、模仿那个不可解释的 model 的行为**。然后假设有解释能力的 model 和不可解释的 model 做的事情是一样的；因为前者可解释，就可以直接分析它，从而知道不可解释的 model 做的事情是什么。PPT：**Some models are easier to interpret. / Using interpretable model to mimic uninterpretable model.**
 
-![用 Linear Model 模仿 Black Box，问题是线性模型无法模仿神经网络](slides/p6_03_linear_model_problem.jpg)
+![用 Linear Model 模仿 Black Box，问题是线性模型无法模仿神经网络](slides/p6_03_linear_model_problem.webp)
 
 具体做法：
 
@@ -525,7 +525,7 @@ $$
 
 ### 6.3 LIME 的四个步骤
 
-![LIME 四个步骤：给定要解释的数据点、在附近采样、用线性模型拟合、解释线性模型](slides/p6_05_lime_wide_neighborhood.jpg)
+![LIME 四个步骤：给定要解释的数据点、在附近采样、用线性模型拟合、解释线性模型](slides/p6_05_lime_wide_neighborhood.webp)
 
 这就是 **LIME（Local Interpretable Model-Agnostic Explanations）**。老师说作业四里有一题要大家实做 LIME；LIME 有现成的 Python package，其实就是跑那个 package 而已。
 
@@ -556,7 +556,7 @@ LIME 的步骤：
 
 ### 7.1 第一步：给定要解释的图片
 
-![LIME — Image：给定要解释的数据点（树蛙图片），并在附近采样](slides/p7_01_lime_image_input.jpg)
+![LIME — Image：给定要解释的数据点（树蛙图片），并在附近采样](slides/p7_01_lime_image_input.webp)
 
 接下来举例说明，如果把 LIME 实际用来解释一个 **image classifier**，要怎么用。
 
@@ -576,13 +576,13 @@ LIME 的步骤：
   - 还有一张图很多区块都被丢掉。
 - 把这些丢掉区块的图片当作 sample 的结果。
 
-![LIME 在图像上：原图分割成 segment，随机去掉一些 segment 得到扰动图，黑盒子给出 0.85、0.52、0.01](slides/p7_02_lime_sample_segments.jpg)
+![LIME 在图像上：原图分割成 segment，随机去掉一些 segment 得到扰动图，黑盒子给出 0.85、0.52、0.01](slides/p7_02_lime_sample_segments.webp)
 
 PPT 右上：原图 → 分割后的图（黄色边界标出 segment）。下方三张扰动图，黑盒子给出的分数分别是 **0.85、0.52、0.01**（树蛙类别的几率）。保留树蛙主体较多的扰动图分数高（0.85），主体几乎被去掉的扰动图分数接近 0（0.01）。
 
 ### 7.3 第三步：把扰动图转成可解释的低维表示
 
-![把每张扰动图 Extract 成 0/1 向量：segment 被删除为 0，存在为 1，M 是 segment 的数目](slides/p7_04_lime_extract_linear.jpg)
+![把每张扰动图 Extract 成 0/1 向量：segment 被删除为 0，存在为 1，M 是 segment 的数目](slides/p7_04_lime_extract_linear.webp)
 
 把这些 nearby 的 sample 丢进黑盒子，得到黑盒子输出的分数以后，接下来要找一个**可以解释的 model**（linear 或其他可解释 model），去 fit 输入和输出的关系：让这个可解释 model 输入这些图片时，也能得到这样的分数；再分析可解释 model，就希望能知道黑盒子在做什么。
 
@@ -623,7 +623,7 @@ $$
 
 ### 7.5 实际例子：实验袍与和服
 
-![LIME 实例：和服 0.25、实验袍 0.05；实验袍对应白色衣服，和服对应窗户上的倒影](slides/p7_06_lime_result_labcoat_kimono.jpg)
+![LIME 实例：和服 0.25、实验袍 0.05；实验袍对应白色衣服，和服对应窗户上的倒影](slides/p7_06_lime_result_labcoat_kimono.webp)
 
 老师实际跑了一下 LIME，说其实很简单，作业就是要做类似的事情。
 
@@ -640,7 +640,7 @@ $$
 
 ### 8.1 用 Decision Tree 模仿黑盒子
 
-![Decision Tree：用决策树模仿黑盒子，问题是我们不希望树太大；O(T_θ) 表示树的复杂度，例如平均深度](slides/p8_02_tree_too_large_problem.jpg)
+![Decision Tree：用决策树模仿黑盒子，问题是我们不希望树太大；O(T_θ) 表示树的复杂度，例如平均深度](slides/p8_02_tree_too_large_problem.webp)
 
 刚才讲的是用 **linear model** 来分析黑盒子。黑盒子不一定是 neural network，也可以是其他东西。可解释的 model 除了 linear model 以外还有其他选择，例如 **Decision Tree**。
 
@@ -660,7 +660,7 @@ $$
 
 ### 8.3 Tree Regularization：训练一棵容易被决策树解释的网络
 
-![Tree regularization：目标函数 = 原始损失 + λ 乘以树的复杂度；该目标函数不可微](slides/p8_04_tree_regularization_not_differentiable.jpg)
+![Tree regularization：目标函数 = 原始损失 + λ 乘以树的复杂度；该目标函数不可微](slides/p8_04_tree_regularization_not_differentiable.webp)
 
 老师看到一个非常有趣的想法：**训练一个特别的 network**。假设要分析的对象是 neural network，我们训练的这个 network 在被训练的时候，**就已经考虑到它之后要被 decision tree 分析**。它考虑到接下来很多步，不只想把当前的任务（比如影像分类）做好，还考虑到训练完以后会被 decision tree 分析。
 

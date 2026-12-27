@@ -38,11 +38,11 @@
 
 今天主要回答第一个问题，生成一侧会点到 diffusion，但不展开成单独一节。
 
-![本讲开场：语言模型不够，世界是多模态的](../slides/17/17-00-00-58.jpg)
+![本讲开场：语言模型不够，世界是多模态的](../slides/17/17-00-00-58.webp)
 
 **图：`17-00-00-58.jpg`（00:00:58）。** 标题 *Lecture 17: multimodal models*。高亮是 *The world is multimodal:*。下方 Text / Images 示意图刚露头。
 
-![两条问题：如何输入、如何输出非文本](../slides/17/17-00-04-10.jpg)
+![两条问题：如何输入、如何输出非文本](../slides/17/17-00-04-10.webp)
 
 **图：`17-00-04-10.jpg`（00:04:10）。** omni model 的定义、*Where we are today* 五条，以及两条 Questions，以屏幕为准。下面的 `clip()` / `siglip()` / `llava()` 等是讲义里的函数入口。
 
@@ -54,11 +54,11 @@
 
 屏幕上的算法积木是：取一批（image, text），例如 **32768**（口播说 32,000 / like 30,000，以屏幕为准）；分别编码每张图和每段文本；对每张图，偏好它对齐的文本、而不是其它文本；对每段文本反过来也一样。实现上，图像和文本先映到同一维度、做 L2 归一化，再算缩放余弦相似度 `logits = I_e @ T_e.T * exp(t)`，然后在两个方向上各做一次 cross-entropy，再平均。屏幕上的伪代码把 “symmetric” 一度拼成 *svymmetric*，下一屏改回 *symmetric*。
 
-![CLIP 的对比预训练与零样本分类](../slides/17/17-00-05-55.jpg)
+![CLIP 的对比预训练与零样本分类](../slides/17/17-00-05-55.webp)
 
 **图：`17-00-05-55.jpg`（00:05:55）。** 左是 (1) Contrastive pre-training 的 N×N 相似度矩阵，右是 (2)(3) 用标签文本做零样本分类。底部 Method 行开始出现 *e.g., 32768*。
 
-![CLIP 的目标：32768 的批次，双向偏好对齐对](../slides/17/17-00-07-32.jpg)
+![CLIP 的目标：32768 的批次，双向偏好对齐对](../slides/17/17-00-07-32.webp)
 
 **图：`17-00-07-32.jpg`（00:07:32）。** Method 四条和伪代码以屏幕为准。批次大小是 **32768**。伪代码里 *svymmetric* 是屏幕拼写。
 
@@ -68,7 +68,7 @@
 
 图像分辨率五花八门。处理以屏幕为准：用 bicubic 把短边缩到 **336** 像素（也可以是 224），再 **中心裁切** 成 336×336——边会被切掉。设计决策明显是冲着 ImageNet 分类去的，不是细粒度理解。
 
-![CLIP 的 400M 对，以及 336×336 的缩放与中心裁切](../slides/17/17-00-10-35.jpg)
+![CLIP 的 400M 对，以及 336×336 的缩放与中心裁切](../slides/17/17-00-10-35.webp)
 
 **图：`17-00-10-35.jpg`（00:10:35）。** 500K / ~20K / 400M、OpenCLIP + LAION-5B，以及 Data processing 三条以屏幕为准。高亮是短边 336。
 
@@ -78,7 +78,7 @@
 
 文本编码器是 **GPT-2 风格 Transformer：63M 参数、12 层**。编码 `[BOS] … [EOS]`，取最高层的 `[EOS]` 激活。
 
-![ViT 结构，以及最好的 ViT-L/14@336px](../slides/17/17-00-14-45.jpg)
+![ViT 结构，以及最好的 ViT-L/14@336px](../slides/17/17-00-14-45.webp)
 
 **图：`17-00-14-45.jpg`（00:14:45）。** 高亮是 Best model: ViT-L/14@336px。Attention pooling 一条也在屏幕上。文本编码器在下一帧完全展开。
 
@@ -90,11 +90,11 @@
 
 CLIP 的收束：图像编码捕捉的是（嘈杂）文本给的语义；设计是冲着分类去的，不够细粒度；技术上需要很大的 batch（「像 30,000」），softmax 在整个 batch 上做。batch=1 或 10 时这个目标几乎没意义。
 
-![零样本 ImageNet 结果，以及对比学习对直接预测的效率优势](../slides/17/17-00-20-15.jpg)
+![零样本 ImageNet 结果，以及对比学习对直接预测的效率优势](../slides/17/17-00-20-15.webp)
 
 **图：`17-00-20-15.jpg`（00:20:15）。** 文本编码器 63M / 12 层，以及 *zero-shot CLIP outperformed ResNet-50 trained on 1.2M ImageNet images*，以屏幕为准。消融图在下一帧完整露出图例。
 
-![CLIP 效率图与三条 Summary](../slides/17/17-00-22-00.jpg)
+![CLIP 效率图与三条 Summary](../slides/17/17-00-22-00.webp)
 
 **图：`17-00-22-00.jpg`（00:22:00）。** 图例和 4X / 3X、Summary 前两条以屏幕为准。第三条 *requires large batch sizes, softmax operation over full batch* 在这一帧偏浅，口播和下一节开头会再强调。下方 `siglip()` 开始出现。
 
@@ -113,15 +113,15 @@ CLIP 的收束：图像编码捕捉的是（嘈杂）文本给的语义；设计
 
 Batch size：SigLIP **把 batch 大小和损失解耦**。在 **小于 16K** 的 batch 上明显好过 CLIP；也可以把 batch 拉到 **1M**，但 **32K 已经够**（他们的临界 batch）。CLIP 改 batch 等于改了损失函数，小 batch 方差更大。
 
-![SigLIP：二分类目标，对齐还是没对齐](../slides/17/17-00-23-18.jpg)
+![SigLIP：二分类目标，对齐还是没对齐](../slides/17/17-00-23-18.webp)
 
 **图：`17-00-23-18.jpg`（00:23:18）。** CLIP 与 SigLIP 的 Objective 两条以屏幕为准。下方开始出现 sigmoid loss 伪代码。
 
-![SigLIP 更快，并且可以跨设备把对比矩阵补全](../slides/17/17-00-26-12.jpg)
+![SigLIP 更快，并且可以跨设备把对比矩阵补全](../slides/17/17-00-26-12.webp)
 
 **图：`17-00-26-12.jpg`（00:26:12）。** Efficiency 两条（10 days / 5 days）和跨设备示意以屏幕为准。WebLI 的 O(billion)、OCR、10%、100 languages 在上一帧已经写全。
 
-![SigLIP 把 batch 与损失解耦：小于 16K 时明显更好](../slides/17/17-00-27-58.jpg)
+![SigLIP 把 batch 与损失解耦：小于 16K 时明显更好](../slides/17/17-00-27-58.webp)
 
 **图：`17-00-27-58.jpg`（00:27:58）。** Batch size 前两条以屏幕为准。第三条 *Go up to 1M batch size, but 32K is enough* 在这一帧偏浅，与讲义和口播一致。下方 `llava()` 开始出现。
 
@@ -138,11 +138,11 @@ Batch size：SigLIP **把 batch 大小和损失解耦**。在 **小于 16K** 的
 
 屏幕上的例子是那张「在车顶上熨衣」的怪图：LLaVA 能说出这不寻常；GPT-4 的描述也被并排放出；BLIP-2 和 OpenFlamingo 则明显说错（「坐在黄色出租车后面」「在引擎盖上晾衣服」）。
 
-![LLaVA 的数据：COCO + GPT-4 合成的 158K 例](../slides/17/17-00-30-55.jpg)
+![LLaVA 的数据：COCO + GPT-4 合成的 158K 例](../slides/17/17-00-30-55.webp)
 
 **图：`17-00-30-55.jpg`（00:30:55）。** CLIP + Vicuna（LLaMA + ShareGPT）以屏幕为准。158K 和 GPT-4 提示三条在这一帧偏浅，但数字可读；与口播 158,000 一致。
 
-![LLaVA 的结构：线性 W，以及两阶段训练](../slides/17/17-00-34-12.jpg)
+![LLaVA 的结构：线性 W，以及两阶段训练](../slides/17/17-00-34-12.webp)
 
 **图：`17-00-34-12.jpg`（00:34:12）。** 线性投影 W、以及 Stage 1 / Stage 2 以屏幕为准。图中 Zᵥ、Hᵥ、H_q、Xᵥ Image、X_q Language Instruction 的接法以原图为准。
 
@@ -160,15 +160,15 @@ Batch size：SigLIP **把 batch 大小和损失解耦**。在 **小于 16K** 的
 
 课上强调：视频帧不必看得像单图那么细，因为时间上有冗余。
 
-![OneVision：SigLIP + 两层 MLP + Qwen-2 72B](../slides/17/17-00-37-02.jpg)
+![OneVision：SigLIP + 两层 MLP + Qwen-2 72B](../slides/17/17-00-37-02.webp)
 
 **图：`17-00-37-02.jpg`（00:37:02）。** 视觉 / 文本 / 投影器三条，以及单图、多图、视频的结构示意图，以屏幕为准。
 
-![AnyRes：切块编码，token 太多再插值](../slides/17/17-00-38-55.jpg)
+![AnyRes：切块编码，token 太多再插值](../slides/17/17-00-38-55.webp)
 
 **图：`17-00-38-55.jpg`（00:38:55）。** Data processing 五条以屏幕为准。图中 split / encode / bilinear interpolation / flatten 进 LLM，另有一条 resize 后整图编码的旁路。
 
-![三种模态尽量对齐到相近的 token 长度](../slides/17/17-00-40-08.jpg)
+![三种模态尽量对齐到相近的 token 长度](../slides/17/17-00-40-08.webp)
 
 **图：`17-00-40-08.jpg`（00:40:08）。** 7290 / 8748 / 6272 三个 Max Tokens 以屏幕为准。下方「单图更高分辨率、多图用基础分辨率、视频每帧更低」三条在这一帧偏浅，与口播一致。
 
@@ -176,15 +176,15 @@ Batch size：SigLIP **把 batch 大小和损失解耦**。在 **小于 16K** 的
 
 更有意思的是 **模态之间会迁移**。课上举了三类：只在单图上学过图表和 OCR，可以泛化到多图；单图 OCR + 多图关系推理，可以支撑 GUI agent（屏幕上是连续四张手机界面，类似在应用里搜索）；单图上的视觉提示（例如在图上画一个圈）可以泛化到视频——屏幕上的例子是提示 *Describe the player highlighted in the video.*，LLaVA-OV 回答说被高亮的球员穿白色球衣、背后是 **10 号**，在球场中央控球过人，周围是红衣对手，可能是组织型或进攻型中场。换句话说，圈选、OCR、关系推理这些能力，不必为每一个下游场景单独标注。
 
-![从易到难的三阶段训练](../slides/17/17-00-42-38.jpg)
+![从易到难的三阶段训练](../slides/17/17-00-42-38.webp)
 
 **图：`17-00-42-38.jpg`（00:42:38）。** Stage-1 / 1.5 / 2 的名称，以及 558K / 4M / 3.2M / 1.6M 以屏幕为准。其余格子以原表为准。
 
-![单图 OCR 与多图关系，迁移到 GUI agent](../slides/17/17-00-44-22.jpg)
+![单图 OCR 与多图关系，迁移到 GUI agent](../slides/17/17-00-44-22.webp)
 
 **图：`17-00-44-22.jpg`（00:44:22）。** 高亮条目 *OCR on single image data, relational reasoning from multi-image data, generalize to GUI-based agents*。示例是连续四张手机界面。
 
-![把单图上的圈选，迁移到视频里「描述被高亮的球员」](../slides/17/17-00-45-28.jpg)
+![把单图上的圈选，迁移到视频里「描述被高亮的球员」](../slides/17/17-00-45-28.webp)
 
 **图：`17-00-45-28.jpg`（00:45:28）。** 用户提示 *Describe the player highlighted in the video.*，LLaVA-OV 的回答以屏幕为准（白衣、10 号、中场控球）。下方 OneVision Summary 三条在这一帧偏浅，正文已按讲义和口播写全：标准模板是视觉编码器 + 投影器 + 语言模型；大部分工作花在数据策展（大量合成、任务相关）；并且开源了权重和数据。
 
@@ -204,11 +204,11 @@ OneVision 的收束：标准 VLM 模板就是 **视觉编码器 + 投影器 + �
 
 能力上，Qwen-VL 可以写代码式的回答，也可以直接输出边界框，并做 OCR——把 `<box>` / `<ref>` 放进词表，模型就能在同一个自回归通道里既描述又定位。Stage 2 不再只用网页噪声图文对，而是更高质量、任务相关的数据，并提高分辨率，这一阶段训练全部参数。Stage 3 才把视觉编码器冻住，专门做指令微调。
 
-![Qwen-VL：OpenCLIP ViT-bigC，交叉注意力压到 256](../slides/17/17-00-47-12.jpg)
+![Qwen-VL：OpenCLIP ViT-bigC，交叉注意力压到 256](../slides/17/17-00-47-12.webp)
 
 **图：`17-00-47-12.jpg`（00:47:12）。** 视觉编码器、adaptor（固定长度 256）以屏幕为准。Special tokens 一行被渲染吃掉，正文已说明，以口播 `<img>` / `<box>` / `<ref>` 为准。下方三阶段示意图在下一帧的表里展开。
 
-![Stage 1 的配料：5B 原始，清洗后 1.4B](../slides/17/17-00-47-55.jpg)
+![Stage 1 的配料：5B 原始，清洗后 1.4B](../slides/17/17-00-47-55.webp)
 
 **图：`17-00-47-55.jpg`（00:47:55）。** *Stage 1: large-scale low quality data; freeze LM, train vision encoder + adaptor*，以及 Total **5B / 1.4B / 28%**，以屏幕为准。Stage 2 的任务表在这一帧偏浅。
 
@@ -218,11 +218,11 @@ OneVision 的收束：标准 VLM 模板就是 **视觉编码器 + 投影器 + �
 
 位置编码换成 **MRoPE**（Multimodal Rotary Position Embedding）：把一维 RoPE 扩展成时间 / 宽 / 高的三元组。语言模型用 Qwen2 初始化，视觉编码器来自 **DFN**（Fang+ 2023）。训练仍是三阶段：先只训视觉编码器，再训全部参数，最后在指令数据上训语言模型。
 
-![Qwen2-VL：原生分辨率输入，2×2 压缩为 66 个 token](../slides/17/17-00-50-58.jpg)
+![Qwen2-VL：原生分辨率输入，2×2 压缩为 66 个 token](../slides/17/17-00-50-58.webp)
 
 **图：`17-00-50-58.jpg`（00:50:58）。** 图上 11427 / 8 / 1125 / 2208，以及 224×224、2×2⇒66、2 fps / max **16384**，以屏幕为准。左侧例子图的像素是 1092×8204。
 
-![MRoPE：给每个 patch 一个 (时间, 宽, 高) 位置](../slides/17/17-00-52-08.jpg)
+![MRoPE：给每个 patch 一个 (时间, 宽, 高) 位置](../slides/17/17-00-52-08.webp)
 
 **图：`17-00-52-08.jpg`（00:52:08）。** MRoPE 示意图，以及 *Initialize LM with Qwen2 and vision encoder from DFN [Fang+ 2023]* 以屏幕为准。三阶段训练在这一帧偏浅，与讲义一致。
 
@@ -245,11 +245,11 @@ Adapter 换成 **DeepStack**（Meng+ 2024，DeepSeek 团队的工作）：跨层
 
 关于「视觉编码器为什么通常不到 10 亿参数」的课堂问答：投影器更小，ViT 一般不到 10 亿，因为 patch 级操作相当局部，并不在做长程推理。另一个问答确认：屏幕上的「token budget, 67 billion tokens」就是表上 S0 的 **67B**，不是全流程的总量；后面 S1 / S2 才各到大约 1T。Qwen3 的 recap 是：SOTA（Percy 开玩笑把 SOTA 说成 *Save Our Performance*）；数据工作很多但细节不多；架构改动不大但可能关键；以及把规模做上去。开源权重让这一路线可以复现和接着训，而不必只盯着闭源的 GPT-4 类多模态接口。
 
-![Qwen3-VL：交错 MRoPE 与按例平方根归一化损失](../slides/17/17-00-56-12.jpg)
+![Qwen3-VL：交错 MRoPE 与按例平方根归一化损失](../slides/17/17-00-56-12.webp)
 
 **图：`17-00-56-12.jpg`（00:56:12）。** 235B-A22B、256K、SigLIP-2、交错 `[t w h …]` 与显式时间戳、平方根归一化损失，以屏幕为准。DeepStack 和四阶段表在下一帧完全展开。
 
-![四阶段预训练：S0 的 67B，S1/S2 各约 1T](../slides/17/17-00-58-40.jpg)
+![四阶段预训练：S0 的 67B，S1/S2 各约 1T](../slides/17/17-00-58-40.webp)
 
 **图：`17-00-58-40.jpg`（00:58:40）。** 四行 Token Budget / Sequence Length，以及 *Post-training: SFT on long CoT data, knowledge distillation, RL*，以屏幕为准。下方对照表偏浅，列名在这一帧可见：Qwen3-VL 235B-A22B、Gemini 2.5 Pro、OpenAI GPT-5、Claude Opus 4.1。
 
@@ -265,19 +265,19 @@ Adapter 换成 **DeepStack**（Meng+ 2024，DeepSeek 团队的工作）：跨层
 
 收束很坦白：方案优雅（就是离散 token 上的自回归）；性能不如连续编码器（离散化会丢信息，想想 OCR）；多模态一起训很棘手。VQ-VAE 热闹过一阵，后来 diffusion 在生成上更强，因为它能精细优化高低频细节。
 
-![Chameleon：连续编码器的局限是不能生成图像](../slides/17/17-01-08-00.jpg)
+![Chameleon：连续编码器的局限是不能生成图像](../slides/17/17-01-08-00.webp)
 
 **图：`17-01-08-00.jpg`（01:08:00）。** Qwen3-VL 的四条 Summary，以及 Chameleon 的动机以屏幕为准。*map everything into discrete tokens* 在这一帧偏浅，下一节图中会再出现。
 
-![VQ-VAE：连续潜变量再量化进码本](../slides/17/17-01-09-55.jpg)
+![VQ-VAE：连续潜变量再量化进码本](../slides/17/17-01-09-55.webp)
 
 **图：`17-01-09-55.jpg`（01:09:55）。** VQ-VAE 结构图和损失以屏幕为准。512×512 → 1024 tokens、码本 8192 在下一帧完全变黑。
 
-![512×512 变成 1024 个离散 token，码本 8192](../slides/17/17-01-12-20.jpg)
+![512×512 变成 1024 个离散 token，码本 8192](../slides/17/17-01-12-20.webp)
 
 **图：`17-01-12-20.jpg`（01:12:20）。** 1024 / 8192，以及 Stage 1 的 2.9T / 1.5T / 400B 和 Stage 2 的 50%/50%，以屏幕为准。稳定性那条在这一帧被裁到 *logit*，完整表述和 QK norm / z-loss 见下一帧。
 
-![用 QK norm 和 z-loss 管住范数增长](../slides/17/17-01-13-22.jpg)
+![用 QK norm 和 z-loss 管住范数增长](../slides/17/17-01-13-22.webp)
 
 **图：`17-01-13-22.jpg`（01:13:22）。** *Fixes: QK norm, z-loss regularization* 以屏幕为准。Summary 第一条已变黑；后两条（离散化掉信息、多模态难训）在这一帧偏浅，与讲义一致。
 
@@ -293,7 +293,7 @@ Adapter 换成 **DeepStack**（Meng+ 2024，DeepSeek 团队的工作）：跨层
 
 CLIP 虽然已经五年，类似思路仍是捕捉图像语义的主流；Transformer 仍在；diffusion 很适合生成，本讲没有展开。Percy 的判断是：理解一侧不要过早离散化以免丢信息（尤其是 OCR），生成一侧再交给能微调高低频的模型。
 
-![本讲收束：连续编码器做理解，diffusion 做生成](../slides/17/17-01-16-30.jpg)
+![本讲收束：连续编码器做理解，diffusion 做生成](../slides/17/17-01-16-30.webp)
 
 **图：`17-01-16-30.jpg`（01:16:30）。** Summary 前四条以屏幕为准（高亮是 *Balance images + video (lower information density) and text for training stability*）。最后一条 *Continuous encoders + Transformer + diffusion models for generation* 在这一帧仍偏浅，口播和讲义已经给出全文。
 

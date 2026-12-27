@@ -29,7 +29,7 @@
 
 **speculative decoding 原理** → QA → **怎么猜（n-gram 算法，tree 验证）** → QA → **验证细节及 code** → **model-based 猜法** → **deployment 难点**。
 
-![片头：三人连线，底部是本期章节栏](slides/00-00-00.jpg)
+![片头：三人连线，底部是本期章节栏](slides/00-00-00.webp)
 
 *`[0:00:00]` 片头。左上是稍后主讲的 **Kuntai Du（坤泰）**，右上名牌为「月球大叔」，下方是 **Yihua Cheng（一华）**。底部章节栏从左到右就是本期提纲。*
 
@@ -75,7 +75,7 @@
 
 月球大叔先交代系列进度：到目前为止，他所了解到的 **主流基本功能应该都已经 cover 过一遍**。剩下的，是之前没有讲到、或没有彻底讲透的功能；讲完这些，就可以让一华带大家去探索一些 **更和 KV cache 相关的东西**。`[0:00:03]`–`[0:00:53]`
 
-![共享屏幕开始，烧录字幕提到 KV cache](slides/00-00-27.jpg)
+![共享屏幕开始，烧录字幕提到 KV cache](slides/00-00-27.webp)
 
 *`[0:00:27]` 坤泰开始共享 Cursor。左侧是 `prefix_caching_block.py` 一类源码，右侧已打开将贯穿整场的 `README.md`。烧录字幕：「就是就是更更新和 KV cache 相关的东西」。底部章节栏的第一格是「speculative decoding原理」。*
 
@@ -87,7 +87,7 @@
 
 坤泰给出的第一句话是：spec decoding 是一个 **非常有意思的优化**，它利用的根本性质是——**大模型的推理过程，尤其是输出生成（decode）过程，是一个 GPU memory-bound 的过程。** 这句话听起来拗口、学术，但 **非常重要**。他当场把这句写进 `README.md` 的第一条：`LLM inference is GPU-memory-bound.` `[0:00:54]`–`[0:01:14]`
 
-![开始在 README 里写「LLM inference is GPU-memory-bound」](slides/00-01-27.jpg)
+![开始在 README 里写「LLM inference is GPU-memory-bound」](slides/00-01-27.webp)
 
 *`[0:01:27]` 右侧 `README.md` 已有标题 `# Speculative decoding`，以及后文还会提到、这期没有展开的「Prefix caching」「Cascade inference」。坤泰正在往第一条下面补说明。烧录字幕强调：这句话「但它非常的重要」。*
 
@@ -113,7 +113,7 @@
 
 **Roofline: An Insightful Visual Performance Model for Multicore Architectures**
 
-![烧录字幕标出 Roofline 论文全名](slides/00-03-18.jpg)
+![烧录字幕标出 Roofline 论文全名](slides/00-03-18.webp)
 
 *`[0:03:18]` 烧录字幕：「Roofline: An Insightful Visual Performance Model for Multicore Architecture 这篇文章」。口播里说这是「line 那篇文章」，结合字幕即可确定是 Roofline 模型。*
 
@@ -153,13 +153,13 @@
 
 板书最终是这样写的（拼写按屏幕照录，`accepteence` 即 **acceptance rate**，接受率 / 命中率）：
 
-![算完账后的 README 全屏](slides/00-11-30.jpg)
+![算完账后的 README 全屏](slides/00-11-30.webp)
 
 *`[0:11:30]` 整场最关键的一页账。右侧提纲已经写完「猜 3 个、接受率 2/3、计算 (1+3)x、访存几乎不变」。左侧仍是 `PrefixCachingBlockAllocator` 的源码，这期前半段主要是对着 README 讲，还没有深入这块代码。*
 
 同一时刻的板书裁切如下，方便把数字看清：
 
-![README 裁切：token 数、计算倍数与显存账](slides/00-11-30-readme.jpg)
+![README 裁切：token 数、计算倍数与显存账](slides/00-11-30-readme.webp)
 
 *`[0:11:30]` 板书原文。注意屏幕上的拼写是 `accepteence rate 2/3`、`Mmemory`，含义分别是接受率和 memory。*
 
@@ -212,7 +212,7 @@
 
 他不太想引入一个新概念，但这个概念太有用了，叫 **arithmetic intensity**（他口中的「代数强度」）。意思是：应该根据硬件能支撑的代数强度，去 **动态调整每次该猜多少个 token**，让硬件的代数强度和 workload 的代数强度 match 上。`[0:17:10]`–`[0:17:28]`
 
-![板上开始写 arithmetic intensity](slides/00-17-12.jpg)
+![板上开始写 arithmetic intensity](slides/00-17-12.webp)
 
 *`[0:17:12]` 烧录字幕：「arithmetic intensity 就是这个」。此时数值例子已经写完，光标准备往下追加定义。*
 
@@ -224,7 +224,7 @@
 >
 > Definition: FLOPs (floating point per second) / MIPs (memory instructions)
 
-![板上的 arithmetic intensity 定义](slides/00-18-30-readme.jpg)
+![板上的 arithmetic intensity 定义](slides/00-18-30-readme.webp)
 
 *`[0:18:30]` 定义按屏幕照录。这里的写法比较口头：把 FLOPs 写成了 “floating point per second”，把分母写成 `MIPs (memory instructions)`。口播明确说的是「分子是算的量，分母是访存的量」。严格的 Roofline / operational intensity 通常是 **FLOPs / Bytes**。以屏幕和口播为准，不要把课堂上这条临时定义当成教科书公式。烧录字幕里一度出现 “MIPS (Millions of Instructions Per Second)”，那是对缩写的另一种展开，和板上 “memory instructions” 并不完全一致。*
 
@@ -236,7 +236,7 @@
 
 **Optimizing Speculative Decoding for Serving Large Language Models Using Goodput**
 
-![观众提到 Goodput 那篇文章](slides/00-19-24.jpg)
+![观众提到 Goodput 那篇文章](slides/00-19-24.webp)
 
 *`[0:19:24]` 烧录字幕：「online SD through goodput 那篇文章」。板上的 arithmetic intensity 定义此时已经写在第 20–21 行。*
 
@@ -293,7 +293,7 @@
 
 他们猜了两个 token，命中率 100%，再加上模型自己会给出的下一个词，最终这一轮输出了三个 token。这就是 **spec decode + N-gram** 的大概流程。`[0:23:49]`–`[0:26:28]`
 
-![N-gram 例句和一次完整的「猜 → 验证」](slides/00-25-48-readme.jpg)
+![N-gram 例句和一次完整的「猜 → 验证」](slides/00-25-48-readme.webp)
 
 *`[0:25:48]` 板上已经写完 mapping、用 request 输入建 N-gram、以及「To be or → not to、Verify: yes」的例子。光标还在继续往下补。完整课堂画面见 `slides/00-25-48.jpg`。*
 
@@ -330,7 +330,7 @@
 >
 > `[To be or]` guess multiple choices: `[not to], [sleep in], [go to]`
 
-![Tree verification 和「如何判断对错」开始进板书](slides/00-32-27-readme.jpg)
+![Tree verification 和「如何判断对错」开始进板书](slides/00-32-27-readme.webp)
 
 *`[0:32:27]` N-gram 的成功例子下面，出现了 tree verification 的多种候选，以及下一节的标题 “How to tell if the verification is right or wrong”。完整画面见 `slides/00-32-27.jpg`。*
 
@@ -343,7 +343,7 @@
 1. **确定性情况（板上写 Deterministic sampling，并注了 spec decode bad case）**
 2. **非确定性情况（板上写 Non-deterministic sampling / Random sampling）**
 
-![确定性与非确定性采样都写上了](slides/00-33-21-readme.jpg)
+![确定性与非确定性采样都写上了](slides/00-33-21-readme.webp)
 
 *`[0:33:21]` 板上已写出两种采样。Deterministic sampling 被标成 “spec decode bad case”。*
 
@@ -385,7 +385,7 @@
 
 既然 `not` 是对的，它后面那个位置上的推理也是可靠的；`to` 也对，再往后那个 `be` 同样是可靠的新答案。`[0:40:53]`–`[0:43:10]`
 
-![猜对例子：每个位置的「下一个 token」都对得上](slides/00-42-33-readme.jpg)
+![猜对例子：每个位置的「下一个 token」都对得上](slides/00-42-33-readme.webp)
 
 *`[0:42:33]` 正在写猜对例子。注意板上先写了 `or -> not] our`，随后补全为 “our guess not is correct”。完整画面见 `slides/00-42-33.jpg`。*
 
@@ -397,7 +397,7 @@
 
 `[0:43:13]`–`[0:44:31]`
 
-![猜错例子：not 对，be 错，后面作废](slides/00-44-24-readme.jpg)
+![猜错例子：not 对，be 错，后面作废](slides/00-44-24-readme.webp)
 
 *`[0:44:24]` 第二个例子里，屏幕写着 `our guess "be" is wrong, it should be "to"`。后面那行被改成注释：`<!-- be -> 233 be is the right next token -->`（“233” 是当场编辑时留下的痕迹，以口播「后面的推理作废」为准）。完整画面见 `slides/00-44-24.jpg`。*
 
@@ -427,13 +427,13 @@
 
 讲完验证，坤泰把话题转到 **model-based** 方法，并打开 vLLM 源码。N-gram 的方法在代码里就能看到；这块代码「这么插件化」，是 **努力之后才变成这样** 的——前面挂上一个 worker 就好了。但要做到彻底插件化，前面还有不少问题，这也是阻挡它变得更好插拔的一个最大阻碍。细节问题他们说之后再谈。`[0:45:54]`–`[0:46:54]`
 
-![打开 mlp_speculator_worker.py，字幕点名 MLP 和 Medusa](slides/00-47-15.jpg)
+![打开 mlp_speculator_worker.py，字幕点名 MLP 和 Medusa](slides/00-47-15.webp)
 
 *`[0:47:15]` 烧录字幕：「这个 MLP 和 medusa 都在这里啊」。编辑器打开的是 `vllm/spec_decode/mlp_speculator_worker.py`，能看到 `sampler_output_to_torch`、`_prepare_input_tensors`、`model_runner.generate_proposals` 等逻辑。左侧文件树就是 `spec_decode` 目录。*
 
 左侧目录（以屏幕为准）大致是：
 
-![spec_decode 目录下的 worker 文件](slides/00-47-15-filetree.jpg)
+![spec_decode 目录下的 worker 文件](slides/00-47-15-filetree.webp)
 
 *`[0:47:00]` 前后的文件树裁切。高亮的是 `ngram_worker.py`。同目录里还能看到 `medusa_worker.py`、`mlp_speculator_worker.py`、`draft_model_runner.py`、`target_model_runner.py`、`smaller_tp_proposer_worker.py`、`spec_decode_worker.py`、`multi_step_worker.py`、`proposer_worker_base.py`、`top1_proposer.py` 等。`smaller_tp_proposer_worker.py` 这个文件名，已经在为后面「小模型要用不同的并行策略」埋伏笔。*
 
@@ -445,7 +445,7 @@
 
 板书先把这一节写成 `Model-based: MLP & Medusa`，后来改成更一般的 `Model-based (draft model)`。顾名思义，不再纯靠输入文本来编 N-gram，而是 **通过一个模型去推理、去猜。** `[0:45:54]`–`[0:48:09]`
 
-![板上写出 Model-based: MLP & Medusa](slides/00-48-09-readme.jpg)
+![板上写出 Model-based: MLP & Medusa](slides/00-48-09-readme.webp)
 
 *`[0:48:09]` 「Model-based: MLP & Medusa」。完整画面见 `slides/00-48-09.jpg`。*
 
@@ -467,7 +467,7 @@
 
 板上把 model-based 的两种猜法及其好坏写得很清楚：`[0:50:03]`–`[0:52:19]`
 
-![并行猜快但不看上文，自回归猜准但慢](slides/00-52-12-readme.jpg)
+![并行猜快但不看上文，自回归猜准但慢](slides/00-52-12-readme.webp)
 
 *`[0:52:12]` 板书原文。完整画面见 `slides/00-52-12.jpg`。*
 
@@ -503,7 +503,7 @@
 
 由此又引申出一个更烦人的问题：如果小模型不并行，只放在其中一张 GPU（板上写成 `small model in 0 GPU`，结合口播应理解为 **只放在 0 号 GPU / 不在所有卡上并行**），那么其他 GPU 会怎样？在 vLLM 里，一个并行组里的各张卡往往被要求 **显存使用保持一致**。你在 0 号卡给小模型分了一块空间，其他卡上也得留出同样的空间，但那些卡根本不跑这个小模型，于是 **这块显存就浪费掉了。** `[0:54:06]`–`[0:55:18]`
 
-![小模型不并行时，其他 GPU 的显存被强制对齐而浪费](slides/00-55-36-readme.jpg)
+![小模型不并行时，其他 GPU 的显存被强制对齐而浪费](slides/00-55-36-readme.webp)
 
 *`[0:55:36]` 板上原句：“Not parallel, small model in 0 GPU + vLLM force different GPU has the same GPU memory utilization --> other GPU memory waste”。完整画面见 `slides/00-55-36.jpg`。*
 
@@ -553,7 +553,7 @@ N-gram 这边也有自己的落地问题：它理论上 **没有小模型，应�
 
 月球大叔问「你是怎么发现这么多问题的？」坤泰说： **听别人吐槽吐出来的。** 问题特别多，这是一个比大家想象中更难落地的算法，但它又真的非常强大。`[1:03:02]`–`[1:03:59]`
 
-![部署难点几乎写满后的板书](slides/01-04-15-readme.jpg)
+![部署难点几乎写满后的板书](slides/01-04-15-readme.webp)
 
 *`[1:04:15]` 这一节板书的收束形态。完整画面见 `slides/01-04-15.jpg`。*
 

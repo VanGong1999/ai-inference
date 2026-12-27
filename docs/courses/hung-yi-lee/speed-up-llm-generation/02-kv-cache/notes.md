@@ -32,7 +32,7 @@
 
 ## 1. 开场：Cache 与「钱」
 
-![KV Cache 标题页](slides/01_title.jpg)
+![KV Cache 标题页](slides/01_title.webp)
 
 本堂是「加快语言模型生成速度」的下半段，主题是 **KV Cache**。
 
@@ -47,18 +47,18 @@
 
 ### 2.1 生成两段：Prefill 与 Decode
 
-![语言模型如何生成总览](slides/02_generation_overview.jpg)
+![语言模型如何生成总览](slides/02_generation_overview.webp)
 
 回顾生成流程：人类 Prompt 进入模型，模型做文字接龙（例：「李宏毅几班」→「大」→「金」→结束符）。整段可看成：
 
 - **Prefill**：一次吃进较长的输入 sequence；
 - **Decode**：之后**一个一个**吐出新 token，并把新 token 再当输入。
 
-![标示 Prefill](slides/03_prefill_label.jpg)
+![标示 Prefill](slides/03_prefill_label.webp)
 
 ### 2.2 Prefill：算出整段的 Q／K／V 并做 Attention
 
-![Prefill 时多个位置的 Attention](slides/04_prefill_attn.jpg)
+![Prefill 时多个位置的 Attention](slides/04_prefill_attn.webp)
 
 假设 prompt 有 3 个 token，各得到 \(Q,K,V\)：
 
@@ -71,13 +71,13 @@
 - **丢掉 Q**（之后用不到旧的 query）；
 - **把 \(k_1\ldots k_3\)、\(v_1\ldots v_3\) 存下来**。
 
-![把 K 与 V 存成 KV Cache](slides/05_kv_cache_store.jpg)
+![把 K 与 V 存成 KV Cache](slides/05_kv_cache_store.webp)
 
 **把已经算出来的 K 与 V 存下来，就叫 KV Cache。** 概念本身非常单纯。
 
 ### 2.3 Decode：新 token 只算自己的 QKV，重用旧的 K／V
 
-![Decode 时用 cache 里的 K／V](slides/06_decode_with_cache.jpg)
+![Decode 时用 cache 里的 K／V](slides/06_decode_with_cache.webp)
 
 模型生出第 4 个 token 后，它会变成新输入，得到 \(q_4,k_4,v_4\)。
 
@@ -95,26 +95,26 @@
 
 ## 3. 为什么 KV Cache 会撑爆「仓库」（HBM）
 
-![HBM 仓库与 SRAM 工作台](slides/07_hbm_sram.jpg)
+![HBM 仓库与 SRAM 工作台](slides/07_hbm_sram.webp)
 
 承接上半堂的比喻：运算在小**工作台（SRAM）**上很快，但资料主要躺在大**仓库（HBM）**。大家常以为仓库很大、什么都放得下。
 
-![仓库被 KV Cache 撑爆的示意](slides/08_warehouse_explode.jpg)
+![仓库被 KV Cache 撑爆的示意](slides/08_warehouse_explode.webp)
 
 **KV Cache 却可以直接把你以为很大的仓库撑爆。** 原因至少两个：
 
 1. **每个输入／输出 token 都要再存一组 K／V**；sequence 一长，cache 线性变长。  
 2. **不是只有一组 K／V**：标准是 **Multi-Head Attention**，很多个 head，每头各有自己的 K／V。
 
-![单一 head 的一长排 K／V](slides/09_single_head_kv.jpg)
+![单一 head 的一长排 K／V](slides/09_single_head_kv.webp)
 
-![Multi-Head：多排 K／V 同时要存](slides/10_multihead_kv.jpg)
+![Multi-Head：多排 K／V 同时要存](slides/10_multihead_kv.webp)
 
 ---
 
 ## 4. Gemma 2 实算：每 token 要吃多少记忆体
 
-![Gemma 2 架构表](slides/11_gemma2_table.jpg)
+![Gemma 2 架构表](slides/11_gemma2_table.webp)
 
 以 **Gemma 2** 文件中的表格为例（课堂聚焦 **27B**）：
 
@@ -122,7 +122,7 @@
 - Attention 标成 **GQA（Grouped-Query Attention）**（稍后细讲；计算时先「假装」成一般 multi-head 来估上限压力）；
 - 表上 **Num heads = 32**，**Num KV heads = 16**，**Head size = 128**（27B）。
 
-![每 token KV Cache 位元组计算](slides/12_kv_memory_calc.jpg)
+![每 token KV Cache 位元组计算](slides/12_kv_memory_calc.webp)
 
 课堂画面公式（以屏幕为准）：
 
@@ -149,11 +149,11 @@
 
 ### 5.1 Multi-Query Attention（MQA）
 
-![标准 Multi-Head：每 query 一组 K／V](slides/13_mha_diagram.jpg)
+![标准 Multi-Head：每 query 一组 K／V](slides/13_mha_diagram.webp)
 
 传统 Multi-Head：多个 query，**各配自己的 K／V** → cache 很肥。
 
-![Multi-Query：所有 query 共用一组 K／V](slides/14_mqa_diagram.jpg)
+![Multi-Query：所有 query 共用一组 K／V](slides/14_mqa_diagram.webp)
 
 **Multi-Query Attention** 的想法：
 
@@ -162,13 +162,13 @@
 
 因为 **只有 K／V 会进 cache，Q 不进 cache**，减少 K／V 组数就能直接瘦身仓库占用。
 
-![MQA 示意再强调共享](slides/15_mqa_clear.jpg)
+![MQA 示意再强调共享](slides/15_mqa_clear.webp)
 
 **实务问题**：纯 MQA 的表现往往**不好**（文献上可能明显伤害能力）。
 
 ### 5.2 Grouped-Query Attention（GQA）
 
-![GQA：介于 MHA 与 MQA 之间](slides/16_gqa_diagram.jpg)
+![GQA：介于 MHA 与 MQA 之间](slides/16_gqa_diagram.webp)
 
 **Grouped-Query Attention**＝MHA 与 MQA 的折衷（Gemma 表上的 GQA）：
 
@@ -177,7 +177,7 @@
 
 看起来像「有 4 个 query 的 multi-head」，但 cache 只存 2 组 KV。
 
-![GQA 与知名模型](slides/16b_gqa_llama.jpg)
+![GQA 与知名模型](slides/16b_gqa_llama.webp)
 
 **为什么是「多 query 共享 KV」，而不是「多 KV 共享 query」？**
 
@@ -192,7 +192,7 @@
 
 ### 6.1 想法：把多组 K／V 压成低维向量再进仓库
 
-![MLA 相关示意／标题](slides/17_mla_title.jpg)
+![MLA 相关示意／标题](slides/17_mla_title.webp)
 
 **Multi-Head Latent Attention（MLA）**（DeepSeek 使用；论文见画面／讲义 arXiv:2405.04434）：
 
@@ -207,9 +207,9 @@ x \xrightarrow{W} c\ (\text{低维}) \xrightarrow{\text{多组 transform}} \{k\}
 
 这需要在**训练时**就教会模型走这条压缩路径。
 
-![压缩成 latent](slides/18_mla_compress.jpg)
+![压缩成 latent](slides/18_mla_compress.webp)
 
-![多个 token 的 latent](slides/19_mla_latents.jpg)
+![多个 token 的 latent](slides/19_mla_latents.webp)
 
 ### 6.2 神妙处：算 Attention 时不必把整段 C 都解压回多组 K／V
 
@@ -217,11 +217,11 @@ x \xrightarrow{W} c\ (\text{低维}) \xrightarrow{\text{多组 transform}} \{k\}
 
 **MLA 的神奇处：可以在不解压（或不对整段 sequence 反复解压）的情况下完成等价运算。**
 
-![解压路径示意](slides/20_mla_expand.jpg)
+![解压路径示意](slides/20_mla_expand.webp)
 
 ### 6.3 分数：把 \(W_k\) 吸到 Query 一侧
 
-![k = W_k c](slides/21_mla_wk.jpg)
+![k = W_k c](slides/21_mla_wk.webp)
 
 若解压：\(k = W_k c\)，则
 
@@ -237,15 +237,15 @@ a = {q'}^\top c
 
 也就是：**在压缩维度上直接做 dot product**，与「先解压再点积」**等价，不是近似**。
 
-![Q 与各 c 互动](slides/22_mla_q_c.jpg)
+![Q 与各 c 互动](slides/22_mla_q_c.webp)
 
 **好处**：对 Q 做这次「吸收／压缩」**只跟当前 query 有关**，复杂度**不随 sequence 长度变成「每个过去 token 都解压一次」**；若改为对每个历史 \(c_i\) 解压，成本才会跟长度绑死。
 
-![得到 a-hat 后](slides/23_mla_attn.jpg)
+![得到 a-hat 后](slides/23_mla_attn.webp)
 
 ### 6.4 加权求和：先对 C 加权，再解压一次
 
-![a-hat 与 c](slides/24_mla_ahat_c.jpg)
+![a-hat 与 c](slides/24_mla_ahat_c.webp)
 
 若 \(v_i = W_v c_i\)，则
 
@@ -253,14 +253,14 @@ a = {q'}^\top c
 o = \sum_i \hat a_i v_i = \sum_i \hat a_i (W_v c_i) = W_v\Big(\sum_i \hat a_i c_i\Big).
 \]
 
-![把 W_v 提出来](slides/25_mla_wv_absorb.jpg)
+![把 W_v 提出来](slides/25_mla_wv_absorb.webp)
 
 **关键点**：
 
 - **不必**先把每个 \(c_i\) 解压成 \(v_i\) 再加权；
 - 先在压缩空间对 \(c_i\) 做 weighted sum，**最后再乘一次 \(W_v\)** 即可。
 
-![强调无需多次解压](slides/26_mla_no_decompress.jpg)
+![强调无需多次解压](slides/26_mla_no_decompress.webp)
 
 文献上，这种改变有时**甚至略优于**原来的 Multi-Head Attention；但仍属**改变 Attention + 需要训练**的方法。
 
@@ -268,7 +268,7 @@ o = \sum_i \hat a_i v_i = \sum_i \hat a_i (W_v c_i) = W_v\Big(\sum_i \hat a_i c_
 
 ## 7. Sliding Window Attention
 
-![Sliding Window 概念](slides/27_sliding_window.jpg)
+![Sliding Window 概念](slides/27_sliding_window.webp)
 
 前面是改 K／V 的**数量／维度**；另一类是改 **Attention 范围**。
 
@@ -277,11 +277,11 @@ o = \sum_i \hat a_i v_i = \sum_i \hat a_i (W_v c_i) = W_v\Big(\sum_i \hat a_i c_
 **好处**：KV Cache **有固定上限**，不会随无限历史线性膨胀。  
 **代价**：每个 query 能看的范围变短，长依赖可能受损。
 
-![窗口在序列上滑动](slides/28_sliding_window2.jpg)
+![窗口在序列上滑动](slides/28_sliding_window2.webp)
 
 ### 7.1 多层可「间接」看更远
 
-![深度与感受野](slides/27b_swa_depth.jpg)
+![深度与感受野](slides/27b_swa_depth.webp)
 
 问题也许没想像中致命：Transformer **很多层**。
 
@@ -291,11 +291,11 @@ o = \sum_i \hat a_i v_i = \sum_i \hat a_i (W_v c_i) = W_v\Big(\sum_i \hat a_i c_
 
 ### 7.2 实例
 
-![Mistral 与 Sliding Window](slides/29_mistral_swa.jpg)
+![Mistral 与 Sliding Window](slides/29_mistral_swa.webp)
 
 - **Mistral 7B** 的某版本用过 Sliding Window。
 
-![GPT-OSS：交错 SWA 与全 Attention](slides/30_gpt_oss_swa.jpg)
+![GPT-OSS：交错 SWA 与全 Attention](slides/30_gpt_oss_swa.webp)
 
 - **GPT-OSS**（课堂称近年少数 OpenAI 释出的模型）：可采用 **一层 Sliding Window、一层完整 Attention** 交错，让部分层仍全看、部分层省 cache。
 
@@ -305,7 +305,7 @@ o = \sum_i \hat a_i v_i = \sum_i \hat a_i (W_v c_i) = W_v\Big(\sum_i \hat a_i c_
 
 ## 8. Streaming LLM：窗口外还要留住开头 token
 
-![Streaming LLM](slides/31_streaming_llm.jpg)
+![Streaming LLM](slides/31_streaming_llm.webp)
 
 **Streaming LLM**（arXiv:2309.17453）：可以用 sliding window，但发现——
 
@@ -313,7 +313,7 @@ o = \sum_i \hat a_i v_i = \sum_i \hat a_i (W_v c_i) = W_v\Big(\sum_i \hat a_i c_
 
 更惊人的是：这招**甚至不必额外训练**——训练时未必特别教模型盯开头，但 **inference 时在窗口外加上最初几个 token**，sliding window 表现可大幅回升。
 
-![PPL 随长度：Dense / Window / Streaming](slides/32_streaming_graphs.jpg)
+![PPL 随长度：Dense / Window / Streaming](slides/32_streaming_graphs.webp)
 
 课堂图（横轴输入长度，纵轴 **perplexity，越小越好**；举 Llama-2-7B、Pythia 等）：
 
@@ -331,7 +331,7 @@ o = \sum_i \hat a_i v_i = \sum_i \hat a_i (W_v c_i) = W_v\Big(\sum_i \hat a_i c_
 - 若「其实没什么好 attend 的」，模型常把质量**丢给第一个 token**当预设垃圾桶／锚点（attention sink）；
 - **拿掉第一个 token**，模型像「世界崩坏」；**还给它**，行为又恢复。
 
-![Attention sink 示意](slides/31b_streaming_sink.jpg)
+![Attention sink 示意](slides/31b_streaming_sink.webp)
 
 **关键点**：Streaming LLM = **局部窗口 + 保留初始 token（sink）**；可纯推理技巧，也可在训练时强化——原论文两种都试过。
 
@@ -339,7 +339,7 @@ o = \sum_i \hat a_i v_i = \sum_i \hat a_i (W_v c_i) = W_v\Big(\sum_i \hat a_i c_
 
 ## 9. Pruning KV Cache：丢掉没人 attend 的 K／V
 
-![Scissorhands / H2O 等论文](slides/33_pruning_papers.jpg)
+![Scissorhands / H2O 等论文](slides/33_pruning_papers.webp)
 
 另一条路：**直接把没用的 K／V 从 cache 删掉**（当它不存在）。
 
@@ -353,13 +353,13 @@ o = \sum_i \hat a_i v_i = \sum_i \hat a_i (W_v c_i) = W_v\Big(\sum_i \hat a_i c_
 1. **多数 token 的 K／V 后来几乎没被 attend**——存著只是占仓库；  
 2. **少数 token 反复吸走大量 attention**——这些才该留。
 
-![Attention 热力图：多数位置很淡](slides/34_attention_heatmaps.jpg)
+![Attention 热力图：多数位置很淡](slides/34_attention_heatmaps.webp)
 
 图示在位置 178／228／278 检查历史 attention：多数区域很淡（没人看），少数位置很深（大家抢著 attend）。
 
 **精神**：像仓库管理——一样东西一直没人领，过几天就丢掉。
 
-![压缩倍率与任务表现](slides/35_pruning_accuracy.jpg)
+![压缩倍率与任务表现](slides/35_pruning_accuracy.webp)
 
 Scissorhands 结果（课堂口述）：有些任务上压缩到约 **5×（只留约 20% token 的 KV）**，表现仍接近；但后续文献指出，**很难的任务**上乱丢 KV 仍会掉点。因此「怎么 prune 最有效」后来论文满坑满谷——本讲不深入。
 
@@ -373,7 +373,7 @@ Scissorhands 结果（课堂口述）：有些任务上压缩到约 **5×（只�
 
 前面 KV Cache 多半指**同一轮生成**里重用历史 K／V。其实也可以**跨对话／跨请求**重用——前提非常严格。
 
-![跨对话复制相同前缀的 KV](slides/36_cross_dialog_cache.jpg)
+![跨对话复制相同前缀的 KV](slides/36_cross_dialog_cache.webp)
 
 例：
 
@@ -384,7 +384,7 @@ Scissorhands 结果（课堂口述）：有些任务上压缩到约 **5×（只�
 
 ### 10.2 只有相同前缀能共用；中间改一个字就全毁
 
-![前缀不同则不能共用](slides/37_prefix_mismatch.jpg)
+![前缀不同则不能共用](slides/37_prefix_mismatch.webp)
 
 「大／小」后面的「金」**不能**把上一句的「金」的 KV 拿来用：
 
@@ -395,7 +395,7 @@ Scissorhands 结果（课堂口述）：有些任务上压缩到约 **5×（只�
 
 ### 10.3 商业 API 的 Cached Input 折扣
 
-![Prompt Caching 定价与示意](slides/38_openai_prompt_caching.jpg)
+![Prompt Caching 定价与示意](slides/38_openai_prompt_caching.webp)
 
 ChatGPT／Gemini／Claude／DeepSeek 等常有 **cache input／prompt caching** 折扣。课堂以 OpenAI 定价页为例（口播 **GPT-4o**）：
 
@@ -414,15 +414,15 @@ ChatGPT／Gemini／Claude／DeepSeek 等常有 **cache input／prompt caching** 
 - https://developers.openai.com/api/docs/guides/prompt-caching/  
 - https://developers.openai.com/api/docs/pricing  
 
-![Cache hit / miss 细节](slides/38b_cache_hit_miss.jpg)
+![Cache hit / miss 细节](slides/38b_cache_hit_miss.webp)
 
 ### 10.4 AI Agent：长 System Prompt 最容易 hit
 
-![Agent 每次呼叫都带长 system prompt](slides/39_agent_system_prompt.jpg)
+![Agent 每次呼叫都带长 system prompt](slides/39_agent_system_prompt.webp)
 
 对 Agent 说「你好」时，真正送给模型的常是：**超长 system prompt + 使用者句**。System prompt 往往长时间固定（名字、灵魂、目标、工具说明…）→ **高度可能 cache hit**。
 
-![稳定内容放前面](slides/40_stable_prefix_tips.jpg)
+![稳定内容放前面](slides/40_stable_prefix_tips.webp)
 
 **为了折扣，system prompt 摆放有讲究**：
 
@@ -434,11 +434,11 @@ ChatGPT／Gemini／Claude／DeepSeek 等常有 **cache input／prompt caching** 
 
 课堂举 Claude：工具列表偏前、**日期偏后**——日期一变就破坏整段 cache。社群也有讨论如何排列最省钱（讲义链到相关 issue）。
 
-![Agent 档案顺序示意](slides/40b_agents_md.jpg)
+![Agent 档案顺序示意](slides/40b_agents_md.webp)
 
 ### 10.5 Prompt 写法：把变数移到后缀
 
-![机票例句：变数前移 vs 后移](slides/41_flight_prompt_rewrite.jpg)
+![机票例句：变数前移 vs 后移](slides/41_flight_prompt_rewrite.webp)
 
 例：
 
@@ -449,19 +449,19 @@ ChatGPT／Gemini／Claude／DeepSeek 等常有 **cache input／prompt caching** 
 
 ### 10.6 实测：Agent 上可省很多钱
 
-![Cache 策略成本论文图](slides/42_cost_paper.jpg)
+![Cache 策略成本论文图](slides/42_cost_paper.webp)
 
 课堂引用约 **2026 年 1 月**实测论文（讲义连结以屏幕／PDF 为准，如 `arxiv.org/abs/2601.06007`）：在自建 Agent、多种 cache 策略、多模型上，**绿色 bar 表示 cost reduction**；在例如 **Gemini 2.5 Pro、GPT-4o** 上，至少可到 **约 50% 甚至更多**的花费节省（并常伴随 TTFT 改善）。这就是开头说 Cache「跟钱有关」的实证。
 
-![成本／延迟长条图](slides/42b_cost_bars.jpg)
+![成本／延迟长条图](slides/42b_cost_bars.webp)
 
 ---
 
 ## 11. 结论总表与 Speculative Decoding 对照
 
-![结论表（系列方法对照）](slides/43_conclusion_table.jpg)
+![结论表（系列方法对照）](slides/43_conclusion_table.webp)
 
-![结论表完整版](slides/43b_conclusion_full.jpg)
+![结论表完整版](slides/43b_conclusion_full.webp)
 
 课堂用一页填完系列对照（含上半堂 Flash Attention）。整理如下（O＝是，X＝否，?＝视情况）：
 

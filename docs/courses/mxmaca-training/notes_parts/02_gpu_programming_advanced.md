@@ -39,25 +39,25 @@ export PS1="\u@metax:\w\$ "
 root@metax:~/notebook/mxmaca$
 ```
 
-![Part 2 标题页与 WHAT IS MXMACA](../slides/02/02_0002_title_part2_mxmaca_root.png)
+![Part 2 标题页与 WHAT IS MXMACA](../slides/02/02_0002_title_part2_mxmaca_root.webp)
 
 约 0:10，左侧进入 `/mxmaca/doc/`，可见若干「GPU Program…」文档条目。手写批注：
 
 > 本小节教学视频继续讲述doc目录下
 
-![doc 目录与「继续讲述doc目录下」手写](../slides/02/02_0010_doc_dir_continue_note.png)
+![doc 目录与「继续讲述doc目录下」手写](../slides/02/02_0010_doc_dir_continue_note.webp)
 
 约 0:22，进入 `/mxmaca/demo/`，目录树可见：`00 hello`、`01 thread`、`02 memory`、`03 array`、`04 sugar`、`05 math`、`06 thrust`、`07 atomic`、`08 access`、`09 algorithm`、`10 debug`、`11 torch`，以及 `include`。手写：
 
 > 涵盖
 
-![demo 目录树与手写「涵盖」](../slides/02/02_0022_demo_dirs_涵盖.png)
+![demo 目录树与手写「涵盖」](../slides/02/02_0022_demo_dirs_涵盖.webp)
 
 约 0:38–0:58，指针或高亮依次经过 **`04 sugar`、`05 math`、`07 atomic`** 一带。这只是在目录树上预览本讲后面会涉及的章节目录；当时**没有进入这些目录去做实验**。`07 atomic` 处出现手写，可见的完整字是：
 
 > 07
 
-![目录树高亮 07 atomic 与手写「07」](../slides/02/02_0058_07_atomic_handwriting.png)
+![目录树高亮 07 atomic 与手写「07」](../slides/02/02_0058_07_atomic_handwriting.webp)
 
 约 1:08–1:12，又出现不完整的手写片段：**并理解GPU编程中**；**解决一些潜在的功能**。均未在屏幕上留下可完整转写的长句。
 
@@ -67,7 +67,7 @@ root@metax:~/notebook/mxmaca$
 
 约 1:24，演示文稿约 **5/54**。上半仍可见 CPU/GPU 平台与 **「I/O between CPU and GPU」** 一类框图（上一页的典型范式，本场是从 1/54 较快翻到 5/54 后露出来的，没有单独把第 3–4 页讲完整）；下半是章节页 **「第3章：数组」**。侧栏此前高亮过 `07 atomic`，随即回到数组演示。
 
-![第3章：数组（5/54，上页为 I/O 框图）](../slides/02/02_0124_ch3_数组_title.png)
+![第3章：数组（5/54，上页为 I/O 框图）](../slides/02/02_0124_ch3_数组_title.webp)
 
 约 1:31，同一计数下画面变为：上半 **「第3章：数组」**，下半新标题 **「分配数组」**。要点（按可见正文）：
 
@@ -78,7 +78,7 @@ root@metax:~/notebook/mxmaca$
 
 > 首先
 
-![分配数组：正文写 mcMalloc，代码用 mcMallocManaged](../slides/02/02_0131_分配数组_mcMalloc.png)
+![分配数组：正文写 mcMalloc，代码用 mcMallocManaged](../slides/02/02_0131_分配数组_mcMalloc.webp)
 
 约 1:40–3:12，Jupyter 进入 `/demo/03_array/`，可见子目录 **01–07**。期间多为写了又擦掉的手写残句，包括：**来做一些实验**、**但掌握**、**现代的一些**、**平均大**、**这在DeepSeek**（后接笔画未写完）、随后只留下 **20%**、**这可能导致**、**教学视**，以及约 3:01 较完整的一句：
 
@@ -92,7 +92,7 @@ root@metax:~/notebook/mxmaca$
 
 右侧代码改为 `int i = threadIdx.x; arr[i] = i;`，启动配置为 **`kernel<<<1, n>>>`**。
 
-![多个线程，并行地给数组赋值](../slides/02/02_0312_多个线程并行给数组赋值.png)
+![多个线程，并行地给数组赋值](../slides/02/02_0312_多个线程并行给数组赋值.webp)
 
 ---
 
@@ -115,9 +115,9 @@ root@metax:~/notebook/mxmaca$
 
 `./main` 打印 `arr[0]: 0` 一直到 `arr[31]: 31`，结果正确。
 
-![03_array/01：cat 源码并 make](../slides/02/02_0421_cat_main_make.png)
+![03_array/01：cat 源码并 make](../slides/02/02_0421_cat_main_make.webp)
 
-![03_array/01：输出从下标 0 到 31](../slides/02/02_0432_main_output_arr0_31.png)
+![03_array/01：输出从下标 0 到 31](../slides/02/02_0432_main_output_arr0_31.webp)
 
 约 4:47–5:57，手写残句：**接下来我们看这**、**看一下代码它主要的变**、**在01里面是**、**这其实就是完成了GPU**。随后 `cd` 到 02。
 
@@ -148,9 +148,9 @@ int main() {
 
 与 01 的关键差别是：去掉了核函数里的串行 `for`，改用 **`threadIdx.x` 作为下标**，并把启动配置改成 **`kernel<<<1, n>>>`**，让 n 个线程各写一个元素。运行结果同样是 `arr[0]`…`arr[31]` 正确。手写残句：**核函数这个代码的**。约 7:26 高亮过 `n = 32`。约 7:46 手写残句：**那个显存的位置进**。
 
-![03_array/02：同样打印到下标 31](../slides/02/02_0606_02_ls_main_same_output.png)
+![03_array/02：同样打印到下标 31](../slides/02/02_0606_02_ls_main_same_output.webp)
 
-![03_array/02：threadIdx 与 <<<1, n>>> 源码](../slides/02/02_0640_02_cat_main_threadIdx.png)
+![03_array/02：threadIdx 与 <<<1, n>>> 源码](../slides/02/02_0640_02_cat_main_threadIdx.webp)
 
 
 ---
@@ -172,7 +172,7 @@ for (int i = threadIdx.x; i < n; i += blockDim.x) {
 
 启动示例是 **`kernel<<<1, 4>>>(arr, n)`**，`n = 7`。此时终端仍停在已 `cat` 完的 02 源码。手写稍后有残句：**可以很**、**GPU编程领域比较**。
 
-![小技巧：网格跨步循环（grid-stride loop）](../slides/02/02_0802_grid_stride_loop.png)
+![小技巧：网格跨步循环（grid-stride loop）](../slides/02/02_0802_grid_stride_loop.webp)
 
 约 8:46–8:57，`cd` 到 `03_array/03`。现场源码用网格跨步循环，**`int n = 7;`**，启动 **`kernel<<<1, 4>>>(arr, n)`**。`make` 后 `./main` 输出：
 
@@ -188,7 +188,7 @@ arr[6]: 6
 
 4 个线程、跨步为 `blockDim.x = 4`，因此线程 0 写 0 和 4，线程 1 写 1 和 5，线程 2 写 2 和 6，线程 3 写 3；`i < 7` 时停止。这与后文「7 / 4 = 1」的整数除法例子相呼应：如果不用跨步、只启动 `n/nthreads` 个块，就会漏掉余下的元素。
 
-![03_array/03：n=7，<<<1,4>>>，输出 0–6](../slides/02/02_0857_03_grid_stride_n7_block4.png)
+![03_array/03：n=7，<<<1,4>>>，输出 0–6](../slides/02/02_0857_03_grid_stride_n7_block4.webp)
 
 约 9:08，演示文稿约 **8/54**。下半新标题 **「从线程到线程块」**：
 
@@ -203,15 +203,15 @@ arr[6]: 6
 
 右侧代码指向 `demo/03_array/04`：`int n = 65536;`，`int nthreads = 128;`，**`int nblocks = n / nthreads;`**（这里还没有向上取整），`kernel<<<nblocks, nthreads>>>(arr, n);`。手写残句：**的线程管理一个动态**。
 
-![从线程到线程块：正文加号与代码乘法并存](../slides/02/02_0908_从线程到线程块.png)
+![从线程到线程块：正文加号与代码乘法并存](../slides/02/02_0908_从线程到线程块.webp)
 
 约 9:44，终端 `cd ../04`，`cat main.cpp`。现场源码与幻灯一致：单次写入、无跨步循环，**`n = 65536`**，`nthreads = 128`，`nblocks = n / nthreads`（**无向上取整**）。65536 刚好是 128 的整数倍，所以这一次看起来没有问题。
 
-![03_array/04：cat，n=65536，nblocks = n / nthreads](../slides/02/02_0944_04_cat_main_n65536.png)
+![03_array/04：cat，n=65536，nblocks = n / nthreads](../slides/02/02_0944_04_cat_main_n65536.webp)
 
 约 10:29，`make` 后 `./main` 打印到 **`arr[65535]: 65535`**，看起来是对的。
 
-![03_array/04：n=65536 时打印到下标 65535，结果正确](../slides/02/02_1029_04_main_output_arr65535.png)
+![03_array/04：n=65536 时打印到下标 65535，结果正确](../slides/02/02_1029_04_main_output_arr65535.webp)
 
 约 10:42–10:54，用编辑器把 **`n` 改成 655** 再编译运行。655 / 128 = 5（向下取整），只启动 5 个线程块、共 640 个线程，合法下标 0…639 被赋值，从 640 起没有被核函数写过。尾部变为：
 
@@ -236,7 +236,7 @@ arr[654]: 1910924906
 
 `arr[639]` 之前正确（`5 * 128 = 640`）。自 `arr[640]` 起出现未初始化的垃圾值。这就是「不是 128 的整数倍」时，少启动的那些元素没有被赋值。注意：幻灯后文举例用的是 **`n = 65535`、余 127 个元素**；**现场把 n 改成了 655**，未覆盖的是 640–654（15 个元素）。
 
-![把 n 改成 655 后，从下标 640 起出现垃圾](../slides/02/02_1054_04_n655_tail_garbage.png)
+![把 n 改成 655 后，从下标 640 起出现垃圾](../slides/02/02_1054_04_n655_tail_garbage.webp)
 
 ---
 
@@ -250,7 +250,7 @@ arr[654]: 1910924906
 
 该页右侧示例代码仍写着 `int n = 65536;`，紫色样例输出却从 `arr[65408]` 起变成 0——正文举例是 65535，代码框仍是 65536，三者并不对齐。与现场也不一致：演示用的是 **n = 655**。手写残句可见「用」一类未写完的字。
 
-![边角料难题：n 必须是 128 的整数倍](../slides/02/02_1122_边角料难题.png)
+![边角料难题：n 必须是 128 的整数倍](../slides/02/02_1122_边角料难题.webp)
 
 紧接着是 **「解决边角料难题」**：
 
@@ -274,7 +274,7 @@ int nblocks = (n + nthreads + 1) / nthreads;
 
 也就是说：**幻灯文字公式和例子用的是减 1** `(n + nthreads - 1)`，**同一页右侧代码写的是加 1** `(n + nthreads + 1)`，越界判断是 **`if (i > n) return;`**，不是更常见的 `if (i >= n)`。
 
-![解决边角料：文字公式是减 1，右侧代码是加 1](../slides/02/02_1149_解决边角料难题.png)
+![解决边角料：文字公式是减 1，右侧代码是加 1](../slides/02/02_1149_解决边角料难题.webp)
 
 约 12:13–13:09，进入 `03_array/06`（`cd ../06`，`rm main`，`cat main.cpp`，`make`）。现场 `cat` 出的源码是：
 
@@ -322,9 +322,9 @@ arr[654]: 654
 
 不再是垃圾。
 
-![03_array/06：现场 n=655，公式为加 1，判断为 i > n](../slides/02/02_1250_06_cat_make_ceiling.png)
+![03_array/06：现场 n=655，公式为加 1，判断为 i > n](../slides/02/02_1250_06_cat_make_ceiling.webp)
 
-![03_array/06：修好后打印到下标 654 为 654](../slides/02/02_1309_06_main_output_fixed.png)
+![03_array/06：修好后打印到下标 654 为 654](../slides/02/02_1309_06_main_output_fixed.webp)
 
 约 13:24，演示文稿约 **11/54**。下半 **「网格跨步循环：应用于线程和线程块一起上的情况」**：
 
@@ -343,7 +343,7 @@ for (int i = blockDim.x * blockIdx.x + threadIdx.x;
 
 此时终端已停在 `03_array/06` 的正确输出上；**`03_array/05` 和 `07` 只在目录树中出现，本场没有在终端里编译运行。** 约 13:38–13:50 手写残句：**符合CPU上常见的**、**grid的**。
 
-![完整网格跨步：i += blockDim.x * gridDim.x](../slides/02/02_1324_grid_stride_with_blocks.png)
+![完整网格跨步：i += blockDim.x * gridDim.x](../slides/02/02_1324_grid_stride_with_blocks.webp)
 
 
 ---
@@ -352,7 +352,7 @@ for (int i = blockDim.x * blockIdx.x + threadIdx.x;
 
 约 14:01，录屏桌面布局变化（端口、缩放、时钟），官方时间连续。PPT 出现章节页 **「第4章：C++ 封装」**。
 
-![第4章：C++ 封装](../slides/02/02_1401_ch4_C++封装_title.png)
+![第4章：C++ 封装](../slides/02/02_1401_ch4_C++封装_title.webp)
 
 约 14:23–14:47，先是 **「std::vector 的秘密：第二模板参数」**：
 
@@ -372,7 +372,7 @@ for (int i = blockDim.x * blockIdx.x + threadIdx.x;
 
 Jupyter 切到 `04_sugar`，树可见 **01–08**。
 
-![抽象的 std::allocator 接口与 MacaAllocator 示例](../slides/02/02_1447_抽象的std_allocator接口.png)
+![抽象的 std::allocator 接口与 MacaAllocator 示例](../slides/02/02_1447_抽象的std_allocator接口.webp)
 
 约 14:55–15:56，`cd` 到 `04_sugar/01`，`ls` 后 `cat main.cpp`。现场可见的核心代码：
 
@@ -418,9 +418,9 @@ int main() {
 
 之后终端提示符停在 `.../04_sugar/01$`，直到本讲后半仍常显示这段输出。**`04_sugar/02`–`08` 只在目录树中可见，本场没有在终端里编译运行。** 约 16:04 手写残句：**方式来完成C++的**。
 
-![04_sugar/01：MacaAllocator 源码](../slides/02/02_1501_04_sugar_01_MacaAllocator.png)
+![04_sugar/01：MacaAllocator 源码](../slides/02/02_1501_04_sugar_01_MacaAllocator.webp)
 
-![04_sugar/01：输出到下标 65535 为 65535](../slides/02/02_1556_04_sugar_01_output_arr65535.png)
+![04_sugar/01：输出到下标 65535 为 65535](../slides/02/02_1556_04_sugar_01_output_arr65535.webp)
 
 ---
 
@@ -445,7 +445,7 @@ int main() {
 
 手写多帧、常擦掉，残句一并记下：**我们需要GPU的**、**随后**、**可能**、**给的已经是一个CPU锁页内存**、**CPU锁页内存使用的方式**、**和mcFreeHost**、**另一种是先**、**CPU锁页内存**、**用完再用函**、**通常使用的是**。本页只在幻灯上出现，**没有对应的现场编译运行**。
 
-![CPU 锁页内存的两种使用方式](../slides/02/02_1740_CPU锁页内存使用的方式.png)
+![CPU 锁页内存的两种使用方式](../slides/02/02_1740_CPU锁页内存使用的方式.webp)
 
 约 18:41，标题 **「统一寻址内存（Unified Addressing Memory，UAM）技术」**。注意幻灯用的是 **Addressing / 寻址**，不是常见缩写 UVA。
 
@@ -464,9 +464,9 @@ int main() {
 
 与幻灯正文的「统一**寻址**」用字不同，两者并存，不以一方改正另一方。叠加页约在 19:41 前关掉，回到仍停在 `04_sugar/01` 的终端输出。
 
-![统一寻址内存（UAM）技术](../slides/02/02_1841_统一寻址内存_UAM.png)
+![统一寻址内存（UAM）技术](../slides/02/02_1841_统一寻址内存_UAM.webp)
 
-![手写看起来像「统一选址」](../slides/02/02_1926_统一选址.png)
+![手写看起来像「统一选址」](../slides/02/02_1926_统一选址.webp)
 
 ---
 
@@ -496,7 +496,7 @@ void construct(T *p, Args &&...args) {
 
 （末字被画面裁切。）该示例**没有在本场终端运行**。
 
-![进一步：避免初始化为0，以及 construct 红框](../slides/02/02_2106_避免初始化为0.png)
+![进一步：避免初始化为0，以及 construct 红框](../slides/02/02_2106_避免初始化为0.webp)
 
 约 21:22，演示文稿约 **16–17/54**。**「进一步：核函数可以是一个模板函数」**：
 
@@ -505,7 +505,7 @@ void construct(T *p, Args &&...args) {
 
 示例形状：`template <int N, class T> __global__ void kernel(T *arr)`，调用写成 **`kernel<n><<<32, 128>>>(arr.data());`**（`n` 为 `constexpr`，模板参数放在 `<<<...>>>` 前面）。路径指向 `04_sugar/03`，同样未见现场运行。
 
-![核函数可以是一个模板函数](../slides/02/02_2122_核函数可以是模板函数.png)
+![核函数可以是一个模板函数](../slides/02/02_2122_核函数可以是模板函数.webp)
 
 约 21:48，**「进一步：核函数可以接受函子（functor），实现函数式编程」**。注意三点：
 
@@ -515,11 +515,11 @@ void construct(T *p, Args &&...args) {
 
 示例里 `MyFunctor` 的 `operator()` 是 `__device__ void operator()(int i) const`，调用为 `parallel_for<<<32, 128>>>(n, MyFunctor{});`。路径指向 `04_sugar/04`。手写残句：**C++的模板函**。约 22:01 树曾高亮 `04_sugar/08`，可见终端始终没有进入 02–08。
 
-![核函数可以接受函子（functor）](../slides/02/02_2148_核函数接受函子functor.png)
+![核函数可以接受函子（functor）](../slides/02/02_2148_核函数接受函子functor.webp)
 
 约 22:11，演示文稿在约 10 秒内从约 17/54 跳到 **21/54**（**18–20 未看清**）。可见页题 **「如何捕获外部变量？」**，以及「在 `[]` 里写自定义捕获表达式也可以用同一变量名」一类内容的残句。按照公开 PDF，中间这几页本来依次是：用 `[&]` 捕获会出错（捕到的是 CPU 栈上的 `arr` 本身）；用 `[=]` 按值捕获会把整个 `vector` 深拷贝到 GPU；正确做法是先取出 `int *arr_data = arr.data()` 再按值捕获这个原始指针；或者直接在 `[]` 里写 `[arr = arr.data()]`。这些中间页在本场是快速翻过的，**不以 PDF 当作已经逐条讲清楚**。下方已露出章节页 **「第5章：数学运算」**。Jupyter 后来切到 `05_math`（可见 01–05）。
 
-![如何捕获外部变量；下方已露出第5章](../slides/02/02_2211_如何捕获外部变量_ch5.png)
+![如何捕获外部变量；下方已露出第5章](../slides/02/02_2211_如何捕获外部变量_ch5.webp)
 
 
 ---
@@ -536,7 +536,7 @@ void construct(T *p, Args &&...args) {
 
 右侧示例路径指向 `demo/05_math/01`：`std::vector<float, MacaAllocator<float>> arr(n);`，`n = 65536`，lambda 里 `arr[i] = sinf(i);`，主机侧打印 `diff %d = %f`，即 `arr[i] - sinf(i)`。紫色样例输出框里多行残差看起来接近 0。手写残句：**这里面是以**。
 
-![经典案例：并行地求 sin 值，强调用 sinf](../slides/02/02_2225_并行地求sin值.png)
+![经典案例：并行地求 sin 值，强调用 sinf](../slides/02/02_2225_并行地求sin值.webp)
 
 约 22:41，演示文稿约 **26/54**（25 未看清）。可见 **「测试一下时间」**，下方已露出 **「调整参数」**：
 
@@ -553,7 +553,7 @@ void construct(T *p, Args &&...args) {
 
 （后半被截成「统」一类，不补字。）
 
-![测试一下时间：TOCK 必须放在同步之后；幻灯写了 cudaDeviceSynchronize](../slides/02/02_2241_测试一下时间.png)
+![测试一下时间：TOCK 必须放在同步之后；幻灯写了 cudaDeviceSynchronize](../slides/02/02_2241_测试一下时间.webp)
 
 约 22:56，演示文稿约 **28/54**（27 未看清）。上半 **「稍微快一些，但不完全精确的 __sinf」**：
 
@@ -574,7 +574,7 @@ void construct(T *p, Args &&...args) {
 
 右侧还贴了编译器帮助文本，可见 `--use_fast_math` implies `--ftz=true --prec-div=false --prec-sqrt=false --fmad=true`。SAXPY（Scalar A times X Plus Y）等后续页在 29–30 号窗口被快速翻过，本场没有单独看清，也不把它们写成已讲授内容。
 
-![__sinf、__fdividef 与 --use_fast_math](../slides/02/02_2256_sinf_use_fast_math.png)
+![__sinf、__fdividef 与 --use_fast_math](../slides/02/02_2256_sinf_use_fast_math.webp)
 
 ---
 
@@ -589,7 +589,7 @@ void construct(T *p, Args &&...args) {
 
 示例把原先的 `std::vector<float, MacaAllocator<float>>` 换成 `thrust::universal_vector<float>`，并 `#include <thrust/universal_vector.h>`。手写残句：**MacaAlloc**。
 
-![第6章：thrust::universal_vector](../slides/02/02_2313_ch6_thrust_universal_vector.png)
+![第6章：thrust::universal_vector](../slides/02/02_2313_ch6_thrust_universal_vector.webp)
 
 约 23:41–23:50，演示文稿约 **35/54**（**32–34 未看清**，其中包含「换成分离的 `device_vector` 和 `host_vector`」以及一页几乎空白、只留下「解释什么是迭代器」这类未完成标题的讲义；这些页本场没有得到可完整转写的单页画面）。手写残句：**因此**、**这个内容我们也**。
 
@@ -602,7 +602,7 @@ void construct(T *p, Args &&...args) {
 
 「根据容器类型自动决定在 CPU 还是 GPU 执行」「`counting_iterator` / `zip_iterator`」等后续页落在未看清的 36–39 号窗口，这里只记录它们被快速翻过，不展开。
 
-![thrust::generate 与 thrust::for_each](../slides/02/02_2350_thrust_generate_for_each.png)
+![thrust::generate 与 thrust::for_each](../slides/02/02_2350_thrust_generate_for_each.webp)
 
 
 ---
@@ -625,7 +625,7 @@ result: 5
 
 现场元素类型是 **int**，每个为 1，期望和为 **`1<<24 = 16777216`**。手写：**看一下第七章原子操作**。
 
-![第7章：原子操作；经典案例：数组求和](../slides/02/02_2404_ch7_原子操作_数组求和.png)
+![第7章：原子操作；经典案例：数组求和](../slides/02/02_2404_ch7_原子操作_数组求和.webp)
 
 约 24:17–24:37，Jupyter 进入 `07_atomic`（侧栏可见 **01–07**）。手写：**来继续学习GPU编程的一些**。终端 `cd ../../07_atomic/01`；`ls` 得到 **`CMakeLists.txt  main.cpp`**——从此章起用 **CMake**，不再只是 Makefile。`cat main.cpp` 可见：
 
@@ -663,7 +663,7 @@ int main() {
 
 核函数里是朴素的 **`sum[0] += arr[i]`**，启动配置 **`<<<n / 128, 128>>>`**。手写残句约 **两个速数组 一个是**（以屏幕为准）。随后还有：**那个sum**、**给加起来放到这个sum**、**那么2的24次方个1**。
 
-![07_atomic/01：朴素累加源码](../slides/02/02_2437_07_atomic_01_naive_sum.png)
+![07_atomic/01：朴素累加源码](../slides/02/02_2437_07_atomic_01_naive_sum.webp)
 
 约 25:36–26:04，构建方式改为：
 
@@ -684,9 +684,9 @@ result: 11524
 
 期望是 **16777216**，得到 **11524**，这就是没有原子操作的数据竞争。提示符停在 `.../07_atomic/01/build$`。
 
-![cmake / make 成功，可执行文件链到父目录](../slides/02/02_2548_cmake_make_ok.png)
+![cmake / make 成功，可执行文件链到父目录](../slides/02/02_2548_cmake_make_ok.webp)
 
-![朴素求和现场：0.010923s，result: 11524](../slides/02/02_2604_naive_sum_result_11524.png)
+![朴素求和现场：0.010923s，result: 11524](../slides/02/02_2604_naive_sum_result_11524.webp)
 
 约 26:42，演示文稿约 **41/54**。上半同一「数组求和」已附上述幻灯样例 **`0.003383s` / `result: 5`**（与现场 `0.010923s` / `11524` 不一致）。下半仍题为「经典案例：数组求和」：
 
@@ -697,7 +697,7 @@ result: 11524
   - 写回寄存器 A 到 `sum[0]`
 - 这样有什么问题呢？
 
-![朴素累加被拆成四步；幻灯样例 result: 5](../slides/02/02_2642_sum加拆成四步.png)
+![朴素累加被拆成四步；幻灯样例 result: 5](../slides/02/02_2642_sum加拆成四步.webp)
 
 约 26:57，手写：**在核函数里**。终端又 `cat ../main.cpp`，仍显示先前 `result: 11524`。
 
@@ -714,7 +714,7 @@ result: 11524
 
 手写：**atomicAdd**。幻灯代码已改为 `atomicAdd(&sum[0], arr[i])`。该页紫色样例为 **`parallel_sum: 0.022093s` / `result: 16777216`**。
 
-![解决：使用原子操作 atomicAdd](../slides/02/02_2710_解决使用原子操作_atomicAdd.png)
+![解决：使用原子操作 atomicAdd](../slides/02/02_2710_解决使用原子操作_atomicAdd.webp)
 
 约 27:28–27:40，`cd ../../02`；`ls` → `CMakeLists.txt  main.cpp`；`cat main.cpp`。与 01 几乎相同，核函数内改为：
 
@@ -724,7 +724,7 @@ atomicAdd(&sum[0], arr[i]);
 
 手写：**直接的加法**。
 
-![07_atomic/02：atomicAdd 源码](../slides/02/02_2740_02_atomicAdd_source.png)
+![07_atomic/02：atomicAdd 源码](../slides/02/02_2740_02_atomicAdd_source.webp)
 
 约 27:55–28:04，同样 `mkdir build && cd build && cmake .. && make`，链到 `.../07_atomic/02/main`。然后：
 
@@ -737,7 +737,7 @@ result: 16777216
 
 结果正确，但时间 **慢于** 出错的 01（0.010923s）。
 
-![atomicAdd 现场：0.019933s，result: 16777216](../slides/02/02_2804_atomicAdd_result_16777216.png)
+![atomicAdd 现场：0.019933s，result: 16777216](../slides/02/02_2804_atomicAdd_result_16777216.webp)
 
 约 28:09，演示文稿约 **44/54**（42–43 可能在双页滚动中一闪而过）。下半 **「原子操作的问题：影响性能」**：
 
@@ -756,7 +756,7 @@ result: 16777216
 
 这些是幻灯预印数字，与本场终端的 `0.010923s` / `11524` 和 `0.019933s` / `16777216` 都不同。
 
-![原子操作的问题：影响性能；幻灯样例 0.003108s / 0.022093s](../slides/02/02_2809_原子操作影响性能.png)
+![原子操作的问题：影响性能；幻灯样例 0.003108s / 0.022093s](../slides/02/02_2809_原子操作影响性能.webp)
 
 约 28:35–28:49，回到 `07_atomic` 目录现场对比：
 
@@ -771,7 +771,7 @@ result: 16777216
 
 01 的结果从 **11524 变成 11564**，说明竞争结果**不稳定**。手写：**所以我们需要继续**。约 28:56 还有残字 **也不**，随即擦掉。
 
-![现场再跑 01 与 02：11564 vs 16777216](../slides/02/02_2835_01vs02_对比_11564_vs_16777216.png)
+![现场再跑 01 与 02：11564 vs 16777216](../slides/02/02_2835_01vs02_对比_11564_vs_16777216.webp)
 
 
 ---
@@ -796,7 +796,7 @@ parallel_sum<<<n / 4096, 512>>>(sum.data(), arr.data(), n);
 
 即：每线程先在寄存器里累加，**最后只做一次** `atomicAdd`；启动配置从 `<<<n/128, 128>>>` 改为 **`<<<n/4096, 512>>>`**（线程总数约为 n/8，每线程跨步处理约 8 个元素）。
 
-![07_atomic/03：local_sum 后再做一次 atomicAdd](../slides/02/02_2914_03_local_sum_atomicAdd.png)
+![07_atomic/03：local_sum 后再做一次 atomicAdd](../slides/02/02_2914_03_local_sum_atomicAdd.webp)
 
 约 29:27，演示文稿约 **46/54**（45 可能被快速翻过）。上半 **「解决：线程局部变量」**：
 
@@ -811,7 +811,7 @@ parallel_sum<<<n / 4096, 512>>>(sum.data(), arr.data(), n);
 
 该页代码路径指向 `07_atomic/04`（`parallel_filter` 一类示例），**本场没有进入 04 目录运行**。约 29:39 手写残句：**那么多次原子**。
 
-![线程局部变量；atomicAdd 会返回旧值（划重点）](../slides/02/02_2927_线程局部变量_atomicAdd返回旧值.png)
+![线程局部变量；atomicAdd 会返回旧值（划重点）](../slides/02/02_2927_线程局部变量_atomicAdd返回旧值.webp)
 
 约 29:48–30:06，`mkdir build && cd build && cmake .. && make`，链到 `.../07_atomic/03/main`。`cd ..` 后：
 
@@ -823,7 +823,7 @@ result: 16777216
 
 结果正确，而且比出错的 01（约 0.011s）和正确但排队的 02（约 0.020s）都更快。
 
-![07_atomic/03 现场：0.006652s，result: 16777216](../slides/02/02_3006_03_local_sum_result_0.006652s.png)
+![07_atomic/03 现场：0.006652s，result: 16777216](../slides/02/02_3006_03_local_sum_result_0.006652s.webp)
 
 约 30:13–30:19，在 `07_atomic` 目录下把三个可执行文件再跑一遍：
 
@@ -844,7 +844,7 @@ result: 16777216
 
 手写：**可以看出来**。约 30:28 还有残句 **然后程序的**，约 30:43 **大家可以**，均很快擦掉。侧栏此时可见 **04、05、06、07** 被滚入或点亮，但终端没有 `cd` 进这些目录。
 
-![01 / 02 / 03 现场对比：11524、16777216、约 0.0065s](../slides/02/02_3019_01_02_03_对比_可以看出来.png)
+![01 / 02 / 03 现场对比：11524、16777216、约 0.0065s](../slides/02/02_3019_01_02_03_对比_可以看出来.webp)
 
 ---
 
@@ -870,7 +870,7 @@ old = atomicCAS(dst, cmp, src) 相当于：
 
 右侧有对应示例代码（路径指向 `07_atomic/06` 一带，可见 `do { ... old = atomicCAS(...) ... } while (...)` 的循环形状）。**`07_atomic/04`–`07` 本讲没有在终端里进入运行。** 再往后的「原子乘法 `atomicMul`」页落在约 51–52 的快速翻页窗口，同样不展开。
 
-![atomicCAS 的语义，以及用它实现整数 atomicAdd](../slides/02/02_3051_atomicCAS.png)
+![atomicCAS 的语义，以及用它实现整数 atomicAdd](../slides/02/02_3051_atomicCAS.webp)
 
 约 31:01–31:03，演示文稿约 **54/54**。上半仍是「atomicCAS：可以实现任意原子操作」的课后说明（小字按屏幕抄录）：
 
@@ -890,11 +890,11 @@ result: 16777216
 
 下半为 METAX 结束页，大字 **Thanks**，科幻 X 背景。
 
-![课后：用 CAS + __float_as_int / __int_as_float 实现 float 原子加法；下页 Thanks](../slides/02/02_3101_atomicCAS_float课后_Thanks.png)
+![课后：用 CAS + __float_as_int / __int_as_float 实现 float 原子加法；下页 Thanks](../slides/02/02_3101_atomicCAS_float课后_Thanks.webp)
 
 官方时间走到 **31:03 / 31:03**，播放按钮标题变为 **Replay**。结束画面停在 Thanks 页。
 
-![结束画面：Thanks，31:03 / 31:03](../slides/02/02_3103_end_Thanks.png)
+![结束画面：Thanks，31:03 / 31:03](../slides/02/02_3103_end_Thanks.webp)
 
 ---
 

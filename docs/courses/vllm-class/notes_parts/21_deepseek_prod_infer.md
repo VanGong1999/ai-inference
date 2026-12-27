@@ -30,11 +30,11 @@
 - **3FS + 10+2 EC**：池化 KV 的存储形态。读一次会打到 11 台机器。
 - **DSpark 变长验证**：用 confidence head 预测接受率，动态决定每个请求这一步验证几个 token。
 
-![标题](../slides/21_ppt_01.jpg)
+![标题](../slides/21_ppt_01.webp)
 
 *官方课件第 1 页。*
 
-![四个要点](../slides/21_ppt_02.jpg)
+![四个要点](../slides/21_ppt_02.webp)
 
 *官方课件第 2 页。全场先记住这四句：Prefill 路由不做 cache aware，前缀命中靠池化 KV；真正的重点是几类 load balancer；EPLB 的实测收益几乎全来自重排；以及 DSpark 变长验证的结果。*
 
@@ -42,29 +42,29 @@
 
 ## 第 1 章 并行怎么拆，以及为什么要把 KV 池化
 
-![EPD 分离](../slides/21_ppt_03.jpg)
+![EPD 分离](../slides/21_ppt_03.webp)
 
 *官方课件第 3 页。图来自 DeepInfer 部署文档。Encoder、Prefill、Decode 分离，P 和 D 共享池化 KV，另有专用存储节点。*
 
-![Prefill 小 EP，Decode Wide-EP](../slides/21_ppt_04.jpg)
+![Prefill 小 EP，Decode Wide-EP](../slides/21_ppt_04.webp)
 
 *官方课件第 4 页。当时暂时不开 TP 和 CP。*
 
 Prefill 是 compute bound：只要能用满本卡算力，**EP4 扩到 EP8 不改善总吞吐**。Decode 大概率是 memory bound：EP 用通信换带宽，每卡留出更多显存，撑更大的 batch、放更多冗余专家。Encoder 单卡部署，便宜的卡就够。**TP 用峰值吞吐换延迟，延迟不是大问题时尽量不开。**
 
-![Prefill 用 PP 还是 EP](../slides/21_ppt_05.jpg)
+![Prefill 用 PP 还是 EP](../slides/21_ppt_05.webp)
 
 *官方课件第 5 页。讲者判断：中小部署更看好 PP，大部署看好 EP。*
 
 文档没聊 prefill PP。理论上 PP 也不改变峰值吞吐，只有一点流水线气泡。但 V4.1 **跨层共用 KV cache，对 PP 不太友好**；模型又训成每一层都不一样，天生也对 PP 不友好。EP 要完整做完 DeepSeek 这一套，需要不少流量和 prefill worker。只有几个 prefill worker 的中小部署，PP 更合适。
 
-![开源世界为什么还得 cache-aware 路由](../slides/21_ppt_06.jpg)
+![开源世界为什么还得 cache-aware 路由](../slides/21_ppt_06.webp)
 
 *官方课件第 6 页。*
 
 大部分开源 KV cache 组件都是本机的、彼此不互通；即使声称互通，实际走 TCP 或低效 RDMA，也等于不互通。所以 router 必须做 cache aware，追着有前缀的那张卡发。DeepSeek 这条路径则相反：有池化存储，Prefill 路由可以不做 cache aware。
 
-![从 share nothing 到存算分离](../slides/21_ppt_07.jpg)
+![从 share nothing 到存算分离](../slides/21_ppt_07.webp)
 
 *官方课件第 7 页。数据库领域已经走过一遍。*
 
@@ -87,23 +87,23 @@ Prefill 是 compute bound：只要能用满本卡算力，**EP4 扩到 EP8 不�
 
 ## 第 2 章 池化 KV：3FS、两种 KV，以及怎么换入
 
-![存储机与 SSD 寿命](../slides/21_ppt_08.jpg)
+![存储机与 SSD 寿命](../slides/21_ppt_08.webp)
 
 *官方课件第 8 页。*
 
 每台 **20 块 30.73 TB SSD**，单台接近 **600 TB**；要求读 **40 GB/s**、写 **5 GB/s**。按 PCIe 4.0 时代估算，Samsung PM1733a 是接近的规格（已停产）；20 块理论上读能到 150 GB/s、写 82 GB/s，实际还要扣 EC、多副本等开销。KV cache 不能挑着存，所有用户的都要写，SSD 一直承接较高写流量，要按规格推算寿命。
 
-![10+2 EC 与 3FS](../slides/21_ppt_09.jpg)
+![10+2 EC 与 3FS](../slides/21_ppt_09.webp)
 
 *官方课件第 9 页。EC 相关的计算逻辑没有开源，只看到一些相关脚本。*
 
 每张 GPU 对应的逻辑容量是 **14.4 TB**，10+2 EC 膨胀 20% 后是 **17.28 TB**。读一次直接给 **11 个节点** 发请求，顺带改善尾延迟。建议阅读 Jeff Dean 的 *The Tail at Scale* 以及 EC-Cache（OSDI ’16）。3FS 是 chain replication，这里应该是单副本（代码支持 chain 长度为 1）。3FS 不感知 EC 本身，主要管 placement：12 个 shard 放到 12 台机器，每台承担的 shard 要均衡。挂掉一台后重建流量也要均衡，这是平衡不完全区组设计（BIBD）。
 
-![TTL](../slides/21_ppt_10.jpg)
+![TTL](../slides/21_ppt_10.webp)
 
 *官方课件第 10 页。**Agent 3 天，chatbot 7 天。*** chatbot 隔几天再续聊的比例更高，TTL 只给 3 天会掉 **0.5–1%** 的命中率。Decode 不做 offload，不受 cache 容量限制；Decode 产生的 KV 也会写盘，这样输出也能被命中。
 
-![两种 KV 分开存](../slides/21_ppt_11.jpg)
+![两种 KV 分开存](../slides/21_ppt_11.webp)
 
 *官方课件第 11 页。*
 
@@ -114,25 +114,25 @@ Prefill 是 compute bound：只要能用满本卡算力，**EP4 扩到 EP8 不�
 | 持久化 | 3FS | 本机内存，只在 128 的整数倍位置存快照 |
 | 跨机命中 | 任何机器直接读 | Entrypoint 记录快照在哪台机器，走 **400G VLAN** 拉回来 |
 
-![SWA 槽位预留](../slides/21_ppt_12.jpg)
+![SWA 槽位预留](../slides/21_ppt_12.webp)
 
 *官方课件第 12 页。SWA 槽位启动时静态预留，不和 block KV 互相挪用。*
 
 槽内按 **pos % 134** 当环形 buffer，多出来的 6 个位置给 MTP 投机失败回退。启动时按 **max_num_seqs × 1.2** 预留槽位，剩下的显存才给 block KV。调度时两边都分配得到才放行。每个请求的 SWA 快照约 **1.4 MB**（20 层 × 134 × 528 B）。
 
-![命中长度看 block KV](../slides/21_ppt_13.jpg)
+![命中长度看 block KV](../slides/21_ppt_13.webp)
 
 *官方课件第 13 页。*
 
 先查 block KV，得到 L1：它是 128 的倍数，最多到 L − 134。若 L1 处有 SWA 快照，就从 L1 继续算；没有则回退一个 block，从 L1 − 128 重放。重算只为重建 SWA，block KV 照样复用、不覆盖。重算时注意力窗口截断在这 128 个 token 内（bounded replay），得到的是近似的 SWA。**SWA 丢了的代价是常数 128 个 token，和上下文多长无关。**
 
-![匹配在关键路径，拉取和换入可重叠](../slides/21_ppt_14.jpg)
+![匹配在关键路径，拉取和换入可重叠](../slides/21_ppt_14.webp)
 
 *官方课件第 14 页。*
 
 匹配只查元数据，但后面要用命中长度算 compute quota，所以必须在路由前做完。拉取在另一个进程里异步做（3FS → host shm），和请求排队重叠。换入在 engine 进程内的线程里逐层做（shm → HBM），和前向计算重叠。
 
-![四种换入搬法](../slides/21_ppt_15.jpg)
+![四种换入搬法](../slides/21_ppt_15.webp)
 
 *官方课件第 15 页。Block KV 一个 block 一层是 **22,784 B**；命中 64K token 就是 512 个 block，源和目的地址都是散的。*
 
@@ -143,7 +143,7 @@ Prefill 是 compute bound：只要能用满本卡算力，**EP4 扩到 EP8 不�
 
 前三种都要过 CUDA，第四种完全绕开。**DeepSeek 选的是 GDR。**
 
-![GDR 实测示意](../slides/21_ppt_16.jpg)
+![GDR 实测示意](../slides/21_ppt_16.webp)
 
 *官方课件第 16 页。GB300 实测，DSV4.1 的 block KV 形状。左图 GDR 是网卡处理一个请求的开销，不含搬数据。具体柱状数字以原图为准。*
 
@@ -155,41 +155,41 @@ Prefill 是 compute bound：只要能用满本卡算力，**EP4 扩到 EP8 不�
 
 ## 第 3 章 EPLB：重排为主，冗余为辅
 
-![EPLB 是冗余换 LB](../slides/21_ppt_17.jpg)
+![EPLB 是冗余换 LB](../slides/21_ppt_17.webp)
 
 *官方课件第 17 页。多占显存，换吞吐；冗余越多收益越小，要 case by case。DeepInfer 开源的是在线 EPLB。*
 
 两个手段：**重排**按观测到的专家负载重新分配到各卡，不增加显存，分静态（启动时指定）和动态（在线）；**冗余**把一个专家的权重放在多张卡上，decode 时会多读权重。
 
-![在线统计窗口](../slides/21_ppt_18.jpg)
+![在线统计窗口](../slides/21_ppt_18.webp)
 
 *官方课件第 18 页。DeepEP 的 dispatch 可以传入一个 GPU 计数数组（默认 None）。每张卡只统计自己卡上那几个专家；每步算完拷一份到全局窗口 buffer（例如 128 步），拷完清 0；每 K 步做一次重排。*
 
-![副本选择](../slides/21_ppt_19.jpg)
+![副本选择](../slides/21_ppt_19.webp)
 
 *官方课件第 19 页。同卡轮流分，不同卡错开起点，卡之间不通信。公式里 c_e 是专家 e 的副本数，i 是 token 在本卡这一批里的序号；**23333** 是质数，用来打乱报数顺序。*
 
-![重排频率](../slides/21_ppt_20.jpg)
+![重排频率](../slides/21_ppt_20.webp)
 
 *官方课件第 20 页。两边都大约十分钟一次。*
 
 Prefill：每卡冗余 **4** 个专家，窗口 **100** 步，每 **1000** 步重排一次；中间 900 步的统计会被覆盖，只看最近 100 步。Decode：每卡冗余 **1** 个专家，窗口 **1000** 步，每 **10000** 步重排一次。重排时同步搬权重：同一个 NVLink 域内走 NVLink，跨域走 NCCL `batch_isend_irecv` 点对点。
 
-![目标是削峰](../slides/21_ppt_21.jpg)
+![目标是削峰](../slides/21_ppt_21.webp)
 
 *官方课件第 21 页。每一步整个系统的速度取决于那一步最慢的卡。在给定 worker 和专家槽位下，让观测窗口里每一步「最慢那张卡」的总耗时最小。不追求平均。*
 
-![第一步：冗余名额分给最热专家](../slides/21_ppt_22.jpg)
+![第一步：冗余名额分给最热专家](../slides/21_ppt_22.webp)
 
 *官方课件第 22 页。每层单独算。过热的专家放哪张卡都扛不住，只能复制。*
 
 每份负载 = 专家负载 ÷ 副本数。对窗口里的每一步找出每份负载最高的专家，假设把这份副本给专家 j，看各步最高负载之和会不会降下来，选加完后总和最小的 j。负载加上 `1e-4 × 编号`，只是为了让 argmax 确定。页上给出了相应的伪代码。
 
-![第二步：Best Fit Decreasing 装箱](../slides/21_ppt_23.jpg)
+![第二步：Best Fit Decreasing 装箱](../slides/21_ppt_23.webp)
 
 *官方课件第 23 页。先放热专家，闲专家填缝。示意只画了一步的负载；实际按观测窗口里每一步都算，放到「每步最忙卡负载之和」最小的卡上。*
 
-![实测：端到端大约快 2%，几乎全来自重排](../slides/21_ppt_24.jpg)
+![实测：端到端大约快 2%，几乎全来自重排](../slides/21_ppt_24.webp)
 
 *官方课件第 24 页。*
 
@@ -205,43 +205,43 @@ Prefill：每卡冗余 **4** 个专家，窗口 **100** 步，每 **1000** 步�
 
 ## 第 4 章 DPLB、组 batch，以及 DSpark 变长验证
 
-![剩下的是 DP 之间的均衡](../slides/21_ppt_25.jpg)
+![剩下的是 DP 之间的均衡](../slides/21_ppt_25.webp)
 
 *官方课件第 25 页。Prefill 和 Decode 都是 DP + EP，每一层都要等 attention 最慢的那张卡，再一起进 MoE 的 all-to-all。两边的 attention 耗时由不同因素决定，表面上是两个 load balancer，实际都围绕 DPLB。DeepSeek 自评：吞吐达到完全均衡时离线 benchmark 的 **80%**。*
 
-![Prefill 按上下文长度分 4 个桶](../slides/21_ppt_26.jpg)
+![Prefill 按上下文长度分 4 个桶](../slides/21_ppt_26.webp)
 
 *官方课件第 26 页。桶是 &lt;16K、16–64K、64–256K、≥256K。*
 
 分桶是因为 attention 和上下文长度不是线性关系：同样 1K token，500K 上下文比 10K 的慢；不同长度下 attention 和 MoE 的比例也不同。所有机器共享 3FS，上下文增长时请求在桶之间迁移，不降低命中率。引擎也会按负载在桶之间迁移，每个桶有自己的单 batch 算力配额上限。讲者提到 Together 之前探索过类似分桶，开源 router 里不一定常见。
 
-![引擎按算力配额主动拉请求](../slides/21_ppt_27.jpg)
+![引擎按算力配额主动拉请求](../slides/21_ppt_27.webp)
 
 *官方课件第 27 页。是 pull based，不做 cache aware。讲者猜测每个 tier 一个消息队列。*
 
 每个引擎有成本估算器 `cost(q, c)`，算的是 compute quota，约束的是 **attention 耗时，不是整个 step**。引擎按待处理请求和剩余 quota 自己拉。DP 组内按 least compute quota 派发；组之间和组内都用 compute tokens 作负载指标。
 
-![按时间预算组 batch，不固定 chunk size](../slides/21_ppt_28.jpg)
+![按时间预算组 batch，不固定 chunk size](../slides/21_ppt_28.webp)
 
 *官方课件第 28 页。队列是 FIFO。DP 调度器按时间预算组 batch（按 DualPath 是 **300 ms**），再在 DP 组内 all-reduce min 收紧。估算器先离线跑出耗时表，再按表估到合适的时间去组 batch。DualPath 也讨论过 prefill LB，但 DeepSeek 这里没有引用，调度算法差异也挺大，课件把「为什么」留给听众。*
 
-![Decode：同时平衡请求数和 KV 总长度](../slides/21_ppt_29.jpg)
+![Decode：同时平衡请求数和 KV 总长度](../slides/21_ppt_29.webp)
 
 *官方课件第 29 页。不分桶。*
 
 请求数决定 GEMM 相关算子，KV 总长度决定 attention，本质也是某种 cost。短请求发到并发低但 KV 总长度大的卡（填 batch 维度），长请求发到 KV 总长度小的卡。按 DualPath：DP 组之间用 total tokens 平衡；组内先算 KV 平均线，放宽 **5%**，线内选请求数最少的，都超了就选 KV 最少的。
 
-![Vision Encoder 和 PD 扩缩容](../slides/21_ppt_30.jpg)
+![Vision Encoder 和 PD 扩缩容](../slides/21_ppt_30.webp)
 
 *官方课件第 30 页。Vision Encoder 由 P 随机选一台机器，机器内部把图像交给活最少的 worker。PD 扩缩容：prefill 看整体 compute tokens，decode 看 num running，也就是系统整体的 batch size。*
 
-![DSpark 变长验证](../slides/21_ppt_31.jpg)
+![DSpark 变长验证](../slides/21_ppt_31.webp)
 
 *官方课件第 31 页。数据来自 DeepInfer 部署文档，EP64。*
 
 Confidence head 预测每个 draft token 的接受率。大 batch 下固定投 5 个去验证代价高。按接受率和离线 profile 的吞吐曲线，动态决定每个请求验证几个。结果：每步验证的 token 数从 **5 降到 3.2–4.4**，平均接受长度基本不变（**3.29 vs 3.20**）。
 
-![Q&A](../slides/21_ppt_32.jpg)
+![Q&A](../slides/21_ppt_32.webp)
 
 *官方课件第 32 页。*
 

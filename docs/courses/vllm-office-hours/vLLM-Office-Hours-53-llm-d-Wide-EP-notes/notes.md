@@ -70,7 +70,7 @@
 
 ## 1. 开场、嘉宾与后续场次
 
-![Office Hours 53 标题页五位嘉宾](slides/01_title.jpg)
+![Office Hours 53 标题页五位嘉宾](slides/01_title.webp)
 
 片头自介绍（约 00:00）：
 
@@ -81,7 +81,7 @@
 
 议程：近两周博客与模型相关更新 + **v0.24**；lightning 是 **LLM Compressor**；special topic 是 **llm-d project update and Wide EP for agentic workloads**。
 
-![近两周更新与后续场次一览](slides/02_whats_new_upcoming.jpg)
+![近两周更新与后续场次一览](slides/02_whats_new_upcoming.webp)
 
 Michael 预告已经排满的后续场次（屏幕）：
 
@@ -98,7 +98,7 @@ Michael 预告已经排满的后续场次（屏幕）：
 
 ## 2. vLLM 生态速览
 
-![vLLM 生态指标与安装两行命令](slides/03_vllm_ecosystem.jpg)
+![vLLM 生态指标与安装两行命令](slides/03_vllm_ecosystem.webp)
 
 Michael 快速过一遍定位（约 01:22 起）：
 
@@ -115,7 +115,7 @@ Michael 快速过一遍定位（约 01:22 起）：
 
 ## 3. DSpark：推理与 Speculators 训练
 
-![DSpark 支持：vLLM PR 与 Speculators PR](slides/04_dspark_support.jpg)
+![DSpark 支持：vLLM PR 与 Speculators PR](slides/04_dspark_support.webp)
 
 约 03:44 起，Michael 讲 DeepSeek 新投机解码方法 **DSpark**（口播对照 DFlash 等既有方法）：
 
@@ -131,7 +131,7 @@ Michael 快速过一遍定位（约 01:22 起）：
 
 ## 4. GLM-5.2 DSpark 规模化训练（Mooncake）
 
-![GLM-5.2 DSpark 与 Mooncake 规模化训练](slides/05_glm52_dspark_mooncake.jpg)
+![GLM-5.2 DSpark 与 Mooncake 规模化训练](slides/05_glm52_dspark_mooncake.webp)
 
 Michael「自卖自夸」过去一周的工作（约 05:53）：
 
@@ -145,7 +145,7 @@ Michael「自卖自夸」过去一周的工作（约 05:53）：
 
 ## 5. Cohere：用 AI 代理维护 vLLM fork
 
-![Cohere 博客：用 AI 代理维护 vLLM fork](slides/06_cohere_fork_agents.jpg)
+![Cohere 博客：用 AI 代理维护 vLLM fork](slides/06_cohere_fork_agents.webp)
 
 约 07:38：
 
@@ -158,7 +158,7 @@ Michael「自卖自夸」过去一周的工作（约 05:53）：
 
 ## 6. vLLM-Omni：TTS 与 Qwen3-Omni 多阶段服务
 
-![Engineering TTS Inference in vLLM-Omni](slides/07_vllm_omni_tts.jpg)
+![Engineering TTS Inference in vLLM-Omni](slides/07_vllm_omni_tts.webp)
 
 约 08:38，Omni 团队博客（屏幕要点）：
 
@@ -171,7 +171,7 @@ Michael「自卖自夸」过去一周的工作（约 05:53）：
 
 博客：`vllm.ai/blog/vllm-omni-tts`。口播强调 profiling：不同 workload 下瓶颈不同，进而影响 replica 扩缩、调度、pipeline / compile / CUDA graph。
 
-![Lessons from Serving Multi-Stage Qwen3-Omni](slides/08_qwen3_omni_lessons.jpg)
+![Lessons from Serving Multi-Stage Qwen3-Omni](slides/08_qwen3_omni_lessons.webp)
 
 第二篇聚焦 **thinker / talker / code-to-wav** 多阶段 Omni 模型（约 09:37）：
 
@@ -184,7 +184,7 @@ Michael「自卖自夸」过去一周的工作（约 05:53）：
 
 ## 7. PagedAttention 原始内核退役
 
-![PagedAttention is dead, long live Paged Attention](slides/09_pagedattention_retired.jpg)
+![PagedAttention is dead, long live Paged Attention](slides/09_pagedattention_retired.webp)
 
 约 10:45，Michael 用玩笑口吻致敬一次「意外很火」的推文：
 
@@ -197,7 +197,7 @@ Michael「自卖自夸」过去一周的工作（约 05:53）：
 
 ## 8. vLLM v0.24 发布要点
 
-![v0.24 Highlights 双栏清单](slides/10_v024_highlights.jpg)
+![v0.24 Highlights 双栏清单](slides/10_v024_highlights.webp)
 
 约 11:51，Michael 加快节奏过 **v0.24**（屏幕）：
 
@@ -233,11 +233,11 @@ Michael「自卖自夸」过去一周的工作（约 05:53）：
 
 ## 9. Lightning：LLM Compressor 项目更新
 
-![LLM Compressor Lightning 标题页](slides/11_compressor_lightning_title.jpg)
+![LLM Compressor Lightning 标题页](slides/11_compressor_lightning_title.webp)
 
 约 16:52，Brian / Charles 接手。他们同属 Red Hat model-op 团队，也维护 **Speculators**、**compressed-tensors**。
 
-![v0.11 / v0.12 新模型与新特性双栏](slides/12_compressor_models_features.jpg)
+![v0.11 / v0.12 新模型与新特性双栏](slides/12_compressor_models_features.webp)
 
 **总览（口播对齐 Michael 格式）**：**200** commits、**66** contributors、**32** 新贡献者。
 
@@ -258,7 +258,7 @@ Michael「自卖自夸」过去一周的工作（约 05:53）：
 - **Transformers v5**（主要在 v0.12）：底层 MoE 处理变化大；内部 `moe_calibration_context` → `moe.linearize`；对外更快加载与新 API；
 - **重构**：Observer 更易扩展；Lifecycle 减少 on/offload（更快）；Microscale 更一致；**AWQ** 变成可组合 transform，可与 **GPTQ** 组合以提升精度场景。
 
-![DDP 多卡：AWQ 基准与关键结论](slides/13_ddp_multi_gpu.jpg)
+![DDP 多卡：AWQ 基准与关键结论](slides/13_ddp_multi_gpu.webp)
 
 Charles 讲 DDP（约 19:33）：
 
@@ -268,7 +268,7 @@ Charles 讲 DDP（约 19:33）：
 - 对大模型上动辄 **8–10 小时**的 AWQ，基本可按 GPU 数**近线性**加速；
 - 屏幕关键结论：**4 GPU** 约 **3.2×** 加速；内存最多可降约 **51%**（注：MoE 默认会 offload weights/intermediates）。
 
-![Converter Abstraction 三列加 Coming Soon](slides/14_converter_abstraction.jpg)
+![Converter Abstraction 三列加 Coming Soon](slides/14_converter_abstraction.webp)
 
 Brian 讲 Converter（约 20:12）：
 
@@ -287,11 +287,11 @@ Brian 讲 Converter（约 20:12）：
 
 ## 10. 专题交接：llm-d 与分布式推理动机
 
-![今日专题：Robert Shaw 与 llm-d / Wide EP](slides/15_special_topic_llmd.jpg)
+![今日专题：Robert Shaw 与 llm-d / Wide EP](slides/15_special_topic_llmd.webp)
 
 约 23:40，Rob 开讲。
 
-![Why Distributed Inference：HTTP vs LLM 请求对照](slides/16_why_distributed.jpg)
+![Why Distributed Inference：HTTP vs LLM 请求对照](slides/16_why_distributed.webp)
 
 核心对比（屏幕）：
 
@@ -309,7 +309,7 @@ Brian 讲 Converter（约 20:12）：
 
 **llm-d** 的工作是：意识到自己在服务的是推理请求，而不是泛 HTTP，从而在整集群 vLLM pods 上做**分布式优化**，跑赢「Deployment + Service」朴素模式。
 
-![llm-d 定位、博客与 Adopters](slides/17_llmd_adopters.jpg)
+![llm-d 定位、博客与 Adopters](slides/17_llmd_adopters.webp)
 
 - 定位：**Distributed LLM Serving Optimizations on K8s**；
 - 用户从企业、云、模型公司到 MaaS；屏幕展示 Tesla、Google Cloud、JetBrains、Cohere、Snapchat、Red Hat、Novita、Snowflake、Reflection、DigitalOcean 等；
@@ -320,7 +320,7 @@ Brian 讲 Converter（约 20:12）：
 
 ## 11. llm-d 五大能力柱
 
-![llm-d 五项能力要点列表](slides/18_llmd_feature_pillars.jpg)
+![llm-d 五项能力要点列表](slides/18_llmd_feature_pillars.webp)
 
 Rob 先列五类（约 26:15），后文逐项展开：
 
@@ -334,7 +334,7 @@ Rob 先列五类（约 26:15），后文逐项展开：
 
 ## 12. 前缀缓存感知路由与 EPP
 
-![llm-d Router：Proxy + EPP + Inference Pool](slides/19_router_architecture.jpg)
+![llm-d Router：Proxy + EPP + Inference Pool](slides/19_router_architecture.webp)
 
 约 26:37，最重要、往往「性价比最高」的优化：
 
@@ -349,7 +349,7 @@ Rob 先列五类（约 26:15），后文逐项展开：
 
 ## 13. 分层 KV Cache 与 Offloading
 
-![KV Offloading：Offloading Connector 与 RWX PVC](slides/20_kv_tiering.jpg)
+![KV Offloading：Offloading Connector 与 RWX PVC](slides/20_kv_tiering.webp)
 
 约 29:16：
 
@@ -364,7 +364,7 @@ Rob 先列五类（约 26:15），后文逐项展开：
 
 ## 14. Prefill / Decode 分离
 
-![P/D 分离：NIXL 拉 KV 的五步流程](slides/21_pd_disaggregation.jpg)
+![P/D 分离：NIXL 拉 KV 的五步流程](slides/21_pd_disaggregation.webp)
 
 约 31:17：
 
@@ -380,7 +380,7 @@ Rob 先列五类（约 26:15），后文逐项展开：
 
 ## 15. Wide EP 与 LeaderWorkerSet 概览
 
-![Wide EP：多个 LeaderWorkerSet 上的 EP MoE](slides/22_wide_ep_lws.jpg)
+![Wide EP：多个 LeaderWorkerSet 上的 EP MoE](slides/22_wide_ep_lws.webp)
 
 约 33:00 概念预告（细节在 GLM 实测节）：
 
@@ -393,7 +393,7 @@ Rob 先列五类（约 26:15），后文逐项展开：
 
 ## 16. 流控、优先级与异步批处理
 
-![Flow control：premium 优先于 best-effort](slides/23_flow_control.jpg)
+![Flow control：premium 优先于 best-effort](slides/23_flow_control.webp)
 
 约 34:07：
 
@@ -402,7 +402,7 @@ Rob 先列五类（约 26:15），后文逐项展开：
 - 例：`x-gateway-inference-fairness-id: tenant-b` + `objective: premium` 优先于 `tenant-a` / `best-effort`；
 - 饱和时优先放行高优先级租户（付费 / 生产 vs 内部开发）。
 
-![Async processor：在线与离线共享同一 InferencePool](slides/24_async_batch.jpg)
+![Async processor：在线与离线共享同一 InferencePool](slides/24_async_batch.webp)
 
 约 35:45：
 
@@ -417,7 +417,7 @@ Rob 先列五类（约 26:15），后文逐项展开：
 
 ## 17. Agentic 负载与 AgentX / InferenceX 语境
 
-![Agentic Benchmark Datasets：Claude Code traces](slides/25_agentic_benchmark.jpg)
+![Agentic Benchmark Datasets：Claude Code traces](slides/25_agentic_benchmark.webp)
 
 约 37:19，为什么这些优化对 agent 特别关键：
 
@@ -432,7 +432,7 @@ Rob 先列五类（约 26:15），后文逐项展开：
 
 ## 18. 为何需要 Wide EP：TP 与 MLA 的瓶颈
 
-![TP：每层两次 All-Reduce，难跨节点](slides/26_tp_allreduce.jpg)
+![TP：每层两次 All-Reduce，难跨节点](slides/26_tp_allreduce.webp)
 
 约 38:46：
 
@@ -440,7 +440,7 @@ Rob 先列五类（约 26:15），后文逐项展开：
 - 每层 MLP 与 Self-Attention 都是 column-parallel → row-parallel，各跟一次 **All-Reduce（AR）**——每层约 **两次** AR；
 - AR 是全互连、带宽饥渴；单机走 NVLink 还行，跨节点走网络就难扩展。
 
-![MLA：单 latent KV 在 TP 下被复制](slides/27_mla_kv_tp.jpg)
+![MLA：单 latent KV 在 TP 下被复制](slides/27_mla_kv_tp.webp)
 
 约 39:39：
 
@@ -453,7 +453,7 @@ Rob 先列五类（约 26:15），后文逐项展开：
 
 ## 19. DP Attention + EP MoE 的解法
 
-![DP Attention + Dispatch/Combine 的 EP MoE](slides/28_dp_attention_ep_moe.jpg)
+![DP Attention + Dispatch/Combine 的 EP MoE](slides/28_dp_attention_ep_moe.webp)
 
 约 40:34（对齐早期 DeepSeek 设计思路）：
 
@@ -466,7 +466,7 @@ Rob 先列五类（约 26:15），后文逐项展开：
 
 ## 20. H200 上的 GLM-5.2 Wide EP 实测
 
-![集群 pods 与 DP-aware：按 POD IP:PORT 打到具体 rank](slides/29_wide_ep_pods_dp_aware.jpg)
+![集群 pods 与 DP-aware：按 POD IP:PORT 打到具体 rank](slides/29_wide_ep_pods_dp_aware.webp)
 
 约 42:18，Rob 展示当时集群（`oc get pods`）：
 
@@ -476,7 +476,7 @@ Rob 先列五类（约 26:15），后文逐项展开：
 - 关键：**DP Attention** 下必须把请求路由到**持有对应 KV 的 DP rank**——EPP 的 **DP-aware scheduling**；
 - 实现：每个 vLLM pod 起多个 API server（屏幕示例端口 `:8200`…`:8007`），各打到特定 GPU；EPP 配置为按 **POD IP:PORT** 精确命中。
 
-![Prefill：缓存命中率、吞吐与 TTFT](slides/30_prefill_cache_metrics.jpg)
+![Prefill：缓存命中率、吞吐与 TTFT](slides/30_prefill_cache_metrics.webp)
 
 约 43:36 看指标：
 
@@ -488,21 +488,21 @@ Rob 先列五类（约 26:15），后文逐项展开：
 
 ## 21. 吞吐—交互性权衡与成本对照
 
-![SemiAnalysis：每 GPU 吞吐 vs 每用户交互性](slides/31_throughput_vs_interactivity.jpg)
+![SemiAnalysis：每 GPU 吞吐 vs 每用户交互性](slides/31_throughput_vs_interactivity.webp)
 
 约 44:31，引用 InferenceX 曲线（屏幕：**DeepSeek V4 Pro 1.6T · FP4 · 8K/1K**，2026-07-06）：
 
 - 提高并发 → **每 GPU 吞吐（tok/s/gpu）**升，**每用户交互性（tok/s/user）**降；
 - 口播示意：若目标约 **50** tok/s/user，大约可拿到约 **2k** tok/s/gpu；目标降到 **25** tok/s/user，或许到约 **4k**（数量级示意；具体点以曲线为准）。
 
-![Decode：并发 25→200 时 TPSG 升、TPSU 降](slides/32_decode_tpsg_tpsu.jpg)
+![Decode：并发 25→200 时 TPSG 升、TPSU 降](slides/32_decode_tpsg_tpsu.webp)
 
 AgentX 实测台阶（并发 **25 / 50 / 100 / 150 / 200**）：
 
 - **Output TPSG**（每 GPU）随并发阶梯上升（约 100 → 近 500 量级，以图为准）；
 - **Output TPSU**（每用户）从约 **75** 降到约 **50** 附近。
 
-![OpenRouter Z.ai 约 50 TPSU 与自建成本换算](slides/33_cost_openrouter.jpg)
+![OpenRouter Z.ai 约 50 TPSU 与自建成本换算](slides/33_cost_openrouter.webp)
 
 约 46:10 对照 OpenRouter 上 **Z.ai / GLM-5.2**：
 
@@ -517,7 +517,7 @@ AgentX 实测台阶（并发 **25 / 50 / 100 / 150 / 200**）：
 
 ## 22. InferenceX 提交与收束
 
-![llm-d+vLLM 已登陆 InferenceX DSV4](slides/34_inferencex.jpg)
+![llm-d+vLLM 已登陆 InferenceX DSV4](slides/34_inferencex.webp)
 
 Michael 提醒 Rob 再翻一页（约 48:30）：
 
@@ -525,11 +525,11 @@ Michael 提醒 Rob 再翻一页（约 48:30）：
 - PR：`github.com/SemiAnalysisAI/InferenceX/pull/2050`；
 - 后续还想用 AgentX 展示前缀感知、Wide EP、以及本 demo 未深挖的 **KV offloading** 等。
 
-![Keep building with us 社区 CTA](slides/35_keep_building.jpg)
+![Keep building with us 社区 CTA](slides/35_keep_building.webp)
 
 标准社区号召：审 PR、聊 RFC、good first issue、加入 `slack.vllm.ai`、Red Hat AI newsletter / learning hub。
 
-![Thank you：下期 July 23 prime-rl](slides/36_thank_you_next.jpg)
+![Thank you：下期 July 23 prime-rl](slides/36_thank_you_next.webp)
 
 下期：**July 23** — RL at 1T scale: **prime-rl** performance deep dive；报名 `red.ht/office-hours`。
 
@@ -537,7 +537,7 @@ Michael 提醒 Rob 再翻一页（约 48:30）：
 
 ## 23. Q&A 全记录
 
-![Q&A 时段讲者同框画面](slides/37_qa_speakers.jpg)
+![Q&A 时段讲者同框画面](slides/37_qa_speakers.webp)
 
 约 **49:07** 起（聊天区 + 口头追问）。下面按问题整理。
 

@@ -34,7 +34,7 @@
 
 讲义开头的 Summary 先把今天的结论写在前面，后面再逐项展开：过滤是为「好数据长什么样」训一个分类器（语言识别、质量、毒性）；去重靠哈希才能在大规模上做模糊匹配；混合是先在小规模上试配比，再外推到最优配比和大规模；后训练数据看起来像评测，并大量使用合成数据。最后一句几乎是整讲的潜台词：**很多数据工作是领域相关的，必须去看例子。**
 
-![本讲议程：流水线四步，再加上合成数据](../slides/14/14-00-01-00.jpg)
+![本讲议程：流水线四步，再加上合成数据](../slides/14/14-00-01-00.webp)
 
 **图：`14-00-01-00.jpg`（00:01:00）。** 标题 *Lecture 14: Data II*。上一讲两条和本讲两条以屏幕为准。下面的 `transformation()` / `filtering()` / `deduplication()` / `data_mixing()` 是讲义里对应的函数入口。
 
@@ -52,13 +52,13 @@
 
 也就是说，Common Crawl 自带的 WET 文本并不是「已经处理好了」；换一个抽取器，下游质量会差出一截。
 
-![HTML 转文本的工具，以及 Li+ 2024 的准确率对照](../slides/14/14-00-03-58.jpg)
+![HTML 转文本的工具，以及 Li+ 2024 的准确率对照](../slides/14/14-00-03-58.webp)
 
 **图：`14-00-03-58.jpg`（00:03:58）。** 高亮是 *Accuracy matters: [Li+ 2024]*。三条工具和 CORE / EXTENDED 数字以屏幕为准。下方 FinePDFs 示意图刚露头，下一页展开。
 
 PDF 是另一条更硬的路。课上举 **FinePDFs**（来源是 Common Crawl）：PDF 很大，很多在爬取时被截断，所以要 **再爬一遍被截断的 PDF**；再用 VLM 做 OCR（屏幕写 **RolmOCR**）或用 **Docling**，并且得把这些东西跑快。然后是大量清理和过滤。即便如此，**很多版式信息还是丢了**。屏幕上方那张图用红框写得很直白：*WHY PARSING IS HARD*——PDF 没有显式的语义结构（没有 `<p>`、`<h1>`），只有绝对位置和「画」的命令，阅读顺序并不保证，文本是碎的，布局只能从几何关系里猜。
 
-![FinePDFs：再爬被截断的 PDF，并用 VLM / Docling 做 OCR](../slides/14/14-00-05-20.jpg)
+![FinePDFs：再爬被截断的 PDF，并用 VLM / Docling 做 OCR](../slides/14/14-00-05-20.webp)
 
 **图：`14-00-05-20.jpg`（00:05:20）。** 高亮是 OCR（RolmOCR）using a VLM or Docling。来源、再爬、清理和「版式信息缺失」四条以屏幕为准。红框 *WHY PARSING IS HARD* 的原文也以这一帧为准。
 
@@ -68,7 +68,7 @@ PDF 是另一条更硬的路。课上举 **FinePDFs**（来源是 Common Crawl�
 
 过滤的算法积木被写成一句：**给定一些目标数据 T，和大量原始数据 R，从 R 里找出和 T 相似的子集 T'。** 屏幕上的韦恩图把这件事画得很清楚：T 是一块单独的小椭圆，R 是一大块，T' 落在 R 里面——你要的不是把 T 原样再吃一遍，而是在 R 里长出「更像 T」的新数据。
 
-![过滤的基本图式：从原始池 R 里长出更像目标 T 的 T'](../slides/14/14-00-07-05.jpg)
+![过滤的基本图式：从原始池 R 里长出更像目标 T 的 T'](../slides/14/14-00-07-05.webp)
 
 **图：`14-00-07-05.jpg`（00:07:05）。** 条目 *Given some **target data** T and lots of **raw data** R, find subset T' of R similar to T* 以屏幕为准。图中三块分别标 *Raw data R*、*More data T'*、*Target data T*。
 
@@ -79,7 +79,7 @@ PDF 是另一条更硬的路。课上举 **FinePDFs**（来源是 Common Crawl�
 
 课上点到数据选择的综述 Albalak+ 2024。一般框架仍是两步：先根据 R 和 T 估一个模型、得到打分函数，再按分数从 R 里保留例子。
 
-![过滤的应用、两条 desiderata，以及「先打分再保留」的框架](../slides/14/14-00-09-02.jpg)
+![过滤的应用、两条 desiderata，以及「先打分再保留」的框架](../slides/14/14-00-09-02.webp)
 
 **图：`14-00-09-02.jpg`（00:09:02）。** Applications、Desiderata、Albalak+ 2024 和 General framework 以屏幕为准。高亮是第一步：*Estimate some model based on R and T and derive a scoring function*。
 
@@ -92,7 +92,7 @@ PDF 是另一条更硬的路。课上举 **FinePDFs**（来源是 Common Crawl�
 
 要不要上「模型打分」的过滤？屏幕把阵营写得很清楚：有的工作 **故意不用** 模型过滤（C4、Gopher、RefinedWeb、FineWeb、Dolma）；有的用（GPT-3、LLaMA、DCLM），而且课上注明这正在 **成为常态**。
 
-![KenLM / fastText 两种打分，以及要不要做模型过滤](../slides/14/14-00-11-42.jpg)
+![KenLM / fastText 两种打分，以及要不要做模型过滤](../slides/14/14-00-11-42.webp)
 
 **图：`14-00-11-42.jpg`（00:11:42）。** 第 81–87 行以屏幕为准。语言识别和 OpenMathText 的细项在下一帧完全展开。
 
@@ -110,7 +110,7 @@ OpenMathText（Paster+ 2023）的目标是从 Common Crawl 里策展出大规模
 
 结果：产出 **14.7B** tokens，用来训 **1.4B** 的模型，表现好过在 20 倍数据上训出来的模型。这是本讲最硬的一条「过滤能省数据」的证据。
 
-![OpenMathText 的三层过滤，以及 GPT-3 的正负样本定义](../slides/14/14-00-14-28.jpg)
+![OpenMathText 的三层过滤，以及 GPT-3 的正负样本定义](../slides/14/14-00-14-28.webp)
 
 **图：`14-00-14-28.jpg`（00:14:28）。** OpenMathText 五条（含 14.7B / 1.4B / 20x）以屏幕为准。下方 GPT-3 开始出现：正样本来自 {Wikipedia, WebText2, Books1, Books2}。
 
@@ -134,7 +134,7 @@ HumanEval 上的对照以屏幕为准（注意：结果写的是 **1.3B** 模型
 - 在 The Stack 的 Python 子集上训 1.3B：96K step 之后 **12.19%**；
 - 在过滤后的新子集上训 1.3B：只要 36K step 就到 **17.68%**——更好，而且步数更少。
 
-![phi-1 的 HumanEval 对照，以及毒性、阈值随训练长度而变](../slides/14/14-00-17-55.jpg)
+![phi-1 的 HumanEval 对照，以及毒性、阈值随训练长度而变](../slides/14/14-00-17-55.webp)
 
 **图：`14-00-17-55.jpg`（00:17:55）。** 12.19% / 17.68%、Dolma 毒性过滤用的 Jigsaw 2018，以及「没有单一最优阈值」三条，都以屏幕为准。高亮是：*If training for longer, want more (lower quality) data*。
 
@@ -149,7 +149,7 @@ Dolma 的毒性过滤（Soldaini+ 2024）用的是 2018 年的 **Jigsaw Toxic Co
 
 后面那张图把这件事画成曲线：*Method comparison at d512 (157M), N=100 WARCs vs tokens (all-epoch markers) -- expWARC_natural*。横轴是训练 token 数（对数），纵轴是 eval/lm loss。图例里能稳定读出的包括：dclm（实线在过了约 1–2B 之后明显往上翘，像是开始过拟合）、dclm 1 epoch（tokens=97.6M，竖虚线）、high_quality、high_quality 1 epoch（tokens=413.7M）、llm_curated 及其 1 epoch（1.86B）、low_quality / med_quality 以及它们的 1-epoch 标记、nemotron_full / nemotron_qhigh、resiliparse（紫线，1 epoch 标记在 4.42B，更长时间尺度上还在缓慢下降）。课上要你带走的不是每一条图例的精确坐标，而是那条原则：**短训偏高质量，长训要把门槛放宽，否则高质量子集先被 epoch 光。**
 
-![过滤的阈值是规模依赖的：短训吃精，长训吃更多](../slides/14/14-00-18-25.jpg)
+![过滤的阈值是规模依赖的：短训吃精，长训吃更多](../slides/14/14-00-18-25.webp)
 
 **图：`14-00-18-25.jpg`（00:18:25）。** 标题、轴和各条 1-epoch 标记以屏幕为准。蓝色 dclm 实线在右侧上翘，是「高质量子集被反复 epoch」的直观例子。
 
@@ -163,7 +163,7 @@ C4 里有一段产品描述被重复了 **61,036** 次。屏幕把原文整段�
 
 去重为什么值得做？Lee+ 2021（*Deduplicating Training Data Makes Language Models Better*）给了两条：训练更高效（token 更少）；避免记忆（有助于缓解版权和隐私问题）。
 
-![C4 里重复 61,036 次的产品描述，以及去重的两条好处](../slides/14/14-00-26-58.jpg)
+![C4 里重复 61,036 次的产品描述，以及去重的两条好处](../slides/14/14-00-26-58.webp)
 
 **图：`14-00-26-58.jpg`（00:26:58）。** 61,036 次和 Lee+ 2021 两条以屏幕为准。上方表格是格式略有差异的近重复机票文案，以原图为准。
 
@@ -175,7 +175,7 @@ C4 里有一段产品描述被重复了 **61,036** 次。屏幕把原文整段�
 
 关键困难是：去重本质上是 item 和 item 比，朴素算法是平方级的，大规模上必须要 **线性时间** 的算法。
 
-![去重的三问，以及必须线性时间](../slides/14/14-00-28-42.jpg)
+![去重的三问，以及必须线性时间](../slides/14/14-00-28-42.webp)
 
 **图：`14-00-28-42.jpg`（00:28:42）。** Design space 三条和 Key challenge 两条以屏幕为准。下面进入 `hash_functions()`。
 
@@ -183,7 +183,7 @@ C4 里有一段产品描述被重复了 **61,036** 次。屏幕把原文整段�
 
 哈希函数 \(h\) 把 item 映射到一个（短得多的）哈希值。不同 item 映到同一值叫碰撞。效率和抗碰撞是一对权衡：SHA-256 这类密码学哈希抗碰撞、慢（比特币在用）；DJB2、**MurmurHash**、CityHash 不保证抗碰撞，但快，哈希表在用。本讲用的是 MurmurHash，屏幕上的一行是 `h = mmh3.hash("hello")`。去重要的不是「绝对不会撞」，而是「足够快、在语料规模上误撞可接受」。
 
-![SHA-256 对 MurmurHash，以及精确去重的三条设定](../slides/14/14-00-29-48.jpg)
+![SHA-256 对 MurmurHash，以及精确去重的三条设定](../slides/14/14-00-29-48.webp)
 
 **图：`14-00-29-48.jpg`（00:29:48）。** 两类哈希和 *We will use MurmurHash* 以屏幕为准。下方精确去重的 Simple example：item 是字符串，匹配是精确匹配，动作是只留一条。
 
@@ -193,7 +193,7 @@ C4 里有一段产品描述被重复了 **61,036** 次。屏幕把原文整段�
 
 **C4**（Raffel+ 2019）把 item 从「整篇文档」改成了 **三句跨度（3-sentence spans）**，匹配仍是精确匹配，动作仍是只留一条。警告写在屏幕上：当一段三句跨度从文档中间被删掉，**留下来的文档可能不再连贯**。去重不是没有副作用的。
 
-![精确去重的小例子，以及 C4 按三句跨度去重的警告](../slides/14/14-00-30-58.jpg)
+![精确去重的小例子，以及 C4 按三句跨度去重的警告](../slides/14/14-00-30-58.webp)
 
 **图：`14-00-30-58.jpg`（00:30:58）。** inspect 框里是去重前后的条目。C4 的三条设定和连贯性警告以屏幕为准。
 
@@ -207,7 +207,7 @@ C4 里有一段产品描述被重复了 **61,036** 次。屏幕把原文整段�
 
 平常你希望不同 item 映到不同哈希；这里正好相反——你希望碰撞概率跟着相似度走。实现上，课上写的是 `return min(mmh3.hash(x, seed) for x in S)`：一个 seed 对应一次随机排列，集合的 MinHash 就是这个排列下的最小元素。
 
-![Jaccard = 0.6 的例子，以及 MinHash 的定义](../slides/14/14-00-32-42.jpg)
+![Jaccard = 0.6 的例子，以及 MinHash 的定义](../slides/14/14-00-32-42.webp)
 
 **图：`14-00-32-42.jpg`（00:32:42）。** inspect 框里的 0.6、近重复定义，以及高亮的 MinHash 公式以屏幕为准。
 
@@ -223,7 +223,7 @@ C4 里有一段产品描述被重复了 **61,036** 次。屏幕把原文整段�
 
 随机哈希诱导元素上的一个排列。看 A 里谁第一、B 里谁第一：每个元素当第一的概率相同。若第一是 1、2 或 3，则 A、B 的第一相同（碰撞，对应交集）；若第一是 4 或 5，则不同（对应对称差）。于是 \(\Pr[\text{第一相同}]=3/5=0.6\)，正好是 Jaccard。讲义用 n=100 个随机哈希去估，断言估计值和真实 Jaccard 的差小于 0.01。
 
-![MinHash 的特征矩阵：碰撞概率就是 Jaccard](../slides/14/14-00-35-00.jpg)
+![MinHash 的特征矩阵：碰撞概率就是 Jaccard](../slides/14/14-00-35-00.webp)
 
 **图：`14-00-35-00.jpg`（00:35:00）。** 特征矩阵和「看谁先出现」以屏幕为准。右上 inspect 框里仍是前面的 jaccard=0.6。
 
@@ -245,13 +245,13 @@ p_{\mathrm{match}}=s^{r},\qquad p_{\mathrm{collision}}=1-(1-p_{\mathrm{match}})^
 
 屏幕上的函数 `get_prob_collision(sim, b, r)` 就是这两行。
 
-![LSH：n 个哈希拆成 b 个带、每带 r 个](../slides/14/14-00-41-00.jpg)
+![LSH：n 个哈希拆成 b 个带、每带 r 个](../slides/14/14-00-41-00.webp)
 
 **图：`14-00-41-00.jpg`（00:41:00）。** n=12、b=3、r=4 和「某个 band 的全部哈希都相同才算撞」以屏幕为准。下面的概率函数在这一帧还偏浅，完整公式和下一个例子见后两帧。
 
 示例调用是 `get_prob_collision(sim=0.8, b=5, r=10)`。inspect 框给出 **prob_collision = 0.4333**，和这次调用一致（\(0.8^{10}\approx 0.107\)，再套 \(1-(1-p)^{5}\)）。框里同时出现的 b=3、r=4 是上一格分带演示留下的变量，不要用来解释这个 0.4333。图上是一条随相似度升高、在约 0.5 附近变陡的 S 形碰撞概率曲线。
 
-![LSH 的 S 形曲线：相似度假过阈值之后，碰撞概率迅速升到接近 1](../slides/14/14-00-42-50.jpg)
+![LSH 的 S 形曲线：相似度假过阈值之后，碰撞概率迅速升到接近 1](../slides/14/14-00-42-50.webp)
 
 **图：`14-00-42-50.jpg`（00:42:50）。** 代码示例、inspect 里的 0.4333，以及粉红 S 曲线以屏幕为准。增大 r 会把阈值削得更锋、曲线右移（更难匹配）；增大 b 会把曲线左移（更容易匹配）。
 
@@ -261,7 +261,7 @@ Lee+ 2021 的实际设定是：**n = 9000，b = 20，r = 450**。相位跃迁发
 
 在这个阈值上，单个 band 匹配的概率正好是 \(1/b\)，于是 A、B 碰撞的概率是 \(1-(1-1/b)^{b}\)，这是一个接近 **\(1-1/e\)** 的常数。也就是说，你先选定「希望在多高的 Jaccard 上开始撞」，再解出 b、r，而不是在平方级比较里硬扫。
 
-![Lee+ 2021 的设定：n=9000，b=20，r=450](../slides/14/14-00-47-32.jpg)
+![Lee+ 2021 的设定：n=9000，b=20，r=450](../slides/14/14-00-47-32.webp)
 
 **图：`14-00-47-32.jpg`（00:47:32）。** 上方是不同 (b, r) 下的碰撞概率曲线。Example setting 和 \(\mathrm{threshold}=(1/b)^{1/r}\)、\(p_{\mathrm{match}}=1/b\) 以屏幕为准。再下一行 \(p_{\mathrm{collision}}=1-(1-1/b)^{b}\approx 1-1/e\) 在这一帧偏浅，公式以讲义和口播为准。
 
@@ -269,7 +269,7 @@ Lee+ 2021 的实际设定是：**n = 9000，b = 20，r = 450**。相位跃迁发
 
 语言模型总是在多种数据源上训。课上先打开 Marin 的 token viewer：屏幕上的 **Marin Dataset Catalog** 写着 **18,085.1B tokens across 107 datasets**。左侧按类是 web、multilingual、code、math、specialized；右侧 Data Provenance 是 Organic **58.3%**（指针处的 tooltip 写 `tokens_b=10,538.84043`，约 10,538.8B，占 18,085.1B 的 58.3%）、Machine Translated **12.9%**、Synthetic **28.8%**。合成数据在「预训练配比」里已经不是边角。
 
-![Marin 数据集目录：1.8 万 B tokens、107 个数据集](../slides/14/14-00-50-00.jpg)
+![Marin 数据集目录：1.8 万 B tokens、107 个数据集](../slides/14/14-00-50-00.webp)
 
 **图：`14-00-50-00.jpg`（00:50:00）。** 标题 *Marin Dataset Catalog*，18,085.1B / 107 datasets，以及 58.3% / 12.9% / 28.8% 以屏幕为准。这是课上打开的 Hugging Face Space 页面，不是讲台投影。
 
@@ -281,7 +281,7 @@ Lee+ 2021 的实际设定是：**n = 9000，b = 20，r = 450**。相位跃迁发
 
 直觉上应该上权高质量来源，但有两件麻烦事：一是还要保证多样性（文学、代码、论文并不好直接比质量）；二是每个源是有限的，**给小源的权重太大，就得在它上面反复 epoch**。
 
-![三种混合基线：凭感觉、均匀、按 token 数正比](../slides/14/14-00-52-25.jpg)
+![三种混合基线：凭感觉、均匀、按 token 数正比](../slides/14/14-00-52-25.webp)
 
 **图：`14-00-52-25.jpg`（00:52:25）。** 例子里的 0.3 / 0.5 / 0.2 和三条 Baselines 以屏幕为准。
 
@@ -295,7 +295,7 @@ Lee+ 2021 的实际设定是：**n = 9000，b = 20，r = 450**。相位跃迁发
 
 **UniMax**（Chung+ 2023）最初是为多语言模型平衡不同语言。此前常见的是均匀和正比之间的插值：\(p(s)\propto \mathrm{num\_tokens}(s)^{\alpha}\)，\(\alpha\in[0,1]\)。UniMax 的想法是：近似均匀地抽各源，但对任一源的 epoch 数加一个硬上限 **C**，要求 \(p(s)\cdot\mathrm{num\_training\_tokens}\le C\)。
 
-![高质量源被 epoch 50 次，以及 UniMax 的 epoch 上限](../slides/14/14-00-58-32.jpg)
+![高质量源被 epoch 50 次，以及 UniMax 的 epoch 上限](../slides/14/14-00-58-32.webp)
 
 **图：`14-00-58-32.jpg`（00:58:32）。** inspect 框里 low=0.05、high=50；UniMax 的设定和 \(p(s)\cdot\mathrm{num\_training\_tokens}\le C\) 以屏幕为准。下方开始出现 Regression-based mixing。
 
@@ -314,7 +314,7 @@ Lee+ 2021 的实际设定是：**n = 9000，b = 20，r = 450**。相位跃迁发
 
 最后一行是 *Simulated Best Data Mixture*。底部还列了一排方法名：RegMix（Liu et al., 2025a）、DML、AutoScale、BiMix、ADMIRE-BayesOpt（Chen et al., 2025b）、CLIMB、OlmBase 等。两个希望写在屏幕上：回归在最优点附近够准；小规模上的最优配比能迁移到大规模。两个希望旁边都打了祈祷的表情。
 
-![回归式混合：小规模试配比，再在预测最好的配比上训大模型](../slides/14/14-01-02-22.jpg)
+![回归式混合：小规模试配比，再在预测最好的配比上训大模型](../slides/14/14-01-02-22.webp)
 
 **图：`14-01-02-22.jpg`（01:02:22）。** 第 ③、④ 步、Hacker News / Github / Philpapers 的配比和 5.34，以及 Dirichlet 那条，都以屏幕为准。
 
@@ -326,7 +326,7 @@ Lee+ 2021 的实际设定是：**n = 9000，b = 20，r = 450**。相位跃迁发
 
 注意：同一 inspect 框里仍显示着 earlier 的 `low_num_epochs = 0.05`、`high_num_epochs = 50`，那是 0.5/0.5、训 1T 的那一格留下的结果，不要当成 0.1/0.9 或缩小之后的 epoch 数。
 
-![模拟 epoch：把所有源按 0.01 缩小，让小规模暴露过拟合](../slides/14/14-01-08-52.jpg)
+![模拟 epoch：把所有源按 0.01 缩小，让小规模暴露过拟合](../slides/14/14-01-08-52.webp)
 
 **图：`14-01-08-52.jpg`（01:08:52）。** Held+ 2025、ratio=0.01，以及缩小后的 100B / 100M 以屏幕为准。0.05 / 50 是前面那组计算的残留，已在正文说明。下方 Summary 三条也开始出现。
 
@@ -349,11 +349,11 @@ Lee+ 2021 的实际设定是：**n = 9000，b = 20，r = 450**。相位跃迁发
 
 流水线图把 1.2M 是怎么来的画出来了：先 Filter Questions，再 Deduplicate Questions，再 Randomly Sample Questions（图上采样后大约 Science 6k、Code 16k、Math 53k，合计 **75k**），然后 Generate Multiple Answers **×16**，得到 Final **1.2M**（75k × 16 = 1.2M）。
 
-![OpenThoughts：1.2M 条，教师是 QwQ-32B](../slides/14/14-01-15-10.jpg)
+![OpenThoughts：1.2M 条，教师是 QwQ-32B](../slides/14/14-01-15-10.webp)
 
 **图：`14-01-15-10.jpg`（01:15:10）。** 后训练三步配方和 *1.2M examples using QwQ-32B as a teacher* 以屏幕为准。27 个来源的细目在下一页的清单里。
 
-![OpenThoughts 的四条发现，以及 ×16 得到 1.2M 的流水线](../slides/14/14-01-17-42.jpg)
+![OpenThoughts 的四条发现，以及 ×16 得到 1.2M 的流水线](../slides/14/14-01-17-42.webp)
 
 **图：`14-01-17-42.jpg`（01:17:42）。** 四条发现和流水线图以屏幕为准。采样后合计约 75k 再乘 16，对应最终 1.2M。
 
@@ -361,7 +361,7 @@ Lee+ 2021 的实际设定是：**n = 9000，b = 20，r = 450**。相位跃迁发
 
 写代码智能体的数据，比数学题难在「环境」。**SWE-smith**（Yang+ 2025）的想法是：给定一个真实仓库，用 LM 生成任务（用 LM 引入 bug）。屏幕上的流水线是 Real Repositories → Environment Creation（SWE-agent 尝试安装并跑测试，Developer 据此写 Dockerfile）→ Task Gen. Strategies（Procedural Modification、LM Generated、Combine Bugs、PR Mirroring）→ New Task Instances。数字以屏幕为准：**128 个 GitHub 仓库产生 50K 个任务。**
 
-![SWE-smith：128 个仓库做出 50K 个任务](../slides/14/14-01-19-18.jpg)
+![SWE-smith：128 个仓库做出 50K 个任务](../slides/14/14-01-19-18.webp)
 
 **图：`14-01-19-18.jpg`（01:19:18）。** 128 / 50K 和上方流程图以屏幕为准。下方 SWE-Zero 开始出现，对照表在下一帧完全展开。
 
@@ -376,7 +376,7 @@ Lee+ 2021 的实际设定是：**n = 9000，b = 20，r = 450**。相位跃迁发
 
 有执行当然更好，但「关掉执行」也已经不低。课上的解释是：强模型内部已经有代码语义的 **「world model」**。SWE-Zero 于是做出 **300K** 条不要求仓库级执行的智能体轨迹，来自 **150K** 个 GitHub PR；脚手架是 OpenHands，并且 **删掉未来的 git commit，以防止智能体「git hacking」**。这一条和下一讲 Agent RL 里模型靠 `git remote add` 把标准答案取回来，是同一类漏洞。他们还另做了需要执行反馈的 **SWE-Hero：13K** 条轨迹，并从 Qwen3-Coder-480B 蒸馏、再尝试执行来过滤。
 
-![SWE-Zero：不强依赖执行，并主动防 git hacking](../slides/14/14-01-20-38.jpg)
+![SWE-Zero：不强依赖执行，并主动防 git hacking](../slides/14/14-01-20-38.webp)
 
 **图：`14-01-20-38.jpg`（01:20:38）。** 对照表、300K / 150K，以及 *remove future git commits to prevent "git hacking"* 以屏幕为准。
 
@@ -384,7 +384,7 @@ Lee+ 2021 的实际设定是：**n = 9000，b = 20，r = 450**。相位跃迁发
 
 再往上扩，是 **SWE-ZERO-12M-trajectories**：把 SWE-Zero 扩到 **12M** 条智能体轨迹；用的是 SWE-rebench-v2 的任务（**32K** 可执行 + **120K** 不可执行）；跑的是很小的 **mini-coder-1.7b**（屏幕写 *very small model, 50.4 pass@100*）和 mini-swe-agent 脚手架。要点是：轨迹规模可以靠弱模型 × 大量任务堆起来，不一定每条都来自最强的教师。
 
-![SWE-rebench 的 21K 任务，以及 12M 轨迹所用的小模型](../slides/14/14-01-22-50.jpg)
+![SWE-rebench 的 21K 任务，以及 12M 轨迹所用的小模型](../slides/14/14-01-22-50.webp)
 
 **图：`14-01-22-50.jpg`（01:22:50）。** 上方是 SWE-rebench 的收集流程（GitHub + GHArchive → 校验安装和测试 → LLM 标注，最终 21,000+）。SWE-ZERO-12M 的 12M / 32K+120K / mini-coder-1.7b **50.4 pass@100** 以屏幕为准。
 
@@ -401,7 +401,7 @@ Lee+ 2021 的实际设定是：**n = 9000，b = 20，r = 450**。相位跃迁发
 - **Post-training data**：看起来像评测，使用合成数据；
 - 很多数据工作是领域相关的，必须去看例子。
 
-![本讲收束：过滤、去重、混合，以及看起来像评测的合成数据](../slides/14/14-01-24-10.jpg)
+![本讲收束：过滤、去重、混合，以及看起来像评测的合成数据](../slides/14/14-01-24-10.webp)
 
 **图：`14-01-24-10.jpg`（01:24:10）。** Summary 以屏幕为准。最后一条 *A lot of data work is domain-specific, looking at examples, etc.* 在这一帧偏浅，口播和讲义开头已经给出全文。
 

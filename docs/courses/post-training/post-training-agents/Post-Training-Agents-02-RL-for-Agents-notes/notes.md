@@ -58,7 +58,7 @@
 
 ## 1. 开场结构与核心主张
 
-![Lewis 标题页：Training agents, not just models](slides/01_lewis_title.jpg)
+![Lewis 标题页：Training agents, not just models](slides/01_lewis_title.webp)
 
 主持 **Ben** 串联四段短讲；**Lewis Tunstall** 先做总览，标题口号：
 
@@ -83,7 +83,7 @@ Lewis 用两条「范式冲击」定位 agents：
 
 ### 2.2 任务视界（task horizon）指数增长
 
-![METR：任务视界大致每 4–7 个月翻倍](slides/02_meter_task_horizon.jpg)
+![METR：任务视界大致每 4–7 个月翻倍](slides/02_meter_task_horizon.webp)
 
 关键图来自 **METR**（口播听成 meter；**以屏幕 METR 为准**）：纵轴是「人类完成同类软件任务所需时长」，在模型 **50% 成功率** 的拟合意义下；横轴是模型发布时间。
 
@@ -103,7 +103,7 @@ Lewis 强调：不只闭源 API。
 - 开源权重侧：口播提到 **Kimi K2.6** 等中国实验室全力做 agentic 模型；例子包括在 **Mac** 上优化量化模型推理，且用训练数据里很少的 **Zig**，跑约 **12 小时** 相对 **LM Studio** 基线找加速。  
 - 结论：**长程任务** 不再是少数闭源模型专利；开源权重在追赶，但常 **很大、难本地伺服**。
 
-![开源 agent 框架增长（Hermes / OpenClaw / 等）](slides/03_open_agent_growth.jpg)
+![开源 agent 框架增长（Hermes / OpenClaw / 等）](slides/03_open_agent_growth.webp)
 
 本地 agent 框架口播点名：**Hermes Agent、OpenClaw、Pie** 等——GitHub stars 短期冲到 **约 10万–30万** 量级（**以屏幕柱状图为准**），增速远快于当年 Transformers 叙事。
 
@@ -117,7 +117,7 @@ Lewis 强调：不只闭源 API。
 2. **成本**：前沿 token「还算便宜」但不稳定；口播举例 Anthropic **Opus** 代际涨价（具体倍数 **以口播/屏幕为准**）。**Cursor Composer** 一类针对 IDE 后训练，可对标更贵前沿模型但更便宜；**H 公司** 电脑用小模型、**Chroma** 搜索 agent 等同理。有人开始「晒每日烧 token」，更要 **更便宜或信息密度更高** 的 token。  
 3. **领域特化 / jagged intelligence**：模型在某些域很强、另一些域突然很弱；OOD 或缺数据能力需要定制。
 
-![Dr. Tulu：用 rubric 做深度研究特化](slides/04_dr_tulu.jpg)
+![Dr. Tulu：用 rubric 做深度研究特化](slides/04_dr_tulu.webp)
 
 **Allen AI / Dr. Tulu** 例子：开源权重「浅」深度研究远弱于 OpenAI / Anthropic；把标准 **二元可验证奖励** 扩展到 **rubrics**，可在深度研究窄域训出很强的约 **7–8B** 模型。科学应用同理——**不太可能一个通用模型吃下全部科学**，特化会成为常态。
 
@@ -125,7 +125,7 @@ Lewis 强调：不只闭源 API。
 
 ## 4. Lewis：Agents vs vanilla RLVR
 
-![Part Two：Agents vs vanilla RL](slides/05_agents_vs_vanilla_rl.jpg)
+![Part Two：Agents vs vanilla RL](slides/05_agents_vs_vanilla_rl.webp)
 
 ### 4.1 回顾 RLVR
 
@@ -139,7 +139,7 @@ Lewis 强调：不只闭源 API。
 
 ### 4.2 Agent 内环改变了什么
 
-![Agent 多步环境交互](slides/06_agent_inner_loop.jpg)
+![Agent 多步环境交互](slides/06_agent_inner_loop.webp)
 
 Agent 训练变成：
 
@@ -155,13 +155,13 @@ Agent 训练变成：
 
 ## 5. Lewis：训练 agents 需要什么
 
-![Building blocks 总览](slides/07_building_blocks.jpg)
+![Building blocks 总览](slides/07_building_blocks.webp)
 
 Lewis 列 **三到四块积木**：**environments、training frameworks、evals**，以及带问号的 **scaffolds**（Noam Brown 等认为 scaffold 会被 scale 冲掉；Lewis 认为当前范式下仍重要，并预告 Alex 会展开）。
 
 ### 5.1 Environment 的通用零件
 
-![Environment 组件](slides/08_environment_components.jpg)
+![Environment 组件](slides/08_environment_components.webp)
 
 大致四件套（口播）：
 
@@ -172,7 +172,7 @@ Lewis 列 **三到四块积木**：**environments、training frameworks、evals*
 
 ### 5.2 框架与「环境中心」
 
-![环境框架与 hub](slides/09_env_frameworks_hubs.jpg)
+![环境框架与 hub](slides/09_env_frameworks_hubs.webp)
 
 开源里两股力量：
 
@@ -183,7 +183,7 @@ Lewis 列 **三到四块积木**：**environments、training frameworks、evals*
 
 ### 5.3 训练框架：异步或闲置
 
-![异步生成与训练（Magistral 图）](slides/10_async_training.jpg)
+![异步生成与训练（Magistral 图）](slides/10_async_training.webp)
 
 旧 RLVR 心智：prompt → rollout → reward → 反传。Agent 时代关键是 **异步**：
 
@@ -199,7 +199,7 @@ Lewis 列 **三到四块积木**：**environments、training frameworks、evals*
 
 ### 6.1 评测有多难
 
-![公共基准快速饱和（Epoch AI）](slides/11_eval_saturation.jpg)
+![公共基准快速饱和（Epoch AI）](slides/11_eval_saturation.webp)
 
 痛点：
 
@@ -210,7 +210,7 @@ Lewis 列 **三到四块积木**：**environments、training frameworks、evals*
 
 ### 6.2 Scaffolds / test-time compute
 
-![Test-time scaffolds](slides/12_scaffolds.jpg)
+![Test-time scaffolds](slides/12_scaffolds.webp)
 
 已知：放大测试时计算可涨点。
 
@@ -222,7 +222,7 @@ Lewis 列 **三到四块积木**：**environments、training frameworks、evals*
 
 ### 6.3 给开源社区的三件事
 
-![Three things the community should build](slides/13_lewis_end_cta.jpg)
+![Three things the community should build](slides/13_lewis_end_cta.webp)
 
 屏幕总结（**以屏幕文案为准**）：
 
@@ -236,7 +236,7 @@ Lewis 列 **三到四块积木**：**environments、training frameworks、evals*
 
 ## 7. Ofir：基准推动 AI 前沿
 
-![Ofir 标题：Benchmarking To Advance The AI Frontier](slides/14_ofir_title.jpg)
+![Ofir 标题：Benchmarking To Advance The AI Frontier](slides/14_ofir_title.webp)
 
 ### 7.1 三句「事实」开场
 
@@ -248,7 +248,7 @@ Lewis 列 **三到四块积木**：**environments、training frameworks、evals*
 
 ### 7.2 基准循环
 
-![基准驱动能力循环](slides/15_benchmark_cycle.jpg)
+![基准驱动能力循环](slides/15_benchmark_cycle.webp)
 
 逻辑链：
 
@@ -258,7 +258,7 @@ Lewis 列 **三到四块积木**：**environments、training frameworks、evals*
 
 ### 7.3 五年五阶段
 
-![五阶段阶梯（完整）](slides/16_five_stages.jpg)
+![五阶段阶梯（完整）](slides/16_five_stages.webp)
 
 | 阶段 | 形态 | 口播/屏幕例子 |
 | --- | --- | --- |
@@ -266,11 +266,11 @@ Lewis 列 **三到四块积木**：**environments、training frameworks、evals*
 | 2 | 大学考试 | **MMLU**；早期 HumanEval 级编程课作业 |
 | 3 | 人类几天能做完的真实任务 | **SWE-bench**（发布时顶尖约 **1.5%**；口播称 Anthropic **Methuselah** 在 **SWE-bench Verified** 上到约 **93.9%**——**以屏幕/官方榜为准**） |
 
-![SWE-bench 接近饱和的叙事](slides/17_swebench.jpg)
+![SWE-bench 接近饱和的叙事](slides/17_swebench.webp)
 | 4 | 人类团队数年级工作 | **Commit0**（Cornell Tech）：保留签名清空函数体，重建整库并用单测检验 |
 | 5 | **可验证但从未被做过** 的任务 | 例：Nicholas **Carlini** 用 Claude 写 **Rust 版 C 编译器**；「把 Linux kernel 重写成 Go」等——难但可验 |
 
-![阶段 4–5 标注](slides/18_stages_4_5.jpg)
+![阶段 4–5 标注](slides/18_stages_4_5.webp)
 
 Ofir：**SWE-bench 范式接近饱和**（仍有 multilingual / multimodal 等未饱和变体，口播称约一个月内发布计划——时效性声明以当时为准）；前沿正挤向 **4–5**。
 
@@ -280,13 +280,13 @@ Ofir：**SWE-bench 范式接近饱和**（仍有 multilingual / multimodal 等�
 
 ## 8. Ofir：三个新基准 CritPt / AlgoTune / CodeClash
 
-![三个例子列表](slides/18b_stage_names.jpg)
+![三个例子列表](slides/18b_stage_names.webp)
 
 屏幕三例：**AlgoTune、CodeClash、CritPt**（口播顺序常为 CritPt → AlgoTune → CodeClash；ASR 把 CritPt 听成 Point）。
 
 ### 8.1 CritPt
 
-![CritPt 题例：量子纠错保真度](slides/19_critpt.jpg)
+![CritPt 题例：量子纠错保真度](slides/19_critpt.webp)
 
 设定（口播）：请 **物理学助理教授** 基于自己近期论文，出一道会给 **一年级 PhD** 的题，并改写成 **从未上网** 的变体（防训练污染 / 检索）；答案须可验证（数或方程），用数学等价判定。
 
@@ -296,7 +296,7 @@ Ofir：**SWE-bench 范式接近饱和**（仍有 multilingual / multimodal 等�
 
 ### 8.2 AlgoTune
 
-![AlgoTune：从真实库程序榨加速](slides/20_algotune.jpg)
+![AlgoTune：从真实库程序榨加速](slides/20_algotune.webp)
 
 约 **150+** 真实程序（口播/屏幕例：**numpy.qr、python.gzip、networkx.pagerank**，还有 AES 等）：
 
@@ -308,7 +308,7 @@ Ofir：**SWE-bench 范式接近饱和**（仍有 multilingual / multimodal 等�
 
 ### 8.3 CodeClash
 
-![CodeClash](slides/21_code_clash.jpg)
+![CodeClash](slides/21_code_clash.webp)
 
 更「怪」、偏竞技：模型在类游戏 / arena 设定里多轮改代码库对打（细节 **以屏幕与 Ofir 站点为准**）。
 
@@ -321,7 +321,7 @@ Ofir：**SWE-bench 范式接近饱和**（仍有 multilingual / multimodal 等�
 
 ### 8.4 做基准的忠告
 
-![从接近 0 分开始](slides/22_start_near_zero.jpg)
+![从接近 0 分开始](slides/22_start_near_zero.webp)
 
 - 要相关真实有用，或至少反射真实能力缺口。  
 - **从 ~0% 起**：40% 开局说明能力已被盯上。  
@@ -333,7 +333,7 @@ Ofir：**SWE-bench 范式接近饱和**（仍有 multilingual / multimodal 等�
 
 ## 9. Alex：Recursive Language Models
 
-![RLM 标题页](slides/23_alex_rlm_title.jpg)
+![RLM 标题页](slides/23_alex_rlm_title.webp)
 
 作者屏显：**Alex L. Zhang, Tim Kraska, Omar Khattab**（MIT EECS）。本场重点：RLM **为何特别适合训练叙事**，以及如何面向 Ofir 式更难基准思考未来训练。
 
@@ -343,7 +343,7 @@ Ofir：**SWE-bench 范式接近饱和**（仍有 multilingual / multimodal 等�
 
 ### 9.2 RLM 是什么——也澄清「不是什么」
 
-![RLM 定义与递归调用示意](slides/24_rlm_definition.jpg)
+![RLM 定义与递归调用示意](slides/24_rlm_definition.webp)
 
 屏幕要点：
 
@@ -357,7 +357,7 @@ Alex 强调 **不是**：
 
 ### 9.3 最小设计：REPL + 程序化子调用
 
-![REPL 中的程序化工具 / 子调用](slides/25_rlm_repl.jpg)
+![REPL 中的程序化工具 / 子调用](slides/25_rlm_repl.webp)
 
 中心设计（口播）：
 
@@ -373,7 +373,7 @@ Alex 强调 **不是**：
 
 回应 Lewis / Noam Brown：模型与 scaffold 的边界本就模糊——若把两者都看成函数，**RLM 看起来就像语言模型本身**。
 
-![长上下文视角与 context rot](slides/26_long_context_rlm.jpg)
+![长上下文视角与 context rot](slides/26_long_context_rlm.webp)
 
 批评「傻放大上下文」：4K→16K→128K→约 **1–2M**。除系统代价外，还有 **数据很少自然长到那种长度** → **context rot**（上下文一长就做蠢事）。RLM 论文论点：**长度泛化更自然**——因为单次 LM 调用不必看见超长窗口。
 
@@ -381,7 +381,7 @@ Alex 强调 **不是**：
 
 ### 9.5 对 RL 训练的含义
 
-![QED Nano / 长推理与压缩](slides/27_qed_longcot.jpg)
+![QED Nano / 长推理与压缩](slides/27_qed_longcot.webp)
 
 原论文偏长上下文；对 RL 听众更有趣的是：
 
@@ -395,9 +395,9 @@ Alex 强调 **不是**：
 
 ## 10. Will：Evals are Environments
 
-![Will 标题：Evals are Environments](slides/28_will_title.jpg)
+![Will 标题：Evals are Environments](slides/28_will_title.webp)
 
-![同一主张页](slides/29_evals_are_environments.jpg)
+![同一主张页](slides/29_evals_are_environments.webp)
 
 ### 10.1 争议声明
 
@@ -409,7 +409,7 @@ Will（Prime Intellect）：术语混乱——harness / environment / eval / ben
 
 ### 10.2 环境 = Tasks + Harness + Metrics
 
-![Tasks / Harness / Metrics](slides/30_tasks_harness_metrics.jpg)
+![Tasks / Harness / Metrics](slides/30_tasks_harness_metrics.webp)
 
 - **Metrics**：打分函数、规则、pass-fail、rubrics——可互换称呼。  
 - **Tasks ≈ 数据集角色**。  
@@ -430,13 +430,13 @@ Will 视角下的 eval 更偏 **可抛弃的规格说明书**：表达「我的�
 - **增加做 eval 的理由**（解锁优化：RL / SFT 等）；  
 - **降低摩擦**：库 **verifiers**——把 tasks、harness、数据封装成环境（可进 hub 或本地）。
 
-![verifiers 与环境工作流](slides/31_verifiers.jpg)
+![verifiers 与环境工作流](slides/31_verifiers.webp)
 
 简单环境甚至可以是单轮 chat completion；复杂则接真实工具面。
 
 ### 10.4 看轨迹，不只看分数
 
-![Rollout viewer](slides/32_rollout_viewer.jpg)
+![Rollout viewer](slides/32_rollout_viewer.webp)
 
 同一套 viewer 看 **eval 与 RL rollout**：检查工具调用与 prompt，发现 bug 或 **reward hacking 后门**。建 eval ↔ 训模型是 **迭代**，不是一次性。
 
@@ -453,7 +453,7 @@ Will 视角下的 eval 更偏 **可抛弃的规格说明书**：表达「我的�
 
 ## 11. Panel：开放生态、奖励模型与环境产业
 
-![Panel 讨论](slides/33_panel.jpg)
+![Panel 讨论](slides/33_panel.webp)
 
 Ben 主持开放讨论（四位讲者；问题来自聊天与主持）。以下按主题压缩，细节以口播为准。
 

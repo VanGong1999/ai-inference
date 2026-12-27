@@ -74,7 +74,7 @@
 
 ## 1. 开场与嘉宾
 
-![vLLM Office Hours 44 标题页](slides/01_title.jpg)
+![vLLM Office Hours 44 标题页](slides/01_title.webp)
 
 **Saša Zelenović** 开场：欢迎新朋友与老听众。本场是 **第 44** 次 Office Hours。标题页「看起来有点不一样」——因为 **今天没有 Special Topic**，回到去年刚开 Office Hours 时的原点：**安全、开放的社区讨论空间**——讲清 vLLM 近况，再开放问答。他说几乎一整年都在加专题；这一次刻意只做 **release update + open discussion**，并请大家在 **Michael** 讲 **v0.16** 时随时准备问题——**不必局限于 0.16**，什么都可以问。
 
@@ -87,7 +87,7 @@
 
 ## 2. 全球连线：Where is everyone dialing in from?
 
-![Where is everyone dialing in from](slides/02_dialin.jpg)
+![Where is everyone dialing in from](slides/02_dialin.webp)
 
 Saša 恢复「去年常做」的开场：请大家在聊天里报位置。他现场读到的城市/地区包括（口播名单，拼写以口播为准）：
 
@@ -106,7 +106,7 @@ Saša 恢复「去年常做」的开场：请大家在聊天里报位置。他�
 
 ## 3. 普通话场次与后续 Office Hours 预告
 
-![What’s new in the past two weeks / Upcoming sessions](slides/03_whats_new_upcoming.jpg)
+![What’s new in the past two weeks / Upcoming sessions](slides/03_whats_new_upcoming.webp)
 
 投影片左栏「近两周」与右栏「后续场次」并排。**右侧预告（以屏幕为准）**：
 
@@ -133,7 +133,7 @@ Saša 恢复「去年常做」的开场：请大家在聊天里报位置。他�
 
 ## 4. Q1 2026 Meetup 日程
 
-![Join us at vLLM Meetups — Q1 2026](slides/04_meetups_q1.jpg)
+![Join us at vLLM Meetups — Q1 2026](slides/04_meetups_q1.webp)
 
 **Q1 2026 Schedule（以屏幕为准）**：
 
@@ -162,7 +162,7 @@ Saša 恢复「去年常做」的开场：请大家在聊天里报位置。他�
 
 ## 5. Red Hat AI Developer Newsletter
 
-![Subscribe to the Red Hat AI Developer Newsletter](slides/05_newsletter.jpg)
+![Subscribe to the Red Hat AI Developer Newsletter](slides/05_newsletter.webp)
 
 Saša：团队做了 **月度开放源码向** Newsletter——**不卖产品**，覆盖 **vLLM** 以及 **Llama / MCP / llm-d** 等；内容偏 **动手 demo、技术深潜、how-to**。订阅页：**https://red.ht/AI-Developer-Newsletter**（屏幕二维码同址）。
 
@@ -172,7 +172,7 @@ Saša：团队做了 **月度开放源码向** Newsletter——**不卖产品**�
 
 ## 6. What is vLLM
 
-![What is vLLM](slides/06_what_is_vllm.jpg)
+![What is vLLM](slides/06_what_is_vllm.webp)
 
 Michael：若还不熟，vLLM 是面向 LLM 的 **高吞吐、内存高效** 开源推理引擎——**自有硬件上的事实标准之一**。
 
@@ -198,7 +198,7 @@ Michael：若还不熟，vLLM 是面向 LLM 的 **高吞吐、内存高效** 开
 
 ## 7. MiniMax M2.5：Day-0 与评测图
 
-![MiniMax M2.5](slides/07_minimax_m25.jpg)
+![MiniMax M2.5](slides/07_minimax_m25.webp)
 
 **Recipe**：https://docs.vllm.ai/projects/recipes/en/latest/MiniMax/MiniMax-M2.html
 
@@ -230,7 +230,7 @@ vllm serve MiniMaxAI/MiniMax-M2.5 \
 
 ## 8. SkyRL + vLLM：开源 Tinker
 
-![SkyRL + vLLM == Open-Source Tinker](slides/08_skyrl_tinker.jpg)
+![SkyRL + vLLM == Open-Source Tinker](slides/08_skyrl_tinker.webp)
 
 链接（屏幕）：**novasky-ai.notion.site/skyrl-tinker**
 
@@ -247,7 +247,7 @@ Michael：**SkyRL**（AnyScale 相关 RL 库）用 **vLLM 做 RL 循环里的推
 
 ## 9. DeepSeek + GB300：吞吐突破
 
-![DeepSeek + GB300 + vLLM = Performance Breakthrough](slides/09_gb300_deepseek.jpg)
+![DeepSeek + GB300 + vLLM = Performance Breakthrough](slides/09_gb300_deepseek.webp)
 
 博客：https://blog.vllm.ai/2026/02/13/gb300-deepseek.html  
 
@@ -272,7 +272,7 @@ Michael：博客讲 **NVIDIA Blackwell Ultra（SM103）**——屏幕图例写 *
 
 ## 10. Qwen3.5 系列与 FP8 检查点
 
-![Qwen3.5 397B-A17B, 122B-A10B, 35B-A3B, and 27B](slides/10_qwen35.jpg)
+![Qwen3.5 397B-A17B, 122B-A10B, 35B-A3B, and 27B](slides/10_qwen35.webp)
 
 Recipe：https://docs.vllm.ai/projects/recipes/en/latest/Qwen/Qwen3.5.html
 
@@ -311,7 +311,7 @@ vllm serve Qwen/Qwen3.5-397B-A17B \
 
 ## 11. LFM2-24B-A2B
 
-![LFM2-24B-A2B](slides/11_lfm2.jpg)
+![LFM2-24B-A2B](slides/11_lfm2.webp)
 
 Michael：Liquid AI 刚发了目前最大的 **LFM2-24B-A2B**——总量 **24B**，但 **每 token 仅约 2B active**，风格仍是「小而高效」，适合本地 GPU、高交互场景。
 
@@ -338,7 +338,7 @@ Michael：Liquid AI 刚发了目前最大的 **LFM2-24B-A2B**——总量 **24B*
 
 ## 13. v0.16.0：Model Support 与 Engine Core
 
-![What’s new in vLLM v0.16.0 — Model Support / Engine Core](slides/12_v016_models_engine.jpg)
+![What’s new in vLLM v0.16.0 — Model Support / Engine Core](slides/12_v016_models_engine.webp)
 
 页眉：**🎉 440 commits from 203 contributors, including 7 new contributors! 🎉**
 
@@ -366,7 +366,7 @@ Michael：Liquid AI 刚发了目前最大的 **LFM2-24B-A2B**——总量 **24B*
 
 ## 14. v0.16.0：Hardware、Performance、Quantization
 
-![What’s new in vLLM v0.16.0 — Hardware & Performance / Quantization](slides/13_v016_hw_quant.jpg)
+![What’s new in vLLM v0.16.0 — Hardware & Performance / Quantization](slides/13_v016_hw_quant.webp)
 
 ### Hardware & Performance（屏幕摘要）
 
@@ -388,7 +388,7 @@ Michael：Liquid AI 刚发了目前最大的 **LFM2-24B-A2B**——总量 **24B*
 
 ## 15. v0.16.0：API & Frontend 与 Large Scale Serving
 
-![What’s new in vLLM v0.16.0 — API & Frontend / Large Scale Serving](slides/14_v016_api_serving.jpg)
+![What’s new in vLLM v0.16.0 — API & Frontend / Large Scale Serving](slides/14_v016_api_serving.webp)
 
 ### API & Frontend（屏幕摘要）
 
@@ -422,7 +422,7 @@ Michael 收束 release：尽量讲细了，但仍有遗漏——请直接读 **G
 
 聊天请求 **sparse optimization** 的指针。Michael 打开跟踪 issue：
 
-![DeepSeek-V3.2 Performance Optimization Tracking #31473](slides/17_qa_deepseek_tracking_31473.jpg)
+![DeepSeek-V3.2 Performance Optimization Tracking #31473](slides/17_qa_deepseek_tracking_31473.webp)
 
 - Issue：**[Performance]: DeepSeek-V3.2 Performance Optimization Tracking #31473**（open）  
 - 屏幕可见议题结构（OCR/屏幕，标题以 GitHub 为准）：Prefill 上 absorbed（偏数据移动的 MQA）vs un-absorbed（偏算力的 MHA）路径选择；短上下文用 un-absorbed dense / masked MHA；Decode 性能；**DCP（decode context parallel）** 是否值得；Tensor Parallel；**FlashInfer Sparse MLA** 等  
@@ -431,7 +431,7 @@ Michael 收束 release：尽量讲细了，但仍有遗漏——请直接读 **G
 
 随后他点开相关 PR 页面（屏幕标题 OCR：**Improve topKperRow for large context decode path - DeepSeek-V3.2 sparse attention**；仓库检索对应 **#34265** 一类，**以当时屏幕 PR 号为准**）：
 
-![topKperRow DeepSeek-V3.2 sparse attention PR](slides/18_qa_deepseek_topk_pr.jpg)
+![topKperRow DeepSeek-V3.2 sparse attention PR](slides/18_qa_deepseek_topk_pr.webp)
 
 屏幕可见：labels 含 **needs-rebase / nvidia / deepseek / performance / rocm** 等；示例命令形如：
 
@@ -446,7 +446,7 @@ vllm bench serve --backend vllm --model nvidia/DeepSeek-V3.2-NVFP4 --input-len 1
 
 听众（口播）问：**Transformers 5** 支持现状？
 
-![Update to transformers v5 #30566](slides/19_qa_transformers_pr_30566.jpg)
+![Update to transformers v5 #30566](slides/19_qa_transformers_pr_30566.webp)
 
 Michael：
 
@@ -466,7 +466,7 @@ Michael：下一版应更快。计划 **下周一 cut 0.17.0**，按惯例大概
 
 Saša：今天意外地 **提前约 20 分钟** 结束（「我们通常超时」）。后续问题去 **vLLM Slack** 找他们。
 
-![Get involved with the vLLM Community](slides/15_get_involved.jpg)
+![Get involved with the vLLM Community](slides/15_get_involved.webp)
 
 Michael 走 CTA 页：
 
@@ -477,7 +477,7 @@ Michael 走 CTA 页：
 
 下次见面：口播 **Vienna Meetup**。
 
-![Thank you, and see you next week](slides/16_thank_you.jpg)
+![Thank you, and see you next week](slides/16_thank_you.webp)
 
 （收尾页：Thank you, and see you next week! ——**仅作收束**，不作为问答配图。口播实际是双周节奏 + 维也纳见面，与页上 “next week” 字面不完全一致，见勘误。）
 

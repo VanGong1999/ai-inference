@@ -77,7 +77,7 @@
 
 ## 1. 开场与嘉宾
 
-![vLLM Office Hours 42 标题页](slides/01_title.jpg)
+![vLLM Office Hours 42 标题页](slides/01_title.webp)
 
 **Saša Zelenović** 开场（Meet 名牌与投影片均为 **Saša**；英文自动字幕误听成 “Alan”，见勘误）：欢迎大家来到 **vLLM Office Hours #42**。同场有 **Michael Goin**（另一位共同主持 / committer），以及 IBM Research 的 **Or Ozeri**；标题页上还有 **Danny Harnik** 的照片——口播称 Danny **不会直播加入**，但是 CPU offloading 的重要合作者。
 
@@ -96,7 +96,7 @@
 
 ## 2. 议程与后续场次
 
-![近两周更新与后续场次](slides/02_whats_new_upcoming.jpg)
+![近两周更新与后续场次](slides/02_whats_new_upcoming.webp)
 
 Saša：一月份 Office Hours **几乎每周一场**，非常忙；从现在起回到 **双周** 节奏——下周休息，**2 月 12 日**再回来，仍与 IBM Research 合作，专题是 **vLLM Triton-backend**（如何用 Triton 在 NVIDIA / AMD 上拿到 SOTA）。月底还在谈一场 **AMD GPU update**，日程仍在敲定；欢迎在 **vLLM Slack** 找他提选题或报名演讲。
 
@@ -118,7 +118,7 @@ Saša：一月份 Office Hours **几乎每周一场**，非常忙；从现在起
 
 ## 3. Q1 2026 Meetup 日程
 
-![Q1 2026 Meetup 日程](slides/03_meetups_q1.jpg)
+![Q1 2026 Meetup 日程](slides/03_meetups_q1.webp)
 
 Michael 接手后先提醒：本季度有大量 **线下 meetup**，部分后勤还在敲定。投影片 **Q1 2026 Schedule**（***Dates subject to change. Follow @RedHat_AI on X***）：
 
@@ -143,7 +143,7 @@ Michael 接手后先提醒：本季度有大量 **线下 meetup**，部分后勤
 
 ## 4. What is vLLM
 
-![What is vLLM](slides/04_what_is_vllm.jpg)
+![What is vLLM](slides/04_what_is_vllm.webp)
 
 Michael 快速扫一遍 vLLM 定位（老听众可跳过细节）：
 
@@ -167,7 +167,7 @@ Michael 快速扫一遍 vLLM 定位（老听众可跳过细节）：
 
 ## 5. Mistral：调试 vLLM 内存泄漏
 
-![Heaps do lie 博文页](slides/05_mistral_memory_leak.jpg)
+![Heaps do lie 博文页](slides/05_mistral_memory_leak.webp)
 
 标题：**Heaps do lie: debugging a memory leak in vLLM.**  
 链接：https://mistral.ai/news/debugging-memory-leak-in-vllm
@@ -178,7 +178,7 @@ Michael：Mistral 用 vLLM 撑生产推理栈，这篇博文用幽默标题讲�
 
 ## 6. Mixture-of-Models on AMD + vLLM-SR
 
-![Mixture-of-Models on AMD](slides/06_mom_amd_vllm_sr.jpg)
+![Mixture-of-Models on AMD](slides/06_mom_amd_vllm_sr.webp)
 
 标题：**Building Mixture-of-Models on AMD GPUs with vLLM-SR**  
 链接：
@@ -194,7 +194,7 @@ Michael：这是 **vLLM Semantic Router** 与 **AMD ROCm** 合作产出。演示
 
 ## 7. DeepSeek-OCR 2
 
-![DeepSeek-OCR 2](slides/07_deepseek_ocr2.jpg)
+![DeepSeek-OCR 2](slides/07_deepseek_ocr2.webp)
 
 标题：**DeepSeek-OCR 2: Visual Causal Flow**  
 链接：https://github.com/deepseek-ai/DeepSeek-OCR-2（投影片 “vLLM Inference → …”）
@@ -205,7 +205,7 @@ Michael：OCR2 是 DeepSeek-OCR 的演进；作为 **视觉语言输入**模型�
 
 ## 8. Arcee Trinity Large
 
-![Arcee Trinity Large](slides/08_arcee_trinity_large.jpg)
+![Arcee Trinity Large](slides/08_arcee_trinity_large.webp)
 
 链接：https://www.arcee.ai/blog/trinity-large
 
@@ -215,7 +215,7 @@ Michael 简要提到社区新模型 **Arcee Trinity Large**，并指向官方博
 
 ## 9. Kimi K2.5
 
-![Kimi K2.5](slides/09_kimi_k25.jpg)
+![Kimi K2.5](slides/09_kimi_k25.webp)
 
 Recipe：https://docs.vllm.ai/projects/recipes/en/latest/moonshotai/Kimi-K2.5.html
 
@@ -225,7 +225,7 @@ Michael：称赞 Moonshot 的开源进展（口播将其与闭源前沿对齐）
 
 ## 10. Qwen3-ASR
 
-![Qwen3-ASR](slides/10_qwen3_asr.jpg)
+![Qwen3-ASR](slides/10_qwen3_asr.webp)
 
 Recipe：https://docs.vllm.ai/projects/recipes/en/latest/Qwen/Qwen3-ASR.html
 
@@ -235,7 +235,7 @@ Michael：Qwen 团队发布了 **speech-to-text** 模型，投影片 / 口播对
 
 ## 11. v0.15.0：Model Support 与 Engine Core
 
-![v0.15.0 Model Support / Engine Core](slides/11_v015_models_engine.jpg)
+![v0.15.0 Model Support / Engine Core](slides/11_v015_models_engine.webp)
 
 横幅（屏幕）：**🎉 335 commits from 158 contributors, including 39 new contributors! 🎉**
 
@@ -263,7 +263,7 @@ Michael：发布日当天就是 **v0.15.0**；可能还有小 hotfix——有人
 
 ## 12. v0.15.0：Hardware、AMD 与其它平台
 
-![v0.15.0 Hardware / AMD](slides/12_v015_hardware_amd.jpg)
+![v0.15.0 Hardware / AMD](slides/12_v015_hardware_amd.webp)
 
 ### NVIDIA（屏幕）
 
@@ -291,7 +291,7 @@ Michael：发布日当天就是 **v0.15.0**；可能还有小 hotfix——有人
 
 ## 13. v0.15.0：API、依赖与破坏性变更
 
-![v0.15.0 API / Deps](slides/13_v015_api_deps.jpg)
+![v0.15.0 API / Deps](slides/13_v015_api_deps.webp)
 
 ### API & Frontend（屏幕 + 口播）
 
@@ -318,7 +318,7 @@ FlashInfer **v0.6.1**、Transformers **4.57.5**、PyTorch **2.10**（CPU）、�
 
 ## 14. 专题开场：CPU Offloading Connector
 
-![专题标题页](slides/14_special_topic.jpg)
+![专题标题页](slides/14_special_topic.webp)
 
 **Or Ozeri**（IBM Research）：今天介绍与同事 **Danny Harnik** 的联合工作——最近合入 vLLM 的 **CPU KV cache offloading** 功能。
 
@@ -326,7 +326,7 @@ FlashInfer **v0.6.1**、Transformers **4.57.5**、PyTorch **2.10**（CPU）、�
 
 ## 15. Outline
 
-![Outline](slides/15_outline.jpg)
+![Outline](slides/15_outline.webp)
 
 屏幕大纲：
 
@@ -342,9 +342,9 @@ FlashInfer **v0.6.1**、Transformers **4.57.5**、PyTorch **2.10**（CPU）、�
 
 ## 16. LLM Inference 与 KV Cache 背景
 
-![LLM Inference](slides/16_llm_inference.jpg)
+![LLM Inference](slides/16_llm_inference.webp)
 
-![The KV Cache](slides/17_kv_cache.jpg)
+![The KV Cache](slides/17_kv_cache.webp)
 
 Or 把 LLM 抽象成黑盒：输入 prompt → **一步产出一个 token**。例：输入 *“I want to”* → 输出 *“eat”*（投影片示例；口播偶发说成 “it”，以屏幕为准）。
 
@@ -362,9 +362,9 @@ Or：KV cache **最重要**的日常用途，其实是让 **同一条请求的 d
 
 ## 17. vLLM 的 KV Cache 与 Offloading 动机
 
-![vLLM’s KV Cache](slides/18_vllm_kv_cache.jpg)
+![vLLM’s KV Cache](slides/18_vllm_kv_cache.webp)
 
-![KV Offloading](slides/19_kv_offloading.jpg)
+![KV Offloading](slides/19_kv_offloading.webp)
 
 屏幕三点：
 
@@ -391,7 +391,7 @@ Or：KV cache **最重要**的日常用途，其实是让 **同一条请求的 d
 
 ## 18. CPU（DRAM）Offloading 为何划算
 
-![CPU DRAM Offloading](slides/20_cpu_dram_offloading.jpg)
+![CPU DRAM Offloading](slides/20_cpu_dram_offloading.webp)
 
 屏幕 **Why?**：
 
@@ -413,7 +413,7 @@ Or：KV cache **最重要**的日常用途，其实是让 **同一条请求的 d
 
 ## 19. Offloading Connector：QuickStart
 
-![The Offloading Connector](slides/21_offloading_connector.jpg)
+![The Offloading Connector](slides/21_offloading_connector.webp)
 
 屏幕要点：
 
@@ -435,9 +435,9 @@ Or：KV cache **最重要**的日常用途，其实是让 **同一条请求的 d
 
 ## 20. 代价有效性与监控
 
-![Cost Effectiveness](slides/22_cost_effectiveness.jpg)
+![Cost Effectiveness](slides/22_cost_effectiveness.webp)
 
-![Monitoring](slides/23_monitoring.jpg)
+![Monitoring](slides/23_monitoring.webp)
 
 ### Cost Effectiveness（屏幕）
 
@@ -470,7 +470,7 @@ Prometheus（通用 connector 指标）：
 
 ## 21. 性能：单请求 TTFT
 
-![Single Request TTFT](slides/24_perf_ttft.jpg)
+![Single Request TTFT](slides/24_perf_ttft.webp)
 
 图题（屏幕）：**Single Request TTFT**  
 设定：**Llama-3.1-8B-Instruct**，**NVIDIA H100**  
@@ -505,7 +505,7 @@ Prometheus（通用 connector 指标）：
 
 ## 22. 性能：并发吞吐
 
-![Concurrent Requests Throughput](slides/25_perf_throughput.jpg)
+![Concurrent Requests Throughput](slides/25_perf_throughput.webp)
 
 图题（屏幕）：**Concurrent Requests Throughput**  
 设定：**Llama-3.1-8B-Instruct**，**NVIDIA H100**，**10000 prefill requests of 512 tokens**  
@@ -540,9 +540,9 @@ Prometheus（通用 connector 指标）：
 
 ## 23. 能否更快：DMA vs Custom Kernel
 
-![Can we do better?](slides/26_can_we_do_better.jpg)
+![Can we do better?](slides/26_can_we_do_better.webp)
 
-![DMA vs Custom Kernel 微基准](slides/27_dma_vs_kernel_microbench.jpg)
+![DMA vs Custom Kernel 微基准](slides/27_dma_vs_kernel_microbench.webp)
 
 屏幕问题：
 
@@ -565,7 +565,7 @@ Prometheus（通用 connector 指标）：
 
 ## 24. 改变 vLLM 内存布局（0.12.0）
 
-![Changing vLLM’s Memory Layout](slides/28_memory_layout.jpg)
+![Changing vLLM’s Memory Layout](slides/28_memory_layout.webp)
 
 屏幕：
 
@@ -588,9 +588,9 @@ Prometheus（通用 connector 指标）：
 
 ## 25. 布局变更后的 DMA vs Kernel
 
-![DMA vs Kernel TTFT](slides/29_dma_vs_kernel_ttft.jpg)
+![DMA vs Kernel TTFT](slides/29_dma_vs_kernel_ttft.webp)
 
-![DMA vs Kernel Concurrent Throughput](slides/30_dma_vs_kernel_throughput.jpg)
+![DMA vs Kernel Concurrent Throughput](slides/30_dma_vs_kernel_throughput.webp)
 
 ### 单请求 TTFT（屏幕）
 
@@ -626,7 +626,7 @@ Prometheus（通用 connector 指标）：
 
 ## 26. What's next
 
-![What's next](slides/31_whats_next.jpg)
+![What's next](slides/31_whats_next.webp)
 
 屏幕：
 
@@ -673,9 +673,9 @@ Shayan 被点名但未再提问。Michael：聊天里有 **大量**消息；Slac
 
 ## 28. 收束与 Get Involved
 
-![Get involved](slides/32_get_involved.jpg)
+![Get involved](slides/32_get_involved.webp)
 
-![Thank you](slides/33_thank_you.jpg)
+![Thank you](slides/33_thank_you.webp)
 
 **Get involved** 页四条：
 

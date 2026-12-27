@@ -34,7 +34,7 @@
 
 ## Part 1/8：Attack ML Models (1/8)——为什么要研究攻击与防御
 
-![Part 1 课程标题页 Attack and Defense](slides/p1_01_title_attack_and_defense.jpg)
+![Part 1 课程标题页 Attack and Defense](slides/p1_01_title_attack_and_defense.webp)
 
 ### 1.1 开场
 
@@ -42,7 +42,7 @@
 
 ### 1.2 Motivation：机器学习要落地，光是「好」不够，还要能对抗恶意攻击
 
-![Motivation 机器学习分类器需要能抵抗来自人类的恶意](slides/p1_02_motivation.jpg)
+![Motivation 机器学习分类器需要能抵抗来自人类的恶意](slides/p1_02_motivation.webp)
 
 - 机器学习技术今天非常流行。我们当然期待这样的技术**不只是用在写 paper 上、不只是存在实验室中，而是能够在日常生活中真正被使用**。
 - 但是，如果要把机器学习技术用在日常生活中，**它光是「好」是不够的，它还要能够对抗带有恶意的攻击**。
@@ -72,11 +72,11 @@ PPT 原文（Motivation）：
 - **攻击是比较容易的**：多数我们训练的模型其实都**相当容易被各式各样的方法攻破**；
 - **防御目前仍然是比较困难的**。
 
-![Part 1 Attack 章节页](slides/p1_03_section_attack.jpg)
+![Part 1 Attack 章节页](slides/p1_03_section_attack.webp)
 
 ### 1.5 我们到底想要做什么样的攻击？
 
-![What do we want to do 原始图片与被攻击图片](slides/p1_04_what_do_we_want_attacked_image.jpg)
+![What do we want to do 原始图片与被攻击图片](slides/p1_04_what_do_we_want_attacked_image.webp)
 
 老师举了一个例子：
 
@@ -109,7 +109,7 @@ $$
 
 ### 2.1 复习：一般神经网络是怎么训练的
 
-![Loss Function for Attack 训练时的 Loss](slides/p2_01_loss_function_training.jpg)
+![Loss Function for Attack 训练时的 Loss](slides/p2_01_loss_function_training.webp)
 
 - 一个网络，它的参数用 $\theta$ 表示。
 - 输入图片 $x^0$ 通过网络 $f_\theta$ 以后，得到输出 $y^0$。$y^0$ 是网络看到 $x^0$ 的输出。
@@ -126,7 +126,7 @@ $$
 
 PPT 在「Loss Function for Attack」下列出四项：**Training、Non-targeted Attack、Targeted Attack、Constraint**。
 
-![非目标攻击与目标攻击的 Loss Function](slides/p2_02_non_targeted_and_targeted_attack_loss.jpg)
+![非目标攻击与目标攻击的 Loss Function](slides/p2_02_non_targeted_and_targeted_attack_loss.webp)
 
 #### 非目标攻击（Non-targeted Attack）
 
@@ -164,7 +164,7 @@ $$
 
 ### 2.3 额外的限制：被攻击的图片要和原图足够接近
 
-![Loss Function for Attack 加上 Constraint](slides/p2_03_constraint_added.jpg)
+![Loss Function for Attack 加上 Constraint](slides/p2_03_constraint_added.webp)
 
 - 但是今天我们会有一个**额外的限制**：找出来的图片 $x'$，**跟 $x^0$ 应该要越接近越好**。
 - 为什么？假如你希望输入一张图片，而这张图片不会被辨识成猫、而会被辨识成鱼。**如果这张图片本来就长得很像鱼，那其实根本就不算是攻击**，它本来就应该被辨识成鱼。
@@ -182,7 +182,7 @@ $$
 
 ### 2.4 距离 $d$ 怎么定义：L2-norm 与 L-infinity
 
-![Constraint 距离定义 L2-norm 与 L-infinity](slides/p2_04_constraint_l2_and_linf_definitions.jpg)
+![Constraint 距离定义 L2-norm 与 L-infinity](slides/p2_04_constraint_l2_and_linf_definitions.webp)
 
 - $d$ 有很多种不同的定义方式。我们用 $\Delta x$ 表示 $x'$ 和 $x^0$ 之间的差异：
 
@@ -214,7 +214,7 @@ $$
 
 ### 2.5 为什么 L-infinity 可能更适合影像攻击
 
-![L2 相同但 L-infinity 不同的四个像素图片例子](slides/p2_05_l2_vs_linf_pixel_example.jpg)
+![L2 相同但 L-infinity 不同的四个像素图片例子](slides/p2_05_l2_vs_linf_pixel_example.webp)
 
 - 假设有一张很小的图片，**只有 4 个 pixel**。把它拉平成向量时，它是一个 **12 维的 vector**，因为每个 pixel 用 RGB 三个颜色来表示，所以 4 个 pixel 的图片要用 12 个数值来表示。
 - **上面一组**：把这张图片的每一个维度（12 个维度中的每一个）**通通加上一点点**变化，产生一张新的图片。因为变化非常小，所以根本看不出来这两张图片有什么差距。老师说，如果回去把投影片原始档拿来仔细检查，其实是有一些差距的，老师还花了一些时间把它的颜色稍微调了一下，只是现在不可能看出来。PPT 上标注：**Change every pixel a little bit**。
@@ -232,7 +232,7 @@ $$
 
 ### 3.1 把攻击写成优化问题
 
-![How to Attack 优化问题](slides/p3_01_optimization_problem.jpg)
+![How to Attack 优化问题](slides/p3_01_optimization_problem.webp)
 
 - 前面定义了 loss function $L$，也定义了距离 $d$。现在要做的事情是**解一个优化问题（optimization problem）**。
 - 我们要找一个 $x'$，让 $L(x')$ 的值**越小越好**；但同时 $x'$ 要满足一个限制：**它跟 $x^0$ 的差距不可以太大**。
@@ -244,7 +244,7 @@ $$
 
 ### 3.2 先拿掉限制：用梯度下降找 $x^*$
 
-![Gradient Descent 从原始图片出发迭代更新](slides/p3_02_gradient_descent.jpg)
+![Gradient Descent 从原始图片出发迭代更新](slides/p3_02_gradient_descent.webp)
 
 - 找 $x^*$ 的方法和一般训练神经网络**非常像**。一般训练神经网络时，是要找一组网络参数去 minimize 某个 loss function；现在只是改成要找一张新的图片 $x'$，让它可以 minimize 某个 loss function。
 - 你可能会说：不对呀，这边有一个限制，这跟一般的训练过程不太一样。没关系，**先把这个限制拿掉**。
@@ -271,7 +271,7 @@ $$
 
 ### 3.3 Gradient 是什么
 
-![Gradient 向量的定义](slides/p3_03_gradient_vector.jpg)
+![Gradient 向量的定义](slides/p3_03_gradient_vector.webp)
 
 - 梯度 $\nabla L(x)$ 就是把 loss 对输入的每一个分量求偏导，排成一个向量：
 
@@ -283,7 +283,7 @@ $$
 
 ### 3.4 把限制加回来：修正版梯度下降
 
-![Gradient Descent Modified Version 修正版梯度下降](slides/p3_04_modified_gradient_descent_fix.jpg)
+![Gradient Descent Modified Version 修正版梯度下降](slides/p3_04_modified_gradient_descent_fix.webp)
 
 - 接下来把刚才不知道怎么处理的**限制加回去**：我们要找的 $x'$ 不只可以 minimize loss function，$x'$ 和 $x^0$ 的距离还**不可以超过 $\epsilon$**。所以需要一个**改版的 gradient descent**。
 - 一般做 gradient descent 时，对 $x$ 没有任何限制，所以跑了 $T$ 个 iteration 以后，$x$ 可能跟 $x^0$ 差很多，不满足限制条件。
@@ -316,7 +316,7 @@ $$
 
 ### 3.5 投影（fix）在 L2 和 L-infinity 下怎么做
 
-![L2-norm 与 L-infinity 约束下的投影示意](slides/p3_05_projection_l2_linf.jpg)
+![L2-norm 与 L-infinity 约束下的投影示意](slides/p3_05_projection_l2_linf.webp)
 
 **如果用 L2-norm：**
 
@@ -339,7 +339,7 @@ $$
 
 ### 4.1 实验设置
 
-![Example 攻击实验设置 ResNet-50 原图识别为 Tiger Cat 0.64](slides/p4_01_example_setup_tiger_cat.jpg)
+![Example 攻击实验设置 ResNet-50 原图识别为 Tiger Cat 0.64](slides/p4_01_example_setup_tiger_cat.webp)
 
 - 刚才讲的方法听起来还蛮简单的。这么简单的方法真的可以产生出一些图片来骗过网络吗？所以老师**实际上做了一下**。
 - Loss function：
@@ -354,7 +354,7 @@ $$
 
 ### 4.2 攻击结果：猫变成海星
 
-![攻击后图片被识别为 Star Fish 1.00](slides/p4_02_attacked_as_starfish.jpg)
+![攻击后图片被识别为 Star Fish 1.00](slides/p4_02_attacked_as_starfish.webp)
 
 - 经过一轮攻击：把这张图片当作初始化，用前面讲的算法去更新，老师如果没记错的话，更新了大约 **50 次**。
 - 最后得到的被攻击图片（Attacked Image）看起来和原图**一模一样**。老师开玩笑说：你会想，左右两张图片看起来应该一模一样，我是不是根本没有做实验，只是把图片复制了一下？
@@ -362,7 +362,7 @@ $$
 
 ### 4.3 两张图片的差异：放大 50 倍才看得见
 
-![原图与被攻击图片的差异放大 50 倍](slides/p4_03_difference_amplified_50x.jpg)
+![原图与被攻击图片的差异放大 50 倍](slides/p4_03_difference_amplified_50x.webp)
 
 - 有人可能会想，左右两张图片会不会其实是一模一样的？所以把左右两张图片的像素相减，看看它们的差。
 - 但如果只是把它们相减，会发现根本看不出差别，因为这两张图片实在太像了。**要在相减以后乘上 50 倍**，才会发现得到的图片是一片彩色噪声。
@@ -370,20 +370,20 @@ $$
 
 ### 4.4 另一个目标：猫变成键盘
 
-![目标攻击 把猫识别为 Keyboard 0.98](slides/p4_04_attacked_as_keyboard.jpg)
+![目标攻击 把猫识别为 Keyboard 0.98](slides/p4_04_attacked_as_keyboard.webp)
 
 - 有人可能会想，也许猫和海星还是有某些相似之处，它们都是生物。于是老师另外做了一个实验：**把猫变成键盘**。设置改为 **True = Tiger cat，False = Keyboard**，$f$ = ResNet-50。
 - 结果也是一样，这只猫**轻易地就变成了键盘**，机器觉得这张图片是键盘的信心分数是 **0.98**。左右两张图片看起来根本就是一模一样的。
 
 ### 4.5 对照实验：随机噪声能骗过网络吗？
 
-![加入小幅度随机噪声后仍识别为 Tiger cat，加大后识别为 Tabby cat](slides/p4_05_random_noise_tabby_cat.jpg)
+![加入小幅度随机噪声后仍识别为 Tiger cat，加大后识别为 Tabby cat](slides/p4_05_random_noise_tabby_cat.webp)
 
 - 有人会想，会不会是这个网络很弱？课程开头就强调过：**攻击时加上去的噪声并不是一般的噪声，它是由梯度算出来的一个信号**，这个信号加上去可以让辨识结果坏掉。**如果只是随机加一些噪声，是骗不了今天的网络的。**
 - **随机噪声很小**：左边是原图（tiger cat），下面一张是加了一些随机噪声的图片，这些噪声很微小，**跟做 adversarial attack 时加的噪声 scale 差不多大**。对机器来说，这张图片**仍然是一只小虎斑猫（tiger cat）**。
 - **随机噪声加大一点**：现在把噪声加大一点，在图片上可以有点看出来好像加了一些噪声，和原图有点不一样。这时机器确实得到了一个不一样的辨识结果，说它是 **tabby cat**。老师解释：tabby cat 应该是虎斑猫，上面那个是小虎斑猫，这个是虎斑猫，你可能会问它们有什么不同，老师说其实也不太确定，总之猫就是有各种不同的品种。这个结果你也不会说它辨识得很差。
 
-![随机噪声继续加大 识别为 Persian cat 直到 Fire screen](slides/p4_06_random_noise_up_to_fire_screen.jpg)
+![随机噪声继续加大 识别为 Persian cat 直到 Fire screen](slides/p4_06_random_noise_up_to_fire_screen.webp)
 
 - **加更多随机噪声**：加到这个地步，明显加了噪声，图片和原来不同了，看起来有点毛茸茸的。对机器来说这是一只 **Persian cat（波斯猫）**，它还是觉得这是猫，只是因为毛茸茸，所以认为是波斯猫。
 - **再加更多随机噪声**：加到这个地步，已经有点看不出这是什么东西，噪声加得很大，机器**终于辨识错误**了，说这是一个 **fire screen**。
@@ -392,7 +392,7 @@ $$
 
 ### 4.6 为什么会发生这种事？
 
-![What happened 随机方向与特定方向上各类别分数的变化](slides/p4_07_what_happened_random_vs_specific_direction.jpg)
+![What happened 随机方向与特定方向上各类别分数的变化](slides/p4_07_what_happened_random_vs_specific_direction.webp)
 
 老师这样解释这个现象：
 
@@ -415,7 +415,7 @@ $$
 
 ### 5.1 攻击方法非常多
 
-![Attack Approaches 各种攻击方法的参考文献](slides/p5_01_attack_methods_references.jpg)
+![Attack Approaches 各种攻击方法的参考文献](slides/p5_01_attack_methods_references.webp)
 
 - 攻击的方法非常非常多，老师列了一些给大家参考。老师说，这么多方法就算想讲，大家也不想听，所以把 reference 列在这里供参考。
 - PPT 列出的方法：
@@ -434,7 +434,7 @@ $$
 
 ### 5.2 FGSM：Fast Gradient Sign Method
 
-![Attack Approaches FGSM 公式](slides/p5_02_fgsm_formula.jpg)
+![Attack Approaches FGSM 公式](slides/p5_02_fgsm_formula.webp)
 
 - FGSM 可能**不是最强大的攻击方式，但它是一个非常非常简单的方法**。
 - 优化问题写作：
@@ -466,7 +466,7 @@ $$
 
 ### 5.3 FGSM 的图示
 
-![FGSM 在 L-infinity 约束下的图示](slides/p5_03_fgsm_linf_illustration.jpg)
+![FGSM 在 L-infinity 约束下的图示](slides/p5_03_fgsm_linf_illustration.webp)
 
 - 如果觉得 FGSM 还有点抽象，可以用图示来说明 FGSM 实际上做的事情。
 - FGSM 里假设使用的距离约束是 **L-infinity**。前面讲过，如果用 L-infinity，就是把 $x^0$ 当作中心，有一个**边长是 $2\epsilon$ 的正方形**，新找出来的 $x^*$ 不可以超出这个正方形的范围。
@@ -480,7 +480,7 @@ $$
 
 ### 5.4 FGSM 的原理：非常大的学习率
 
-![FGSM 相当于学习率非常大的一次梯度下降并投影回边界角落](slides/p5_04_fgsm_very_large_learning_rate.jpg)
+![FGSM 相当于学习率非常大的一次梯度下降并投影回边界角落](slides/p5_04_fgsm_very_large_learning_rate.webp)
 
 - FGSM 的原理是什么？可以想象，**FGSM 其实是设定了一个非常大的 learning rate**。因为给了一个非常大的 learning rate，所以也许只要一次更新就可以完成攻击。
 - 怎么说：假设这是现在 gradient 的方向。如果 learning rate 设得**异常巨大**，就会往 gradient 的反方向更新；但因为 learning rate 异常巨大，**一次更新以后，$x$ 一定会超出方形的范围**：$x^0$ 马上变成方形外的一个点。
@@ -493,7 +493,7 @@ $$
 
 ### 6.1 白箱攻击（White Box Attack）
 
-![White Box v.s. Black Box](slides/p6_01_white_box_vs_black_box.jpg)
+![White Box v.s. Black Box](slides/p6_01_white_box_vs_black_box.webp)
 
 - 前面讲的其实都是**白箱攻击（White Box Attack）**。在前面的攻击里，我们**需要知道网络的参数**，根据网络的参数才能计算梯度，才能够找出那个最具有攻击力的 $x'$。
 - PPT 原文：
@@ -512,7 +512,7 @@ $$
 
 ### 6.3 黑箱攻击（Black Box Attack）：代理网络
 
-![Black Box Attack 用训练资料训练代理网络](slides/p6_02_black_box_proxy_network.jpg)
+![Black Box Attack 用训练资料训练代理网络](slides/p6_02_black_box_proxy_network.webp)
 
 黑箱攻击的一种方法：
 
@@ -538,7 +538,7 @@ PPT 原文：
 
 ### 6.4 黑箱攻击的实验数据：迁移性
 
-![Black Box Attack 代理模型与黑箱模型之间的迁移表格](slides/p6_03_black_box_transfer_table.jpg)
+![Black Box Attack 代理模型与黑箱模型之间的迁移表格](slides/p6_03_black_box_transfer_table.webp)
 
 - 有真实的实验数据佐证**黑箱攻击非常有可能成功**。
 - 假设黑箱有 5 种不同的网络：三种 ResNet、VGG，还有 GoogLeNet，它们的架构都不一样。
@@ -558,7 +558,7 @@ PPT 原文：
 
 ### 6.5 通用对抗攻击（Universal Adversarial Attack）
 
-![Universal Adversarial Attack](slides/p6_04_universal_adversarial_attack.jpg)
+![Universal Adversarial Attack](slides/p6_04_universal_adversarial_attack.webp)
 
 - 这种攻击甚至可以是 **universal（通用的）**。
 - 前面讲的攻击，必须**为每一张不同的图片找不同的攻击信号**，因为不同的图片用攻击算法算出来、要加到原图上的信号通常是不一样的。所以每一张不同的图片都需要加上不同的信号来攻击它。
@@ -570,7 +570,7 @@ PPT 原文：
 
 ### 6.6 对抗重编程（Adversarial Reprogramming）
 
-![Adversarial Reprogramming 让 ImageNet 分类器数方块](slides/p6_05_adversarial_reprogramming.jpg)
+![Adversarial Reprogramming 让 ImageNet 分类器数方块](slides/p6_05_adversarial_reprogramming.webp)
 
 - 有人做了 **adversarial reprogramming**。意思是：本来有一个网络，训练时是想要做 **A 任务**，但是我们给它看一些神奇的噪声，网络就「发狂」，它做的事情变成了 **B 任务**。
 - 这篇 paper 是 **ICLR 2019** 的 conference paper（老师说当时甚至还没有开）。作者：Gamaleldin F. Elsayed, Ian Goodfellow, Jascha Sohl-Dickstein, "Adversarial Reprogramming of Neural Networks", ICLR 2019。
@@ -596,39 +596,39 @@ PPT 原文：
 
 ### 7.2 打印出来的对抗图片
 
-![Attack in the Real World 打印出来的对抗图片](slides/p7_01_printed_adversarial_images.jpg)
+![Attack in the Real World 打印出来的对抗图片](slides/p7_01_printed_adversarial_images.webp)
 
 - 所以有人真的做了实验：把攻击用的影像**直接打印出来**，然后用 camera、用手机的镜头去看那些图片，看看辨识结果。
 - 这个 demo 展示的也是一个**黑箱攻击**：他们攻击的是**手机上现成的影像辨识系统**。
 - 打印出来的是图片，其中有洗衣机的图片。几张图片看起来非常像，但其中有些是偷偷加了噪声的。噪声很小，和前面遇到的情况有点像，所以看不太出来；但仔细看，还是可以看出图片上有一些怪怪的花纹。
 - 文献：Adversarial Examples In The Physical World, Kurakin A., Goodfellow I., Bengio S., 2016。视频：https://www.youtube.com/watch?v=zQ_uMenoBCk
 
-![手机辨识第一张打印图片为洗衣机](slides/p7_02_phone_demo_washing_machine.jpg)
+![手机辨识第一张打印图片为洗衣机](slides/p7_02_phone_demo_washing_machine.webp)
 
 - 用手机来看：**第一张图片，手机说它是洗衣机。**
 
-![手机辨识另一张打印图片为 switch](slides/p7_03_phone_demo_switch.jpg)
+![手机辨识另一张打印图片为 switch](slides/p7_03_phone_demo_switch.webp)
 
 - **第二张图片**，手机有点不太确定它是什么，说它是一个 **switch**；**第三张图片**，它也说是 switch。
 - 所以这样的攻击**确实有可能在现实生活中做到**。
 
 ### 7.3 攻击人脸辨识系统：对抗眼镜
 
-![Attack in the Real World 人脸闪避攻击 dodging](slides/p7_04_face_dodging_attack.jpg)
+![Attack in the Real World 人脸闪避攻击 dodging](slides/p7_04_face_dodging_attack.webp)
 
 - 更多现实生活中攻击的例子。例如有人会想，用这样的技术可以 hack **人脸辨识系统**。人脸辨识在未来有很重要的任务，例如公司门口装了人脸辨识系统，公司员工可以进去，不是公司员工就不能进去。
 - 有人会想，这样的攻击用在人脸上好像不太合理：给机器看那些噪声，机器就会辨识错误，但难道要在人脸上贴那些噪声吗？不太合理。
 - 所以有人提出，**也许可以把那些噪声变成一副眼镜**，把噪声**通通集中在眼镜的镜框上**。
 - PPT 左图（Figure 2）是 **dodging attack（闪避攻击）**：对整张脸加上扰动，扰动放大 20 倍后显示在右边。说明文字：Left: an original image of actress Eva Longoria. Middle: a perturbed image for dodging. Right: The applied perturbation, after multiplying the absolute value of pixels' channels ×20.
 
-![人脸冒充攻击 戴上特制眼镜后被辨识成其他人](slides/p7_05_face_impersonation_glasses.jpg)
+![人脸冒充攻击 戴上特制眼镜后被辨识成其他人](slides/p7_05_face_impersonation_glasses.webp)
 
 - PPT 右图（Figure 3）是 **impersonation（冒充攻击）**：Left: Actress Reese Witherspoon. Middle: Perturbing frames to impersonate (actor) Russell Crowe. Right: The target.
 - 于是，这位女性只要戴了这副眼镜，就会被辨识错误成那个男性。
 - 如果只是在实验室中做，你也许会怀疑这个攻击真的有可能成功吗？因为在实验室做实验时，只是把图片拿出来，在图片上贴一个像眼镜的东西，然后希望辨识出错。
 - 所以这一群作者（老师说应该是 **CMU** 的团队，paper 链接放在右上角：https://www.cs.cmu.edu/~sbhagavatula/papers/face-rec-ccs16.pdf）**真的在物理世界中实体做出了那副眼镜**。老师在网络上找到作者的演讲，演讲过程中作者还拿出眼镜说「你看我们真的做了这个眼镜」，然后实际上拿这副眼镜给人脸辨识系统看，看它会不会辨识错误。
 
-![物理世界对抗眼镜的三个约束与成功案例](slides/p7_06_physical_constraints_for_glasses.jpg)
+![物理世界对抗眼镜的三个约束与成功案例](slides/p7_06_physical_constraints_for_glasses.webp)
 
 - PPT 下方 Figure 4 是 paper 里的结果：上排是戴眼镜的人，下排是被冒充的目标。
   - (a) 是**闪避攻击**（dodging）：戴上眼镜后躲开辨识，上下两张是同一个人。
@@ -647,7 +647,7 @@ PPT 原文：
 
 ### 7.4 攻击路牌：Stop Sign
 
-![物理世界中对 Stop Sign 的攻击](slides/p7_07_stop_sign_attack.jpg)
+![物理世界中对 Stop Sign 的攻击](slides/p7_07_stop_sign_attack.webp)
 
 - 另外一个例子是对**路边的路牌**进行攻击。这个攻击想把这些 **stop sign 通通变成「速限 45」的标志**。
 - 它也对物理世界做了种种限制，就像前面讲的那样。
@@ -660,7 +660,7 @@ PPT 原文：
 
 ### 7.5 攻击不只限于图片
 
-![Beyond Images 语音与文字攻击](slides/p7_08_beyond_images_audio_text.jpg)
+![Beyond Images 语音与文字攻击](slides/p7_08_beyond_images_audio_text.webp)
 
 - 前面讲的都是攻击部分，举的例子都是图片。**其实在语音和文字上，攻击也都有成功的例子。**
 - PPT：
@@ -673,11 +673,11 @@ PPT 原文：
 
 ## Part 8/8：Attack ML Models (8/8)——防御
 
-![Part 8 Defense 章节页](slides/p8_01_section_defense.jpg)
+![Part 8 Defense 章节页](slides/p8_01_section_defense.webp)
 
 ### 8.1 防御总览
 
-![Defense 对抗攻击不能靠正则化 dropout 和模型集成防御 两类防御](slides/p8_02_defense_overview.jpg)
+![Defense 对抗攻击不能靠正则化 dropout 和模型集成防御 两类防御](slides/p8_02_defense_overview.webp)
 
 - 接下来进入**防御**部分。
 - 有人会觉得，网络之所以会被攻击，是因为它 **overfit** 了训练资料。**其实这个答案并不完全正确**：就算对网络做了种种防止 overfitting 的手段，比如 **regularization、dropout、model ensemble**，**攻击还是可以成功的**。
@@ -694,7 +694,7 @@ PPT 原文：
 
 ### 8.2 被动防御：在模型前面加一个 filter
 
-![Passive Defense 在模型前加 Filter 削弱攻击信号](slides/p8_03_passive_defense_filter.jpg)
+![Passive Defense 在模型前加 Filter 削弱攻击信号](slides/p8_03_passive_defense_filter.webp)
 
 - 被动防御通常的概念是这样：现在有一个网络，它看到这张被攻击的图片，会把这只猫看作是**键盘**。
 - 在网络前面加一个 **Filter**，它就是一个**防护罩**。一般的图片通过这个 Filter 不会发生什么事；但如果是带攻击噪声的图片通过这个 Filter，希望它的伤害可以被减轻。PPT 上攻击信号经过 Filter 后变成 **Less harmful**，输出不再影响分类（Do not influence classification）。
@@ -702,7 +702,7 @@ PPT 原文：
 
 ### 8.3 平滑化实验
 
-![Smoothing 实验 被攻击图片平滑后恢复识别为 tiger cat](slides/p8_04_smoothing_experiment.jpg)
+![Smoothing 实验 被攻击图片平滑后恢复识别为 tiger cat](slides/p8_04_smoothing_experiment.webp)
 
 老师实际做了一下实验：
 
@@ -717,7 +717,7 @@ PPT 原文：
 
 ### 8.4 Feature Squeezing
 
-![Passive Defense Feature Squeeze](slides/p8_05_feature_squeeze.jpg)
+![Passive Defense Feature Squeeze](slides/p8_05_feature_squeeze.webp)
 
 - 根据这样的想法，有一个方法叫做 **Feature Squeezing**。这里所谓的 **squeezer** 指的就是不同的 Filter，可以设计不同的 Filter 来保护模型。
 - Feature Squeezing 的想法：
@@ -729,7 +729,7 @@ PPT 原文：
 
 ### 8.5 推断时随机化（Randomization at Inference Phase）
 
-![Randomization at Inference Phase](slides/p8_06_randomization_at_inference.jpg)
+![Randomization at Inference Phase](slides/p8_06_randomization_at_inference.webp)
 
 - 另外一个方法也是在模型前面加一个防护罩：一张图片进来，**对这张图片做一些随机的改动**。例如把图片稍微**缩放**一下，然后在它旁边**加上一些 padding**，加上一些像噪声一样的东西、一些点。
 - 但是**随机缩放的程度和旁边加的东西不能太多**：如果多到让原来的影像被辨识错误，就得不偿失了。所以希望做一些小小的缩放，旁边加上一些小小的 padding，让原来的噪声和原来不太一样。
@@ -745,7 +745,7 @@ PPT 原文：
 
 ### 8.7 主动防御：找出漏洞、补起来
 
-![Proactive Defense 对抗训练流程](slides/p8_07_proactive_defense_find_and_fix.jpg)
+![Proactive Defense 对抗训练流程](slides/p8_07_proactive_defense_find_and_fix.webp)
 
 - 接下来讲一个**主动防御**方式。它的精神是：**在训练网络的时候，把网络的漏洞找出来，找出来以后再把它补起来。** PPT 右上角写着：**精神：找出漏洞、补起来**。
 
@@ -800,7 +800,7 @@ $$
 
 ### 8.8 主动防御的问题：算法 A 与算法 B
 
-![Proactive Defense 用算法 A 找出的漏洞仍可能被算法 B 攻破](slides/p8_08_proactive_defense_algorithm_a_vs_b.jpg)
+![Proactive Defense 用算法 A 找出的漏洞仍可能被算法 B 攻破](slides/p8_08_proactive_defense_algorithm_a_vs_b.webp)
 
 - 另外要注意的一点：如果找漏洞时用的攻击算法是 **A 方法**，但实际上别人采用 **B 方法**来攻击，**往往还是会防守不住**。
 - 如果用 A 方法找漏洞，再用 A 方法来攻击，确实会发现可以防住 A 方法；但如果别人用 B 方法来攻击，这个防御仍然会被突破。PPT 标注：**Using algorithm A**；**This method would stop algorithm A, but is still vulnerable for algorithm B**；新的训练资料 **different in each iteration**。

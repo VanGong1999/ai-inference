@@ -46,7 +46,7 @@
 
 **损失。** 在 RLVR（以及 RLHF）里，损失 **不像** 经典深度学习或 LLM 预训练里的交叉熵那么好懂。预训练的 next-token 分类里，你希望损失从高往低收敛。这里的 **GRPO 损失** 仍然有用，但你主要想看到它 **在某个小数值附近保持稳定**，可以波动，**不要出现巨大的尖峰**。它通常不会呈现「从很高慢慢降下来」的经典曲线。`[0:02:27]`–`[0:03:49]`
 
-![第 6 集那 5 步的现场日志：第 3 步损失已经跳到 16.30，平均奖励从 0 升到 0.50](../slides/07-00-04-38.jpg)
+![第 6 集那 5 步的现场日志：第 3 步损失已经跳到 16.30，平均奖励从 0 升到 0.50](../slides/07-00-04-38.webp)
 
 > 设置仍是 `steps=50`、`num_rollouts=4`、`max_new_tokens=512`、温度 0.8、top-p 0.9、`lr=1e-5`。日志：Step 1 loss=0.0000、reward_avg=0.000、avg_resp_len=219.0；Step 2 loss=−0.9034、reward=0.250；**Step 3 loss=16.3011**（已经是一个尖峰）、reward 仍是 0.250；Step 4 loss=−0.5914；Step 5 loss=1.7136、reward=0.500、长度 230.5。他在第 6 步用 KeyboardInterrupt 停掉。本集就是要解释：这种尖峰该怎么读、怎么压。`[0:04:38]`
 
@@ -55,7 +55,7 @@
 
 **回答长度。** 太短往往意味着没有中间推理。更长的回答在平均意义上常常和正确性相关（他拿出上一集或更早用过的 **GPT-OSS** 图：准确率可以一直随长度升到大约 **16,000 token**）。本课程为了能在消费级硬件上跑，训练长度只到大约 **1000 token**（第 6 集主实验常用 512），规模有意很小。不能从单个对错例子就断定「就是这几步中间推理导致了正确」，但总体上更长往往更有帮助。`[0:04:56]`–`[0:06:16]`
 
-![gpt-oss-120b 与 gpt-oss-20b 在 AIME 2025 和 GPQA Diamond 上的准确率随 CoT+答案长度上升；图注写明推理effort与答案长度直接相关，也是一种推理期缩放](../slides/07-00-05-50.jpg)
+![gpt-oss-120b 与 gpt-oss-20b 在 AIME 2025 和 GPQA Diamond 上的准确率随 CoT+答案长度上升；图注写明推理effort与答案长度直接相关，也是一种推理期缩放](../slides/07-00-05-50.webp)
 
 > 左图是 **AIME 2025（竞赛数学）**，横轴到 **16k** token；右图是 **GPQA Diamond（博士级科学题）**，横轴到 **32k**。两条曲线分别是 **gpt-oss-120b** 和 **gpt-oss-20b**，点上标了 low / medium / high。绿色字：**Reasoning effort directly correlates with answer length, a form of inference time scaling**。本课程的训练长度只到大约 512–1024，远小于这张图的尺度。`[0:05:50]`
 
@@ -66,7 +66,7 @@
 
 大约 `[0:07:00]` 他给出本集概览：先画第 6 集已经跟踪的指标；然后讲 **clipped policy ratio**——他强调这在 GRPO 里 **technically essential（技术上是必要的）**；再 **可选地** 加 KL 项；最后谈格式奖励等扩展。`[0:07:00]`–`[0:08:40]`
 
-![Figure 7.2：左边是第 6 集已完成的 RLVR / GRPO 循环；右边是本集六块——画基础指标、加 clipped policy ratio、跟踪更高级指标、加 KL、加格式奖励，以及额外技巧](../slides/07-00-07-22.jpg)
+![Figure 7.2：左边是第 6 集已完成的 RLVR / GRPO 循环；右边是本集六块——画基础指标、加 clipped policy ratio、跟踪更高级指标、加 KL、加格式奖励，以及额外技巧](../slides/07-00-07-22.webp)
 
 > 书中 **Figure 7.2**。正文提醒：例子来自真实实验，但解读要谨慎；若要对某项改动下很强的结论，需要多次重复，因为采样和优化的随机性会造成波动。若觉得这一章太技术，可以直接进入下一章（蒸馏），下一章并不依赖这里的每一处改动。`[0:07:22]`
 
@@ -115,11 +115,11 @@ H = -\sum_i p_i \log p_i
 
 实现：把 logprob 变回概率，再与 logprob 相乘，求和，最后去掉负号（乘 -1）。他现场一个例子得到大约 **1.37**，对应「只看下一个 token」时加总出来的值。训练时要跟踪的是 **整段答案**：对答案里每一个 token 各算一次熵，再 **取平均**（`torch.mean`）。若某一步没有有效 token，就给 0，避免崩溃。`[0:45:30]`–`[0:51:51]`
 
-![Figure 7.8：同一组 logits 分别画成 logits、softmax 概率和 log_softmax；再把 p 与 log(p) 逐元素相乘、求和，得到熵 1.37](../slides/07-00-39-00.jpg)
+![Figure 7.8：同一组 logits 分别画成 logits、softmax 概率和 log_softmax；再把 p 与 log(p) 逐元素相乘、求和，得到熵 1.37](../slides/07-00-39-00.webp)
 
 > 图注写明：这是 **一个生成位置（one step）** 的熵。右下红色柱是各 token 的 \(p_i\log p_i\) 项（为负），把它们加起来再取相反数，得到 **1.37**。`[0:39:00]`
 
-![代码：entropy = torch.sum(-(probs * logprobs))；该例中 argmax 选中的 token 下标是 5，其 logprob 为 −0.7109](../slides/07-00-41-58.jpg)
+![代码：entropy = torch.sum(-(probs * logprobs))；该例中 argmax 选中的 token 下标是 5，其 logprob 为 −0.7109](../slides/07-00-41-58.webp)
 
 > 实现就是图上的公式。`probs = torch.softmax(logits, dim=-1)`，`logprobs = torch.log_softmax(logits, dim=-1)`，再 `torch.sum(-(probs * logprobs))`。训练时对答案里每个位置都这样算一次，再 `torch.mean` 取平均。`[0:41:58]`
 
@@ -136,7 +136,7 @@ H = -\sum_i p_i \log p_i
 
 负号是因为优化器在做 **最小化**，而我们想最大化加权后的 log 概率。优势要 **`detach`**，只让梯度从 logprob 一侧回来，不要反传到奖励。`[0:58:02]`–`[0:59:20]`
 
-![Listing 7.6：pg_loss = -(advantages.detach() * logprobs).mean()，结果为 −2.5764；下方开始引入 new / old logprobs](../slides/07-00-59-28.jpg)
+![Listing 7.6：pg_loss = -(advantages.detach() * logprobs).mean()，结果为 −2.5764；下方开始引入 new / old logprobs](../slides/07-00-59-28.webp)
 
 > 书中 Figure 7.11 / Listing 7.6。奖励仍是 `[1, 1, 0, 0]`，logprob 与第 6 集相同。旁注给出 PPO 原文链接：https://arxiv.org/pdf/1707.06347 。`[0:59:28]`
 
@@ -149,14 +149,14 @@ H = -\sum_i p_i \log p_i
 
 若两者相同，差为 0，\(\mathrm{e}^{0}=1\)，比率为 **1**。屏幕上四条 rollout 的具体计算是：
 
-![四条 rollout 的 new / old logprob、ratio 与 clipped ratio。第一条 exp(−7.9243−(−10.9243))=20.0855，被裁到 11.0000](../slides/07-01-00-10.jpg)
+![四条 rollout 的 new / old logprob、ratio 与 clipped ratio。第一条 exp(−7.9243−(−10.9243))=20.0855，被裁到 11.0000](../slides/07-01-00-10.webp)
 
 > 「新」logprob 来自当前模型，「旧」来自上一轮迭代（或更新前的模型）。四条的 ratio 分别是 **20.0855、1.2214、0.1353、1.0000**。图上这一阶段用的是非常宽松的 **clip_eps = 10**，裁剪区间是 \([1-10,\ 1+10]=[-9,\ 11]\)；因为比率非负，下界 −9 实际上不起作用，于是 20.0855 被裁成 **11.0000**，其余三条不变。口播里「差为 3、比率约 20」指的就是第一条：−7.9243−(−10.9243)=3，\(\mathrm{e}^{3}\approx 20.09\)。`[1:00:10]`
 
 
 裁剪用一个 ε（代码里是 `clip_eps`）：把比率限制在 **\([1-\varepsilon,\ 1+\varepsilon]\)** 里。
 
-![课件写明 ε=0.1–0.3 在 PPO 中很常见；代码为 clipped_ratio = torch.clamp(ratio, 1.0 - clip_eps, 1.0 + clip_eps)，这里 clip_eps=0.1](../slides/07-01-05-22.jpg)
+![课件写明 ε=0.1–0.3 在 PPO 中很常见；代码为 clipped_ratio = torch.clamp(ratio, 1.0 - clip_eps, 1.0 + clip_eps)，这里 clip_eps=0.1](../slides/07-01-05-22.webp)
 
 > 标题：**ε = 0.1–0.3 is popular in PPO**。演示时他先用过 ε=10（「crazy large」），再改成更常见的 **0.1**，这时几乎每条比率都会被裁到。`[1:05:22]`
 
@@ -165,7 +165,7 @@ H = -\sum_i p_i \log p_i
 
 屏幕上的实现是：
 
-![先把优势 detach，再分别算 unclipped = ratio * adv 与 clipped = clipped_ratio * adv，用 torch.minimum 取更小者，最后 clipped_pg_loss = -torch.mean(obj)](../slides/07-01-06-15.jpg)
+![先把优势 detach，再分别算 unclipped = ratio * adv 与 clipped = clipped_ratio * adv，用 torch.minimum 取更小者，最后 clipped_pg_loss = -torch.mean(obj)](../slides/07-01-06-15.webp)
 
 > 在 ε=10 的演示里，打印出的 Ratio 是 `tensor([20.0855, 1.2214, 0.1353, 1.0000])`，Clipped ratio 是 `tensor([11.0000, 1.2214, 0.1353, 1.0000])`。代码注释写明：把优势当作固定的学习信号（no backprop through rewards）。PPO 风格的一步是 **`obj = torch.minimum(unclipped, clipped)`**，然后 `clipped_pg_loss = -torch.mean(obj)`；另外 `policy_ratio = torch.mean(ratio)` 只用于跟踪。示例里，原来的 PG 损失大约是 **−2.57**，加上裁剪后大约变成 **−2.39**（约 −2.4），更新更温和。目标是压住那种带大尖峰的损失。`[1:06:15]`
 
@@ -178,11 +178,11 @@ H = -\sum_i p_i \log p_i
 
 加 KL 的一个动机是 **reward hacking**：模型可能找到钻奖励空子的办法（表面上得分高，行为却跑偏）。做法是：在 **开始训练时复制一份模型作为参考（reference）**，并 **冻结** 它（关掉梯度，不更新）。然后比较当前模型和参考模型在同一段文本上的 log 概率。`[1:12:00]`–`[1:17:30]` 一带。
 
-![KL loss term：冻结的 Reference Model 0（开训时的初始模型，保持不变）与正在更新的 Current Model 1 之间算 KL 散度](../slides/07-01-14-02.jpg)
+![KL loss term：冻结的 Reference Model 0（开训时的初始模型，保持不变）与正在更新的 Current Model 1 之间算 KL 散度](../slides/07-01-14-02.webp)
 
 > 标题：**Compare with a fixed reference model**。底部说明：参考模型在整个训练过程中保持固定。KL 是 Kullback-Leibler 散度，衡量当前策略相对「开训时那份策略」偏了多少；它作为一个约束（regularizer），避免更新过大、模型离原来的行为太远。`[1:14:02]`
 
-![第 7.5 节 Controlling how much the model changes with a KL term；路线图上「Adding a KL loss term」被标为当前步骤](../slides/07-01-15-10.jpg)
+![第 7.5 节 Controlling how much the model changes with a KL term；路线图上「Adding a KL loss term」被标为当前步骤](../slides/07-01-15-10.webp)
 
 > 书中写明：第 6 集为了先讲清主循环，跳过了 KL；现在补上，才算把原始 GRPO 里的这一项接完整。页脚还指向 Lilian Weng 关于 REINFORCE 的说明（https://lilianweng.github.io/posts/2018-04-08-policy-gradient/）：到目前为止的实现，本质上是带组内标准化优势的 REINFORCE。`[1:15:10]`
 
@@ -191,18 +191,18 @@ H = -\sum_i p_i \log p_i
 
 **`loss = pg_loss + kl_loss`**，其中 **`kl_loss = kl_coeff * mean(logps − ref_logps)`**。
 
-![若 kl_coeff 非 0，则 ref_logps 要 detach；kl_loss = kl_coeff * torch.mean(logps - ref_logps)，否则 kl_loss 为 0；最后 loss = pg_loss + kl_loss](../slides/07-01-17-58.jpg)
+![若 kl_coeff 非 0，则 ref_logps 要 detach；kl_loss = kl_coeff * torch.mean(logps - ref_logps)，否则 kl_loss 为 0；最后 loss = pg_loss + kl_loss](../slides/07-01-17-58.webp)
 
 > 优势仍用 `std() + 1e-4`。`ref_logps` 必须 **`.detach()`**。`pg_loss` 仍是 `-(advantages.detach() * logps).mean()`。只有 `kl_coeff` 为真时才收集、堆叠参考 logprob；否则 `kl_loss` 就是 0 张量，不必做参考模型的前向。`[1:17:58]`
 
-![把 kl_coeff 设为 0.1；用 copy.deepcopy(model) 复制开训时的模型，eval() 并把所有参数的 requires_grad 设为 False](../slides/07-01-19-05.jpg)
+![把 kl_coeff 设为 0.1；用 copy.deepcopy(model) 复制开训时的模型，eval() 并把所有参数的 requires_grad 设为 False](../slides/07-01-19-05.webp)
 
 > 注释写明：`kl_coeff = 0.0` 会关掉 KL 项，代码就和第 6 集几乎一样。这里演示用 **0.1**。复制后要 `.to(device)`，并冻结全部参数。口播还提到可以用更小的系数（例如 0.01）来减弱 KL 对总损失的影响。`[1:19:05]`
 
 
 他当场指出：上面这个 `mean(logps − ref_logps)` **过于简化，只是为了把「再加一项」这个概念讲清楚**。因为参考模型被冻结，`ref_logp` 对当前参数的梯度是常数，简单相减几乎不会让参考模型真正约束更新。
 
-![简单 KL 替代损失：L = 0.02 × (logp − ref_logp)。两行例子里 Loss 分别是 0.02 和 0.06，但对当前 logprob 的梯度都是 +0.02](../slides/07-01-21-12.jpg)
+![简单 KL 替代损失：L = 0.02 × (logp − ref_logp)。两行例子里 Loss 分别是 0.02 和 0.06，但对当前 logprob 的梯度都是 +0.02](../slides/07-01-21-12.webp)
 
 > 标题：**Simple KL surrogate · One fixed rollout**。公式写的是 `L = 0.02 × (logp − ref_logp)`，并注明 Reference is frozen during this update。表格：当前 logprob 都是 −2，参考分别是 −3 和 −5，损失值 0.02 与 0.06 不同，但 **对当前 logprob 的梯度都是 +0.02**。屏幕大字：**Different loss values. Same gradient.** 这就是他说「参考模型几乎只是占位常数」的原因。`[1:21:12]`
 
@@ -210,13 +210,13 @@ H = -\sum_i p_i \log p_i
 
 `kl_loss = kl_coeff * mean( exp(new_logps − old_logps) * (new_logps − ref_logps) )`
 
-![书中对照：原来的 kl_coeff * mean(logps - ref_logps)，以及乘上 torch.exp(new_logps - old_logps) 的重要性加权写法](../slides/07-01-21-38.jpg)
+![书中对照：原来的 kl_coeff * mean(logps - ref_logps)，以及乘上 torch.exp(new_logps - old_logps) 的重要性加权写法](../slides/07-01-21-38.webp)
 
 > 重要性权重 `torch.exp(new_logps - old_logps)` 用来校正「rollout 其实是旧策略采出来的」这一点：当前策略很少会生成的样本被下调，更可能生成的样本被上调。同一页还写：对数学任务，常见建议是 **直接省略 KL**（例如 Dr. GRPO、Olmo 3、DeepSeek-V3.2），这样代码更简单，也不必在显存里再放一份参考模型。`[1:21:38]`
 
 他把带简单 KL 的脚本和指标 CSV 下载下来画图。这次运行 **并不成功**：
 
-![简单 KL 版本的四张曲线：loss 冲过 20，reward_avg 掉到 0，平均回答长度顶到 1000，eval_acc 在早期两根柱子之后掉光](../slides/07-01-23-00.jpg)
+![简单 KL 版本的四张曲线：loss 冲过 20，reward_avg 掉到 0，平均回答长度顶到 1000，eval_acc 在早期两根柱子之后掉光](../slides/07-01-23-00.webp)
 
 > 损失一度还算稳住，随后变得很大；回答长度拉到上限；平均奖励掉到 0；评估准确率也掉到 0——他说 **模型在这里散掉了**。这个版本的 KL **技术上不推荐直接拿去实战**，最多当起始代码，再调超参或改成上面的重要性加权。他同时强调：前面 **只加 clipped policy ratio、不加 KL** 的那次，对数学已经相当好；如果没有 reward hacking，**不必为了加而加**。很多研究者也会跳过 KL。`[1:22:05]`–`[1:23:00]`
 
@@ -226,37 +226,37 @@ H = -\sum_i p_i \log p_i
 
 视频已经很长，最后两块是 **think 标签** 和 **格式奖励**。先前训练其实是让模型 **直接输出答案、不必带 think 标签**——标签不是必须的，只是方便解析。服务商（他举例 OpenAI）常把 think 区段藏起来或改写成摘要，使别人更难拿完整思维链去蒸馏；对训练本身，用不用标签差别不大。`[1:23:00]`–`[1:26:00]`
 
-![第 7.6 节 Adding an explicit format reward，开始加载 Qwen3 0.6B base](../slides/07-01-26-00.jpg)
+![第 7.6 节 Adding an explicit format reward，开始加载 Qwen3 0.6B base](../slides/07-01-26-00.webp)
 
 > 本小节在「只看 boxed 对错」之外，再加一项检查 `<think>…</think>` 是否成对出现的格式奖励。`[1:26:00]`
 
-![左边只看正确性；右边总奖励 = 格式奖励 + 正确性奖励。带 think 且 boxed{83} 的那条拿到 2.0 = 1.0 + 1.0](../slides/07-01-31-22.jpg)
+![左边只看正确性；右边总奖励 = 格式奖励 + 正确性奖励。带 think 且 boxed{83} 的那条拿到 2.0 = 1.0 + 1.0](../slides/07-01-31-22.webp)
 
 > 左边四条和第 6 集相同：`boxed{83}` 与「The correct answer is boxed{83}」都是 1.0，「The final answer is 83」和 `boxed{38}` 都是 0.0。右边在提示里要求先把推理写进 think 标签，再给出 boxed 答案。总奖励是两项之和，因此 **对且格式正确可以到 2.0**；格式不对但答案对仍是 1.0；答案错则两项都可以是 0。`[1:31:22]`
 
 格式检查函数本身很短：只看生成段里，起始 think token 是否出现在结束 token 之前。
 
-![reward_format：start_think_id=151667，end_think_id=151668；用 index 先后判断，缺 token 则 ValueError 返回 0.0](../slides/07-01-32-28.jpg)
+![reward_format：start_think_id=151667，end_think_id=151668；用 index 先后判断，缺 token 则 ValueError 返回 0.0](../slides/07-01-32-28.webp)
 
 > `gen = token_ids[prompt_len:].tolist()`，然后 `float(gen.index(start_think_id) < gen.index(end_think_id))`。`float(True)` 就是 1.0，`float(False)` 是 0.0。他用几条例子验证：两个标签都在且顺序正确 → 1.0；写错、缺一个、或对调顺序 → 0.0；标签中间再多一些文字仍是 1.0。`[1:32:28]`–`[1:34:14]`
 
 接到 GRPO 损失里时，这一版是 **相加**，而不是一上来就相乘：
 
-![compute_grpo_loss_plus_format_reward：format_reward_weight=1.0，reward = rlvr_reward + format_reward_weight * format_reward](../slides/07-01-35-00.jpg)
+![compute_grpo_loss_plus_format_reward：format_reward_weight=1.0，reward = rlvr_reward + format_reward_weight * format_reward](../slides/07-01-35-00.webp)
 
 > 正确性仍用原来的 `reward_rlvr`。系数默认 1.0，两项平等贡献，总奖励上限变成 **2**。他还改了提示，提醒模型「先把推理写进 think 标签」。完整重跑很久，所以他又提供了改好的脚本和 CSV。`[1:34:22]`–`[1:35:53]`
 
-![加上格式奖励后的四张曲线：loss 几乎贴在 0；reward_avg 移动平均大约 1.3–1.5；回答长度先从高位下滑再回升向 1024；eval_acc 的柱子整体往下走](../slides/07-01-36-08.jpg)
+![加上格式奖励后的四张曲线：loss 几乎贴在 0；reward_avg 移动平均大约 1.3–1.5；回答长度先从高位下滑再回升向 1024；eval_acc 的柱子整体往下走](../slides/07-01-36-08.webp)
 
 > 损失非常稳、几乎贴着 0（他猜测可能因为已经是训过的推理模型）。长度一开始很高，随后下降再回升——他认为是被 **max_new_tokens=1024** 截断了：原始 Qwen3 习惯写更长，截短可能把准确率也带差。整体训练「看起来还行」，但评估准确率并没有变好。`[1:35:56]`–`[1:36:38]`
 
-![第二组曲线：format_reward_avg 升到接近 1；reward_avg 移动平均约 1.5、峰值可到 2；优势标准差还健康；熵在中后段明显升高](../slides/07-01-36-42.jpg)
+![第二组曲线：format_reward_avg 升到接近 1；reward_avg 移动平均约 1.5、峰值可到 2；优势标准差还健康；熵在中后段明显升高](../slides/07-01-36-42.webp)
 
 > 优势标准差看起来还有训练信号。**熵往上走并不理想**——模型可能被训差了，原因可能是截断，也可能是超参（也许需要更强的裁剪或更小的学习率）。关键观察：总奖励最大值是 2，移动平均大约 **1.5**；格式奖励平均几乎是 **1**。于是正确性奖励大概只有 **0.5** 左右。模型更愿意去拿「容易拿到的 think 标签分」，真正解题的那部分被忽略了。`[1:36:42]`–`[1:38:25]`
 
 因此他建议的练习不是继续无条件相加，而是改成 **只有答案已经正确时，才把格式分加进去**：答错一律 0，不给格式分；答对且标签也对，再给格式奖励作为加分。
 
-![条件格式奖励：if conditional_reward: format_reward *= rlvr_reward；然后 reward = rlvr_reward + format_reward_weight * format_reward。示范 1.0 *= 1.0 仍得 1.0](../slides/07-01-40-20.jpg)
+![条件格式奖励：if conditional_reward: format_reward *= rlvr_reward；然后 reward = rlvr_reward + format_reward_weight * format_reward。示范 1.0 *= 1.0 仍得 1.0](../slides/07-01-40-20.webp)
 
 > 用乘法把格式分「门控」在正确性上：`rlvr_reward` 为 0 时格式分被乘成 0；两者都是 1 时，格式分仍是 1，再按权重加回去。GitHub 上有参考实现，可以自己再跑一次看曲线有没有改善。`[1:38:25]`–`[1:40:48]`
 
@@ -266,13 +266,13 @@ H = -\sum_i p_i \log p_i
 
 他把本集实验规模说清楚：这里始终是 **4 条 rollout、max_new_tokens=1024**，在真实推理模型的尺度上偏小——外面有时会用成千上万、甚至更长的轨迹，rollout 数也可能再放大约 4 倍，好让 GRPO 的优势更稳。若你看到不稳定，不一定是算法写错，也可能只是设定太小，还看不出好处。`[1:40:48]`–`[1:41:51]`
 
-![练习题要求把格式奖励改成仅在 rlvr_reward 非 0 时才给；下方进入 7.6.3 More GRPO modifications, tips, and tricks，路线图最后一格打勾](../slides/07-01-41-52.jpg)
+![练习题要求把格式奖励改成仅在 rlvr_reward 非 0 时才给；下方进入 7.6.3 More GRPO modifications, tips, and tricks，路线图最后一格打勾](../slides/07-01-41-52.webp)
 
 > 书中说明：第 6 集实现了不含 KL、但带 clipped policy ratio 的 GRPO，本集又加了格式奖励作入门。接下来的技巧来自更大预算的论文，作为额外基线，而不是必须全部做完。`[1:41:52]`
 
 他点名几篇（完整引用在书的附录 A，正文按 Manning 体例不直接挂链接）：**DAPO**、**Dr. GRPO**（完整标题 *Understanding R1-Zero-Like Training*）、**DeepSeek V3.2**、**GDPO**、**GSPO**。屏幕上整理出 15 条，口播重点讲了其中一部分。`[1:41:57]`–`[1:43:24]`
 
-![书中 1–12 条改进清单，来源标注为 DAPO、Dr. GRPO、DeepSeek-V3.2 等](../slides/07-01-42-05.jpg)
+![书中 1–12 条改进清单，来源标注为 DAPO、Dr. GRPO、DeepSeek-V3.2 等](../slides/07-01-42-05.webp)
 
 按屏幕转录的要点（同一列表在下一页续到第 15 条）：
 
@@ -292,7 +292,7 @@ H = -\sum_i p_i \log p_i
 14. **在整段序列上做重要性采样和裁剪（GSPO）**，而不是只在 token 级。
 15. **直接裁剪重要性权重，而不是裁 token 更新（CISPO）**，让离策略校正更稳。
 
-![清单续页：第 3–15 条，以及补充材料链接 https://mng.bz/aV2v](../slides/07-01-42-18.jpg)
+![清单续页：第 3–15 条，以及补充材料链接 https://mng.bz/aV2v](../slides/07-01-42-18.webp)
 
 > 这些是论文里已经验证有益的技巧，仓库代码可以作为起点去做对照实验，但不是本集必须完成的作业。`[1:44:15]`–`[1:45:31]`
 

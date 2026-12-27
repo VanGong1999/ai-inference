@@ -66,7 +66,7 @@
 
 ## 1. 开场：vLLM v0.9.0 Highlights
 
-![What's new in vLLM v0.9.0 — Highlights](slides/01_whats_new_highlights.jpg)
+![What's new in vLLM v0.9.0 — Highlights](slides/01_whats_new_highlights.webp)
 
 录像切入即 **Michael Goin** 讲解 **What's new in vLLM v0.9.0**。幻灯抬头庆祝数字：
 
@@ -108,19 +108,19 @@
 
 讲解过程中画面短暂切到 **About vLLM** 与 **New vLLM blogs**（页码约 **5 / 8**），再回到 v0.9.0 正文。
 
-![About vLLM：安装与生态数字](slides/02_about_vllm_github.jpg)
+![About vLLM：安装与生态数字](slides/02_about_vllm_github.webp)
 
 - 安装：`$ uv pip install vllm --torch-backend=auto`
 - 标语区：**Millions of Downloads** · **>1000 Contributors** · **>20 Sponsors**
 - 模型族：Llama / Granite / Gemma / Qwen / DeepSeek / Mistral
 - 后端：CUDA / ROCm / Gaudi·XPU / TPU / Neuron / CPU
 
-![About vLLM：功能覆盖](slides/03_about_vllm_features.jpg)
+![About vLLM：功能覆盖](slides/03_about_vllm_features.webp)
 
 - **Fast and easy**：全关键模型族、SOTA 加速研究、多样硬件
 - **Full coverage**：Text / Embeddings / Multimodal / Reward / Rerank；量化 **INT8 / FP8 / INT4 / FP4 / KV Cache**；**CUTLASS / Triton / torch.compile**；Chunked Prefill / Prefix Caching / Multi LoRA / Speculative Decoding / Disaggregated Prefill；Tool·Function Calling / Structured Outputs；Tensor / Pipeline / Expert / Data Parallelism
 
-![New vLLM blogs 三篇](slides/04_new_blogs.jpg)
+![New vLLM blogs 三篇](slides/04_new_blogs.webp)
 
 三栏博客（标题与摘要以屏幕为准）：
 
@@ -132,7 +132,7 @@
 
 ## 3. v0.9.0：模型、性能与生产特性
 
-![Model Enhancements 与 Performance / Production](slides/05_whats_new_models_perf.jpg)
+![Model Enhancements 与 Performance / Production](slides/05_whats_new_models_perf.webp)
 
 同样抬头 **649 / 143 / 82**。两栏：
 
@@ -162,7 +162,7 @@
 
 ## 4. v0.9.0：Features / Hardwares
 
-![Features 与 Hardwares](slides/06_whats_new_features_hw.jpg)
+![Features 与 Hardwares](slides/06_whats_new_features_hw.webp)
 
 **Features（摘录）**
 
@@ -188,7 +188,7 @@
 
 ## 5. v0.9.0：Notable Changes / Security / Docs / Developer
 
-![Notable Changes / Security / Docs / Developer Facing](slides/07_whats_new_notable_security.jpg)
+![Notable Changes / Security / Docs / Developer Facing](slides/07_whats_new_notable_security.webp)
 
 **Notable Changes**
 
@@ -224,7 +224,7 @@ Michael 收尾：把场次交给 **Luka** 与 **Richard**。
 
 ## 6. 专题交接：torch.compile
 
-![Today's Special Topic 标题页](slides/08_special_topic_title.jpg)
+![Today's Special Topic 标题页](slides/08_special_topic_title.webp)
 
 红底标题页：
 
@@ -239,7 +239,7 @@ Michael 收尾：把场次交给 **Luka** 与 **Richard**。
 
 ## 7. What is torch.compile
 
-![What is torch.compile 代码示例](slides/09_what_is_torch_compile.jpg)
+![What is torch.compile 代码示例](slides/09_what_is_torch_compile.webp)
 
 定义（红字）：**Just-in-time compiler for PyTorch code**
 
@@ -261,7 +261,7 @@ fn(x, y)
 
 ## 8. Why use torch.compile
 
-![决策图：要不要手写 kernel](slides/10_why_use_decision.jpg)
+![决策图：要不要手写 kernel](slides/10_why_use_decision.webp)
 
 **Our value proposition：**
 
@@ -275,7 +275,7 @@ fn(x, y)
      - **No** → **Use torch.compile**
      - **Yes** → **Great!**
 
-![Gemma 3 推文与 TorchInductor Dashboard](slides/11_why_use_perf_examples.jpg)
+![Gemma 3 推文与 TorchInductor Dashboard](slides/11_why_use_perf_examples.webp)
 
 副标题：**Performance with the Flexibility of PyTorch**
 
@@ -295,7 +295,7 @@ fn(x, y)
 
 ## 9. How does torch.compile work（Dynamo / graph breaks）
 
-![TorchDynamo 捕获图与 guards](slides/12_how_dynamo_graph.jpg)
+![TorchDynamo 捕获图与 guards](slides/12_how_dynamo_graph.webp)
 
 前端 **TorchDynamo**：用自定义 Python bytecode interpreter 抓图，产出：
 
@@ -305,7 +305,7 @@ fn(x, y)
 
 示例把 `nn.Sequential(Linear→ReLU→Linear→ReLU)` 变成直线图上的 `linear / relu / linear / relu`。
 
-![graph break 语义](slides/13_how_graph_breaks.jpg)
+![graph break 语义](slides/13_how_graph_breaks.webp)
 
 副标题：**Our frontend (TorchDynamo) captures 1+ straightline graphs.**
 
@@ -325,21 +325,21 @@ def compiled_f_semantics(x):
 
 ## 10. Optimization highlights（fusion / matmul / CUDAGraphs）
 
-![Pointwise + reduction fusion 与 Triton 生成](slides/14_opt_pointwise_triton.jpg)
+![Pointwise + reduction fusion 与 Triton 生成](slides/14_opt_pointwise_triton.webp)
 
 1. **Pointwise + reduction fusion**
 2. **autotuning**（例如 block size 选择）
 
 源码 `x.sin().cos() + 1` 可被生成单个 Triton kernel（幻灯示例函数名 **`triton_poi_fused_add_cos_sin_0`**，`xnumel = 1024`）。
 
-![matmul selection and fusion](slides/15_opt_matmul_fusion.jpg)
+![matmul selection and fusion](slides/15_opt_matmul_fusion.webp)
 
 3. **matmul selection and fusion**
 
 - `mode="max-autotune"` 时，会对给定 matmul（及 pointwise epilogue）benchmark：**(1) torch.matmul** vs **(2) triton matmul** vs **(3) cutlass matmul**（后者藏在 config 后）
 - Triton 路径上，pointwise epilogue **可能被 fuse 进 matmul**
 
-![CUDAGraphs 要点](slides/16_opt_cudagraphs.jpg)
+![CUDAGraphs 要点](slides/16_opt_cudagraphs.webp)
 
 4. **CUDAGraphs**
 
@@ -353,7 +353,7 @@ def compiled_f_semantics(x):
 
 ## 11. vLLM 如何使用 torch.compile：默认开启与心智模型
 
-![默认开启与关闭方式](slides/17_vllm_default_on.jpg)
+![默认开启与关闭方式](slides/17_vllm_default_on.webp)
 
 - **torch.compile is on by default with vLLM V1 engine**
 - 关闭：传 **`--enforce-eager`**
@@ -366,7 +366,7 @@ vllm serve "Meta-Llama/meta-llama-3.2-8B"
 
 Python 侧示例（屏幕截断处可见 `SamplingParams(temperature=0.8, top_p=0.95)`，`model = "meta-llama/Llama-3.2-1B"`）。
 
-![编译器心智模型](slides/18_mental_model.jpg)
+![编译器心智模型](slides/18_mental_model.webp)
 
 副标题：**Simple mental model for compilation. We'll see how vLLM customizes it.**
 
@@ -378,7 +378,7 @@ model, example inputs  →  [frontend graph capture → backend optimizations]  
 
 ## 12. Caching：cold start / warm start
 
-![cold / warm start 缓存路径](slides/19_caching.jpg)
+![cold / warm start 缓存路径](slides/19_caching.webp)
 
 - Compilation **保证在开始服务请求前完成**
 - 多机部署：把 cache 目录拷到各机，加快 spin-up
@@ -394,13 +394,13 @@ model, example inputs  →  [frontend graph capture → backend optimizations]  
 
 ## 13. dynamic shapes、compile_sizes 与 autotuning
 
-![dynamic batch 与 compile_sizes 说明](slides/20_dynamic_shapes.jpg)
+![dynamic batch 与 compile_sizes 说明](slides/20_dynamic_shapes.webp)
 
 - 默认按 **dynamic batch size** 编译（同一图可用于多种 batch）
 - 对具体 batch **特化** 往往更快（尤其 **batch_size=1**）
 - 用 **`compile_sizes={1, 2, 4}`**（幻灯集合写法）控制还要为哪些 batch 再特化
 
-![compile_sizes 代码示例](slides/21_compile_sizes_code.jpg)
+![compile_sizes 代码示例](slides/21_compile_sizes_code.webp)
 
 ```bash
 vllm serve meta-llama/Llama-3.2-1B --compilation_config "{'compile_sizes': [1, 2, 4]}"
@@ -419,7 +419,7 @@ llm = LLM(model=model, compilation_config=compilation_config)
 
 ## 14. Piecewise CUDAGraphs
 
-![Piecewise CUDAGraphs 流程](slides/22_piecewise_cudagraphs.jpg)
+![Piecewise CUDAGraphs 流程](slides/22_piecewise_cudagraphs.webp)
 
 - CUDAGraphs：低开销重放一串 launch
 - **并非所有算子都支持**（例：**cascade attention**）
@@ -437,7 +437,7 @@ llm = LLM(model=model, compilation_config=compilation_config)
 
 ## 15. FlexAttention（coming soon）
 
-![FlexAttention 集成预告](slides/23_flex_attention.jpg)
+![FlexAttention 集成预告](slides/23_flex_attention.webp)
 
 副标题：**FlexAttention integration (coming soon)**
 
@@ -445,7 +445,7 @@ llm = LLM(model=model, compilation_config=compilation_config)
 - 变体经 **torch.compile** 降到 **fused FlashAttention** 风格 kernel
 - 右图对比 **Today**（稀疏绿块）vs **FlexAttention**（几乎填满组合空间）
 
-![FlexAttention 示例代码](slides/24_flex_examples.jpg)
+![FlexAttention 示例代码](slides/24_flex_examples.webp)
 
 ```python
 from torch.nn.attention.flex_attention import flex_attention
@@ -466,11 +466,11 @@ output = flex_attention(query, key, value, score_mod=relative_positional)
 
 ## 16. Custom passes：Why / Llama capture / SiLU-Mul+Quant
 
-![Custom passes 议程](slides/25_custom_passes_agenda.jpg)
+![Custom passes 议程](slides/25_custom_passes_agenda.webp)
 
 Luka 四段：**Why? / How? / Perf? / Status?**
 
-![Why custom passes](slides/26_custom_passes_why.jpg)
+![Why custom passes](slides/26_custom_passes_why.webp)
 
 **Performance/simplicity tradeoff**
 
@@ -483,13 +483,13 @@ Luka 四段：**Why? / How? / Perf? / Status?**
 - 涉及 **custom kernels** 的图变换
 - Inductor **尚无** 或不含的额外优化
 
-![LLaMa model capture example](slides/27_llama_capture.jpg)
+![LLaMa model capture example](slides/27_llama_capture.webp)
 
 - 模型定义可读 config、含控制流与抽象（`@support_torch_compile` 的 Llama 结构：Attention / MLP / RMSNorm…）
 - traced graph 可去掉 CPU 开销并 fuse，生成高效代码
 - 追问：**What if custom kernels are involved?**
 
-![SiLU-Mul + Quant fusion](slides/28_silumul_quant_fusion.jpg)
+![SiLU-Mul + Quant fusion](slides/28_silumul_quant_fusion.webp)
 
 - **SiLU-Mul**（橙）：激活
 - **Quantize**（绿）：量化 Linear 入口
@@ -500,13 +500,13 @@ Luka 四段：**Why? / How? / Perf? / Status?**
 
 ## 17. Custom passes：How / Perf / Status
 
-![Inductor pattern-matcher](slides/29_custom_passes_how.jpg)
+![Inductor pattern-matcher](slides/29_custom_passes_how.webp)
 
 - 用 **Inductor pattern-matcher** 做 **match-and-replace**
 - pattern / replacement 用 **fake tensors** trace，得到 **fx.Graph**
 - 幻灯示意：橙+绿两段 ops 被替换成黄色融合 op（涉及 `scaled_fp8_quant` 等 custom ops）
 
-![Perf：8xMI300 上 ~1%–8%](slides/30_custom_passes_perf.jpg)
+![Perf：8xMI300 上 ~1%–8%](slides/30_custom_passes_perf.webp)
 
 幻灯印刷要点：
 
@@ -521,7 +521,7 @@ Luka 四段：**Why? / How? / Perf? / Status?**
 
 口播：即便理想情况下融合空间也大约 **8%** 量级，因此实测接近上限的提升已经很好；到 **torch 2.7**，纯 torch 路线已经很强。
 
-![Status：已有 pass 与接入方式](slides/31_custom_passes_status.jpg)
+![Status：已有 pass 与接入方式](slides/31_custom_passes_status.webp)
 
 **Existing passes in vLLM**
 
@@ -546,7 +546,7 @@ Luka 四段：**Why? / How? / Perf? / Status?**
 
 ## 18. 问答
 
-![Let's have a discussion](slides/32_discussion.jpg)
+![Let's have a discussion](slides/32_discussion.webp)
 
 讨论页提示：Questions / Feedback / Feature requests / How are you using vLLM / How can we make office hours better。
 
@@ -561,7 +561,7 @@ Luka 四段：**Why? / How? / Perf? / Status?**
 - 还会存 **Triton kernels** 及其编译产物（**cubins**）——这部分可能到 **megabytes**，取决于编了多少 kernel
 - 跨机 / 共享存储拷贝 cache：**测过，能工作**；比权重小，但仍取决于你有多少存储
 
-![问答现场：autotuning](slides/34_qa_autotune.jpg)
+![问答现场：autotuning](slides/34_qa_autotune.webp)
 
 ### 18.2 Autotuning：每次 launch 都做吗？compile-time 还是 runtime？
 
@@ -600,7 +600,7 @@ vLLM 行为（更正后口径）：
 
 Michael：这些启发式也可能改进 vLLM 默认值（例如默认 chunked prefill size）。
 
-![问答现场：算术强度讨论](slides/35_qa_arithmetic.jpg)
+![问答现场：算术强度讨论](slides/35_qa_arithmetic.webp)
 
 ### 18.4 Inductor 是否「只靠模板」？如何看生成代码？
 
@@ -617,7 +617,7 @@ Michael：这些启发式也可能改进 vLLM 默认值（例如默认 chunked p
 - 环境变量 **`TORCH_LOGS=output_code`**（口播：`torch logs equals output code`）可 dump Inductor 产出的 Triton，便于对照
 - 有人观察到与 **计算/通信重叠** 相关的行为；Richard 表示自己也仍在学 streams 相关细节
 
-![问答现场：Inductor / fusion](slides/36_qa_inductor.jpg)
+![问答现场：Inductor / fusion](slides/36_qa_inductor.webp)
 
 ### 18.5 matmul 后的 elementwise：默认 fuse 吗？
 
@@ -642,7 +642,7 @@ Michael：这些启发式也可能改进 vLLM 默认值（例如默认 chunked p
 - 实践：**VLM** 上 vision encoder 往往不跑 compile / cudagraph，而在 **language backbone** 上跑——那里才是算力与带宽大头
 - 给尚未支持的模型加 compile，适合当 **good first issue**
 
-![问答现场：模型作者与多模态](slides/37_qa_model_authors.jpg)
+![问答现场：模型作者与多模态](slides/37_qa_model_authors.webp)
 
 ### 18.7 会不会更多用 CUTLASS codegen？
 
@@ -652,7 +652,7 @@ Michael：这些启发式也可能改进 vLLM 默认值（例如默认 chunked p
 
 ### 18.8 收尾
 
-![Get involved with the vLLM Community](slides/33_get_involved.jpg)
+![Get involved with the vLLM Community](slides/33_get_involved.webp)
 
 - 贡献 / 评论 PR / RFC / good first issue
 - 给 Office Hours 反馈

@@ -62,7 +62,7 @@ Percy 说周一 Tatsu 已经把 GPU 性能和各种「怪癖」讲了一遍。�
 
 屏幕先给出一张简化图：一边是片外大内存，一边是 GPU 芯片本身。然后是三代 NVIDIA 加速器的对照表。口播把 SM 数概括成「大约 100，介于 100 到 200」，具体数字以屏幕为准：
 
-![A100 / H100 / B200 硬件对照表，高亮 HBM 带宽一行](../slides/06/06-00-03-00.jpg)
+![A100 / H100 / B200 硬件对照表，高亮 HBM 带宽一行](../slides/06/06-00-03-00.webp)
 
 *课堂屏幕上的完整对照表。黄条停在 HBM bandwidth。`[0:03:00]`*
 
@@ -96,7 +96,7 @@ Percy 说周一 Tatsu 已经把 GPU 性能和各种「怪癖」讲了一遍。�
 - **Thread block**，也称 **concurrent thread array（CTA）**：一组线程。
 - **Grid**：thread block 的集合。
 
-![线程、线程块、网格，以及「为什么需要 thread block」](../slides/06/06-00-04-48.jpg)
+![线程、线程块、网格，以及「为什么需要 thread block」](../slides/06/06-00-04-48.webp)
 
 *编程模型三条定义，黄条停在 element-wise（如 GeLU）时线程最自然。`[0:04:48]`*
 
@@ -116,7 +116,7 @@ Percy 说周一 Tatsu 已经把 GPU 性能和各种「怪癖」讲了一遍。�
 
 Thread block 里的线程还要再分组：**每 32 个线程构成一个 warp**。例如 64 个线程的 block 有 2 个 warp。
 
-![Warp：32 线程 lockstep，控制发散必须串行，SM 可零开销切换 warp](../slides/06/06-00-11-15.jpg)
+![Warp：32 线程 lockstep，控制发散必须串行，SM 可零开销切换 warp](../slides/06/06-00-11-15.webp)
 
 *64 线程 = 2 个 warp。分支被画成先做完 A 再做 B。`[0:11:15]`*
 
@@ -133,7 +133,7 @@ SM 上同时住着多个 warp，由 warp scheduler 切换。一个 warp 卡住�
 
 课堂用检查器算了一个具体例子（输入是 128 线程/块 × 每线程 160 个寄存器，硬件是每 SM 65536 个寄存器、最多 64 个并发 warp）：
 
-![占用率检查器：20480、3 个 block、12 个 warp、occupancy = 0.1875](../slides/06/06-00-15-12.jpg)
+![占用率检查器：20480、3 个 block、12 个 warp、occupancy = 0.1875](../slides/06/06-00-15-12.webp)
 
 *检查器给出 occupancy = 0.1875。下方开始讲 shared memory 的 32 个 bank。`[0:15:12]`*
 
@@ -162,7 +162,7 @@ Shared memory 被分成 **32 个 bank，每个 4 字节宽**。每个时钟周�
 
 逻辑上你可以启动任意多个 thread block；物理上 SM 数是有限的。线程块按 **wave** 被调度到 SM 上。屏幕上的例子：
 
-![B200：148 个 SM 启动 160 个 block，第二波只剩 12 个；编程模型小结](../slides/06/06-00-19-40.jpg)
+![B200：148 个 SM 启动 160 个 block，第二波只剩 12 个；编程模型小结](../slides/06/06-00-19-40.webp)
 
 *wave 0 铺满，wave 1 是尾巴。黄条是小结：grid（HBM）→ thread block（shared memory）→ thread（registers）。`[0:19:40]`*
 
@@ -184,7 +184,7 @@ Shared memory 被分成 **32 个 bank，每个 4 字节宽**。每个时钟周�
 2. Make changes
 3. Benchmark and profile your code again
 
-![成功配方三条，上方是上一节的编程模型小结](../slides/06/06-00-22-18.jpg)
+![成功配方三条，上方是上一节的编程模型小结](../slides/06/06-00-22-18.webp)
 
 *讲义把这三步直接写在 `benchmarking_and_profiling()` 下面。`[0:22:18]`*
 
@@ -200,7 +200,7 @@ Shared memory 被分成 **32 个 bank，每个 4 字节宽**。每个时钟周�
 - **不要用 CPU 墙钟去给 GPU 计时**。正确做法是 `torch.cuda.Event(enable_timing=True)`：`start_event.record()`，跑计算，`end_event.record()`，然后 **`torch.cuda.synchronize()`** 等待 GPU 完成，再用 `start_event.elapsed_time(end_event)`。GPU 是异步的，不同步就会把启动开销或未完成的工作算错。
 - `elapsed_time` 的单位是 **毫秒**。下面所有检查器时间都按毫秒读。
 
-![benchmark：warmup、synchronize，再用 CUDA event 计时](../slides/06/06-00-24-35.jpg)
+![benchmark：warmup、synchronize，再用 CUDA event 计时](../slides/06/06-00-24-35.webp)
 
 *注释写着「Wait for CUDA threads to finish (important!)」。`[0:24:35]`*
 
@@ -211,7 +211,7 @@ Shared memory 被分成 **32 个 bank，每个 4 字节宽**。每个时钟周�
 
 先对 `dim=1024` 的 `a @ b` 测一次，再扫 `[256, 512, 1024, 2048, 4096, 8192]`：
 
-![matmul 随维度的检查器时间：小尺寸几乎平坦，之后接近立方](../slides/06/06-00-25-52.jpg)
+![matmul 随维度的检查器时间：小尺寸几乎平坦，之后接近立方](../slides/06/06-00-25-52.webp)
 
 *单独一次 1024 的 `result = 0.6566`；循环里的字典见下表。黄条是讲义注释。`[0:25:52]`*
 
@@ -234,7 +234,7 @@ Shared memory 被分成 **32 个 bank，每个 4 字节宽**。每个时钟周�
 
 你在 Python 里只写了 `a + b`，底下实际启动的是一个很长的名字：`vectorized_elementwise_kernel` + `CUDAFunctor_add`。屏幕上这次运行的汇总是 **Self CPU time total: 3.391 ms，Self CUDA time total: 4.960 µs**。加法本身极快，CUDA 时间只有微秒级，CPU 侧还能看到 `cudaLaunchKernel`、`cudaDeviceSynchronize` 等。
 
-![add(dim=2048) 的 profiler：elementwise add kernel](../slides/06/06-00-28-22.jpg)
+![add(dim=2048) 的 profiler：elementwise add kernel](../slides/06/06-00-28-22.webp)
 
 *`a + b` 对应 `CUDAFunctor_add`。`[0:28:22]`*
 
@@ -242,7 +242,7 @@ Shared memory 被分成 **32 个 bank，每个 4 字节宽**。每个时钟周�
 
 `a @ b` 也不是「一个永远相同的 matmul」。不同维度会调不同的 CUTLASS kernel：
 
-![matmul(dim=2048)：CUTLASS sm100、tile 64×64×16](../slides/06/06-00-28-58.jpg)
+![matmul(dim=2048)：CUTLASS sm100、tile 64×64×16](../slides/06/06-00-28-58.webp)
 
 *长名字里已经写着实现细节。这次 CUDA 总时间 **329.345 µs**。`[0:28:58]`*
 
@@ -252,7 +252,7 @@ Shared memory 被分成 **32 个 bank，每个 4 字节宽**。每个时钟周�
 
 对 **128**，同一家族，但 tile 变成 **32×32×16**，CUDA 总时间只剩 **4.544 µs**，CPU 总时间 **4.134 ms**（小矩阵时启动/同步开销相对更显眼）。
 
-![matmul(dim=128)：同一 CUTLASS 家族，tile 改为 32×32×16](../slides/06/06-00-29-00.jpg)
+![matmul(dim=128)：同一 CUTLASS 家族，tile 改为 32×32×16](../slides/06/06-00-29-00.webp)
 
 *Self CUDA time total: **4.544 µs**。下方开始写观察。`[0:29:00]`*
 
@@ -283,7 +283,7 @@ GeLU 常用更「计算机友好」的 **tanh 近似**：
 
 输入 `x = torch.tensor([1.])` 时，三个结果都是 **0.8412**。然后用 `run_operation1(dim=16384, ...)` 计时（一张 16384×16384 的随机矩阵上做 GeLU）：
 
-![三个 GeLU 的检查器：0.8412；时间 3.7583 / 0.6670 / 0.9388](../slides/06/06-00-32-18.jpg)
+![三个 GeLU 的检查器：0.8412；时间 3.7583 / 0.6670 / 0.9388](../slides/06/06-00-32-18.webp)
 
 *口播先说 naive「大概 3」，随即改口「I guess this is 3.75」。屏幕是 **3.7583**。`[0:32:18]`*
 
@@ -310,7 +310,7 @@ Profiler 解释了原因：
 - **CUDA**（NVIDIA）：你描述 **每个线程** 做什么。优点是细粒度、贴近硬件；代价是要自己管同步和 shared memory 等簿记。纯 element-wise 时 CUDA 甚至更直白。
 - **Triton**（OpenAI）：你描述 **每个 thread block** 做什么。对入门和本课足够强；如果要压榨最新硬件的每一个新特性，灵活度可能不够，本讲先不管。概念框架是：**把数据 load 进 shared memory，算完，写回 global memory（HBM）**。
 
-![CUDA 按线程写，Triton 按线程块写](../slides/06/06-00-38-48.jpg)
+![CUDA 按线程写，Triton 按线程块写](../slides/06/06-00-38-48.webp)
 
 *屏幕原文：CUDA「specify what each thread does」，Triton「specify what each thread block does」。`[0:38:48]`*
 
@@ -328,14 +328,14 @@ Triton 处在「PyTorch 里一张大矩阵直接 `@`」和「每个元素一条�
 - `BLOCK_SIZE = 1024`（这块里的线程数），`num_blocks = triton.cdiv(num_elements, BLOCK_SIZE)`。8192 / 1024 = **8** 个 block（口播「8000 维、8 个块」对应的是这个 8192 的例子）。
 - 启动：`triton_gelu_kernel[(num_blocks,)](x, y, num_elements, BLOCK_SIZE=BLOCK_SIZE)`。方括号里是 grid 形状。
 
-![主机侧 triton_gelu：检查器显示 num_elements = 8192](../slides/06/06-00-41-12.jpg)
+![主机侧 triton_gelu：检查器显示 num_elements = 8192](../slides/06/06-00-41-12.webp)
 
 *口播约成「8,000 维」，屏幕是 **8192**。示意图把向量切成 Block 0–3。`[0:41:12]`*
 
 
 核函数本身（`@triton.jit`）是本讲最简单的模板：
 
-![Triton GeLU kernel：program_id、offsets、mask、tl.load](../slides/06/06-00-42-32.jpg)
+![Triton GeLU kernel：program_id、offsets、mask、tl.load](../slides/06/06-00-42-32.webp)
 
 *指针、`pid`、`mask`，以及公式注释。`[0:42:32]`*
 
@@ -348,7 +348,7 @@ Triton 处在「PyTorch 里一张大矩阵直接 `@`」和「每个元素一条�
 5. 用常量 **0.79788456**（即 \(\sqrt{2/\pi}\)）和 **0.044715** 做 tanh 近似。Triton 没有 `tl.tanh`，用 \(\tanh(a) = (e^{2a}-1)/(e^{2a}+1)\)。
 6. `tl.store(y_ptr + offsets, y, mask=mask)`：写回 HBM。
 
-![GeLU 核的计算：0.79788456 与手工 tanh](../slides/06/06-00-45-45.jpg)
+![GeLU 核的计算：0.79788456 与手工 tanh](../slides/06/06-00-45-45.webp)
 
 *屏幕写明 `tl.tanh` 不存在，用指数折叠。`[0:45:45]`*
 
@@ -361,7 +361,7 @@ Triton 处在「PyTorch 里一张大矩阵直接 `@`」和「每个元素一条�
 
 Triton 编译到 **PTX（parallel thread execution）**，一种 GPU 汇编码。课上快速扫了生成文件，只要求抓住味道，不要求会手写。屏幕打开的文件头已经泄露不少信息：
 
-![生成的 PTX 文件头：LLVM NVPTX、.target sm_100a、.reqntid 128](../slides/06/06-00-51-10.jpg)
+![生成的 PTX 文件头：LLVM NVPTX、.target sm_100a、.reqntid 128](../slides/06/06-00-51-10.webp)
 
 *注释写 Generated by LLVM NVPTX Back-End；`.version 8.8`，`.target sm_100a`，函数名 `triton_gelu_kernel`。`[0:51:10]`*
 
@@ -391,7 +391,7 @@ Softmax 对矩阵的每一行做指数和归一化，用在 attention 和输出�
 
 Naive 的 PyTorch 写法按步骤计数读写：
 
-![naive softmax：每一步的读写，合计 5MN+M reads、3MN+2M writes](../slides/06/06-00-59-38.jpg)
+![naive softmax：每一步的读写，合计 5MN+M reads、3MN+2M writes](../slides/06/06-00-59-38.webp)
 
 *注释写明理论上只需 MN 读、MN 写，潜在 4×。`[0:59:38]`*
 
@@ -414,7 +414,7 @@ Triton 版把 **每一行做成一个 block**（行内要做 max / sum，行与�
 
 核里：`row_idx = tl.program_id(0)`，按 stride 算指针，`tl.load(..., other=float("-inf"))`——被 mask 掉的位置填 **-inf**，在 softmax 里等价于贡献 0。随后的 max / 减 / exp / sum / 除和 naive 几乎一样，再按 mask 写回。
 
-![triton_softmax_kernel：按行 load，mask 填 -inf，块内完成 max/exp/sum](../slides/06/06-01-03-45.jpg)
+![triton_softmax_kernel：按行 load，mask 填 -inf，块内完成 max/exp/sum](../slides/06/06-01-03-45.webp)
 
 *若整行能进一块，这段计算几乎就是把 naive PyTorch 原样搬进来。`[1:03:45]`*
 
@@ -429,14 +429,14 @@ Triton 版把 **每一行做成一个 block**（行内要做 max / sum，行与�
 - 每个线程按 tile 循环，本地累加；
 - 最后把各线程的累加器再做一次归约（shared memory 或 warp shuffle）。Triton 里 `tl.sum` 会处理这步，程序员不必手写同步。
 
-![行装不进一块：4096 列、block size 1024，拆成 4 个 tile](../slides/06/06-01-05-58.jpg)
+![行装不进一块：4096 列、block size 1024，拆成 4 个 tile](../slides/06/06-01-05-58.webp)
 
 *策略写在 `triton_row_sum_example()` 的导语里。`[1:05:58]`*
 
 
 为了好懂，课上从 softmax 换成 **row sum**。示意图用 `N = 12`、`BLOCK_SIZE = 4`：一行被切成三截 `T1 T2 T3 T4 | T1 T2 T3 T4 | T1 T2 T3 T4`，四个线程各自抱着累加器扫过三个 tile，最后 `tl.sum(acc)` 得到标量。
 
-![row_sum_kernel：按 tile 循环累加，最后 tl.sum](../slides/06/06-01-08-35.jpg)
+![row_sum_kernel：按 tile 循环累加，最后 tl.sum](../slides/06/06-01-08-35.webp)
 
 *注释里的 `N = 12, BLOCK_SIZE = 4` 就是示意图。`[1:08:35]`*
 
@@ -452,7 +452,7 @@ matmul 是深度学习的「面包和黄油」，被优化到极致。课上加�
 
 这和第 2 讲的算术强度定义一致：运算次数 / 传输字节，越高越好。常数强度通常意味着你被内存墙按在地上。
 
-![朴素 matmul：MKN 次 HBM 读，算术强度 O(1)；C4 与 C5 重复读同一段 A](../slides/06/06-01-14-48.jpg)
+![朴素 matmul：MKN 次 HBM 读，算术强度 O(1)；C4 与 C5 重复读同一段 A](../slides/06/06-01-14-48.webp)
 
 *屏幕原文 Bottleneck: M K N reads, M N writes；Arithmetic intensity: O(1)。`[1:14:48]`*
 
@@ -461,7 +461,7 @@ matmul 是深度学习的「面包和黄油」，被优化到极致。课上加�
 
 若能把整个 A、B 装进 shared memory，HBM 读降到 **O(MK + KN)**（平方级），强度变成 **O(n)**。第 2 讲把这当成可以希望的理想情况。问题是：A、B 通常 **根本装不进** shared memory。
 
-![理想做法：整表进 shared memory，读写变成 MK+KN 和 MN，强度 O(N)](../slides/06/06-01-16-30.jpg)
+![理想做法：整表进 shared memory，读写变成 MK+KN 和 MN，强度 O(N)](../slides/06/06-01-16-30.webp)
 
 *屏幕写 This yields the idealized O(N) arithmetic intensity；但也写明通常装不下。`[1:16:30]`*
 
@@ -474,7 +474,7 @@ matmul 是深度学习的「面包和黄油」，被优化到极致。课上加�
 
 额外福利：反正都要写核，输出写回 HBM 之前加一个 element-wise 激活几乎不花钱。这就是 **kernel fusion**。课上在累加器上做 `acc = tl.maximum(acc, 0.0)`，再 store。
 
-![融合福利：写核时顺手做激活；下面开始复习 stride](../slides/06/06-01-18-58.jpg)
+![融合福利：写核时顺手做激活；下面开始复习 stride](../slides/06/06-01-18-58.webp)
 
 *讲义举例甚至写了 `GeLU(A @ B)`；演示核用的是 ReLU。`[1:18:58]`*
 
@@ -493,7 +493,7 @@ matmul 是深度学习的「面包和黄油」，被优化到极致。课上加�
 
 「数据已经在 shared memory 里时，写法又变得像 PyTorch」：一句 `tl.dot` 就够了。索引运算看起来烦，算法形状应已清楚。
 
-![matmul_relu_kernel：指针矩阵、沿 K 的 tile 循环、tl.dot，最后 tl.maximum 做 ReLU](../slides/06/06-01-21-30.jpg)
+![matmul_relu_kernel：指针矩阵、沿 K 的 tile 循环、tl.dot，最后 tl.maximum 做 ReLU](../slides/06/06-01-21-30.webp)
 
 *越界 mask 填 0.0；指针每次沿 K 推进 `BLOCK_K`。`[1:21:30]`*
 
@@ -508,7 +508,7 @@ matmul 是深度学习的「面包和黄油」，被优化到极致。课上加�
 
 **本讲是「如何给单张 GPU 编程」的收束。下一讲进入多 GPU。**
 
-![例子阶梯与小结：element-wise → 行内归约 → 行外 tile → matmul tiling](../slides/06/06-01-22-32.jpg)
+![例子阶梯与小结：element-wise → 行内归约 → 行外 tile → matmul tiling](../slides/06/06-01-22-32.webp)
 
 *函数列表与 Summary 对应口播的难度阶梯。屏幕上的正确性层级是 PyTorch、Triton、PTX。`[1:22:32]`*
 

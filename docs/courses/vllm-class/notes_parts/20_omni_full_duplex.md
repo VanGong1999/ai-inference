@@ -30,15 +30,15 @@
 - **LISTEN / SPEAK**：MiniCPM-o 4.5 一类 native 模型自己决定是否发言；它和 `response.cancel`、VAD 打断是不同入口。
 - **Stream TTFP**：从输入开始到收到第一个音频包。TTFP 测的是首包到达，不是「真正开始回答」的交互质量。
 
-![标题页](../slides/20_ppt_01.jpg)
+![标题页](../slides/20_ppt_01.webp)
 
 *官方课件第 1 页。SI 在这里按课件标题理解为人机 / 语音交互，不另做扩展解释。*
 
-![目录（PPTX 第 20 页，页码 02/13）](../slides/20_ppt_20.jpg)
+![目录（PPTX 第 20 页，页码 02/13）](../slides/20_ppt_20.webp)
 
 *官方导出第 20 张，对应目录。正文：背景与交互、统一架构、性能与评测、工具调用与演进。附录：更细的架构、VAD 与打断、会话生命周期与恢复、跨机部署。*
 
-![社区共建](../slides/20_ppt_02.jpg)
+![社区共建](../slides/20_ppt_02.webp)
 
 *官方课件文件第 2 页（页码 01/13）。致谢 60+ 贡献者，160+ 相关 PR 已合入（截至 2026-10-07）。代表性 PR：Native duplex 运行时 #3907，Unified duplex 框架 #7413，OpenAI Realtime API #7285，Qwen3-Omni #7585，PersonaPlex #7695，Nemotron VoiceChat #6089，AURA #7633，取消后丢弃待发音频 #7644。贡献者 GitHub ID 以原页名单为准，这里不逐行抄录。*
 
@@ -46,13 +46,13 @@
 
 ## 第 1 章 交互体验：边听边说，并不只有一种做法
 
-![从半双工到全双工](../slides/20_ppt_03.jpg)
+![从半双工到全双工](../slides/20_ppt_03.webp)
 
 *官方课件第 3 页（页码 03/13）。时间线只说明先后和重叠，不是延迟或性能排名。摄像头轨道只代表具备视觉输入的示例。*
 
 两种模式都可以做 **流式响应**（增量输出文本与音频），这不是全双工独有的。全双工多出来的是：**助手回应期间仍持续接收新输入**；对 native duplex 模型，还可以结合新输入调整后续输出或让出话语权。不要把所有 turn-based execution 都叫做半双工。
 
-![不同模型如何处理实时交互](../slides/20_ppt_04.jpg)
+![不同模型如何处理实时交互](../slides/20_ppt_04.webp)
 
 *官方课件第 4 页。控制方式取决于模型能力与所选 demo，不是一张万能清单。*
 
@@ -65,7 +65,7 @@
 
 底下三张机制卡要分开读：**模型自主发言**（PersonaPlex、MiniCPM-o 4.5）、**本地停播**（AURA 按钮、Qwen VAD demo，推理仍可能继续）、**服务端取消**（Qwen3-Omni + Server VAD）。PersonaPlex 上，显式 cancel 会重置对话上下文，断连后需新建 session。备忘还提醒：本地停播本身并不等于取消推理；PersonaPlex 按 **80 ms** 音频单位时钟（24 kHz 下 1920 samples），这是 codec/模型帧长，不是端到端时延保证。
 
-![接口、会话与执行方式](../slides/20_ppt_05.jpg)
+![接口、会话与执行方式](../slides/20_ppt_05.webp)
 
 *官方课件第 5 页。接口承载会话交互；执行方式决定模型如何处理输入。基于 OpenAI Realtime 消息协议扩展全双工；视频输入、playback feedback、session resume 按模型提供。*
 
@@ -95,7 +95,7 @@
 
 ## 第 2 章 统一架构：会话控制、插件和有界输出
 
-![分层架构](../slides/20_ppt_06.jpg)
+![分层架构](../slides/20_ppt_06.webp)
 
 *官方课件第 6 页。Duplex WebSocket 与 Python 会话共用引擎侧会话控制、模型插件和有界输出传输。*
 
@@ -107,13 +107,13 @@
   - **Model Plugin**：声明能力，准备运行与采样参数；提供会话缓冲，构造 chunk / turn 输入；解释模型输出，适配后续 Stage 策略。
 - **Stage 执行进程**：Scheduler + Worker，负责计算、KV 与流式缓存。
 
-![全双工 workflow](../slides/20_ppt_07.jpg)
+![全双工 workflow](../slides/20_ppt_07.webp)
 
 *官方课件第 7 页。*
 
 建立会话时，EngineClient 先创建 handle + buffer，Manager 完成准入并共用该 buffer，再返回结果。之后用户的音视频以 command 进入 Runner mailbox，构造输入并提交 Stage；下一块输入持续到达，与 Stage 计算 / 输出交叠。Stage output 写入每会话的 output buffer，再经 `handle.events()` 泵到 API，变成文本 / 音频 playback。playback ACK 回到 Runner 更新播放进度。Native 模式把输入追加到持续请求，Turn-based 在 commit 后启动新请求，**两种模式均可持续接收输入**。Session event ACK 在 API 层处理；history 更新依模型能力而定。
 
-![从输入到语音：Stage 与状态](../slides/20_ppt_08.jpg)
+![从输入到语音：Stage 与状态](../slides/20_ppt_08.webp)
 
 *官方课件第 8 页。native duplex 续用计算状态；turn-based 根据历史构建新请求。PCM 是波形，audio tokens 是 codec 编码，KV 是 attention cache。*
 
@@ -124,7 +124,7 @@
 | AURA | turn-based · commit | PCM + 视频 | 对话历史：ASR 文本 + 视频片段 + 助手文本 | S0 ASR → S1 Thinker → S2 Talker → S3 Code2Wav |
 | Qwen3-Omni | turn-based · commit | PCM + 图像 | 对话历史：用户音频 + 图像 + 对话文本 | S0 Thinker → S1 Talker → S2 Code2Wav |
 
-![连接恢复](../slides/20_ppt_09.jpg)
+![连接恢复](../slides/20_ppt_09.webp)
 
 *官方课件第 9 页。支持 session resume 的是 MiniCPM-o 4.5、AURA、Qwen3-Omni 与 Nemotron VoiceChat。必须在 session 有效期间，重新连到同一个仍存活的 API 进程。事件 replay 依赖保留窗口；进程重启后要新建 session。PersonaPlex demo：断连后新建 session，并重新应用原有音色与 persona。*
 
@@ -146,7 +146,7 @@
 
 ## 第 3 章 性能、评测、工具调用和路线图
 
-![性能优化](../slides/20_ppt_10.jpg)
+![性能优化](../slides/20_ppt_10.webp)
 
 *官方课件第 10 页。原则是减少重复工作，让 GPU 更多时间用于有效计算。页上有 H100 Chat Completions 的 Audio RTF 曲线（Seed-TTS，2026-09-09 至 2026-10-08；虚线跨越无同配置测试记录的日期）。Audio RTF = 音频生成耗时 / 输出音频时长，按请求取平均，越低越好。具体曲线数值以原图为准，这里不从像素估数。*
 
@@ -157,7 +157,7 @@
 - **Session batching**：把多个会话的新音频帧合成一批。PersonaPlex。
 - **Incremental decoding**：保留解码状态，只处理新增 chunk。PersonaPlex。
 
-![从首包到持续交互质量](../slides/20_ppt_11.jpg)
+![从首包到持续交互质量](../slides/20_ppt_11.webp)
 
 *官方课件第 11 页。结合 OmniInteract、Omni-DuplexEval 与延迟、流式输出指标。比较时需统一计时窗口；覆盖范围因模型而异。*
 
@@ -166,13 +166,13 @@
 - **长会话与并发**：持续时长、session 数、峰值显存和资源回收。
 - **交互质量**：何时回应、回应内容、音视频理解。TTFP 不能替代「真正何时开始回答」的交互测评。
 
-![工具调用](../slides/20_ppt_12.jpg)
+![工具调用](../slides/20_ppt_12.webp)
 
 *官方课件第 12 页。基于已有路径扩展统一双工框架中的支持。*
 
 当前已支持：Qwen3-Omni Realtime 的工具调用解析（`/v1/realtime?duplex=0`）；Nemotron VoiceChat 在统一 native duplex 中的工具调用与结果回填。通用闭环是：模型输出工具名称 + 参数 → 应用执行外部函数 → 按 `call_id` 回填 → 模型续生成。接下来要明确执行期间是否继续接收用户输入、输出语音；处理打断、超时、重复及迟到结果，避免旧调用影响新一轮；框架提供公共逻辑，模型走 plugin。计划扩展 Qwen3-Omni unified duplex、AURA 与 JoyAI。
 
-![Roadmap](../slides/20_ppt_13.jpg)
+![Roadmap](../slides/20_ppt_13.webp)
 
 *官方课件第 13 页（页码 13/13）。*
 
@@ -182,15 +182,15 @@
 
 ## 附录
 
-![A1 更细的执行链路](../slides/20_ppt_14.jpg)
+![A1 更细的执行链路](../slides/20_ppt_14.webp)
 
 *官方课件第 14 页。普通输出经每个 session 的有界 buffer 传递，由 API 与 Orchestrator 线程共用。PersonaPlex 示例里 Talker（Stage 0）到 Mimi Code2Wav（Stage 1）在同机用共享内存传音频编码。StagePool 选择 replica 并保持 request affinity；replica 可以在本机或远端，走 ZMQ。*
 
-![A3 Acoustic VAD 与 Semantic VAD](../slides/20_ppt_15.jpg)
+![A3 Acoustic VAD 与 Semantic VAD](../slides/20_ppt_15.webp)
 
 *官方课件第 15 页（页码 A3）。常见组合是 Acoustic VAD 检测停顿，再由 turn-end detector 判断是否说完。开源例子：SILERO VAD + PIPECAT SMART TURN v3.2。页上的句子是「帮我订明天的……［停顿］……去北京的机票。」Silero 区分语音 / 非语音，Smart Turn 判断话轮是否完整。VAD 可减少非语音噪声误触发；音频降噪和打断意图识别是独立能力。Server VAD 的 commit / cancel 策略由 Runner 执行，检测计算在其事件循环之外。较重的语义模型计划接入 Omni Stage；当前 Acoustic VAD 走 CPU thread pool。*
 
-![A4 断连、cancel 与 close](../slides/20_ppt_16.jpg)
+![A4 断连、cancel 与 close](../slides/20_ppt_16.webp)
 
 *官方课件第 16 页。MiniCPM、AURA、Qwen3-Omni 与 Nemotron 支持活跃会话续接；PersonaPlex 断连即关闭会话。默认：断连 grace **30s**，idle TTL **300s**，replay **60s / 8 MiB**。客户端需另行停止已缓存的播放音频。*
 
@@ -200,17 +200,17 @@
 | `response.cancel` | 终止生成，丢弃尚未发出的输出 | session 保留；PersonaPlex 重置模型上下文 |
 | `session.close` / lease 过期 | 终止并清理关联请求 | 会话结束，需新建 |
 
-![A5 跨机部署](../slides/20_ppt_17.jpg)
+![A5 跨机部署](../slides/20_ppt_17.webp)
 
 *官方课件第 17 页。单个 API worker 持有 duplex session；Head 连接本机及已注册的 headless Stage。**duplex 当时不支持多 API worker**，跨机传输需配置网络 connector。*
 
 步骤：统一模型拓扑并设 `session_mode: duplex`；stage-id 0 启动 Head（单个 API worker + 本机 Stage），给出 master 地址；其他节点以同一 master、各自 stage-id 启动 headless 并向 OmniMaster 注册。
 
-![A6 参考代码入口](../slides/20_ppt_18.jpg)
+![A6 参考代码入口](../slides/20_ppt_18.webp)
 
 *官方课件第 18 页。阅读时按层找：`OmniDuplexSessionHandler`（协议与 replay）、`DuplexOmni` / `DuplexSessionHandle`、`DuplexOmniEngine` / `DuplexOutputBuffer`、`DuplexSessionManager` / `DuplexSessionRunner`、`DuplexOrchestrator` / `StagePool`，以及 Scheduler / Model Worker。*
 
-![A2 模型发言决策与 VAD 打断](../slides/20_ppt_19.jpg)
+![A2 模型发言决策与 VAD 打断](../slides/20_ppt_19.webp)
 
 *官方课件第 19 页（页码 A2；在 PPTX 里排在若干附录之后）。LISTEN 是模型决策，和两条取消路径不同。*
 

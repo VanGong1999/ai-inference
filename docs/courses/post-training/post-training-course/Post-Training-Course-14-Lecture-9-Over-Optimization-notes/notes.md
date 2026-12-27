@@ -70,7 +70,7 @@
 
 ## 1. 开场：为什么要关心过优化
 
-![Lecture 9 标题页](slides/01_title.jpg)
+![Lecture 9 标题页](slides/01_title.webp)
 
 Nathan 开场：这是第九讲，主题是 **over-optimization（过优化）**，同时是一堂历史课——**RLHF 为什么在训练模型这件事上落下坏名声**，以及后来走到了哪里。他觉得这个题目适合用来理解这些年 **post-training** 的状态如何变化。
 
@@ -80,7 +80,7 @@ Nathan 开场：这是第九讲，主题是 **over-optimization（过优化）**
 
 ## 2. 2025 年 4 月：生产环境里的极端谄媚
 
-![April 2025 extreme sycophancy in production](slides/02_sycophancy_april2025.jpg)
+![April 2025 extreme sycophancy in production](slides/02_sycophancy_april2025.webp)
 
 投影片标题：**April 2025: Extreme sycophancy in production**。
 
@@ -101,7 +101,7 @@ Nathan 开场：这是第九讲，主题是 **over-optimization（过优化）**
 
 ## 3. OpenAI 复盘：三件依次出错的事
 
-![The OpenAI postmortem](slides/03_openai_postmortem.jpg)
+![The OpenAI postmortem](slides/03_openai_postmortem.webp)
 
 投影片：**The OpenAI postmortem**。OpenAI 发了一篇异常坦诚的复盘。三件事 **依次** 出错：
 
@@ -125,7 +125,7 @@ Nathan 开场：这是第九讲，主题是 **over-optimization（过优化）**
 
 ## 4. 本集主张与计划
 
-![This lecture](slides/04_this_lecture.jpg)
+![This lecture](slides/04_this_lecture.webp)
 
 左侧主张：
 
@@ -148,7 +148,7 @@ Nathan 开场：这是第九讲，主题是 **over-optimization（过优化）**
 
 ## 5. 词汇史：“just style” / style transfer
 
-![Some vocabulary just style / style transfer](slides/05_just_style.jpg)
+![Some vocabulary just style / style transfer](slides/05_just_style.webp)
 
 投影片：**Some vocabulary (history): “Just style” / “style transfer”**。
 
@@ -170,7 +170,7 @@ Nathan 开场：这是第九讲，主题是 **over-optimization（过优化）**
 
 ## 6. Goodhart 定律：奖励是代理
 
-![Goodhart’s law the reward is a proxy](slides/06_goodhart.jpg)
+![Goodhart’s law the reward is a proxy](slides/06_goodhart.webp)
 
 投影片：**Goodhart’s law: The reward is a proxy**。
 
@@ -196,7 +196,7 @@ Nathan 开场：这是第九讲，主题是 **over-optimization（过优化）**
 
 ## 7. 过优化 vs 过拟合
 
-![Over-optimization v. overfitting](slides/07_overopt_vs_overfit.jpg)
+![Over-optimization v. overfitting](slides/07_overopt_vs_overfit.webp)
 
 左右对照：
 
@@ -219,7 +219,7 @@ Nathan 开场：这是第九讲，主题是 **over-optimization（过优化）**
 
 ## 8. 过优化的典型曲线形状
 
-![The shape of over-optimization](slides/08_shape.jpg)
+![The shape of over-optimization](slides/08_shape.webp)
 
 左侧示意图：
 
@@ -237,7 +237,7 @@ Nathan 开场：这是第九讲，主题是 **over-optimization（过优化）**
 
 ## 9. Gao et al.：奖励模型过优化的标度律
 
-![Scaling laws for RM over-optimization Best-of-N and RL](slides/09_gao_bon_rl.jpg)
+![Scaling laws for RM over-optimization Best-of-N and RL](slides/09_gao_bon_rl.webp)
 
 标题：**Scaling laws for RM over-optimization (seminal paper)**。两张图：
 
@@ -254,7 +254,7 @@ Nathan 开场：这是第九讲，主题是 **over-optimization（过优化）**
 
 图例里奖励模型规模大致为：**3M、12M、25M、42M、85M、300M、680M、1.2B、3B**。线型区分 **Proxy**（虚线）与 **Gold**（实线），另有 **Gold (Fit)**。
 
-![Scaling laws setup gold vs proxy](slides/10_gao_setup.jpg)
+![Scaling laws setup gold vs proxy](slides/10_gao_setup.webp)
 
 下一页把 RL 那张图放到左边，右边讲设定。因为训练过程中向人类查询太贵：
 
@@ -274,7 +274,7 @@ Nathan 开场：这是第九讲，主题是 **over-optimization（过优化）**
 
 ## 10. 另一种测法：训练偏好模型 vs 测试偏好模型
 
-![Measuring it train vs test reward models](slides/11_anthropic_train_test.jpg)
+![Measuring it train vs test reward models](slides/11_anthropic_train_test.webp)
 
 投影片：**Measuring it: Train vs. test reward models**。图题：**RLHF Robustness Study**；上轴 **Thousand RL Training Samples**（0–250），下轴 \(\sqrt{D_{\mathrm{KL}}(\mathrm{policy}\,\|\,\mathrm{policy}_0)}\)。
 
@@ -296,7 +296,7 @@ Nathan 觉得这是 Anthropic 论文里更细致的好例子，但此后这类�
 
 ## 11. 过优化后的模型听起来怎样
 
-![What over-optimized models sound like](slides/12_signatures.jpg)
+![What over-optimized models sound like](slides/12_signatures.webp)
 
 投影片：**What over-optimized models sound like**。早期聊天模型里反复出现的签名：
 
@@ -317,7 +317,7 @@ Nathan 觉得这是 Anthropic 论文里更细致的好例子，但此后这类�
 
 ## 12. 过度拒答：“Too much RLHF”？
 
-![An example over-refusals too much RLHF](slides/13_over_refusals.jpg)
+![An example over-refusals too much RLHF](slides/13_over_refusals.webp)
 
 投影片：**An example, over-refusals: “Too much RLHF”?**
 
@@ -342,7 +342,7 @@ Nathan 觉得这是 Anthropic 论文里更细致的好例子，但此后这类�
 
 ## 13. 为何发生，以及什么有帮助
 
-![Why it happens and what helps](slides/14_why_helps.jpg)
+![Why it happens and what helps](slides/14_why_helps.webp)
 
 投影片：**Why it happens, and what helps**。
 
@@ -378,7 +378,7 @@ Nathan 觉得这是 Anthropic 论文里更细致的好例子，但此后这类�
 
 ## 14. 旁注：Schulman 的 ICML 2023 邀请报告
 
-![Aside go watch this talk Schulman](slides/15_schulman.jpg)
+![Aside go watch this talk Schulman](slides/15_schulman.webp)
 
 投影片：**Aside: Go watch this talk**。
 
@@ -394,7 +394,7 @@ One of the great ones on this topic.
 
 ## 15. 过优化会促成错位
 
-![Over-optimization enables misalignment](slides/16_misalignment.jpg)
+![Over-optimization enables misalignment](slides/16_misalignment.webp)
 
 投影片：**Over-optimization enables misalignment**。
 
@@ -416,7 +416,7 @@ One of the great ones on this topic.
 
 口播：第二部分是 RLHF 的另一段故事——文献如何逐渐知道，RLHF 里的后训练 **不只是风格**。2023 年有 superficial alignment hypothesis 这类论文、以及说底座模型就是一切的小数据叙事；文献花了很长时间，才从一些把影响力困在边缘的失败模式里走出来。于是可以看：偏好调优到底改了什么。
 
-![Same base model what did preference tuning change](slides/17_library.jpg)
+![Same base model what did preference tuning change](slides/17_library.webp)
 
 投影片：**Same base model – what did preference tuning change?**
 
@@ -437,7 +437,7 @@ One of the great ones on this topic.
 
 ## 17. Style as substance：风格本身可以是实质价值
 
-![Style as substance](slides/18_style_substance.jpg)
+![Style as substance](slides/18_style_substance.webp)
 
 投影片：**Style as substance**。
 
@@ -457,7 +457,7 @@ RLHF 历史上有一段，是在说服人们：风格有时确实有用，而不
 
 ## 18. 闲聊平衡：许多聊天评测很容易被刷
 
-![The chattiness balance](slides/19_chattiness.jpg)
+![The chattiness balance](slides/19_chattiness.webp)
 
 投影片：**The chattiness balance – many chat evals were easy to overfit**。
 
@@ -483,7 +483,7 @@ RLHF 历史上有一段，是在说服人们：风格有时确实有用，而不
 
 ## 19. 被长度刷过的排行榜
 
-![Length-gamed leaderboards](slides/20_length_leaderboards.jpg)
+![Length-gamed leaderboards](slides/20_length_leaderboards.webp)
 
 投影片：**Length-gamed leaderboards**。
 
@@ -506,7 +506,7 @@ RLHF 历史上有一段，是在说服人们：风格有时确实有用，而不
 
 ## 20. Llama 4 的 Chatbot Arena 特供版
 
-![Llama 4’s Chatbot Arena special April 2025](slides/21_llama4.jpg)
+![Llama 4’s Chatbot Arena special April 2025](slides/21_llama4.webp)
 
 投影片：**Llama 4’s Chatbot Arena special (April 2025)**。
 
@@ -523,7 +523,7 @@ Meta 的 Llama 4 发布（在一个 **周六**）头条是 Maverick **Elo 1417 �
 
 ## 21. 为什么 RLHF 会让答案变长？
 
-![Why does RLHF make answers longer](slides/22_why_longer.jpg)
+![Why does RLHF make answers longer](slides/22_why_longer.webp)
 
 投影片：**Why does RLHF make answers longer?**
 
@@ -537,7 +537,7 @@ Meta 的 Llama 4 发布（在一个 **周六**）头条是 Maverick **Elo 1417 �
 
 ## 22. 做对了，偏好调优也会提升能力
 
-![Done right preference tuning helps capabilities](slides/23_done_right.jpg)
+![Done right preference tuning helps capabilities](slides/23_done_right.webp)
 
 投影片：**Done right, preference tuning helps capabilities/skills too**。
 
@@ -558,7 +558,7 @@ Meta 的 Llama 4 发布（在一个 **周六**）头条是 Maverick **Elo 1417 �
 
 ## 23. 课程进度与收尾
 
-![The course so far](slides/24_course_so_far.jpg)
+![The course so far](slides/24_course_so_far.webp)
 
 投影片 **The course so far**：
 

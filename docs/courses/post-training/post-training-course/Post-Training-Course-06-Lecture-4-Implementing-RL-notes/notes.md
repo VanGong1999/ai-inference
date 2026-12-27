@@ -69,15 +69,15 @@
 
 ## 1. 开场：从数学到能跑的代码
 
-![Lecture 4 标题页](slides/01_title.jpg)
+![Lecture 4 标题页](slides/01_title.webp)
 
 Nathan 把本集定位为 **Chapter 6 的 Part 2**：早上刚录完更偏数学与直觉的 Lecture 3，本集转向 **实现、调试、真正跑起来的 RL for LLMs**。口播：按「每分钟投入」计，这两讲 RL 会是整门课他花时间最多的部分；书里 RL 章也是他最骄傲、最长的一章（“crown jewel”）。
 
 他坦言：**没法在一集里讲完 frontier lab 规模化 RL 的全部答案**，但可以分享大量实战经验。最难的 bug 往往 **不是公式写错**，而是 **静默实现错误**——错误 mask、过期 cache、张量 shape 对不齐。数据与 scaling 的边角高度依赖具体代码库，本集无法穷尽，但仍有大量可迁移要点。
 
-![课程地图：高亮 Reinforcement learning](slides/02_course_map.jpg)
+![课程地图：高亮 Reinforcement learning](slides/02_course_map.webp)
 
-![From math to code：记号提醒](slides/03_from_math_to_code.jpg)
+![From math to code：记号提醒](slides/03_from_math_to_code.webp)
 
 **记号提醒**（与书 Chapter 6 一致）：
 
@@ -90,7 +90,7 @@ Nathan 把本集定位为 **Chapter 6 的 Part 2**：早上刚录完更偏数学
 
 ## 2. 本集覆盖范围
 
-![What this lecture covers](slides/04_outline.jpg)
+![What this lecture covers](slides/04_outline.webp)
 
 大纲六块：
 
@@ -101,13 +101,13 @@ Nathan 把本集定位为 **Chapter 6 的 Part 2**：早上刚录完更偏数学
 5. **Training infrastructure** — on/off-policy、同步 vs 异步  
 6. **Practical considerations** — 数值稳定性、监控指标、开源代码库  
 
-![分隔页：Translating the policy gradient into code](slides/05_section_pg_code.jpg)
+![分隔页：Translating the policy gradient into code](slides/05_section_pg_code.webp)
 
 ---
 
 ## 3. 回顾：策略梯度与各算法损失族
 
-![Recall: The policy gradient](slides/06_recall_policy_gradient.jpg)
+![Recall: The policy gradient](slides/06_recall_policy_gradient.webp)
 
 目标与梯度：
 
@@ -118,7 +118,7 @@ J(\theta)=\mathbb{E}_{\tau\sim p_\theta}[R(\tau)],\qquad
 
 白话：**每个 token 上，先算「让它更可能」的方向 \(\nabla\log\pi\)，再乘「它有多好」的标量 \(\Psi_t\)**。
 
-![Recall: 各算法损失族](slides/07_recall_pg_algorithms.jpg)
+![Recall: 各算法损失族](slides/07_recall_pg_algorithms.webp)
 
 同一族 **带负号的损失**（因为优化器做 minimize），差别在 \(\Psi_t\) 与更新如何被约束：
 
@@ -133,7 +133,7 @@ J(\theta)=\mathbb{E}_{\tau\sim p_\theta}[R(\tau)],\qquad
 
 口播自纠：屏幕上「有的像梯度、有的像目标」混排，他记下要改幻灯片——**以更新后的官方 PDF 为准**。
 
-![Why losses are sums of log-probs](slides/08_why_sums_of_logprobs.jpg)
+![Why losses are sums of log-probs](slides/08_why_sums_of_logprobs.webp)
 
 Lecture 3 已证明 \(\nabla\log p_\theta(\tau)=\sum_t\nabla\log\pi_\theta(a_t\mid s_t)\)。代码里只要算出 **log-probs**，让 autodiff 搞定梯度：
 
@@ -149,7 +149,7 @@ loss.backward()  # → ∑ Ψ_t ∇ log π
 
 ## 4. 计算 log-probabilities
 
-![Computing log-probabilities expanded](slides/09_logprobs_expanded.jpg)
+![Computing log-probabilities expanded](slides/09_logprobs_expanded.webp)
 
 **基石步骤**（全程 log-space，避免大量小概率相乘下溢）：
 
@@ -162,7 +162,7 @@ loss.backward()  # → ∑ Ψ_t ∇ log π
 
 > Alt / 口播注意：切片请读作「logits 去掉末位」「labels = input_ids 去掉首位」——笔记图片 alt 避免未转义方括号。
 
-![Computing log-probabilities compact helper](slides/10_logprobs_compact.jpg)
+![Computing log-probabilities compact helper](slides/10_logprobs_compact.webp)
 
 实践中压成 helper `compute_log_probs(...)`：返回 **整段**（prompt+completion）的 per-token log-probs，**mask 稍后做**。
 
@@ -177,7 +177,7 @@ loss.backward()  # → ∑ Ψ_t ∇ log π
 
 ## 5. REINFORCE 与 RLOO 的代码形态
 
-![The REINFORCE loss in code](slides/11_reinforce_loss.jpg)
+![The REINFORCE loss in code](slides/11_reinforce_loss.webp)
 
 最简策略梯度：
 
@@ -190,7 +190,7 @@ loss = -(advantages * seq_log_probs).mean()
 - 正 advantage → 抬高该序列概率；负 → 压低。  
 - 这里的 `.mean()` **怎么把 per-token 收成标量**，后面 **loss aggregation** 会证明它远比看起来重要。
 
-![RLOO in code](slides/12_rloo_code.jpg)
+![RLOO in code](slides/12_rloo_code.webp)
 
 **RLOO（REINFORCE Leave-One-Out）**：
 
@@ -200,13 +200,13 @@ loss = -(advantages * seq_log_probs).mean()
 
 相对「整 batch 一个均值 baseline」的朴素 REINFORCE，**per-prompt leave-one-out 更能降方差**。口播称这是一个「clever little trick」。
 
-![分隔页：Proximal policy optimization](slides/13_section_ppo.jpg)
+![分隔页：Proximal policy optimization](slides/13_section_ppo.webp)
 
 ---
 
 ## 6. 为什么还要上 PPO
 
-![Recall: PPO clipped surrogate + GAE](slides/14_recall_ppo.jpg)
+![Recall: PPO clipped surrogate + GAE](slides/14_recall_ppo.webp)
 
 要最小化的 clipped surrogate：
 
@@ -226,7 +226,7 @@ L^{\mathrm{CLIP}}(\theta)=-\mathbb{E}_t\Big[\min\big(\rho_t A_t,\;\mathrm{clip}(
 
 口播：录制时指出本页曾 **把 objective 与 loss 的负号混在一起**，会事后改——**以官方更新 PDF 为准**。
 
-![Why pay the cost of PPO](slides/15_why_pay_ppo.jpg)
+![Why pay the cost of PPO](slides/15_why_pay_ppo.webp)
 
 相对 REINFORCE/RLOO，PPO 买到的是：
 
@@ -240,7 +240,7 @@ L^{\mathrm{CLIP}}(\theta)=-\mathbb{E}_t\Big[\min\big(\rho_t A_t,\;\mathrm{clip}(
 
 ## 7. PPO 训练循环与奖励塑形
 
-![PPO training loop in code](slides/16_ppo_training_loop.jpg)
+![PPO training loop in code](slides/16_ppo_training_loop.webp)
 
 每个 batch 的伪代码骨架：
 
@@ -255,7 +255,7 @@ L^{\mathrm{CLIP}}(\theta)=-\mathbb{E}_t\Big[\min\big(\rho_t A_t,\;\mathrm{clip}(
 
 关键细节：RM 给的是 **序列标量**，KL 是 **逐 token**——必须在塑形阶段对齐。
 
-![From scalar reward to per-token returns](slides/17_scalar_to_per_token.jpg)
+![From scalar reward to per-token returns](slides/17_scalar_to_per_token.webp)
 
 \[
 r_t=\begin{cases}
@@ -272,7 +272,7 @@ R(x,y)-\beta\,\mathrm{KL}_t & t=T\\
 
 ## 8. Rollout 缓存 vs 逐步重算
 
-![What a PPO step uses](slides/18_what_ppo_step_uses.jpg)
+![What a PPO step uses](slides/18_what_ppo_step_uses.webp)
 
 Rollout 阶段必须存好：
 
@@ -285,7 +285,7 @@ Rollout 阶段必须存好：
 | Ref log-probs | `(B, L)` | KL |
 | Rewards | `(B,)` 或 `(B, L)` | advantage |
 
-![Cached vs recomputed](slides/19_cached_vs_recomputed.jpg)
+![Cached vs recomputed](slides/19_cached_vs_recomputed.webp)
 
 - **缓存（冻结）**：token、mask、old log-probs、old values、ref log-probs、RM 奖励  
 - **每步重算**：当前 \(\log\pi_\theta\)、当前 \(V_\phi\)  
@@ -296,11 +296,11 @@ Rollout 阶段必须存好：
 
 ## 9. GAE、clipped policy loss、多 epoch
 
-![Computing advantages with GAE](slides/20_gae_code.jpg)
+![Computing advantages with GAE](slides/20_gae_code.webp)
 
 代码从后向前扫时间步：TD 残差 \(\delta\) → 指数衰减累加 GAE；`targets = advantages + values_old`；**advantages / targets 都要 detach**。幻灯片注明：示例为「仅终端奖励」简化版；若有 KL 塑形，应在循环前把 \(-\beta\cdot\mathrm{KL}_t\) 加进每步奖励。
 
-![PPO policy loss in code](slides/21_ppo_policy_loss.jpg)
+![PPO policy loss in code](slides/21_ppo_policy_loss.webp)
 
 ```python
 ratio = torch.exp(new_per_token_logps - per_token_logps)  # 缓存的 old
@@ -312,7 +312,7 @@ pg_loss = torch.max(pg_losses1, pg_losses2)
 
 因为最小化的是 **带负号的损失**，`torch.max` 选出更悲观的一支——对应文献里 surrogate 的 `min`。这防止一次更新冲太猛。
 
-![Multiple epochs and minibatches](slides/22_multiple_epochs.jpg)
+![Multiple epochs and minibatches](slides/22_multiple_epochs.webp)
 
 Clip 何时触发：只要 \(\pi_\theta\) 已相对 \(\pi_{\mathrm{old}}\) 漂移。两条机制：
 
@@ -325,15 +325,15 @@ Clip 何时触发：只要 \(\pi_\theta\) 已相对 \(\pi_{\mathrm{old}}\) 漂�
 
 ## 10. Value loss、联合目标与 whitening
 
-![Value function targets](slides/23_value_targets.jpg)
+![Value function targets](slides/23_value_targets.webp)
 
 Critic 拟合 GAE 得到的 returns / targets（屏幕公式与实现细节以投影片为准）。
 
-![PPO critic loss in code](slides/24_ppo_critic_loss.jpg)
+![PPO critic loss in code](slides/24_ppo_critic_loss.webp)
 
 常见写法：对 value 预测与 target 做 MSE；许多实现还会对 value 做 **clip**（相对 old value），进一步限制 critic 步长。
 
-![PPO-RLHF combined objective](slides/25_ppo_combined_objective.jpg)
+![PPO-RLHF combined objective](slides/25_ppo_combined_objective.webp)
 
 ```python
 per_token_loss = pg_loss + vf_coef * vf_loss
@@ -343,11 +343,11 @@ loss = ((per_token_loss * completion_mask).sum(dim=1) /
 
 要点：在经典 PPO-RLHF 设定里，**KL 进奖励塑形，而不是单独一项 loss**；`vf_coef` 常约 **0.5–1.0**。
 
-![Advantage whitening](slides/26_advantage_whitening.jpg)
+![Advantage whitening](slides/26_advantage_whitening.webp)
 
 在 completion mask 内把 advantage **零均值、单位方差** 归一化。没有 whitening 时，整批奖励偏高/偏低会让梯度尺度乱飘。
 
-![Value function initialization](slides/27_value_init.jpg)
+![Value function initialization](slides/27_value_init.webp)
 
 - **从 RM backbone 初始化**（InstructGPT / Tülu 3 传统）：起步就接近真实奖励尺度  
 - **从 SFT + 随机 value head**：便宜，但早期不稳  
@@ -359,7 +359,7 @@ loss = ((per_token_loss * completion_mask).sum(dim=1) /
 
 ## 11. PPO 超参、batch size 与调试清单
 
-![PPO hyperparameters](slides/28_ppo_hyperparams.jpg)
+![PPO hyperparameters](slides/28_ppo_hyperparams.webp)
 
 幻灯片给出的 **示意范围**（非普适默认）：
 
@@ -373,7 +373,7 @@ loss = ((per_token_loss * completion_mask).sum(dim=1) /
 | LR | \(1\times10^{-6}\)–\(5\times10^{-6}\) | **远低于 SFT** |
 | Batch | 256–1024 prompts | 越大方差越低 |
 
-![Why batch size matters more in RL](slides/29_batch_size_rl.jpg)
+![Why batch size matters more in RL](slides/29_batch_size_rl.webp)
 
 监督学习梯度噪声「还好」；**RL 的 MC rollout 噪声高几个数量级**。口播/幻灯片引用：
 
@@ -381,7 +381,7 @@ loss = ((per_token_loss * completion_mask).sum(dim=1) /
 - **PPO 对 batch 不「尺度不变」**：clip 把有效步长与 batch 耦合，不能单靠调 LR 补偿  
 - 许多「PPO 平台期」其实是噪声损失估计——**加样本往往比拧超参更管用**
 
-![PPO debugging checklist](slides/30_ppo_debug_checklist.jpg)
+![PPO debugging checklist](slides/30_ppo_debug_checklist.webp)
 
 健康信号：clip fraction（约 5–30% 量级，**以屏幕监控表为准**）、advantage≈0（若 whitened）、value loss 下降、KL 缓升。
 
@@ -397,7 +397,7 @@ loss = ((per_token_loss * completion_mask).sum(dim=1) /
 
 ## 12. 内存里的四个模型
 
-![The four models in memory](slides/31_four_models.jpg)
+![The four models in memory](slides/31_four_models.webp)
 
 对 **7B / fp16** 的经验数量级（幻灯片）：每个模型权重约 **~14 GB**，四件套约 **~56 GB**——还不算 optimizer / activation / grad。这是 PPO 常要并行或 offload 的原因；有的实现让 value head 挂在 policy backbone 上省一份拷贝。
 
@@ -405,17 +405,17 @@ loss = ((per_token_loss * completion_mask).sum(dim=1) /
 
 他提到 Lecture 3 已讲过的 **双重正则**（clip + KL）会删掉本集重复页——**以更新后的 deck 为准**；并自我调侃：这些是「live 一次过」的录像，欢迎提问。
 
-![分隔页：GRPO & friends](slides/32_section_grpo.jpg)
+![分隔页：GRPO & friends](slides/32_section_grpo.webp)
 
 ---
 
 ## 13. GRPO：去掉 value 的简化路线
 
-![Recall: GRPO](slides/33_recall_grpo.jpg)
+![Recall: GRPO](slides/33_recall_grpo.webp)
 
 DeepSeekMath 提出的 **Group Relative Policy Optimization**：保留 PPO 式 clipping，但用 **同 prompt 多样本的组内 z-score** 当 advantage，从而 **去掉 value / GAE / critic loss**。
 
-![GRPO in code](slides/34_grpo_code.jpg)
+![GRPO in code](slides/34_grpo_code.webp)
 
 核心代码骨架：
 
@@ -436,7 +436,7 @@ loss = ((per_token_loss * mask).sum(1) / mask.sum(1)).mean()
 
 ## 14. KL 放哪、RLOO vs GRPO、GSPO & CISPO
 
-![KL penalty placement](slides/35_kl_placement.jpg)
+![KL penalty placement](slides/35_kl_placement.webp)
 
 同一目标（别离 ref 太远），两种默认挂法：
 
@@ -447,11 +447,11 @@ loss = ((per_token_loss * mask).sum(1) / mask.sum(1)).mean()
 
 两者都能改；重要的是知道 **库的默认**。
 
-![GRPO vs PPO implementation comparison](slides/36_grpo_vs_ppo.jpg)
+![GRPO vs PPO implementation comparison](slides/36_grpo_vs_ppo.webp)
 
 GRPO 相对 PPO **直接砍掉**：value 网络、GAE、critic loss、value 初始化；advantage 从 per-token GAE 变成 per-sequence z-score。少约一份大模型拷贝。
 
-![RLOO vs GRPO in code](slides/37_rloo_vs_grpo.jpg)
+![RLOO vs GRPO in code](slides/37_rloo_vs_grpo.webp)
 
 结构极像：都是「同 prompt 一组样本 → 组内 baseline」。差别：
 
@@ -460,33 +460,33 @@ GRPO 相对 PPO **直接砍掉**：value 网络、GAE、critic loss、value 初�
 
 口播：简单 baseline 思想在 RL 文献里反复出现。
 
-![Recent advancements: GSPO and CISPO](slides/38_gspo_cispo.jpg)
+![Recent advancements: GSPO and CISPO](slides/38_gspo_cispo.webp)
 
 - **GSPO**（Qwen 系工作）：把逐 token ratio **收成序列几何平均** \(\bar\rho_i=\exp(\frac1{|a_i|}\sum_t\log\rho_{i,t})\)，**整段 clip 一次**。  
 - **CISPO**（MiniMax-M1）：对 clipped ratio **stop-gradient**，梯度只走 \(\log\pi_\theta\)——像「带 PPO 式 clip 权重的 REINFORCE」。
 
 口播：两者都为 **大规模数值稳定**；有 scaling RL 工作发现 CISPO 很有用。
 
-![GSPO and CISPO in code](slides/39_gspo_cispo_code.jpg)
+![GSPO and CISPO in code](slides/39_gspo_cispo_code.webp)
 
 实现上：GSPO 对 mask 内 log-ratio **先平均再 exp**；CISPO 对 `clamp(rho).detach()` 后与 `new_logps` 相乘。细节以屏幕代码为准。
 
-![分隔页：Training infrastructure](slides/40_section_infra.jpg)
+![分隔页：Training infrastructure](slides/40_section_infra.webp)
 
 ---
 
 ## 15. 训练基础设施：on/off-policy 与异步
 
-![On-policy vs off-policy](slides/41_on_vs_off_policy.jpg)
+![On-policy vs off-policy](slides/41_on_vs_off_policy.webp)
 
 - **理想 on-policy**：generate → update → generate → update；数据用完即弃。数学干净，但 GPU 常闲着。  
 - **现实 async**：生成与训练在不同 GPU 组重叠；生成用的权重可能落后训练模型 **1–N** 步。轻微陈旧通常可接受，换吞吐。
 
-![Synchronous vs asynchronous training](slides/42_sync_vs_async.jpg)
+![Synchronous vs asynchronous training](slides/42_sync_vs_async.webp)
 
 幻灯片图示：同步交替会 idle；把 generation / training 拆开仍可能互相等待；真正要的是 **两边同时打满**。
 
-![Asynchronous RL training](slides/43_async_rl.jpg)
+![Asynchronous RL training](slides/43_async_rl.webp)
 
 现代 LLM RL 常见拆分：
 
@@ -500,7 +500,7 @@ GRPO 相对 PPO **直接砍掉**：value 网络、GAE、critic loss、value 初�
 
 ## 16. 开源代码库与延伸资源
 
-![More resources on RL implementations](slides/44_more_resources.jpg)
+![More resources on RL implementations](slides/44_more_resources.webp)
 
 视频描述与幻灯片补充链接（整理时核对）：
 
@@ -508,7 +508,7 @@ GRPO 相对 PPO **直接砍掉**：value 网络、GAE、critic loss、value 初�
 - Olmo 3 scaling RL 相关 talk（约 24 分钟处）：https://youtu.be/uaZ3yRdYg8A?t=1487  
 - Finbarr Timbers《Making RL Fast》：https://finbarr.ca/making-rl-fast/
 
-![Open-source RL codebases](slides/45_open_codebases.jpg)
+![Open-source RL codebases](slides/45_open_codebases.webp)
 
 | 库 | 定位（讲者口径） |
 | --- | --- |
@@ -517,13 +517,13 @@ GRPO 相对 PPO **直接砍掉**：value 网络、GAE、critic loss、value 初�
 | **veRL** | RLVR 时代非常流行（ASR 常听成 “Veral”） |
 | **OpenRLHF** | 从 RLHF 起家，RLVR 也很常用 |
 
-![分隔页：Practical engineering](slides/46_section_practical.jpg)
+![分隔页：Practical engineering](slides/46_section_practical.webp)
 
 ---
 
 ## 17. 数值工程要点
 
-![Key numerical considerations](slides/47_numerical_considerations.jpg)
+![Key numerical considerations](slides/47_numerical_considerations.webp)
 
 务必记住：
 
@@ -534,30 +534,30 @@ GRPO 相对 PPO **直接砍掉**：value 网络、GAE、critic loss、value 初�
 5. **`advantages.detach()`**：别把梯度回传到 baseline / GAE 图。  
 6. **除法保护**：`mask.sum()` / 长度处用 `clamp_min(1)` 或 `+eps`，防立刻 EOS 的空序列变 NaN。
 
-![Beyond the loss formula](slides/48_beyond_loss.jpg)
+![Beyond the loss formula](slides/48_beyond_loss.webp)
 
 所有算法核心都是 \(\nabla\log\pi\cdot A\)；但 **如何把 per-token 收成标量** 会显著改变训练动态——尤其是 RLVR 时代人们盯着的 **生成长度**。
 
-![分隔页：Loss aggregation strategies](slides/49_section_loss_agg.jpg)
+![分隔页：Loss aggregation strategies](slides/49_section_loss_agg.webp)
 
 ---
 
 ## 18. Loss aggregation：三种归一化
 
-![Bandit-style vs MDP-style RLHF](slides/50_bandit_vs_mdp.jpg)
+![Bandit-style vs MDP-style RLHF](slides/50_bandit_vs_mdp.webp)
 
 - **Bandit-style**：一条 completion 一个奖励；序列级 \(\Psi\) 广播到各 token（REINFORCE / RLOO / GRPO 默认气质）  
 - **MDP-style**：每 token 当一步；逐 token value/advantage（PPO+GAE）  
 
 实践多为混合：**序列级奖励** + **token 级 log-prob 梯度**；PPO-RLHF 常靠 KL 塑形 + GAE 得到 token 信用。
 
-![Why aggregation matters](slides/51_why_agg_matters.jpg)
+![Why aggregation matters](slides/51_why_agg_matters.webp)
 
 同一算法换 aggregation → **不同动力学**；RLVR 里常体现为训练过程中 **序列长度怎么变**。
 
 ### 策略 1：Per-sequence normalization
 
-![Per-sequence normalization](slides/52_per_sequence_norm.jpg)
+![Per-sequence normalization](slides/52_per_sequence_norm.webp)
 
 \[
 L=\frac1B\sum_i\frac1{|a_i|}\sum_t\ell_{i,t}
@@ -565,13 +565,13 @@ L=\frac1B\sum_i\frac1{|a_i|}\sum_t\ell_{i,t}
 
 每条序列对 batch loss **贡献相等**。GRPO 与部分 PPO 实现的默认。
 
-![Per-sequence effect](slides/53_per_sequence_effect.jpg)
+![Per-sequence effect](slides/53_per_sequence_effect.webp)
 
 短序列每个 token 分到的梯度更大（例：5-token → 0.20；10-token → 0.10）→ **可能抑制长回答**。
 
 ### 策略 2：Per-token normalization
 
-![Per-token normalization](slides/54_per_token_norm.jpg)
+![Per-token normalization](slides/54_per_token_norm.webp)
 
 \[
 L=\frac{\sum_i\sum_t\ell_{i,t}}{\sum_i|a_i|}
@@ -579,11 +579,11 @@ L=\frac{\sum_i\sum_t\ell_{i,t}}{\sum_i|a_i|}
 
 全 batch 每个 token 平等；长序列总梯度更大。**DAPO** 使用。可能偏向 **啰嗦**。
 
-![Per-token effect](slides/55_per_token_effect.jpg)
+![Per-token effect](slides/55_per_token_effect.webp)
 
 ### 策略 3：Fixed-length normalization
 
-![Fixed-length normalization](slides/56_fixed_length_norm.jpg)
+![Fixed-length normalization](slides/56_fixed_length_norm.webp)
 
 用常数 \(L_{\max}\)（最大生成长度）去除：
 
@@ -593,7 +593,7 @@ L=\frac1B\sum_i\frac1{L_{\max}}\sum_t\ell_{i,t}
 
 来自 **Dr. GRPO**：统一 per-token 尺度，同时让更长序列因「活跃 token 更多」贡献更大总梯度。
 
-![Comparing aggregation strategies](slides/57_comparing_aggregation.jpg)
+![Comparing aggregation strategies](slides/57_comparing_aggregation.webp)
 
 用两条玩具序列对比 batch loss 与每 token 梯度（屏幕表格）：**Per-sequence 给短序列更大 per-token 梯度；Per-token 与 Fixed-length 更均化**。口播强调：早期推理模型浪潮里，大家观察到不同聚合带来 **质的不同** 行为——别把它当成无关紧要的 `.mean()`。
 
@@ -601,7 +601,7 @@ L=\frac1B\sum_i\frac1{L_{\max}}\sum_t\ell_{i,t}
 
 ## 19. 训练时监控什么
 
-![What to monitor during training](slides/58_what_to_monitor.jpg)
+![What to monitor during training](slides/58_what_to_monitor.webp)
 
 示意面板（阈值随模型/任务/算法变）：
 
@@ -616,17 +616,17 @@ L=\frac1B\sum_i\frac1{L_{\max}}\sum_t\ell_{i,t}
 
 另外：**留出集评测** + **肉眼读样本**。
 
-![Forward pointer: Regularization and over-optimization](slides/59_forward_regularization.jpg)
+![Forward pointer: Regularization and over-optimization](slides/59_forward_regularization.webp)
 
 本集点到 KL / clip；更系统的正则与过优化会在后续章节（书 Ch.14–15 / 对应后讲）展开。
 
-![分隔页：Conclusions](slides/60_section_conclusions.jpg)
+![分隔页：Conclusions](slides/60_section_conclusions.webp)
 
 ---
 
 ## 20. 收尾与课程地图
 
-![Lecture summary](slides/61_lecture_summary.jpg)
+![Lecture summary](slides/61_lecture_summary.webp)
 
 六条收束：
 
@@ -637,13 +637,13 @@ L=\frac1B\sum_i\frac1{L_{\max}}\sum_t\ell_{i,t}
 5. Async：actor/learner、陈旧预算、分布式  
 6. 工程：batch、监控、调试、配方  
 
-![Resources](slides/62_resources.jpg)
+![Resources](slides/62_resources.webp)
 
 口播恳求：去看 [rlhfbook.com/code](https://rlhfbook.com/code) 与 GitHub，欢迎社区一起改进。下一站计划先 **Chapter 7 Reasoning**，再 **Chapter 8 Direct alignment（DPO 等）**。
 
-![Course outline](slides/63_course_outline.jpg)
+![Course outline](slides/63_course_outline.webp)
 
-![Thank you](slides/64_thank_you.jpg)
+![Thank you](slides/64_thank_you.webp)
 
 联系：nathan@natolambert.com · [interconnects.ai](https://www.interconnects.ai/) · **rlhfbook.com**。口播：这集对着代码讲清楚很难，他在尽力；欢迎 Discord / 评论提问。
 

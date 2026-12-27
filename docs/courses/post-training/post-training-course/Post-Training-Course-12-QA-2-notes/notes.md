@@ -52,11 +52,11 @@
 
 ## 1. 开场：为何要做这场勘误向 Q&A
 
-![Q&A 2 标题页](slides/01_title.jpg)
+![Q&A 2 标题页](slides/01_title.webp)
 
 Nathan 开场：这是又一场 **miscellaneous roundup**——把 GitHub issue、Discord、YouTube 评论里「很容易卡死」的推导细节和他自己发现的投影片错误集中讲清楚。目标读者是想 **真正吃透后训练数学**、愿意往深处挖的人；素材大约对应 **Lectures 5–7 一带**（标题页脚注 *Lectures 5-7-ish*）。
 
-![Math corrections 分节](slides/02_math_corrections_break.jpg)
+![Math corrections 分节](slides/02_math_corrections_break.webp)
 
 本场先进入粉色分节页 **Math corrections!**，再谈资源与 Chapter 6 记号。
 
@@ -66,7 +66,7 @@ Nathan 开场：这是又一场 **miscellaneous roundup**——把 GitHub issue�
 
 ### 2.1 读者指出的问题
 
-![KD-as-RL-advantage 旧式写法](slides/04_kd_advantage_old_slide.jpg)
+![KD-as-RL-advantage 旧式写法](slides/04_kd_advantage_old_slide.webp)
 
 一位细心观众指出 Lecture 7 的 **「KD as an RL advantage」** 页有两处易混：
 
@@ -93,7 +93,7 @@ A_t^{\mathrm{OPD}}
 
 ### 2.2 正确写法：单样本无偏估计
 
-![KD-as-RL-advantage 修正](slides/05_kd_advantage_fix.jpg)
+![KD-as-RL-advantage 修正](slides/05_kd_advantage_fix.webp)
 
 状态 \(s_t\) 上的 **反向 KL** 是对学生策略采样的期望：
 
@@ -128,7 +128,7 @@ A_t^{\mathrm{OPD}}
 
 ## 3. 勘误二：KL 不是「距离」（Lecture 0）
 
-![KL 不是距离](slides/07_kl_not_distance.jpg)
+![KL 不是距离](slides/07_kl_not_distance.webp)
 
 Nathan 在 Lecture 0（以及书里其它地方）多次把 KL 叫成 **「distance」**。读者正确反驳：
 
@@ -151,7 +151,7 @@ D_{\mathrm{KL}}(P\|Q)=H(P,Q)-H(P)\ge 0
 
 ## 4. 必读：实践中如何估计 KL
 
-![Schulman KL 近似博文](slides/08_schulman_kl_approx.jpg)
+![Schulman KL 近似博文](slides/08_schulman_kl_approx.webp)
 
 RL 里几乎从不算精确 KL，而是从采样 token 估计。Nathan 把 John Schulman 的 **\(k_1/k_2/k_3\)** 笔记标成 **essential lore**：
 
@@ -165,7 +165,7 @@ RL 里几乎从不算精确 KL，而是从采样 token 估计。Nathan 把 John 
 
 ### 5.1 旧推导：逐条样本上的 \(\arg\max\)
 
-![Bradley-Terry 旧推导全表](slides/10_bt_full_derivation.jpg)
+![Bradley-Terry 旧推导全表](slides/10_bt_full_derivation.webp)
 
 旧投影片对单个样本 \((x,y_c,y_r)\) 写出：
 
@@ -190,7 +190,7 @@ RL 里几乎从不算精确 KL，而是从采样 token 估计。Nathan 把 John 
 
 ### 5.2 修正：先取 log，再对数据集求期望（MLE）
 
-![Bradley-Terry 修正](slides/11_bt_correction.jpg)
+![Bradley-Terry 修正](slides/11_bt_correction.webp)
 
 读者指出：最后一步只在 **逐点（pointwise）** 成立。训练是对数据集，且 \(\mathbb{E}[P]\neq\mathbb{E}[\log P]\) —— 必须先对 \(\log\sigma\) 再平均。诚实写法是 **最大似然**：
 
@@ -213,13 +213,13 @@ RL 里几乎从不算精确 KL，而是从采样 token 估计。Nathan 把 John 
 
 ## 6. 在家动手：Suggested Experiments 与 library
 
-![More learning resources 分节](slides/12_resources_break.jpg)
+![More learning resources 分节](slides/12_resources_break.webp)
 
 进入粉色分节 **More learning resources**。
 
 ### 6.1 「能有编程 / 数学作业吗？」
 
-![Suggested Experiments](slides/14_suggested_experiments.jpg)
+![Suggested Experiments](slides/14_suggested_experiments.webp)
 
 Nathan：**有**——至少 **五个章节** 在网页版末尾有 *Suggested Experiments*：配套 [`code/`](https://github.com/natolambert/rlhf-book/tree/main/code) 可跑代码，带可拧旋钮和要回答的问题。
 
@@ -241,7 +241,7 @@ Nathan：**有**——至少 **五个章节** 在网页版末尾有 *Suggested E
 
 ### 6.2 Interactive library
 
-![rlhfbook.com/library](slides/15_library.jpg)
+![rlhfbook.com/library](slides/15_library.webp)
 
 另一个资源：[rlhfbook.com/library](https://rlhfbook.com/library)——同一 prompt 下并排看指令微调 / RLHF 等各阶段 completion。口播：这是 **reasoning 模型之前** 的一批生成；欢迎有人 PR 扩展。适合 **不跑任何东西** 就直观感受 base→assistant→aligned，尤其是已经不好本地跑的历史模型。
 
@@ -249,11 +249,11 @@ Nathan：**有**——至少 **五个章节** 在网页版末尾有 *Suggested E
 
 ## 7. Chapter 6 记号三连坑
 
-![RL algorithms & notation 分节](slides/16_rl_notation_break.jpg)
+![RL algorithms & notation 分节](slides/16_rl_notation_break.webp)
 
 进入 **RL algorithms & notation**。Nathan 称 Chapter 6（RL 章）是全书 **最重要的一章**；读者 **chrisnota** 在 [issue #464](https://github.com/natolambert/rlhf-book/issues/464) 指出 **三处** 记号不一致，有的甚至造成轻微事实错误。口播：部分错误可能已进 **纸书**；网页版已修，重印时会改。
 
-![Notation gotchas 总览](slides/17_notation_gotchas.jpg)
+![Notation gotchas 总览](slides/17_notation_gotchas.webp)
 
 三连坑：
 
@@ -263,7 +263,7 @@ Nathan：**有**——至少 **五个章节** 在网页版末尾有 *Suggested E
 
 ### 7.1 Gotcha 1：奖励下标中途漂移
 
-![Reward indexing](slides/18_gotcha1_reward_indexing.jpg)
+![Reward indexing](slides/18_gotcha1_reward_indexing.webp)
 
 章开头用 **Sutton & Barto** 习惯：\((S_t,A_t)\) 之后的奖励是 \(R_{t+1}\)；后面却悄悄改成 **从 0 起算的** \(r_t\)：
 
@@ -279,7 +279,7 @@ Nathan：**有**——至少 **五个章节** 在网页版末尾有 *Suggested E
 
 ### 7.2 Gotcha 2：advantage 加权 policy gradient 的书写顺序
 
-![Advantage 放到梯度前面](slides/19_gotcha2_advantage_order.jpg)
+![Advantage 放到梯度前面](slides/19_gotcha2_advantage_order.webp)
 
 旧写法容易让人以为 \(A\) 也进了求导：
 
@@ -299,7 +299,7 @@ Advantage 是 **detached 标量**——只缩放 score-function 梯度，**不�
 
 ### 7.3 Gotcha 3：轨迹从哪里来？
 
-![轨迹分布 p_θ](slides/20_gotcha3_trajectory_expect.jpg)
+![轨迹分布 p_θ](slides/20_gotcha3_trajectory_expect.webp)
 
 两种下标都不严谨：
 
@@ -323,7 +323,7 @@ p_\theta(\tau)=d_0(s_0)\prod_t \pi_\theta(a_t\mid s_t)\,P(s_{t+1}\mid s_t,a_t)
 
 ## 8. 为何 REINFORCE 写梯度、PPO 写目标
 
-![REINFORCE 梯度 vs PPO 目标](slides/22_grad_vs_obj.jpg)
+![REINFORCE 梯度 vs PPO 目标](slides/22_grad_vs_obj.webp)
 
 Discord 读者（投影片：**@awais**）问：Chapter 6 里 REINFORCE 写成 **梯度**，PPO 写成 **目标**（Eq. 71 vs 72），为什么？
 
@@ -342,7 +342,7 @@ J(\theta)
 
 ### 8.1 为何不直接写 PPO 的梯度？
 
-![PPO 分段梯度](slides/23_ppo_gradient_piecewise.jpg)
+![PPO 分段梯度](slides/23_ppo_gradient_piecewise.webp)
 
 Clipped surrogate：
 
@@ -366,7 +366,7 @@ J^{\mathrm{CLIP}}(\theta)
 - 写成单一表达式要给每个分支塞 indicator；直接陈述 **目标** 更干净，让 autodiff 选分支。
 - **在代码里两者都是一个标量 loss**，再 `.backward()`——区分主要是教学用。
 
-![PPO clip 可视化](slides/24_ppo_clip_viz.jpg)
+![PPO clip 可视化](slides/24_ppo_clip_viz.webp)
 
 Chapter 6 新增 clip 可视化图（正/负 advantage 两幅；[PR #462](https://github.com/natolambert/rlhf-book/pull/462)，贡献者 **zafstojano**）。口播：维护者把这张图写进书里，比旧版清楚很多。
 
@@ -374,7 +374,7 @@ Chapter 6 新增 clip 可视化图（正/负 advantage 两幅；[PR #462](https:
 
 ## 9. 接下来讲什么
 
-![课程路线图](slides/25_what_comes_next.jpg)
+![课程路线图](slides/25_what_comes_next.webp)
 
 路线图回顾 + 下一步（屏幕加粗第 8 项）：
 
@@ -388,7 +388,7 @@ Chapter 6 新增 clip 可视化图（正/负 advantage 两幅；[PR #462](https:
 8. **Preferences & preference data — Chapters 10/11**（口播：正在做 Lecture 8）  
 9. … 更短的高级主题讲座  
 
-![Thanks](slides/26_thanks.jpg)
+![Thanks](slides/26_thanks.webp)
 
 结尾：继续用 GitHub / Discord / YouTube 提问；「probably not this week」，但会继续出片。联系方式见投影片：课程站、Discord、GitHub、Interconnects、邮箱。
 

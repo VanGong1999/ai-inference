@@ -24,7 +24,7 @@
 
 ## 0. 回顾：Typical Q-Learning Algorithm
 
-![Typical Q-Learning Algorithm](slides/01_typical_q_learning_algorithm.png)
+![Typical Q-Learning Algorithm](slides/01_typical_q_learning_algorithm.webp)
 
 屏幕上的算法如下（幻灯片把 buffer 拼成了 butter，正文按 buffer 理解）：
 
@@ -41,7 +41,7 @@
 
 本集的几个 tip，分别改动其中不同的部分：**target 的算法**（Double DQN、Multi-step）、**网络结构**（Dueling DQN、Distributional）、**采样方式**（Prioritized Replay）、**探索方式**（Noisy Net）。
 
-![Outline](slides/02_outline_tips.png)
+![Outline](slides/02_outline_tips.webp)
 
 课程大纲有三块：Introduction of Q-Learning、**Tips of Q-Learning**（红框标出，本集内容）、Q-Learning for Continuous Actions。
 
@@ -49,7 +49,7 @@
 
 ### 1.1 Q value 往往被高估
 
-![Double DQN：四个游戏上的估测与真实值](slides/03_double_dqn_overestimation_curves.png)
+![Double DQN：四个游戏上的估测与真实值](slides/03_double_dqn_overestimation_curves.webp)
 
 为什么要有 Double DQN？因为**在实作上，Q value 往往是被高估的**。这几张图来自 Double DQN 的原始论文，用来显示这一点。
 
@@ -79,7 +79,7 @@ Double DQN 想做的，就是**让估测的值和实际的值比较接近**。�
 
 ### 1.2 为什么 Q value 总是被高估
 
-![高估的 action 会被 max 选中](slides/04_double_dqn_overestimated_action_selected.png)
+![高估的 action 会被 max 选中](slides/04_double_dqn_overestimated_action_selected.webp)
 
 训练时要让左边的 \(Q(s_t, a_t)\) 和右边的 target
 
@@ -101,7 +101,7 @@ r_t + \max_a Q(s_{t+1}, a)
 
 ### 1.3 Double DQN 的做法
 
-![Double DQN：两个函数 Q 和 Q′](slides/05_double_dqn_two_functions.png)
+![Double DQN：两个函数 Q 和 Q′](slides/05_double_dqn_two_functions.webp)
 
 **Double DQN 里，选 action 的 Q function 和算 value 的 Q function 不是同一个。**
 
@@ -142,7 +142,7 @@ Q(s_t, a_t) \leftrightarrow r_t + Q'\left(s_{t+1}, \arg\max_a Q(s_{t+1}, a)\righ
 
 ### 2.1 只改网络结构
 
-![Dueling DQN 架构](slides/06_dueling_dqn_architecture.png)
+![Dueling DQN 架构](slides/06_dueling_dqn_architecture.webp)
 
 Dueling DQN 也很好做。老师强调：**如果觉得跟不上，只要记住一件事：Dueling DQN 唯一做的事情是改 network 的架构，其他算法都不要动。** 屏幕蓝字：**Only change the network structure**。
 
@@ -158,7 +158,7 @@ Dueling DQN 也很好做。老师强调：**如果觉得跟不上，只要记住
 
 字幕在这里写“以下为白板解说”，实际画面是一张表格幻灯片，不是实体白板。
 
-![Q、V、A 表格](slides/07_dueling_q_v_a_tables.png)
+![Q、V、A 表格](slides/07_dueling_q_v_a_tables.webp)
 
 假设原来的 \(Q(s, a)\) 是一个 table。实际上 state 不是 discrete 的，**为了说明方便，假设只有 4 个不同的 state、3 个不同的 action**。列是 state，行是 action。
 
@@ -188,11 +188,11 @@ Dueling DQN 也很好做。老师强调：**如果觉得跟不上，只要记住
 
 ### 2.3 好处：更新一个 V，整列 Q 一起变
 
-![目标：第 2 列的 3 变 4、-1 变 0](slides/08_dueling_target_changes_two_actions.png)
+![目标：第 2 列的 3 变 4、-1 变 0](slides/08_dueling_target_changes_two_actions.webp)
 
 假设训练时 target 希望第 2 列的 **3 变成 4**、**-1 变成 0**（画面把 3 划掉写 4，把 -1 划掉写 0）。但**网络实际能改动的不是 Q，而是 V 和 A**：V 和 A 由网络参数输出后直接相加。
 
-![只把 V 从 0 改成 1，第三个 action 也跟着变](slides/09_dueling_update_v_affects_third_action.png)
+![只把 V 从 0 改成 1，第三个 action 也跟着变](slides/09_dueling_update_v_affects_third_action.webp)
 
 这两个目标都相当于让对应的 Q **增加 1**。网络可能选择**不动 A，只动 V，把第 2 列的 V 从 0 变成 1**（画面划掉 0 写 1）。结果是：本来只想改前两个值，**第三个值 -2 也变成了 -1**（画面划掉 -2 写 -1）。
 
@@ -200,7 +200,7 @@ Dueling DQN 也很好做。老师强调：**如果觉得跟不上，只要记住
 
 ### 2.4 约束：A 每一列的和为 0
 
-![V 是列平均，A 的列和为 0](slides/10_dueling_constraint_column_sum_zero.png)
+![V 是列平均，A 的列和为 0](slides/10_dueling_constraint_column_sum_zero.webp)
 
 有人会问：会不会最后学出来 **V 永远是 0、A 就等于 Q**？那样就得不到 Dueling 的好处，**和原来的 DQN 一模一样**。
 
@@ -217,7 +217,7 @@ Dueling DQN 也很好做。老师强调：**如果觉得跟不上，只要记住
 
 ### 2.5 实作：相加前先 normalize A
 
-![Normalize A(s,a) before adding with V(s)](slides/11_dueling_normalize_advantage.png)
+![Normalize A(s,a) before adding with V(s)](slides/11_dueling_normalize_advantage.webp)
 
 屏幕文字：**Normalize A(s,a) before adding with V(s)**。
 
@@ -235,7 +235,7 @@ Q = (3,\ -1,\ -2) + 1.0 = (4,\ 0,\ -1)
 
 ## 3. Prioritized Replay
 
-![Prioritized Replay](slides/12_prioritized_replay.png)
+![Prioritized Replay](slides/12_prioritized_replay.webp)
 
 链接：https://arxiv.org/abs/1511.05952?context=cs
 
@@ -256,7 +256,7 @@ r_t + \hat{Q}(s_{t+1}, a_{t+1}), \qquad a_{t+1} = \arg\max_a \hat{Q}(s_{t+1}, a)
 
 ## 4. Multi-step：Balance between MC and TD
 
-![Multi-step：buffer 里存 N 步](slides/13_multi_step_buffer.png)
+![Multi-step：buffer 里存 N 步](slides/13_multi_step_buffer.webp)
 
 MC 和 TD 各有优劣，怎样在两者之间取得平衡？
 
@@ -269,7 +269,7 @@ MC 和 TD 各有优劣，怎样在两者之间取得平衡？
 (s_t, a_t, r_t, \cdots, s_{t+N}, a_{t+N}, r_{t+N}, s_{t+N+1})
 \]
 
-![Multi-step 的 target](slides/14_multi_step_target.png)
+![Multi-step 的 target](slides/14_multi_step_target.webp)
 
 更新时让 \(Q(s_t, a_t)\) 和 target 越接近越好，target 是：
 
@@ -289,7 +289,7 @@ MC 和 TD 各有优劣，怎样在两者之间取得平衡？
 
 ### 5.1 在参数上加噪声
 
-![Noisy Net](slides/15_noisy_net_noise_on_parameters.png)
+![Noisy Net](slides/15_noisy_net_noise_on_parameters.webp)
 
 链接：
 
@@ -329,7 +329,7 @@ a = \arg\max_a \tilde{Q}(s, a)
 
 ### 5.2 State-dependent Exploration
 
-![参数噪声带来一致的探索](slides/16_noisy_net_state_dependent_exploration.png)
+![参数噪声带来一致的探索](slides/16_noisy_net_state_dependent_exploration.webp)
 
 为什么“同一 episode 参数固定”很重要？这造成了 Noisy Net 和 Epsilon Greedy 等在 action 上采样的方法的**本质差异**。
 
@@ -354,7 +354,7 @@ Epsilon Greedy 下，即使给同样的 state，agent 采取的 action 也不一
 
 ### 5.3 Demo
 
-![Noisy Net Demo](slides/17_noisy_net_demo.png)
+![Noisy Net Demo](slides/17_noisy_net_demo.webp)
 
 Demo 页面给出链接 https://blog.openai.com/better-exploration-with-parameter-noise/ 。画面并排两个模拟机器人视频：左边是黑白棋盘地面上的多足/双足角色，右边是深色背景里的杆状角色。这一段基本没有口播讲解，用来展示 parameter noise 下的探索效果。
 
@@ -364,7 +364,7 @@ Demo 页面给出链接 https://blog.openai.com/better-exploration-with-paramete
 
 ### 6.1 Q 是 accumulated reward 的期望
 
-![Q 是期望](slides/18_distributional_q_is_expectation.png)
+![Q 是期望](slides/18_distributional_q_is_expectation.webp)
 
 屏幕定义：
 
@@ -377,7 +377,7 @@ Demo 页面给出链接 https://blog.openai.com/better-exploration-with-paramete
 
 ### 6.2 不同的 distribution 可以有相同的 mean
 
-![Different distributions can have the same values.](slides/19_different_distributions_same_value.png)
+![Different distributions can have the same values.](slides/19_different_distributions_same_value.webp)
 
 左图是中间高的单峰分布，右图是两端高、中间低的分布，两者都指向同一个 \(Q^\pi(s, a)\)。底部蓝字：**Different distributions can have the same values.**
 
@@ -385,7 +385,7 @@ Demo 页面给出链接 https://blog.openai.com/better-exploration-with-paramete
 
 ### 6.3 网络直接输出分布
 
-![普通 Q 网络 3 个输出，Distributional 网络 15 个输出](slides/20_distributional_15_outputs.png)
+![普通 Q 网络 3 个输出，Distributional 网络 15 个输出](slides/20_distributional_15_outputs.webp)
 
 - 原来的 Q function：假设只有 \(a_1, a_2, a_3\) 三个 action，**input 一个 state，output 3 个 value**，分别是三个 action 的 Q value。这些 Q value 是 distribution 的期望值。屏幕：**A network with 3 outputs**。
 - Distributional Q function：**何不直接 output 那个 distribution？** 直接输出一个连续分布不知道怎么做，实际做法是假设 distribution 落在某个 range 里，例如 **-10 到 10**，把这个范围**拆成一个一个 bin**（一个一个长条）。例子里**每个 action 把 reward space 拆成 5 个 bin**。
@@ -405,7 +405,7 @@ Demo 页面给出链接 https://blog.openai.com/better-exploration-with-paramete
 
 ### 6.4 Demo
 
-![Distributional Demo：Space Invaders 与各 action 的回报分布](slides/21_distributional_demo_space_invaders.png)
+![Distributional Demo：Space Invaders 与各 action 的回报分布](slides/21_distributional_demo_space_invaders.webp)
 
 Demo 是 **Space Invaders**。右上角小图带有图例，大图是当前状态下各 action 的回报分布：
 
@@ -415,17 +415,17 @@ Demo 是 **Space Invaders**。右上角小图带有图例，大图是当前状�
 
 开局画面里敌人还很多，分布在 Return = 0 处有一根较高的柱，大约到 0.3 多，由 Laser、Left+Laser、Right+Laser、Noop 等颜色堆叠而成；其余概率质量主要分布在 Return 约 4 到 10 之间，峰值大约在 7～8，主体是绿色的 Noop，顶端夹有其他 action 的颜色。
 
-![敌人被大量消灭后，分布集中在高回报](slides/22_distributional_demo_high_return.png)
+![敌人被大量消灭后，分布集中在高回报](slides/22_distributional_demo_high_return.webp)
 
 敌人被大量消灭后，概率质量移到右侧：**集中在 Return 约 8 到 10**，峰值接近 10，主体仍是绿色，顶部有黄色等其他颜色。
 
-![只剩少量敌人时，分布集中在低回报](slides/23_distributional_demo_low_return.png)
+![只剩少量敌人时，分布集中在低回报](slides/23_distributional_demo_low_return.webp)
 
 画面只剩两个敌人和少量掩体时，分布明显移到左侧：**Return = 0 处是一根接近 0.5 的高柱**，另外在 Return 约 1～2 有几根柱，Return 4 以后只剩很低的尾巴。可以看到，**同一个网络输出的分布会随局面变化**：局面有利时分布偏向高回报，局面不利时大量概率落在低回报。
 
 ## 7. Rainbow
 
-![Rainbow：各方法与全部组合](slides/24_rainbow_all_methods.png)
+![Rainbow：各方法与全部组合](slides/24_rainbow_all_methods.webp)
 
 最后讲 **Rainbow**：**把前面所有方法综合起来就是 Rainbow**。每个方法有自己的颜色，所有颜色合起来就是彩虹。老师数了一下：**前面讲了 6 种方法，为什么图是 7 色？也许它把原来的 DQN 也算成一种方法。**
 
@@ -452,7 +452,7 @@ Demo 是 **Space Invaders**。右上角小图带有图例，大图是当前状�
 
 ### 7.1 消融：每次拿掉一个技术
 
-![Rainbow 消融](slides/25_rainbow_ablation.png)
+![Rainbow 消融](slides/25_rainbow_ablation.webp)
 
 第二张图问的是：**在 Rainbow 里每次拿掉其中一个技术，到底差多少？** 全部合在一起进步很多，但会不会有些方法其实没用？
 

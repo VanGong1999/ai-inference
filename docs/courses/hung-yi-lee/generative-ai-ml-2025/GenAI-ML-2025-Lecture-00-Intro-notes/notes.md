@@ -31,13 +31,13 @@
 
 ## 1. AI 生成开场：从倒计时到「假李宏毅」
 
-![上课倒数开始](slides/01_countdown_start.jpg)
+![上课倒数开始](slides/01_countdown_start.webp)
 
 影片一开始是华丽的倒计时与「老师」讲课画面。讲者稍后揭示：**到真身出场之前，开场内容几乎全是人工智能生成的**。
 
-![AI 生成的倒数画面示例](slides/02_countdown_mid.jpg)
+![AI 生成的倒数画面示例](slides/02_countdown_mid.webp)
 
-![AI 数字人讲课画面](slides/03_ai_avatar_intro.jpg)
+![AI 数字人讲课画面](slides/03_ai_avatar_intro.webp)
 
 这段开场本身就是对本课主题的现场示范：生成式 AI 已经能做出看起来像正式上课的视频、声音与投影片。
 
@@ -45,11 +45,11 @@
 
 ## 2. 这门课要学什么：从使用者到理解者／创造者
 
-![课程标题投影片](slides/04_title_slide.jpg)
+![课程标题投影片](slides/04_title_slide.webp)
 
 课程正式名称：**生成式人工智能与机器学习导论**（授课教师：李宏毅；台湾大专院校人工智能学程联盟课程）。口号类文案屏幕有「一起走进最前线的 AI 时代！」等。
 
-![这门课预期学什么](slides/05_what_to_learn.jpg)
+![这门课预期学什么](slides/05_what_to_learn.webp)
 
 **关键定位（不要误以为只是教你用 ChatGPT 写作业）**：
 
@@ -59,7 +59,7 @@
 
 一句话：**从「使用者」变成「理解者」，甚至「创造者」。**
 
-![了解原理有什么好处](slides/06_why_principles.jpg)
+![了解原理有什么好处](slides/06_why_principles.webp)
 
 ### 为什么还要懂原理？「我不会原理也能用啊」
 
@@ -77,7 +77,7 @@
 
 ## 3. 适合与不适合谁来修
 
-![课程定位与适合对象](slides/07_who_suitable.jpg)
+![课程定位与适合对象](slides/07_who_suitable.webp)
 
 **适合**：
 
@@ -95,13 +95,13 @@
 
 ## 4. 真身登场：开场是怎么用现成工具拼出来的
 
-![揭示：刚才内容都是 AI 产生的](slides/08_reveal_ai_generated.jpg)
+![揭示：刚才内容都是 AI 产生的](slides/08_reveal_ai_generated.webp)
 
 人类李宏毅出场后说明：刚才看到的倒计时、「长翅膀飞不走」等片段、英文自我介绍声音、中文讲课声音、会动的 talking head，以及投影片，**真的都是人工智能生成**；而且用的都是**今天唾手可得的技术**，并没有「神奇黑科技特权」。
 
-![Google Veo 3 等工具说明](slides/09_tools_veo_eleven.jpg)
+![Google Veo 3 等工具说明](slides/09_tools_veo_eleven.webp)
 
-![工具链路示意](slides/10_tools_heygen_genspark.jpg)
+![工具链路示意](slides/10_tools_heygen_genspark.webp)
 
 课堂点名的工具链（名称以屏幕／口播为准，字幕里的「VO3」即 **Google Veo 3**）：
 
@@ -114,7 +114,7 @@
 
 流程概括：**课程说明 → Genspark 出投影片与讲稿 → ElevenLabs 出声音 → HeyGen 出说话头像；另用 Veo 3 出开场特效影片。**
 
-![真人李宏毅与正式课程标题](slides/11_real_lee_title.jpg)
+![真人李宏毅与正式课程标题](slides/11_real_lee_title.webp)
 
 正式开场：本课是台湾大专院校人工智能学程联盟课程，授课教师李宏毅。
 
@@ -122,7 +122,7 @@
 
 ## 5. 十讲课程规划
 
-![课程规划总表](slides/12_course_schedule.jpg)
+![课程规划总表](slides/12_course_schedule.webp)
 
 准备讲 **十讲**；日期与主题写在投影片上（与官方网页一致，年份为 2025 秋季）：
 
@@ -139,7 +139,7 @@
 | 第九讲 | 12/12 | 生成式人工智能如何产生影像 |
 | 第十讲 | 12/19 | 生成式人工智能如何听与说 |
 
-![前四讲：了解现有 GenAI](slides/13_schedule_phase1.jpg)
+![前四讲：了解现有 GenAI](slides/13_schedule_phase1.webp)
 
 **结构口播**：
 
@@ -147,15 +147,15 @@
 - **第五–八讲**：它们如何被打造出来，并有机会**自己训练**；前八讲以**文字互动为主**；  
 - **第九、十讲**：影像与语音。
 
-![自己训练生成式 AI 阶段](slides/14_schedule_phase2.jpg)
+![自己训练生成式 AI 阶段](slides/14_schedule_phase2.webp)
 
-![文字为主／影像与语音标注](slides/15_schedule_text_media.jpg)
+![文字为主／影像与语音标注](slides/15_schedule_text_media.webp)
 
 ---
 
 ## 6. 公开网页与上课方式（直播）
 
-![课程公开网页与 QR](slides/16_course_website_qr.jpg)
+![课程公开网页与 QR](slides/16_course_website_qr.webp)
 
 **所有上课录影、投影片、作业讲解**都可在公开网页找到：
 
@@ -163,7 +163,7 @@ https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php
 
 （屏幕上亦有 QR code。）
 
-![上课方式](slides/17_class_format.jpg)
+![上课方式](slides/17_class_format.webp)
 
 **上课方式要点**：
 
@@ -180,7 +180,7 @@ https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php
 
 ## 7. 提问、旁听与直播断线
 
-![NTU COOL 讨论区提问](slides/18_ntu_cool_questions.jpg)
+![NTU COOL 讨论区提问](slides/18_ntu_cool_questions.webp)
 
 **上课中有问题**：
 
@@ -191,7 +191,7 @@ https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php
 **旁听生**想加入 NTU COOL：直接寄信给助教申请旁听即可加入。助教信箱（屏幕／官网）：  
 `ntu-gen-ai-ml-2025-fall-ta@googlegroups.com`
 
-![直播可能断线](slides/21b_livestream_disconnect.jpg)
+![直播可能断线](slides/21b_livestream_disconnect.webp)
 
 **网络不稳 → 直播可能断线**（开课当天测试已断过多次）。断线后可能无法用同一链接续看。
 
@@ -204,7 +204,7 @@ https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php
 
 ## 8. 作业规划：十讲十作业
 
-![作业规划总表](slides/19_homework_plan.jpg)
+![作业规划总表](slides/19_homework_plan.webp)
 
 **十讲各对应一个作业**。投影片列出公告日、截止日、提交管道（**NTU COOL**／**JudgeBoi**）、是否需**训练模型**、**难度（●～●●●）**。
 
@@ -230,16 +230,16 @@ https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php
 - **最后一作业截止：次年 1/9**；需收齐作业才能送成绩，**预计约 1/12 送出成绩**；  
 - 若有合理理由需**提早知道成绩**：告知助教；在 **12/19 作业十公告后**，可优先改这些同学的作业。
 
-![NTU COOL 选择题作业](slides/20_hw_ntu_cool.jpg)
+![NTU COOL 选择题作业](slides/20_hw_ntu_cool.webp)
 
 **提交方式**：
 
 - **NTU COOL**：多为**选择题**，在平台上作答即交（当天会公告作业一，助教会示范怎么交）；  
 - **JudgeBoi**：非选择题、批改较难 → 背后有 **AI 助教**批改；把作业上传到 JudgeBoi。
 
-![JudgeBoi](slides/21_hw_judgeboi.jpg)
+![JudgeBoi](slides/21_hw_judgeboi.webp)
 
-![难度星级说明](slides/22_hw_difficulty.jpg)
+![难度星级说明](slides/22_hw_difficulty.webp)
 
 **难度（口播一至三颗星／表上黑点）**：
 
@@ -247,7 +247,7 @@ https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php
 - **●●**：至少超过约 **1 小时**才到及格；  
 - **●●●**：可能要**好几个小时**（口播三四小时量级）才到及格。
 
-![标注需训练模型的作业](slides/23_hw_training.jpg)
+![标注需训练模型的作业](slides/23_hw_training.webp)
 
 表上 **作业五～九** 标了需要**训练模型**——这类通常特别花时间。
 
@@ -255,7 +255,7 @@ https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php
 
 ## 9. 为什么作业要保留「训练很久」的体验
 
-![等待训练的幽默梗图](slides/24_waiting_meme.jpg)
+![等待训练的幽默梗图](slides/24_waiting_meme.webp)
 
 有同学曾觉得「跑个程序要三四小时太荒谬，作业应三分钟跑完」。讲者也可以拿掉耗时训练题，但仍**刻意保留**：
 
@@ -268,18 +268,18 @@ https://speech.ee.ntu.edu.tw/~hylee/GenAI-ML/2025-fall.php
 
 ## 10. 预习建议
 
-![鼓励预习](slides/25_preview_tips.jpg)
+![鼓励预习](slides/25_preview_tips.webp)
 
 有空可先看线上录影预习：
 
 - 对生成式 AI 几乎一无所知 → 可先看 **《生成式 AI 导论 2024》**；  
 - 看完还想进一步了解「这些 AI 怎么被训练出来」→ 可看 **《机器学习 2021》**。
 
-![提到机器学习 2021](slides/26_preview_ml2021.jpg)
+![提到机器学习 2021](slides/26_preview_ml2021.webp)
 
 **本课仍会从基础讲起**：没时间预习也没关系；有预习则上课收获更大。
 
-![收束](slides/27_closing.jpg)
+![收束](slides/27_closing.webp)
 
 ---
 

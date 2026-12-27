@@ -64,7 +64,7 @@
 
 ## 1. 开场：Lab 04 与 Experiment Management
 
-![开场：讲者在终端监控画面前介绍 Lab 04](slides/01_intro_speaker.png)
+![开场：讲者在终端监控画面前介绍 Lab 04](slides/01_intro_speaker.webp)
 
 **00:00** 讲者开场：欢迎回到 **Full Stack Deep Learning**，现在进入 **Lab 4：实验管理（experiment management）**。
 
@@ -76,7 +76,7 @@
 - 在开发**文本识别器（text recognizer）**时，课程是**怎样使用实验管理**的；
 - 最后详细走过用 **Weights & Biases** 做机器学习模型开发实验管理的**工作流程**。
 
-![Lab 04: Experiment Management 的标题页与 What You Will Learn](slides/02_lab04_title_what_you_will_learn.png)
+![Lab 04: Experiment Management 的标题页与 What You Will Learn](slides/02_lab04_title_what_you_will_learn.webp)
 
 notebook 标题是 **Lab 04: Experiment Management**。**What You Will Learn** 列出：
 
@@ -90,7 +90,7 @@ notebook 标题是 **Lab 04: Experiment Management**。**What You Will Learn** �
 
 ## 2. 为什么需要实验管理：终端输出会丢什么
 
-![第一个训练单元：用 LineCNNTransformer 在 IAMLines 上训练两个 epoch](slides/03_first_training_cell.png)
+![第一个训练单元：用 LineCNNTransformer 在 IAMLines 上训练两个 epoch](slides/03_first_training_cell.webp)
 
 **约 00:27** 为了理解为什么实验管理对机器学习模型开发很重要，先**启动一个实验**。这个单元用 **Lab 02a** 引入的训练脚本 `training/run_experiment.py`，在**一种新的数据**上训练**一种新的模型**。
 
@@ -111,7 +111,7 @@ gpus = int(torch.cuda.is_available())
 
 也就是：`--batch_size 32`、`--max_epochs 2`，训练、验证、测试都只取 **0.1**（10%）的 batch，每 **10** 步记录一次。
 
-![训练输出：硬件信息、LineCNNTransformer 的模型摘要与 epoch 进度条](slides/04_training_output_model_summary.png)
+![训练输出：硬件信息、LineCNNTransformer 的模型摘要与 epoch 进度条](slides/04_training_output_model_summary.webp)
 
 模型一开始训练，命令行就立刻打印出大量信息：**机器上在跑什么**、**模型的信息**，然后是**训练集和验证集上的性能指标**。这些信息对了解模型训练、从数据中学习的过程都很重要。
 
@@ -150,7 +150,7 @@ Model State Dict Disk Size: 17.23 MB
 
 进度条显示 `Epoch 1: 100%`、`35/35 [00:13<00:00, 2.67it/s, loss=3.21, v_num=1, val...`，进度条右侧被讲者摄像头挡住；下面一行是 `INFO:pytorch_lightning.accelerators.gpu:LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]`，再下面是 `Testing DataLoader 0: 0%`。这个训练单元最后显示 **42s completed at 3:03 PM**。
 
-![为什么需要实验管理：自己写日志代码的四个难点](slides/05_why_experiment_management.png)
+![为什么需要实验管理：自己写日志代码的四个难点](slides/05_why_experiment_management.webp)
 
 notebook 接着说明：**模型训练时会计算很多指标**——训练集和验证集上的 loss、**字符错误率（character error rate, CER）**——并打印到终端。这是由 `LightningModule` 内置的 `.log` 方法完成的，是一种**不离开运行环境**就能获得实验基本信息的直接方式。学会阅读命令行里流动的数字，是机器学习工程师的一种**必经之路（rite of passage）**，但要看看这里**看不到什么**：
 
@@ -180,7 +180,7 @@ notebook 接着说明：**模型训练时会计算很多指标**——训练集�
 
 ## 3. 用 TensorBoard 做本地实验跟踪
 
-![Local Experiment Tracking with Tensorboard：用 bash 命令找到最新的日志目录](slides/06_find_latest_tensorboard_log.png)
+![Local Experiment Tracking with Tensorboard：用 bash 命令找到最新的日志目录](slides/06_find_latest_tensorboard_log.webp)
 
 **02:24** 跟踪机器学习实验过程的**经典工具是 TensorBoard**。实际上，之前的训练运行**一直在用它**：记录的各种信息都可以通过 TensorBoard 访问，只是还没有去看。
 
@@ -241,7 +241,7 @@ host = "0.0.0.0" # allow connections from the internet
 %tensorboard --logdir training/logs/lightning_logs --port {port + 1} --host "0.0.0.0"
 ```
 
-![TensorBoard：epoch 曲线，Smoothing 0.6，横轴为 STEP](slides/07_tensorboard_epoch_chart.png)
+![TensorBoard：epoch 曲线，Smoothing 0.6，横轴为 STEP](slides/07_tensorboard_epoch_chart.webp)
 
 **约 03:10** 运行这些单元，查看 TensorBoard。界面顶部提示：
 
@@ -256,11 +256,11 @@ Reusing TensorBoard on port 11717 (pid 377), started 0:23:19 ago. (Use 'kill 377
 
 TensorBoard 会把随时间记录的所有指标**画成图表**。这个 TensorBoard 单元显示 **0s completed at 3:07 PM**。
 
-![TensorBoard 的 train/loss：纵轴刻度在 3.24 到 3.25 之间](slides/08_tensorboard_train_loss.png)
+![TensorBoard 的 train/loss：纵轴刻度在 3.24 到 3.25 之间](slides/08_tensorboard_train_loss.webp)
 
 展开 **train** 分组后看到 **train/loss**。纵轴刻度从上到下是 **3.25、3.25、3.24、3.24、3.24**，曲线先上升、再下降。可见这段训练里训练损失的变化幅度很小。
 
-![TensorBoard 的 validation 分组：validation/cer 接近 2，validation/loss 的绘图区为空](slides/09_tensorboard_validation_cer_loss.png)
+![TensorBoard 的 validation 分组：validation/cer 接近 2，validation/loss 的绘图区为空](slides/09_tensorboard_validation_cer_loss.webp)
 
 展开 **validation** 分组：
 
@@ -269,7 +269,7 @@ TensorBoard 会把随时间记录的所有指标**画成图表**。这个 Tensor
 
 讲者说：在这里可以找到**训练集和验证集上的性能**在模型拟合过程中的变化。
 
-![TensorBoard 的清理单元，以及 Experiment Management with Weights & Biases 的标题](slides/10_tensorboard_cleanup_cell.png)
+![TensorBoard 的清理单元，以及 Experiment Management with Weights & Biases 的标题](slides/10_tensorboard_cleanup_cell.webp)
 
 **TensorBoard 对查看单个实验的结果效果不错**，但一旦要**跨多个实验比较**，或者**跨实验分组**，使用体验就开始变差。notebook 补充：实验数量很多时很难从图表中的一条线跳到该实验或该指标的元数据；切换不同类型的实验、比较不同机器上的实验、与他人协作都尤其困难，而这些正是应用成熟、团队成长后的重要工作流。
 
@@ -312,7 +312,7 @@ if done_with_tensorboard:
 
 notebook 还说明：下面会注意区分哪些日志和管理功能来自 Lightning 的通用接口，哪些是 W&B 特有的。
 
-![W&B 集成代码：把 logger 换成 WandbLogger，并调用 watch 和 log_hyperparams](slides/11_wandb_integration_code.png)
+![W&B 集成代码：把 logger 换成 WandbLogger，并调用 watch 和 log_hyperparams](slides/11_wandb_integration_code.webp)
 
 **最大的好处之一**：如果使用 **PyTorch Lightning**、**Hugging Face** 或 **Keras** 这类框架，把 W&B 加进现有的实验运行代码**非常容易**，相对于得到的大量额外功能而言。
 
@@ -341,7 +341,7 @@ from pytorch_lightning.loggers import WandbLogger
 WandbLogger??
 ```
 
-![用 W&B 跟踪的训练单元：加了 --wandb，训练 10 个 epoch](slides/12_wandb_training_cell.png)
+![用 W&B 跟踪的训练单元：加了 --wandb，训练 10 个 epoch](slides/12_wandb_training_cell.webp)
 
 要完成 notebook 的其余部分，**需要一个 Weights & Biases 账号**。notebook 写的是：和 GitHub 一样，对**个人、学术和开源**工作，免费额度非常慷慨，Text Recognizer 项目能很舒服地放进免费额度。讲者补充：对于**私有**工作，限制可能多得多，**学术账号除外**，这一点也和 GitHub 类似。如果不愿意使用封闭治理、部分闭源的工具，上面也推荐了其他实验跟踪工具，包括**完全开放治理的开源项目 MLflow**。
 
@@ -367,7 +367,7 @@ wandb.finish()  # necessary in this style of in-notebook experiment running, not
 
 notebook 说明输出里会出现新东西：`wandb` 会提示数据**保存在本地，同时也同步到他们的服务器**；会有一个查看记录数据的网页链接，以及实验的名字——notebook 举例 **`dandy-sunset-1`**。本地记录和云端同步对性能影响很小，因为 `wandb` 会**另起一个进程**监听事件并上传。这对日志框架是基本要求，但自己用 Python 写并不轻松。
 
-![W&B 训练开始：Syncing run noble-sunset-28，以及模型和硬件信息](slides/13_wandb_run_started_output.png)
+![W&B 训练开始：Syncing run noble-sunset-28，以及模型和硬件信息](slides/13_wandb_run_started_output.webp)
 
 屏幕上实际的输出：
 
@@ -395,7 +395,7 @@ INFO:pytorch_lightning.accelerators.gpu:LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0
 
 ## 5. W&B 单次运行界面导览
 
-![W&B Charts 标签页（训练早期）：validation 预测表、validation/cer、validation/loss](slides/14_wandb_charts_tab_early.png)
+![W&B Charts 标签页（训练早期）：validation 预测表、validation/cer、validation/loss](slides/14_wandb_charts_tab_early.webp)
 
 **06:48** notebook 的 **Runs** 一节说明：查看结果时，去 notebook 输出里形如 “Syncing run **{adjective}-{noun}-{number}**” 的链接，**不必等训练结束**。
 
@@ -411,7 +411,7 @@ INFO:pytorch_lightning.accelerators.gpu:LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0
 
 notebook 对 Charts 标签页的说明：它的图标像折线图，也是打开 W&B run 时默认进入的页面。**从 PyTorch Lightning `.log` 记录的所有内容都会生成图表**；图表可交互、可编辑，修改会保留。展开 **Gradients** 分组可以查看**梯度直方图**，对调试训练不稳定的问题有用；只要对模型调用 `wandb.watch` 就能记录这些，这是 W&B 特有的功能。
 
-![训练后期的 Charts 页：左侧红色箭头指向各个标签页图标，预测变成重复的 the](slides/15_wandb_run_tabs_arrows.png)
+![训练后期的 Charts 页：左侧红色箭头指向各个标签页图标，预测变成重复的 the](slides/15_wandb_run_tabs_arrows.webp)
 
 训练继续推进后，Charts 页更新：
 
@@ -424,7 +424,7 @@ notebook 对 Charts 标签页的说明：它的图标像折线图，也是打开
 
 ### 5.1 Overview 标签页
 
-![Overview 标签页：运行时间、系统、Python、Git 信息](slides/16_overview_tab_metadata.png)
+![Overview 标签页：运行时间、系统、Python、Git 信息](slides/16_overview_tab_metadata.webp)
 
 **约 07:16** 虽然落在 Charts 标签页上，但运行的**高层信息在 Overview 标签页**。它包含元数据：
 
@@ -455,7 +455,7 @@ notebook 对 Charts 标签页的说明：它的图标像折线图，也是打开
 
 notebook 说明：Overview 顶部的这些信息是**自动收集并记录**的；底部是**配置信息**（这里包括所有命令行参数或其默认值）和**摘要指标**。配置信息在 Lightning 中由 `.log_hyperparams` 收集，否则由 `wandb.config` 收集。
 
-![Overview 底部：Artifact Outputs、Config 与 Summary](slides/17_overview_config_and_summary.png)
+![Overview 底部：Artifact Outputs、Config 与 Summary](slides/17_overview_config_and_summary.webp)
 
 **约 07:37** 向下滚到底部，可以看到 **Artifact Outputs**、**Config** 和 **Summary**。
 
@@ -508,7 +508,7 @@ notebook 说明：Overview 顶部的这些信息是**自动收集并记录**的�
 
 ### 5.2 System 标签页
 
-![System 标签页：CPU 利用率、系统内存、进程内存和线程数，箭头指向 System 图标](slides/18_system_tab_cpu_memory.png)
+![System 标签页：CPU 利用率、系统内存、进程内存和线程数，箭头指向 System 图标](slides/18_system_tab_cpu_memory.webp)
 
 **约 07:52** 还有一个记录**系统指标**的标签页。它记录的不是模型本身的指标，比如准确率或在某个数据集上的表现，而是**训练所运行的系统**的指标，例如 **CPU 利用率**或**内存使用量**。
 
@@ -523,7 +523,7 @@ notebook 说明：Overview 顶部的这些信息是**自动收集并记录**的�
 
 横轴单位都是 **Seconds**，刻度 **50、100、150**。
 
-![System 标签页：GPU 利用率、GPU 温度、显存访问时间和已分配显存](slides/19_system_tab_gpu.png)
+![System 标签页：GPU 利用率、GPU 温度、显存访问时间和已分配显存](slides/19_system_tab_gpu.webp)
 
 **对加速深度学习最重要的**是大量关于 **GPU 使用情况**的统计。屏幕上的 GPU 图表：
 
@@ -539,7 +539,7 @@ notebook 列出 System 标签页的内容：所有 GPU 的温度、利用率和�
 
 ### 5.3 Model 标签页
 
-![Model 标签页：graph_0 表列出各层的类型、参数量和输出形状](slides/20_model_tab_graph.png)
+![Model 标签页：graph_0 表列出各层的类型、参数量和输出形状](slides/20_model_tab_graph.webp)
 
 **约 08:37** 下一个是 **Model 标签页**，包含模型的信息。
 
@@ -559,7 +559,7 @@ notebook：这里的信息同样来自 `wandb.watch`，包括**所有层的参�
 
 ### 5.4 Logs 标签页
 
-![Logs 标签页：终端输出、测试指标和最佳模型保存路径](slides/21_logs_tab_stdout_test_metrics.png)
+![Logs 标签页：终端输出、测试指标和最佳模型保存路径](slides/21_logs_tab_stdout_test_metrics.webp)
 
 **约 08:53** **Logs 标签页**捕获**终端里的输出**。这对于捕捉**错误信息或警告信息**很有用，否则它们可能会在训练日志不断刷屏时一闪而过。notebook 补充：它很适合判断某条警告或错误信息**究竟从什么时候开始出现**。
 
@@ -583,7 +583,7 @@ notebook：模型摘要信息打印在这里，是通过名为 **`ModelSummary`*
 
 ### 5.5 Files 标签页
 
-![Files 标签页：artifact、code、media 目录和配置、日志、依赖文件](slides/22_files_tab.png)
+![Files 标签页：artifact、code、media 目录和配置、日志、依赖文件](slides/22_files_tab.webp)
 
 **约 09:17** **Files 标签页**包含一些有用的文件，例如 `requirements.txt`。
 
@@ -612,7 +612,7 @@ notebook：这个标签页可以查看用 `wandb.save` 保存的文件；对大�
 
 ### 5.6 Artifacts 标签页
 
-![Artifacts 标签页：Output artifacts 列表，1-20 of 32](slides/23_artifacts_tab_output_artifacts.png)
+![Artifacts 标签页：Output artifacts 列表，1-20 of 32](slides/23_artifacts_tab_output_artifacts.webp)
 
 **约 10:04** **Artifacts 标签页**就是其中之一。它包含训练过程中生成的**所有二进制文件**，包括：
 
@@ -651,7 +651,7 @@ notebook：这里存储两类二进制文件——模型输入输出的 **`run_t
 
 ## 6. 运行结束：notebook 里的摘要，以及把 W&B 页面嵌进 notebook
 
-![notebook 中训练结束的输出：测试指标、Run history 和 Run summary](slides/24_run_history_and_summary.png)
+![notebook 中训练结束的输出：测试指标、Run history 和 Run summary](slides/24_run_history_and_summary.webp)
 
 **约 10:28** 回到运行 lab 的 notebook，看最后一组输出：
 
@@ -706,7 +706,7 @@ Wall time: 3min 21s
 
 随后 notebook 有一节按顺序讲刚才在 W&B 界面里展示的内容：各个标签页、为了得到它们加了哪些代码、它们有什么用。
 
-![notebook 内嵌的 W&B run 页面：test 2、validation 3，以及 validation/cer 和 validation/loss](slides/25_embedded_run_iframe.png)
+![notebook 内嵌的 W&B run 页面：test 2、validation 3，以及 validation/cer 和 validation/loss](slides/25_embedded_run_iframe.webp)
 
 **约 11:17** 讲者指出：除了在 W&B 界面里查看这些信息，还可以**不离开 notebook** 查看。**几乎任何 W&B 页面都可以用 iframe 嵌进 notebook。**
 
@@ -733,7 +733,7 @@ IFrame(last_expt.url, width="100%", height=frame_height)
 
 ## 7. 用 W&B Tables 做探索性数据分析
 
-![W&B Tables：run-274xepns-trainpredictions Version 0，输入图像、真实文本与预测文本](slides/26_train_predictions_table.png)
+![W&B Tables：run-274xepns-trainpredictions Version 0，输入图像、真实文本与预测文本](slides/26_train_predictions_table.webp)
 
 **12:12** 这一节更仔细地看保存到 W&B 的**输入和输出**。它们**不只是作为原始媒体记录**，而是以**表格**的形式记录，把**输入图像**、**真实标签**和**模型输出**关联起来。
 
@@ -772,13 +772,13 @@ https://wandb.ai/cfrye59/fsdl-text-recognizer-2022/artifacts/run_table/run-274xe
 - 可以调整表格的外观，比如**把图像放大**；
 - 可以点开一张图像**看得更仔细**。讲者读出其中一行：**“this is a pretty hard line to read, terrible indiscretions the writing of don juan”**，这确实就是真实字符串，而预测字符串并不是那样。
 
-![表格中对 ground_truth_string 取长度，结果为 49、41、51、59、29](slides/27_table_string_length.png)
+![表格中对 ground_truth_string 取长度，结果为 49、41、51、59、29](slides/27_table_string_length.webp)
 
 **约 13:00** 还可以在这个界面里做一些**探索性数据分析（exploratory data analysis）**。例如，可以拿 `ground_truth_string` **计算它的长度**。屏幕上打开了列设置菜单，包含 **Insert 1 right**、**Insert 1 left**、**Pin**、**Remove**，以及 `input_image`、`ground_truth_string`、`predicted_string` 的显示开关。
 
 应用之后，`ground_truth_string` 列显示为长度：**49、41、51、59、29**。
 
-![新增列 predicted_string.split("")：每行的字符频率直方图](slides/28_table_character_histogram.png)
+![新增列 predicted_string.split("")：每行的字符频率直方图](slides/28_table_character_histogram.webp)
 
 **约 13:09** 也可以**创建全新的列**，例如计算**模型输出中各个字母出现的频率**。新增的列名是 **`predicted_string.split("")`**，每一行显示一个字符直方图，横轴 **value_count** 刻度为 **0、10、20、30、40、50、60、70、80**。
 
@@ -786,7 +786,7 @@ https://wandb.ai/cfrye59/fsdl-text-recognizer-2022/artifacts/run_table/run-274xe
 
 讲者说：看起来模型的输出里**字母 e、字母 t 和空格相当多**，也许模型只是**抓住了输入文本的单字母统计规律**。
 
-![表格功能的实现：自定义 callback ImageToTextTableLogger 与 add_on_logged_batches](slides/29_table_logger_implementation.png)
+![表格功能的实现：自定义 callback ImageToTextTableLogger 与 add_on_logged_batches](slides/29_table_logger_implementation.webp)
 
 **约 13:39** 让这些表格工作起来，需要**多写一点代码**，而且是更多 W&B 特有的代码。在此之前看到的功能都使用 **PyTorch Lightning 内置的功能**，也就是 PyTorch Lightning 与 W&B 的集成。notebook 这一节引入相关的类和方法：
 
@@ -812,7 +812,7 @@ BaseImageToTextLitModel.add_on_logged_batches??
 
 ## 8. 用 W&B Projects 管理大量实验
 
-![项目页：Runs (443)，9 个可视化的长训练运行，Top-level metrics 6](slides/30_project_page_runs.png)
+![项目页：Runs (443)，9 个可视化的长训练运行，Top-level metrics 6](slides/30_project_page_runs.webp)
 
 **14:00** 到目前为止看到的都是**单个 run 或实验**。**实验管理真正开始大放异彩，是在能够一次性组织、过滤和分组许多实验的时候。** 相对于 TensorBoard 这类工具，实验管理工具的优势在于：当有**大量与某个项目相关的实验**（比如训练这个文本识别系统）时，需要能够**筛选、切分、比较**它们，**长期跟踪信息**，并**与他人分享结果**。
 
@@ -841,7 +841,7 @@ IFrame(src=project_url, width="100%", height=720)
 
 右侧是 **Top-level metrics 6** 分组，里面有 `test/cer`（横轴刻度 **0.2、0.4、0.6、0.8**）和 `test/loss`（横轴刻度 **0.0、1.0、2.0**）的条形图，以及 **Best Test CER** 面板。
 
-![项目页的顶层指标：Best Test CER 0.1293，Fastest Examples / Second 972.089，Best Validation Loss 0.02081](slides/31_project_top_level_metrics.png)
+![项目页的顶层指标：Best Test CER 0.1293，Fastest Examples / Second 972.089，Best Validation Loss 0.02081](slides/31_project_top_level_metrics.webp)
 
 他们**定制了这里的图表**，提取重要信息，例如**哪个模型在测试集上的字符错误率最好**，以及**所有模型在测试集上的字符错误率和 loss**。
 
@@ -852,7 +852,7 @@ IFrame(src=project_url, width="100%", height=720)
 | Best Validation Loss | training-run-2022-06-02-lambda-8xV100 | **0.02081**，范围 **(0.02081, 2.111)** |
 | 右侧下一个面板（标题和运行名被摄像头挡住） | training-run-…8xV100 | 大字以 **0.0** 开头，范围 **(0.02471, 0.885)**；范围下界与后面仪表盘里的 Best Final Validation CER **0.02471** 相同 |
 
-![Metrics over time during training：train/loss 曲线与被橙框标出的 Generalization Gap](slides/32_generalization_gap.png)
+![Metrics over time during training：train/loss 曲线与被橙框标出的 Generalization Gap](slides/32_generalization_gap.webp)
 
 **约 15:08** 继续向下滚动，可以看到**训练过程中随时间变化的指标**，例如训练 loss。分组标题是 **Metrics over time during training 4**。
 
@@ -861,7 +861,7 @@ IFrame(src=project_url, width="100%", height=720)
 
 此外还做了**自定义图表**，从记录的内容中**派生出新指标**，例如这个 **generalization gap** 图表。讲者解释：**它看的是训练 loss 和验证 loss 之间的差；当这个差强烈为负时，说明模型严重过拟合**。可以看到有些运行**严重过拟合了训练集**。屏幕上 Generalization Gap 被橙色框标出，有的曲线向下掉到 **-0.6**，甚至低于 **-0.8**。
 
-![训练结束时训练集上的输入输出：predicted_string 与 ground_truth_string 几乎一致](slides/33_project_train_predictions.png)
+![训练结束时训练集上的输入输出：predicted_string 与 ground_truth_string 几乎一致](slides/33_project_train_predictions.webp)
 
 **约 15:33** 还可以查看和比较**训练结束时**模型在**训练集**和**验证集**上的输入输出。
 
@@ -871,7 +871,7 @@ IFrame(src=project_url, width="100%", height=720)
 
 `predicted_string` 与 `ground_truth_string` 几乎逐字相同。讲者说：可以看到**最终的文本识别器在训练集上表现相当好**，预测字符串和真实字符串**非常接近**。
 
-![验证集上的输入输出：predicted_string 与 ground_truth_string 也基本一致](slides/34_project_validation_predictions.png)
+![验证集上的输入输出：predicted_string 与 ground_truth_string 也基本一致](slides/34_project_validation_predictions.webp)
 
 **约 15:50** 继续向下看**验证数据**，表 `runs.summary["validation/predictions"]`，分页 **- 1 of 256**。这一行的文本开头是：
 
@@ -879,7 +879,7 @@ IFrame(src=project_url, width="100%", height=720)
 
 预测与真实文本同样基本一致。讲者说：它在验证集上**也能较好地迁移**。
 
-![从项目页点进单个运行 training-run-2022-06-01-lambda-8xV100 的图表](slides/35_single_run_from_project.png)
+![从项目页点进单个运行 training-run-2022-06-01-lambda-8xV100 的图表](slides/35_single_run_from_project.webp)
 
 **约 15:57** 在这个界面里浏览时，**任何时候都可以点进去查看某个具体的 run**。屏幕上打开的是 **training-run-2022-06-01-lambda-8xV100**，分组 **Latest Performance Metrics 5** 和 **Performance Metrics over Training 6**：
 
@@ -889,7 +889,7 @@ IFrame(src=project_url, width="100%", height=720)
 
 现在看到的是这个单独运行的指标、图表以及之前走过的其他信息。讲者说：**在查看一个 run、查看多个 run 之间切换非常容易**，也可以进去**修改过滤条件**，查看不同类型的 run。欢迎大家在这个项目里随意探索，看看记录了哪些东西，以及这些 W&B 最佳实践的实际效果。
 
-![项目页的过滤面板：profile、overfit_batches、gpus、Hostname、Runtime、validation/cer](slides/36_project_filters.png)
+![项目页的过滤面板：profile、overfit_batches、gpus、Hostname、Runtime、validation/cer](slides/36_project_filters.webp)
 
 过滤面板中的条件：
 
@@ -908,7 +908,7 @@ IFrame(src=project_url, width="100%", height=720)
 
 ## 9. 用 W&B Artifacts 做版本管理
 
-![模型 artifact model-274xepns 的 Overview：v0 被选中，箭头指向 v0](slides/37_model_artifact_overview.png)
+![模型 artifact model-274xepns 的 Overview：v0 被选中，箭头指向 v0](slides/37_model_artifact_overview.webp)
 
 **16:27** 这一节更详细地讲如何在 W&B 中**存储和版本管理大型二进制文件**，包括那些输入图像之类的**媒体**和**模型 checkpoint**。
 
@@ -949,21 +949,21 @@ Overview 中 v0 的信息：
 | Description | What changed in this version? |
 | 按钮 | **Link to Registry** |
 
-![artifact 的 Metadata 标签页：Run Config 中的超参数](slides/38_artifact_metadata_run_config.png)
+![artifact 的 Metadata 标签页：Run Config 中的超参数](slides/38_artifact_metadata_run_config.webp)
 
 **Metadata 标签页**里可以自定义随 artifact 记录的元数据。**默认情况下，PyTorch Lightning 会附上命令行里的所有超参数和指标值。** notebook 说明这里的元数据包括超参数和 `validation/cer` 这类指标，由 `WandbLogger` 默认添加。屏幕上 **Run Config** 中可见 `amp_backend` "native"、`augment_data` "true"、`batch_size` **32** 等，右上角 **Ignore underscore keys** 开关打开。
 
-![artifact 的 Files 标签页：root / model.ckpt，51.7MB](slides/39_artifact_files_model_ckpt.png)
+![artifact 的 Files 标签页：root / model.ckpt，51.7MB](slides/39_artifact_files_model_ckpt.webp)
 
 **Files 标签页**可以检查与这个 artifact 关联的**具体文件和文件夹**。屏幕上 `root / model.ckpt`，大小 **51.7MB**。
 
-![artifact 的 Lineage 标签页：train:noble-sunset-28 指向 model:model-274xepns:v0](slides/40_artifact_lineage.png)
+![artifact 的 Lineage 标签页：train:noble-sunset-28 指向 model:model-274xepns:v0](slides/40_artifact_lineage.webp)
 
 还可以查看**哪些 run 创建了哪些 artifact、哪些 run 使用了哪些 artifact** 的元数据，这就是 **Lineage（血缘）视图**的图。屏幕上 **Style** 为 **Direct Lineage**，**Include generated Artifacts** 关闭。图中方块 **train:noble-sunset-28** 通过一条线连到圆点 **model:model-274xepns:v0**。
 
 notebook 建议：如果对这个工具特别感兴趣，可以比较 `validation-predictions` artifact 的两个版本，从 Files 标签页开始，点进 `validation/predictions.table.json`。
 
-![Artifact 存储说明与 Programmatic Access 的开头](slides/41_artifact_storage_and_api.png)
+![Artifact 存储说明与 Programmatic Access 的开头](slides/41_artifact_storage_and_api.webp)
 
 **Artifact 存储是 W&B 免费额度的一部分。** 截至 **2022 年 8 月**，存储上限覆盖 **100GB** 的 Artifacts 和实验数据。其中前者足以存储 Text Recognizer 的约 **700** 个模型 checkpoint。
 
@@ -979,7 +979,7 @@ print(storage_tracker_url)
 
 ## 10. 用 API 以编程方式访问 W&B
 
-![Programmatic Access：通过 wandb.Api 取回 run 的历史数据](slides/42_programmatic_access_code.png)
+![Programmatic Access：通过 wandb.Api 取回 run 的历史数据](slides/42_programmatic_access_code.webp)
 
 **18:52** 除了在浏览器界面里查看，或者在 notebook 里通过嵌入的 iframe 查看，还可以**以编程方式访问**存储在 W&B 中的信息。为此要使用 **`wandb` API**。这是一个**非常强大而灵活**的 API。
 
@@ -1027,7 +1027,7 @@ artifact of type code: source-274xepns:v0
 
 API 还能以编程方式访问那张**哪些 run 创建了哪些 artifact、哪些 run 使用了其他 run 创建的 artifact** 的图。
 
-![下载 latest 训练预测 artifact，并随机显示一张图像：from various levels in the firm. In due course](slides/43_download_training_image.png)
+![下载 latest 训练预测 artifact，并随机显示一张图像：from various levels in the firm. In due course](slides/43_download_training_image.webp)
 
 notebook：**Thanks to our `ImageToTextTableLogger`, we can easily recreate training or validation data that came out of our `DataLoader`s, which is normally ephemeral:**
 
@@ -1104,7 +1104,7 @@ training_results["validation/loss"].dropna().plot(logy=True); ax.legend();
 
 ## 11. 协作工具：W&B Reports
 
-![Reports：把原始记录数据综合成信息](slides/44_reports_intro.png)
+![Reports：把原始记录数据综合成信息](slides/44_reports_intro.webp)
 
 **20:14** 记录时，**尽可能多地包含信息非常重要**。已经有了 git 信息、系统信息，以及从模型内部记录的专门内容。之所以要记录所有这些信息，是因为：**如果在拥有它的时候没有记录下来，它消失之后就无法重建**；而且很难知道**哪一条具体信息会成为**解决某个 bug、纠正某次故障，或者从根本上提升机器学习系统性能所需要的**关键信息**。
 
@@ -1128,7 +1128,7 @@ notebook：
 
 ### 11.1 Dashboard Report
 
-![Dashboard 报告 Training Run - 2022-06-02：tl;dr 写着约 90 分钟可以训练出可接受的 ParagraphTextRecognizer](slides/45_dashboard_report_title.png)
+![Dashboard 报告 Training Run - 2022-06-02：tl;dr 写着约 90 分钟可以训练出可接受的 ParagraphTextRecognizer](slides/45_dashboard_report_title.webp)
 
 **第一种是 dashboard 报告**：它只取**一个实验（或者几个实验）输出的一个结构化子集**，用于**快速了解正在进行的实验发生了什么**，或者**快速比较两个实验**。
 
@@ -1152,7 +1152,7 @@ IFrame(src=dashboard_url, width="100%", height=frame_height)
 
 讲者说：可以看到，这里的信息**比那些 run 页面或项目页面少得多**，而且试图把它组织成**很容易快速看出差异**的形式。
 
-![Optimization Progress：Best Final Validation CER 0.02471，Current Epoch 1500，Final Epoch 1500](slides/46_dashboard_optimization_progress.png)
+![Optimization Progress：Best Final Validation CER 0.02471，Current Epoch 1500，Final Epoch 1500](slides/46_dashboard_optimization_progress.webp)
 
 **Optimization Progress** 的三个面板：
 
@@ -1162,7 +1162,7 @@ IFrame(src=dashboard_url, width="100%", height=frame_height)
 | Current Epoch | training-run-2022-06-02-lambda-8xV100 | **1500** |
 | Final Epoch | training-run-2022-06-02-lambda-8xV100 | **1500** |
 
-![loss 图：baseline 与当前模型的 train/loss、validation/loss 对比，悬停提示显示具体数值](slides/47_dashboard_loss_baseline_tooltip.png)
+![loss 图：baseline 与当前模型的 train/loss、validation/loss 对比，悬停提示显示具体数值](slides/47_dashboard_loss_baseline_tooltip.webp)
 
 下面的 **loss** 图有四条曲线：**train/loss**、**train/loss - baseline**、**validation/loss**、**validation/loss - baseline**。讲者指着说：**基线模型**是上面的两条线，**当前模型**是下面的两条线。可以看到**新模型的 loss 下降得比基线模型更快**。
 
@@ -1181,7 +1181,7 @@ IFrame(src=dashboard_url, width="100%", height=frame_height)
 
 也就是说，在一百二十到一百四十多分钟处，基线的 loss 还在 **0.85 到 1.26** 之间，而当前模型已经降到 **0.11 到 0.15** 左右。loss 图下方是 **CER** 图，图例为 **validation/cer** 和 **validation/cer - baseline**；约 22:08 的提示里有 validation/cer - baseline **121.117 : 0.6401**。
 
-![loss - log scaled：对数纵轴 1、0.1、0.01，横轴 Time (minutes)](slides/48_dashboard_loss_log_scaled.png)
+![loss - log scaled：对数纵轴 1、0.1、0.01，横轴 Time (minutes)](slides/48_dashboard_loss_log_scaled.webp)
 
 这个仪表盘里的图表**经过了大量定制**，例如加入了**对数缩放（log scaling）**，这样当 loss 值变低时，更容易看出差异。
 
@@ -1196,7 +1196,7 @@ IFrame(src=dashboard_url, width="100%", height=frame_height)
 
 下方开始出现 **System Health** 分组。
 
-![System Health：GPU Utilization、CPU Utilization、CPU RAM Utilization 的悬停数值](slides/49_dashboard_system_health.png)
+![System Health：GPU Utilization、CPU Utilization、CPU RAM Utilization 的悬停数值](slides/49_dashboard_system_health.webp)
 
 讲者说：还可以把**系统指标**带进来，比较和对照代码在**系统层面的性能**。
 
@@ -1212,7 +1212,7 @@ IFrame(src=dashboard_url, width="100%", height=frame_height)
 
 ### 11.2 Pull Request Documentation Report
 
-![PR 文档报告 Overfit Check After Refactor：pre-refactor 与 post-refactor 的 train/loss over epoch 几乎重合](slides/50_pr_report_overfit_check.png)
+![PR 文档报告 Overfit Check After Refactor：pre-refactor 与 post-refactor 的 train/loss over epoch 几乎重合](slides/50_pr_report_overfit_check.webp)
 
 **22:39** **另一种报告有点像 pull request 的额外文档。** 在做 pull request、修改大量模型训练代码或数据处理代码时，审阅代码的人如果看不到一些**额外的媒体和图表**，很难确信所做的修改是好的，而这些东西并不总是适合放进 pull request。
 
@@ -1239,7 +1239,7 @@ IFrame(src=bugfix_doc_url, width="100%", height=frame_height)
 - “There is a slight performance regression, probably due to the added logging.”（有轻微的性能回退，可能是因为新增的日志。）
 - 图表 **train/loss over epoch**，图例 **pre-refactor** 和 **post-refactor**；纵轴 **0、1、2、3、4**，横轴 **200、400、600、800、1k、1.2k、1.4k**。两条曲线几乎重合，从约 **3.6** 下降到接近 **0**。
 
-![PR 报告中的运行表：5 个 run 及其 Runtime](slides/51_pr_report_runs_table.png)
+![PR 报告中的运行表：5 个 run 及其 Runtime](slides/51_pr_report_runs_table.webp)
 
 报告下方的运行表，**Name (2 visualized)**，分页 **1-5 of 5**，列 **Name / GitHub / Created / Runtime / End Time / ID**：
 
@@ -1255,7 +1255,7 @@ IFrame(src=bugfix_doc_url, width="100%", height=frame_height)
 
 ### 11.3 Blog Post Report
 
-![Blog Post Report：DALL-E Mini 报告的 Training DALL-E Mini 一节](slides/52_blog_report_dalle_mini.png)
+![Blog Post Report：DALL-E Mini 报告的 Training DALL-E Mini 一节](slides/52_blog_report_dalle_mini.webp)
 
 **23:56** **最后一种报告**包含大量**额外的文字、额外的上下文和信息**，并努力用记录的信息做出**非常漂亮的图表**，这样不仅可以向审阅代码和 pull request 的人、或者查看项目状态的人传达信息，还可以向**团队之外的人**传达，比如组织内的其他利益相关者，甚至更广泛的机器学习社区。
 
@@ -1284,18 +1284,18 @@ IFrame(src=dalle_mini_blog_url, width="100%", height=frame_height)
   - Learning rate with **2,000** warmup steps and a linear decay.
 - “We dedicated half a day to finding a good learning rate for our model by launching a hyper parameter search.”
 
-![DALL-E Mini 学习率搜索：learning_rate 与 eval/loss 的平行坐标式图表](slides/53_dalle_learning_rate_parallel.png)
+![DALL-E Mini 学习率搜索：learning_rate 与 eval/loss 的平行坐标式图表](slides/53_dalle_learning_rate_parallel.webp)
 
 学习率搜索的图表：左侧 **learning_rate** 轴刻度 **8e-3、3e-3、2e-3、1e-3、8e-4、5e-4、4e-4、3e-4、2e-4、1e-4**；右侧 **eval/loss** 轴刻度 **6.2、6.4、6.6、6.8、7.0、7.2、7.4、7.6、7.8、8.0、8.4**。较大的学习率对应较低的 eval/loss（落在 6.2 到 6.4 附近），最小的几个学习率对应 7.6 到 8.4 之间较高的 eval/loss。
 
-![DALL-E Mini：不同学习率下的 eval/loss 与 train/loss 曲线](slides/54_dalle_eval_train_loss.png)
+![DALL-E Mini：不同学习率下的 eval/loss 与 train/loss 曲线](slides/54_dalle_eval_train_loss.webp)
 
 - **eval/loss**：图例 **lr 0.005**、**lr 0.003**、**lr 0.002661**、**lr 0.001**；纵轴刻度 **6.4、6.2、6、5.8、5.6、5.4**。
 - **train/loss**：同样的四个学习率；纵轴刻度 **6.6、6.4、6.2、6、5.8、5.6、5.4**。
 - 横轴 **train/step**，刻度 **5k、10k、15k、20k、25k**。
 - 下方说明文字：**learning rate (log scale)** 与 **train/loss, eval/loss**。
 
-![Validation loss in the final 24h (run resumed from checkpoint)](slides/55_dalle_validation_loss_final_24h.png)
+![Validation loss in the final 24h (run resumed from checkpoint)](slides/55_dalle_validation_loss_final_24h.webp)
 
 **Validation loss in the final 24h (run resumed from checkpoint)**，系列为 **eval/loss**。纵轴刻度 **5.15、5.14、5.13、5.12、5.11、5.1**，横轴刻度 **20、25、30、35、40**，曲线从约 **5.147** 持续下降到约 **5.098**。下方是 **Run set 761**。
 
@@ -1319,7 +1319,7 @@ notebook 的观点：**一般来说，用最少的努力就能获得超参数优
 
 **FSDL 一般建议直接使用其他工具中内置的超参数搜索工作流。** 如果用 **SageMaker**，可能有相应工具；如果用 **Ray** 扩展分布式训练，Ray 里有超参数优化工具；**W&B** 里也有超参数优化工具，而且非常容易使用。notebook 补充：W&B 让最直接的超参数优化变得非常容易，还支持一些更高级的工具，例如用于**提前终止表现差的运行**的 **Hyperband**；可以使用同一个训练脚本，**不需要运行优化服务器**，只需要写一个配置 YAML 文件。
 
-![sweep 配置文件 simple-overfit-sweep.yaml](slides/56_sweep_yaml.png)
+![sweep 配置文件 simple-overfit-sweep.yaml](slides/56_sweep_yaml.webp)
 
 **要使用 W&B 的超参数优化工具，只需要写一个 YAML 文件。** lab 里有一个示例，里面注释很多，所以看起来可能比实际需要的更长、更复杂；本质上需要指定**要运行什么命令**和**有哪些参数**。可以使用与训练模型**完全相同的代码**。
 
@@ -1377,7 +1377,7 @@ parameters:
 
 这个 YAML 文件基本上是用来配置超参数搜索的**控制器（controller）**。讲者说：控制器是一个**轻量进程**，运行在 **W&B 服务器**上，等待 **agent** 发来请求；agent 负责真正训练模型，看这些超参数效果如何。notebook：controller 只决定接下来尝试哪些超参数，并协调更重的训练；因为它运行在 W&B 服务器上，所以不用为通信开放端口、结束后清理等事情操心。
 
-![创建 sweep：Created sweep with ID: 10kadupc](slides/57_sweep_created.png)
+![创建 sweep：Created sweep with ID: 10kadupc](slides/57_sweep_created.webp)
 
 ```python
 !wandb sweep training/simple-overfit-sweep.yaml --project fsdl-line-recognizer-2022
@@ -1406,7 +1406,7 @@ wandb: Run sweep agent with: wandb agent cfrye59/fsdl-line-recognizer-2022/10kad
 
 注释说明：如果这个单元运行太久，可以**中断两次**来终止它；某些超参数下可能超过 **15 分钟**。
 
-![agent 启动：收到的配置 tf_layers 2](slides/58_sweep_agent_started.png)
+![agent 启动：收到的配置 tf_layers 2](slides/58_sweep_agent_started.webp)
 
 **约 27:08** 在这里启动一个 agent。屏幕输出：
 
@@ -1455,7 +1455,7 @@ CUDA_VISIBLE_DEVICES=1 wandb agent $SWEEP_ID
 
 ## 13. 练习概览
 
-![Exercises：并行 agent 的写法，以及第一个练习 Contribute to a hyperparameter search](slides/59_exercises_community_sweep.png)
+![Exercises：并行 agent 的写法，以及第一个练习 Contribute to a hyperparameter search](slides/59_exercises_community_sweep.webp)
 
 **28:15** 本实验有几个练习。notebook：**We include optional exercises with the labs for learners who want to dive deeper on specific topics.**
 
@@ -1492,7 +1492,7 @@ hyperparams = sweep_info.config["parameters"]
 hyperparams
 ```
 
-![社区 sweep e0eo43eu：validation/loss v. created 散点图与参数重要性](slides/60_sweep_validation_loss_importance.png)
+![社区 sweep e0eo43eu：validation/loss v. created 散点图与参数重要性](slides/60_sweep_validation_loss_importance.webp)
 
 在单独的浏览器标签页中打开 sweep 页面，面包屑 **fullstackdeeplearning / Projects / fsdl-line-recognizer-2022 / Sweeps / e0eo43eu**，标题 **Sweep: e0eo43eu**，分组 **Sweep 3**。
 
@@ -1502,13 +1502,13 @@ hyperparams
 
 讲者说：可以看到一些不错的图表，显示**验证 loss 的最终值**，还有一个图表显示**哪些参数对最终值影响最大**。**在最初的大约 200 次实验中，影响最大的参数是学习率（learning rate）**，不过 **transformer 维度（transformer dimension）也显得很重要**：**更大的 transformer 维度意味着更低的验证 loss**。
 
-![平行坐标图：各超参数轴与 validation/loss，箭头指向 validation/loss 高的一端](slides/61_sweep_parallel_coordinates.png)
+![平行坐标图：各超参数轴与 validation/loss，箭头指向 validation/loss 高的一端](slides/61_sweep_parallel_coordinates.webp)
 
 **约 29:09** 还有非常好用的**平行坐标图（parallel coordinates chart）**，可以**筛选 run**，看哪些 run 的验证 loss 最差、哪些最好。各轴依次是 **batch_size、conv_dim、fc_dim、fc_dropout、lr、tf_dim、tf_dropout、tf_fc_dim、tf_layers、tf_nhead、window_stride、window_width、validation/loss**。最右侧 validation/loss 的颜色刻度从上到下包括 **4.2、4、3.8、3.6、3.4、3.2、3、2.8、2.6、2.4、2.2、2**。约 29:14 有红色箭头指向 validation/loss 轴**上端**（高 loss 的一端）。上方还能看到一条阶梯状下降的最好验证 loss 曲线，从约 **2.4** 降到 **2** 附近。左侧列表这时还显示 olive-sweep-172。
 
 讲者举例：比如只关心**学习率最高**的那些 run，那么在这个条件下，**哪个参数对改变验证 loss 最重要**，这些参数又有什么影响？上面的图表会随之**重新计算**。
 
-![筛选后的 sweep：Name (32 visualized)，参数重要性改为 tf_dim 第一](slides/62_sweep_filtered_importance.png)
+![筛选后的 sweep：Name (32 visualized)，参数重要性改为 tf_dim 第一](slides/62_sweep_filtered_importance.webp)
 
 筛选后，分组标题变成 **Sweep 1**，平行坐标中的线变成深紫色。运行列表变成 **Name (32 visualized)**，**validation/loss v. created** 的横轴从 Aug 14 '22 05:20 到 Aug 16 '22 13:00，纵轴刻度 **2** 到 **4.2**。
 
@@ -1516,7 +1516,7 @@ hyperparams
 
 讲者说：这是一个很好的界面，可以对超参数优化实验的结果做一些**快速的探索性分析**；之后可以把数据拉下来做**严格的统计分析**，或者直接 **“yolo”**，挑出**表现最好的参数**，开始一次大规模训练。
 
-![回到 notebook：贡献 sweep 的 count 单元，以及练习 Write some manual logging in wandb](slides/63_contribute_and_manual_logging.png)
+![回到 notebook：贡献 sweep 的 count 单元，以及练习 Write some manual logging in wandb](slides/63_contribute_and_manual_logging.webp)
 
 要为这个 sweep 做贡献，把下面单元里的 **count** 改成大于 0 的数再运行。每次迭代如果不崩溃（例如因为显存不足），会运行 **30 分钟**。
 
@@ -1597,7 +1597,7 @@ else:
 
 ### 13.3 🌟🌟 Find good hyperparameters for the `LineCNNTransformer`
 
-![练习：Find good hyperparameters for the LineCNNTransformer](slides/64_find_good_hyperparameters.png)
+![练习：Find good hyperparameters for the LineCNNTransformer](slides/64_find_good_hyperparameters.webp)
 
 **30:44** 第三个练习邀请你尝试为 **`LineCNNTransformer`** 找到自己的好超参数。讲者说：他特别想看看**有没有人能找到比大型超参数优化 sweep 得到的结果更好的一组超参数**。
 
@@ -1625,7 +1625,7 @@ wandb.finish()
 
 ### 13.4 🌟🌟🌟 Add logging of tensor statistics
 
-![练习：Add logging of tensor statistics](slides/65_tensor_statistics_exercise.png)
+![练习：Add logging of tensor statistics](slides/65_tensor_statistics_exercise.webp)
 
 **31:24** 最后一个练习**需要最多的额外编码**：使用 **torchmetrics** 库，为张量添加一些额外的**统计信息记录**。它能让你看到**实际计算被记录到实验管理系统中的指标的代码**是什么样的，并对 **PyTorch Lightning** 和 **torchmetrics** 中的指标与日志做更深入的了解。
 

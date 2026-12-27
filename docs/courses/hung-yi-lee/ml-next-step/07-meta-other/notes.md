@@ -41,7 +41,7 @@
 1. **Sachin Ravi & Hugo Larochelle (ICLR 2017)**：*Optimization as a Model for Few-Shot Learning*（Twitter, Cambridge, USA）。
 2. **Marcin Andrychowicz et al. (NeurIPS 2016, Google DeepMind / Oxford / CIFAR)**：*Learning to learn by gradient descent by gradient descent*。老师特别强调这个标题绝不是打错字，而是**双关嵌套**：我们平时是“用梯度下降来学习（learn by gradient descent）”；现在我们要“学会如何用梯度下降来学习（learning to learn by gradient descent）”；而学会这件事本身所用的方法，依然是“梯度下降（by gradient descent）”。
 
-![学习算法与RNN的类比及两篇奠基论文](slides/v41_01_learning_alg_as_rnn.jpg)
+![学习算法与RNN的类比及两篇奠基论文](slides/v41_01_learning_alg_as_rnn.webp)
 
 ### 1.2 快速复习：RNN 的核心定义
 
@@ -55,7 +55,7 @@ $$h',\; y = f(h, x)$$
 - **维度约束**：由于同一个函数 $f$ 要被反复调用，**$h$ 与 $h'$ 必须具有完全相同的维度**。
 - **RNN 最核心的优势**：**无论输入/输出序列有多长，整个网络都只共享同一个函数 $f$，参数量不会随序列长度增加**，因此天生适合处理任意长度的序列（对应梯度下降中任意步数的参数迭代）。
 
-![RNN展开结构与单一共享函数f](slides/v41_02_rnn_review.jpg)
+![RNN展开结构与单一共享函数f](slides/v41_02_rnn_review.webp)
 
 ### 1.3 快速复习：Naive RNN 与 LSTM 的本质区别
 
@@ -65,7 +65,7 @@ $$h',\; y = f(h, x)$$
 - **$c$ 变化非常缓慢（$c$ change slowly）**：$c^t$ 本质上是在 $c^{t-1}$ 的基础上**加上**某些增量信息得到的。因此很久以前写入 $c$ 的信息，经过很多时间步后依然能保留下来，**负责长期记忆**。
 - **$h$ 变化较快（$h$ change faster）**：$h^t$ 与 $h^{t-1}$ 之间可以有非常大的差异，负责结合当前状态对外输出。
 
-![Naive RNN与LSTM在状态演化速度上的核心对比](slides/v41_03_naive_rnn_vs_lstm.jpg)
+![Naive RNN与LSTM在状态演化速度上的核心对比](slides/v41_03_naive_rnn_vs_lstm.webp)
 
 ### 1.4 LSTM 内部四个门与状态更新公式完整推导
 
@@ -82,7 +82,7 @@ $$z^o = \sigma\left(W^o \begin{bmatrix} x^t \\ h^{t-1} \end{bmatrix}\right)$$
 
 其中 $\sigma(\cdot)$ 为 Sigmoid 函数，输出值落在 $(0, 1)$ 区间，起到门控开关的作用。
 
-![LSTM四个门控向量的计算公式](slides/v41_04_lstm_gates_formulas.jpg)
+![LSTM四个门控向量的计算公式](slides/v41_04_lstm_gates_formulas.webp)
 
 得到 $z, z^i, z^f, z^o$ 之后，LSTM 通过**逐元素相乘（Element-wise multiplication，记作 $\odot$）**完成状态更新与输出：
 
@@ -92,7 +92,7 @@ $$y^t = \sigma(W' h^t)$$
 
 下一个时间步 $t+1$ 接收 $(c^t, h^t, x^{t+1})$，复用完全相同的参数 $(W, W^i, W^f, W^o, W')$ 不断循环往复。到此为止，铺垫全部完成，接下来直接揭示它与梯度下降的惊人联系。
 
-![LSTM单步展开图与状态更新公式](slides/v41_05_lstm_cell_unrolled.jpg)
+![LSTM单步展开图与状态更新公式](slides/v41_05_lstm_cell_unrolled.webp)
 
 ---
 
@@ -118,7 +118,7 @@ $$\theta^t = z^f \odot \theta^{t-1} + z^i \odot (-\nabla_\theta l) = \mathbf{1} 
 
 **核心结论：经典的梯度下降本质上只是一个“人工写死了遗忘门和输入门”的简化版 LSTM！** 在传统优化器中，是人类手动拍板规定 $z^f \equiv 1$ 且 $z^i \equiv \eta$。
 
-![梯度下降与LSTM状态更新公式的一一映射](slides/v42_01_gd_vs_lstm_mapping.jpg)
+![梯度下降与LSTM状态更新公式的一一映射](slides/v42_01_gd_vs_lstm_mapping.webp)
 
 ### 2.2 解放门控：让机器自己学习 $z^f$ 与 $z^i$
 
@@ -128,7 +128,7 @@ $$\theta^t = z^f \odot \theta^{t-1} + z^i \odot (-\nabla_\theta l) = \mathbf{1} 
 - **可学习的输入门 $z^i$ $\rightarrow$ 动态自适应学习率（Dynamic Learning Rate）**：不再是全局标量 $\eta$，而是**每个参数维度在每一个时间步都可以拥有不同的学习率**。
 - **可学习的遗忘门 $z^f$ $\rightarrow$ 自动化的正则化 / 权重衰减（Something like Regularization / Weight Decay）**：回顾 $L_2$ 正则化（Weight Decay），每次更新时都会给旧参数 $\theta^{t-1}$ 乘上一个小于 1 的衰减系数将其缩小。如今 $z^f$ 扮演的正是 Weight Decay 的角色，而且**不需要人类手动调参决定衰减系数，机器可以动态决定每个参数在每一步该保留多少、衰减多少**。
 
-![可学习的遗忘门与输入门的物理直觉](slides/v42_02_learnable_zf_zi.jpg)
+![可学习的遗忘门与输入门的物理直觉](slides/v42_02_learnable_zf_zi.webp)
 
 ### 2.3 LSTM 优化器的元训练（Meta-Training）流程与两个关键细节
 
@@ -150,7 +150,7 @@ $$\theta^t = z^f \odot \theta^{t-1} + z^i \odot (-\nabla_\theta l) = \mathbf{1} 
 2. **初始参数 $\theta^0$ 也可联合学习（Learnable $\theta^0$）**：
    - 正如标准 LSTM 的初始记忆 $c^0$ 可以设为可学习参数一样，**这里的初始参数 $\theta^0$ 也可以跟着 LSTM 参数一起学出来**。也就是说，该框架**同时具备了 MAML（学初始化 $\theta^0$）和学优化器（学更新规则）的双重能力**。
 
-![普通LSTM与梯度下降LSTM的训练流程、独立性假设与可学习初始参数](slides/v42_03_lstm_for_gd_training.jpg)
+![普通LSTM与梯度下降LSTM的训练流程、独立性假设与可学习初始参数](slides/v42_03_lstm_for_gd_training.webp)
 
 ---
 
@@ -171,7 +171,7 @@ $$\theta^t = z^f \odot \theta^{t-1} + z^i \odot (-\nabla_\theta l) = \mathbf{1} 
 2. **符合人类优化器的设计哲学**：传统优化器（如 RMSProp、Adam）虽然给不同参数在不同时间步算出不同的自适应学习率，但**决定学习率的规则本身对所有参数都是一视同仁的**，因此共享同一个 LSTM 规则非常合理。
 3. **支持跨网络架构泛化（Training and testing model architectures can be different）**：回顾 MAML，它要求训练任务与测试任务必须使用**完全相同的网络架构**（不可能训练用 CNN、测试换成 RNN）。而在单 Cell 共享的 LSTM 优化器下，由于它逐参数工作且不绑定网络拓扑，**训练优化器时的网络架构与测试时的网络架构可以完全不同**！
 
-![单Cell跨参数共享架构及其三大核心优势](slides/v43_01_shared_single_cell.jpg)
+![单Cell跨参数共享架构及其三大核心优势](slides/v43_01_shared_single_cell.webp)
 
 ### 3.2 实验观察一：Ravi & Larochelle 门控值可视化
 
@@ -179,7 +179,7 @@ $$\theta^t = z^f \odot \theta^{t-1} + z^i \odot (-\nabla_\theta l) = \mathbf{1} 
 - **图 (a) Forget gate ($z^f$) 数值变化**：在所有 5 层、所有任务中，**$z^f$ 几乎全程稳定在接近 1 的位置**！这证明机器自己学懂了梯度下降的核心道理——旧参数 $\theta^{t-1}$ 非常重要，没事不要随便把它忘掉（最多只做微小的 Weight Decay）。
 - **图 (b) Input gate ($z^i$) 数值变化**：曲线随步数呈现剧烈而复杂的震荡（在 0 到 1 之间大幅波动）。虽然人类很难直观解释为何在特定步数降到 0 又升到 1，但这至少证明**LSTM 学到了高度非平凡的动态学习率调度策略**，绝不是简单的常数学习率。
 
-![Ravi & Larochelle 1-shot元学习器各层遗忘门与输入门随更新步数的变化曲线](slides/v43_02_ravi_gate_values.jpg)
+![Ravi & Larochelle 1-shot元学习器各层遗忘门与输入门随更新步数的变化曲线](slides/v43_02_ravi_gate_values.webp)
 
 ### 3.3 进阶延伸：引入历史梯度记忆与两层 LSTM “完全体”
 
@@ -187,7 +187,7 @@ $$\theta^t = z^f \odot \theta^{t-1} + z^i \odot (-\nabla_\theta l) = \mathbf{1} 
 - **RMSProp**：维护历史梯度平方的指数移动平均 $\sigma^t = \sqrt{\alpha (\sigma^{t-1})^2 + (1-\alpha)(g^t)^2}$，用它来缩放当前步长。
 - **Momentum**：每一步的真实移动量等于当前负梯度加上历史动量（过去的梯度累加），帮助冲出鞍点或局部极小值。
 
-![RMSProp与Momentum依赖历史梯度的机制复习](slides/v43_03_rmsprop_momentum.jpg)
+![RMSProp与Momentum依赖历史梯度的机制复习](slides/v43_03_rmsprop_momentum.webp)
 
 在刚才的单层 LSTM 架构中，Cell State 存的是模型参数 $\theta^t$，并没有专门的记忆去累积历史梯度。因此可以自然地**叠加第二层 LSTM（LSTM for Gradient Descent v2）**：
 - **底层绿色 LSTM**：接收每一步的负梯度 $-\nabla_\theta l$，其内部状态 $m^0 \to m^1 \to m^2$ 专门用来**记忆并整合历史梯度**（相当于自动学会类似 Momentum / RMSProp 的二阶或动量统计量），输出加工后的更新信号给上层；
@@ -198,7 +198,7 @@ $$\theta^t = z^f \odot \theta^{t-1} + z^i \odot (-\nabla_\theta l) = \mathbf{1} 
 - **Ravi & Larochelle (*Optimization as a Model for Few-Shot Learning*)** 则是只有**上面这层蓝色 LSTM**（用门控直接更新 $\theta^t$），没有下面的绿色层；
 - 将两者结合起来成为双层结构，在逻辑上非常合理。
 
-![双层LSTM优化器完全体架构：底层m记忆历史梯度，顶层更新参数theta](slides/v43_04_two_layer_lstm.jpg)
+![双层LSTM优化器完全体架构：底层m记忆历史梯度，顶层更新参数theta](slides/v43_04_two_layer_lstm.webp)
 
 ### 3.4 实验观察二：Andrychowicz et al. (arXiv:1606.04474) 跨结构泛化能力与边界
 
@@ -215,7 +215,7 @@ $$\theta^t = z^f \odot \theta^{t-1} + z^i \odot (-\nabla_\theta l) = \mathbf{1} 
 
 > **课堂问答记录**：有同学提问训练时如何区分不同任务（特别是同用 MNIST 时）。老师确认：即便同为 MNIST，每次元训练 Episode 中**数据输入顺序与 mini-batch 采样组合都不同**，因此每个任务实例的梯度轨迹依然存在差异。
 
-![Andrychowicz et al. 六组实验结果对比：Quadratics与MNIST跨架构测试](slides/v43_05_andrychowicz_exp_results.jpg)
+![Andrychowicz et al. 六组实验结果对比：Quadratics与MNIST跨架构测试](slides/v43_05_andrychowicz_exp_results.webp)
 
 ---
 
@@ -233,7 +233,7 @@ $$\theta^t = z^f \odot \theta^{t-1} + z^i \odot (-\nabla_\theta l) = \mathbf{1} 
 - **输入**：某个任务的 Training data（及其标签，例如猫和狗的图）+ Testing data（待预测的图）；
 - **输出**：Testing data 的预测标签（例如 `cat`）。
 
-![单网络直接完成Learning+Prediction的构想](slides/v44_01_crazy_idea_learning_prediction.jpg)
+![单网络直接完成Learning+Prediction的构想](slides/v44_01_crazy_idea_learning_prediction.webp)
 
 这听起来很疯狂，但在工业界早已被广泛使用，最典型的应用就是 **人脸验证（Face Verification）** 与 **声纹验证（Speaker Verification）**：
 
@@ -243,7 +243,7 @@ $$\theta^t = z^f \odot \theta^{t-1} + z^i \odot (-\nabla_\theta l) = \mathbf{1} 
 
 同样的框架只要把输入从图像换成语音、把 Backbone 换成语音模型，就无缝变成了 **Speaker Verification（声纹解锁）**。
 
-![Face Verification作为Few-shot Learning的典型应用场景](slides/v44_02_face_verification.jpg)
+![Face Verification作为Few-shot Learning的典型应用场景](slides/v44_02_face_verification.webp)
 
 ### 4.2 从元学习视角构造 Verification 的训练与测试任务
 
@@ -256,7 +256,7 @@ $$\theta^t = z^f \odot \theta^{t-1} + z^i \odot (-\nabla_\theta l) = \mathbf{1} 
 - **Testing Tasks**：
   - 测试时必须使用**训练任务中从未出现过的新人物**（例如四宫辉夜），给网络一张注册图和一张测试图，让它输出 `Yes` 或 `No`。
 
-![元学习框架下人脸/声纹验证的Training Tasks与Testing Tasks构造](slides/v44_03_verification_meta_tasks.jpg)
+![元学习框架下人脸/声纹验证的Training Tasks与Testing Tasks构造](slides/v44_03_verification_meta_tasks.webp)
 
 ### 4.3 揭开面纱：Siamese Network（孪生网络）
 
@@ -270,9 +270,9 @@ $$\theta^t = z^f \odot \theta^{t-1} + z^i \odot (-\nabla_\theta l) = \mathbf{1} 
    - 当输入为**同一个人（Same）**时，推高相似度分数（向上箭头）；
    - 当输入为**不同的人（Different）**时，压低相似度分数（向下箭头）。
 
-![Siamese Network架构：同人样本输入期望拉高相似度分数](slides/v44_04_siamese_network_same.jpg)
+![Siamese Network架构：同人样本输入期望拉高相似度分数](slides/v44_04_siamese_network_same.webp)
 
-![Siamese Network架构：异人样本输入期望压低相似度分数](slides/v44_05_siamese_network_diff.jpg)
+![Siamese Network架构：异人样本输入期望压低相似度分数](slides/v44_05_siamese_network_diff.webp)
 
 > **词源小典故**：老师分享了 `Siamese` 一词的由来——它原本意为“暹罗（泰国旧称）”，之所以在英文里引申为“孪生/连体”，是因为历史上有一对极著名的暹罗连体双胞胎兄弟（Chang and Eng Bunker），因此结构对称、权重共享的双支网络就被命名为 **Siamese Network（孪生网络）**。
 > **教学定位说明**：许多教程直接把 Siamese Network 讲成普通图像匹配模型，而没有交代它与 Meta Learning 的关系；老师特意从元学习框架切入，让大家彻底明白**为什么在元学习综述里总会把 Siamese / Metric-based 与 MAML、LSTM 并列介绍**。
@@ -287,7 +287,7 @@ $$\theta^t = z^f \odot \theta^{t-1} + z^i \odot (-\nabla_\theta l) = \mathbf{1} 
 - 你完全不需要把它想成复杂的元学习，直接把它当成**一个单纯的二元分类问题（Binary Classification）：“这两张图是同一个人吗？（Are they the same?）”**
 - 此时，原先的每一个 Training Task 退化为**一笔普通的训练样本**（由两张图组成，标签为 `same` 或 `different`）；测试时输入两张从未见过的测试图（如四宫辉夜），由网络判断 `Same or Different` 即可。
 
-![Siamese Network的二元分类直观解释](slides/v45_01_siamese_binary_cls.jpg)
+![Siamese Network的二元分类直观解释](slides/v45_01_siamese_binary_cls.webp)
 
 ### 5.2 Embedding 空间的几何意义：与 PCA / Auto-encoder 的本质差异
 
@@ -299,7 +299,7 @@ Siamese Network 内部到底学到了什么？
 - **Auto-encoder（无监督降维）**在训练时**不知道下游任务是什么**，它的目标是重构原图，必须尽量保留图像中的所有信息。在课堂的例子中，一花和三玖的某两张图**恰好都是浅灰色背景**，而另一张三玖的图是**深灰色背景**——Auto-encoder 很可能会把“同为浅灰背景”的一花和三玖编码得很近！
 - **Siamese Network（有监督度量学习）**在对比拉近/推远的监督信号驱动下，会**自动学会提取判别性特征（如发色、五官特征），同时主动忽略与身份无关的干扰因素（如背景颜色）**。
 
-![Siamese Network嵌入空间的几何拉近与推远机制](slides/v45_02_siamese_embedding_space.jpg)
+![Siamese Network嵌入空间的几何拉近与推远机制](slides/v45_02_siamese_embedding_space.webp)
 
 ### 5.3 延伸阅读：距离度量与 Triplet Loss
 
@@ -315,7 +315,7 @@ Siamese Network 内部到底学到了什么？
      - *Deep Metric Learning using Triplet Network*
      - *FaceNet: A Unified Embedding for Face Recognition and Clustering*
 
-![度量学习延伸文献：球面间隔损失与Triplet Loss](slides/v45_03_metric_learning_further.jpg)
+![度量学习延伸文献：球面间隔损失与Triplet Loss](slides/v45_03_metric_learning_further.webp)
 
 ---
 
@@ -329,7 +329,7 @@ Siamese Network 内部到底学到了什么？
 - **输入**：5 张训练图（每张代表一个类别）+ 1 张测试图；
 - **输出**：判断测试图属于 5 个类别中的哪一类（例如 `3rd person`，即三玖）。
 
-![5-way 1-shot学习任务设定](slides/v46_01_nway_fewshot_setup.jpg)
+![5-way 1-shot学习任务设定](slides/v46_01_nway_fewshot_setup.webp)
 
 ### 6.2 Prototypical Network（原型网络，arXiv:1703.05175）
 
@@ -342,7 +342,7 @@ Siamese Network 内部到底学到了什么？
      $$c_k = \frac{1}{|S_k|} \sum_{(x_i, y_i) \in S_k} f_\phi(x_i)$$
    - 预测时计算测试图 Embedding 与每个类别原型 $c_k$ 的距离/相似度，离哪个原型最近就判为哪一类（见图右上角的 Voronoi 空间划分示意图）。
 
-![Prototypical Network完整架构与原型空间划分示意图](slides/v46_02_prototypical_net.jpg)
+![Prototypical Network完整架构与原型空间划分示意图](slides/v46_02_prototypical_net.webp)
 
 ### 6.3 Matching Network（匹配网络，arXiv:1606.04080）
 
@@ -354,7 +354,7 @@ Siamese Network 内部到底学到了什么？
 - **时间顺序其实是先有 Matching Network（2016），后有 Prototypical Network（2017）**！
 - 看起来更简单的 Prototypical Network 不仅**实验效果比 Matching Network 更好**，其论文作者还直接质疑了 Matching Network 的设计缺陷：**如果用 Bidirectional LSTM 串行读入 5 张训练图，那么把二乃和三玖的输入顺序互换，输出的 Embedding 和预测结果难道就会改变吗？** 训练集本来是一个**无序集合（Set）**，强加序列顺序反而不合理。
 
-![Matching Network架构：双向LSTM编码与多跳注意力机制](slides/v46_03_matching_net.jpg)
+![Matching Network架构：双向LSTM编码与多跳注意力机制](slides/v46_03_matching_net.webp)
 
 ### 6.4 Relation Network（关系网络，arXiv:1711.06025）
 
@@ -365,20 +365,20 @@ Siamese Network 内部到底学到了什么？
 2. **Feature Maps Concatenation**：将每张训练图的特征图与测试图的特征图在通道维度上拼接（Concatenate）。
 3. **Relation Module $g_\phi$**：将拼接后的特征对送入另一个神经网络 $g_\phi$，直接输出标量 **Relation Score（关系分数）**，与 One-hot 标签计算损失，**让 $f_\varphi$（怎么抽特征）与 $g_\phi$（怎么算相似度）端到端联合学习**。
 
-![Relation Network架构：嵌入模块与可学习关系模块联合训练](slides/v46_04_relation_net.jpg)
+![Relation Network架构：嵌入模块与可学习关系模块联合训练](slides/v46_04_relation_net.webp)
 
 ### 6.5 Few-shot Learning for Imaginary Data（脑补虚拟样本，arXiv:1801.05401）
 
 Few-shot Learning 最核心的痛点就是训练样本极度稀缺。人类非常擅长**“脑补（Imagination）”**：哪怕只给你看一张三玖面无表情的正脸图，你也能在脑海里想象出她害羞、生气、卖萌等不同表情与角度的样子。
 
-![人类仅凭单张图片脑补多视角表情的直觉示意图](slides/v46_05_imaginary_data_intuition.jpg)
+![人类仅凭单张图片脑补多视角表情的直觉示意图](slides/v46_05_imaginary_data_intuition.webp)
 
 **Low-Shot Learning from Imaginary Data（Wang et al., CVPR 2018, arXiv:1801.05401）** 将这一直觉变成了可端到端训练的架构：
 - 在原始 1-shot 训练图与下游分类/元学习网络之间，插入一个 **Generator（生成器） $G$**；
 - 给定每个类别的 1 张真实图片，生成器 $G$ 为其“想象”出多张（例如 3 张）额外的虚拟样本（或虚拟特征向量），扩充后再一起送入后面的 `Network (Learning + Prediction)`；
 - **关键训练方式**：**生成器 $G$ 并不是独立预训练的，而是与后面的元学习分类网络联合（Jointly）端到端训练**，从而确保 $G$ 生成的虚拟数据是真正有助于提升分类决策边界的高价值样本。
 
-![Few-shot Learning for Imaginary Data架构：生成器G与元学习网络联合训练](slides/v46_06_imaginary_data_generator.jpg)
+![Few-shot Learning for Imaginary Data架构：生成器G与元学习网络联合训练](slides/v46_06_imaginary_data_generator.webp)
 
 ---
 
@@ -394,7 +394,7 @@ Few-shot Learning 最核心的痛点就是训练样本极度稀缺。人类非�
 
 本集提出一个更极致的问题：**Can we use general network architecture?（我们能不能直接用一个完全通用的神经网络架构，把训练数据和测试数据一股脑喂进去，直接输出测试数据的标签？）**
 
-![从专用Metric-based架构走向通用网络架构的终极追问](slides/v47_01_general_arch_question.jpg)
+![从专用Metric-based架构走向通用网络架构的终极追问](slides/v47_01_general_arch_question.webp)
 
 ### 7.2 把整个“训练 + 测试”过程看成一个序列喂给 LSTM
 
@@ -408,7 +408,7 @@ Few-shot Learning 最核心的痛点就是训练样本极度稀缺。人类非�
 
 原因很直观：普通 LSTM 的单一隐藏向量容量有限，很难在长序列中精准记住“哪张高维图片绑定了哪个临时标签”，并在测试时刻无损检索出来。
 
-![LSTM串行读入训练与测试样本的构造方式及普通LSTM失效结论](slides/v47_02_lstm_train_test.jpg)
+![LSTM串行读入训练与测试样本的构造方式及普通LSTM失效结论](slides/v47_02_lstm_train_test.webp)
 
 ### 7.3 两大破局方案：MANN 与 SNAIL，以及“殊途同归”的本质
 
@@ -426,7 +426,7 @@ Few-shot Learning 最核心的痛点就是训练样本极度稀缺。人类非�
 > 仔细想一想：当 SNAIL 读入测试样本，通过 **Attention 回头去计算它与过去所有训练样本的相似度并加权聚合标签** 时，这件事和 **Matching Network / Prototypical Network 计算测试样本与训练样本 Embedding 相似度** 在数学本质上是不是几乎一模一样？
 > 原本大家试图逃离“手工设计架构”的 Metric-based 路线，改用最通用的序列模型来解元学习；结果普通 LSTM 训不起来，为了训起来不得不加上外部记忆或 Attention 机制，**兜了一大圈，最终又与 Metric-based 殊途同归**！
 
-![MANN与SNAIL架构示意图：外部记忆绑定检索与因果卷积加Attention](slides/v47_03_mann_and_snail.jpg)
+![MANN与SNAIL架构示意图：外部记忆绑定检索与因果卷积加Attention](slides/v47_03_mann_and_snail.webp)
 
 ### 7.4 全量 Benchmark 实验结果对比（Omniglot 与 Mini-ImageNet）
 
@@ -459,7 +459,7 @@ Few-shot Learning 最核心的痛点就是训练样本极度稀缺。人类非�
 - 在相对简单的字符数据集 **Omniglot** 上，除早期 MANN 外，各主流方法（Siamese、Matching、MAML、Prototypical、MetaNet、SNAIL）在 5-way 上都已达到 97%–99.9% 的饱和水平，而在更难的 20-way 上 **SNAIL** 取得全面领先（1-shot 97.64%，5-shot 99.36%）。
 - 在难度显著更高的自然图像数据集 **Mini-ImageNet** 上，方法间的差距明显拉开：**SNAIL** 凭借时间卷积与 Attention 的结合，以 **55.71%（1-shot）** 与 **68.88%（5-shot）** 显著超越 MAML、Prototypical Network 与 LSTM 优化器；而在 Metric-based 家族中，更简洁的 **Prototypical Network**（46.61% / 65.77%）全面优于更复杂的 **Matching Network**（43.6% / 55.3%），印证了第 46 集的理论分析。
 
-![Omniglot与Mini-ImageNet全量元学习方法Benchmark对比表](slides/v47_04_benchmark_results.jpg)
+![Omniglot与Mini-ImageNet全量元学习方法Benchmark对比表](slides/v47_04_benchmark_results.webp)
 
 ---
 

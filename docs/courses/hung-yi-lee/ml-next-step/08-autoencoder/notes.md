@@ -26,7 +26,7 @@
 
 ## Part 1/4（第 48 集）：Auto-encoder 复习、用 Discriminator 评估与训练 Encoder、Auto-encoder 是特例
 
-![Part 1 标题页：More about Auto-encoder，Hung-yi Lee 李宏毅](slides/p1_01_title.jpg)
+![Part 1 标题页：More about Auto-encoder，Hung-yi Lee 李宏毅](slides/p1_01_title.webp)
 
 ### 1.1 课程引入
 
@@ -35,7 +35,7 @@
 
 ### 1.2 Auto-encoder 复习
 
-![Auto-encoder 基本结构：输入图片经 NN Encoder 得到 vector，再经 NN Decoder 还原，要求 As close as possible](slides/p1_02_autoencoder_review.jpg)
+![Auto-encoder 基本结构：输入图片经 NN Encoder 得到 vector，再经 NN Decoder 还原，要求 As close as possible](slides/p1_02_autoencoder_review.webp)
 
 - Auto-encoder 里面有一个 **Encoder**，Encoder 吃一个输入（例如一张图片），**输出一个 vector**。
 - 这个 vector 有几种叫法：**Embedding**、**Latent Representation**、**Latent Code**。
@@ -44,7 +44,7 @@
 
 ### 1.3 今天的两个主题
 
-![课程大纲：More than minimizing reconstruction error 与 More interpretable embedding](slides/p1_03_outline_two_parts.jpg)
+![课程大纲：More than minimizing reconstruction error 与 More interpretable embedding](slides/p1_03_outline_two_parts.webp)
 
 1. **More than minimizing reconstruction error**：为什么一定是 minimize reconstruction error？有没有其他的做法？
 2. **More interpretable embedding**：通常 Encoder 的输出就是一个 vector，我们不知道里面发生了什么事，希望能让自动输出的东西**更容易被解读**。
@@ -53,9 +53,9 @@
 
 #### 1.4.1 回到初衷：什么是好的 embedding？
 
-![What is good embedding：An embedding should represent the object，耳机与角色配对，标为“是一對”](slides/p1_04_good_embedding_represents_object.jpg)
+![What is good embedding：An embedding should represent the object，耳机与角色配对，标为“是一對”](slides/p1_04_good_embedding_represents_object.webp)
 
-![耳机与三玖配对为“是一對”，耳机与一花配对为“不是一對”](slides/p1_05_embedding_pair_and_mismatch.jpg)
+![耳机与三玖配对为“是一對”，耳机与一花配对为“不是一對”](slides/p1_05_embedding_pair_and_mismatch.webp)
 
 - 老师先回归一开始的初衷：**为什么我们要做这个 embedding？我们期待这个 embedding 可以做到什么样的事情？**
 - **我们期待这个 embedding 是具有代表性的（An embedding should represent the object）**：它可以代表原来 Encoder 输入的那个 object，**看到那个 embedding，你就可以想到原来的 object**。
@@ -66,7 +66,7 @@
 
 #### 1.4.2 如何评估一个 Encoder 的好坏：训练一个 Discriminator
 
-![Beyond Reconstruction - How to evaluate an encoder：两个角色图片分别经过 NN Encoder 得到蓝色与黄色 embedding](slides/p1_06_how_to_evaluate_encoder.jpg)
+![Beyond Reconstruction - How to evaluate an encoder：两个角色图片分别经过 NN Encoder 得到蓝色与黄色 embedding](slides/p1_06_how_to_evaluate_encoder.webp)
 
 - 现在有一个 Encoder，给它 image 就可以产生 embedding。**我们如何知道一个 Encoder 是好还是不好的？如何知道它输出的 embedding 对这张图片是有代表性的，还是没有代表性的？**
 - 做法：**训练一个 Discriminator**。
@@ -75,9 +75,9 @@
 
 #### 1.4.3 Discriminator 的训练资料：正例与负例
 
-![Discriminator 训练的正例：图片与它自己的 embedding 配对，告诉 binary classifier 说 Say “Yes”](slides/p1_07_discriminator_positive_pairs.jpg)
+![Discriminator 训练的正例：图片与它自己的 embedding 配对，告诉 binary classifier 说 Say “Yes”](slides/p1_07_discriminator_positive_pairs.webp)
 
-![Discriminator 训练的负例：图片与其他图片的 embedding 交换配对，告诉 binary classifier 说 “No”](slides/p1_08_discriminator_negative_pairs.jpg)
+![Discriminator 训练的负例：图片与其他图片的 embedding 交换配对，告诉 binary classifier 说 “No”](slides/p1_08_discriminator_negative_pairs.webp)
 
 - 既然是 binary classifier，就要提供训练资料来训练它。
 - **正例（positive examples）**：把原来的图片跟它自己经过 Encoder 输出的 embedding 凑起来，告诉 binary classifier：看到图片跟它原来的 embedding 这样一组东西，**你就要回答 Yes，它们是一对**。
@@ -87,9 +87,9 @@
 
 #### 1.4.4 用训练后的最小损失 $L_D^*$ 衡量 embedding 的代表性
 
-![好的 Encoder：embedding 有区分度，Small $L_D^*$ 代表 embeddings are representative，Large $L_D^*$ 代表 Not representative](slides/p1_09_ld_star_small_or_large.jpg)
+![好的 Encoder：embedding 有区分度，Small $L_D^*$ 代表 embeddings are representative，Large $L_D^*$ 代表 Not representative](slides/p1_09_ld_star_small_or_large.webp)
 
-![差的 Encoder：两张图片输出的 embedding 都是灰色，几乎一样](slides/p1_10_bad_encoder_grey_embeddings.jpg)
+![差的 Encoder：两张图片输出的 embedding 都是灰色，几乎一样](slides/p1_10_bad_encoder_grey_embeddings.webp)
 
 - 设 binary classifier（Discriminator）的参数为 $\phi$。
   - 课堂插话：老师这时说「也许有同学会突然想到一个不相干的问题，为什么我突然有牙齿了呢？」——因为老师装了一个临时的假牙，并开玩笑说装了临时假牙讲话比较不方便，希望它等一下不要掉下来。
@@ -111,7 +111,7 @@ $$
 
 #### 1.4.5 用 $L_D^{*}$ 来训练 Encoder
 
-![训练 Encoder 与 Discriminator：$\theta^{*}=\arg\min_{\theta} L_D^{*}=\arg\min_{\theta}\min_{\phi} L_D$，Train the encoder $\theta$ and discriminator $\phi$ to minimize $L_D$，Deep InfoMax (DIM)](slides/p1_11_train_encoder_and_discriminator_dim.jpg)
+![训练 Encoder 与 Discriminator：$\theta^{*}=\arg\min_{\theta} L_D^{*}=\arg\min_{\theta}\min_{\phi} L_D$，Train the encoder $\theta$ and discriminator $\phi$ to minimize $L_D$，Deep InfoMax (DIM)](slides/p1_11_train_encoder_and_discriminator_dim.webp)
 
 - 有了这样的想法，就可以得到一个**新的训练 Encoder 的方法**。
 - 过去训练 Encoder 是 minimize reconstruction error；现在我们知道可以训练一个 binary classifier 来评估 Encoder 好还是不好。接下来要做的就是**调整 Encoder 的参数，让 Encoder 在这个评估标准下得到好的结果**。
@@ -133,7 +133,7 @@ $$
 
 #### 1.4.6 一般的 Auto-encoder 是这个框架的特例
 
-![Typical auto-encoder is a special case：Discriminator 内部是 NN Decoder 把 vector 还原成图片，与原图比较，输出 score（reconstruction error）](slides/p1_12_autoencoder_special_case.jpg)
+![Typical auto-encoder is a special case：Discriminator 内部是 NN Decoder 把 vector 还原成图片，与原图比较，输出 score（reconstruction error）](slides/p1_12_autoencoder_special_case.webp)
 
 - 训练 Encoder 时，我们是一起训练 Encoder 跟 Discriminator 去 minimize $L_D$。**这件事其实就好像一般训练 Auto-encoder 时，同时训练 Encoder 跟 Decoder 去 minimize reconstruction error。**
 - 所以，**我们所熟悉的 Auto-encoder，其实就是刚才讲的框架的一个特例（special case）**。
@@ -157,7 +157,7 @@ $$
 
 ### 2.2 Skip-thought
 
-![Sequential Data：Skip thought 由 current 句子预测 previous 与 next 句子；Quick thought 用 classifier 从候选句子中挑出 next](slides/p2_01_skip_thought.jpg)
+![Sequential Data：Skip thought 由 current 句子预测 previous 与 next 句子；Quick thought 用 classifier 从候选句子中挑出 next](slides/p2_01_skip_thought.webp)
 
 - 这个概念叫做 **Skip-thought**（PPT 链接：https://papers.nips.cc/paper/5950-skip-thought-vectors.pdf ）。图上标注 "A document is a sequence of sentences."，Encoder 读入 current 句子，Decoder 分别生成 previous 句子和 next 句子。
 - **这个概念跟训练 word embedding 非常像**。上课录音里讲过训练 word embedding：如果两个不同的词汇，它们的上下文都很像，那么这两个词汇的语义应该是接近的。
@@ -166,7 +166,7 @@ $$
 
 ### 2.3 Quick-thought
 
-![Quick thought 细节：current、next、random 句子分别经 Enc(f)、Enc(g) 得到向量，送入 Classifier 选出编号 2 的 next 句子](slides/p2_02_quick_thought.jpg)
+![Quick thought 细节：current、next、random 句子分别经 Enc(f)、Enc(g) 得到向量，送入 Classifier 选出编号 2 的 next 句子](slides/p2_02_quick_thought.webp)
 
 - 后来 Skip-thought 有一个延伸的想法叫做 **Quick-thought**（PPT 链接：https://arxiv.org/pdf/1803.02893 ），**从名字就知道它训练比较快**。
 - **Skip-thought 训练往往比较花时间**：不只要训练 Encoder，还要训练 Decoder，要叫机器去预测未来的句子、产生前一句跟后一句，effort 很大。
@@ -190,7 +190,7 @@ $$
 
 ### 2.5 Contrastive Predictive Coding（CPC）
 
-![Contrastive Predictive Coding (CPC)：音频片段 $x_{t-3}$ 到 $x_{t+4}$ 经 $g_{enc}$ 得到 $z$，再经 $g_{ar}$ 得到 $c_t$，$c_t$ 用来预测未来的 $z_{t+1}$ 到 $z_{t+4}$](slides/p2_03_contrastive_predictive_coding.jpg)
+![Contrastive Predictive Coding (CPC)：音频片段 $x_{t-3}$ 到 $x_{t+4}$ 经 $g_{enc}$ 得到 $z$，再经 $g_{ar}$ 得到 $c_t$，$c_t$ 用来预测未来的 $z_{t+1}$ 到 $z_{t+4}$](slides/p2_03_contrastive_predictive_coding.webp)
 
 - 类似的概念在其他地方也出现过，例如 **Contrastive Predictive Coding（CPC）**（PPT 链接：https://arxiv.org/pdf/1807.03748.pdf ）。老师说不用细讲，光看这个图大概就可以猜到它要做的事情。
 - CPC 训练一个 Encoder。在这个例子里，**Encoder 的输入是一段声音讯号**，老师相信在别的 application 上也可以做很类似的事情。
@@ -208,7 +208,7 @@ $$
 
 ### 3.2 为什么需要解耦
 
-![Feature Disentangle：input audio 经 Encoder 得到向量，向量分为 phonetic information 与 speaker information，再经 Decoder 得到 reconstructed](slides/p3_01_feature_disentangle_phonetic_speaker.jpg)
+![Feature Disentangle：input audio 经 Encoder 得到向量，向量分为 phonetic information 与 speaker information，再经 Decoder 得到 reconstructed](slides/p3_01_feature_disentangle_phonetic_speaker.webp)
 
 - 一般训练 Encoder 时，要被 encode 的 object 可能是影像、声音或一段文字。这些 object 里面包含了各式各样复杂的资讯：
   - **一段声音**：不只包含语音内容的资讯，还包含**说话人声音的特质**、**环境里的噪音**等等。
@@ -219,7 +219,7 @@ $$
 
 ### 3.3 期待达到的效果与变形
 
-![Feature Disentangle 的变形：Encoder 1 抽出 phonetic information，Encoder 2 抽出 speaker information，两者拼在一起交给 Decoder](slides/p3_02_two_encoders_variant.jpg)
+![Feature Disentangle 的变形：Encoder 1 抽出 phonetic information，Encoder 2 抽出 speaker information，两者拼在一起交给 Decoder](slides/p3_02_two_encoders_variant.webp)
 
 - 期待做到的事情：Encoder 输出一个 vector，假设本来是 **200 维**：
   - **前 100 维**代表**内容的资讯**，即这句话里说了什么；
@@ -230,9 +230,9 @@ $$
 
 ### 3.4 应用：Voice Conversion（变声）
 
-![Voice Conversion：女生说 How are you 的内容向量与男生说 Hello 的语者向量结合，Decoder 输出男生声音的 How are you](slides/p3_03_voice_conversion_swap.jpg)
+![Voice Conversion：女生说 How are you 的内容向量与男生说 Hello 的语者向量结合，Decoder 输出男生声音的 How are you](slides/p3_03_voice_conversion_swap.webp)
 
-![Voice Conversion 的动机：The same sentence has different impact when it is said by different people；教授问 Do you want to study a PhD? 学生回答 Go away!](slides/p3_04_voice_conversion_motivation.jpg)
+![Voice Conversion 的动机：The same sentence has different impact when it is said by different people；教授问 Do you want to study a PhD? 学生回答 Go away!](slides/p3_04_voice_conversion_motivation.webp)
 
 - 有人可能会问这样的东西有什么用。**这个技术不是只能用在语音上**，虽然今天拿语音做例子，但完全可以用在影像上、文字上。
 - 语音上的应用：假设训练一个 Encoder，可以把声音的内容资讯跟语者资讯切开：
@@ -246,7 +246,7 @@ $$
 
 ### 3.5 做法一：Adversarial Training（对抗训练）
 
-![Feature Disentangle - Adversarial Training：Speaker Classifier 看内容部分的向量判断语者，Encoder 要 Learn to fool the speaker classifier](slides/p3_05_adversarial_training_speaker_classifier.jpg)
+![Feature Disentangle - Adversarial Training：Speaker Classifier 看内容部分的向量判断语者，Encoder 要 Learn to fool the speaker classifier](slides/p3_05_adversarial_training_speaker_classifier.webp)
 
 - 怎么训练一个 Encoder，让它输出的**前 100 维是声音内容的资讯，后 100 维是语者的资讯**？一个可能的做法是用 **GAN 的概念、adversarial training 的概念**。
 - 做法：
@@ -259,7 +259,7 @@ $$
 
 #### 3.6.1 用 Instance Normalization 抹掉语者资讯
 
-![Feature Disentangle - Designed Network Architecture：Encoder 1 末端加 IN，IN = instance normalization (remove global information)](slides/p3_06_instance_normalization.jpg)
+![Feature Disentangle - Designed Network Architecture：Encoder 1 末端加 IN，IN = instance normalization (remove global information)](slides/p3_06_instance_normalization.webp)
 
 - 如果代表不同资讯的 embedding 是由不同的 Encoder 输出的，还可以用更简洁的方式：**直接修改 Encoder 的架构，抹掉我们不希望它出现的资讯**。老师说这部分不深入细讲，但可以自己想想看：**有没有办法设计 network 的架构，设计出来以后就把不要的资讯滤掉，只包含我们要的资讯。**
 - 例如有一种 layer 叫做 **Instance Normalization layer**。因为这堂课还没有讲过 normalization（例如 Batch Normalization、Layer Normalization 之类），所以老师不解释 Instance Normalization 是什么，只把它想成：**在 network 架构里做一些特别的设计，设计一种特别的 layer，它可以抹掉 global 的资讯——抹掉整个 object 每一个小部分都有的资讯。**
@@ -268,7 +268,7 @@ $$
 
 #### 3.6.2 用 Adaptive Instance Normalization 约束 Encoder 2
 
-![Feature Disentangle - Designed Network Architecture：Encoder 1 加 IN，Decoder 末端加 AdaIN，Encoder 2 的输出接入 AdaIN；AdaIN = adaptive instance normalization (only influence global information)](slides/p3_07_adaptive_instance_normalization.jpg)
+![Feature Disentangle - Designed Network Architecture：Encoder 1 加 IN，Decoder 末端加 AdaIN，Encoder 2 的输出接入 AdaIN；AdaIN = adaptive instance normalization (only influence global information)](slides/p3_07_adaptive_instance_normalization.webp)
 
 - 但是光这么做可能不够：**虽然 Encoder 1 的输出没有包含任何语者资讯，但不代表 Encoder 2 就不会包含内容的资讯。**
 - 一个可能的设计是**在 Decoder 上加一个特别的 layer，叫做 Adaptive Instance Normalization（AdaIN）**。
@@ -283,7 +283,7 @@ $$
 
 ### 3.7 实验结果展示
 
-![Feature Disentangle - Adversarial Training 结果：Target Speaker、Source Speaker (Never seen during training!) 为 Me 的四段语音、Source to Target 转换结果](slides/p3_08_voice_conversion_demo_results.jpg)
+![Feature Disentangle - Adversarial Training 结果：Target Speaker、Source Speaker (Never seen during training!) 为 Me 的四段语音、Source to Target 转换结果](slides/p3_08_voice_conversion_demo_results.webp)
 
 - 这是用 adversarial training 做的结果，由**周儒杰（Ju-chieh Chou）同学**提供（PPT：Thanks Ju-chieh Chou for providing the results. 链接：https://jjery2243542.github.io/voice_conversion_demo ）。
 - 结果可以把一个人的声音转成另外一个人的声音。PPT 列出 Target Speaker、Source Speaker（标注 **Never seen during training!**）的四段 "Me" 语音，以及 Source to Target 的转换结果。
@@ -298,7 +298,7 @@ $$
 
 ### 4.1 为什么要离散表示
 
-![Discrete Representation：Easier to interpret or clustering；One-hot 路径 0.9/0.3/0.1/0.7 变成 0/0/0/1，Binary 路径变成 1/0/0/1，标注 non differentiable](slides/p4_01_discrete_onehot_binary.jpg)
+![Discrete Representation：Easier to interpret or clustering；One-hot 路径 0.9/0.3/0.1/0.7 变成 0/0/0/1，Binary 路径变成 1/0/0/1，标注 non differentiable](slides/p4_01_discrete_onehot_binary.webp)
 
 - 过去训练 Auto-encoder 时，embedding 都是一个 **continuous vector（连续向量）**。它不一定是低维的，可能是 50 维、100 维的向量，而且是 continuous 的。**一般给你这样一个向量，它到底在干什么，你也搞不清楚。**
 - 所以更进一步期待：**Encoder 能不能输出 discrete（离散）的东西？** 如果 Encoder 可以输出 discrete 的东西，就**更容易解读输出代表什么意思，甚至更容易做分群**。
@@ -329,7 +329,7 @@ $$
 
 ### 4.5 VQ-VAE（Vector Quantized Variational Auto-encoder）
 
-![Vector Quantized Variational Auto-encoder (VQVAE)：Encoder 输出 vector，与 Codebook 中的 vector 1 到 vector 5 计算相似度，最相似的黄色 vector 作为 Decoder 的输入；For speech, the codebook represents phonetic information](slides/p4_02_vqvae_codebook.jpg)
+![Vector Quantized Variational Auto-encoder (VQVAE)：Encoder 输出 vector，与 Codebook 中的 vector 1 到 vector 5 计算相似度，最相似的黄色 vector 作为 Decoder 的输入；For speech, the codebook represents phonetic information](slides/p4_02_vqvae_codebook.webp)
 
 - 这类做法在文献上一个非常知名的方法叫做 **VQ-VAE**，即 **Vector Quantized Variational Auto-encoder**（PPT 链接：https://arxiv.org/abs/1711.00937 ）。
 - VQ-VAE 的做法：
@@ -355,9 +355,9 @@ $$
 
 ### 4.8 Sequence as Embedding：seq2seq2seq Auto-encoder
 
-![Sequence as Embedding：document 经 Seq2seq 模型 G 得到 word sequence，再经 Seq2seq 模型 R 还原 document；Only need a lot of documents to train the model](slides/p4_03_seq2seq2seq_autoencoder.jpg)
+![Sequence as Embedding：document 经 Seq2seq 模型 G 得到 word sequence，再经 Seq2seq 模型 R 还原 document；Only need a lot of documents to train the model](slides/p4_03_seq2seq2seq_autoencoder.webp)
 
-![This is a seq2seq2seq auto-encoder. Using a sequence of words as latent representation.](slides/p4_04_word_sequence_summary.jpg)
+![This is a seq2seq2seq auto-encoder. Using a sequence of words as latent representation.](slides/p4_04_word_sequence_summary.webp)
 
 - 刚才让 latent representation 变成 discrete，使它比较容易被解读。**我们甚至可以让 embedding（latent representation）不再是一个向量**，例如让它是**一个句子**。
 - 假设要 encode 的对象是一大堆文章，可以训练一个 **sequence-to-sequence Auto-encoder**。这个 seq2seq 的 Auto-encoder 中，**Encoder 输入一篇文章，输出不是一个向量，而是一个 sequence——一串文字**。Decoder 把这串文字吃进去，**试图还原原来的文章**。
@@ -372,7 +372,7 @@ $$
 
 ### 4.10 用 Discriminator 让摘要像人写的
 
-![Sequence as Embedding：Human written summaries 与 Encoder 输出的 word sequence 一起交给 Discriminator 判断 Real or not；Encoder 被告知 Let Discriminator considers my output as real，中间输出标注 Readable、Summary?](slides/p4_05_discriminator_readable_summary.jpg)
+![Sequence as Embedding：Human written summaries 与 Encoder 输出的 word sequence 一起交给 Discriminator 判断 Real or not；Encoder 被告知 Let Discriminator considers my output as real，中间输出标注 Readable、Summary?](slides/p4_05_discriminator_readable_summary.webp)
 
 - 怎么让 Encoder 输出的 sequence 是人看得懂的？**需要用到 GAN 的概念。** 这堂课还没有讲过 GAN，但不难理解。
 - 训练一个 **Discriminator**，可以想成训练一个 binary classifier。它的工作是看句子，**判断这个句子是人写的还是不是人写的**：给它很多人类写的摘要（Human written summaries），看到人写的句子它要说对（Real），看到机器写的句子它要说错。
@@ -387,13 +387,13 @@ $$
 
 ### 4.12 真实摘要例子
 
-![摘要例子：澳大利亚与 13 国签署反兴奋剂协议的文章，Human 摘要与 Unsupervised 摘要](slides/p4_06_summary_example_australia.jpg)
+![摘要例子：澳大利亚与 13 国签署反兴奋剂协议的文章，Human 摘要与 Unsupervised 摘要](slides/p4_06_summary_example_australia.webp)
 
-![摘要例子：中华民国奥林匹克委员会接到冬季奥运邀请函，Unsupervised 输出“奧委會接獲冬季奧運邀請函”](slides/p4_07_summary_example_olympic.jpg)
+![摘要例子：中华民国奥林匹克委员会接到冬季奥运邀请函，Unsupervised 输出“奧委會接獲冬季奧運邀請函”](slides/p4_07_summary_example_olympic.webp)
 
-![失败例子：印度尼西亚苏门答腊岛连降暴雨，Unsupervised 输出“印尼門洪水泛濫導致塌兩”](slides/p4_08_summary_example_failure.jpg)
+![失败例子：印度尼西亚苏门答腊岛连降暴雨，Unsupervised 输出“印尼門洪水泛濫導致塌兩”](slides/p4_08_summary_example_failure.webp)
 
-![失败例子：安徽省合肥市报导，Unsupervised 输出看不懂的句子](slides/p4_09_summary_example_unreadable.jpg)
+![失败例子：安徽省合肥市报导，Unsupervised 输出看不懂的句子](slides/p4_09_summary_example_unreadable.webp)
 
 - 实验结果由**王耀贤同学**提供（PPT：感謝 王耀賢 同學提供實驗結果）。以下是真正的例子（保留 PPT 原文）：
 
@@ -412,14 +412,14 @@ $$
 
 ### 4.13 Tree as Embedding
 
-![Tree as Embedding：Structured Latent Semantic Space (MRs) 的 Inference Model 与 Reconstruction Model、The hungry cat sleeps 的语法树，以及 REDUCE / SHIFT 的 Generative Model](slides/p4_10_tree_as_embedding.jpg)
+![Tree as Embedding：Structured Latent Semantic Space (MRs) 的 Inference Model 与 Reconstruction Model、The hungry cat sleeps 的语法树，以及 REDUCE / SHIFT 的 Generative Model](slides/p4_10_tree_as_embedding.webp)
 
 - 文献上还有更多例子：latent representation 刚才说可以是一个 sequence，**现在还可以直接输出一个 syntactic parsing tree（句法分析树）或者 semantic parsing tree**，然后再把它解回原来的句子。这些都是很新的研究成果，老师把文献留在这里给大家参考。
 - PPT 展示了 Structured Latent Semantic Space，包含 Inference Model $q_{\theta}(\mathbf{z}|\mathbf{x})$ 与 Reconstruction Model $p_{\theta}(\mathbf{x}|\mathbf{z})$（https://arxiv.org/abs/1806.07832 ）；"The hungry cat sleeps." 的树结构（https://arxiv.org/abs/1504.03246 ）；以及带 REDUCE / SHIFT 操作的 Generative Model $p_{\theta}(\mathbf{x}, \mathbf{z})$。
 
 ### 4.14 全课总结
 
-![Concluding Remarks：More than minimizing reconstruction error（Using Discriminator、Sequential Data）与 More interpretable embedding（Feature Disentangle、Discrete and Structured）](slides/p4_11_concluding_remarks.jpg)
+![Concluding Remarks：More than minimizing reconstruction error（Using Discriminator、Sequential Data）与 More interpretable embedding（Feature Disentangle、Discrete and Structured）](slides/p4_11_concluding_remarks.webp)
 
 - 今天讲的内容：
   - **第一部分**：除了 reconstruction error 以外，有没有别的做法？——**Using Discriminator**、**Sequential Data**。

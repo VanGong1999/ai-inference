@@ -36,9 +36,9 @@
 
 ## 1. 开场：机器学习和「老师什么时候下课」
 
-![标题与课程定位](slides/01_title.jpg)
+![标题与课程定位](slides/01_title.webp)
 
-![机器学习：从资料找出函数](slides/02_ml_find_function.jpg)
+![机器学习：从资料找出函数](slides/02_ml_find_function.webp)
 
 到第 4 讲为止，课程已经说明：**生成式 AI 的核心是一个函数 \(f\)**——输入未完成句子 \(x\)，输出下一个 Token \(f(x)\)。结构讲了很多，但**一直没讲 \(f\) 是怎么被找出来的**。
 
@@ -49,7 +49,7 @@
 - **输入 \(x\)**：李宏毅老师做的一份投影片  
 - **输出 \(y = f(x)\)**：若用这份投影片上课，老师会讲多久（分钟，一个数字）
 
-![回归任务：预测上课时长](slides/04_regression_duration.jpg)
+![回归任务：预测上课时长](slides/04_regression_duration.webp)
 
 输出是连续数字的任务，在机器学习里叫 **Regression（回归）**。有了这个函数，就可以把「现在这份投影片」丢进去，回答关键问题：**老师什么时候要下课？**
 
@@ -57,7 +57,7 @@
 
 ## 2. 机器学习的 3+1 步骤总览
 
-![3+1 步骤示意图](slides/03_three_plus_one.jpg)
+![3+1 步骤示意图](slides/03_three_plus_one.webp)
 
 老师把找函数的流程整理成 **三个主步骤 + 一个额外步骤（3+1）**：
 
@@ -72,9 +72,9 @@
 
 ## 3. 步骤一：定义目标——Loss／MSE
 
-![用 ML 2021 各讲页数与时长算 MSE](slides/05_mse_on_ml2021.jpg)
+![用 ML 2021 各讲页数与时长算 MSE](slides/05_mse_on_ml2021.webp)
 
-![Loss、Cost、Objective、Evaluation](slides/06_loss_objective.jpg)
+![Loss、Cost、Objective、Evaluation](slides/06_loss_objective.webp)
 
 **怎么知道一个函数好不好？** 需要有标注资料：已知若干「投影片 → 真实上课时长」对。课堂先用 **机器学习 2021** 各讲：每讲有投影片页数与真实时长。
 
@@ -96,9 +96,9 @@ L = \frac{1}{N}\sum_{i=1}^{N}\bigl(y^{(i)}-\hat{y}^{(i)}\bigr)^{2}
 
 ## 4. 步骤二：划定函数范围——Feature、Linear Model、Model
 
-![从投影片抽出 Feature](slides/07_features.jpg)
+![从投影片抽出 Feature](slides/07_features.webp)
 
-![线性模型 y = w1 x1 + b](slides/08_linear_regression.jpg)
+![线性模型 y = w1 x1 + b](slides/08_linear_regression.webp)
 
 机器不能直接「看懂」整份 PPT，人类要先把输入压成数字，叫 **Feature（特征）**。课堂举例：
 
@@ -118,9 +118,9 @@ y = w_1 x_1 + b
 - \(w_1\)：**weight（权重）**，页数对时长的斜率  
 - \(b\)：**bias（偏置）**，截距  
 
-![函数集合：w1-b 平面上每一点是一个函数](slides/09_function_set.jpg)
+![函数集合：w1-b 平面上每一点是一个函数](slides/09_function_set.webp)
 
-![更多 Feature／更复杂式子仍是「划范围」](slides/10_domain_knowledge_model.jpg)
+![更多 Feature／更复杂式子仍是「划范围」](slides/10_domain_knowledge_model.webp)
 
 因为 \(w_1,b\) 未知，上式其实代表**一整族函数**。可画成二维平面：横轴 \(w_1\)、纵轴 \(b\)，**平面上每一点 = 一个具体函数**；整片区域 = **Function Set（函数集合）**。
 
@@ -137,9 +137,9 @@ y = w_1 x_1 + b
 
 ## 5. 步骤三：找 Loss 最低的函数——闭式解与 Loss Surface
 
-![把各讲 x1 送进 f 再算 MSE](slides/11_loss_math.jpg)
+![把各讲 x1 送进 f 再算 MSE](slides/11_loss_math.webp)
 
-![argmin：找使 L 最小的 w1,b](slides/12_argmin.jpg)
+![argmin：找使 L 最小的 w1,b](slides/12_argmin.webp)
 
 记号约定（课堂）：上标 \(i\) 表示第 \(i\) 堂课；\(x_1^{(i)}\) 为该讲页数；\(\hat{y}^{(i)}\) 为真实时长。把线性模型代入 MSE：
 
@@ -153,9 +153,9 @@ L(w_1,b)=\frac{1}{N}\sum_{i=1}^{N}\bigl(w_1 x_1^{(i)}+b-\hat{y}^{(i)}\bigr)^{2}
 w_1^{*},\,b^{*}=\arg\min_{w_1,b}\,L(w_1,b)
 \]
 
-![Loss Surface 谷底](slides/13_loss_surface.jpg)
+![Loss Surface 谷底](slides/13_loss_surface.webp)
 
-![Closed-form：w1≈1.67, b≈4.85](slides/14_closed_form_167.jpg)
+![Closed-form：w1≈1.67, b≈4.85](slides/14_closed_form_167.webp)
 
 对只有两个参数的线性＋MSE，可画 **Loss Surface（误差曲面／等高线）**：谷底即最小 Loss。课堂／Colab 用网格暴力搜（或闭式解）得到约：
 
@@ -169,9 +169,9 @@ w_1^{*},\,b^{*}=\arg\min_{w_1,b}\,L(w_1,b)
 
 ## 6. 通用优化：Gradient Descent（梯度下降）
 
-![Gradient Descent 标题](slides/15_gradient_descent.jpg)
+![Gradient Descent 标题](slides/15_gradient_descent.webp)
 
-![饿狼下坡：local vs global minimum](slides/16_gd_gaolan_local.jpg)
+![饿狼下坡：local vs global minimum](slides/16_gd_gaolan_local.webp)
 
 精神（一维科普版，只看 \(w_1\)）：
 
@@ -192,9 +192,9 @@ w_1^{*},\,b^{*}=\arg\min_{w_1,b}\,L(w_1,b)
 - 斜率 **正** → 左低 → 往左走  
 - 斜率 **≈0** → 停  
 
-![偏微分即切线斜率](slides/17_partial_derivative.jpg)
+![偏微分即切线斜率](slides/17_partial_derivative.webp)
 
-![Learning rate 更新一步](slides/18_learning_rate_update.jpg)
+![Learning rate 更新一步](slides/18_learning_rate_update.webp)
 
 更新（一维）：
 
@@ -204,9 +204,9 @@ w_1^{(t+1)}=w_1^{(t)}-\eta\,\frac{\partial L}{\partial w_1}\Big|_{w_1^{(t)}}
 
 **\(\eta\)：learning rate（学习率）**——步长系数。坡越陡（偏导越大）步越大；\(\eta\) 越大学得越「快」，但也越容易冲过头。
 
-![两个参数同时更新](slides/19_two_params_gd.jpg)
+![两个参数同时更新](slides/19_two_params_gd.webp)
 
-![Theta：把海量参数收成一个向量](slides/20_theta_billion.jpg)
+![Theta：把海量参数收成一个向量](slides/20_theta_billion.webp)
 
 实际有 \(w_1\) 与 \(b\)：在 \((w_1^{(0)},b^{(0)})\) 算两者的偏导，合称 **gradient \(\mathbf{g}\)**，再
 
@@ -227,7 +227,7 @@ w_1\leftarrow w_1-\eta\,g_{w_1},\qquad b\leftarrow b-\eta\,g_{b}
 
 ## 7. Learning Rate、Batch、Epoch 与 SGD
 
-![Learning rate 过大冲出地图／NaN](slides/21_lr_demo_nan.jpg)
+![Learning rate 过大冲出地图／NaN](slides/21_lr_demo_nan.webp)
 
 课堂在 Loss Surface 上演示（初始例如 \(w_1=1,\,b=15\)）：
 
@@ -239,9 +239,9 @@ w_1\leftarrow w_1-\eta\,g_{w_1},\qquad b\leftarrow b-\eta\,g_{b}
 
 全资料 Loss（记大 \(N\)）每次都要扫完全部样本才能算一次梯度。资料少（本例 ML2021 二十多堂课）还行；若是「整网爬下来的语料」则 **算一次真·全资料 \(L\) 不可行**。
 
-![把资料切成一个个 Batch](slides/22_batch_split.jpg)
+![把资料切成一个个 Batch](slides/22_batch_split.webp)
 
-![Epoch：看过所有 Batch 一次](slides/23_epoch_definition.jpg)
+![Epoch：看过所有 Batch 一次](slides/23_epoch_definition.webp)
 
 做法：把 \(N\) 笔切成多个 **batch**，每批 \(B\) 笔（\(B\ll N\)）。用该 batch 的小 Loss \(L_k\) 估梯度并立刻更新参数，再换下一批。
 
@@ -249,9 +249,9 @@ w_1\leftarrow w_1-\eta\,g_{w_1},\qquad b\leftarrow b-\eta\,g_{b}
 - 一个 Epoch 内更新次数 ≈ \(N/B\)。  
   例：\(N=1000,\,B=100\) → 每 Epoch 更新 10 次。
 
-![Full Batch vs Batch Size=1（SGD）](slides/24_full_vs_sgd.jpg)
+![Full Batch vs Batch Size=1（SGD）](slides/24_full_vs_sgd.webp)
 
-![Shuffle 后再切 Batch](slides/25_shuffle_batch.jpg)
+![Shuffle 后再切 Batch](slides/25_shuffle_batch.webp)
 
 术语：
 
@@ -267,9 +267,9 @@ w_1\leftarrow w_1-\eta\,g_{w_1},\qquad b\leftarrow b-\eta\,g_{b}
 
 ## 8. 线性回归结果与「+1」Validation
 
-![训练结果 MSE≈240 的散点](slides/26_result_linear_mse240.jpg)
+![训练结果 MSE≈240 的散点](slides/26_result_linear_mse240.webp)
 
-![Validation = 模拟考；Test = 大考](slides/27_validation_mock_exam.jpg)
+![Validation = 模拟考；Test = 大考](slides/27_validation_mock_exam.webp)
 
 三步走完得到 \(y=1.67x_1+4.85\)，训练 MSE≈240（约 15 分钟误差）。**能不能直接拿去测「今天第五讲」？还不行。**
 
@@ -280,7 +280,7 @@ w_1\leftarrow w_1-\eta\,g_{w_1},\qquad b\leftarrow b-\eta\,g_{b}
 
 课堂把 **本门课第 0–4 讲**（已上完、有真实页数与时长）当作 Validation Set，检验「用 ML2021 训出的直线」是否泛化。
 
-![Validation 上 MSE 飙到约 1143](slides/28_val_mse_1143.jpg)
+![Validation 上 MSE 飙到约 1143](slides/28_val_mse_1143.webp)
 
 把验证集页数（口播举例 27、35、97 等）代入，预测约 50、63、167……相对真实时长**系统性高估**；Validation MSE ≈ **1143**（约训练的 5 倍）。预期今天正式测试也会惨。**验证不好 → 必须回头检视步骤 1／2／3。**
 
@@ -288,9 +288,9 @@ w_1\leftarrow w_1-\eta\,g_{w_1},\qquad b\leftarrow b-\eta\,g_{b}
 
 ## 9. 诊断步骤一：训练／验证分布不匹配
 
-![蓝点 ML2021 vs 绿点本门课：分布不同](slides/29_blue_green_mismatch.jpg)
+![蓝点 ML2021 vs 绿点本门课：分布不同](slides/29_blue_green_mismatch.webp)
 
-![导论课页数多、单页时长短](slides/30_intro_vs_advanced.jpg)
+![导论课页数多、单页时长短](slides/30_intro_vs_advanced.webp)
 
 先怀疑步骤一：训练上优化的目标，是否等于验证上真正要的？
 
@@ -298,9 +298,9 @@ w_1\leftarrow w_1-\eta\,g_{w_1},\qquad b\leftarrow b-\eta\,g_{b}
 
 原因（课堂）：进阶课可「一页定理讲半小时」；**导论**怕放太多公式，必须多做页把观念讲清楚 → **单页分钟数更短**。在错误分布上做 optimization = 缘木求鱼。
 
-![改用 GenAI 导论 2024 当训练资料](slides/31_switch_genai2024.jpg)
+![改用 GenAI 导论 2024 当训练资料](slides/31_switch_genai2024.webp)
 
-![新直线 y=0.78x1+12.85；Val≈122](slides/32_result_078_122.jpg)
+![新直线 y=0.78x1+12.85；Val≈122](slides/32_result_078_122.webp)
 
 **改训练资料**：改用名称也带「导论」的 **生成式 AI 导论 2024**，再训：
 
@@ -314,9 +314,9 @@ w_1\leftarrow w_1-\eta\,g_{w_1},\qquad b\leftarrow b-\eta\,g_{b}
 
 ## 10. 扩大函数集合：Piecewise Linear → ReLU → Neural Network
 
-![想扩大 Function Set](slides/33_expand_function_set.jpg)
+![想扩大 Function Set](slides/33_expand_function_set.webp)
 
-![任意曲线可用分段线性逼近](slides/34_piecewise_linear.jpg)
+![任意曲线可用分段线性逼近](slides/34_piecewise_linear.webp)
 
 线性 \(y=w_1x_1+b\) 只是平面里一条直线族。若真实关系更弯，需要**更大的函数集合**。
 
@@ -331,9 +331,9 @@ w_1\leftarrow w_1-\eta\,g_{w_1},\qquad b\leftarrow b-\eta\,g_{b}
 c\cdot\max(0,\,w_1 x_1+b)
 \]
 
-![ReLU：max(0, ·)](slides/35_relu_max0.jpg)
+![ReLU：max(0, ·)](slides/35_relu_max0.webp)
 
-![H 个 ReLU 加权求和](slides/36_nn_sum_relu.jpg)
+![H 个 ReLU 加权求和](slides/36_nn_sum_relu.webp)
 
 \(\max(0,z)\) 即 **ReLU（Rectified Linear Unit）**。于是：
 
@@ -343,11 +343,11 @@ y = b + \sum_{i=1}^{H} c_i\,\max\bigl(0,\,w_{i1}x_1+b_i\bigr)
 
 只要 \(H\) 够大、参数合适，即可逼近任意（合理的）一维曲线——这是「神经网可以很强」的直观来源之一。
 
-![多 Feature 进入同一套 ReLU](slides/37_multi_input_nn.jpg)
+![多 Feature 进入同一套 ReLU](slides/37_multi_input_nn.webp)
 
-![矩阵形式：x → Wx+b → σ → …](slides/38_matrix_nn.jpg)
+![矩阵形式：x → Wx+b → σ → …](slides/38_matrix_nn.webp)
 
-![Neuron、Hidden Layer、更深的网络](slides/39_neuron_layer.jpg)
+![Neuron、Hidden Layer、更深的网络](slides/39_neuron_layer.webp)
 
 多 Feature（如再加 \(x_2\)）：每个 ReLU 前对 \(x_1,x_2\) 各乘不同权重再相加。向量／矩阵写法：
 
@@ -357,7 +357,7 @@ y = b + \sum_{i=1}^{H} c_i\,\max\bigl(0,\,w_{i1}x_1+b_i\bigr)
 
 其中 \(\sigma\) 为逐元 ReLU。图上每个「圆」是一个 **Neuron**；一排是一个 **(Hidden) Layer**；叠很多层就是 **Deep Neural Network / Deep Learning**。
 
-![Backpropagation 指针（细节留给往年录影）](slides/40_backprop_pointer.jpg)
+![Backpropagation 指针（细节留给往年录影）](slides/40_backprop_pointer.webp)
 
 训练时要对所有参数算梯度——经典算法是 **Backpropagation**。本讲不展开公式：现代框架已内建；想推导可看老师往年录影（投影片留链，例如 `https://youtu.be/ibJpTrp5mcE` 等，以屏幕为准）。
 
@@ -365,13 +365,13 @@ y = b + \sum_{i=1}^{H} c_i\,\max\bigl(0,\,w_{i1}x_1+b_i\bigr)
 
 ## 11. Optimization 失败：Local Minima、Saddle、从简单模型起步
 
-![NN 训练曲线：Train Loss 卡在 80](slides/41_nn_train_loss80.jpg)
+![NN 训练曲线：Train Loss 卡在 80](slides/41_nn_train_loss80.webp)
 
 换「一个 Hidden Layer、\(H=100\)」的网络后，参数多到无法画 Loss Surface，只能画 **Loss Curve**（每个 Epoch／每次更新后的训练 Loss）。课堂 full-batch 跑上万 Epoch 后得到 Train Loss ≈ **80**。
 
 **这不合理**：线性模型已能把 Train Loss 压到 ≈71，而线性函数族 **⊂** 该 NN 能表达的集合。更大集合上最优 Loss **不应高于** 小集合上的最优。出现 80 > 71 → **不是范围不够，而是步骤三 Optimization 没找好**。
 
-![Local minima 与 Saddle Point](slides/42_saddle_point.jpg)
+![Local minima 与 Saddle Point](slides/42_saddle_point.webp)
 
 GD 常见坑：
 
@@ -379,9 +379,9 @@ GD 常见坑：
 - **Saddle point（鞍点）**：梯度≈0 但不是谷底（像马鞍／平台），不知往哪走  
 - **梯度太小**：Loss 降极慢，你以为收敛就停了，也许再训几天会突然下降——**永远难以判断该停还是该等**
 
-![先做小模型建立 Loss 下界直觉](slides/43_start_small_model.jpg)
+![先做小模型建立 Loss 下界直觉](slides/43_start_small_model.webp)
 
-![暴调 learning rate／epoch／batch size](slides/44_tune_hyperparams.jpg)
+![暴调 learning rate／epoch／batch size](slides/44_tune_hyperparams.webp)
 
 **实务建议（课堂）**：
 
@@ -392,19 +392,19 @@ GD 常见坑：
 
 另：直接把「总字数」当 feature 可能尺度怪异、难训；改成 **每页平均字数** 后 Train Loss 可显著下降（课堂提到可到约 **22**）——见下一节与 Overfitting。
 
-![平均字数 Feature](slides/45_avg_chars_feature.jpg)
+![平均字数 Feature](slides/45_avg_chars_feature.webp)
 
 ---
 
 ## 12. Overfitting：Lazy 函数、驾训班故事、范围不能太大
 
-![Train 22 但 Val≈1300：Overfitting](slides/46_overfit_val1300.jpg)
+![Train 22 但 Val≈1300：Overfitting](slides/46_overfit_val1300.webp)
 
 线性：Train≈71，Val≈122。NN＋更好 feature：Train≈22，**Val≈1300**——训练越好、验证越炸。
 
 **当 Training Loss 与 Validation Loss 出现巨大鸿沟时，称为 Overfitting（过拟合）。**
 
-![Lazy 函数：训练集答对、别处输出 0](slides/47_lazy_function.jpg)
+![Lazy 函数：训练集答对、别处输出 0](slides/47_lazy_function.webp)
 
 思想实验：若 Function Set =「世界上一切函数」，训练点只有三笔时长 10／20／30。可构造 **\(f_{\text{lazy}}\)**：
 
@@ -413,9 +413,9 @@ GD 常见坑：
 
 训练集 Loss=0，完全合法；验证集则灾难。范围越大，越容易选到这种「死记训练资料」的函数。理论分析老师指向 **ML 2022** 录影（投影片链，以屏幕为准）。
 
-![驾训班贴纸：只在同一场地有效](slides/48_overfit_driving.jpg)
+![驾训班贴纸：只在同一场地有效](slides/48_overfit_driving.webp)
 
-![范围不能太小也不能太大](slides/49_range_not_too_big.jpg)
+![范围不能太小也不能太大](slides/49_range_not_too_big.webp)
 
 类比：驾训班倒车入库，有人看后照镜对齐场边**贴纸**打方向——同一场地验证很准，换场地就不会开。这就是过拟合。
 
@@ -426,19 +426,19 @@ GD 常见坑：
 
 怎么划？需要在「训练三步 ↔ Validation」之间**反复迭代**；下周课再深入。也可能在训练过程中监控 Val Loss，在 Val 最低点早停（见 Colab）。
 
-![每个 Epoch 结束量 Validation Loss](slides/50_early_stop_val_curve.jpg)
+![每个 Epoch 结束量 Validation Loss](slides/50_early_stop_val_curve.webp)
 
 ---
 
 ## 13. Test／Public／Private 与 Benchmark 幻觉
 
-![Testing vs Validation](slides/51_test_vs_validation.jpg)
+![Testing vs Validation](slides/51_test_vs_validation.webp)
 
-![SQuAD：模型分数超过人类？](slides/52_benchmark_squad.jpg)
+![SQuAD：模型分数超过人类？](slides/52_benchmark_squad.webp)
 
 真正的 **Test** 应尽量只测极少次。但公开 **Benchmark** 往往存在很久，社群可反复提交 → 实质变成「可多次验证」，终究可能 **overfit 到测试集**。课堂举 **SQuAD**（约 2019）：BERT Exact Match ~87%，人类 ~86.8%——不等于当时模型真比人会阅读，而是榜上数字被刷出来。
 
-![Public Set / Private Set](slides/53_public_private.jpg)
+![Public Set / Private Set](slides/53_public_private.webp)
 
 竞赛／本课作业常见设计：
 
@@ -453,9 +453,9 @@ GD 常见坑：
 
 ## 14. Colab 实作全程：从 MSE 到 NN 预测本讲时长
 
-![进入实作：任务重申](slides/54_colab_task.jpg)
+![进入实作：任务重申](slides/54_colab_task.webp)
 
-![资料：ML2021、GenAI2024、本课 0–4 讲](slides/55_colab_data.jpg)
+![资料：ML2021、GenAI2024、本课 0–4 讲](slides/55_colab_data.webp)
 
 官方范例：  
 https://colab.research.google.com/drive/1SFtkeDL9jp5LtaVsj-2JApsGpOltILi9?usp=sharing  
@@ -468,7 +468,7 @@ https://colab.research.google.com/drive/1SFtkeDL9jp5LtaVsj-2JApsGpOltILi9?usp=sh
 
 ### 14.1 定义 MSE 与烂模型基线
 
-![MSE 函数代码](slides/56_colab_mse.jpg)
+![MSE 函数代码](slides/56_colab_mse.webp)
 
 ```text
 MSE(y_pred, y_true) = mean( (y_pred - y_true)^2 )
@@ -478,13 +478,13 @@ MSE(y_pred, y_true) = mean( (y_pred - y_true)^2 )
 
 ### 14.2 暴力搜 Loss Surface
 
-![网格搜索 Closed-form／谷底](slides/57_colab_closed_form.jpg)
+![网格搜索 Closed-form／谷底](slides/57_colab_closed_form.webp)
 
 在凭直觉的网格上穷举（例：\(w_1\in[0,3]\) 取 100 点，\(b\in[0,20]\) 取 300 点），画 3D／等高线。谷底约 **\(w_1=1.67,\,b=4.88\)（或 4.85），Loss≈240**——与原理段一致。曲面像深峡谷，谷底仍有缓坡。
 
 ### 14.3 手写 Gradient Descent（Full Batch）
 
-![GD 循环：算梯度、更新、记 history](slides/58_colab_gd.jpg)
+![GD 循环：算梯度、更新、记 history](slides/58_colab_gd.webp)
 
 要点（课堂代码逻辑）：
 
@@ -508,7 +508,7 @@ g_{b}=\frac{2}{N}\sum_i (y_{\text{pred}}^{(i)}-\hat{y}^{(i)})
 
 ### 14.4 Mini-batch + Shuffle
 
-![Batch 训练路径歪斜但同 Epoch 步数多](slides/59_colab_batch.jpg)
+![Batch 训练路径歪斜但同 Epoch 步数多](slides/59_colab_batch.webp)
 
 内层按 batch 累加梯度（sum 只在 batch 内，\(N\to n_{\text{batch}}\)）；Epoch 外层先 shuffle。Batch 小时路径歪，但同一 Epoch 更新多次；课堂示例可较快把 Loss 压到 100 以下（相对 full-batch 单次更新后仍约 450 的对比）。
 
@@ -518,7 +518,7 @@ Validation（ML2021 训练 → 2025 val）：Loss 仍可到约 **1000** 量级 �
 
 ### 14.5 手写浅层 NN + Adam + 早停 → 测试本讲
 
-![NN 与最终测试](slides/60_colab_nn_end.jpg)
+![NN 与最终测试](slides/60_colab_nn_end.webp)
 
 - 定义含 ReLU 的网络；`cache` 供反传（测试推理可不需）。  
 - Hidden size 例：**100**；\(W\in\mathbb{R}^{100\times 2}\) 等由形状决定。  

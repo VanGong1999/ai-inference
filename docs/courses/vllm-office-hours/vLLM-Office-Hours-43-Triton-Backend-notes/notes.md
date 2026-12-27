@@ -83,7 +83,7 @@
 
 ## 1. 开场与嘉宾
 
-![Office Hours 43 标题页与嘉宾](slides/01_title.jpg)
+![Office Hours 43 标题页与嘉宾](slides/01_title.webp)
 
 **Saša**（波士顿，下午）开场：欢迎新老听众。同场 **Michael Goin**（Red Hat Principal Engineer、**vLLM maintainer/committer**）。专题嘉宾 **Burkhard**（**IBM Research**）将讲 **vLLM Triton backend**：如何仅用 **Triton** 在 **NVIDIA** 与 **AMD** GPU 上拿到 **SOTA** 性能。
 
@@ -95,7 +95,7 @@
 
 ## 2. 近两周议程与后续 Office Hours
 
-![近两周更新与后续 Office Hours](slides/02_whats_new_upcoming.jpg)
+![近两周更新与后续 Office Hours](slides/02_whats_new_upcoming.webp)
 
 投影片「What's new in the past two weeks?」：
 
@@ -124,7 +124,7 @@
 
 ## 3. Q1 2026 线下 Meetup 日程
 
-![Q1 2026 Meetup 日程](slides/03_meetups_q1.jpg)
+![Q1 2026 Meetup 日程](slides/03_meetups_q1.webp)
 
 **「We are back on the road with in-person vLLM meetups」**。屏幕日程（***Dates subject to change. Follow @RedHat_AI on X***）：
 
@@ -151,7 +151,7 @@ Michael：接下来约两个月 meetup 很密；若你在这些城市附近或�
 
 ## 4. What is vLLM
 
-![What is vLLM](slides/04_what_is_vllm.jpg)
+![What is vLLM](slides/04_what_is_vllm.webp)
 
 若有人第一次来，Michael 快速对齐定义：
 
@@ -164,7 +164,7 @@ Michael：接下来约两个月 meetup 很密；若你在这些城市附近或�
 
 另有一页 **Context Parallel Deployment** 文档入口：
 
-![Context Parallel 文档入口](slides/05_context_parallel.jpg)
+![Context Parallel 文档入口](slides/05_context_parallel.webp)
 
 链接：https://docs.vllm.ai/en/latest/serving/context_parallel_deployment
 
@@ -174,9 +174,9 @@ Michael：接下来约两个月 meetup 很密；若你在这些城市附近或�
 
 ## 5. Streaming Requests & Realtime API
 
-![Voxtral Mini 4B Realtime](slides/06_voxtral_realtime.jpg)
+![Voxtral Mini 4B Realtime](slides/06_voxtral_realtime.webp)
 
-![Streaming & Realtime API 博客](slides/07_streaming_realtime_api.jpg)
+![Streaming & Realtime API 博客](slides/07_streaming_realtime_api.webp)
 
 - 模型卡：**Voxtral Mini 4B Realtime**（Mistral）https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602  
 - 博客：https://blog.vllm.ai/2026/01/31/streaming-realtime.html  
@@ -187,7 +187,7 @@ Michael：这是开源里较早真正做 **streaming input** 的 **speech-to-tex
 
 ## 6. vLLM-Omni 0.14.0 与论文
 
-![vLLM-Omni 0.14.0](slides/08_vllm_omni_014.jpg)
+![vLLM-Omni 0.14.0](slides/08_vllm_omni_014.webp)
 
 - Release：https://github.com/vllm-project/vllm-omni/releases/tag/v0.14.0  
 - 论文：https://arxiv.org/abs/2602.02204  
@@ -198,7 +198,7 @@ Michael：这是开源里较早真正做 **streaming input** 的 **speech-to-tex
 
 ## 7. MLPerf Inference v6.0：Qwen3-VL + Shopify
 
-![MLPerf Qwen3-VL + Shopify](slides/09_mlperf_qwen3vl.jpg)
+![MLPerf Qwen3-VL + Shopify](slides/09_mlperf_qwen3vl.webp)
 
 链接：https://mlcommons.org/2026/02/vlm-inference-shopify  
 
@@ -209,7 +209,7 @@ Michael：这是开源里较早真正做 **streaming input** 的 **speech-to-tex
 
 ## 8. GPT-OSS on NVIDIA Blackwell
 
-![GPT-OSS Optimizations on Blackwell](slides/10_gpt_oss_blackwell.jpg)
+![GPT-OSS Optimizations on Blackwell](slides/10_gpt_oss_blackwell.webp)
 
 博客：https://blog.vllm.ai/2026/02/01/gpt-oss-optimizations.html  
 
@@ -219,7 +219,7 @@ Michael：这是开源里较早真正做 **streaming input** 的 **speech-to-tex
 
 ## 9. GB200 WideEP / Large-Scale Serving
 
-![GB200 WideEP 博客](slides/11_gb200_wideep.jpg)
+![GB200 WideEP 博客](slides/11_gb200_wideep.webp)
 
 博客：https://blog.vllm.ai/2026/02/03/dsr1-gb200-part1.html  
 
@@ -229,13 +229,13 @@ NVIDIA + Meta 等推动 **DeepSeek-R1** 在 **GB200** 上的 **Wide Expert Paral
 
 ## 10. 新模型速览：Step 3.5 Flash / GLM-OCR / Qwen3-Coder-Next / GLM-5
 
-![Step 3.5 Flash](slides/12_step35_flash.jpg)
+![Step 3.5 Flash](slides/12_step35_flash.webp)
 
-![GLM-OCR](slides/13_glm_ocr.jpg)
+![GLM-OCR](slides/13_glm_ocr.webp)
 
-![Qwen3-Coder-Next](slides/14_qwen3_coder_next.jpg)
+![Qwen3-Coder-Next](slides/14_qwen3_coder_next.webp)
 
-![GLM-5](slides/15_glm5.jpg)
+![GLM-5](slides/15_glm5.webp)
 
 | 模型 | Recipe / 入口 | 口播要点（专名以屏幕为准） |
 | --- | --- | --- |
@@ -250,7 +250,7 @@ Michael：近两周开源模型「齐射」，以上均可在 recipes 文档跟�
 
 ## 11. Accelerating LLMs with NVFP4
 
-![NVFP4 概览与准确率恢复柱状图](slides/16_nvfp4_overview.jpg)
+![NVFP4 概览与准确率恢复柱状图](slides/16_nvfp4_overview.webp)
 
 **交接**：Michael 介绍完生态后，把话筒交给 **Shubhra Pandit**（Red Hat ML Research / model optimization）。
 
@@ -284,9 +284,9 @@ Michael：近两周开源模型「齐射」，以上均可在 recipes 文档跟�
 
 ## 12. 专题交接：vLLM Triton Backend
 
-![专题标题页 Burkhard](slides/17_special_topic_triton.jpg)
+![专题标题页 Burkhard](slides/17_special_topic_triton.webp)
 
-![Outline](slides/18_outline.jpg)
+![Outline](slides/18_outline.webp)
 
 约 **23:50**：Saša / Michael 致谢 Shubhra，交接 **Burkhard Ringlein**（IBM Research，苏黎世，当地已是夜间）。
 
@@ -304,7 +304,7 @@ Michael：近两周开源模型「齐射」，以上均可在 recipes 文档跟�
 
 ## 13. Why does Triton help vLLM?
 
-![Why does Triton help vLLM](slides/19_why_triton.jpg)
+![Why does Triton help vLLM](slides/19_why_triton.webp)
 
 vLLM 目标是：**任意平台、任意模型、任意并行策略**上尽量最好的性能 → 每个 GPU 族都需要够强的 kernel。两条路：
 
@@ -325,7 +325,7 @@ vLLM 目标是：**任意平台、任意模型、任意并行策略**上尽量�
 
 ## 14. What is the Triton attention backend
 
-![What is the Triton attention backend](slides/20_what_is_triton_attn.jpg)
+![What is the Triton attention backend](slides/20_what_is_triton_attn.webp)
 
 - Attention **性能关键**；不同模型族常绑不同库。  
 - vLLM 把它们收进统一的 **attention backends** API（与更「规整」的 linear / layernorm 分离）。  
@@ -344,7 +344,7 @@ vLLM 目标是：**任意平台、任意模型、任意并行策略**上尽量�
 
 ## 15. When is the Triton attention backend used?
 
-![When is it used](slides/21_when_used.jpg)
+![When is it used](slides/21_when_used.webp)
 
 屏幕列表：
 
@@ -365,7 +365,7 @@ vLLM 目标是：**任意平台、任意模型、任意并行策略**上尽量�
 
 ## 16. 如何写高性能可移植 Paged Attention
 
-![How to write high-performance portable paged attention](slides/22_how_to_write_kernel.jpg)
+![How to write high-performance portable paged attention](slides/22_how_to_write_kernel.webp)
 
 方法论（他们一年多实践的浓缩）：
 
@@ -386,7 +386,7 @@ vLLM 目标是：**任意平台、任意模型、任意并行策略**上尽量�
 
 ## 17. Kernel 要做什么：多维循环提醒
 
-![Reminder: nested loops over batch / tokens / heads / paged KV](slides/23_kernel_reminder.jpg)
+![Reminder: nested loops over batch / tokens / heads / paged KV](slides/23_kernel_reminder.webp)
 
 逻辑骨架（屏幕）：
 
@@ -406,7 +406,7 @@ vLLM 目标是：**任意平台、任意模型、任意并行策略**上尽量�
 
 ## 18. Q Blocks：为 tl.dot 优化 tile
 
-![Optimize tile sizes for tl.dot → Q Blocks](slides/24_q_blocks.jpg)
+![Optimize tile sizes for tl.dot → Q Blocks](slides/24_q_blocks.webp)
 
 **问题**：高性能依赖 Triton’s **`tl.dot`**；喂进去的 tile 太「瘦」就榨不出硬件矩阵单元。
 
@@ -433,7 +433,7 @@ vLLM 目标是：**任意平台、任意模型、任意并行策略**上尽量�
 
 ## 19. Parallel Tiled Softmax
 
-![Add Parallelization: Parallel Tiled Softmax](slides/25_parallel_tiled_softmax.jpg)
+![Add Parallelization: Parallel Tiled Softmax](slides/25_parallel_tiled_softmax.webp)
 
 **动机**：原先主要沿 **num_heads** 与 **batch_size** 并行 → decode / 长上下文时 **SM 吃不饱**。
 
@@ -449,7 +449,7 @@ vLLM 目标是：**任意平台、任意模型、任意并行策略**上尽量�
 
 ## 20. CUDA/HIP Graphs 上下文
 
-![partial & full CUDA/HIP graphs in vLLM](slides/26_cuda_graphs_context.jpg)
+![partial & full CUDA/HIP graphs in vLLM](slides/26_cuda_graphs_context.webp)
 
 - 早先 attention backends 多在 **eager** 执行。  
 - **2025** 起逐步接到 **full CUDA graphs**（HIP 同理）。  
@@ -461,7 +461,7 @@ vLLM 目标是：**任意平台、任意模型、任意并行策略**上尽量�
 
 ## 21. Launch grid 与 waves
 
-![CUDA graphs & launch grids](slides/27_launch_grids.jpg)
+![CUDA graphs & launch grids](slides/27_launch_grids.webp)
 
 NVIDIA 性能指南背景（屏幕链到 dl-performance-gpu-background）：
 
@@ -474,7 +474,7 @@ NVIDIA 性能指南背景（屏幕链到 dl-performance-gpu-background）：
 
 ## 22. Persistent kernels
 
-![Persistent kernels](slides/28_persistent_kernels.jpg)
+![Persistent kernels](slides/28_persistent_kernels.webp)
 
 目标：在 full graph 下仍能吃满 GPU，且 **不让 launch grid 依赖 batch size**。
 
@@ -492,7 +492,7 @@ NVIDIA 性能指南背景（屏幕链到 dl-performance-gpu-background）：
 
 ## 23. 端到端基准（H100 / MI300）
 
-![Benchmarking from October 2025](slides/29_benchmarking.jpg)
+![Benchmarking from October 2025](slides/29_benchmarking.webp)
 
 **实验设定（屏幕原文）**：
 
@@ -520,7 +520,7 @@ NVIDIA 性能指南背景（屏幕链到 dl-performance-gpu-background）：
 
 ## 24. Micro-benchmarks
 
-![Micro-Benchmarks simple examples](slides/30_microbenchmarks.jpg)
+![Micro-Benchmarks simple examples](slides/30_microbenchmarks.webp)
 
 四宫格（均为 **normalized latency in ms，越低越好**，对数纵轴）：
 
@@ -537,7 +537,7 @@ NVIDIA 性能指南背景（屏幕链到 dl-performance-gpu-background）：
 
 ## 25. Helion 预览
 
-![Helion: The new kid on the block?](slides/31_helion.jpg)
+![Helion: The new kid on the block?](slides/31_helion.webp)
 
 - **Helion**：PyTorch 新 DSL；可理解为 **「tiled PyTorch」** 或 **更高层的 Triton**，目标是更强的 performance portability。  
 - 他们用 Helion 实现了（简化版）paged attention，并写了博客：https://pytorch.org/blog/portable-paged-attention-in-helion/  
@@ -549,7 +549,7 @@ NVIDIA 性能指南背景（屏幕链到 dl-performance-gpu-background）：
 
 ## 26. 结论与如何启用
 
-![Conclusion](slides/32_conclusion.jpg)
+![Conclusion](slides/32_conclusion.webp)
 
 屏幕结论：
 
@@ -578,7 +578,7 @@ vllm serve meta-llama/Llama-3.1-8B-Instruct
 
 ## 27. 附录：为什么 Autotuning 重要
 
-![Appendix: Why autotuning matters](slides/33_appendix_autotuning.jpg)
+![Appendix: Why autotuning matters](slides/33_appendix_autotuning.webp)
 
 实验（屏幕）：
 
@@ -599,7 +599,7 @@ vllm serve meta-llama/Llama-3.1-8B-Instruct
 
 正式章节戳记约 **56:20**，但 Burkhard 收束后聊天区问题已开始（约 **51:50+**）。以下按讨论顺序整理。**不以** Thank you 页充当问答截图。
 
-![Q&A 开始（Meet 全幅）](slides/36_video_qa_start.jpg)
+![Q&A 开始（Meet 全幅）](slides/36_video_qa_start.webp)
 
 ### 28.1 FlashAttention 4 vs 最新 Triton？
 
@@ -620,7 +620,7 @@ vllm serve meta-llama/Llama-3.1-8B-Instruct
 
 **Michael**：对 Helion 兴趣很大；对 **attention** 场景略谨慎。vLLM 近几周已有早期基础设施开始接 Helion。
 
-![讨论 Cutlass / Helion](slides/37_video_qa_cutlass_triton.jpg)
+![讨论 Cutlass / Helion](slides/37_video_qa_cutlass_triton.webp)
 
 ### 28.3 开发者是否在从 CUDA 迁到 Triton？
 
@@ -640,7 +640,7 @@ vllm serve meta-llama/Llama-3.1-8B-Instruct
 - 抽象越低，越要针对矩阵「对称性」等细节调优；一旦 **tensor parallel** 把矩阵切到多卡，形状/对称性变了，原 kernel 可能突然变差。  
 - **Triton / Helion** 更易随场景调整。
 
-![Helion / 新人路径讨论](slides/38_video_qa_helion.jpg)
+![Helion / 新人路径讨论](slides/38_video_qa_helion.webp)
 
 ### 28.5 新人该学 CUDA 还是 Triton？（提问者口播名 Ryan）
 
@@ -654,17 +654,17 @@ vllm serve meta-llama/Llama-3.1-8B-Instruct
 
 **Burkhard 练习建议**：做完 Triton 官方 matmul tutorial 后**故意加扭曲**（换 tiling、塞个标量 op，不必有业务意义）→ 再开 **Nsight** 类工具（口播 ASR「NvSizer / NvCompute」，对应 **Nsight** 工具族，**以常用工具名为准**）看指令与利用率。
 
-![继续讨论](slides/39_video_qa_continue.jpg)
+![继续讨论](slides/39_video_qa_continue.webp)
 
 ---
 
 ## 29. 社区收束
 
-![Get involved](slides/34_get_involved.jpg)
+![Get involved](slides/34_get_involved.webp)
 
-![Thank you](slides/35_thank_you.jpg)
+![Thank you](slides/35_thank_you.webp)
 
-![致谢画面](slides/40_video_wrap_thanks.jpg)
+![致谢画面](slides/40_video_wrap_thanks.webp)
 
 **Get involved** 页常规 CTA：贡献关键特性 / 评论 PR / 参与 RFC / good first issue；给 Office Hours 反馈；加入 Developer Slack；Red Hat 招聘 vLLM 工程师。
 

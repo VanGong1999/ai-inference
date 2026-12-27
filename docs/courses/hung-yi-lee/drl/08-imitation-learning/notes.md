@@ -41,7 +41,7 @@
 
 开场先接上一讲：**上一讲讨论的是 reward 非常 sparse（稀疏）的情况，这一讲更进一步，讨论连 reward 都没有的时候怎么办**。这个问题就是 **Imitation Learning（模仿学习）**。
 
-![Introduction 完整内容](slides/01_introduction.jpg)
+![Introduction 完整内容](slides/01_introduction.webp)
 
 幻灯片逐步出现的要点：
 
@@ -69,7 +69,7 @@
 
 （02:49–04:03）
 
-![Behavior Cloning：自驾车例子与训练数据](slides/02_behavior_cloning_self_driving.jpg)
+![Behavior Cloning：自驾车例子与训练数据](slides/02_behavior_cloning_self_driving.webp)
 
 幻灯片内容：
 
@@ -92,7 +92,7 @@
 
 （04:03–05:16）
 
-![Behavior Cloning 的问题：专家只采样有限的状态](slides/03_behavior_cloning_problem_curve.jpg)
+![Behavior Cloning 的问题：专家只采样有限的状态](slides/03_behavior_cloning_problem_curve.webp)
 
 幻灯片 **Problem**，逐步出现：
 
@@ -115,7 +115,7 @@
 
 （05:16–06:58）
 
-![Dataset Aggregation 的流程](slides/04_dataset_aggregation.jpg)
+![Dataset Aggregation 的流程](slides/04_dataset_aggregation.webp)
 
 幻灯片 **Dataset Aggregation**，逐步出现的四步：
 
@@ -145,9 +145,9 @@
 
 幻灯片右上角写着：**The agent will copy every behavior, even irrelevant actions.**（agent 会复制每一个行为，即使是无关的动作。）幻灯片中嵌入视频，链接为 https://www.youtube.com/watch?v=j2FSB3bseek 。老师播放片段前，画面上出现过右键菜单。
 
-![Sheldon 认为手势也是语句的一部分](slides/05_irrelevant_behavior_clip_gesture.jpg)
+![Sheldon 认为手势也是语句的一部分](slides/05_irrelevant_behavior_clip_gesture.webp)
 
-![Penny 说 Sheldon 又多了十几亿人可以烦](slides/06_irrelevant_behavior_clip_penny.jpg)
+![Penny 说 Sheldon 又多了十几亿人可以烦](slides/06_irrelevant_behavior_clip_penny.webp)
 
 片段内容（按画面烧录字幕整理）：
 
@@ -161,7 +161,7 @@
 
 ### 5.2 机器容量有限，可能抄错行为
 
-![容量有限时可能选择错误的行为来复制](slides/07_limited_capacity_wrong_behavior.jpg)
+![容量有限时可能选择错误的行为来复制](slides/07_limited_capacity_wrong_behavior.webp)
 
 幻灯片逐步出现：
 
@@ -187,7 +187,7 @@
 
 （10:51–13:16）
 
-![Mismatch：训练与测试分布](slides/08_mismatch_train_test_distribution.jpg)
+![Mismatch：训练与测试分布](slides/08_mismatch_train_test_distribution.webp)
 
 幻灯片标题 **Mismatch**，右上角 $s_i$ → **Actor** → $a_i$。逐步出现：
 
@@ -217,13 +217,13 @@
 
 ### 7.1 为什么叫「逆向」
 
-![一般强化学习：由 reward 找 optimal actor](slides/09_reinforcement_learning_diagram.jpg)
+![一般强化学习：由 reward 找 optimal actor](slides/09_reinforcement_learning_diagram.webp)
 
 这张幻灯片标题是 **Inverse Reinforcement Learning**，但先画的是一般强化学习：**Environment** 向下指向 **Reinforcement Learning**；**Reward Function** 指向 **Reinforcement Learning**；Reinforcement Learning 输出 **Optimal Actor**。
 
 - 原来的 Reinforcement Learning：有一个与你互动的环境，有一个 reward function，根据环境和 reward function，通过 RL 学出 **optimal actor**。
 
-![逆向强化学习：由专家示范反推 reward function](slides/10_inverse_reinforcement_learning_diagram.jpg)
+![逆向强化学习：由专家示范反推 reward function](slides/10_inverse_reinforcement_learning_diagram.webp)
 
 逐步变化后：右侧的 Optimal Actor 换成 **Expert**，Expert 上方是圆柱体 **demonstration of the expert** $\{\hat\tau_1,\hat\tau_2,\dots,\hat\tau_N\}$；箭头方向反过来，由 Expert 指向 **Inverse Reinforcement Learning**，再由它指向 **Reward Function**。底部：
 
@@ -245,7 +245,7 @@
 
 （16:17–21:25）
 
-![Framework of IRL](slides/11_framework_of_irl_reward.jpg)
+![Framework of IRL](slides/11_framework_of_irl_reward.webp)
 
 幻灯片 **Framework of IRL**，右上角红字 **The expert is always the best.**（专家永远是最好的。）结构：
 
@@ -270,7 +270,7 @@
 - **问：会不会收敛？** 老师：训练时当然是 iterative（迭代）地做。**最早的 IRL 对 $R$ 的形式有限制，假设它是 linear；如果是 linear，可以证明算法会 converge；如果不是 linear，就没办法证明会 converge。**
 - 老师提示：**这个东西看起来很熟悉**——只要换个名字，**actor 就是 generator，reward function 就是 discriminator，它就是 GAN。** 所以问它会不会收敛，就等于问 GAN 会不会收敛；做过作业三的同学应该知道这也很麻烦，**不见得会收敛**。除非对 $R$ 下一个非常严格的限制；如果 $R$ 是一个 general 的 network，就会有很大的麻烦。
 
-![Framework of IRL 的循环与 GAN 对应](slides/12_framework_of_irl_loop_gan_analogy.jpg)
+![Framework of IRL 的循环与 GAN 对应](slides/12_framework_of_irl_loop_gan_analogy.webp)
 
 这一帧是完整状态：从 **Find an actor based on reward function R** 有一条箭头回到 **Actor $\pi$**，形成循环；左下角写出对应关系：
 
@@ -283,7 +283,7 @@
 
 （21:25–22:51）
 
-![GAN 与 IRL 的对比](slides/13_gan_vs_irl_comparison.jpg)
+![GAN 与 IRL 的对比](slides/13_gan_vs_irl_comparison.webp)
 
 幻灯片上半部分 **GAN**：
 
@@ -313,7 +313,7 @@
 
 （22:51–25:21）
 
-![Parking Lot Navigation 的 reward function 特征](slides/14_parking_lot_reward_features.jpg)
+![Parking Lot Navigation 的 reward function 特征](slides/14_parking_lot_reward_features.webp)
 
 幻灯片 **Parking Lot Navigation**，上方是一辆蓝色自动驾驶车的照片（车身可见数字 **5**、**MDV** 字样）。**Reward function:** 下列特征：
 
@@ -323,7 +323,7 @@
 - **On-road vs. off-road**（在道路上还是道路外）
 - **Curvature of paths**（路径的曲率）
 
-![停车场示范与学到的驾驶风格](slides/15_parking_lot_demonstrations_and_styles.jpg)
+![停车场示范与学到的驾驶风格](slides/15_parking_lot_demonstrations_and_styles.webp)
 
 停车场俯瞰图排成 **3 行 × 4 列**，蓝色线是轨迹；右侧还露出第 5 列的一部分，画的是**红色**轨迹。
 
@@ -343,7 +343,7 @@
 
 （25:21–29:41）
 
-![How to teach robots?](slides/16_robot_how_to_teach_clip.jpg)
+![How to teach robots?](slides/16_robot_how_to_teach_clip.webp)
 
 幻灯片 **Robot**：**How to teach robots?**，链接 https://www.youtube.com/watch?v=DEGbtjTOIB0 。嵌入的是《生活大爆炸》中 Sheldon 用笔记本操控机械手臂的片段，**这段没有字幕**，老师说「这个没有字幕」「我开大声一点好了」。画面中出现演员名 **Jim Parsons**、**Kaley Cuoco**、**Simon Helberg**、**Kunal Nayyar**。
 
@@ -357,7 +357,7 @@
 > Chelsea Finn, Sergey Levine, Pieter Abbeel
 > UC Berkeley
 
-![PR2 摆盘子示范](slides/17_robot_guided_cost_learning_dish_demo.jpg)
+![PR2 摆盘子示范](slides/17_robot_guided_cost_learning_dish_demo.webp)
 
 **摆盘子**：人拉着 **PR2** 机器人的手去摆盘子。画面标注 **Demo 1 (of 20)**、**Demo 2 (of 20)**，盘子架位置标 **goal**。随后展示自主执行的对比，右下角标签依次出现：
 
@@ -366,9 +366,9 @@
 - **our method** / **IOC samples from q(u_t|x_t)**
 - **our method** / **minimizing learned cost**
 
-![倒水任务：our method，IOC samples from q(u_t|x_t)，96% overall](slides/18_robot_pouring_our_method_ioc.jpg)
+![倒水任务：our method，IOC samples from q(u_t|x_t)，96% overall](slides/18_robot_pouring_our_method_ioc.webp)
 
-![倒水任务：RelEnt IRL 0% overall](slides/19_robot_pouring_relent_irl.jpg)
+![倒水任务：RelEnt IRL 0% overall](slides/19_robot_pouring_relent_irl.webp)
 
 **倒水（Pouring task using visual features）**：示范标注 **Demo 1 (of 20)**、**Demo 2 (of 20)**、**Demo 3 (of 20)**。老师说：**他只教它 20 次，杯子每次放的位置不太一样。** 自主执行画面左上角标 **autonomous execution 1x real-time**（自主执行，1 倍实时速度）。画面左下角印出的成功率：
 
@@ -386,7 +386,7 @@
 
 （29:41–31:44）
 
-![第一人称与第三人称示范](slides/20_third_person_first_vs_third_person.jpg)
+![第一人称与第三人称示范](slides/20_third_person_first_vs_third_person.webp)
 
 - 引用：**Ref: Bradly C. Stadie, Pieter Abbeel, Ilya Sutskever, "Third-Person Imitation Learning", arXiv preprint, 2017**
 - 左图 **First Person**：人握着机器人手臂引导它操作。图片下方网址 **http://lasa.epfl.ch/research_new/ML/index.php**。
@@ -401,7 +401,7 @@
 - 细节不细讲。这个技术不只用到 Imitation Learning，还用到 **Domain-Adversarial Training**。之前讲过，这也是一种 **GAN 的技术**：希望有一个 extractor，让两个不同 domain 的 image 通过它以后，**无法分辨来自哪一个 domain**。
 - 第一人称和第三人称的模仿学习也一样：**希望学一个 Feature Extractor，使机器在第三人称和第一人称时看到的视野（特征）是一样的，把最重要的东西抽出来就好。**
 
-![Third Person Imitation Learning 架构图](slides/21_third_person_architecture.jpg)
+![Third Person Imitation Learning 架构图](slides/21_third_person_architecture.webp)
 
 架构图（论文中的图，分辨率较低，按可辨认的部分说明）：
 
@@ -416,7 +416,7 @@
 
 （31:44–33:57）
 
-![Recap：句子生成与聊天机器人](slides/22_recap_sentence_generation_chatbot.jpg)
+![Recap：句子生成与聊天机器人](slides/22_recap_sentence_generation_chatbot.webp)
 
 幻灯片 **Recap: Sentence Generation & Chat-bot**，逐步出现：
 

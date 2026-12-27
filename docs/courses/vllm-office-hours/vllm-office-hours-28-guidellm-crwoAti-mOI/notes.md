@@ -80,9 +80,9 @@
 
 ## 1. 开场、嘉宾与互动规则
 
-![标题页：Office Hours 28 与三位嘉宾；现场保留讲者摄像头](slides/43_live_title_with_cam.jpg)
+![标题页：Office Hours 28 与三位嘉宾；现场保留讲者摄像头](slides/43_live_title_with_cam.webp)
 
-![官方标题页 PDF](slides/01_pdf_p01.jpg)
+![官方标题页 PDF](slides/01_pdf_p01.webp)
 
 **Saša** 开场：欢迎来到第 **28** 场 Office Hours（与 **Michael** 一起办了超过一年）。自我介绍为 Red Hat **product marketing manager**。本场录像；往期可在 YouTube 播放列表找到，幻灯通常会挂链接。
 
@@ -99,7 +99,7 @@
 
 ## 2. Welcome 与地理点名
 
-![Welcome：互动规则](slides/02_pdf_p02.jpg)
+![Welcome：互动规则](slides/02_pdf_p02.webp)
 
 幻灯 **Welcome!** 要点：
 
@@ -114,7 +114,7 @@
 
 ## 3. 近两周更新总览
 
-![What’s new in the past two weeks](slides/03_pdf_p03.jpg)
+![What’s new in the past two weeks](slides/03_pdf_p03.webp)
 
 **Michael**：暂无新的正式 vLLM release；正在做大规模集群 / 「black hole」类优化，希望下场再讲。
 
@@ -137,9 +137,9 @@
 
 ## 4. About vLLM
 
-![About vLLM：安装与生态](slides/04_pdf_p04.jpg)
+![About vLLM：安装与生态](slides/04_pdf_p04.webp)
 
-![About vLLM：能力矩阵](slides/05_pdf_p05.jpg)
+![About vLLM：能力矩阵](slides/05_pdf_p05.webp)
 
 幻灯要点：
 
@@ -156,7 +156,7 @@
 
 ## 5. Red Hat 对 vLLM 的贡献
 
-![Red Hat’s vLLM contributions](slides/06_pdf_p06.jpg)
+![Red Hat’s vLLM contributions](slides/06_pdf_p06.webp)
 
 分块：
 
@@ -170,7 +170,7 @@
 
 ## 6. New vLLM blogs
 
-![New vLLM blogs 三篇](slides/07_pdf_p07.jpg)
+![New vLLM blogs 三篇](slides/07_pdf_p07.webp)
 
 三篇并列：
 
@@ -184,7 +184,7 @@ Michael 口播：欢迎读博客；GuideLLM 正是今天深挖对象。
 
 ## 7. llm-d Community Update（2025-06）
 
-![llm-d Community Update - June 2025](slides/08_pdf_p08.jpg)
+![llm-d Community Update - June 2025](slides/08_pdf_p08.webp)
 
 三列：
 
@@ -200,7 +200,7 @@ Michael 口播：欢迎读博客；GuideLLM 正是今天深挖对象。
 
 ## 8. 专题交接：Intro to GuideLLM
 
-![Today’s special topic](slides/09_pdf_p09.jpg)
+![Today’s special topic](slides/09_pdf_p09.webp)
 
 **Jenny**：曾是 Office Hours 观众，主动推动把 GuideLLM 搬上日程；目标是让听众**试用、使用、找扩展机会**，并在聊天提问。身份：Red Hat PM；曾在 Neural Magic 做设计。
 
@@ -210,7 +210,7 @@ Michael 口播：欢迎读博客；GuideLLM 正是今天深挖对象。
 
 ## 9. Agenda
 
-![Agenda](slides/10_pdf_p10.jpg)
+![Agenda](slides/10_pdf_p10.webp)
 
 本场议程：
 
@@ -225,7 +225,7 @@ Michael 口播：欢迎读博客；GuideLLM 正是今天深挖对象。
 
 ## 10. LLM Adoption Today
 
-![Evolving LLM Adoption in the Enterprise](slides/11_pdf_p11.jpg)
+![Evolving LLM Adoption in the Enterprise](slides/11_pdf_p11.webp)
 
 Jenny：与 Red Hat / Neural Magic 客户以及 Summit、IBM Think 的观察一致——**2024 偏实验，2025 偏生产部署**（也呼应 **llm-d**）。企业把 RAG、聊天、代码助手嵌进核心流程与面向用户的产品后，更需要**性能够用、可定制、能控成本**的模型与基础设施。
 
@@ -235,7 +235,7 @@ Jenny：与 Red Hat / Neural Magic 客户以及 Summit、IBM Think 的观察一�
 
 ## 11. The Inference Problem
 
-![The Inference Problem / Common Pain Points](slides/12_pdf_p12.jpg)
+![The Inference Problem / Common Pain Points](slides/12_pdf_p12.webp)
 
 **Mark**：生产就绪 LLM 要在 **model quality（accuracy）、responsiveness（latency）、cost** 之间取舍——通常只能优两伤一：
 
@@ -249,7 +249,7 @@ Jenny：与 Red Hat / Neural Magic 客户以及 Summit、IBM Think 的观察一�
 
 ## 12. From Possibilities to Priorities：SLO 示例
 
-![How fast is fast enough](slides/13_pdf_p13.jpg)
+![How fast is fast enough](slides/13_pdf_p13.webp)
 
 选择模型与硬件是巨大搜索空间；用 **SLO** 把「可用」收成可比较的集合。
 
@@ -269,7 +269,7 @@ Jenny：与 Red Hat / Neural Magic 客户以及 Summit、IBM Think 的观察一�
 
 ## 13. From Priorities to Precision：真实数据
 
-![Why real-world data matters](slides/14_pdf_p14.jpg)
+![Why real-world data matters](slides/14_pdf_p14.webp)
 
 推理阶段对硬件压力不同：
 
@@ -282,11 +282,11 @@ Jenny：与 Red Hat / Neural Magic 客户以及 Summit、IBM Think 的观察一�
 
 ## 14. GuideLLM 定位与 Mission
 
-![purpose built](slides/15_pdf_p15.jpg)
+![purpose built](slides/15_pdf_p15.webp)
 
-![Mission 过渡页](slides/16_pdf_p16.jpg)
+![Mission 过渡页](slides/16_pdf_p16.webp)
 
-![From Guesswork to Guidance](slides/17_pdf_p17.jpg)
+![From Guesswork to Guidance](slides/17_pdf_p17.webp)
 
 定位句：**Evaluate and Optimize your LLM Deployments for Real-World Inference**。
 
@@ -302,9 +302,9 @@ Mission 要点：
 
 ## 15. User Flow 与 Use Cases
 
-![User flow](slides/18_pdf_p18.jpg)
+![User flow](slides/18_pdf_p18.webp)
 
-![Use Cases](slides/19_pdf_p19.jpg)
+![Use Cases](slides/19_pdf_p19.webp)
 
 用户流（屏上 1→4）：
 
@@ -324,7 +324,7 @@ Use Cases 示例问题（幻灯）：
 
 ## 16. 如何仿真真实工作负载
 
-![How does GuideLLM simulate…](slides/20_pdf_p20.jpg)
+![How does GuideLLM simulate…](slides/20_pdf_p20.webp)
 
 进入「Workload Simulation」段：部署目标、指标、速率类型、数据集，共同构成可复现的真实负载剖面。
 
@@ -332,11 +332,11 @@ Use Cases 示例问题（幻灯）：
 
 ## 17. Deployment、Metrics 与 Rate Types
 
-![Deployment & Metrics（OpenAI 兼容）](slides/21_pdf_p21.jpg)
+![Deployment & Metrics（OpenAI 兼容）](slides/21_pdf_p21.webp)
 
-![Performance Metrics 列表](slides/22_pdf_p22.jpg)
+![Performance Metrics 列表](slides/22_pdf_p22.webp)
 
-![Simulated Workload Rate Types](slides/23_pdf_p23.jpg)
+![Simulated Workload Rate Types](slides/23_pdf_p23.webp)
 
 **部署**：支持 **OpenAI-Compatible HTTP** 服务器，例如 **vLLM** 与 **TGI**；欢迎贡献更多后端。幻灯旁注 arXiv：`https://arxiv.org/abs/2407.12391`。
 
@@ -367,7 +367,7 @@ Use Cases 示例问题（幻灯）：
 
 ## 18. Datasets
 
-![Datasets](slides/24_pdf_p24.jpg)
+![Datasets](slides/24_pdf_p24.webp)
 
 数据来源：
 
@@ -389,9 +389,9 @@ Use Cases 示例问题（幻灯）：
 
 ## 19. 配置示例：Chat + Sweep
 
-![Configuring Workload Example](slides/25_pdf_p25.jpg)
+![Configuring Workload Example](slides/25_pdf_p25.webp)
 
-![现场配置页（含聊天提问）](slides/50_live_config_example.jpg)
+![现场配置页（含聊天提问）](slides/50_live_config_example.webp)
 
 **问题**：「我的 **1×L40** 在满足 SLO 的前提下，最大 **RPS** 是多少？」
 
@@ -417,7 +417,7 @@ $ guidellm benchmark \
 
 聊天里 **Philip Hayes** 问：能否用 Python API，还是只能 CLI？——后文架构节与问答会回答：**CLI 与 Python API 都支持**。
 
-![运行中的 Sweep：synchronous 正在跑，其余 constant 仍是 pending](slides/26_pdf_p27.jpg)
+![运行中的 Sweep：synchronous 正在跑，其余 constant 仍是 pending](slides/26_pdf_p27.webp)
 
 运行进度画面：顶部是同一条 `guidellm benchmark` 命令（`--rate-type sweep`，`prompt_tokens=512,output_tokens=256`）。进度表里 **synchronous** 一行标成 running，后面的 throughput 与多个 `constant@…` 仍是 **(pending)**。这一行当时显示 **Req: 0.0 req/s，0.00s Lat，1.0 Conc，0 Comp，0 Inc，0 Err**，Token 列 **0.0 Tot/s，0.0ms TTFT，0.0ms ITL，0 Prompt，0 Gen**。底部 **Generating... (0/10)**，已用时 **0:00:00**。右侧文字：用前面的 chat 示例来跑 benchmark；生成过程中可以预览进度和生成时间。
 
@@ -425,11 +425,11 @@ $ guidellm benchmark \
 
 ## 20. 分析与解读结果（Console）
 
-![Outputs：Overall Metadata / per Benchmark / Stats](slides/27_pdf_p28.jpg)
+![Outputs：Overall Metadata / per Benchmark / Stats](slides/27_pdf_p28.webp)
 
-![Analyzing results using the Console](slides/28_pdf_p29.jpg)
+![Analyzing results using the Console](slides/28_pdf_p29.webp)
 
-![现场：Using .csv Output for Custom Visualizations，左右两张 Granite 3.1 8B 曲线](slides/49_live_console_analysis.jpg)
+![现场：Using .csv Output for Custom Visualizations，左右两张 Granite 3.1 8B 曲线](slides/49_live_console_analysis.webp)
 
 跑完 Sweep 后，控制台输出三层：
 
@@ -462,9 +462,9 @@ $ guidellm benchmark \
 
 ## 21. 其他输出格式与 CSV 可视化
 
-![Output formats](slides/29_pdf_p30.jpg)
+![Output formats](slides/29_pdf_p30.webp)
 
-![Using .csv for custom visualizations](slides/30_pdf_p31.jpg)
+![Using .csv for custom visualizations](slides/30_pdf_p31.webp)
 
 除控制台外，还支持 **.json / .yaml / .csv** 等。CSV 便于跨硬件配置、跨模型做自定义可视化与对比。
 
@@ -472,9 +472,9 @@ $ guidellm benchmark \
 
 ## 22. UI Demo：Workload Report 与 SLO 仪表盘
 
-![现场 Workload Report](slides/41_live_ui_workload_report.jpg)
+![现场 Workload Report](slides/41_live_ui_workload_report.webp)
 
-![SLO 仪表盘现场画面](slides/42_live_ui_slo_dashboard.jpg)
+![SLO 仪表盘现场画面](slides/42_live_ui_slo_dashboard.webp)
 
 Jenny / Mark 切到 **Workload Report** UI（现场演示，非收尾感谢页）。
 
@@ -506,11 +506,11 @@ Jenny / Mark 切到 **Workload Report** UI（现场演示，非收尾感谢页�
 
 ## 23. 如何信任这些结果
 
-![Accurate Scheduling at Any Scale](slides/31_pdf_p34.jpg)
+![Accurate Scheduling at Any Scale](slides/31_pdf_p34.webp)
 
-![Every Metric Precisely Measured](slides/32_pdf_p35.jpg)
+![Every Metric Precisely Measured](slides/32_pdf_p35.webp)
 
-![Auditable, Transparent Benchmarking](slides/33_pdf_p36.jpg)
+![Auditable, Transparent Benchmarking](slides/33_pdf_p36.webp)
 
 三块信任论点（幻灯）：
 
@@ -524,15 +524,15 @@ Mark 口播补充：调度要在任意规模下仍然准确，否则高 RPS 时�
 
 ## 24. Architecture 与可扩展设计
 
-![Architecture Diagram](slides/34_pdf_p38.jpg)
+![Architecture Diagram](slides/34_pdf_p38.webp)
 
-![Built to Plug in Anywhere](slides/35_pdf_p39.jpg)
+![Built to Plug in Anywhere](slides/35_pdf_p39.webp)
 
-![Modular by Design](slides/36_pdf_p40.jpg)
+![Modular by Design](slides/36_pdf_p40.webp)
 
-![现场 Modular 页 + 聊天提问](slides/44_live_modular_qa_chat.jpg)
+![现场 Modular 页 + 聊天提问](slides/44_live_modular_qa_chat.webp)
 
-![What next / extend](slides/37_pdf_p41.jpg)
+![What next / extend](slides/37_pdf_p41.webp)
 
 **Built to Plug in Anywhere**：
 
@@ -555,11 +555,11 @@ Mark 口播补充：调度要在任意规模下仍然准确，否则高 RPS 时�
 
 ## 25. 谁在用、路线图
 
-![Who’s Using it?（内部 / Red Hat AI）](slides/38_pdf_p42.jpg)
+![Who’s Using it?（内部 / Red Hat AI）](slides/38_pdf_p42.webp)
 
-![Shout out to Charles Frye / Modal](slides/39_pdf_p43.jpg)
+![Shout out to Charles Frye / Modal](slides/39_pdf_p43.webp)
 
-![Future Roadmap](slides/40_pdf_p44.jpg)
+![Future Roadmap](slides/40_pdf_p44.webp)
 
 采用：
 
@@ -583,13 +583,13 @@ Mark 口播补充：调度要在任意规模下仍然准确，否则高 RPS 时�
 
 ## 26. 问答
 
-![问答开始现场](slides/45_live_qa_open.jpg)
+![问答开始现场](slides/45_live_qa_open.webp)
 
-![问答中段](slides/46_live_qa_mid.jpg)
+![问答中段](slides/46_live_qa_mid.webp)
 
-![Charles / Modal 相关讨论现场](slides/47_live_qa_modal_charles.jpg)
+![Charles / Modal 相关讨论现场](slides/47_live_qa_modal_charles.webp)
 
-![问答后段](slides/48_live_qa_late.jpg)
+![问答后段](slides/48_live_qa_late.webp)
 
 正式 Q&A 约从 **49:54** 开始。下面按主题归纳（口播 + 聊天；专名以屏幕/幻灯纠正）。
 

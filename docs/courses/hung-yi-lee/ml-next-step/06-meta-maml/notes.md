@@ -18,7 +18,7 @@
 
 ## Part 1/9：Meta Learning 是什么（第 32 集）
 
-![Meta Learning Part 1 标题页](slides/p1_01_title.jpg)
+![Meta Learning Part 1 标题页](slides/p1_01_title.webp)
 
 ### 1.1 Meta Learning = Learn to Learn
 
@@ -26,7 +26,7 @@
 - 今天我们已经可以让机器去做学习；**下一步要让机器做的，不只是「学习」，而是「学习如何去学习」**。
 - 期待的效果是：机器**学过一大堆任务以后，根据在过去任务上汲取的经验，变成一个更厉害的学习者**；往后遇到一个新任务时，**它可以学得更快**，因为它从过去的任务中学到了新的学习技巧。
 
-![Introduction：学过 Task 1、Task 2 … Task 100 后成为更好的学习者](slides/p1_02_intro_better_learner.jpg)
+![Introduction：学过 Task 1、Task 2 … Task 100 后成为更好的学习者](slides/p1_02_intro_better_learner.webp)
 
 - 例子：过去教机器做了**语音辨识**，又教它做了**影像辨识**，之后再教它做**文字分类**时，它可能会做得更好。
 - 虽然文字分类与影像、语音没有太直接的关系，但机器在过去的任务里**学到了怎么学习**。它**并不是**因为更会做语音辨识或影像辨识，才让文字辨识做得更好；而是它从这些任务里**不只学到了怎么做某些特定任务，而是学习到了「学习」这件事情**，所以未来遇到新任务就可以学得更快。
@@ -35,7 +35,7 @@
 
 有人可能觉得这和之前讲过的 **Life Long Learning** 有点像。确实，Life Long Learning 也是让机器先看过一大堆过去的任务，希望它在新的任务上仍然做得到。但两者着眼点不同：
 
-![Meta Learning 的设定：Training Data 经过 Designed by Developers 的 Learning Algorithm 得到 f](slides/p1_03_lifelong_vs_meta.jpg)
+![Meta Learning 的设定：Training Data 经过 Designed by Developers 的 Learning Algorithm 得到 f](slides/p1_03_lifelong_vs_meta.webp)
 
 - **Life Long Learning**：**不断用同一个模型来做学习**，期待**同一个模型可以同时学会很多技能**。
 - **Meta Learning**：**不同的任务仍然有不同的模型**，每一个任务有自己的模型；但期待机器能从过去的学习经验中学到一些东西，使得**未来要训练一个新模型时，可以训练得更快、更好**。这就是 Meta Learning 的精神。
@@ -46,7 +46,7 @@
 - 例如要做一个猫狗辨识器，就给它一堆图片，每张图片都标注是猫还是狗；丢给学习算法，它就**吐出一个 function $f$**。
 - 如果用 CNN，它吐出的就是 **CNN 的参数**，也就是用 gradient descent 这个算法训练下去得到的参数。有了参数就得到了一个 function，可以拿来辨识新的影像。
 
-![Machine Learning：Training Data 输入 Learning Algorithm，输出 f，用于 Testing Data](slides/p1_04_ml_learning_algorithm.jpg)
+![Machine Learning：Training Data 输入 Learning Algorithm，输出 f，用于 Testing Data](slides/p1_04_ml_learning_algorithm.webp)
 
 ### 1.4 把学习算法也看成一个函数 $F$
 
@@ -55,7 +55,7 @@
 - 听起来很神奇：learning algorithm 可以想成一个函数，输入资料，输出就是要找的、能做影像辨识的函数。
 - **Meta Learning 要做的，就是让机器自动找出这个 learning algorithm**，自动找出这个「能够吐出另外一个函数的函数」。
 
-![Learning Algorithm 本身也是一个函数 F](slides/p1_05_learning_algorithm_as_function_F.jpg)
+![Learning Algorithm 本身也是一个函数 F](slides/p1_05_learning_algorithm_as_function_F.webp)
 
 ### 1.5 一句话概括
 
@@ -65,9 +65,9 @@
 - 更具体地说：$F$ 的**输入是训练资料，输出是训练后的模型**。如果用 neural network 当模型，输出就是一个 neural network（更具体地说是 neural network 里的参数），再把这些参数拿去做各种事情。
 - 所以 Machine Learning 和 Meta Learning **都是要叫机器去找一个函数，只是要找的函数所做的事情不一样**。
 
-![Machine Learning 找 f，Meta Learning 找 F](slides/p1_06_ml_vs_meta_definition.jpg)
+![Machine Learning 找 f，Meta Learning 找 F](slides/p1_06_ml_vs_meta_definition.webp)
 
-![F 的输入是训练资料，输出是训练后的模型](slides/p1_07_F_maps_data_to_model.jpg)
+![F 的输入是训练资料，输出是训练后的模型](slides/p1_07_F_maps_data_to_model.webp)
 
 ### 1.6 机器学习的三个步骤，换成 learning algorithm
 
@@ -85,7 +85,7 @@
 
 接下来就按这三个步骤一步一步讲 Meta Learning 怎么做。
 
-![Meta Learning 的三个步骤：Define a set of learning algorithm / goodness of function / pick the best function，红色圈出换成 learning algorithm](slides/p1_08_three_steps_meta.jpg)
+![Meta Learning 的三个步骤：Define a set of learning algorithm / goodness of function / pick the best function，红色圈出换成 learning algorithm](slides/p1_08_three_steps_meta.webp)
 
 ---
 
@@ -103,7 +103,7 @@
   6. **反复很多次**，最后输出最终的训练结果，最终参数记为 $\hat{\theta}$。
 - **整个训练过程可以看作一个函数**：输入是训练资料，输出是最终训练后的结果。
 
-![Gradient descent 学习算法：Network Structure → 初始化 → Compute Gradient → Update → … → 输出最终参数](slides/p2_01_gradient_descent_algorithm.jpg)
+![Gradient descent 学习算法：Network Structure → 初始化 → Compute Gradient → Update → … → 输出最终参数](slides/p2_01_gradient_descent_algorithm.webp)
 
 ### 2.2 红色方块：人为设计的部分
 
@@ -115,7 +115,7 @@
 
 这些在图中用**红色方块**标出。红色方块里**选择不同的设计，就等于得到了不同的 learning algorithm**。
 
-![红色方块标出人为设计的部分：network 架构、初始化、更新方式](slides/p2_02_human_designed_red_boxes.jpg)
+![红色方块标出人为设计的部分：network 架构、初始化、更新方式](slides/p2_02_human_designed_red_boxes.webp)
 
 - Meta Learning 要做的，就是看看红色方块里**有没有一些部分不要人来设计，而是让机器自己来学**。
 - 例如放宽**参数初始化**的设计：**每次用不同的初始化值，就会得到不同的学习结果**，所以**不同的初始化值可以想成不同的 learning algorithm**。
@@ -131,16 +131,16 @@
 - **Task 1**：猫和狗的分类。准备训练资料，把训练资料丢给要评估的 learning algorithm $F$，学出一个训练结果，记为 $f^1$。
 - 学习结果好不好，要有 testing set 来评量：把 Task 1 的 testing data 丢到 $f^1$ 里，看得到什么结果，记为 $l^1$。
 
-![Task 1：训练资料经 Learning Algorithm F 得到 f^1](slides/p2_03_evaluate_task1.jpg)
+![Task 1：训练资料经 Learning Algorithm F 得到 f^1](slides/p2_03_evaluate_task1.webp)
 
-![Task 1 的测试资料送入 f^1，得到 loss l^1](slides/p2_04_evaluate_task1_loss.jpg)
+![Task 1 的测试资料送入 f^1，得到 loss l^1](slides/p2_04_evaluate_task1_loss.webp)
 
 - **只有一个任务是不够的**：也许这个 algorithm 只是特别会解任务一，不会解别的任务。所以要**准备一把任务**来衡量 learning algorithm 的好坏。
 - 类比：在 Machine Learning 里，要知道一个 function 好不好，要准备一个 training set 去评量；这里要评量 learning algorithm 好不好，就要准备**一个任务的集合**，一大堆任务。
 - **Task 2**：与任务一不太一样，可能是分类苹果和橘子。learning algorithm 找出另外一个 function $f^2$；把任务二的测试资料放到 $f^2$ 里，得到在 task 2 上的表现，用 $l^2$ 表示。
 - 所以 $l^1$ 是 $F$ 产生的函数在第一个任务 testing set 上的 loss，$l^2$ 是在 task 2 的 testing set 上的 loss。
 
-![Task 2：苹果与橘子分类，得到 f^2 与 l^2](slides/p2_05_evaluate_task2.jpg)
+![Task 2：苹果与橘子分类，得到 f^2 与 l^2](slides/p2_05_evaluate_task2.webp)
 
 ### 2.4 把所有任务的 loss 加起来
 
@@ -155,7 +155,7 @@ $$
 - 把 learning algorithm 丢进大写的 $L$，**$L$ 的值越小，就代表这个 learning algorithm 越好**。
 - 这是第二步：有办法定义出一个 learning algorithm 是好的还是不好的。
 
-![L(F) 等于所有 N 个 task 的 testing loss 之和](slides/p2_06_loss_sum_tasks.jpg)
+![L(F) 等于所有 N 个 task 的 testing loss 之和](slides/p2_06_loss_sum_tasks.webp)
 
 ---
 
@@ -168,7 +168,7 @@ $$
 - Meta Learning 里，要准备的**不是训练资料和测试资料，而是训练的任务和测试的任务**；**每一个任务里面都有训练资料和测试资料**。
 - 幻灯片上虽然只画了任务一和任务二，但**要训练得好，可能要准备上百、上千个训练任务**；每一个训练任务就是一个范例（example），所以要准备很多训练任务。
 
-![Training Tasks：Task 1 猫狗、Task 2 苹果橘子，每个任务都有 Train 与 Test](slides/p3_01_training_tasks.jpg)
+![Training Tasks：Task 1 猫狗、Task 2 苹果橘子，每个任务都有 Train 与 Test](slides/p3_01_training_tasks.webp)
 
 - 有了训练任务，还要有**测试任务**；测试任务当然要和训练任务**不太一样**（图中是自行车和汽车的分类）。
 
@@ -178,7 +178,7 @@ $$
 - 回忆：做训练时为了避免 overfitting，选参数时要把 training set 切出一个 validation set。
 - 如果 Meta Learning 里**也有参数要调**，就把**训练任务里切一些任务出来当作 validation 的任务**，用这些 validation 任务决定参数怎么调整。
 
-![Testing Tasks 与训练任务不同；Sometimes you need validation tasks](slides/p3_03_validation_tasks.jpg)
+![Testing Tasks 与训练任务不同；Sometimes you need validation tasks](slides/p3_03_validation_tasks.webp)
 
 ### 3.3 课堂问答
 
@@ -210,7 +210,7 @@ $$
 
 ### 3.5 Support Set 与 Query Set
 
-![Meta Learning 常在 few-shot learning 中讨论；任务内 Train/Test 的命名](slides/p3_04_few_shot_support_query.jpg)
+![Meta Learning 常在 few-shot learning 中讨论；任务内 Train/Test 的命名](slides/p3_04_few_shot_support_query.webp)
 
 - 在 Few-shot Learning 里，通常**不把一个 task 里面的训练资料和测试资料叫做训练资料和测试资料**，而往往把**训练资料叫做 Support Set，把测试资料叫做 Query Set**。
 - 为什么要取别的名字？因为**每一个 task 的 training set，这些 task 合起来又是 Meta Learning 的 training set**，它们都叫 training set，写文章或讲课时就会整个乱掉。
@@ -226,7 +226,7 @@ $$
 F^*=\arg\min_F L(F)
 $$
 
-![定义 L(F) 并找出 F* = arg min L(F)](slides/p3_05_find_best_F_star.jpg)
+![定义 L(F) 并找出 F* = arg min L(F)](slides/p3_05_find_best_F_star.webp)
 
 ### 3.7 测试流程
 
@@ -236,7 +236,7 @@ $$
 2. 把测试任务里的**测试资料**用 $f^*$ 进行测试，看看结果怎么样；
 3. **这个结果就是 Meta Learning 整个方法的好坏**。
 
-![测试任务：训练资料进入 F* 得到 f*，再用测试资料评估](slides/p3_06_testing_new_task.jpg)
+![测试任务：训练资料进入 F* 得到 f*，再用测试资料评估](slides/p3_06_testing_new_task.webp)
 
 ---
 
@@ -248,7 +248,7 @@ $$
 - Omniglot 里是一大堆奇怪的符号，**总共有 1623 个不同的符号**，**每一个符号有 20 个范例**：每个符号都请 **20 个不同的人**来写，所以每个符号有 20 个不同的范例。右上角就是某一个符号由 20 个不同的人写出来的 20 个不同样子。
 - 资料来源：https://github.com/brendenlake/omniglot
 
-![Omniglot：1623 characters，Each has 20 examples](slides/p4_01_omniglot_dataset.jpg)
+![Omniglot：1623 characters，Each has 20 examples](slides/p4_01_omniglot_dataset.webp)
 
 ### 4.2 N-way K-shot
 
@@ -257,7 +257,7 @@ $$
   - **shot**：**每一个 class 有多少个 example**。
 - 所以 **N-way K-shot classification** 就是：**每一个任务里有 N 个 class，每个 class 有 K 个 example**。
 
-![N-ways K-shot classification：N 个 class，每个 class K 个 example](slides/p4_02_n_way_k_shot.jpg)
+![N-ways K-shot classification：N 个 class，每个 class K 个 example](slides/p4_02_n_way_k_shot.webp)
 
 - 例子：**20 ways 1 shot**。分类问题总共有 **20 个不同的类别**，**每一个类别只提供一张训练资料**。
 - 训练资料看起来就是 20 个不同的符号，每个符号代表一个类别，每个类别只给一个 example，希望机器学出一个 20 类的分类器。
@@ -267,7 +267,7 @@ $$
 
 - 测试时和一般测试一样：丢一张图片进来，问这张图片是这 20 个类别中的哪一个。图中 Testing set 标注为 **Query set**，Training set 标注为 **Support set**。
 
-![测试图片：属于 20 个类别中的哪一个；Testing set 即 Query set](slides/p4_03_testing_set_query.jpg)
+![测试图片：属于 20 个类别中的哪一个；Testing set 即 Query set](slides/p4_03_testing_set_query.webp)
 
 - 老师说听说人做 few-shot learning 真的非常强，请大家试一下这个 one-shot，给 3 秒钟。
 - 老师和同学都认为答案是**中间下面那一个**；有同学说它看起来有点像「豌豆射手」，也有同学提到藏文、梵文符号。老师说大家都很厉害，认得一大堆符号，并同意这应该是正确答案。
@@ -280,7 +280,7 @@ $$
 - 要制造出**很多很多训练任务**才能做 Meta Learning。
 - **测试任务**的产生方法与训练任务一样，**唯一不同**的是：测试时符号要**从测试组里选**，这样训练和测试用的符号**不会重叠**。
 
-![Split characters into training and testing characters；Sample N training characters, sample K examples from each sampled characters → one training task](slides/p4_04_split_characters_tasks.jpg)
+![Split characters into training and testing characters；Sample N training characters, sample K examples from each sampled characters → one training task](slides/p4_04_split_characters_tasks.webp)
 
 - 为了让大家对每个任务长什么样有更具体的感觉，老师提到网络上有一个 demo 可以看（幻灯片右上角：Demo of Reptile，https://openai.com/blog/reptile/ ）。
 
@@ -295,7 +295,7 @@ $$
 
 ### 5.2 今天介绍的两个方法
 
-![Techniques Today：MAML 与 Reptile](slides/p5_01_techniques_today.jpg)
+![Techniques Today：MAML 与 Reptile](slides/p5_01_techniques_today.webp)
 
 - 今天介绍两个方法，下周再讲更多其他方法，包括刚才提到的 Matching Network、Prototypical Network 等。
 - **MAML**：ICML 2017 的 paper，Chelsea Finn, Pieter Abbeel, and Sergey Levine, *Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks*。
@@ -323,7 +323,7 @@ $$
 
 （第二个式子是一步更新的写法，后面会讲到。）
 
-![Loss Function: L(φ) = Σ l^n(θ̂^n)；Only focus on initialization parameter φ](slides/p5_02_only_focus_initialization.jpg)
+![Loss Function: L(φ) = Σ l^n(θ̂^n)；Only focus on initialization parameter φ](slides/p5_02_only_focus_initialization.webp)
 
 **课堂问答**：
 - 同学问是不是所有 task 都用同一个 initialization。老师确认：**所有 task 都用一样的 initialization**，所以 MAML 的限制是**所有 task 的 model structure 必须一样**。
@@ -338,7 +338,7 @@ $$
 \phi \leftarrow \phi - \eta \nabla_{\phi} L(\phi)
 $$
 
-![How to minimize L(φ)：Gradient Descent，φ ← φ − η∇_φ L(φ)](slides/p5_03_loss_of_phi.jpg)
+![How to minimize L(φ)：Gradient Descent，φ ← φ − η∇_φ L(φ)](slides/p5_03_loss_of_phi.webp)
 
 ### 5.5 MAML 与 Model Pre-training 的区别
 
@@ -348,7 +348,7 @@ $$
   - **MAML**：$l^n$ 是用 $\phi$ **训练完以后的 model $\hat{\theta}^n$** 算出来的，是**训练过后**的 model；
   - **Model Pre-training**：拿**现在手上的 model $\phi$ 直接**去衡量它在拿来做 pre-training 的那些 task 上表现怎么样。
 
-![MAML：Find φ achieving good performance after training；Model Pre-training (widely used in transfer learning)：Find φ achieving good performance，L(φ)=Σ l^n(φ)](slides/p5_04_maml_vs_pretraining_loss.jpg)
+![MAML：Find φ achieving good performance after training；Model Pre-training (widely used in transfer learning)：Find φ achieving good performance，L(φ)=Σ l^n(φ)](slides/p5_04_maml_vs_pretraining_loss.webp)
 
 | | MAML | Model Pre-training |
 |---|---|---|
@@ -366,19 +366,19 @@ $$
   - 在 task 2 上，顺着 task 2 的 gradient 方向走下去，也可以找到 task 2 最好的参数。
 - 所以虽然 $\phi$ 本身拿去做 task 1、task 2 都没有很强，但**用 task 1、task 2 的 data 训练以后可以变得很强**，它就是一个好的 $\phi$。
 
-![MAML：我们不在意 φ 在 training task 上表现如何；我们在意用 φ 训练出来的 θ̂^n 表现如何](slides/p5_05_maml_landscape_potential.jpg)
+![MAML：我们不在意 φ 在 training task 上表现如何；我们在意用 φ 训练出来的 θ̂^n 表现如何](slides/p5_05_maml_landscape_potential.webp)
 
 - **Model Pre-training**：**在意现在这个 model 表现得怎么样**。对它来说，一个好的 $\phi$ 可能在某个位置，在 task 1 上表现很好，在 task 2 上也表现不错；要找的是**同时在两个任务上都表现好**的 $\phi$。
 - 但它训练以后好不好就不知道：**虽然现在很好，训练以后不一定很好**。例如把这个位置当初始值，在第二个 task 上训练时，最后会**卡在一个 local minimum**，loss 并没有很小（旁边有更好的 minimum）。
 - 这个 $\phi$ 对 Meta Learning 来说不是好的 $\phi$，但 Model Pre-training **没有把训练这件事考虑进去**。
 
-![Model Pre-training：找在所有 task 都最好的 φ](slides/p5_06_pretraining_landscape.jpg)
+![Model Pre-training：找在所有 task 都最好的 φ](slides/p5_06_pretraining_landscape.webp)
 
 - 总结：**Model Pre-training 想找一个在训练任务上得到好结果的 $\phi$；MAML 要找一个在这些任务上经过训练以后可以得到好结果的 $\phi$**。
 - Model Pre-training 看的是**现在**这个 model 表现怎么样；MAML 看的是这个 model 的**潜力**，也就是经过训练以后表现怎么样。
 - 类比：毕业以后要去工作还是去念博士？去工作是现在马上去工作马上有钱赚，这是 Model Pre-training 的想法；念博士是知道念完博士以后人生道路会更加宽广，这是 MAML 的想法。（老师笑说现在好像没什么人要念博士，上课时会忍不住帮念博士这件事宣传一下。）
 
-![After Training（MAML）vs Now（Model Pre-training）](slides/p5_07_after_training_vs_now.jpg)
+![After Training（MAML）vs Now（Model Pre-training）](slides/p5_07_after_training_vs_now.webp)
 
 ### 5.7 实作：假设只 update 一次参数
 
@@ -392,7 +392,7 @@ $$
 
 这里省略了上标 $n$，$l$ 代表某一个 task 的 loss function：把 $\phi$ 对某一个 task 的 loss function 算 gradient，从 $\phi$ 中减掉，就得到在那个 task 上训练出来的结果 $\hat{\theta}$。
 
-![MAML 一步更新：θ̂ = φ − ε∇_φ l(φ)](slides/p5_08_one_step_update.jpg)
+![MAML 一步更新：θ̂ = φ − ε∇_φ l(φ)](slides/p5_08_one_step_update.webp)
 
 ### 5.8 为什么只 update 一次
 
@@ -405,7 +405,7 @@ $$
 
 总之，**MAML 训练时通常假设只 update 一次参数**。
 
-![只 update 一次的理由：计算快、目标是一步就好、few-shot 资料少时多次更新容易 overfitting](slides/p5_09_one_step_reasons.jpg)
+![只 update 一次的理由：计算快、目标是一步就好、few-shot 资料少时多次更新容易 overfitting](slides/p5_09_one_step_reasons.webp)
 
 ---
 
@@ -416,7 +416,7 @@ $$
 - 原始 paper 里有这个实验，但这里的图来自一篇博客，老师觉得比原来 paper 讲得更清楚：
   https://towardsdatascience.com/paper-repro-deep-metalearning-using-maml-and-reptile-fd1df1cc81b0
 
-![Toy Example：每个任务是一条正弦函数 y = a sin(x + b)](slides/p6_01_toy_example_setup.jpg)
+![Toy Example：每个任务是一条正弦函数 y = a sin(x + b)](slides/p6_01_toy_example_setup.webp)
 
 - 每一个训练任务和测试任务是什么？先假设有一个 function：
 
@@ -431,7 +431,7 @@ $$
 
 ### 6.2 Model Pre-training 的结果：一条水平线
 
-![Model Pre-training：训练 0、1、10 步后仍接近水平线](slides/p6_02_pretraining_flat_line.jpg)
+![Model Pre-training：训练 0、1、10 步后仍接近水平线](slides/p6_02_pretraining_flat_line.webp)
 
 - 图中**橙色线**是测试 task 的 true function（假设只有一个测试 task）。从这个测试 task 里 sample 出几笔资料（图中蓝色三角形 Training Points），拿这些资料训练出一个 function，希望它和橙色线越接近越好。
 - Model Pre-training 训练出来的 initialization 参数 $\phi$，做出来的 function 是**一条水平的线**（绿色：还没有 training 时初始参数的结果；它和红色线有点重叠，红色也是水平线）。
@@ -440,7 +440,7 @@ $$
 
 ### 6.3 MAML 的结果
 
-![MAML：0 步、1 步、10 步后逐渐逼近正弦曲线](slides/p6_03_maml_sine_fit.jpg)
+![MAML：0 步、1 步、10 步后逐渐逼近正弦曲线](slides/p6_03_maml_sine_fit.webp)
 
 - MAML 在还没有做任何 training 时是**绿色线**，它和目标橙色线有一段差距。
 - 从橙色线上 sample 出几个点，用绿色线作为初始值 **update 一次参数**，得到**红色线**。红色线和橙色线已经有些接近，至少知道波峰在哪里、哪里像波谷。
@@ -449,7 +449,7 @@ $$
 
 ### 6.4 Omniglot 与 Mini-ImageNet 结果
 
-![Omniglot & Mini-ImageNet 准确率表](slides/p6_04_omniglot_miniimagenet_table.jpg)
+![Omniglot & Mini-ImageNet 准确率表](slides/p6_04_omniglot_miniimagenet_table.webp)
 
 - MAML 原始 paper 也把这个技术用在 Omniglot 和 Mini-ImageNet 上。
 - Omniglot 前面介绍过：要决定 few-shot 分类任务有几个 way（几个类别），可以做 5 个类别，也可以做 20 个类别；每个类别可以做 1-shot 或 5-shot。
@@ -490,7 +490,7 @@ $$
 
 ## Part 7/9：MAML 的梯度推导与一阶近似（第 38 集）
 
-![Warning of Math：老师说明这段推导是在飞机上、乱流中做的，可能有符号错误](slides/p7_01_warning_of_math.jpg)
+![Warning of Math：老师说明这段推导是在飞机上、乱流中做的，可能有符号错误](slides/p7_01_warning_of_math.webp)
 
 - 接下来会用到一些数学，不想听的人可以休息一下。
 - 老师说自己今天早上刚从美国回到台湾，这一段是**在飞机上、乱流中做的**，所以一定有很多错误，**大家可以找找看能不能找到错误的符号**。
@@ -514,7 +514,7 @@ $$
 
 - 所以接下来只要计算 $\phi$ 对某一个 task 的 loss 的 gradient，而这个 loss 是用 $\hat{\theta}$ 算出来的。
 
-![梯度可以移到求和里面](slides/p7_02_gradient_components.jpg)
+![梯度可以移到求和里面](slides/p7_02_gradient_components.webp)
 
 ### 7.2 gradient 的每一个分量
 
@@ -533,7 +533,7 @@ $$
 =\sum_{j}\frac{\partial l(\hat{\theta})}{\partial \hat{\theta}_j}\frac{\partial \hat{\theta}_j}{\partial \phi_i}
 $$
 
-![链式法则：φ_i 通过 θ̂ 的每个参数影响 loss](slides/p7_03_chain_rule.jpg)
+![链式法则：φ_i 通过 θ̂ 的每个参数影响 loss](slides/p7_03_chain_rule.webp)
 
 ### 7.4 计算 $\partial \hat{\theta}_j/\partial \phi_i$
 
@@ -547,7 +547,7 @@ $$
 
 - 这里的 $\epsilon$ 也是一个 learning rate。**MAML 里有两个 learning rate**：一个是每个 task 训练时自己的 learning rate $\epsilon$，另一个是训练初始化参数的 learning rate $\eta$；两者**不需要一样**，也没有理由一样，而且都需要调。
 
-![θ̂ 依赖 φ：按第 j 维写出更新式](slides/p7_04_theta_hat_dependency.jpg)
+![θ̂ 依赖 φ：按第 j 维写出更新式](slides/p7_04_theta_hat_dependency.webp)
 
 - **Case $i\neq j$**：拿 $\phi_i$ 对上式做偏微分，第一项 $\phi_j$ 直接消失（$\phi_j$ 和 $\phi_i$ 没有关系），只剩后面一项：
 
@@ -567,7 +567,7 @@ $$
 
 - 把这些全部代进去，就可以把微分算出来。但这样**显然还要做二次微分，很花时间**。
 
-![两个 case：i ≠ j 与 i = j](slides/p7_05_inner_gradient_cases.jpg)
+![两个 case：i ≠ j 与 i = j](slides/p7_05_inner_gradient_cases.webp)
 
 ### 7.5 First-Order Approximation
 
@@ -576,7 +576,7 @@ $$
   - $i\neq j$ 时，这一项就是 **0**；
   - $i=j$ 时，这一项就是 **1**。
 
-![忽略二次微分项：i ≠ j 近似为 0，i = j 近似为 1](slides/p7_06_first_order_drop.jpg)
+![忽略二次微分项：i ≠ j 近似为 0，i = j 近似为 1](slides/p7_06_first_order_drop.webp)
 
 - 这样在对所有 $j$ 求和时，**只需要考虑 $i=j$ 那一项**，因为 $i\neq j$ 时红框里那一项（假装）是 0。于是得到近似式：
 
@@ -589,7 +589,7 @@ $$
 
 - paper 里只轻描淡写地提了一句用了 first order approximation，刚才解释了这句话的意思；老师说这是根据后人的推测，其实就是这个意思。paper 原文：*…using a first-order approximation, which we discuss in Section 5.2.*
 
-![First-order approximation 与 paper 原文](slides/p7_07_first_order_approx.jpg)
+![First-order approximation 与 paper 原文](slides/p7_07_first_order_approx.webp)
 
 - 每一项都可以做近似：本来算 $\phi$ 对 $l(\hat{\theta})$ 的偏微分，现在可以改成 $\hat{\theta}$ 对 $l(\hat{\theta})$ 的偏微分，也就是把式子里的 $\phi$ 用 $\hat{\theta}$ 取代：
 
@@ -632,7 +632,7 @@ $$
 - 再 sample 一个 task，假设是 task $n$：从 $\phi^1$ update 一次参数得到 $\hat{\theta}^n$，再 update 第二次参数，把第二次算出的方向拿去 update $\phi^1$，变成 $\phi^2$。
 - 实际的 MAML 可以这样 implement。
 
-![MAML – Real Implementation：φ^0 在 task m 上走到 θ̂^m，再沿第二步方向移动到 φ^1；再在 task n 上重复](slides/p8_01_maml_trajectory.jpg)
+![MAML – Real Implementation：φ^0 在 task m 上走到 θ̂^m，再沿第二步方向移动到 φ^1；再在 task n 上重复](slides/p8_01_maml_trajectory.webp)
 
 ### 8.2 实作上与 Model Pre-training 的不同
 
@@ -640,7 +640,7 @@ $$
 - 用 Model Pre-training 的方法 update 初始参数：从 $\phi^0$ 出发，拿出 task $m$，计算 $\phi^0$ 对 task $m$ 的偏微分，往这个方向走一下得到 $\phi^1$；再 sample 另外一个 task，顺着 $\phi^1$ 对另一个 task 的 gradient 再走一下。
 - 所以：**Model Pre-training 看的是现在的 $\phi$ 在每个 task 上算出来的 gradient 是怎样，就往那个方向走；MAML 是先走一步（task 内更新），拿第二步的 gradient 来 update 初始化参数**。
 
-![MAML 与 Model Pre-training 的参数轨迹对比](slides/p8_02_maml_vs_pretraining_trajectory.jpg)
+![MAML 与 Model Pre-training 的参数轨迹对比](slides/p8_02_maml_vs_pretraining_trajectory.webp)
 
 （老师问大家有没有问题，没有就继续。）
 
@@ -656,7 +656,7 @@ $$
 - 图中上面那条线 **MetaNMT** 是用 MAML 跑出来的结果，下面那条线 **MultiNMT** 是做 Model Pre-training 的结果。
 - **所有情况下 MAML 的 performance 都比 Model Pre-training 好**；**尤其当资料少的时候，Meta Learning 特别能显示出它比 pre-training 更好**。
 
-![Translation：Ro-En 与 Fi-En 的 MetaNMT 与 MultiNMT BLEU 曲线](slides/p8_03_translation_meta_nmt.jpg)
+![Translation：Ro-En 与 Fi-En 的 MetaNMT 与 MultiNMT BLEU 曲线](slides/p8_03_translation_meta_nmt.webp)
 
 | 任务 | 方法 | 0 | 4K | 16K | 40K | 160K |
 |---|---|---|---|---|---|---|
@@ -673,7 +673,7 @@ $$
 
 ### 9.1 Reptile 的想法
 
-![Reptile：从 φ^0 出发，在 task m 上训练多次得到 θ̂^m，再把 φ 往 θ̂^m 方向移动](slides/p9_01_reptile_intro.jpg)
+![Reptile：从 φ^0 出发，在 task m 上训练多次得到 θ̂^m，再把 φ 往 θ̂^m 方向移动](slides/p9_01_reptile_intro.webp)
 
 - 第二个方法是 **Reptile**，它非常简单，**比 MAML 更简单**。
 - $\phi^0$ 是初始参数的初始值。先 sample 一个 task，第 $m$ 个 task，用 $\phi$ 来训练第 $m$ 个 task。**没有限制只能 update 一次参数，可以 update 很多次**，最后找出 $\hat{\theta}^m$。
@@ -687,7 +687,7 @@ $$
 
 ### 9.2 Reptile 和 pre-training 很像？论文里的愚人节玩笑
 
-![Reptile 论文原文：isn't this the same as training on the expected loss … checking if the date is April 1st](slides/p9_03_reptile_april_fools_quote.jpg)
+![Reptile 论文原文：isn't this the same as training on the expected loss … checking if the date is April 1st](slides/p9_03_reptile_april_fools_quote.webp)
 
 - 同学可能觉得这和 Model Pre-training 也蛮像的：Model Pre-training 要找一个让每一个 task 都最好的初始化参数，没有考虑训练以后会不会好。
 - Reptile 作者自己也知道这件事，所以在 paper 里加了这句话：
@@ -699,7 +699,7 @@ $$
 
 ### 9.3 Reptile、Pre-training 与 MAML 的方向比较
 
-![Pre-train: g1；MAML: g2 (simplified)；Reptile: g1 + g2](slides/p9_03_reptile_vs_maml.jpg)
+![Pre-train: g1；MAML: g2 (simplified)；Reptile: g1 + g2](slides/p9_03_reptile_vs_maml.webp)
 
 - 假设初始化参数 $\phi$ 在某一个 task 上训练：第一次 update 走的方向是 $g_1$，第二次 update 走的方向是 $g_2$。
 - **Pre-training**：参数 update 的方向是 $g_1$。
@@ -709,7 +709,7 @@ $$
 
 ### 9.4 Omniglot 上的实验结果
 
-![Reptile 在 Omniglot 上的曲线：Pre-train 明显较差](slides/p9_04_reptile_pretrain_curve.jpg)
+![Reptile 在 Omniglot 上的曲线：Pre-train 明显较差](slides/p9_04_reptile_pretrain_curve.webp)
 
 - 纵轴是 Accuracy，越高越好；横轴是 Iteration。
 - 图例包括：$g_1$、$\frac12*(g_1+g_2)$、$g_1+g_2$、$g_2$、$\frac12*(g_1+g_2+g_3)$、$g_1+g_2+g_3$、$g_3$、$\frac12*(g_1+g_2+g_3+g_4)$、$g_1+g_2+g_3+g_4$、$g_4$。
@@ -718,7 +718,7 @@ $$
 
 ### 9.5 不只学初始化：架构、activation 与更新规则
 
-![可以学习 network architecture、activation 或 how to update](slides/p9_05_learn_architecture_update.jpg)
+![可以学习 network architecture、activation 或 how to update](slides/p9_05_learn_architecture_update.webp)
 
 - 刚才讲的 MAML 或 Reptile，都只帮我们找出了 **network 的初始参数**。能不能找更多？
 - 其实可以，有一整个系列的方法试着去找：
@@ -730,7 +730,7 @@ $$
 
 ### 9.6 乌龟背上的乌龟：初始化的初始化
 
-![Turtles all the way down](slides/p9_06_turtles_all_the_way_down.jpg)
+![Turtles all the way down](slides/p9_06_turtles_all_the_way_down.webp)
 
 - 老师觉得这些 Meta Learning 方法都有一个**本质上的问题**：例如 MAML 帮我们学习了初始化参数，**但它本身也需要初始化参数**。所以需要找「初始化参数的初始化参数」。
 - 这就像有人问世界从哪里来，印度神话说世界在乌龟的背上；乌龟在什么东西的背上？在更大的乌龟的背上；更大的乌龟又在更大的乌龟的背上，无穷无尽，永远没有止境。
@@ -738,7 +738,7 @@ $$
 
 ### 9.7 Crazy Idea：不用 gradient descent 的学习算法
 
-![Crazy Idea：Learning Algorithm F 是一个 network，甚至把训练和测试都包进去](slides/p9_07_crazy_idea.jpg)
+![Crazy Idea：Learning Algorithm F 是一个 network，甚至把训练和测试都包进去](slides/p9_07_crazy_idea.webp)
 
 - 刚才讲的方法，算法基本上都还是 gradient descent。**能不能做比 gradient descent 更厉害的做法？**
 - 能不能让 **learning algorithm 就是一个 network**，不管它做的是不是 gradient descent：把一堆训练资料丢到 network 里，它直接给出要训练的 model 的参数。是不是 gradient descent 训练出来的不重要，**设计了一个 network 架构，这个架构怎么设计就决定了算法长什么样**。

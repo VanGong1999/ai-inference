@@ -29,7 +29,7 @@
 
 由此引出终身学习最根本的问题：**「能不能每次作业都训练同一个类神经网络呢？」**
 
-![人类单脑学习与机器学习一任务一模型的对比](slides/p1_01_intro_same_brain.jpg)
+![人类单脑学习与机器学习一任务一模型的对比](slides/p1_01_intro_same_brain.webp)
 
 ### 1.2 Life Long Learning (LLL) 的定义与别名
 
@@ -45,7 +45,7 @@
 3. 再学 Task 3（如作业 3 的图像识别）→ 模型同时掌握技能 1、2、3；
 4. 如此不断学习成千上万个任务，最终演化为无所不能的通用智能（PPT 中以终结者「天网 Skynet」作趣味示意）。
 
-![Life Long Learning 定义、别名与多任务技能累积愿景](slides/p1_02_lll_definition.jpg)
+![Life Long Learning 定义、别名与多任务技能累积愿景](slides/p1_02_lll_definition.webp)
 
 ### 1.3 实现终身学习必须解决的三大核心问题
 
@@ -59,7 +59,7 @@
 3. **Model Expansion（模型扩张），但必须兼顾 Parameter Efficiency（参数效率）**：
    - 当任务数量极大、超出原网络容量上限时，模型需要能够动态增长（增加神经元/模块）；但参数量的增长速度必须明显慢于任务数量的增长速度，否则最终仍会面临存不下的困境。
 
-![终身学习的三大核心挑战：知识保留、知识迁移与模型扩张](slides/p1_03_three_challenges.jpg)
+![终身学习的三大核心挑战：知识保留、知识迁移与模型扩张](slides/p1_03_three_challenges.webp)
 
 ### 1.4 案例一（图像识别）：手写数字的顺序学习 vs 联合学习
 
@@ -81,7 +81,7 @@
   - Task 2 准确率仅小幅提升 1%（**96% → 97%**）；
   - Task 1 准确率却惨遭腰斩式暴跌（**90% → 80%**），出现了明显的 **Forget!!!**
 
-![图像识别实验：3层50神经元网络在先学Task 1再学Task 2时遗忘Task 1](slides/p1_04_mnist_forgetting.jpg)
+![图像识别实验：3层50神经元网络在先学Task 1再学Task 2时遗忘Task 1](slides/p1_04_mnist_forgetting.webp)
 
 **阶段 3：排除「网络太小装不下」的怀疑——联合多任务训练**
 - 有人可能会质疑：是不是 3 层每层 50 个神经元容量太小，根本同时装不下两个任务？
@@ -89,7 +89,7 @@
 - 结果：完全相同的网络，在 Task 1 上达到 **89%**，在 Task 2 上达到 **98%**！
 - 结论：**网络本身完全有能力把 Task 1 和 Task 2 同时学好**，仅仅因为学习方式从「同时学」变成了「先学 1 再学 2」，它就把旧任务忘掉了。
 
-![对比顺序训练与联合训练：网络明明能同时学好Task 1和Task 2](slides/p1_05_mnist_multitask_vs_seq.jpg)
+![对比顺序训练与联合训练：网络明明能同时学好Task 1和Task 2](slides/p1_05_mnist_multitask_vs_seq.webp)
 
 ### 1.5 案例二（自然语言问答）：bAbI 20 题型顺序遗忘实验
 
@@ -99,7 +99,7 @@
 - **数据集**：经典问答语料库 **bAbI**（Weston et al., arXiv:1502.05698），由规则模板生成，包含 **20 种不同题型**（如问 Who、问 Where、基础演绎推理等，属于检验机器阅读理解的最基础「幼儿园等级」基准）。
 - **实验方式**：让同一个 QRN 模型按顺序从第 1 种题型一直学到第 20 种题型，每学完一个题型就测试它在各题型上的准确率。
 
-![文本问答实验设置：QRN架构与bAbI语料库20种问答任务](slides/p1_06_babi_qa_setup.jpg)
+![文本问答实验设置：QRN架构与bAbI语料库20种问答任务](slides/p1_06_babi_qa_setup.webp)
 
 观察三个代表性题型的准确率变化曲线（横轴为学完第 1~20 个任务后的模型，纵轴为准确率）：
 
@@ -113,19 +113,19 @@
    - 例题：「Sheep are afraid of wolves. Cats are afraid of dogs. Mice are afraid of cats. Gertrude is a sheep. What is Gertrude afraid of? → **wolves**」。
    - 曲线表现：同样仅在刚学完 Task 15 时达到 **100%**，学完 Task 16 后立刻归零。
 
-![bAbI顺序学习中Task 5、Task 10、Task 15的断崖式遗忘曲线](slides/p1_07_babi_sequential_forgetting.jpg)
+![bAbI顺序学习中Task 5、Task 10、Task 15的断崖式遗忘曲线](slides/p1_07_babi_sequential_forgetting.webp)
 
 **顺序学习 vs 20 任务联合学习**：
 - 如果把 20 种题型的数据混在一起联合训练（Jointly training the 20 tasks），**同一个 QRN 模型**除了极难的 Task 19 表现较低外，其余几乎所有题型都能取得相当高（多数 60%–100%）的准确率。
 - 老师引用《孟子》名言精准总结这一现象：**「是不为也，非不能也」**——模型不是参数量不够学不会，而是顺序训练机制导致它把已经学会的知识覆盖掉了。
 
-![bAbI顺序训练与联合训练对比：是不为也，非不能也](slides/p1_08_babi_seq_vs_joint.jpg)
+![bAbI顺序训练与联合训练对比：是不为也，非不能也](slides/p1_08_babi_seq_vs_joint.webp)
 
 ### 1.6 灾难性遗忘（Catastrophic Forgetting）
 
 这种「一学新任务就把旧任务几乎全忘光」的现象，在学术界被称为 **Catastrophic Forgetting（灾难性遗忘）**。之所以加上 **Catastrophic（灾难性的）** 这一强烈修饰词，是因为人类也会正常遗忘，但人类的遗忘是渐进且可保留主干的；而神经网络的遗忘就像「脑袋破了个洞，上面刚倒进新水，旧水就从脑后全漏光了」。
 
-![灾难性遗忘经典示意图：脑袋漏水](slides/p1_09_catastrophic_forgetting.jpg)
+![灾难性遗忘经典示意图：脑袋漏水](slides/p1_09_catastrophic_forgetting.webp)
 
 ---
 
@@ -144,7 +144,7 @@
 
 因此，学术界将 **Multi-task Training 视为 Life Long Learning 的性能上界（Upper Bound）**——论文通常用它来衡量某个 LLL 算法距离「保存全部历史数据重训」的理想天花板有多近，但 LLL 的真正目标是在**不保存（或极少保存）旧数据、不做全量重训**的前提下克服灾难性遗忘。
 
-![Multi-task Learning的存储与算力瓶颈及其作为LLL性能上界的定位](slides/p2_01_multitask_upper_bound.jpg)
+![Multi-task Learning的存储与算力瓶颈及其作为LLL性能上界的定位](slides/p2_01_multitask_upper_bound.webp)
 
 ### 2.2 Selective Synaptic Plasticity 与 EWC 基本思想
 
@@ -171,7 +171,7 @@ $$L'(\theta) = L(\theta) + \lambda \sum_i b_i \left(\theta_i - \theta_i^b\right)
 - **$b_i$**：第 $i$ 个参数的「守卫」权重，刻画该参数对旧任务有多重要（How important this parameter is）；
 - **$\lambda$**：平衡「学好新任务」与「保护旧任务」的超参数。
 
-![EWC损失函数各项物理意义拆解](slides/p2_02_ewc_loss_anatomy.jpg)
+![EWC损失函数各项物理意义拆解](slides/p2_02_ewc_loss_anatomy.webp)
 
 ### 2.4 极端情况分析与广义正则化视角
 
@@ -183,7 +183,7 @@ $$L'(\theta) = L(\theta) + \lambda \sum_i b_i \left(\theta_i - \theta_i^b\right)
 - 传统的 $L_1 / L_2$ 正则化是希望参数 $\theta$ **不要离零向量 $\mathbf{0}$ 太远**（各向同性惩罚）；
 - **EWC 本质上是一种各向异性的定向正则化**：它希望新参数 $\theta$ **在某些重要方向上靠近旧参数 $\theta^b$**，而在不重要方向上保持自由探索空间。
 
-![EWC作为各向异性正则化项以及b_i=0和无穷大的边界条件](slides/p2_03_ewc_regularization_bounds.jpg)
+![EWC作为各向异性正则化项以及b_i=0和无穷大的边界条件](slides/p2_03_ewc_regularization_bounds.webp)
 
 ---
 
@@ -199,7 +199,7 @@ $$L'(\theta) = L(\theta) + \lambda \sum_i b_i \left(\theta_i - \theta_i^b\right)
 2. **直接学习 Task 2**：把同一组参数 $\theta^b$ 搬到 Task 2 的误差曲面上。因为任务不同，$\theta^b$ 在 Task 2 上处于浅色高 Loss 区域。继续做普通梯度下降后，参数移动到了 Task 2 的深蓝中心 $\theta^*$；
 3. **灾难性遗忘发生**：把 $\theta^*$ 放回 Task 1 的误差曲面，会发现它已彻底偏离深蓝谷底、落在了高 Loss 浅色区——模型于是忘掉了 Task 1！
 
-![Task 1与Task 2二维误差曲面示意图：普通梯度下降如何引发Forget](slides/p3_01_error_surface_forgetting.jpg)
+![Task 1与Task 2二维误差曲面示意图：普通梯度下降如何引发Forget](slides/p3_01_error_surface_forgetting.webp)
 
 ### 3.2 如何确定守卫 $b_i$：二阶导数刻画曲率宽窄
 
@@ -211,7 +211,7 @@ $$b_i \approx \left. \frac{\partial^2 L_{\text{prev}}(\theta)}{\partial \theta_i
 - **沿 $\theta_1$ 方向切片**：曲线非常平缓，**二阶导数很小**（Small 2nd derivative），说明 $\theta^b$ 在 $\theta_1$ 方向处于宽敞的平坦盆地，左右大幅移动 $\theta_1$ 对 Task 1 的 Loss 几乎没影响 → **给很小的 $b_1$（「动到没关系」）**；
 - **沿 $\theta_2$ 方向切片**：曲线非常陡峭，**二阶导数很大**（Large 2nd derivative），说明 $\theta^b$ 在 $\theta_2$ 方向处于狭窄的深峡谷，稍微挪动 $\theta_2$ 就会导致 Task 1 的 Loss 暴涨 → **给很大的 $b_2$（「动到会出事」）**。
 
-![利用二阶导数判断误差曲面曲率并设定守卫b_i大小](slides/p3_02_second_derivative_guard.jpg)
+![利用二阶导数判断误差曲面曲率并设定守卫b_i大小](slides/p3_02_second_derivative_guard.webp)
 
 ### 3.3 课堂深度问答：二阶导数与对抗攻击（Adversarial Attack）
 
@@ -226,7 +226,7 @@ $$b_i \approx \left. \frac{\partial^2 L_{\text{prev}}(\theta)}{\partial \theta_i
 - 在 Task 2 上，新 $\theta^*$ 同样落入了深蓝低 Loss 区域；
 - 投影回 Task 1 上，由于 $\theta_2$ 几乎未变，新 $\theta^*$ 依然稳稳停留在 Task 1 的深蓝低谷中，**成功兼顾两个任务！**
 
-![EWC约束下的参数更新轨迹：锁定theta_2、沿theta_1找到双赢解](slides/p3_03_ewc_constrained_update.jpg)
+![EWC约束下的参数更新轨迹：锁定theta_2、沿theta_1找到双赢解](slides/p3_03_ewc_constrained_update.webp)
 
 ### 3.5 Permuted MNIST 实验：EWC vs L2 vs SGD（Intransigence 现形）
 
@@ -240,7 +240,7 @@ $$b_i \approx \left. \frac{\partial^2 L_{\text{prev}}(\theta)}{\partial \theta_i
   - 在 Task A 上全程几乎保持水平零衰减；
   - 同时在 Task B 和 Task C 上都能迅速收敛到接近 SGD 的高准确率，**在「防遗忘」与「可塑性」之间取得了极佳平衡**。
 
-![EWC原论文在Permuted MNIST上的实验结果：直观展示L2正则化的Intransigence现象](slides/p3_04_ewc_mnist_perm_results.jpg)
+![EWC原论文在Permuted MNIST上的实验结果：直观展示L2正则化的Intransigence现象](slides/p3_04_ewc_mnist_perm_results.webp)
 
 ### 3.6 选择性突触可塑性家族演进：EWC → SI → MAS
 
@@ -252,7 +252,7 @@ $$b_i \approx \left. \frac{\partial^2 L_{\text{prev}}(\theta)}{\partial \theta_i
    - **最大亮点：不需要标注数据（Do not need labelled data）！**
    - 对比：EWC 计算参数对 Loss 的二阶导数，必须同时有 $(x, y)$ 成对标注数据才能算 Loss；而 **MAS 直接衡量参数微小扰动对网络输出函数 $F(x; \theta)$ 变化的敏感度**，因此**只需要无标注输入 $x$、不需要标签 $y$**，就能在任意无监督/测试数据流上在线估计 $b_i$，且论文报告效果优于 SI 与 EWC。
 
-![EWC、SI与MAS三种选择性突触可塑性方法及其核心参考文献](slides/p3_05_ewc_si_mas_refs.jpg)
+![EWC、SI与MAS三种选择性突触可塑性方法及其核心参考文献](slides/p3_05_ewc_si_mas_refs.webp)
 
 ---
 
@@ -276,7 +276,7 @@ $$b_i \approx \left. \frac{\partial^2 L_{\text{prev}}(\theta)}{\partial \theta_i
   - ICLR 2018（Wu et al., https://arxiv.org/abs/1711.10563 ）。
   - **老师客观评述**：生成 MNIST 这类简单手写数字尚可，但要让生成模型稳定生成高质量、高分辨率的复杂自然图像（且多轮迭代不发生模式坍塌与质量退化）依然非常困难，因此该方法在复杂现实任务中的实用性仍是尚待研究的问题。
 
-![利用生成模型产生伪数据进行多任务回放的Deep Generative Replay架构](slides/p4_01_generative_replay.jpg)
+![利用生成模型产生伪数据进行多任务回放的Deep Generative Replay架构](slides/p4_01_generative_replay.webp)
 
 ### 4.2 新增类别与网络结构变化（Adding New Classes）
 
@@ -288,7 +288,7 @@ $$b_i \approx \left. \frac{\partial^2 L_{\text{prev}}(\theta)}{\partial \theta_i
 2. **iCaRL: Incremental Classifier and Representation Learning**（Rebuffi et al., CVPR 2017，https://arxiv.org/abs/1611.07725 ）：
    - 专为类增量学习设计，结合了少量代表样本（exemplars）管理、最近类均值（nearest-mean-of-exemplars）分类与表示学习蒸馏。
 
-![新增类别与类增量学习代表方法：LwF与iCaRL](slides/p4_02_adding_new_classes_lwf_icarl.jpg)
+![新增类别与类增量学习代表方法：LwF与iCaRL](slides/p4_02_adding_new_classes_lwf_icarl.webp)
 
 ---
 
@@ -307,7 +307,7 @@ $$b_i \approx \left. \frac{\partial^2 L_{\text{prev}}(\theta)}{\partial \theta_i
 2. **存储空间最终会耗尽（Eventually we cannot store all the models）**：
    - 当任务数达到 1000 个甚至更多时，物理上不可能长期保存 1000 个完全独立的模型，必须用单个模型承载尽可能多的技能。
 
-![为每个任务单独训练模型的两大局限：无法知识迁移与存储耗尽](slides/p5_01_separate_models_limits.jpg)
+![为每个任务单独训练模型的两大局限：无法知识迁移与存储耗尽](slides/p5_01_separate_models_limits.webp)
 
 ### 5.2 Life-Long Learning vs Transfer Learning
 
@@ -316,7 +316,7 @@ $$b_i \approx \left. \frac{\partial^2 L_{\text{prev}}(\theta)}{\partial \theta_i
 - **Transfer Learning**：先在 Task 1 上预训练，再在 Task 2 上微调（fine-tune）。它**只关心「学了 Task 1 后能否把 Task 2 做得更好」**，完全不在乎微调完 Task 2 后机器是否还记得怎么做 Task 1。
 - **Life-Long Learning**：比 Transfer Learning 更进一步，要求**「鱼与熊掌兼得 / 吃烧饼不能掉芝麻」**——既要像 Transfer Learning 一样把 Task 1 的知识迁移过来把 Task 2 做好（**Knowledge Transfer**），又要确保学完 Task 2 后依然不会忘记 Task 1（**Knowledge Retention**）。从包含关系看，**LLL 包含了 Transfer Learning 要解决的问题，并叠加了防遗忘的更高要求**。
 
-![Life-Long Learning与Transfer Learning的核心区别对比](slides/p5_02_lifelong_vs_transfer.jpg)
+![Life-Long Learning与Transfer Learning的核心区别对比](slides/p5_02_lifelong_vs_transfer.webp)
 
 ---
 
@@ -348,7 +348,7 @@ $$b_i \approx \left. \frac{\partial^2 L_{\text{prev}}(\theta)}{\partial \theta_i
    $$\text{Forward Transfer} = \frac{1}{T - 1} \sum_{i=2}^{T} \left( R_{i-1, i} - R_{0, i} \right)$$
    - **解读**：FWT 越大，说明前期任务学到的表征对后续未见新任务的迁移帮助越强。
 
-![终身学习评估矩阵R_ij与Accuracy、Backward Transfer、Forward Transfer三大公式](slides/p6_01_eval_matrix_metrics.jpg)
+![终身学习评估矩阵R_ij与Accuracy、Backward Transfer、Forward Transfer三大公式](slides/p6_01_eval_matrix_metrics.webp)
 
 ### 6.2 梯度情景记忆：Gradient Episodic Memory (GEM) 与 A-GEM
 
@@ -364,7 +364,7 @@ $$b_i \approx \left. \frac{\partial^2 L_{\text{prev}}(\theta)}{\partial \theta_i
     $$\min_{g'} \ \frac{1}{2} \| g' - g \|_2^2 \qquad \text{subject to} \quad g' \cdot g^k \ge 0, \quad \forall k \in \{1, 2, \dots, t-1\}$$
   - **物理意义**：在**确保所有旧任务 Loss 绝不上升（甚至可能下降）**的硬约束下，寻找与当前任务最优下降方向 $g$ **距离最近（as close as possible）** 的更新方向 $g'$。
 
-![Gradient Episodic Memory (GEM) 梯度投影几何原理与内积约束公式](slides/p6_02_gem_gradient_projection.jpg)
+![Gradient Episodic Memory (GEM) 梯度投影几何原理与内积约束公式](slides/p6_02_gem_gradient_projection.webp)
 
 ### 6.3 课堂深度问答两则（Q&A）
 
@@ -388,7 +388,7 @@ $$b_i \approx \left. \frac{\partial^2 L_{\text{prev}}(\theta)}{\partial \theta_i
   - **BWT（反向迁移）**：在 MNIST permutations 上，除 GEM 外几乎所有方法的 BWT 都是负数（存在遗忘），**唯有 GEM 实现了正的 BWT**——学完 20 个任务后，旧任务的正确率反而比刚学完时更高！
   - **FWT（前向迁移）**：在任务间存在视觉结构关联的 MNIST rotations 上，GEM 与 EWC 均展现出明显正向 FWT（约 0.55–0.65）。
 
-![GEM在MNIST permutations、MNIST rotations和CIFAR-100上的ACC/BWT/FWT与学习曲线对比](slides/p6_03_gem_benchmark_results.jpg)
+![GEM在MNIST permutations、MNIST rotations和CIFAR-100上的ACC/BWT/FWT与学习曲线对比](slides/p6_03_gem_benchmark_results.webp)
 
 ---
 
@@ -414,7 +414,7 @@ $$b_i \approx \left. \frac{\partial^2 L_{\text{prev}}(\theta)}{\partial \theta_i
   3. Task 3 到来时，冻结前两列，新开第三列（橙色），同时接收 Task 1 与 Task 2 所有隐藏层的输出。
 - **致命缺陷**：第 $k$ 个任务需要接收前 $k-1$ 列所有隐藏层的侧向连接，**总参数量随任务数呈超线性（二次方级）暴涨**，在实践中无法扩展到大量任务。
 
-![Progressive Neural Networks架构图：冻结旧列并通过侧向连接向新列迁移特征](slides/p7_01_progressive_nn.jpg)
+![Progressive Neural Networks架构图：冻结旧列并通过侧向连接向新列迁移特征](slides/p7_01_progressive_nn.webp)
 
 ### 7.3 代表方法二：Expert Gate（专家门控网络）
 
@@ -425,7 +425,7 @@ $$b_i \approx \left. \frac{\partial^2 L_{\text{prev}}(\theta)}{\partial \theta_i
   3. 当新任务到来时，Gate 自动判断该新任务与哪一个历史任务最相似（例如发现 Task 3 与 Task 1 最像），就把 **Expert 1 的权重拿来作为 Expert 3 的初始化参数**，以实现知识迁移；推理时也由 Gate 路由到对应专家。
 - **局限**：虽然结构比 Progressive NN 更模块化，但本质上仍是「每多一个任务就多一个独立专家模型」，**参数量增长速率与任务数量成正比**，参数效率仍不理想。
 
-![Expert Gate架构图：通过门控检测最相似旧任务实现初始化迁移与推理路由](slides/p7_02_expert_gate.jpg)
+![Expert Gate架构图：通过门控检测最相似旧任务实现初始化迁移与推理路由](slides/p7_02_expert_gate.webp)
 
 ### 7.4 代表方法三：Net2Net 无损扩宽与按需扩张策略
 
@@ -443,7 +443,7 @@ $$b_i \approx \left. \frac{\partial^2 L_{\text{prev}}(\theta)}{\partial \theta_i
 - **按需扩张提升参数效率**：
   - 老师提到 NeurIPS 2018 Workshop 的一篇后续工作（https://arxiv.org/abs/1811.07017 ）将 Net2Net 引入终身学习，并且**不是每来一个新任务都扩宽网络**，而是先在原网络上训练新任务，**只有当当前任务的训练准确率不够高（或训练 Loss 降不下去）时，才触发 Net2Net 扩宽**，从而真正兼顾 Model Expansion 与 Parameter Efficiency。
 
-![Net2Net无损扩宽示意图：神经元分裂、输出权重减半f/2、加微噪声破对称与按需扩宽策略](slides/p7_03_net2net.jpg)
+![Net2Net无损扩宽示意图：神经元分裂、输出权重减半f/2、加微噪声破对称与按需扩宽策略](slides/p7_03_net2net.webp)
 
 ### 7.5 终极思考：Curriculum Learning（课程学习）与任务顺序的震撼反转
 
@@ -460,7 +460,7 @@ $$b_i \approx \left. \frac{\partial^2 L_{\text{prev}}(\theta)}{\partial \theta_i
 
 **核心洞见**：会不会发生灾难性遗忘、能不能顺利产生正向迁移，**与任务的先后排列顺序有极大关系**！设计最优教材编排顺序的问题，就是 **Curriculum Learning（课程学习）**。
 
-![Curriculum Learning反转实验：先学Task 2再学Task 1实现Task 2保持97%的零遗忘](slides/p7_04_task_order_curriculum.jpg)
+![Curriculum Learning反转实验：先学Task 2再学Task 1实现Task 2保持97%的零遗忘](slides/p7_04_task_order_curriculum.webp)
 
 ### 7.6 Taskonomy：视觉任务迁移关系的「分类学」
 
@@ -471,7 +471,7 @@ $$b_i \approx \left. \frac{\partial^2 L_{\text{prev}}(\theta)}{\partial \theta_i
   - 但反过来，先学 Reshading 或 Point Matching，对学习 3D Edges 和 Normals 几乎没有帮助。
 - **未来展望**：任务之间天然存在有向的先修依赖结构，如何自动发现任务图谱并为机器排出最高效的终身学习顺序，将是终身学习走向实用的重要前沿课题。
 
-![CVPR 2018 Best Paper Taskonomy：视觉任务间的有向迁移拓扑分类学](slides/p7_05_taskonomy.jpg)
+![CVPR 2018 Best Paper Taskonomy：视觉任务间的有向迁移拓扑分类学](slides/p7_05_taskonomy.webp)
 
 ---
 

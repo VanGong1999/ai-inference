@@ -13,7 +13,7 @@
 <hr>
 <h2>量化的层级结构</h2>
 <h3>13.2：浮点数表示：符号、指数、尾数</h3>
-<p><img alt="图 13.1：浮点数是如何存储的" src="figures/ch13-fig1-float32-bits/final.png">
+<p><img alt="图 13.1：浮点数是如何存储的" src="figures/ch13-fig1-float32-bits/final.webp">
 <em>图 13.1.</em> 一条 32 比特的长条表示 FP32，被颜色编码为三段。第 31 位（1 比特）：符号，0 表示正，1 表示负。第 30–23 位（8 比特）：指数，选择「窗口」（2^(e-127)）。第 22–0 位（23 比特）：尾数，窗口内的分数。一个实例展示了编码 6.1：符号 = 0，指数 = 129（因为 2^2 ≤ 6.1 &lt; 2^3，偏置 127+2），尾数被选择用来在其窗口内表示 6.1。</p>
 <p>图 13.1 展示了 IEEE 754 的 FP32 布局。三段编码了三块独立的信息：</p>
 <ul>
@@ -24,7 +24,7 @@
 <p>三者结合带来了宽广的动态范围（大约 10^-38 到 10^38），精度约为 7 位十进制数字。对于大多数神经网络的权重——它们是 -1 到 1 之间的微小分数——这在指数维度上是极大的浪费，在尾数维度上则是适度的过度精度。</p>
 <h3>13.3：格式动物园</h3>
 <p>沿着精度阶梯向下走，可用的格式会在指数比特、尾数比特或两者之间做取舍。</p>
-<p><img alt="图 13.2：浮点数/整数格式一览" src="figures/ch13-fig2-format-zoo/final.png">
+<p><img alt="图 13.2：浮点数/整数格式一览" src="figures/ch13-fig2-format-zoo/final.webp">
 <em>图 13.2.</em> 六条水平比特长条，每一条都标注了总比特数，并拆分为符号/指数/尾数。FP32（32 比特）：1+8+23，范围 10^-38 到 10^38，精度 7 位小数。FP16（16 比特）：1+5+10，范围 10^-5 到 10^5，精度 3 位小数。BF16（16 比特）：1+8+7，范围同 FP32，精度 2 位小数。FP8 E4M3（8 比特）：1+4+3，范围 ±240，非常粗略。INT8（8 比特）：符号+7 位数值，均匀网格 -128..127。INT4（4 比特）：1+3，均匀网格 -8..7。</p>
 <p>图 13.2 带你浏览在现代推理中会遇到的这些格式：</p>
 <ul>
@@ -38,11 +38,11 @@
 <p>规律是：每往下走一步，计算上限就翻倍（在支持该格式的硬件上），每个权重的字节数减半。每往下走一步也会缩小可表示的数值范围，迫使我们在舍入上更加小心。</p>
 <h3>13.4：量化运算：对称与非对称</h3>
 <p>一旦我们选定了一个低精度目标格式，就需要一条规则把高精度值映射到低精度值。两个主要选择是<strong>对称</strong>量化和<strong>非对称</strong>量化。</p>
-<p><img alt="图 13.3：对称量化" src="figures/ch13-fig3-symmetric-quantization/final.png">
+<p><img alt="图 13.3：对称量化" src="figures/ch13-fig3-symmetric-quantization/final.webp">
 <em>图 13.3.</em> 左图：一条从 -2.5 到 +2.5 的 FP32 数轴，标有五个示例值。标签：「α = max|value| = 2.3。」中间：一个箭头，标注「scale = α / 127。」右图：一条从 -127 到 +127 的 INT8 数轴，五个 FP32 值被映射到整数位置：-111、-39、0、61、127。公式：「q = round(x / scale)，x_dequantized = q · scale。」注释：「零映射到零。简单而快速。」</p>
 <p>图 13.3 展示了对称量化（symmetric quantization）。你取张量中绝对值的最大值（<code>α = max|x|</code>）。你把目标整数范围围绕零对称地划分，对于 INT8，即 -127 到 +127，并设缩放因子为 <code>α / 127</code>。每个值 <code>x</code> 被编码为 <code>q = round(x / scale)</code>，并解码回 <code>x_dequantized = q · scale</code>。</p>
 <p>对称量化有两个优点：(1) 数学极其简单；(2) FP 中的零精确地映射到整数中的零。代价是：(1) 如果你的数据围绕零不对称（例如 ReLU 之后的激活全都 ≥ 0），量化范围的一半就被浪费了。</p>
-<p><img alt="图 13.4：非对称量化" src="figures/ch13-fig4-asymmetric-quantization/final.png">
+<p><img alt="图 13.4：非对称量化" src="figures/ch13-fig4-asymmetric-quantization/final.webp">
 <em>图 13.4.</em> 左图：一条从 0 到 5.0 的 FP32 数轴（不对称，例如 ReLU 激活）。值 0.1、0.4、2.0、3.7、4.8。中间：箭头标注「scale = (β - α) / 255；zero_point = -round(α / scale)。」右图：从 0 到 255 的 UINT8 数轴。值通过 q = round(x / scale) + zero_point 映射。两个公式并排：对称与非对称。注释：「权重用对称，激活用非对称。」</p>
 <p>图 13.4 引入了非对称量化（asymmetric quantization）。不再把零点固定在零，而是允许一个偏移（「zero_point」），使量化范围精确覆盖观测到的数据最小/最大值。这对于不对称分布是理想的——被 ReLU 处理过的激活、softmax 之后的注意力分数（全在 [0, 1] 内）等等。</p>
 <p>生产中的规则是：<strong>权重用对称，激活用非对称</strong>。权重大致围绕零中心分布；激活往往不是。</p>
@@ -51,7 +51,7 @@
 <p><strong>输入 FP32 向量</strong>（8 个元素，可能来自权重矩阵的某一行）：</p>
 <pre><code>x = [3.08,  -0.42,  10.80,  -1.30,  7.66,  3.02,  -5.15,  4.20]
 </code></pre>
-<p><img alt="图 13.4.1：对称 vs 非对称量化逐元素跟踪" src="figures/ch13-fig4-1-quant-trace-matrix/final.png">
+<p><img alt="图 13.4.1：对称 vs 非对称量化逐元素跟踪" src="figures/ch13-fig4-1-quant-trace-matrix/final.webp">
 <em>图 13.4.1.</em> 一个 8 行 × 6 列的矩阵。行是 x 的八个值。列：「FP32 值」「对称 q（INT8）」「对称 dequant」「对称误差」「非对称 q（INT8）」「非对称 dequant」「非对称误差」。数值由下面的跟踪填入。x[5] = 3.02 那一行被高亮，因为它是最差的对称情形（误差 0.041），在非对称下得到解决（误差 0.018）。底部有两个汇总单元格：「Sym mean error = 0.021」「Asym mean error = 0.019」。</p>
 <p><strong>对称 INT8 量化。</strong>规则：取绝对最大值，缩放到有符号 INT8 范围的 127 端，然后舍入。</p>
 <pre><code>α = max(|x|) = max(3.08, 0.42, 10.80, 1.30, 7.66, 3.02, 5.15, 4.20) = 10.80
@@ -221,7 +221,7 @@ zero_point z = round(-128 - β / scale) = round(-128 + 82.3) = -46
 <p>量化 <code>1.20</code>：<code>round(1.20 / 0.6299) = round(1.9) = 2</code>。反量化：<code>2 × 0.6299 = 1.260</code>。误差 = 0.060——比非离群值的情形糟糕五倍。所有「正常」值都被挤进了 INT8 的 <code>[-127, 127]</code> 中的 <code>[-2, 2]</code> 子范围——它们只用到了可表示网格的 1.6%。一个离群值就毁掉了所有非离群值的精度。这正是<strong>分组量化</strong>（GPTQ/AWQ 中 group_size = 128）以及 SmoothQuant 的离群值迁移技巧的全部动机。</p>
 <h3>13.5：两大范式：仅权重量化 vs W8A8</h3>
 <p>现在是一个架构层面的问题：你要量化哪些张量？有两种生产级范式。</p>
-<p><img alt="图 13.5：仅权重量化 vs W8A8 量化方案" src="figures/ch13-fig5-weight-only-vs-w8a8/final.png">
+<p><img alt="图 13.5：仅权重量化 vs W8A8 量化方案" src="figures/ch13-fig5-weight-only-vs-w8a8/final.webp">
 <em>图 13.5.</em> 两个面板。上图：「仅权重量化（GPTQ、AWQ、bitsandbytes NF4）。」一个流程展示权重以 INT4 存储，运行中反量化为 FP16，用 FP16 激活做 FP16 矩阵乘法，输出 FP16。注释：「节省来自更少的 HBM 流量；计算仍是全 FP16。」下图：「W8A8（LLM.int8、SmoothQuant、DeepSeek FP8）。」一个流程展示权重以 INT8/FP8 存储 + 激活量化为 INT8/FP8，INT8/FP8 张量核矩阵乘法，在 INT32/FP32 中累加，反量化为 FP16。注释：「节省同时来自 HBM 带宽和更快的量化张量核计算。」</p>
 <p>图 13.5 展示了这两种范式。</p>
 <p><strong>仅权重量化</strong>把权重以低精度存储，但实际矩阵乘法仍以 FP16 运行。加载时，权重要么以量化形式存储、在矩阵乘法期间运行中反量化（GPTQ、AWQ），要么矩阵乘法本身使用一个「混合精度」内核，读取量化权重并产出 FP16 输出。好处：每次前向传播从 HBM 读取的字节更少。局限：计算仍受限于 FP16 张量核上限（H100 上为 989 TFLOPS）。</p>
@@ -230,7 +230,7 @@ zero_point z = round(-128 - β / scale) = round(-128 + 82.3) = -46
 <p>DeepSeek-V3 是最著名的 W8A8 部署，全程运行 FP8。TensorRT-LLM 通过 SmoothQuant 的离群值处理技巧支持 W8A8。vLLM 的 FP8 支持使用 W8A8。</p>
 <h3>13.6：GPTQ：带校准的仅权重量化</h3>
 <p>让我们走一遍一个具体的生产级算法：GPTQ（Frantar 等人，2023）。GPTQ 是开源推理栈中 4 比特权重量化的主力。</p>
-<p><img alt="图 13.6：GPTQ：带误差传播的迭代量化" src="figures/ch13-fig6-gptq-iterative/final.png">
+<p><img alt="图 13.6：GPTQ：带误差传播的迭代量化" src="figures/ch13-fig6-gptq-iterative/final.webp">
 <em>图 13.6.</em> 一个四步的垂直流程。第 1 步：「从 FP32 权重 w = [w1, w2, w3] 开始。」显示的值为：0.45、-0.78、0.32。第 2 步：「把 w1 量化为 INT4。舍入误差 e_1 = 0.03。传播：w2' = w2 + (e_1 · H^-1[1,2])，w3' = w3 + (e_1 · H^-1[1,3])，其中 H^-1 是逆 Hessian。」第 3 步：「量化 w2'，把误差传播到 w3。」第 4 步：「量化 w3。完成。最终权重相互补偿彼此的误差。」侧边标注：「Hessian 告诉我们哪些权重对舍入敏感。」</p>
 <p>图 13.6 展示了 GPTQ 的核心思想：一次量化一个权重，并在每次舍入误差之后调整剩余的权重来补偿。调整使用了该层输出相对于权重的<strong>逆 Hessian</strong>——它衡量每个权重对扰动的敏感程度。</p>
 <p>GPTQ 以特定顺序遍历该层的权重。对于每个权重：</p>
@@ -249,7 +249,7 @@ scale = 0.20                       (INT4 quantization grid)
 H⁻¹ = [h₁, h₂, h₃] = [0.50, 1.20, 0.30]   (diagonal inverse Hessian)
 </code></pre>
 <p>逆 Hessian 告诉我们每个权重对输出有多敏感。<strong>H⁻¹ 越低 = 越重要</strong>，因为小的扰动会引起大的输出变化。所以 <code>w[2]</code>（h = 0.30）是这一行中最重要的权重；<code>w[1]</code>（h = 1.20）是最不重要的。</p>
-<p><img alt="图 13.6.1：GPTQ 在三个权重上的误差再分配" src="figures/ch13-fig6-1-gptq-error-flow/final.png">
+<p><img alt="图 13.6.1：GPTQ 在三个权重上的误差再分配" src="figures/ch13-fig6-1-gptq-error-flow/final.webp">
 <em>图 13.6.1.</em> 一个三列示意图。第 1 列展示原始权重行 <code>[1.33, 0.28, -0.79]</code>，带 H⁻¹ 注释。第 2 列展示逐个权重的量化，红色箭头表示误差从已量化权重流向尚未量化权重，并按 Hessian 比值缩放。第 3 列展示最终的量化行 <code>[7, 2, -4]</code>（INT4）以及反量化后的重建。底部注释：「误差优先路由到高 H⁻¹（较不重要）的权重。」</p>
 <p><strong>迭代 1：量化 w[0] = 1.33。</strong></p>
 <pre><code>q[0] = round(1.33 / 0.20) = round(6.65) = 7
@@ -320,7 +320,7 @@ w[2] ← −0.748 − 0.048 · (h₃ / h₂) · (h₂ / h₃) · weighting ≈ �
 <p>GPTQ 在 <code>w[1]</code> 上的逐权重误差<em>大于</em>朴素舍入（0.12 vs 0.08）。但 <code>w[1]</code> 是最不重要的权重——它的误差几乎不传播到输出。与此同时，关键权重 <code>w[2]</code> 在两种方案下的误差都只有 0.01。真正重要的是整行上按输出加权的误差总和：GPTQ 牺牲一个无关紧要权重上的精度，来保护真正重要的权重。在每行数千个权重上，这种不对称的分配会累积成远小于朴素独立舍入的总输出误差。这就是为什么 GPTQ 在 Llama-2-70B 上能以低于 1% 的困惑度损失达到约 3.5 比特/权重，而朴素 INT4 会让模型崩溃。</p>
 <h3>13.7：GGUF：基于块的层级量化</h3>
 <p>GGUF 是 <code>llama.cpp</code> 和 Ollama 使用的格式。它的成名之处在于：通过激进的量化和 CPU+GPU 卸载，<strong>在一台 MacBook 上运行 70B 模型</strong>。</p>
-<p><img alt="图 13.7：GGUF 块层级：两级缩放" src="figures/ch13-fig7-gguf-block-hierarchy/final.png">
+<p><img alt="图 13.7：GGUF 块层级：两级缩放" src="figures/ch13-fig7-gguf-block-hierarchy/final.webp">
 <em>图 13.7.</em> 一个中央超块，含 8 个子块，每个子块包含 32 个 INT4 权重。每个子块：一个子块缩放（以 INT8 存储）。超块：一个超块缩放（以 FP16 存储）。公式：「w_real = sub_block_scale × super_block_scale × w_int4。」注释：「两级缩放防止逐块缩放开销占主导。」</p>
 <p>图 13.7 展示了 GGUF 的数据布局。权重以 INT4 值存储。每 32 个 INT4 权重共享一个 INT8「子块缩放」。每 256 个 INT4 权重（8 个子块）共享一个 FP16「超块缩放」。实际权重为：</p>
 <pre><code>w_real = sub_block_scale × super_block_scale × w_int4
@@ -361,7 +361,7 @@ super-scale:   1 × 16 bits =   16 bits    (FP16, per super-block)
 ──────────────────────────────────────
 total:       1104 bits / 256 weights = 4.3 bits/weight
 </code></pre>
-<p><img alt="图 13.7.1：量化时与推理时的两级缩放链" src="figures/ch13-fig7-1-gguf-scale-chain/final.png">
+<p><img alt="图 13.7.1：量化时与推理时的两级缩放链" src="figures/ch13-fig7-1-gguf-scale-chain/final.webp">
 <em>图 13.7.1.</em> 一个水平的两行布局。上行（量化，一次性）：FP32 权重 → 除以子块缩放 → INT4 网格索引。并行地，FP32 子缩放 → 除以超缩放 → INT8。下行（推理时反量化）：INT4 ×（INT8 × FP16）→ FP32 权重。箭头连接两行，标注「保存时一次性」和「每次前向传播」。侧边注释：「1104 比特存储 256 个权重（4.3 比特/权重），但每个权重都由两次乘法重建。」</p>
 <p>权重 w₁[0]（以 INT4 值 <code>3</code> 存储在子块 1 中）的<strong>推理时反量化</strong>：</p>
 <pre><code>Step 1: scale_sub₁ = INT8(55) × FP16(0.00236)  = 0.1298
@@ -512,7 +512,7 @@ total:                  =  672 bits   →  2.625 bits/weight
 <h3>13.8：量化感知训练（QAT）</h3>
 <p>以上这些都是<strong>训练后量化</strong>（PTQ）：拿一个训练好的 FP16 模型，应用一种量化算法，然后发布。PTQ 快且便宜，但质量有上限。</p>
 <p><strong>量化感知训练</strong>在训练本身的过程中模拟量化，让模型去适应。额外的训练时间换来的是好得多的量化质量，尤其是在激进的比特宽度（INT4、INT2 或更低）下。</p>
-<p><img alt="图 13.8：带伪量化的 QAT" src="figures/ch13-fig8-qat-fake-quantization/final.png">
+<p><img alt="图 13.8：带伪量化的 QAT" src="figures/ch13-fig8-qat-fake-quantization/final.webp">
 <em>图 13.8.</em> 一个训练循环示意图。顶部：一个浮点权重 w_fp32。标注「伪量化」的箭头向下指向 w_fake_q（先量化再反量化，仍是 FP32 类型，但被吸附到 INT4 网格上）。它进入前向传播 → 损失 → 反向传播。一条虚线箭头：「梯度直接流回 w_fp32（直通估计器），跳过不可微的 round() 步骤。」底部注释：「推理时，w_fp32 被丢弃；只发布 w_int4。」</p>
 <p>图 13.8 展示了这个机制。在训练过程中，每次对 FP32 权重做优化器更新之后，我们应用一个「伪量化」操作，把权重舍入到最近的 INT4 网格点，然后再反量化回 FP32。前向传播使用这个量化后的值。损失和反向传播照常进行，只有一个技巧：梯度通过<strong>直通估计器</strong>绕过不可微的 <code>round</code> 函数（在反向传播中把 <code>round</code> 当作恒等函数处理）。</p>
 <p>最终效果：FP32 权重学会停在那些「舍入到 INT4 在数值上无害」的位置。</p>
@@ -601,7 +601,7 @@ loss    → 0.0036   (the best achievable at INT4 precision)
 <p><strong>如果没有 STE 会怎样。</strong>在迭代 1 中，<code>dW_fq/dW = 0</code>（真实导数）。链式法则给出 <code>dL/dW_float = -0.66 · 3.0 · 0 = 0</code>。更新：<code>W_float ← 0.42 - 0.05 · 0 = 0.42</code>。下一次迭代：仍是 0.42。训练被冻结了。这正是直通估计器被发明出来的原因。</p>
 <h3>13.9：为什么 QAT 胜过 PTQ：宽极小值现象</h3>
 <p>为什么 QAT 能产生比 PTQ 更好的量化模型？常见的直觉是 QAT 给了模型「更多时间补偿」。更深层的原因在于损失景观。</p>
-<p><img alt="图 13.9：宽极小值 vs 窄极小值" src="figures/ch13-fig9-wide-vs-narrow-minima/final.png">
+<p><img alt="图 13.9：宽极小值 vs 窄极小值" src="figures/ch13-fig9-wide-vs-narrow-minima/final.webp">
 <em>图 13.9.</em> 一条一维损失曲线 L(w)，对权重 w 作图。两个局部极小值：一个底部损失低、两壁陡峭的窄谷；一个两壁平缓、损失略高的宽谷。两个点，各在一个谷中。红色的「X」穿过两个点，标注「如果我们量化（舍入到网格），我们就会跳上谷壁。」窄谷的点跳到非常高的损失（陡壁）。宽谷的点只跳到略高的损失。注释：「QAT 把优化器从窄极小值推开，推进宽极小值。」</p>
 <p>图 13.9 就是洞见所在。训练好的模型通常位于损失函数的一个局部极小值。如果那个极小值是一个窄谷（陡壁），对权重的微小扰动就会引起大的损失上升，而量化<em>正是一种</em>扰动。如果极小值是一个宽谷（平缓的壁），同样的扰动只会引起小的损失上升。</p>
 <p>PTQ 拿一个任意的训练好的模型去量化。如果模型恰好位于窄谷，量化后的质量必然糟糕。</p>
@@ -609,7 +609,7 @@ loss    → 0.0036   (the best achievable at INT4 precision)
 <p>这就是为什么 BitNet——我们接下来要看的 1.58 比特量化——能奏效：BitNet 以三元精度从头进行 QAT 训练，从构造上就位于非常宽的极小值。</p>
 <h3>13.10：BitNet 1.58b：三元权重</h3>
 <p>激进量化的前沿：权重在 {-1, 0, +1} 中取值，即 1.58 比特（log2(3)）。这是最极端的主流量化方案，由 Microsoft Research 在 2024 年初提出。</p>
-<p><img alt="图 13.10：BitNet 1.58b：权重在 {-1, 0, +1} 中取值" src="figures/ch13-fig10-bitnet-158b/final.png">
+<p><img alt="图 13.10：BitNet 1.58b：权重在 {-1, 0, +1} 中取值" src="figures/ch13-fig10-bitnet-158b/final.webp">
 <em>图 13.10.</em> 顶部：一个 16 格的权重矩阵，每个格子用三种深浅之一着色。标签：「log2(3) = 1.58 比特/权重。」中间：一个矩阵乘法可视化，展示输入 X（INT8）× W（三元 {-1, 0, +1}）。注释：「三元权重把矩阵乘法变成纯加法。约 30% 的权重为零，稀疏性直接跳过它们。」右图：一个条形图，对比每次矩阵乘法的能耗，FP16：1.0× 基准；INT8：0.4×；BitNet 1.58b：0.07×。</p>
 <p>图 13.10 展示了 BitNet。每个权重是三个值之一：-1、0 或 +1。矩阵乘法 <code>y = W · x</code> 变成了一系列加法：当 <code>w = +1</code> 时加 <code>x</code>；当 <code>w = -1</code> 时减 <code>x</code>；当 <code>w = 0</code> 时跳过。</p>
 <p>这对硬件是颠覆性的。不需要乘法，只需要加法。乘法是最耗能的算术运算；消除它们能把每次矩阵乘法的能耗降低约 14 倍（按 Microsoft 的测量）。它还使专用硬件（FPGA、ASIC）能在单位面积内塞进多得多的运算，因为三元专用的 ALU 比浮点 ALU 小得多。</p>

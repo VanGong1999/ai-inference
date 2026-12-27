@@ -79,7 +79,7 @@
 
 ## 1. 开场：vLLM 是什么与生态速览
 
-![Office Hours 51 标题页与嘉宾](slides/01_title.jpg)
+![Office Hours 51 标题页与嘉宾](slides/01_title.webp)
 
 **Michael Goin** 开场（录像从口播直接切入生态介绍；投影片标题页列出今日嘉宾）。若你还不熟 **vLLM**：它是高吞吐、内存高效的开源 **LLM** 推理引擎——在模型与昂贵加速器日日翻新的环境里，推理引擎必须能把「新模型」与「多硬件」高效接上。
 
@@ -93,7 +93,7 @@
 - 约 **2,700+** 独立贡献者（投影片 **>2700**，来自 **>50** 家主要公司），项目仅约三年历史；
 - 生态远不止引擎本体：**vLLM-Omni**、**LLM Compressor**、**Speculators**（本日专题）等。
 
-![vLLM 生态指标与上手命令](slides/04_vllm_ecosystem.jpg)
+![vLLM 生态指标与上手命令](slides/04_vllm_ecosystem.webp)
 
 屏幕上手命令示意：
 
@@ -108,7 +108,7 @@ $ vllm serve deepseek-ai/DeepSeek-V3.2 -tp 8
 
 ## 2. 近两周议程与后续 Office Hours
 
-![近两周更新与后续 Office Hours](slides/02_whats_new_upcoming.jpg)
+![近两周更新与后续 Office Hours](slides/02_whats_new_upcoming.webp)
 
 投影片「What's new in the past two weeks?」：
 
@@ -133,7 +133,7 @@ $ vllm serve deepseek-ai/DeepSeek-V3.2 -tp 8
 
 ## 3. Meetup 与社区活动
 
-![Upcoming Meetups 报名页](slides/03_upcoming_meetups.jpg)
+![Upcoming Meetups 报名页](slides/03_upcoming_meetups.webp)
 
 投影片「Upcoming Meetups」展示近期线下/社区活动与报名入口（屏幕「Register here」；具体城市与日期以当页地图/卡片为准）。口播本段较短，主要提醒大家关注线下聚会。
 
@@ -141,7 +141,7 @@ $ vllm serve deepseek-ai/DeepSeek-V3.2 -tp 8
 
 ## 4. Speculators v0.5 博文速览
 
-![Speculators v0.5 博文：DFlash 与 Online Training，标称 6x 延迟改善](slides/05_speculators_v05_blog.jpg)
+![Speculators v0.5 博文：DFlash 与 Online Training，标称 6x 延迟改善](slides/05_speculators_v05_blog.webp)
 
 Michael：近两周有 **Speculators 0.5** 发布与配套博文——本日后面有完整专题，这里只指路。
 
@@ -155,7 +155,7 @@ Michael：近两周有 **Speculators 0.5** 发布与配套博文——本日后�
 
 ## 5. vLLM-Omni v0.22.0 与 NVIDIA Cosmos 3
 
-![vLLM-Omni v0.22.0 Day-0 支持 NVIDIA Cosmos 3](slides/06_vllm_omni_cosmos3.jpg)
+![vLLM-Omni v0.22.0 Day-0 支持 NVIDIA Cosmos 3](slides/06_vllm_omni_cosmos3.webp)
 
 - 发布：`github.com/vllm-project/vllm-omni/releases/tag/v0.22.0`（与主线 **v0.22** 对齐，口播称「很高兴 Omni 跟上」）；
 - 正好撞上 **NVIDIA Cosmos 3** world model 发布；
@@ -168,7 +168,7 @@ OCR 可见发布说明要点（以屏幕为准）：Day-0 Cosmos 3（text/image/
 
 ## 6. Native RL APIs 与 vime
 
-![Native RL APIs in vLLM 博文](slides/07_native_rl_apis.jpg)
+![Native RL APIs in vLLM 博文](slides/07_native_rl_apis.webp)
 
 博文：`vllm.ai/blog/2026-05-28-native-rl-apis`。
 
@@ -180,7 +180,7 @@ Michael 强调：Agentic / 工具调用 / coding harness 的训练几乎都走 *
 
 博客汇总了为何这些能力必须进引擎，以及在真实 RL 框架训练中的验证。
 
-![vime：面向 LLM 的简单稳定高效 RL 框架](slides/08_vime_rl_framework.jpg)
+![vime：面向 LLM 的简单稳定高效 RL 框架](slides/08_vime_rl_framework.webp)
 
 - 宣布博文：`vllm.ai/blog/2026-06-09-announcing-vime`
 - 仓库：`github.com/vllm-project/vime`
@@ -192,14 +192,14 @@ Michael 强调：Agentic / 工具调用 / coding harness 的训练几乎都走 *
 
 ## 7. Nemotron 3 Ultra、DiffusionGemma、DeepSeek V4 Day 0→43
 
-![Day-0 支持 NVIDIA Nemotron 3 Ultra](slides/09_nemotron3_ultra.jpg)
+![Day-0 支持 NVIDIA Nemotron 3 Ultra](slides/09_nemotron3_ultra.webp)
 
 - 博文：`vllm.ai/blog/2026-06-04-nemotron-3-ultra-vllm`
 - 口播：高度期待的开源模型，精度对标 **Kimi K2.6**、**GLM 5.1**、**Qwen 3.5** 一类（专名以屏幕/博文为准）；
 - 推理优化与 RL 细节见博文；RL 侧在 **NeMo RL** 中用 **vLLM** 做推理引擎，并在 **GB200** 等新硬件上跑通；
 - 图表叙事：精度有竞争力的同时，吞吐可比同档智能模型快 **2×～5×**——硬件厂商更懂自家芯片上的调参。
 
-![DiffusionGemma：首个在 vLLM 原生支持的 dLLM](slides/10_diffusion_gemma.jpg)
+![DiffusionGemma：首个在 vLLM 原生支持的 dLLM](slides/10_diffusion_gemma.webp)
 
 - 博文：`vllm.ai/blog/2026-06-10-diffusion-gemma`
 - Recipe：`recipes.vllm.ai/Google/diffusiongemma-26B-A4B-it`（屏幕路径；以页面为准）
@@ -208,7 +208,7 @@ Michael 强调：Agentic / 工具调用 / coding harness 的训练几乎都走 *
 - 范式不同于自回归：一次预测约 **256** tokens，再多步去噪/收敛；
 - 性能口播：在 **H100**、**batch size 1** 下可超过 **1000 tokens/s**；仍输出文本，可做 coding 等任务。
 
-![DeepSeek V4：Day 0 到 Day 43 性能演进](slides/11_deepseekv4_day0_43.jpg)
+![DeepSeek V4：Day 0 到 Day 43 性能演进](slides/11_deepseekv4_day0_43.webp)
 
 - SemiAnalysis 通讯：`newsletter.semianalysis.com/p/deepseekv4-16t-day-0-to-day-43-performance`
 - 动画/帧展示：同一模型、同一负载，开源栈（含 vLLM）在约一个半月内如何在 **NVIDIA 与 AMD** 硬件上把点移向「更高吞吐 × 更高交互性」象限；
@@ -218,7 +218,7 @@ Michael 强调：Agentic / 工具调用 / coding harness 的训练几乎都走 *
 
 ## 8. vLLM v0.22 发布要点
 
-![vLLM v0.22：459 commits / 230 contributors 要点双栏](slides/12_v022_highlights.jpg)
+![vLLM v0.22：459 commits / 230 contributors 要点双栏](slides/12_v022_highlights.webp)
 
 屏幕大标题：**What's new in vLLM v0.22**  
 副标题：🎉 **459** commits from **230** contributors, including **63** new contributors! 🎉
@@ -258,7 +258,7 @@ Michael 强调：Agentic / 工具调用 / coding harness 的训练几乎都走 *
 
 ## 9. 工程 Spotlight：Masked MHA 加速 Sparse MLA
 
-![Lightning topic：Accelerating sparse MLA via masked MHA](slides/13_spotlight_masked_mha_title.jpg)
+![Lightning topic：Accelerating sparse MLA via masked MHA](slides/13_spotlight_masked_mha_title.webp)
 
 Saša / Michael 介绍：这是 Office Hours **第一期 Engineering Spotlight**。嘉宾 **Matt Bonanni**（vLLM Committer，Red Hat AI runtime 团队）。主题：用 **masked MHA** 加速 **sparse MLA**（DeepSeek 最新一代注意力路径上的工作，**仍在推进**，预计一两个 release 内可见）。
 
@@ -266,7 +266,7 @@ Saša / Michael 介绍：这是 Office Hours **第一期 Engineering Spotlight**
 
 ## 10. MLA 回顾：潜在 KV 与压缩比
 
-![Multi-head Latent Attention 示意：hidden 16384 压到 512](slides/14_mla_overview.jpg)
+![Multi-head Latent Attention 示意：hidden 16384 压到 512](slides/14_mla_overview.webp)
 
 Matt：MLA 的关键词是 **latent**。
 
@@ -280,7 +280,7 @@ Matt：MLA 的关键词是 **latent**。
 
 ## 11. 两种等价算 MLA：MHA-style vs MQA-style
 
-![MHA-style 与 MQA-style 对照及 Prefill/Decode 选型](slides/15_mha_vs_mqa_style.jpg)
+![MHA-style 与 MQA-style 对照及 Prefill/Decode 选型](slides/15_mha_vs_mqa_style.webp)
 
 推理时有两种**数学等价**的 MLA 计算路径：
 
@@ -301,7 +301,7 @@ Matt：MLA 的关键词是 **latent**。
 
 ## 12. Sparse Attention（DeepSeek V3.2）与 Masked MHA
 
-![Sparse Attention：top-k 选择与注意力 mask 可视化](slides/16_sparse_attention_dsv32.jpg)
+![Sparse Attention：top-k 选择与注意力 mask 可视化](slides/16_sparse_attention_dsv32.webp)
 
 **DeepSeek V3.2** 在 MLA 上引入 **sparse attention**。直观例子：生成句子 *「vLLM is a fast and easy-to-use library for LLM inference and serving」* 时，当前 query 是 *serving*，未必需要 attend 到所有虚词；indexer 选出 **top-k** 重要 token，只在这些位置上算注意力，以省长上下文成本。
 
@@ -320,7 +320,7 @@ Matt：MLA 的关键词是 **latent**。
 
 ## 13. 结果：三段管线与最高约 2×
 
-![Sparse MLA：forward_mha vs forward_mqa 与三段 regime](slides/17_masked_mha_results.jpg)
+![Sparse MLA：forward_mha vs forward_mqa 与三段 regime](slides/17_masked_mha_results.webp)
 
 结果页（屏幕）：
 
@@ -343,13 +343,13 @@ Matt：高层面介绍，**下一两个 release** 应能在主线看到。Michae
 
 ## 14. 专题交接：What's New in Speculators
 
-![Today's special topic：What's New in Speculators](slides/18_speculators_topic_title.jpg)
+![Today's special topic：What's New in Speculators](slides/18_speculators_topic_title.webp)
 
 **Helen Zhao** 与 **Fynn Schmitt-Ulms**（均为 Speculators Maintainer）上场。Helen 开玩笑：感谢大家选择 Office Hours 而不是世界杯；为配得上这份牺牲，两人要做一件「疯狂」的事——**Fynn 现场 kick off 训练一个 Qwen3-8B DFlash 模型**，讲完再看效果。
 
 ### 开场即启动训练（稍后详解）
 
-![现场 kickoff：左侧 torchrun 训练 DFlash，右侧 vLLM 数据生成服务](slides/38_demo_train_kickoff.jpg)
+![现场 kickoff：左侧 torchrun 训练 DFlash，右侧 vLLM 数据生成服务](slides/38_demo_train_kickoff.webp)
 
 Fynn 共享屏幕：右侧已有 **vLLM** 实例做数据生成；左侧用 `torchrun` 拉起训练（命令可见 `--speculator-type dflash`、`--verifier-name-or-path Qwen/Qwen3-8B`、`--vllm-endpoint`、`--logger trackio` 等，OCR 有噪声，**以屏幕为准**）。训练先在后台跑，讲完再回来。
 
@@ -357,9 +357,9 @@ Fynn 共享屏幕：右侧已有 **vLLM** 实例做数据生成；左侧用 `tor
 
 ## 15. 投机解码入门：无损加速
 
-![Vanilla Decoding 与 Speculative Decoding 对照示意](slides/19_vanilla_vs_spec_decoding.jpg)
+![Vanilla Decoding 与 Speculative Decoding 对照示意](slides/19_vanilla_vs_spec_decoding.webp)
 
-![投机解码三条要点](slides/20_spec_decoding_intro_bullets.jpg)
+![投机解码三条要点](slides/20_spec_decoding_intro_bullets.webp)
 
 Helen：量化、稀疏化等多数优化会在质量与速度间折中；**投机解码（speculative decoding）特别在于完全无损**。
 
@@ -371,7 +371,7 @@ Helen：量化、稀疏化等多数优化会在质量与速度间折中；**投�
 
 示意：Vanilla 下生成 3 个 token 要 3 次昂贵 forward；投机下 draft 先起草 3 个，verifier 一次验证——只接受「至少同样自信」的 token（示意里 *piece of* 通过，对 *pi* 不够自信则自行生成 *cake*）。理论上可接近 draft 长度倍的加速（口播「最多约 3×」对应该示意的 3-token 起草）。
 
-![Drafter 吃 verifier hidden states 而非原始 token](slides/21_drafter_hidden_states.jpg)
+![Drafter 吃 verifier hidden states 而非原始 token](slides/21_drafter_hidden_states.webp)
 
 关键突破：现代 drafter **不直接吃原始 token**，而是吃 **verifier 的 hidden states**，学习其「内部想法」。较老的 **EAGLE-3** 仍自回归地多步起草；较新的 **P-Eagle / DFlash** 可去掉这部分逐步起草成本。
 
@@ -379,7 +379,7 @@ Helen：量化、稀疏化等多数优化会在质量与速度间折中；**投�
 
 ## 16. Speculators 库：Train / Convert / Evaluate / Serve
 
-![speculators 仓库与四大能力](slides/22_speculators_repo.jpg)
+![speculators 仓库与四大能力](slides/22_speculators_repo.webp)
 
 仓库：https://github.com/vllm-project/speculators  
 
@@ -390,7 +390,7 @@ Helen：量化、稀疏化等多数优化会在质量与速度间折中；**投�
 - **Evaluate**
 - **Serve**——且保证库训出的模型可直接在 **vLLM** 中服务
 
-![Updates 总览](slides/23_updates_overview.jpg)
+![Updates 总览](slides/23_updates_overview.webp)
 
 本日更新清单（屏幕）：
 
@@ -405,7 +405,7 @@ Helen：量化、稀疏化等多数优化会在质量与速度间折中；**投�
 
 ## 17. Response Regeneration：对齐目标模型分布
 
-![Response Regeneration 命令与文档链接](slides/24_response_regeneration.jpg)
+![Response Regeneration 命令与文档链接](slides/24_response_regeneration.webp)
 
 文档：https://docs.vllm.ai/projects/speculators/en/latest/user_guide/tutorials/response_regeneration/
 
@@ -428,7 +428,7 @@ Helen：量化、稀疏化等多数优化会在质量与速度间折中；**投�
 
 ## 18. EAGLE-3
 
-![EAGLE-3 结构与自回归起草](slides/25_eagle3.jpg)
+![EAGLE-3 结构与自回归起草](slides/25_eagle3.webp)
 
 - 输入：目标模型 **3 层** hidden states（拼接并嵌入）+ token embeddings；
 - 轻量 decoder + LM head → draft logits；
@@ -442,7 +442,7 @@ Helen：这是库里目前最成熟的算法路径之一。
 
 ## 19. P-Eagle：并行预测与 COD sampling
 
-![P-Eagle：并行多 token 预测与 COD](slides/26_peagle.jpg)
+![P-Eagle：并行多 token 预测与 COD](slides/26_peagle.webp)
 
 - 继承 EAGLE-3 架构，但改为 **parallel prediction**——一次 forward 出多个 draft token，消除 EAGLE-3「起草 K 个就要 K 次逐步 forward」的成本；
 - 挑战：位置 >0 时没有真实的前序 draft token / hidden；用**可学习的共享 hidden** 填补；
@@ -455,7 +455,7 @@ Helen：这是库里目前最成熟的算法路径之一。
 
 ## 20. DFlash：块扩散起草与速度图
 
-![DFlash：轻量块扩散一次起草整块](slides/27_dflash.jpg)
+![DFlash：轻量块扩散一次起草整块](slides/27_dflash.webp)
 
 - 架构上最「不像」EAGLE 系：用轻量 **block diffusion** 模型，**一次 parallel forward** 起草**整块** tokens；
 - **双向注意力**：块内位置可同时看见 verifier hidden 与块内彼此（训练时）；
@@ -463,7 +463,7 @@ Helen：这是库里目前最成熟的算法路径之一。
 - 论文：Chen et al. 2026，https://arxiv.org/abs/2602.06036
 - 已训示例（口播）：**Gemma 4 30B** 与 **Qwen3-8B** 的 DFlash（专名以屏幕/HF 为准）——欢迎试用反馈。
 
-![Qwen3-8B：DFlash 与 DFlash+量化的 ITL/吞吐曲线](slides/28_dflash_speedup_charts.jpg)
+![Qwen3-8B：DFlash 与 DFlash+量化的 ITL/吞吐曲线](slides/28_dflash_speedup_charts.webp)
 
 Helen 展示 **Qwen3-8B** 曲线：
 
@@ -476,7 +476,7 @@ Helen 展示 **Qwen3-8B** 曲线：
 
 ## 21. Fast MTP：只微调 MTP 头
 
-![Fast MTP：冻结主体只训 MTP 头](slides/29_fast_mtp.jpg)
+![Fast MTP：冻结主体只训 MTP 头](slides/29_fast_mtp.webp)
 
 - 新模型如 **Qwen3-Next / Qwen3.5** 常**自带 MTP（multi-token prediction）头**；
 - Speculators 提供：在模型自生成回复或领域数据上 **只微调 MTP 头**（通常 **<3%** 参数），主体冻结；
@@ -488,7 +488,7 @@ Helen 展示 **Qwen3-8B** 曲线：
 
 ## 22. GuideLLM 评测套件与文档
 
-![GuideLLM-based Evaluation 入口命令](slides/30_guidellm_evaluation.jpg)
+![GuideLLM-based Evaluation 入口命令](slides/30_guidellm_evaluation.webp)
 
 文档：https://docs.vllm.ai/projects/speculators/en/latest/user_guide/tutorials/evaluating_performance/
 
@@ -505,7 +505,7 @@ Helen 展示 **Qwen3-8B** 曲线：
 python evaluate.py sweep --target http://localhost:8000/v1
 ```
 
-![Speculators 文档站点](slides/31_documentation.jpg)
+![Speculators 文档站点](slides/31_documentation.webp)
 
 文档站：https://docs.vllm.ai/projects/speculators  
 
@@ -515,7 +515,7 @@ Helen：投入大量文档——各算法说明、**algorithm decision guide**�
 
 ## 23. vLLM Hidden States Extraction
 
-![假 EAGLE-3 + KV cache 充当 hidden states 暂存](slides/32_hidden_states_extraction.jpg)
+![假 EAGLE-3 + KV cache 充当 hidden states 暂存](slides/32_hidden_states_extraction.webp)
 
 Fynn：多数现代算法训练需要 **verifier hidden states**。旧路径用 Transformers 现场抽，又慢又难扩。目标：让 **vLLM 本身**高效吐出 hidden，并接入训练。
 
@@ -533,7 +533,7 @@ Fynn：多数现代算法训练需要 **verifier hidden states**。旧路径用 
 
 ## 24. Online / Offline / Hybrid 训练
 
-![Online 与 Offline 训练数据路径对照](slides/33_online_offline_hybrid.jpg)
+![Online 与 Offline 训练数据路径对照](slides/33_online_offline_hybrid.webp)
 
 两种经典做法：
 
@@ -549,7 +549,7 @@ Speculators：**两者都支持**，数据格式尽量统一；并支持 **Hybri
 
 ## 25. Live Demo：25 分钟训出 Qwen3-8B DFlash 并服务
 
-![Demo 标题页](slides/34_demo_title.jpg)
+![Demo 标题页](slides/34_demo_title.webp)
 
 回到开场 kickoff 的作业。Fynn 展示：
 
@@ -561,7 +561,7 @@ Speculators：**两者都支持**，数据格式尽量统一；并支持 **Hybri
 
 ### Trackio 曲线
 
-![Trackio：训练/验证 accuracy 与 loss](slides/39_demo_trackio_dashboard.jpg)
+![Trackio：训练/验证 accuracy 与 loss](slides/39_demo_trackio_dashboard.webp)
 
 - 刷新 Trackio 看 **Qwen3** demo run：平均 accuracy、per-position accuracy 上升，loss 下降；validation 同向；
 - 规模诚实说明：约 **5k** samples、只跑约 **20 分钟**——会过拟合，不是 SOTA，但足以现场验证管线。
@@ -570,7 +570,7 @@ Speculators：**两者都支持**，数据格式尽量统一；并支持 **Hybri
 
 训练收尾后目录中有各 epoch checkpoint，以及指向最佳 epoch 的 **`checkpoint-best` symlink**（本场最佳为 **epoch 3**）。
 
-![vLLM serve 基座 Qwen3-8B](slides/40_demo_serve_base.jpg)
+![vLLM serve 基座 Qwen3-8B](slides/40_demo_serve_base.webp)
 
 并排启动：
 
@@ -581,11 +581,11 @@ Speculators：**两者都支持**，数据格式尽量统一；并支持 **Hybri
 
 ### 并排 benchmark
 
-![简易 speculative decoding benchmark：Model Configuration 弹窗（尚未出结果）](slides/41_demo_speedup_chart.jpg)
+![简易 speculative decoding benchmark：Model Configuration 弹窗（尚未出结果）](slides/41_demo_speedup_chart.webp)
 
-![基座与投机模型并排生成](slides/42_demo_side_by_side.jpg)
+![基座与投机模型并排生成](slides/42_demo_side_by_side.webp)
 
-![接受率与吞吐对比读数](slides/43_demo_acceptance_metrics.jpg)
+![接受率与吞吐对比读数](slides/43_demo_acceptance_metrics.webp)
 
 简易 benchmark 同 prompt 并排跑。现场观察：
 
@@ -597,18 +597,18 @@ Speculators：**两者都支持**，数据格式尽量统一；并支持 **Hybri
 
 ## 26. 参与 Speculators 与社区 CTA
 
-![Learn More and Get Involved](slides/35_learn_more_get_involved.jpg)
+![Learn More and Get Involved](slides/35_learn_more_get_involved.webp)
 
 - Speculators repo：https://github.com/vllm-project/speculators/
 - Slack：`#sig-spec-decode`、`#speculators`
 - **新**：SIG meeting **每周四 15:30 ET**
 - HF Collection：https://huggingface.co/collections/RedHatAI/speculator-models
 
-![Get involved with the vLLM Community](slides/36_community_cta.jpg)
+![Get involved with the vLLM Community](slides/36_community_cta.webp)
 
 标准号召：审 PR / 聊 RFC / good first issue；录播邮件反馈；加入 `slack.vllm.ai`；Red Hat 招聘 vLLM 工程师。
 
-![Thank you：两周后再见](slides/37_thank_you.jpg)
+![Thank you：两周后再见](slides/37_thank_you.webp)
 
 收尾页列出 Michael、Saša、Fynn、Helen、Matt。下期预告在议程页：**June 25 — vLLM Semantic Router**。
 

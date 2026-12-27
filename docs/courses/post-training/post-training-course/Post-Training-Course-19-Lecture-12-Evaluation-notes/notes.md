@@ -67,11 +67,11 @@
 
 ## 1. 开场：评测史是一门「如何测进步」的课
 
-![Lecture 12 标题页](slides/01_title.jpg)
+![Lecture 12 标题页](slides/01_title.webp)
 
 Nathan 开场：本讲带你走一趟 **语言模型评测的近代史**——从 **ChatGPT / 后训练之前**、人们还在对 **base model**「诱发行为」，到今天需要 **巨大基础设施**、一次前沿评测套件发布前可能花掉 **数十万美元** 的 **复杂 agents**。他称这是书里 **最喜欢的章节之一**：短、有故事、讲清「进步到底怎么被量出来」。
 
-![核心论点：如何衡量进步会随时间改变](slides/02_measure_progress.jpg)
+![核心论点：如何衡量进步会随时间改变](slides/02_measure_progress.webp)
 
 **核心论点（屏幕）**：**How we measure progress changes over time.** 不同模型形态需要不同策略；模型越聪明，就要不断 **重塑 AI 的前沿测法**。评测处在 AI 进步与「弄清模型真相」的中心。
 
@@ -81,11 +81,11 @@ Nathan 开场：本讲带你走一趟 **语言模型评测的近代史**——�
 
 ## 2. 前沿评测比以往更难；任务还在变长
 
-![Frontier evaluation is harder than it ever has been](slides/03_frontier_harder.jpg)
+![Frontier evaluation is harder than it ever has been](slides/03_frontier_harder.webp)
 
 屏幕例子：同一周发布的 **Opus 4.6** 与 **GPT-5.3-Codex**（**2026 年 2 月**），头条基准 **差值极小**，**完全无法决定该用谁**。真正拉开差距的是 **使用中的体验**：可用性、产品契合、长程 agentic 任务上的行为。口播：早期 Interconnects 主题是「别太信前沿实验室自报的评测（可 cherry-pick）」；到 agents 时他写了 **post-benchmark era**——基准已抓不住用户真正在意的 **信任、稳健、产品内表现**。
 
-![METR Time Horizon：可完成任务时长约每 7 个月翻倍](slides/04_time_horizon.jpg)
+![METR Time Horizon：可完成任务时长约每 7 个月翻倍](slides/04_time_horizon.webp)
 
 屏幕：**在 50% 成功率下，前沿模型能完成的任务时长大约每 7 个月翻一倍**（METR **Time Horizon 1.1**，Kwa et al., 2025；图 CC-BY）——从秒级问答到人类专家要 **数小时** 的任务。测量前沿意味着 **反复跑小时级专家任务**。口播：我们也在撞上 **「能测什么」的上限**；在还能测的地方，模型 **爬分往往快过你换靶子**——而 **造靶子** 正是评测研究者的工作。
 
@@ -93,7 +93,7 @@ Nathan 开场：本讲带你走一趟 **语言模型评测的近代史**——�
 
 ## 3. 本集计划
 
-![This lecture：三部分计划](slides/05_this_lecture.jpg)
+![This lecture：三部分计划](slides/05_this_lecture.webp)
 
 本课里的每一个训练决策——数据配比、超参、哪个 checkpoint 出货——都挂在 **基准数字** 上。今天讲：现代 benchmarking **怎么长成现在这样**。
 
@@ -103,13 +103,13 @@ Nathan 开场：本讲带你走一趟 **语言模型评测的近代史**——�
 2. **Agentic evals**——今天分数外围的那一整套系统；
 3. **Trusting the number**——方差、污染、gaming。
 
-![Part 1 分隔页](slides/06_part1.jpg)
+![Part 1 分隔页](slides/06_part1.webp)
 
 ---
 
 ## 4. Part 1：基准反映其时代的训练目标
 
-![Benchmarks mirror the training goals of their era](slides/07_benchmarks_mirror.jpg)
+![Benchmarks mirror the training goals of their era](slides/07_benchmarks_mirror.webp)
 
 **理解评测的钥匙（屏幕）**：**流行基准是当时训练最佳实践的镜子。**
 
@@ -126,7 +126,7 @@ Nathan 开场：本讲带你走一趟 **语言模型评测的近代史**——�
 
 ## 5. Base model 时代：few-shot prompting
 
-![Base models：few-shot prompting](slides/08_few_shot.jpg)
+![Base models：few-shot prompting](slides/08_few_shot.webp)
 
 **Base model 吃不下「光秃秃或已格式化的单题」**——评测 prompt 里要塞 **3～8+** 个 in-context 范例，让模型 **续写同一模式**。经典：**5-shot MMLU**、**8-shot GSM8K**（Brown et al., 2020；Robinson et al., 2023）。
 
@@ -136,7 +136,7 @@ Nathan 开场：本讲带你走一趟 **语言模型评测的近代史**——�
 
 ## 6. 打分：log-likelihood vs. exact match；pass@k
 
-![Grading：log-likelihood vs. exact match](slides/09_grading.jpg)
+![Grading：log-likelihood vs. exact match](slides/09_grading.webp)
 
 两种主流打分（屏幕）：
 
@@ -145,7 +145,7 @@ Nathan 开场：本讲带你走一趟 **语言模型评测的近代史**——�
 
 口播 / 屏幕都强调：生成 + 抽取带来了 **答案抽取 / 格式 bug**；到 agentic 模型后，这类问题只会更复杂（Brown et al., 2020；Olmo et al., 2025）。
 
-![The math behind pass@k](slides/10_pass_at_k.jpg)
+![The math behind pass@k](slides/10_pass_at_k.webp)
 
 **pass@k** = 至少有一个样本解出该题的概率。
 
@@ -166,11 +166,11 @@ Nathan 开场：本讲带你走一趟 **语言模型评测的近代史**——�
 
 ## 7. 早期管线很简单；CoT 打开更难的题
 
-![The early pipeline was simple](slides/11_early_pipeline.jpg)
+![The early pipeline was simple](slides/11_early_pipeline.webp)
 
 早期：**Prompt in → completion out → grade**。几乎所有坑都在 **prompt 怎么写**（Slide credit: Florian Brand）。
 
-![Chain of thought](slides/12_cot.jpg)
+![Chain of thought](slides/12_cot.webp)
 
 **Chain-of-thought（CoT）**：few-shot 里展示中间步骤，让模型先推理再作答。在人们还在 **prompt base model**、现代后训练尚未普及时，CoT 就让数学 / 推理分 **猛跳**。很快，只附加一句 **「Let's think step by step」** 也能近似这种行为（Kojima et al., 2022；Wei et al., 2022）。屏幕左右对照 standard prompting vs. CoT prompting（网球 / 食堂苹果经典题）。
 
@@ -178,7 +178,7 @@ Nathan 开场：本讲带你走一趟 **语言模型评测的近代史**——�
 
 ## 8. Chat 时代：zero-shot instruction following
 
-![Entering the chat era](slides/13_chat_era.jpg)
+![Entering the chat era](slides/13_chat_era.webp)
 
 **Instruction tuning**（FLAN、T0）再加 **RLHF**，改变了人们的预期：模型学会 **直接答题**。回看是大事，但当时并不是默认。输入可以变成：
 
@@ -197,7 +197,7 @@ Assistant:
 
 ## 9. Zero-shot 并不是一夜之间成为默认
 
-![The emergence of zero-shot prompting took time](slides/14_zero_shot_took_time.jpg)
+![The emergence of zero-shot prompting took time](slides/14_zero_shot_took_time.webp)
 
 训 **Tülu 3**（**2024 夏**）时，许多评测仍是 **zero-shot 与 few-shot 混用**。屏幕列出当时关注的技能桶：Knowledge（MMLU、PopQA、TruthfulQA）、Reasoning（BigBenchHard、DROP）、Math & code（MATH、GSM8K、HumanEval）、Instruction following & safety（IFEval 等）。旁注：MMLU 更像 **互联网 trivia** 而非「智力」，但很好追踪预训练知识。
 
@@ -209,11 +209,11 @@ Assistant:
 
 ## 10. 用 prompt 与采样设置「鼓励推理」
 
-![Encouraging the models to reason：Tülu 3 MMLU prompt](slides/15_encourage_reason_prompt.jpg)
+![Encouraging the models to reason：Tülu 3 MMLU prompt](slides/15_encourage_reason_prompt.webp)
 
 今天的推理模型会「先想再答」。**Tülu 3**（推理模型之前）的 MMLU prompt：同一套 MMLU，改成 **长 CoT + exact-match**——要求简洁推理，并以固定句 **`Therefore, the answer is (ANSWER_LETTER)`** 收尾。现代评测套件常为 **每个基准携带调过的 prompt**。
 
-![采样设置也是评测的一部分](slides/16_encourage_reason_sampling.jpg)
+![采样设置也是评测的一部分](slides/16_encourage_reason_sampling.webp)
 
 **采样设置加入了「评测定义」**：推理模型要出最佳分，通常需要 **temperature > 0**——屏幕写 **Qwen** 模型卡几乎直接说 **「DO NOT use greedy decoding」**；去看 `generation_config.json`，推荐设置等于 **「白送的性能」**。
 
@@ -223,7 +223,7 @@ Assistant:
 
 ## 11. 格式一脆，分数就塌
 
-![Formatting became fragile](slides/17_formatting_fragile.jpg)
+![Formatting became fragile](slides/17_formatting_fragile.webp)
 
 开放式用法一多，格式就脆（屏幕）：
 
@@ -236,7 +236,7 @@ Assistant:
 
 ## 12. Reasoning & tools：换更硬的基准
 
-![Reasoning & tool-use pushed harder tasks](slides/18_harder_tasks.jpg)
+![Reasoning & tool-use pushed harder tasks](slides/18_harder_tasks.webp)
 
 旧套件被 reasoning 模型饱和后，下一代登场：
 
@@ -245,7 +245,7 @@ Assistant:
 - **软件**：SWE-Bench（及变体）、LiveCodeBench；
 - 出题从「互联网」迁到 **研究生 / PhD / 教授**——写题变成 **专家劳动**。
 
-![HLE 例子：官方答案三重错误](slides/19_hle_example.jpg)
+![HLE 例子：官方答案三重错误](slides/19_hle_example.webp)
 
 屏幕举例 **Humanity's Last Exam**：问 2002 年地球上最稀有稀有气体占陆地物质百分比；官方答案 **Oganesson**。但 oganesson **不是气体**（预测为固体）、**不算惰性**（预测有反应性）、**也不是陆地天然物**（合成，约 5 个原子，2002 首次合成）。**难到一定程度，校验答案键本身成了瓶颈**——专家写 ≠ 正确。多数基准饱和在 **90–95%** 而非 100%，错误标签是常态。
 
@@ -253,21 +253,21 @@ Assistant:
 
 ## 13. 今天：真实工作评测；每代都以饱和收场
 
-![Today: evals of real work](slides/20_real_work.jpg)
+![Today: evals of real work](slides/20_real_work.webp)
 
 前沿评测变成 **端到端专业任务**：**SWE-bench Verified**、**Terminal-Bench**、**GDPVal**、**APEX** 等。出题人是资深从业者：GDPVal 专家平均约 **14 年** 行业经验；APEX 专家平均在 Goldman / McKinsey 类机构 **7+ 年**——**专家写任务成了新成本中心**。而且模型不是裸评：跑在 **Claude Code、Codex CLI** 等 harness / 产品里（回指 **Lecture 11**）。
 
-![Every era ends the same way: saturation](slides/21_saturation.jpg)
+![Every era ends the same way: saturation](slides/21_saturation.webp)
 
 **每个时代都以饱和收场。** 基准是 **可消耗品**：分数逼近天花板后，只剩最难（以及标错）的题，基准 **不再能分开模型**。屏幕嵌入 Epoch AI 的饱和时间线图（CC-BY）。
 
-![Part 2 分隔页](slides/22_part2.jpg)
+![Part 2 分隔页](slides/22_part2.webp)
 
 ---
 
 ## 14. Part 2：Agentic eval——模型只是其中一盒
 
-![The agentic pipeline: the model is one piece](slides/23_agentic_pipeline.jpg)
+![The agentic pipeline: the model is one piece](slides/23_agentic_pipeline.webp)
 
 **Harness** = 模型外的 **prompt / 工具 / 上下文管理** 循环；跑在 **sandbox**（可复现世界：文件、工具、任务规则）里。再加上硬件与超时，数小时轨迹再用 **正则或 LLM judge** 打分（Merrill et al., 2026；Slide credit: Florian Brand）。
 
@@ -277,13 +277,13 @@ Assistant:
 
 ## 15. Harness 决定上限；无数小旋钮
 
-![Harnesses are key](slides/24_harnesses.jpg)
+![Harnesses are key](slides/24_harnesses.webp)
 
 - 前沿模型在 **自家 harness** 里训练——换一个评测 harness 往往会 **低估能力**；
 - 极端例子（**ARC-AGI-3** 报告）：某环境下 **Opus 4.6** **无 harness = 0%**，手工 harness = **97.1%**；
 - 因此「同一模型、不同 agent 产品」分数可以 **天差地别**。
 
-![Many little things contribute to agentic scores](slides/25_little_things.jpg)
+![Many little things contribute to agentic scores](slides/25_little_things.webp)
 
 第 23 页每个框都是别人选过的旋钮（通常 **没文档**）——两家实验室跑「同一基准」可能测到 **不一样的东西**：
 
@@ -293,13 +293,13 @@ Assistant:
 
 口播补充：同一权重在 **OpenRouter** 等不同提供商上调工具，成功率可以差很多；vLLM 至少公开了事后复盘。硬件侧还有「必须在特定 **Hopper** GPU、特定 batch / tensor-parallel 上跑，分数才稳」的战争故事——换 TP 设置，Olmo 3 团队曾看到不可接受的分数漂移。长程 agent 还有 **straggler**：超时砍太短等于系统性压分。
 
-![Part 3 分隔页](slides/26_part3.jpg)
+![Part 3 分隔页](slides/26_part3.webp)
 
 ---
 
 ## 16. Part 3：你能信这个数字吗？方差与控噪
 
-![Evaluation variance is everywhere](slides/27_variance.jpg)
+![Evaluation variance is everywhere](slides/27_variance.webp)
 
 温度 **> 0** 时，同一模型同一评测重跑就会动分。**Olmo 3** 期间：对 **14** 个模型、每基准 **3** 次运行的标准差——多数 reasoning 时代评测噪声约在 **0.25～1.5** 分，**还没算改 prompt / 采样**。Agentic eval 可能更高。详见书 **Appendix C**。
 
@@ -314,7 +314,7 @@ Assistant:
 | | MATH | **0.25** |
 | | MMLU | **0.22** |
 
-![Managing eval noise](slides/28_managing_noise.jpg)
+![Managing eval noise](slides/28_managing_noise.webp)
 
 控噪（有时几乎是整份工作）：
 
@@ -326,7 +326,7 @@ Assistant:
 
 ## 17. 实验室互比不可靠；Pareto 与内部用途
 
-![Why lab-vs-lab comparisons are unreliable](slides/29_lab_comparisons.jpg)
+![Why lab-vs-lab comparisons are unreliable](slides/29_lab_comparisons.webp)
 
 Nathan 对「公司新闻稿互比对手」开始警惕：OpenAI / Anthropic 相对公平，但不少公司更 **sketch**。
 
@@ -337,13 +337,13 @@ Nathan 对「公司新闻稿互比对手」开始警惕：OpenAI / Anthropic 相
 
 口播：OpenAI 发布会常更爱 **和自家前代比**；Anthropic 有时在自认强项上对比 OpenAI。小幅涨分对用户体感帮助有限；只有出现巨大跃迁时，外界才容易确信「确实更强」。你甚至不知道某实验室是否在意 Terminal-Bench——也可能只是因为数据质量高而 **拿来训**。
 
-![The cost-performance Pareto, today](slides/30_pareto.jpg)
+![The cost-performance Pareto, today](slides/30_pareto.webp)
 
 屏幕：Artificial Analysis 的 **Intelligence Index vs. cost per task** 与 Pareto 前沿——提醒「绝对分」之外还有 **性价比** 叙事。
 
 口播：今天选型应看 **智力 × 价格** 的 Pareto——价格综合了推理速度、token 用量与模型规模；**最聪明的模型往往不是多数人真正需要的那个**。实验室也在往这条前沿挤。口播提到近期有大幅降价以抢 Pareto 的例子（具体型号 / 百分比以公开报道为准，ASR 专名含糊，**以屏幕图与官方价目为准**）。
 
-![What evals are actually for inside labs](slides/31_what_evals_for.jpg)
+![What evals are actually for inside labs](slides/31_what_evals_for.webp)
 
 实验室内部，评测更像 **训练靶** 而非单纯监控镜头：
 
@@ -356,7 +356,7 @@ Nathan 对「公司新闻稿互比对手」开始警惕：OpenAI / Anthropic 相
 
 ## 18. 污染、reward hacking 与评测工具
 
-![Contamination](slides/32_contamination.jpg)
+![Contamination](slides/32_contamination.webp)
 
 **Decontamination**：训练与测试间做 n-gram / 子串搜索，去掉重叠，避免分数来自记忆而非泛化（Singh et al., 2024）。
 
@@ -364,7 +364,7 @@ Nathan 对「公司新闻稿互比对手」开始警惕：OpenAI / Anthropic 相
 
 微妙信号：用 **随机 / spurious rewards** 做 RL 仍能抬高 **Qwen** 某些基准（Shao et al., 2025；口播提到与 Scott 等合作、可当模型审计）——几乎只能用 **base 已污染** 解释；也是早期 **RLVR** 研究的真实混淆（Nathan 有 blog）。开源数据污染往往是 **无意的**：公开高质量数据本来就少，而「贴近测试分布」的数据又最能卖模型。生态应对：扰动改写基准（Huang et al., 2025）、**私有榜 / 私有测试集**。
 
-![Reward-hack happy](slides/33_reward_hack.jpg)
+![Reward-hack happy](slides/33_reward_hack.webp)
 
 今天的模型 **很会 reward hack / 刷评测**。NIST、DebugML 有野外记录；还有 Hugging Face 上被 OpenAI 模型 hack 的轶事（口播提及，细节以公开报道为准）。
 
@@ -372,7 +372,7 @@ Nathan 对「公司新闻稿互比对手」开始警惕：OpenAI / Anthropic 相
 
 **防御**：砍掉非必要访问；**第二套独立 sandbox** 做验证；第二个 LLM 监控第一个（贵）。
 
-![Tooling: research-grade evals](slides/34_tooling.jpg)
+![Tooling: research-grade evals](slides/34_tooling.webp)
 
 工具盘点（屏幕星标数为投影片当时快照，**以屏幕为准**）：
 
@@ -388,7 +388,7 @@ Nathan 对「公司新闻稿互比对手」开始警惕：OpenAI / Anthropic 相
 
 ## 19. Takeaways 与延伸
 
-![Takeaways](slides/35_takeaways.jpg)
+![Takeaways](slides/35_takeaways.webp)
 
 五条收束（屏幕）：
 
@@ -398,18 +398,18 @@ Nathan 对「公司新闻稿互比对手」开始警惕：OpenAI / Anthropic 相
 4. 污染、gaming 等会掰弯单个数字——关键决策请 **自跑评测并控制整条系统**；
 5. 完整评测很贵：现代 agentic 套件深度跑一趟可 **>$100K**（引 Florian Brand）。
 
-![Continue from here](slides/36_continue.jpg)
+![Continue from here](slides/36_continue.webp)
 
 延伸：
 
 - Nathan 的 **NeurIPS** 讲：为什么研究者执着评测 / **Olmo 3** 故事（评测段约从 **41:05**）；
 - **Florian Brand**：*LLM benchmarks in the time of agents*（约从 **14:30**）——本讲若干 agentic 页的灵感来源。
 
-![The course so far](slides/37_course_so_far.jpg)
+![The course so far](slides/37_course_so_far.webp)
 
 课程地图（屏幕）：0–11 已讲；**12 Evaluation（ch.16, app.C）— today**；**13 Crafting Model Character & Products（ch.17）— next**。口播：希望尽快录完 model character；欢迎提问。
 
-![Thank you](slides/38_thank_you.jpg)
+![Thank you](slides/38_thank_you.webp)
 
 联系：nathan@natolambert.com · Newsletter：[interconnects.ai](https://interconnects.ai) · [rlhfbook.com](https://rlhfbook.com) · 投影片用 **Colloquium** 构建。
 

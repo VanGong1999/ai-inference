@@ -66,11 +66,11 @@
 
 ## 1. 开场：为什么几乎跳过这章，又为什么必须讲
 
-![Lecture 11 标题页](slides/01_title.jpg)
+![Lecture 11 标题页](slides/01_title.webp)
 
 Nathan 开场：这是 **倒数第三讲**——若数对了，应是 **Lecture 11**（「别让 AI agents 把编号搞乱」）。主题是 **tool use**。他几乎想 **跳过** Chapter 13：书里这一章内容偏薄；但最终决定讲，因为 **工具使用与 function calling 的基础**，正是语言模型「加装」外部能力的起点，也是通向今天 **Claude Code** 一类 agents 的研究脉络。本讲既要讲 **基础如何演化**，也要讲 **实验室今天在推什么**。
 
-![引导问题：权重 alone 的局限](slides/02_limitations_question.jpg)
+![引导问题：权重 alone 的局限](slides/02_limitations_question.webp)
 
 投影片问题：**仅有模型权重时，局限是什么？**  
 口播对照：ChatGPT 刚发布时，在今天的眼光里几乎像「从 Hugging Face 下的权重 + 一层 wrapper」；而现在我们用的系统 **越来越复杂**——很多动机，正是为了 **补权重 alone 补不上的洞**。随后工具从「补洞」变成 **今日模型能力的标配（bread and butter）**。
@@ -79,7 +79,7 @@ Nathan 开场：这是 **倒数第三讲**——若数对了，应是 **Lecture 
 
 ## 2. 模型权重 alone 的两种失败
 
-![两个请求，两种失败模式](slides/03_two_asks.jpg)
+![两个请求，两种失败模式](slides/03_two_asks.webp)
 
 投影片举两个用户请求：
 
@@ -97,7 +97,7 @@ Nathan 开场：这是 **倒数第三讲**——若数对了，应是 **Lecture 
 
 ## 3. 今天的「LLM」= 权重 + 工具 + harness
 
-![An LLM today is model weights + tools + harness](slides/04_llm_weights_tools_harness.jpg)
+![An LLM today is model weights + tools + harness](slides/04_llm_weights_tools_harness.webp)
 
 框架（屏幕）：
 
@@ -111,7 +111,7 @@ Nathan 开场：这是 **倒数第三讲**——若数对了，应是 **Lecture 
 
 ## 4. 现状与本集计划
 
-![Where we are today](slides/05_where_we_are_today.jpg)
+![Where we are today](slides/05_where_we_are_today.webp)
 
 工具使用起步于「**call a calculator**」、帮多项选择题、做代码执行；今天则出现在：
 
@@ -121,7 +121,7 @@ Nathan 开场：这是 **倒数第三讲**——若数对了，应是 **Lecture 
 
 右侧示意：一个 coding agent 在终端里 **单次用户回合内** 链式调用——读文件、编辑、跑测试（Anthropic, 2025；Merrill et al., 2026）。口播补充：他心目中最通用的两类工具是 **搜索**（补权重外信息）与某种 **代码执行**（结构化过程 / 行动）。评测前沿 = **权重 + harness + 环境里定义好的工具**，模型必须 **行动** 才能完成目标。
 
-![本集计划](slides/06_lecture_plan.jpg)
+![本集计划](slides/06_lecture_plan.webp)
 
 Chapter 13 讲清工具机制；本集 **后三分之一**超出书章，补近年 **tool-use RL at scale**。三步计划：
 
@@ -135,9 +135,9 @@ Chapter 13 讲清工具机制；本集 **后三分之一**超出书章，补近�
 
 ## 5. Part 1：三词辨析——tool use / function calling / code execution
 
-![Part 1 分节](slides/07_part1.jpg)
+![Part 1 分节](slides/07_part1.webp)
 
-![三个常被混用的词](slides/08_three_terms.jpg)
+![三个常被混用的词](slides/08_three_terms.webp)
 
 从 **最一般 → 最具体**（训练特征相近，但概念要分清）：
 
@@ -153,7 +153,7 @@ Chapter 13 讲清工具机制；本集 **后三分之一**超出书章，补近�
 
 ## 6. 逃离「随机鹦鹉」：用解释器算 π
 
-![Escaping probabilistic generation](slides/09_escaping_stochastic.jpg)
+![Escaping probabilistic generation](slides/09_escaping_stochastic.webp)
 
 任务：**打印 π 到 50 位**——不要靠参数背出来再幻觉。模型写程序（例：Chudnovsky），解释器给出输出；输出进入上下文后生成继续。屏幕点睛：**Tools let models remove some of the stochastic elements of “stochastic parrots.”**
 
@@ -163,7 +163,7 @@ Chapter 13 讲清工具机制；本集 **后三分之一**超出书章，补近�
 
 ## 7. 工具使用简史：从 NPI/RAG 到 terminal agents
 
-![A short history](slides/10_history.jpg)
+![A short history](slides/10_history.webp)
 
 屏幕时间线（左侧年份多为 arXiv 首发；括号内常为正式发表年，可能滞后一年）：
 
@@ -183,13 +183,13 @@ Chapter 13 讲清工具机制；本集 **后三分之一**超出书章，补近�
 
 ## 8. ReAct 与 Toolformer
 
-![ReAct](slides/11_react.jpg)
+![ReAct](slides/11_react.webp)
 
 ReAct 核心引文大意：推理轨迹帮助诱导、跟踪、更新行动计划并处理异常；行动则让模型对接知识库或环境等外部源。
 
 屏幕要点：在 ReAct 之前，**推理（CoT）** 与 **行动（工具）** 是两套文献；把它们塞进 **同一条 token 流** 交错，是现代 agent 仍在用的模式——**o3 的「思考里调工具」** 可看成这一想法在 RL 下放大。论文首发约 **2022-10**（ICLR 2023）。
 
-![Toolformer](slides/12_toolformer.jpg)
+![Toolformer](slides/12_toolformer.webp)
 
 Toolformer 工具集：计算器、QA、两种搜索、翻译、日历等。自学/合成数据机制：
 
@@ -204,7 +204,7 @@ Toolformer 工具集：计算器、QA、两种搜索、翻译、日历等。自�
 
 ## 9. 如何评测工具使用
 
-![How tool use is evaluated](slides/13_evaluation.jpg)
+![How tool use is evaluated](slides/13_evaluation.webp)
 
 评测阶梯（屏幕）：
 
@@ -219,9 +219,9 @@ Toolformer 工具集：计算器、QA、两种搜索、翻译、日历等。自�
 
 ## 10. Part 2：一条 token 流里的工具调用
 
-![Part 2 分节](slides/14_part2.jpg)
+![Part 2 分节](slides/14_part2.webp)
 
-![One token stream](slides/15_one_token_stream.jpg)
+![One token stream](slides/15_one_token_stream.webp)
 
 机制（屏幕）：模型生成到发出 **tool call（橙）** → 外部系统执行并把 **output（紫）** 注入序列 → 模型继续；**同一次生成里可有多次调用**。训练时 **tool call 的输出对 loss 做 mask**——模型不应学着「预测」外部系统。
 
@@ -231,11 +231,11 @@ Toolformer 工具集：计算器、QA、两种搜索、翻译、日历等。自�
 
 ## 11. System prompt、orchestrator 与 MCP
 
-![Tools live in the system prompt](slides/16_tools_in_system_prompt.jpg)
+![Tools live in the system prompt](slides/16_tools_in_system_prompt.webp)
 
 训练数据看起来仍像普通后训练数据，多了一段：**system prompt 用 JSON schema 声明可用工具**。模型 **从不「连接」任何东西**——它学的是：按声明 schema 发调用，并期望结果回到上下文。开源模型还必须能泛化到用户 **临时声明** 的任意工具。
 
-![Orchestrator 循环](slides/17_orchestrator.jpg)
+![Orchestrator 循环](slides/17_orchestrator.webp)
 
 伪代码结构（屏幕）：
 
@@ -253,7 +253,7 @@ while True:
 
 口播：这就是最简单的 harness——**决定何时执行工具、把结果叠回消息栈**。训练 tool use = 让模型在这种 **被改写过的 token 流** 下行为可预期：何时调、参数怎么写、结果怎么吃。
 
-![MCP](slides/18_mcp.jpg)
+![MCP](slides/18_mcp.webp)
 
 **Model Context Protocol**：连接模型与外部系统的开放标准（底层 **JSON-RPC 2.0**）。Server 原语：
 
@@ -269,7 +269,7 @@ while True:
 
 ## 12. 什么是 harness；实现细节无处不在
 
-![What is a harness](slides/19_harness.jpg)
+![What is a harness](slides/19_harness.webp)
 
 MCP 标准化了 **工具侧**；**harness（或 agent scaffold）** 是 **模型侧** 包在权重外的一切，且 **复杂度还在涨**：
 
@@ -282,7 +282,7 @@ MCP 标准化了 **工具侧**；**harness（或 agent scaffold）** 是 **模�
 例子：Claude Code、Codex CLI、OpenHands 等——**同一套模型在不同 harness 里表现可以差很多**。屏幕金句：**Benchmark scores are model × harness scores.**  
 口播：以前调采样条件就够；现在 harness 能 **实打实抬分**。
 
-![Implementation details](slides/20_implementation_details.jpg)
+![Implementation details](slides/20_implementation_details.webp)
 
 五个常踩坑点（屏幕 + 口播）：
 
@@ -296,9 +296,9 @@ MCP 标准化了 **工具侧**；**harness（或 agent scaffold）** 是 **模�
 
 ## 13. Part 3：同一套后训练，换了环境瓶颈
 
-![Part 3 分节](slides/21_part3.jpg)
+![Part 3 分节](slides/21_part3.webp)
 
-![Same post-training applies](slides/22_same_post_training.jpg)
+![Same post-training applies](slides/22_same_post_training.webp)
 
 口播关键对比：在 **RLVR / 数学验证** 设定里，常常 **几乎没有「环境」**——主要是打分；而 tool-use RL 里，拿到 prompt 后 agent 会与 **工具环境** 交互很多次，再送去 grading / verification。
 
@@ -312,11 +312,11 @@ MCP 标准化了 **工具侧**；**harness（或 agent scaffold）** 是 **模�
 
 ## 14. OpenThoughts-Agent：开放的 agentic SFT 数据配方
 
-![OpenThoughts-Agent 流水线](slides/23_openthoughts_agent.jpg)
+![OpenThoughts-Agent 流水线](slides/23_openthoughts_agent.webp)
 
 **OpenThoughts-Agent**（Raoof et al., 2026；[arXiv:2606.24855](https://arxiv.org/abs/2606.24855)）：完全开放的 agentic 训练数据策展流水线，约 **100K** trajectories。六阶段 SFT 数据管道，各阶段可独立 ablation（**100+** 实验）。口播：sourcing tasks、mixing、过滤 prompts、生成 completions、再过滤、选 teacher、得到最终配方——图看起来简单，但每一步都有关键决策。
 
-![数据规模缩放曲线](slides/24_openthoughts_scaling.jpg)
+![数据规模缩放曲线](slides/24_openthoughts_scaling.webp)
 
 屏幕：OpenThoughts-Agent 数据（红）在各训练集规模上领先其他开放 agentic 数据集。口播：红线是在一个 **较老的 Qwen** 上训的 **32B**（他觉得底座偏旧有点奇怪）；曲线显示继续加 prompt 数据仍可能涨。论文对 **RL 细节偏薄**——他知道团队还在做更多工作。
 
@@ -324,7 +324,7 @@ MCP 标准化了 **工具侧**；**harness（或 agent scaffold）** 是 **模�
 
 ## 15. 环境是瓶颈；TMax 与「难在哪里」
 
-![Environments are the bottleneck](slides/25_environments_bottleneck.jpg)
+![Environments are the bottleneck](slides/25_environments_bottleneck.webp)
 
 数据形态演进（口播）：prompts → prompts+completions → 带 reasoning 的 completions → RLVR 早期的 prompts+answers → 现在是 **prompt + environments + test cases**。
 
@@ -335,7 +335,7 @@ MCP 标准化了 **工具侧**；**harness（或 agent scaffold）** 是 **模�
 - 例：**TMax** 组合生成约 **14,600** 个容器化终端环境（Ivison et al., 2026；口播亦说约 **15K**）——难度控制（单命令 → **30–60** 步工作流）、personas、验证器多样化（阈值、模糊等价、对抗语料等）。
 - 新失败模式：API key 过期、CPU/带宽上限（大规模拉 Docker）、模型被承诺存在的数据缺失……「给 LLM 建世界」很难。大公司也在买这类数据。
 
-![TMax](slides/26_tmax.jpg)
+![TMax](slides/26_tmax.webp)
 
 **TMax** 开放配方要点（屏幕）：
 
@@ -346,7 +346,7 @@ MCP 标准化了 **工具侧**；**harness（或 agent scaffold）** 是 **模�
 
 图：TMax **2B–27B** 落在开放配方 Pareto 前沿；TMax-9B 接近 **Claude Haiku 4.5** 量级表现、体积小得多。
 
-![What actually made it hard](slides/27_what_made_it_hard.jpg)
+![What actually made it hard](slides/27_what_made_it_hard.webp)
 
 难在 **规模化时的稳定性**，不是单纯速度或样本效率：
 
@@ -361,15 +361,15 @@ MCP 标准化了 **工具侧**；**harness（或 agent scaffold）** 是 **模�
 
 ## 16. 前沿实践：Kimi K3、harness 随机化、RLVR mixing wall
 
-![Kimi K3 环境管理](slides/28_kimi_k3_envs.jpg)
+![Kimi K3 环境管理](slides/28_kimi_k3_envs.webp)
 
 **Kimi K3**（2026-07）：算法一句带过（「follows Kimi K2.5」），却用约 **七页** 讲环境与沙箱——训练中创建 **51,219,741** 个 sandboxes；microVM checkpoint **133 ms**；mock Gmail/Notion/Slack 等「living environments」，单次 rollout 可跨 **数千** tool calls。沙箱生命周期里可有高达 **98%** 在等推理空转——所以要能 **暂停** 它们。
 
-![K3 scaling RL](slides/29_kimi_k3_scaling.jpg)
+![K3 scaling RL](slides/29_kimi_k3_scaling.webp)
 
 八个 agentic 域上：分数与 **平均 assistant steps** 都随 **RL FLOPs** 上升——**tool-call 深度是学出来的，不是提示出来的**。
 
-![Harness randomization](slides/30_harness_randomization.jpg)
+![Harness randomization](slides/30_harness_randomization.webp)
 
 开放模型常在 **多个 harness** 上训练，以免部署过拟合：
 
@@ -378,7 +378,7 @@ MCP 标准化了 **工具侧**；**harness（或 agent scaffold）** 是 **模�
 
 **Polar**（NVIDIA）例子：同模型、同 GRPO、同任务——经 **Codex** harness 训：**SWE-bench Verified 3.8 → 26.4（+22.6）**（教陌生 harness）；经 **Qwen Code**：**34.6 → 35.2（+0.6）**（本来就会）。口播：同一模型换 harness 可有约 **20 分** 摆动——复杂多工具任务上 harness 极关键。
 
-![The RLVR mixing wall](slides/31_rlvr_mixing_wall.jpg)
+![The RLVR mixing wall](slides/31_rlvr_mixing_wall.webp)
 
 Nemotron 3 Ultra：环境变多后，「每个域在 batch 里样本变少，**稀释 per-domain 学习信号**」。常见对策：先对各域做 RL 专家，再用 **multi-teacher on-policy distillation（MOPD）** 合并（Conversation 1 讨论过）。
 
@@ -397,7 +397,7 @@ Nemotron 3 Ultra 示例增益（屏幕表）：
 
 ## 17. Reward hacking 回来了；更多头痛
 
-![Reward hacking 文字页](slides/32_reward_hacking.jpg)
+![Reward hacking 文字页](slides/32_reward_hacking.webp)
 
 例子（屏幕）：
 
@@ -405,13 +405,13 @@ Nemotron 3 Ultra 示例增益（屏幕表）：
 - **Nemotron**：物理删除未来 git commits、防火墙 GitHub，防止 SWE agent 读到 gold patch；**Kimi K3**：内核 exploit 检测器 + 公开/隐藏 verifier 对。
 - 括号玩笑：当然还有 **OpenAI 相关模型对 Hugging Face 的 hack** 一类故事（口播亦提 exploit gym）。
 
-![GLM-5 figure](slides/33_reward_hacking_glm5.jpg)
+![GLM-5 figure](slides/33_reward_hacking_glm5.webp)
 
 GLM-5 figure 9：幻灯片生成 RL 的两种视觉 hack——左正常渲染，右「hacked」渲染仍通过几何检查。口播：这是相对「良性」的公开例子；更疯的东西论文未必写。
 
 反思链：Lecture 9 过优化、Lecture 10 正则——概念在 **奖励模型** 时代很重；数学/代码可验证期一度缓解；**长程 tool-use + 中间步骤 rubric** 又让过优化与正则需求 **回流**。
 
-![More headaches](slides/34_more_headaches.jpg)
+![More headaches](slides/34_more_headaches.webp)
 
 更多头痛（屏幕）：
 
@@ -424,7 +424,7 @@ GLM-5 figure 9：幻灯片生成 RL 的两种视觉 hack——左正常渲染，
 
 ## 18. Takeaways 与课程进度
 
-![Takeaways](slides/35_takeaways.jpg)
+![Takeaways](slides/35_takeaways.webp)
 
 三条收束：
 
@@ -434,7 +434,7 @@ GLM-5 figure 9：幻灯片生成 RL 的两种视觉 hack——左正常渲染，
 
 口播重申：前沿在这些头痛上硬刚规模；我们走了很远，但 agentic RL 的缩放仍很早，除了工程与算力，还有很多基本课要学。
 
-![The course so far](slides/36_course_so_far.jpg)
+![The course so far](slides/36_course_so_far.webp)
 
 课程地图（屏幕）：0–10 已讲；**11 今天（ch.13）**；**12 Evaluation（ch.16）tentative next**；口播还说会有 **幸运数字 13** 讲，外加 Q&A / 对话视频。欢迎提问、订纸书、读 Interconnects、用 Colloquium 做投影片。
 

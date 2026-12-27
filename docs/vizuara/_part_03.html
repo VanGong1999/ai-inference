@@ -44,7 +44,7 @@
 <h2>自回归循环，一张图</h2>
 <h3>5.1：朴素推理长什么样</h3>
 <p>推理始于一个<strong>提示（prompt）</strong>，即用户提供的一串输入 token。“The next day is”在某个词表下被 tokenize 成类似 <code>[0, 1, 2, 3]</code> 的东西。模型的任务是产生下一个 token，把它追加到序列末尾，然后重复，直到某个停止条件（特殊的 <code>&lt;end&gt;</code> token、最大长度、用户取消）触发。</p>
-<p><img alt="图 5.1：自回归 decode 循环" src="figures/ch05-fig1-autoregressive-loop/final.png">
+<p><img alt="图 5.1：自回归 decode 循环" src="figures/ch05-fig1-autoregressive-loop/final.webp">
 <em>图 5.1.</em> 水平流程中的四个方框。方框 1：“到目前为止的输入 token。”方框 2：“Transformer 前向传播。”方框 3：“词表上的 logits。”方框 4：“采样下一个 token。”一条弯曲箭头从方框 4 绕回方框 1，标注为“追加并重复”。</p>
 <p>图 5.1 是对自回归生成最简单可能的描述。循环的每一步：</p>
 <ol>
@@ -81,7 +81,7 @@
 <h2>冗余藏在哪里</h2>
 <h3>5.3：追踪两次相同的计算</h3>
 <p>考虑一个玩具系统上连续的两个 decode 步骤：从 N=4 个 token 到 N=5 个 token。4 token 的提示是“The next day is.”在第一次前向传播之后，我们采样下一个 token；假设它是“bright.”现在我们要对“The next day is bright.”做前向传播。</p>
-<p><img alt="图 5.2：朴素推理在每一步重新计算所有东西" src="figures/ch05-fig2-naive-recomputes-everything/final.png">
+<p><img alt="图 5.2：朴素推理在每一步重新计算所有东西" src="figures/ch05-fig2-naive-recomputes-everything/final.webp">
 <em>图 5.2.</em> 三个堆叠的 Q、K、V 矩阵快照，分别在 decode 步骤 T=4、T=5 和 T=6。在 T=4，每个矩阵有 4 行（每个 token 一行）。在 T=5，每个矩阵有 5 行，前 4 行被高亮为相同的浅薰衣草色，新的第 5 行是更深的色调。在 T=6，同样的模式，6 行。下方标注：“Q、K、V 的前几行在每一步都从头重新计算。这是被浪费的工作。”</p>
 <p>仔细看 图 5.2。在步骤 T=4，模型计算了各 4 行的 Q、K、V 矩阵，每个 token 一行。在步骤 T=5，它必须产生各 5 行的 Q、K、V 矩阵，同样是每个 token 一行。前 4 行（The、next、day、is）在 T=4 和 T=5 之间是相同的，因为它们由相同的输入（同样的四个 token 嵌入）乘以相同的权重矩阵（<code>W_Q</code>、<code>W_K</code>、<code>W_V</code>，在训练时冻结）计算而来。<strong>无论 Q、K、V 在 T=4 是什么，在 T=5 那四行都完全相同。</strong>只有第五行（对应“bright”）是真正新的。</p>
 <p>然而在朴素循环里，模型在 T=5 重新计算了全部 5 行。那 4 行没有变化的还是被重新计算了。然后在 T=6，它重新计算 6 行，其中 5 行没有变。依此类推。重新计算的成本随序列长度线性增长，而每一步的<em>新信息</em>却是恒定的一行。</p>
@@ -95,22 +95,22 @@
 - H = 1 个头，D = 4（头维度）
 - 总共两层；我们追踪一层</p>
 <p><strong>Q 和 K 矩阵。</strong>给定这些输入和冻结的权重矩阵 <code>W_Q</code> 与 <code>W_K</code>，模型产生形状为 (4, 4) 的 Q 和 K。对于本书通用的标准玩具例子，它们的值是：</p>
-<p><img alt="图 5.3：在 T=4 计算 Q 和 K" src="figures/test-matmul-fig1-inputs/final.png">
+<p><img alt="图 5.3：在 T=4 计算 Q 和 K" src="figures/test-matmul-fig1-inputs/final.webp">
 <em>图 5.3.</em> 两个并排的矩阵，各 4 行乘 4 列，行标签为“The”/“next”/“day”/“is”，列标签为 c0/c1/c2/c3。Q 在左侧为浅薰衣草色，K 在右侧为浅薄荷色。</p>
 <p>图 5.3 展示了 4 token 输入的 Q 和 K。Q 的每一行代表一个 token 的“查询（query）”向量，即该 token 在上下文中寻找什么。K 的每一行代表一个 token 的“键（key）”，即它提供什么以供匹配。这些数值是训练好的权重从“The”、“next”、“day”、“is”的输入嵌入中产生的。</p>
 <p><strong>注意力分数。</strong>下一步计算 <code>scores = Q · Kᵀ / √d</code>，对于 N=4、d=4 这是一个 4×4 矩阵。为了计算它，我们首先取 K 的转置：</p>
-<p><img alt="图 5.4：转置 K" src="figures/test-matmul-fig2-transpose/final.png">
+<p><img alt="图 5.4：转置 K" src="figures/test-matmul-fig2-transpose/final.webp">
 <em>图 5.4.</em> K 在左侧（行标签“The”/“next”/“day”/“is”，列标签 c0/c1/c2/c3）。中间有一条淡淡的“转置”箭头。K^T 在右侧（行标签 c0/c1/c2/c3，列标签“The”/“next”/“day”/“is”）。同样的数字，行变成列。</p>
 <p>现在我们把 Q（在左）乘以 K^T（在右）。结果的第 (i, j) 项是 Q 的第 i 行与 K^T 的第 j 列的点积，也就是 Q 的第 i 行与 K 的第 j 行的点积。例如，score[0][0] = “The” 关注 “The”：</p>
-<p><img alt="图 5.5：计算一个单元：score[0][0]" src="figures/test-matmul-fig3-single-cell/final.png">
+<p><img alt="图 5.5：计算一个单元：score[0][0]" src="figures/test-matmul-fig3-single-cell/final.webp">
 <em>图 5.5.</em> 一行中的三个矩阵。Q 在左，第 0 行（“The”）被高亮。K^T 在中间，第 0 列（“The”）被高亮。Scores 在右，只有单元 [0][0] 被填入 0.150。下方是等式：<code>score[0][0] = Q[0] · K[0]ᵀ / √4 = (0.02 + 0.06 + 0.20 + 0.02) / 2 = 0.300 / 2 = 0.150</code>。</p>
 <pre><code>score[0][0] = Q[0] · K[0]ᵀ / √4 = 0.150
 </code></pre>
 <p>把 Q 的第 0 行扫过 Kᵀ 的所有四列，填满 scores 矩阵的第一行：</p>
-<p><img alt="图 5.6：填满 Scores 的第 0 行" src="figures/test-matmul-fig4-first-row/final.png">
+<p><img alt="图 5.6：填满 Scores 的第 0 行" src="figures/test-matmul-fig4-first-row/final.webp">
 <em>图 5.6.</em> Q 在左，第 0 行被高亮。Scores 在右，第 0 行完全填满：[0.150, 0.135, 0.135, 0.110]。Scores 的第 1、2、3 行为空。标注：“Q 第 0 行扫过 K^T 的所有 4 列，填满 Scores 第 0 行。”</p>
 <p>对 Q 的其余三行重复这一过程，填满整个 scores 矩阵：</p>
-<p><img alt="图 5.7：T=4 时的完整 Scores 矩阵" src="figures/test-matmul-fig5-full-scores/final.png">
+<p><img alt="图 5.7：T=4 时的完整 Scores 矩阵" src="figures/test-matmul-fig5-full-scores/final.webp">
 <em>图 5.7.</em> 完整的 4×4 Scores 矩阵。行标签和列标签为“The”/“next”/“day”/“is”。全部 16 个单元都已填满。</p>
 <pre><code>Scores (4 × 4):
          &quot;The&quot;  &quot;next&quot;  &quot;day&quot;   &quot;is&quot;
@@ -128,7 +128,7 @@
 <p><strong>关键问题：每个矩阵的前 4 行在 T=4 和 T=5 之间会变吗？</strong></p>
 <p>不会。绝对不会。它们不可能变。Q 的前 4 行由 X 的前 4 行（“The”、“next”、“day”、“is”的输入嵌入）乘以 W_Q 计算而来。输入嵌入没变（它们来自同样的 token）。W_Q 没变（它被冻结了）。因此 Q 的前 4 行与它们在 T=4 时完全相同。对 K 和 V 同理。</p>
 <p>只有第 5 行是新的，由“bright”的新嵌入乘以冻结的权重矩阵计算而来。</p>
-<p><img alt="图 5.8：冗余可视化：T=4 对比 T=5" src="figures/ch05-fig5-redundancy-visualized/final.png">
+<p><img alt="图 5.8：冗余可视化：T=4 对比 T=5" src="figures/ch05-fig5-redundancy-visualized/final.webp">
 <em>图 5.8.</em> 两个并排的面板。左：T=4 时的 K，4 行浅薰衣草色。右：T=5 时的 K，5 行，前 4 行与左面板完全相同，第 5 行是更深的色调。一个大括号标注为“完全相同，这次计算有 80% 被浪费。”下方是一个镜像的 V 矩阵面板。</p>
 <p>图 5.8 让浪费变得可视化。T=5 时 K 的五分之四行与 T=4 时 K 的四行完全相等。如果我们在 T=4 的计算中<strong>保存</strong>了那四行，就不必在 T=5 重新计算它们。V 同理。</p>
 <p>Q 是有意思的情况。T=5 时 Q 的前 4 行也与 T=4 的前 4 行相同，但<strong>我们不再需要这些行</strong>。Q[0] 到 Q[3] 在 T=4 被用来计算 token 0 到 3 的上下文向量，那些上下文向量产生了 token 1 到 4 的预测（回想第 4 章中的偏移一位）。在 T=5，我们只想产生位置 4 <em>之后</em>的下一个 token。那个预测来自位置 4 的上下文向量，它只需要 Q[4]，即新 token“bright”的查询。</p>
@@ -137,7 +137,7 @@
 <hr>
 <h3>5.6：我们真正需要什么，倒推</h3>
 <p>让我们从所需输出倒推，把这一点形式化。</p>
-<p><img alt="图 5.9：倒推：为下一个 token 我们到底需要什么？" src="figures/ch05-fig6-what-we-actually-need/final.png">
+<p><img alt="图 5.9：倒推：为下一个 token 我们到底需要什么？" src="figures/ch05-fig6-what-we-actually-need/final.webp">
 <em>图 5.9.</em> 三个自上而下的竖直方框。顶部：“目标：预测‘bright’（位置 4）之后的 token。”中间：“我们需要一个 logit 向量，对应位置 4。”底部：“那个 logit 向量来自一个上下文向量，即上下文矩阵的最后一行。”一个大注释箭头：“我们不需要 context 的前 4 行；它们预测了更早的 token，现在已经没用了。”</p>
 <p>下一个 token 的 logits 来自当前位置的上下文向量。位置 4 的上下文向量来自位置 4 的注意力权重（一行，长度 5）乘以完整的 V 矩阵（5 行乘 d 列）。位置 4 的注意力权重来自 Q[4]（一行）乘以 K^T 的所有 5 行，然后做 softmax 归一化。</p>
 <p>所以在 decode 步骤 T=5 我们需要：</p>
@@ -148,7 +148,7 @@
 </ol>
 <p>我们不需要 Q 的任何其他东西。Q[0] 到 Q[3] 在这一步无关紧要。</p>
 <p>如果我们在 T=4 缓存了 K 和 V，那么在 T=5 我们只需要计算每一者的<strong>单个新行</strong>（对应“bright”）并把它追加到缓存中。我们不重新计算 0–3 行。我们也不重新计算任何只依赖于 X[0..3] 的其他东西，特别是不重新计算位置 0–3 的上下文向量，因为它们已经在 T=4 被用来预测各自的下一 token 了。</p>
-<p><img alt="图 5.10：注意力权重 × V = 新 token 的上下文向量" src="figures/ch05-fig7-attention-weights-times-V/final.png">
+<p><img alt="图 5.10：注意力权重 × V = 新 token 的上下文向量" src="figures/ch05-fig7-attention-weights-times-V/final.webp">
 <em>图 5.10.</em> 从左到右的等式：最后一个 token 的注意力权重（1 行 × 5 列）× 完整 V 矩阵（5 行 × 4 列）= “bright”的上下文向量（1 行 × 4 列）。V 上的标注：“我们确实需要完整的 V 矩阵，这就是 V 被缓存的原因。”权重上的标注：“我们只需要一行注意力权重，这就是我们不缓存注意力分数的原因。”</p>
 <p>图 5.10 展示了最后的乘法。注意完整的 V 矩阵被用到了，全部 5 行，因为单个新查询必须关注到所有过去的 token。这就是为什么 V 必须被缓存（所有行跨步骤保留），而注意力分数可以每步只为那一行新查询重新计算。</p>
 <p>这就是一句话策略：</p>
@@ -157,7 +157,7 @@
 </blockquote>
 <hr>
 <h3>5.7：哪些量被缓存，哪些被重新计算</h3>
-<p><img alt="图 5.11：每个 decode 步骤的重新计算 vs 复用" src="figures/ch05-fig8-decision-tree-fresh-vs-reuse/final.png">
+<p><img alt="图 5.11：每个 decode 步骤的重新计算 vs 复用" src="figures/ch05-fig8-decision-tree-fresh-vs-reuse/final.webp">
 <em>图 5.11.</em> 一棵决策树。根：“对于 decode 步骤 T+1 的每个量，我们是全新计算还是从缓存复用？”五个分支：(1) 新 token 的 Q 向量，全新计算；(2) 新 token 的 K 向量，全新计算（然后追加到缓存）；(3) 新 token 的 V 向量，全新计算（然后追加到缓存）；(4) 旧 token 的 K 向量，从缓存复用；(5) 旧 token 的 V 向量，从缓存复用。下方：“每步：计算 3 个新向量，从缓存读取 2(N-1) 个向量。加速随 N 增长。”</p>
 <p>图 5.11 是调度总结。每个 decode 步骤：</p>
 <ul>
@@ -178,7 +178,7 @@
 <hr>
 <h3>5.8：为什么缓存 K 和 V，但不缓存 Q？</h3>
 <p>我们在上面说过了，但值得单独用一节来讲，因为这是那种一旦看清楚就会牢牢记住的东西。</p>
-<p><img alt="图 5.12：为什么缓存 K 和 V 但从不缓存 Q？" src="figures/ch05-fig9-why-not-cache-Q/final.png">
+<p><img alt="图 5.12：为什么缓存 K 和 V 但从不缓存 Q？" src="figures/ch05-fig9-why-not-cache-Q/final.webp">
 <em>图 5.12.</em> 一个 2×2 网格。左上：“Q 扮演什么角色？”，“Q 代表当前 token 在过去中寻找什么。”右上：“Q_i 何时被用到？”，“只在步骤 i，即 token i 被解码时。那一步之后，Q_i 就再也不会被使用。”左下：“K 和 V 扮演什么角色？”，“K 和 V 代表过去的 token 如何向未来的查询描述自己。”右下：“K_i、V_i 何时被用到？”，“K_i 和 V_i 在每一步 i、i+1、i+2、…… 永远都会被使用。”网格下方：“Q 是一次性的。K 和 V 永远被复用。这就是为什么只有 K 和 V 被缓存。”</p>
 <p>图 5.12 中的不对称性正是这种不对称缓存策略的依据。在注意力机制里，Q 来自“当前位置在提问”，而 K 和 V 来自“每一个过去的位置在回答问题”。注意力方程是：</p>
 <pre><code>attention_i  =  softmax(Q[i] · Kᵀ / √d) · V
@@ -189,7 +189,7 @@
 <hr>
 <h3>5.9：FLOP 减少，量化</h3>
 <p>图 5.13 画出了朴素 vs 缓存 decode 的 FLOP 曲线随序列长度的变化。</p>
-<p><img alt="图 5.13：每个 decode 步骤的 FLOP 成本：朴素 vs 有 KV 缓存" src="figures/ch05-fig10-flop-reduction-curve/final.png">
+<p><img alt="图 5.13：每个 decode 步骤的 FLOP 成本：朴素 vs 有 KV 缓存" src="figures/ch05-fig10-flop-reduction-curve/final.webp">
 <em>图 5.13.</em> 一张折线图。X 轴：序列长度 N，从 0 到 4096。Y 轴：每个 decode 步骤的 FLOPs，对数刻度从 10⁶ 到 10¹²。两条曲线，朴素（O(N²·d)，二次上升）和缓存（O(N·d)，线性上升）。在 N=4096 处有一个竖直括号标注“约 1000× 加速”。</p>
 <p>图 5.13 中的差距就是 KV 缓存所弥合的差距。在短序列（N &lt; 100）时，两条曲线很接近，二次项还没占据主导。在 N = 500 时，差距约为 100×。在 N = 4096 时，差距约为 1000×。在长上下文（N = 32K，现代模型常规达到）时，差距约为 10,000×。</p>
 <p>没有 KV 缓存，任何上下文窗口超过几百 token 的 LLM 都无法在交互式延迟下可行。有了 KV 缓存，32K token 很轻松，128K token 是常态。现代聊天产品中的每一项长上下文能力，都追溯到这一个缓存。</p>
@@ -285,18 +285,18 @@ Loop:
 <h2>这台机器，从外到内</h2>
 <h3>6.2：为什么推理在 GPU 上跑，而不是 CPU</h3>
 <p>在我们打开盒子之前，先处理第一个设计问题：为什么要用 GPU？简短答案是：因为 transformer 推理几乎完全是矩阵乘法，而 GPU 把它的晶体管预算花在矩阵乘法硬件上，CPU 却把晶体管预算花在其他一切上。</p>
-<p><img alt="图 6.1：CPU vs GPU 晶体管预算" src="figures/ch06-fig1-cpu-vs-gpu-transistor-budget/final.png">
+<p><img alt="图 6.1：CPU vs GPU 晶体管预算" src="figures/ch06-fig1-cpu-vs-gpu-transistor-budget/final.webp">
 <em>图 6.1.</em> 两块并排的芯片晶片。CPU 晶片显示四个大核心，被一块巨大的 L3 缓存环绕，配有专门的分支预测和乱序执行逻辑。GPU 晶片显示大约 40 个小块——流式多处理器——密集排布，每个小块包含自己的计算单元和寄存器，只有一层薄薄的 L2 缓存。</p>
 <p>图 6.1 是精髓。CPU 被优化为让一个线程尽可能快地跑。它把大部分硅片花在复杂的控制逻辑、分支预测、投机执行、乱序调度，以及用于隐藏主存延迟的大缓存上。这对于有不可预测分支、指针追逐或复杂数据依赖的工作负载是正确的设计。编译器、数据库、操作系统、Web 服务器都依赖它。</p>
 <p>GPU 被优化为在简单、统一的工作上并行运行数千个线程。它几乎不把硅片花在控制或缓存上，而是几乎全部花在计算单元、算术逻辑单元（ALU）、张量核心，以及喂给它们的寄存器上。这对于有大量统一并行工作和规则内存访问模式的工作负载是正确的设计。Transformer 推理正是这样的工作负载：每一层都是矩阵乘法，而每一次矩阵乘法都是数千个可同时运行的独立点积。</p>
 <p>把数字放上来。一块现代 Intel Xeon 大约有 32–64 个核心，也许 128–256 个总算术单元（算上向量宽度之后）。一块 H100 有 132 个流式多处理器，每个有 128 个 FP32 CUDA 核心加四个张量核心，大约 18,432 条算术通道，外加专门的 MAC 硬件。CPU 可以快速启动少量线程；GPU 可以启动十万个线程并让其中大多数保持活跃。</p>
-<p><img alt="图 6.2：CPU vs GPU 在一次 matmul 上" src="figures/ch06-fig2-cpu-vs-gpu-matmul/final.png">
+<p><img alt="图 6.2：CPU vs GPU 在一次 matmul 上" src="figures/ch06-fig2-cpu-vs-gpu-matmul/final.webp">
 <em>图 6.2.</em> 一张条形图。在一个 4096×4096 FP16 矩阵上的矩阵乘法吞吐量。CPU（Intel Xeon，32 核心）：约 1 TFLOPS。GPU（H100 张量核心 FP16）：约 989 TFLOPS。GPU 条上方的括号写着“matmul 上约 1000× 加速”。</p>
 <p>对于一个具体工作负载，图 6.2 量化了这种不对称。一块现代 32 核 Xeon 在 4096×4096 矩阵上跑一个调优良好的 FP16 matmul 大约达到 1 TFLOPS。一块 H100 在其张量核心上跑同样的 matmul 达到 989 TFLOPS。同样的操作。三个数量级。这就是为什么一个装在 RAM 里的 CPU 托管 LLM（例如通过 <code>llama.cpp</code>）对一个 7B 模型只能跑大约每秒 5 个 token，而 GPU 托管的版本在数据中心 GPU 上每个用户能跑到每秒 200–500 个 token。</p>
 <p>这也是 CPU 选项的极限。你可以在 CPU 上跑 LLM，对于低流量或隐私敏感的工作负载，这是合理的选择（见第 20 章对 <code>llama.cpp</code> 和 Ollama 的覆盖）。但你无法<em>扩展</em>它。CPU 无法像 GPU 那样通过把 matmul 部署到许多核心上使它更快——没有足够的并行通道。对于任何超出微不足道规模的推理工作负载，GPU 是正确的答案，本书的每一项技术都假设如此。</p>
 <h3>6.3：设定 roofline 天花板的内存层级</h3>
 <p>GPU 不是一种内存而是好几种，每一种都用容量换取速度。理解这个层级是理解 FlashAttention、PagedAttention 以及每一个操纵数据驻留位置的技术的前提。</p>
-<p><img alt="图 6.3：GPU 内存层级" src="figures/ch06-memory-hierarchy/final.png">
+<p><img alt="图 6.3：GPU 内存层级" src="figures/ch06-memory-hierarchy/final.webp">
 <em>图 6.3.</em> 一个竖直堆叠的四层存储，从底部（大而慢）到顶部（小而快）。HBM / VRAM：80 GB 容量，3.35 TB/s 带宽，约 600 周期延迟。L2 缓存：50 MB，5 TB/s。SRAM / 每 SM 共享内存：228 KB，约 20 TB/s。每 SM 寄存器文件：256 KB，最快访问。右侧箭头：“带宽增加，容量减少。”左侧标注把每一层绑到一个推理概念（KV 缓存在 HBM、FlashAttention 分块进 SRAM、量化减少 HBM 流量）。</p>
 <p>图 6.3 就是这个层级。四层，按容量递减、速度递增的顺序堆叠。</p>
 <p><strong>HBM（高带宽内存，有时叫 VRAM）。</strong>底部的大池子。在 H100 上是 80 GB；在 H200 上是 141 GB；在 B200 上是 192 GB。按任何历史标准，带宽都令人印象深刻——H100 上 3.35 TB/sec——但相对算力却慢得痛苦。回想第 3 章，H100 FP16 上的脊点是每字节 295 FLOPs，这意味着任何低于该算术强度的核都是 HBM 受限的。模型权重在这里。KV 缓存在这里。大多数激活张量在这里。每次你听到“内存带宽受限”，指的都是这一层。</p>
@@ -304,13 +304,13 @@ Loop:
 <p><strong>SRAM / 共享内存（每 SM）。</strong>每个流式多处理器内部的快速暂存区。H100 上 228 KB。这是 FlashAttention 分块进入的内存——一个 64×64 的 FP16 数字块是 8 KB，远在预算之内，对它操作只需几纳秒，而从 HBM 取数要几百纳秒。SRAM 足够小，一个 SM 的核若想保持快，就必须让工作集装进这里。</p>
 <p><strong>寄存器文件（每 SM）。</strong>最快的一层。每 SM 256 KB，但被切分成每线程私有切片。一个线程通常能访问几十个 32 位寄存器。主导计算的融合乘加指令从寄存器读取操作数、乘加、再写回寄存器——整条指令在一个周期内执行完。寄存器是计算真正发生的地方。</p>
 <p>特别注意这些数值比例。带宽在层级每上一级就大约提高一个数量级：HBM 3.35 TB/s，L2 约 5 TB/s，SRAM 约 20 TB/s，寄存器在线程内实际上是无限带宽。容量以同样的方式下降：80 GB、50 MB、每 SM 228 KB、每 SM 约 256 KB（但按线程）。<strong>这种反比关系不容商量。</strong>你不能同时拥有又快又大；这是由信号传播、功耗和晶片面积强加的物理定律。</p>
-<p><img alt="图 6.4：带宽 vs 容量，双对数" src="figures/ch06-fig3-bandwidth-vs-capacity/final.png">
+<p><img alt="图 6.4：带宽 vs 容量，双对数" src="figures/ch06-fig3-bandwidth-vs-capacity/final.webp">
 <em>图 6.4.</em> 双对数散点图。X 轴：容量（字节）。Y 轴：带宽（TB/sec）。四个点——寄存器、SRAM、L2、HBM——大致沿一条下降对角线分布。一条虚线趋势线标注为“反比关系：越大越慢。”</p>
 <p>图 6.4 让这个比例可见。四个存储层落在一条清晰的下降对角线上。如果你想把一个核在 roofline 上从内存带宽受限移到算力受限，你通过把它的工作集<em>向上</em>移过这个层级——移出 HBM、进入 SRAM 或寄存器——来实现。这正是 FlashAttention 所做的。这正是整个第 10 章的内容。而当有人说“这个核是 L2 驻留的”或“这个核装得进 SRAM”时，他们的意思是：工作集装得进那一层的容量，核所经历的带宽是那一层的带宽，而非 HBM。</p>
 <p>这也是为什么<strong>上下文长度是硬件问题，而不只是算法问题</strong>。一个 70B 模型的 100K token KV 缓存是几十 GB。它装不进 SRAM；装不进 L2；勉强装进 HBM；它必须在每个 decode 步骤流经 HBM。那个流式传输主导了 ITL。本书中的每一项长上下文优化——MLA、滑动窗口、线性注意力、量化 KV 缓存——都是在尝试减少每个 decode 步骤流经 HBM 的字节数。</p>
 <h3>6.4：流式多处理器内部</h3>
 <p>流式多处理器（SM）是 GPU 的执行单元。当你启动一个 CUDA 核时，运行时会把它的工作分布在所有可用的 SM 上。一块 H100 有 132 个 SM。一块 B200 有 208 个。理解一个 SM 内部有什么，是理解为什么 warp、block 和张量核心按它们的方式行事的关键。</p>
-<p><img alt="图 6.5：一块 H100 SM 内部" src="figures/ch06-fig4-inside-an-sm/final.png">
+<p><img alt="图 6.5：一块 H100 SM 内部" src="figures/ch06-fig4-inside-an-sm/final.webp">
 <em>图 6.5.</em> 一个代表一块 H100 SM 的大圆角矩形。内部有四个标为 Processing Block 0 到 3 的较小矩形，按 2×2 排列。每个处理块包含一个 warp 调度器、分发单元、FP32 CUDA 核心、FP16/BF16 张量核心、寄存器文件切片和加载/存储单元。四个块下方是一条标为“共享 L1 / SRAM（228 KB），由全部 4 个块共享”的宽条。</p>
 <p>看图 6.5。一个 SM 被分成四个相同的<strong>处理块（processing block）</strong>。每个处理块有：</p>
 <ul>
@@ -329,7 +329,7 @@ Loop:
 <p>给推理工程师的要点：当你读到“FlashAttention-3 把 H100 推到 FP16 峰值的大约 85%”时，“峰值的 85%”意味着张量核心可能进行的操作中有 85% 确实在每个周期发生。剩下的 15% 损失在 warp 停滞、SRAM 存储体冲突，以及计算/内存不平衡上。第 10 章会追踪 FlashAttention 如何做到这一点；现在，只要理解这个数字来自核如何高效地使用图 6.5 中描绘的四个处理块。</p>
 <h3>6.5：张量核心与两道分开的天花板</h3>
 <p>我们在第 3 章触及了这一点，但没有解释硬件原因。现在讲。</p>
-<p><img alt="图 6.6：张量核心 vs CUDA 核心峰值吞吐" src="figures/ch06-fig5-tensor-vs-cuda-ceilings/final.png">
+<p><img alt="图 6.6：张量核心 vs CUDA 核心峰值吞吐" src="figures/ch06-fig5-tensor-vs-cuda-ceilings/final.webp">
 <em>图 6.6.</em> 四个高度递增的竖直条。FP32 CUDA 核心：67 TFLOPS（基线）。FP16 张量核心：989 TFLOPS（基线的 14×）。FP8 张量核心：1,979 TFLOPS（基线的 29×）。INT4 张量核心：3,958 TFLOPS（基线的 59×）。上方标注：“视精度而定的 4 道分开的天花板。”</p>
 <p>张量核心不是通用计算单元。它是一块非常专门的硬件，把一件特定的事情做得极快：取两个小矩阵块（FP16 通常是 16×16）和一个第三个累加器块，计算矩阵乘积并加到累加器上，然后写回。整件事只用一条指令。</p>
 <p>关键的是，<strong>张量核心对不同精度有不同的硬件路径</strong>，而且精度越低路径越快。一个 FP16 块占据一个 FP32 块一半的硅片面积，所以同一个张量核心里能塞下两倍的块槽位。FP8 能塞四倍。INT4 能塞八倍。每次精度降低都让张量核心的峰值吞吐翻倍，代价是数值范围或精度。</p>
@@ -338,7 +338,7 @@ Loop:
 <p>一个提醒：达到更高的天花板需要 (a) 权重以更低精度存储，以及 (b) 一个真正为该精度使用张量核心路径的核实现。简单地跑一个 FP16 模型并告诉 PyTorch“用 FP8”，并不能给你 1,979 TFLOPS——你需要一个为 FP8 张量核心编写的核，这就是为什么 TransformerEngine、cuBLAS-Lt 和 TensorRT-LLM 这类库对实现量化收益如此重要。</p>
 <h3>6.6：HBM 就是 decode 瓶颈，明确地说</h3>
 <p>我们已经多次说过 decode 是内存带宽受限的。现在硬件图景把它变得字面化。</p>
-<p><img alt="图 6.7：HBM 是 decode 瓶颈" src="figures/ch06-fig6-hbm-decode-bottleneck/final.png">
+<p><img alt="图 6.7：HBM 是 decode 瓶颈" src="figures/ch06-fig6-hbm-decode-bottleneck/final.webp">
 <em>图 6.7.</em> 一幅水平插图。顶部是一条非常宽的管道，标为“算力吞吐，989 TFLOPS（FP16 张量核心）。”底部是一条非常窄的管道，标为“HBM 内存带宽，3.35 TB/s。”小的数据块被显示为挤过窄管道进入宽管道。右侧一张卡片标注：“decode 步骤：每参数 2 字节 × 7B 参数 = 每个 token 加载 14 GB。以 3.35 TB/s 计，那是每个 token 4.2 ms 的纯 HBM 流量。算力大部分时间闲置。”</p>
 <p>这里是图 6.7 中的具体算术。一个以 FP16 存储的 7B 参数模型是 14 GB 权重。要产生一个 decode token，整个权重张量必须从 HBM 读一遍——没有办法绕开；每个权重在每次前向传播中都被用到。以 3.35 TB/sec 的 HBM 带宽：</p>
 <pre><code>time = 14 GB / 3.35 TB/s = 4.18 ms
@@ -349,7 +349,7 @@ Loop:
 <p>这种不对称是推理工程中最重要的一个事实，而第 3 章的每一张图（roofline）和图 6.7（管道隐喻）从不同角度说的是同一件事。</p>
 <h3>6.7：线程、warp、block 与 grid</h3>
 <p>我们一直在硬件层面谈论 SM 和张量核心。在软件层面，GPU 程序把工作组织成一个层级。你需要理解这个层级，因为那些名字会渗入每个 profiler、每个推理引擎配置和每份核描述。</p>
-<p><img alt="图 6.8：线程 → warp → block → grid" src="figures/ch06-fig7-thread-warp-block-grid/final.png">
+<p><img alt="图 6.8：线程 → warp → block → grid" src="figures/ch06-fig7-thread-warp-block-grid/final.webp">
 <em>图 6.8.</em> 四个嵌套的方框。最内层：一个标为“1 thread”的单点。围绕它，一个框住 32 个点的方框标为“1 warp = 32 threads（SIMT 组）。”再外层，一个更大的方框标为“1 block = 最多 1024 threads，一个 SM。”最外层：一个框住许多 block 的方框标为“1 grid = 一次核启动的所有 block，横跨整个 GPU。”右侧是一个具体的映射示例：一个 FlashAttention block 处理一个 Q 块；一个 grid = 总共 N/64 个 block；一次张量核心运算 = 1 warp × 16×16×16 MMA。</p>
 <p>图 6.8 是一张图里的层级。从内到外：</p>
 <p><strong>线程（Thread）。</strong>最小单元。一个线程有自己的程序计数器和自己的寄存器，执行一条指令流。把它想成一个工人。</p>
@@ -360,7 +360,7 @@ Loop:
 <p>你很少会自己写这些核。但当你读到一个推理引擎配置标志如 <code>max_num_blocks_per_seq</code>（vLLM 的 PagedAttention）时，你会知道它的意思是“一个序列能占据多少个 16-token 的 KV 页”，这与注意力核的块级内存管理相关。当一个 profiler 说“warp 占用率 68%”时，它的意思是 SM 平均有约其理论最大 warp 数的 68% 驻留并准备好运行——这是判断一个核是否订阅不足的有用数字。</p>
 <h3>6.8：GPU 间带宽：NVLink 与 InfiniBand</h3>
 <p>以上一切都是关于一块 GPU 的。生产推理常常用很多块。它们之间的带宽决定哪些并行策略可行。</p>
-<p><img alt="图 6.9：NVLink vs InfiniBand 带宽" src="figures/ch06-fig8-nvlink-vs-infiniband/final.png">
+<p><img alt="图 6.9：NVLink vs InfiniBand 带宽" src="figures/ch06-fig8-nvlink-vs-infiniband/final.webp">
 <em>图 6.9.</em> 一张水平条形图。上条（长，深薰衣草色）：“NVLink（节点内），900 GB/s。”下条（短得多，浅粉色）：“InfiniBand（跨节点），50 GB/s。”NVLink 条大约是 InfiniBand 条的 18× 长。下方标注：“张量并行必须留在节点内。流水线并行可以跨节点。”</p>
 <p>图 6.9 中的两个数字支配每一个多 GPU 部署。</p>
 <p><strong>NVLink</strong> 是 NVIDIA 在服务器节点内的点对点 GPU 到 GPU 互联。在 H100 系统上，NVLink 在同一节点的任意两块 GPU 之间提供高达 900 GB/sec（每节点通常 8 块 GPU）。这极快，接近 HBM 带宽本身。</p>
@@ -372,7 +372,7 @@ Loop:
 <p>第 16 章会详细展开这些并行策略。对本章来说，要点是<strong>多 GPU 拓扑不是你能随意做的选择</strong>。互联决定了什么可行，而互联由节点和集群的物理布局所设定。</p>
 <h3>6.9：多 GPU 节点拓扑，可视化</h3>
 <p>最后，一个生产多 GPU 设置实际长什么样？</p>
-<p><img alt="图 6.10：多 GPU 节点拓扑" src="figures/ch06-fig9-multi-gpu-node-topology/final.png">
+<p><img alt="图 6.10：多 GPU 节点拓扑" src="figures/ch06-fig9-multi-gpu-node-topology/final.webp">
 <em>图 6.10.</em> 两个大圆角矩形，标为“Node 1”和“Node 2。”每个包含八个小 GPU 方框，按 2×4 网格排列，由标为“NVLink 网状，各 900 GB/s”的粗薰衣草色线完全互联。两个节点之间是一条细虚线，标为“InfiniBand，50 GB/s。”一个标注：“张量并行留在一个节点内；流水线并行横跨两者。”</p>
 <p>图 6.10 展示了标准的推理集群架构。每个<strong>节点</strong>包含 8 块 GPU（有时 4 块，有时 16 块），由完整的 NVLink 网状连接——节点内每块 GPU 都能以 900 GB/sec 与节点内其他每块 GPU 通信。节点之间，一条细但可靠的 InfiniBand 链路承载跨节点流量。</p>
 <p>这个拓扑解释了几条生产规则：</p>
@@ -412,7 +412,7 @@ Loop:
 <h2>KV 缓存是什么，它存储什么</h2>
 <h3>7.1：数据结构</h3>
 <p>我们在第 5 章说缓存存储所有过去 token 的 K 和 V。让我们把这个数据结构说精确。</p>
-<p><img alt="图 7.1：KV 缓存实际存储什么" src="figures/ch07-fig1-what-kv-cache-stores/final.png">
+<p><img alt="图 7.1：KV 缓存实际存储什么" src="figures/ch07-fig1-what-kv-cache-stores/final.webp">
 <em>图 7.1.</em> 一个把 KV 缓存可视化为形状 (N 个 token, H 个头, D 头维度) 的张量、在 L 个 transformer 层上复制、K 与 V 分开存储的堆叠图。堆叠周围的标注为每个维度命名：N 每个 decode 步骤加一；H 是 KV 头数（架构上固定）；D 是头维度（架构上固定）；L 是层数（架构上固定）；K 与 V 独立存储。</p>
 <p>图 7.1 就是那个数据结构。对每个 transformer 层，我们存储：</p>
 <ul>
@@ -427,7 +427,7 @@ Loop:
 <p>缓存是<strong>每用户、每会话</strong>的数据结构。每个并发用户有各自的 KV 缓存，因为每个用户有各自的对话。当用户会话结束时，它的缓存被释放。当新用户开始时，分配一个新缓存。这就是为什么 KV 缓存内存管理——我们将看到它支配 §7.7 中一块 GPU 的并发用户容量——成为生产推理服务的核心基础设施问题。</p>
 <h3>7.2：缓存 decode 循环，再说一遍</h3>
 <p>第 5 章从算法上走了一遍 KV 缓存 decode 循环。图 7.2 展示了单步的计算流。</p>
-<p><img alt="图 7.2：有 KV 缓存的一个 decode 步骤" src="figures/ch07-fig2-decode-with-kv-cache/final.png">
+<p><img alt="图 7.2：有 KV 缓存的一个 decode 步骤" src="figures/ch07-fig2-decode-with-kv-cache/final.webp">
 <em>图 7.2.</em> 四个方框的水平流程。(1) 新输入 token 嵌入（一个向量）。(2) 只为新 token 计算 Q、K、V（各一行）。(3) 把新 K 和 V 追加到缓存；读取完整 K 缓存和 V 缓存。(4) 注意力：Q_new · K_cacheᵀ、softmax、乘以 V_cache，产生上下文向量。一个小插图显示 KV 缓存，其中新追加的一行被高亮。</p>
 <p>每个 decode 步骤的工作是：</p>
 <ol>
@@ -443,16 +443,16 @@ Loop:
 <h2>量化节省与成本</h2>
 <h3>7.3：每个 decode 步骤省下的 FLOPs</h3>
 <p>图 7.3 比较了朴素与缓存 decode 的每步 FLOP 成本，跨现实的序列长度。</p>
-<p><img alt="图 7.3：每个 decode 步骤的 FLOPs：无缓存 vs 有缓存" src="figures/ch07-fig3-flops-without-vs-with-cache/final.png">
+<p><img alt="图 7.3：每个 decode 步骤的 FLOPs：无缓存 vs 有缓存" src="figures/ch07-fig3-flops-without-vs-with-cache/final.webp">
 <em>图 7.3.</em> 一张分组条形图。X 轴：序列长度 N = 128、512、2048、8192。Y 轴：每步 FLOPs（对数刻度）。每组两根条：朴素（O(N²·d)，二次增长）和有 KV 缓存（O(N·d)，线性增长）。在 N=8192 处一个括号标注“每步少约 8000× FLOPs。”</p>
 <p>对比很鲜明。在 N = 128，缓存版本比朴素版本省下大约 100× 的计算。在 N = 2048，省约 2,000×。在 N = 8192，省约 8,000×。<strong>节省比例与 N 本身成正比。</strong></p>
 <p>这正是长上下文根本可行的核心。一个 32K token 的对话在缓存 decode 下每步 FLOPs 比朴素少约 32,000×。没有缓存，长上下文下的每次交互都要每 token 花好几秒；有了缓存，只要几毫秒。服务长上下文 LLM 的整个实践都建立在这个加速之上。</p>
-<p><img alt="图 7.4：KV 缓存加速因子 vs 序列长度" src="figures/ch07-fig4-speedup-curve-vs-sequence-length/final.png">
+<p><img alt="图 7.4：KV 缓存加速因子 vs 序列长度" src="figures/ch07-fig4-speedup-curve-vs-sequence-length/final.webp">
 <em>图 7.4.</em> 一张折线图。X 轴：序列长度 N，0 到 32,000（线性）。Y 轴：加速因子（朴素 FLOPs / 缓存 FLOPs），对数刻度从 1 到 100,000。一条直线线性上升，在 N = 128（128× 加速）、N = 1,024（1,024×）、N = 8,192（8,192×）、N = 32,000（32,000×）处标注。线上标注：“加速因子 = N。上下文每翻倍一次就翻倍。”</p>
 <p>图 7.4 让这个线性关系变得明确。加速因子<em>就是</em> N。上下文翻倍，加速翻倍。这是你记在脑中的公式：<strong>KV 缓存比朴素 decode 快约 N 倍，其中 N 是当前序列长度</strong>。在我们过于庆祝之前，应记住这是每步 FLOP 节省，不是墙钟节省。墙钟也取决于内存带宽，而这正是后续几节要拆解的那一半故事。</p>
 <h3>7.4：大小公式，仔细推导</h3>
 <p>现在我们转向成本一侧。公式在 §7.1 已经陈述，但值得一步步推导。</p>
-<p><img alt="图 7.5：每层 KV 缓存大小，推导" src="figures/ch07-fig5-kv-cache-formula-derivation/final.png">
+<p><img alt="图 7.5：每层 KV 缓存大小，推导" src="figures/ch07-fig5-kv-cache-formula-derivation/final.webp">
 <em>图 7.5.</em> 一个有五个标注步骤的竖直推导。步骤 1：“对每个 token，我们存储 K 和 V 两者。”步骤 2：“每个 K 和 V 有形状 [H 个头, 每头 D 维] = H·D 个条目。”步骤 3：“跨 N 个 token，大小各为 N·H·D 个条目。”步骤 4：“跨 L 个 transformer 层，乘以 L。”步骤 5：“K 和 V 两者，每条目 2 字节（FP16）。”公式框：“KV cache bytes = 2 × 2 × N × H × D × L。”下方一个已计算示例卡片：“Llama-3-70B：N=32,768、H=8、D=128、L=80、FP16 → 约 43 GB。”</p>
 <p>公式中的每一项都来自一个不同的架构维度，值得逐一命名。</p>
 <ul>
@@ -470,14 +470,14 @@ Loop:
 <p>这就是压垮朴素生产部署的那个数字。一个工程师拿起 Llama-3-70B，看到它装进 2 × H100（140 GB 的 FP16 权重放进 160 GB HBM），就以为部署可行。然后第一个用户发来一个长提示，KV 缓存分配 43 GB，部署在第二个用户能连上之前就倒了。</p>
 <h3>7.5：真实模型缩放：会糟到什么程度？</h3>
 <p>图 7.6 在主要现代开源模型上画出这个公式。</p>
-<p><img alt="图 7.6：真实规模下的 KV 缓存，N = 4096 FP16" src="figures/ch07-fig6-kv-cache-real-scale/final.png">
+<p><img alt="图 7.6：真实规模下的 KV 缓存，N = 4096 FP16" src="figures/ch07-fig6-kv-cache-real-scale/final.webp">
 <em>图 7.6.</em> 一张水平条形图，对数刻度。五根条，从上到下。GPT-2（124M）：12 MB。GPT-3（175B）：2.4 GB。Llama-3 70B：5.4 GB（N=4K 时）。带 MLA 的 DeepSeek-V3：0.6 GB。假设用 MHA 的 DeepSeek-V3：15 GB（虚线轮廓）。</p>
 <p>图 7.6 讲述了这个随模型增长而增长的问题的故事。GPT-2（2019 年的模型）的 KV 缓存是个舍入误差，4,096 token 才 12 MB。GPT-3（2020）已经到每用户会话 2.4 GB，在当时 40 GB 的 GPU 上可见但可容忍。Llama-3-70B（2024）在 N = 4,096 是 5.4 GB；在长上下文（N = 32K）是 43 GB。</p>
 <p>看底下两根条。<strong>带 MLA（多头潜在注意力，Multi-head Latent Attention）的 DeepSeek-V3 在同样规模是 0.6 GB。</strong>同一个模型<em>若不用</em> MLA——如果他们用了标准 MHA——会是 15 GB。MLA 给出约 25× 的减少。这就是一个 671B 参数模型如何在一个可行的 GPU 预算上变得可长上下文服务：缓存在被分配之前就被架构压缩了。</p>
 <p>我们将在第 8 章花时间理解 MLA 和其他头部压缩技术。现在，注意图 7.6 框定了问题：<strong>KV 缓存增长已经超过了模型增长</strong>。2019 年，缓存是个脚注。2026 年，缓存是大多数生产 LLM 部署里的主导成本，而缩小它的架构技术（尤其是 MLA）正是前沿长上下文模型在经济上可行的原因。</p>
 <h3>7.6：一块 H100 上装得下多少用户？</h3>
 <p>让我们回答一个推理工程师在第一周就会被问到的问题：我在一块 H100 上能服务多少个并发用户？</p>
-<p><img alt="图 7.7：Llama-3-70B 推理的 H100 内存预算" src="figures/ch07-fig7-h100-memory-budget/final.png">
+<p><img alt="图 7.7：Llama-3-70B 推理的 H100 内存预算" src="figures/ch07-fig7-h100-memory-budget/final.webp">
 <em>图 7.7.</em> 一根代表 H100 80 GB HBM 的水平堆叠条，分段标为模型权重（70 GB，脚注说明 Llama-3-70B 在 FP16 实际是 140 GB 并需要 2× H100 TP）、激活/工作区（5 GB）、可用 KV 缓存（约 5 GB）。一个注释箭头指向 KV 缓存段：“约 5 GB / 每用户 43 GB = 一撮并发会话！”一张问题卡：“问：如何用更少的每用户 KV 缓存服务更多用户？”</p>
 <p>图 7.7 做了核算。Llama-3-70B 在 FP16 有 140 GB 权重，一块 H100 装不下，所以生产系统用 2 路张量并行：每 GPU 70 GB。前向传播需要几 GB 激活工作区。这样每 GPU 剩下约 5 GB 给 KV 缓存存储。</p>
 <p>如果每个用户在 N = 32K 的缓存花 43 GB，而我们每 GPU 只有 5 GB 可用，那就是<strong>每 GPU 不到一个用户</strong>。部署对长上下文不可行。即使在中等上下文（N = 4K，每用户 5.4 GB），单块 GPU 也勉强装下一个并发用户。</p>
@@ -486,7 +486,7 @@ Loop:
 <hr>
 <h3>7.7：带宽问题：缓存如何让 decode <em>更</em>内存带宽受限</h3>
 <p>到目前为止我们在数静止的字节。那运动的字节呢？缓存如何影响每个 decode 步骤的 HBM 流量？</p>
-<p><img alt="图 7.8：带宽问题：每 FLOP 字节数随 N 增长" src="figures/ch07-fig8-bandwidth-problem-bytes-per-flop/final.png">
+<p><img alt="图 7.8：带宽问题：每 FLOP 字节数随 N 增长" src="figures/ch07-fig8-bandwidth-problem-bytes-per-flop/final.webp">
 <em>图 7.8.</em> 一张折线图。X 轴：序列长度 N，0 到 32,768。Y 轴：每 FLOP 传输的字节数（越低越好，是算术强度的倒数）。一条上升曲线标为“有 KV 缓存时，每 FLOP 字节数随 N 线性增长。”一条水平虚线标为“H100 内存带宽极限。”曲线在大约 N = 4K 处穿过这条线，此后保持在上方。N = 16K 处标注：“深度内存带宽受限。每个新 token 都需要把整个 KV 缓存再读一遍。”</p>
 <p>这里有一个多数工程师第一次算它时都会吃惊的微妙事实。</p>
 <p>每个 decode 步骤，我们从 HBM 读取整个 K 缓存和整个 V 缓存——每一行、每一个头、每一层。对 N = 32K 的 Llama-3-70B，那是每个 decode 步骤 43 GB 的缓存流量，外加 140 GB 的权重流量。以 H100 的 3.35 TB/sec，那是每个 token 纯缓存读取时间 <code>43 / 3350 = 12.8 ms</code>，加上每个 token 权重读取时间 <code>140 / 3350 / 2 (TP) = 21 ms</code>。<strong>在任何优化之前，单用户 ITL 下限是约 34 ms</strong>，而在长上下文下，其中大部分是缓存流量，不是权重流量。</p>
@@ -495,7 +495,7 @@ Loop:
 <p>这就是 KV 缓存<strong>让 decode 更内存带宽受限、而非更少</strong>的那个意义。缓存消除了二次 FLOPs（好），但幸存下来的线性 FLOPs 仍须由线性增长缓存的读取来喂（坏）。后续章节里的每一项缓存压缩技术都恰好攻击这一点：每步读取更少字节，使算术强度能保持更高。</p>
 <h3>7.8：权衡，一张表</h3>
 <p>图 7.9 总结故事的两面。</p>
-<p><img alt="图 7.9：KV 缓存权衡总结" src="figures/ch07-fig9-tradeoff-summary-table/final.png">
+<p><img alt="图 7.9：KV 缓存权衡总结" src="figures/ch07-fig9-tradeoff-summary-table/final.webp">
 <em>图 7.9.</em> 一张两列表格。左列“善（我们赢得的）。”右列“恶（我们失去的）。”五行：(1) FLOPs 从 O(N²·d) 降到 O(N·d) | 内存字节按 N·H·D·L 增长。(2) decode 延迟降约 N× | 每用户内存占用线性增长。(3) 支持更长上下文 | 更少并发用户装进 HBM。(4) 消除冗余计算 | 增加带宽压力；decode 更内存带宽受限。(5) 让大规模交互式聊天可行 | 催生缓存压缩需求（MQA、GQA、MLA、滑动窗口、量化 KV）。</p>
 <p>图 7.9 是资产负债表。每一条“善”都配着相应的“恶”——它们不是独立的清单，而是同一个工程对象的两面。值得注意的单元：</p>
 <ul>
@@ -510,7 +510,7 @@ Loop:
 </li>
 </ul>
 <h3>7.9：这把 decode 放到 roofline 的哪里</h3>
-<p><img alt="图 7.10：KV 缓存在 roofline 上" src="figures/ch07-fig10-kv-cache-on-roofline/final.png">
+<p><img alt="图 7.10：KV 缓存在 roofline 上" src="figures/ch07-fig10-kv-cache-on-roofline/final.webp">
 <em>图 7.10.</em> 标准 roofline 图。两个标注的工作点。“朴素 decode，无缓存”放在中等算术强度，已内存带宽受限但更靠近脊点。“有 KV 缓存（大 N）”放在内存带宽受限区间更深处，更靠左。一条干净箭头从第一个点到第二个点，标为“KV 缓存把你向左移。”一个侧边图例：“更少 FLOPs（好），同样的字节（坏）→ 更低 AI → 更内存带宽受限。”</p>
 <p>图 7.10 把前后放到 roofline 上。朴素 decode 坐在中等算术强度，它做 O(N²) FLOPs 并读 O(N) 字节，给出 N 量级的 AI，对大的 N 实际是算力受限的（如果我们负担得起算力的话——但我们负担不起）。</p>
 <p>缓存 decode 坐在 1 量级的 AI，它做 O(N) FLOPs 并读 O(N) 字节，给出不随上下文长度而变的恒定 AI。深在内存带宽受限区间。</p>
@@ -556,14 +556,14 @@ Loop:
 <p>因为多个头让模型能同时关注不同<em>种类</em>的关系。想想句子“the artist painted the portrait of a woman with a brush.”一个头可能在学习“‘with’修饰哪个名词”（句法）；另一个可能在学习“哪个物体是工具”（语义）；第三个可能在学习“语法主语是什么”（结构）。拥有 32 个头（如 Llama-3-8B）意味着 32 个独立的注意力子空间，各自专精。这种视角的多样性正是 transformer 有效的原因。</p>
 <p>完全移除头会毁掉这一点。激进地合并头会降低模型的表达能力，而在检索密集任务上（比如回答一个需要从 10K token 上下文中检索某个特定事实的问题），这会显现为可测量的质量回退。</p>
 <p>所以本章的计划不是“消除头”。而是：<strong>保留 Q 头（使查询保留其多样性），但共享或压缩 K/V 投影，使缓存缩小</strong>。四种变体在共享的激进程度上不同。</p>
-<p><img alt="图 8.1：跨头压缩 KV 缓存的四种方式" src="figures/ch08-fig1-four-variants-side-by-side/final.png">
+<p><img alt="图 8.1：跨头压缩 KV 缓存的四种方式" src="figures/ch08-fig1-four-variants-side-by-side/final.webp">
 <em>图 8.1.</em> 四张并排象形图。MHA：8 个 Q 圆，每个与自己的独有 K/V 配对。MQA：8 个 Q 圆全部指向一个共享 K 和一个共享 V。GQA：8 个 Q 圆分成 2 组各 4 个，每组共享一个 K/V。MLA：8 个 Q 圆指向一个小“潜变量”块，按需扩展到 K/V。每个面板下方：每 token 缓存大小公式。</p>
 <p>图 8.1 是一张图里的本章。四种架构，同样数量的 Q 头，截然不同的 KV 缓存大小。</p>
 <hr>
 <h2>一次一种架构</h2>
 <h3>8.3：MHA：多头注意力，基线</h3>
 <p>MHA 是原始设计。H 个注意力头中的每一个都有自己的全维 K 和 V 投影。一个 H = 32 头、每头 D = 128 的模型有 32 个独立的 (K, V) 对，每个形状 <code>(N, 128)</code>，每层每用户存储。</p>
-<p><img alt="图 8.2：MHA 基线：每个头有自己的 K 和 V" src="figures/ch08-fig2-mha-baseline/final.png">
+<p><img alt="图 8.2：MHA 基线：每个头有自己的 K 和 V" src="figures/ch08-fig2-mha-baseline/final.webp">
 <em>图 8.2.</em> 一张标准注意力图。形状 (B, N, d) 的输入 X 通过 W_Q、W_K、W_V 投影成形状 (N, H, D) 的 Q、K、V。画了 8 条头通道，每条都有自己的独有 Q、K、V 切片。最终输出是所有头输出的拼接，再投影回模型维度。</p>
 <p>图 8.2 为清晰起见展示了批量 B = 1 的 MHA。参数是：</p>
 <ul>
@@ -578,7 +578,7 @@ Loop:
 <p>MHA 是参考设计。它以最大的内存成本给出多头注意力最大的质量收益。本章的每个其他变体都是对那个成本的回应。</p>
 <h3>8.4：MQA：所有头共享一个 K 和 V</h3>
 <p>MQA 是最激进的压缩。所有 H 个查询头都关注一个共享的 K 矩阵和一个共享的 V 矩阵。K 和 V 矩阵形状是 <code>(N, D)</code> 而非 <code>(N, H, D)</code>。</p>
-<p><img alt="图 8.3：MQA：所有头共享一个 K 和一个 V" src="figures/ch08-fig3-mqa/final.png">
+<p><img alt="图 8.3：MQA：所有头共享一个 K 和一个 V" src="figures/ch08-fig3-mqa/final.webp">
 <em>图 8.3.</em> 与 MHA 相同布局，但 8 条 Q 头通道全部汇聚进单个 K 向量和单个 V 向量。粗线显示所有 Q 喂进一个共享 K/V。</p>
 <p>图 8.3 让共享变得可视化。参数数下降：<code>W_K</code> 和 <code>W_V</code> 从 <code>(d, d)</code> 缩到 <code>(d, D)</code>（一个头的输出维度）。输入投影变成 <code>d² + 2dD</code> 而非 <code>3d²</code>。</p>
 <p>每 token 缓存缩小 H 倍：</p>
@@ -591,7 +591,7 @@ Loop:
 <p>MQA 由 Noam Shazeer 在 2019 年提出，用于一些早期部署（PaLM、StarCoder），但很少用于现代前沿模型。它以太多质量换太多内存节省。下一个变体 GQA 给你大部分内存节省而不给大部分质量损失。</p>
 <h3>8.5：GQA：分组查询注意力，务实的中庸</h3>
 <p>GQA 是 MQA 更谨慎的表亲。不是为全部 H 个 Q 头共享 1 个 K/V，而是有 <code>G</code> 个 K/V 组，每组服务 <code>H/G</code> 个查询头。G 是可调旋钮——G = 1 给出 MQA，G = H 给出 MHA，而有趣的区间在两者之间。</p>
-<p><img alt="图 8.4：GQA：头分组，每组共享 K 和 V" src="figures/ch08-fig4-gqa/final.png">
+<p><img alt="图 8.4：GQA：头分组，每组共享 K 和 V" src="figures/ch08-fig4-gqa/final.webp">
 <em>图 8.4.</em> 8 条 Q 头通道分成 2 簇各 4 个。每簇汇聚进一个共享 K 和一个共享 V。一组内的 4 个 Q 头各自关注同一对 K/V，但不同组有不同的 K/V。</p>
 <p>图 8.4 展示 H = 8 时的 G = 2，每组四个 Q 头，总共两组。每 token 缓存公式调整为：</p>
 <pre><code>cache_GQA  =  2 (K,V) × G × D × L × 2 bytes
@@ -599,19 +599,19 @@ Loop:
 </code></pre>
 <p>对真实架构的 Llama-3-70B（H = 64 个 Q 头，G = 8 组）：每 token <code>4 × 8 × 128 × 80 = 320 KB</code>。在 32K：每用户 <code>320 × 32,000 = 10 GB</code>。那是相对 MHA（84 GB → 10 GB）的<strong>8× 减少</strong>。</p>
 <p>GQA 是几乎每一个 2024–2026 前沿开源模型的默认选择：Llama-3（所有尺寸，G = 8）、Qwen-2 和 3（G = 4）、Mistral-Large（G = 8）、Command-R（G = 4）。原因是 GQA 落在质量-内存帕累托前沿的一个极好点上：保留 MHA 的大部分质量，却只付内存的一小部分。</p>
-<p><img alt="图 8.5：各变体每 token KV 缓存字节（H=32, D=128）" src="figures/ch08-fig6-kv-bytes-per-token-bar/final.png">
+<p><img alt="图 8.5：各变体每 token KV 缓存字节（H=32, D=128）" src="figures/ch08-fig6-kv-bytes-per-token-bar/final.webp">
 <em>图 8.5.</em> 一张水平条形图，线性刻度。四根条：MHA 每 token 16,384 字节，GQA（G=8）4,096 字节，MQA（G=1）512 字节，MLA（R=512）1,024 字节。MLA 条标注“字节低且质量保留。”</p>
 <p>图 8.5 在共同架构（H = 32、D = 128）上给四种变体标了数字。MHA 是基线，每 token 16 KB。GQA（G = 8）是 4 KB，少 4×。MQA 是 512 字节，少 32×。MLA（我们会看到）约 1 KB，少 16×，<strong>但没有 MQA 招致的质量回退</strong>。</p>
 <h3>8.6：为什么 Llama 选了 G = 8</h3>
 <p>Llama-3 的具体选择（32 个查询头配 8 个 KV 头，比例 4:1）不是偶然。图 8.6 展示它从何而来。</p>
-<p><img alt="图 8.6：为什么 Llama 对 32 个查询头选了 8 个 KV 头的 GQA" src="figures/ch08-fig8-llama-gqa-choice/final.png">
+<p><img alt="图 8.6：为什么 Llama 对 32 个查询头选了 8 个 KV 头的 GQA" src="figures/ch08-fig8-llama-gqa-choice/final.webp">
 <em>图 8.6.</em> 两个并排面板。左：“困惑度 vs KV 头数”，一条下降曲线显示困惑度从 1 个 KV 头到 4 个 KV 头陡降，然后从 8 到 32 变平。右：“KV 缓存字节 vs KV 头数”，一条从 1 到 32 线性上升的线。两个面板都在 G = 8 处有一条竖直虚线，标为“Llama-3 选择：G = 8 → 4× 缓存减少，可忽略的困惑度损失。”</p>
 <p>图 8.6 报告了经验消融（为清晰而简化，但匹配 Llama-2 论文及后续 GQA 基准记录的模式）。困惑度从 G = 1 到 G = 4 快速下降，然后变平。到 G = 8，相对完整 MHA 的困惑度差距在噪声之内——实践中你测不出质量差异。同时，缓存大小随 G 线性增长，所以更大的 G 花内存却买不到质量。</p>
 <p>甜点区是困惑度平台的左边缘。对 32 头架构，G = 8 恰好就在那里：质量基本等同于 MHA，缓存小 4×。对不同架构，甜点区略微移动——Qwen-2 对较小模型选了 G = 4——但原则不变。你在找困惑度已平台化的最小 G。</p>
 <p>这是嵌在模型架构里的一个推理工程决策。每个推理工程师都应能看一个模型报告的 <code>num_key_value_heads</code> 和 <code>num_attention_heads</code>、算出比例、并知道这个模型把它的缓存压缩得多激进。</p>
 <h3>8.7：MLA：两全其美</h3>
 <p>多头潜在注意力是四种里最新也最精妙的。它由 DeepSeek 在 2024 年引入（首次在 DeepSeek-V2，V3 中精炼）。与 GQA 通过跨头共享来减小缓存不同，MLA 通过在存储前<strong>把 K 和 V 压缩进一个更低维的潜空间</strong>来减小缓存。</p>
-<p><img alt="图 8.7：MLA：带吸收技巧的潜变量压缩" src="figures/ch08-fig5-mla-absorption-trick/final.png">
+<p><img alt="图 8.7：MLA：带吸收技巧的潜变量压缩" src="figures/ch08-fig5-mla-absorption-trick/final.webp">
 <em>图 8.7.</em> 一个三阶段水平流水线。阶段 1：形状 (1, d_model) 的输入 token x。阶段 2：潜投影 c_KV = x · W_DKV，形状 (1, R)，其中 R &lt;&lt; d。阶段 3：在注意力时，上投影 K = c_KV · W_UK 和 V = c_KV · W_UV 重建每头 K 和 V。一个单独的公式框展示吸收技巧：Q · K^T = (x · W_Q) · (c_KV · W_UK)^T 可被重写，使 K 在 decode 时从不被物化，只有潜变量 c_KV 被缓存。</p>
 <p>图 8.7 就是 MLA。序列是：</p>
 <ol>
@@ -636,13 +636,13 @@ Loop:
             =  2 · R · L
 </code></pre>
 <p>对 DeepSeek-V3（R = 512、L = 61）：每 token <code>2 × 512 × 61 = 62 KB</code>。对同一架构假设的 MHA（H = 128、D = 128）：每 token <code>4 × 128 × 128 × 61 = 4 MB</code>。<strong>MLA 相对 MHA 把缓存减少约 64×</strong>，却不丢失每头多样性（上投影 W_UK 在分数计算时仍产生不同的每头 K 向量，只是不存储它们）。</p>
-<p><img alt="图 8.8：DeepSeek-V3 MLA vs MHA 压缩对比" src="figures/ch08-fig9-mla-compression-ratio/final.png">
+<p><img alt="图 8.8：DeepSeek-V3 MLA vs MHA 压缩对比" src="figures/ch08-fig9-mla-compression-ratio/final.webp">
 <em>图 8.8.</em> 同一模型容量的两根水平条。上：假设的 MHA，32K 上下文 80 GB KV 缓存。下：实际 MLA，10 GB KV 缓存。第二根条是 1/8 长。标注：“约 8× 减少，下游评估质量无损失。”</p>
 <p>图 8.8 展示生产影响。DeepSeek-V3 在其完整参数规模（总共 671B，激活 37B）下，经济上可服务，恰恰因为 MLA 把它的 32K 上下文缓存从每用户约 80 GB 降到约 10 GB。没有 MLA，该模型在长上下文下实际不可访问。</p>
 <p>质量故事是另一半。在标准基准（MMLU、HumanEval、长上下文检索测试）上，配备 MLA 的模型匹配或超过同参数规模的配备 MHA 的模型。每头多样性由上投影保留；缓存压缩几乎零质量成本。这就是 MLA 帕累托最优的那个意义——它在两条轴上都支配 MQA，在质量上匹配 GQA 而在内存上显著击败它。</p>
 <h3>8.8：帕累托前沿</h3>
 <p>图 8.9 在一个质量对内存的散点里画出四种变体。</p>
-<p><img alt="图 8.9：质量 vs KV 内存，帕累托前沿" src="figures/ch08-fig10-quality-vs-memory-scatter/final.png">
+<p><img alt="图 8.9：质量 vs KV 内存，帕累托前沿" src="figures/ch08-fig10-quality-vs-memory-scatter/final.webp">
 <em>图 8.9.</em> 一张散点图。X 轴：KV 缓存内存（相对 MHA），对数刻度 0.03 到 1.0。Y 轴：下游任务质量（如 MMLU 分数）60 到 80。四个标注点：MHA 右上（完整内存、完整质量）。GQA（G=8）中间，小惩罚。MQA（G=1）左下（极小内存、可见质量下降）。MLA 左上，用星号高亮，接近 MHA 质量却只花一小部分内存。一条虚线帕累托前沿曲线穿过 MHA、MLA 和 GQA，但不穿 MQA。</p>
 <p>图 8.9 总结选择。如果你只能为你的服务栈挑一个变体：</p>
 <ul>
@@ -653,7 +653,7 @@ Loop:
 </ul>
 <h3>8.9：关于参数数量的说明</h3>
 <p>缓存字节不等于参数数量。图 8.10 展示四种变体的参数故事。</p>
-<p><img alt="图 8.10：参数数量对比：仅注意力块" src="figures/ch08-fig7-parameter-count-comparison/final.png">
+<p><img alt="图 8.10：参数数量对比：仅注意力块" src="figures/ch08-fig7-parameter-count-comparison/final.webp">
 <em>图 8.10.</em> 一张竖直条形图。四根条展示 d = 4096、H = 32 时单个注意力块的参数数量。MHA：3 × d² = 4.2B 参数（若缩放到完整模型）。MQA：2.3B。GQA（G = 8）：3.0B。MLA：2.5B。</p>
 <p>图 8.10 显示 GQA/MQA/MLA 的参数节省远小于缓存节省（约 30–45% 的减少 vs 4–64× 的减少）。原因是 Q 投影（W_Q，形状 <code>d × d</code>）在所有变体中不变，只有 K 和 V 投影缩小。既然 W_Q 是三者中最大的，总参数数量不会大幅下降。</p>
 <p>要点：<strong>这些变体的成本在训练时支付，而非在参数数量时支付</strong>。收益是推理时的缓存减少。不要为总参数数量优化你的变体选择；要为每 token 缓存字节优化，那正是图 8.5 所追踪的。</p>
@@ -691,7 +691,7 @@ Loop:
 <p>token 压缩是另一回事。一个序列的 N 个 token 各自携带不同信息；模型无法关注它没有存储的信息。如果我们把缓存封顶在 W 个过去 token（滑动窗口），我们就抹去了 W 个位置之外 token 的信息。如果我们把过去 token 塌缩成恒定大小的状态（线性注意力或 SSM），我们就对它们做了有损压缩——不同的过去 token 序列可能碰撞成同一状态，而模型无法恢复它失去的东西。</p>
 <p>每种技术都必须回答的问题是：<strong>对于我们关心的任务，这种信息损失有多疼？</strong>经验答案因任务差异极大。对大多数语言建模（我们训练所针对的损失），从很久以前上下文做 token 级检索并不是驱动困惑度的东西。对某些下游任务——读一篇长文档并回答一个事实型问题——从旧上下文检索恰恰是要紧的事。</p>
 <p>这就是为什么本章四种架构共存而非一个取代其他。每一个都落在质量-内存权衡的不同点，正确选择取决于下游工作负载实际需要什么。</p>
-<p><img alt="图 9.1：跨 token 压缩注意力的四种范式" src="figures/ch09-fig1-four-paradigms-at-a-glance/final.png">
+<p><img alt="图 9.1：跨 token 压缩注意力的四种范式" src="figures/ch09-fig1-four-paradigms-at-a-glance/final.webp">
 <em>图 9.1.</em> 一个 2×2 网格。左上：完整注意力，N×N 矩阵，O(N²) 成本。右上：滑动窗口，窄对角带，O(N·W) 成本。左下：线性注意力，恒定 D×D 状态。右下：SSM/Mamba，带固定大小隐状态的循环图。</p>
 <p>图 9.1 是迷你版本章。完整注意力（左上）是参考：每个 token 关注每个过去 token。滑动窗口（右上）把每个 token 限制到最后 W 个。线性注意力（左下）重排矩阵代数，使过去信息塌缩进固定 D×D 状态。SSM 和 Mamba（右下）用循环把所有过去信息折叠进一个每步更新的小隐状态。</p>
 <p>四种都通过攻击 N 因子来减少缓存字节。它们的不同在于如何近似完整注意力本会计算出的注意力，因此也在于它们保留或丢失哪种信息。</p>
@@ -699,7 +699,7 @@ Loop:
 <h2>四种架构，按压缩激进程度排序</h2>
 <h3>9.2：滑动窗口注意力</h3>
 <p>四种里最简单的。每个 token 只关注过去固定的 W 个 token 窗口（加它自己）。超过位置 <code>i - W</code>，过去不可见。</p>
-<p><img alt="图 9.2：滑动窗口注意力，W = 4" src="figures/ch09-fig2-sliding-window-attention/final.png">
+<p><img alt="图 9.2：滑动窗口注意力，W = 4" src="figures/ch09-fig2-sliding-window-attention/final.webp">
 <em>图 9.2.</em> 一个 8×8 注意力掩码矩阵。宽度 W = 4 的对角带内的单元被填充（位置 i 的 token 关注位置 i-3、i-2、i-1、i）；其他所有单元为空。行和列标签 1–8。标注：“位置 i 的 token 只关注位置 [i-3, i, i-1, i]。”</p>
 <p>图 9.2 展示结构。注意力掩码——在完整注意力里是下三角矩阵（因果掩码，token 只见它们的过去）——变成一条窄对角带。带外注意力为零；token 与更老位置没有信息流。</p>
 <p>这是<em>层</em>级的一个硬约束。单个滑动窗口层无法看超过 W 个 token。但深层架构堆叠很多层，而层堆叠以乘法方式扩展有效感受野。</p>
@@ -710,12 +710,12 @@ Loop:
 <p>把公式中的 N 替换成 W，它在用户会话中是恒定的（通常 4K）。在 W = 4K 的模型上 N = 100K，缓存比完整 MHA 小 25×：</p>
 <pre><code>reduction  =  N / W  =  100,000 / 4,000  =  25×
 </code></pre>
-<p><img alt="图 9.3：滑动窗口 KV 缓存作为环形缓冲区" src="figures/ch09-fig3-sliding-window-kv-cache/final.png">
+<p><img alt="图 9.3：滑动窗口 KV 缓存作为环形缓冲区" src="figures/ch09-fig3-sliding-window-kv-cache/final.webp">
 <em>图 9.3.</em> 一个有 8 个缓存槽的环，一个指针显示当前写入位置。当序列增长超过 8，最老的槽被最新的覆盖。右侧标注卡：“缓冲区大小 W。无论总序列长度，内存恒定。”</p>
 <p>图 9.3 让节省可视化。KV 缓存变成固定大小 W 的<strong>环形缓冲区（circular buffer）</strong>。新 token 到达时，最老 token 的 K 和 V 槽被覆盖。缓存从不增长超过 W 个槽。这是关键性质：你可以跑无限长的会话，缓存从不超出 W-token 预算。</p>
 <h4>9.2.2：层堆叠带来的感受野</h4>
 <p>那个表面限制——每层只见 W 个 token——乍看之下并不像那么严重。深层模型堆叠很多层，而每层的注意力作用于前一层的输出。第 2 层的 token 受第 1 层它们的 W 个邻居影响，通过那种影响它们携带更靠后 W 个额外 token 的痕迹。</p>
-<p><img alt="图 9.4：通过层堆叠的感受野（W = 4, L = 3）" src="figures/ch09-fig4-receptive-field-via-layer-stacking/final.png">
+<p><img alt="图 9.4：通过层堆叠的感受野（W = 4, L = 3）" src="figures/ch09-fig4-receptive-field-via-layer-stacking/final.webp">
 <em>图 9.4.</em> 三个堆叠的层。每层的 token 见上一层最后 4 个 token。在第 3 层位置 12，回溯穿过各层显示第 3 层间接接触 token 9–12（直接），它们接触 token 5–12（第 2 层），它们接触 token 1–12（第 1 层）。深度 L 处的有效感受野：约 W × L。</p>
 <p>图 9.4 让数学具体。第 3 层位置 12 的一个 token，关注第 2 层位置 9–12。那些第 2 层 token 各自关注第 1 层更早的 4 个位置（位置 9 回溯到位置 5，它关注第 1 层的 5–8；位置 10 关注第 1 层的 6–9；等等）。所以第 1 层位置 5 到 12 在第 3 层位置 12 的有效感受野内。再往下一层，位置回溯到 1 都可达。</p>
 <p>层堆叠的有效感受野约为 <code>W × L</code>。对 Mistral-7B（W = 4K、L = 32），有效感受野是 <code>4K × 32 = 128K tokens</code>。这比 W 单独大得多。一个够深的滑动窗口模型<em>能</em>看得很远，只是用间接影响而非直接注意力。</p>
@@ -726,7 +726,7 @@ Loop:
 <h3>9.3：线性注意力</h3>
 <p>滑动窗口把感受野硬剪在 W 个 token。线性注意力是另一种做法：继续看所有过去 token，但把它们压缩进一个<strong>恒定大小状态</strong>，不随 N 增长。在线性注意力里，缓存不是 N 行，而是一个固定的 D × D 矩阵，与序列长度无关。</p>
 <p>机制依赖一种代数重排，它只有当你从注意力里移除 softmax 时才成立。</p>
-<p><img alt="图 9.5：线性注意力：核技巧" src="figures/ch09-fig5-linear-attention-kernel-trick/final.png">
+<p><img alt="图 9.5：线性注意力：核技巧" src="figures/ch09-fig5-linear-attention-kernel-trick/final.webp">
 <em>图 9.5.</em> 左：标准注意力公式 <code>softmax(Q·K^T) · V</code>，展示物化 N×N 注意力矩阵的 O(N²·d) 成本。一条标为“移除 softmax，使用核特征映射 φ(·)”的箭头指向右。右：线性注意力公式 <code>φ(Q) · (φ(K)^T · V)</code>，展示结合律如何让我们先算 D×D 内积，把成本降到 O(N·D²)。</p>
 <p>图 9.5 是关键代数洞见。在标准注意力里：</p>
 <pre><code>output  =  softmax(Q · K^T / √d) · V
@@ -747,7 +747,7 @@ z_t  =  z_{t-1}  +  φ(K_t)              (running normalizer, shape D)
 <pre><code>attention_t  =  (φ(Q_t) · S_t)  /  (φ(Q_t) · z_t)
 </code></pre>
 <p>两个运行量：S（一个 D×D 矩阵）和 z（一个 D 向量）。两者大小恒定，无论上下文延伸多远。</p>
-<p><img alt="图 9.6：线性注意力运行状态" src="figures/ch09-fig6-linear-attention-running-state/final.png">
+<p><img alt="图 9.6：线性注意力运行状态" src="figures/ch09-fig6-linear-attention-running-state/final.webp">
 <em>图 9.6.</em> 一条 6 个 token 的水平时间线。每个 token 上方是一个增量更新的 D×D“状态”框。token t 的状态是 t-1 的状态加上一个外积 <code>φ(K_t) · V_t^T</code>。一张侧卡：“状态大小 = D²。不随 t 增长。这就是压缩。”</p>
 <p>图 9.6 可视化状态更新。与随 N 线性增长的 KV 缓存不同，线性注意力状态是一个就地更新的固定大小矩阵。字节是每层 <code>D × D × 2 (FP16) = D²·2</code> 字节。对 D = 128、L = 32：<code>128 × 128 × 2 × 32 = 每个用户会话总共 1 MB，对任意长度的整个序列</code>。这比长上下文上的完整 MHA 缓存小约 10,000×。</p>
 <h4>9.3.2：上下文瓶颈</h4>
@@ -771,11 +771,11 @@ y_t  =  C · h_t  +  D · x_t
 - <code>h_t</code> 是隐状态（维度 <code>d_state</code> 的向量，通常 16–128）。
 - <code>A</code> 是状态转移矩阵 <code>(d_state, d_state)</code>，通常参数化使特征值小于 1，让旧状态信息衰减。
 - <code>B</code> 把输入映射进状态；<code>C</code> 把状态映射成输出；<code>D</code> 是直接的输入到输出跳跃。</p>
-<p><img alt="图 9.7：SSM 表述" src="figures/ch09-fig7-ssm-formulation/final.png">
+<p><img alt="图 9.7：SSM 表述" src="figures/ch09-fig7-ssm-formulation/final.webp">
 <em>图 9.7.</em> 同一机制的两个等价视图。左：循环图，隐状态 h_1、h_2、h_3、…… 由实线 A 箭头连接，输入 x_t 经 B 喂入，输出 y_t 经 C 出来。右：卷积核视图，<code>y = x * K</code> 其中 <code>K = [C·B, C·A·B, C·A²·B, ...]</code>，显示 SSM 可被表达为对输入序列的 1D 卷积。</p>
 <p>图 9.7 展示 SSM 的两个等价视图。循环视图（左）让它看起来像传统循环神经网络——顺序状态更新。卷积视图（右）说出一件有力的事：因为循环是线性的，输出 <code>y</code> 是输入 <code>x</code> 与固定核 <code>K = [C·B, C·A·B, C·A²·B, ...]</code> 的卷积。这个卷积可通过 FFT 并行计算，使训练快速。</p>
 <p>这种双重性质——推理时循环、训练时卷积——正是 SSM 区别于 RNN 的地方。训练时，你用 FFT 并行。推理时，你一步步跑循环，用恒定大小的隐状态 <code>h</code>。没有随 N 增长的 KV 缓存。</p>
-<p><img alt="图 9.7.0：同一 SSM 的循环视图 vs 卷积视图" src="figures/ch09-fig12-ssm-as-convolution/final.png">
+<p><img alt="图 9.7.0：同一 SSM 的循环视图 vs 卷积视图" src="figures/ch09-fig12-ssm-as-convolution/final.webp">
 <em>图 9.7.0.</em> 左面板：循环视图——隐状态框 h_0、h_1、h_2、h_3 的竖直链，A 乘法向下流动，输入 x_t 经 B 喂入，输出 y_t 经 C 出来。右面板：卷积视图——核 K = [C·B, C·A·B, C·A²·B, …] 滑过输入序列，所有 N 个输出经 FFT 并行计算。两面板中间箭头：“同样的数学，两种计算顺序。线性使两者都可能。”侧注：“RNN 做不到——tanh(a+b) ≠ tanh(a) + tanh(b)，所以循环从不展开成固定核。”</p>
 <h4>9.4.1：衰减项</h4>
 <p>因为 A 的特征值小于 1，应用 <code>h_t = A · h_{t-1} + B · x_t</code> 指数衰减旧信息。<code>t - 20</code> 步前的 token 以权重 <code>A^20 · x_{t-20}</code> 贡献，很小。<code>t - 2</code> 的 token 以权重 <code>A^2 · x_{t-2}</code> 贡献，更大。这恰与线性注意力相反——后者把所有 token 同等对待。</p>
@@ -808,7 +808,7 @@ Inputs (d = 4 each):
 
 Initial state: h_{-1} = [0, 0, 0, 0]
 </code></pre>
-<p><img alt="图 9.7.1：跨四个 token 追踪 SSM 循环" src="figures/ch09-fig7-1-ssm-four-token-trace/final.png">
+<p><img alt="图 9.7.1：跨四个 token 追踪 SSM 循环" src="figures/ch09-fig7-1-ssm-four-token-trace/final.webp">
 <em>图 9.7.1.</em> 一个展示四个时间步的水平流。每一步 t，可视化四个矩阵-向量运算：<code>A·h_{t-1}</code>（对角乘法，显示为四个彩色标量乘法）、<code>B·x_t</code>（4×4 matmul）、它们的和形成 <code>h_t</code>，然后 <code>C·h_t + D·x_t</code> 产生 <code>y_t</code>。流下方运行：每步的状态向量 <code>h_t</code>，按哪个维度有哪个衰减率彩色编码。从左到右的箭头显示信息按每维度指数衰减在状态中传播。</p>
 <p><strong>步骤 t = 0</strong>（状态从零开始，所以 <code>A·h_{-1} = 0</code>）：</p>
 <pre><code>B · x_0 = ?
@@ -888,7 +888,7 @@ y_3 = [0.588, 0.548, 0.517, 0.539]
 </tr>
 </tbody>
 </table>
-<p><img alt="图 9.7.2：x_0 信号跨四个状态维度的指数衰减" src="figures/ch09-fig7-2-ssm-decay-per-dim/final.png">
+<p><img alt="图 9.7.2：x_0 信号跨四个状态维度的指数衰减" src="figures/ch09-fig7-2-ssm-decay-per-dim/final.webp">
 <em>图 9.7.2.</em> 一张四条曲线的折线图，每状态维度一条。X 轴：时间步 t 从 0 到 7。Y 轴：x_0 原始贡献剩余比例（0–1）。曲线以不同速率衰减：dim 0（A=0.9）缓慢下降，t=7 时仍在 48%；dim 3（A=0.6）快速下降，t=7 时到 3%。标注：“每个状态维度专精于不同的记忆时间尺度。”</p>
 <p>表里得出两个观察。</p>
 <p>第一：SSM 用<em>不同状态维度对应不同记忆时间尺度</em>。Dim 0（A = 0.9）是长程记忆；七步后仍保留 48% 的 <code>x_0</code>。Dim 3（A = 0.6）是短程；只剩 3%。一个训练良好的 SSM 聪明地跨这些时间尺度分配信息——长期要紧的事实落到慢衰减维度。</p>
@@ -903,10 +903,10 @@ y_3 = [0.588, 0.548, 0.517, 0.539]
 y_t  =  C_t · h_t
 </code></pre>
 <p>循环的参数现在按 token 变化，意味着模型能按输入所指示<strong>选择性地</strong>记住或遗忘。</p>
-<p><img alt="图 9.8：Mamba：选择性 SSM，A、B、C 依赖输入" src="figures/ch09-fig8-mamba-selective-ssm/final.png">
+<p><img alt="图 9.8：Mamba：选择性 SSM，A、B、C 依赖输入" src="figures/ch09-fig8-mamba-selective-ssm/final.webp">
 <em>图 9.8.</em> 两个并排面板。左：固定 A、B、C 的标准 SSM，画作静态框。右：A_t、B_t、C_t 画作 x_t 的函数的 Mamba，用依赖输入的箭头显示。一个中央标注：“转移矩阵现在是当前输入的函数。这让模型能按内容选择性遗忘或记住。”</p>
 <p>图 9.8 展示转变。在标准 SSM 里，如果模型想在新句子开始时“重置”状态，它做不到——A 是固定的。在 Mamba 里，如果当前 token 看起来像句尾句号，A_t 可被选为把状态近零化，有效清空记忆。如果当前 token 信息量大，B_t 可放大它的贡献。</p>
-<p><img alt="图 9.8.0：完整 Mamba 块，逐步" src="figures/ch09-fig11-mamba-block-architecture/final.png">
+<p><img alt="图 9.8.0：完整 Mamba 块，逐步" src="figures/ch09-fig11-mamba-block-architecture/final.webp">
 <em>图 9.8.0.</em> 一个展示完整 Mamba 块的八阶段竖直流水线：(1) 线性投影分成 x' 和 z 分支，(2) 对 x' 做 Conv1D 获取局部上下文，(3) SiLU 激活，(4) 选择性参数头从 x' 按 token 计算 Δ_t、B_t、C_t，(5) 离散化 (A, Δ_t) → A_bar_t 和 (Δ_t, B_t) → B_bar_t，(6) 选择性 SSM 循环本身 h_t = A_bar_t · h_{t-1} + B_bar_t · x'_t, y_t = C_t · h_t，(7) 门控——y_t 与 SiLU(z) 逐元素相乘，(8) 输出投影 + 残差。阶段 4–6 高亮为“选择性核心”；阶段 1–3 和 7–8 是标准神经网络机制。这个八阶段块替代 transformer 层的注意力和 FFN。</p>
 <p>这种选择性是 Mamba 弥合大部分与完整注意力检索差距的原因。在 needle-in-a-haystack 任务上，Mamba 比固定 SSM 或线性注意力好得多——不如完整注意力，但对基于循环的机制来说惊人地接近。</p>
 <p>实现细节要紧。Mamba 不再能表达为固定卷积（因为 A_t 随 t 变），所以基于卷积的并行训练技巧不直接适用。相反，Mamba 用<strong>并行扫描（parallel scan）</strong>——一种分治算法，在训练时以 <code>O(log N)</code> 并行深度计算循环。推理仍是 O(N) 顺序的，与标准 SSM 完全相同。</p>
@@ -976,7 +976,7 @@ B_bar_t = 1 - A_bar_t                   (fraction of new input admitted)
 </tr>
 </tbody>
 </table>
-<p><img alt="图 9.8.1：Mamba 在一个句子上依赖输入的 A_bar 和 B_bar" src="figures/ch09-fig8-1-mamba-delta-trace/final.png">
+<p><img alt="图 9.8.1：Mamba 在一个句子上依赖输入的 A_bar 和 B_bar" src="figures/ch09-fig8-1-mamba-delta-trace/final.webp">
 <em>图 9.8.1.</em> 一条 5 个 token 框的水平条，对应“The capital of France is.”每个框下方是两根堆叠条：A_bar（保留比例，蓝）和 B_bar（写入比例，橙）。“of”几乎全蓝（几乎不写）；“France”几乎全橙（状态重置）。右侧一个单独面板：与使用恒定 A_bar = 0.8 的<strong>固定</strong> SSM 的对比，显示每个 token 无论内容如何都得到同样的堆叠条。标注：“Mamba 的动力学依赖 token；固定 SSM 不。”</p>
 <p><strong>逐步状态演化</strong>（所有 token 的 <code>val(·) = 1.0</code>——所有内容都编码在 Δ、B、C 里，不在输入值里）：</p>
 <pre><code>h_init = 0
@@ -1009,11 +1009,11 @@ B_bar_t = 1 - A_bar_t                   (fraction of new input admitted)
 <p>这一个技巧——每 token、依赖输入的离散化——正是把 Mamba 的检索质量从约 40%（线性注意力 / 固定 SSM 水平）提升到 needle-in-a-haystack 基准上约 78% 的原因。代价，如 §9.5 所注：A_t 不再恒定，所以固定 SSM 用的基于 FFT 的并行卷积不适用。Mamba 用<strong>并行扫描</strong>算法替代训练，保持 <code>O(log N)</code> 并行深度但更难高效实现。这就是 Mamba 的生产支持落后于 Llama 风格 transformer 的原因。</p>
 <h3>9.6：四种的内存对比</h3>
 <p>图 9.9 把四种范式的每 token 内存放到一张图里。</p>
-<p><img alt="图 9.9：跨范式每 token 内存" src="figures/ch09-fig9-memory-per-token-bar-chart/final.png">
+<p><img alt="图 9.9：跨范式每 token 内存" src="figures/ch09-fig9-memory-per-token-bar-chart/final.webp">
 <em>图 9.9.</em> 一张水平条形图，对数刻度。对一个 d = 4096、N = 32,000 的模型的五根条。MHA（完整）：每层每 token 约 256 KB。滑动窗口（W = 4096）：约 32 KB（约少 8×）。线性注意力：约 32 KB，与 N 无关。SSM/Mamba（d_state = 64–128）：整个序列总共约 2 KB。普通 RNN：总共约 2 KB。Mamba 在长上下文上每序列比完整注意力小约 128×。</p>
 <p>图 9.9 讲述故事。完整 MHA 的每 token 成本随 <code>H·D·L</code> 缩放。滑动窗口在序列维把它封顶在 <code>W</code>。线性注意力和 SSM/Mamba 都减少到不随 N 增长的固定大小，SSM 的大小尤其小，因为 <code>d_state</code> 通常远小于 <code>D × H</code>。</p>
 <p>权衡轴是质量。图 9.10 展示一个假设但具代表性的排序。</p>
-<p><img alt="图 9.10：needle-in-haystack 上的检索质量" src="figures/ch09-fig10-needle-in-haystack-retrieval/final.png">
+<p><img alt="图 9.10：needle-in-haystack 上的检索质量" src="figures/ch09-fig10-needle-in-haystack-retrieval/final.webp">
 <em>图 9.10.</em> 一张展示五种架构在 32K 上下文 needle-in-haystack 基准上检索准确率（0–100%）的条形图。完整注意力：95%。滑动窗口 W=4K：45%（窗口外急剧下降）。线性注意力：40%（上下文瓶颈）。Mamba：78%（选择性有帮助）。混合（Mamba + 注意力层）：92%（两全其美）。</p>
 <p>图 9.10 报告一个来自 SSM 文献的风格化但经验上有依据的模式。完整注意力是 95% 的金标准。滑动窗口在窗口外急剧退化（45%）。线性注意力受上下文瓶颈之苦（40%）。Mamba 的选择性恢复大部分差距（78%）。<strong>混合架构——把 Mamba 层与完整注意力层混合——达到 92%，以低得多的内存几乎匹配完整注意力</strong>。</p>
 <p>这就是为什么现代研究越来越指向混合架构。Jamba（AI21）、Zamba 和研究级 Mamba-Attention 混合都采用这一模式：大多数层是 Mamba 或 SSM（为内存和吞吐），少数层是完整注意力（为检索）。那少数注意力层通常放在特定位置——中间层，模型需要全局综合信息的地方——而非均匀分布。</p>

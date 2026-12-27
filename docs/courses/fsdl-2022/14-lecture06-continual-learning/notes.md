@@ -76,11 +76,11 @@
 1. **适应现实世界的变化**：模型训练完成之后，真实世界随时在变化，需要通过生产数据让模型跟上新分布；
 2. **持续提升模型本身**：即使分布没剧变，也能利用真实世界源源不断的数据把模型越做越好。
 
-![第 6 讲封面 Continual Learning Josh Tobin](slides/01_cover.jpg)
+![第 6 讲封面 Continual Learning Josh Tobin](slides/01_cover.webp)
 
 00:28 持续学习的根本理由非常直白：与学术界不同，**真实世界的数据分布几乎从来不是静态的（In the real world, data distributions are almost never static）**。因此，如果你想把机器学习用到生产环境、做出好的 ML 驱动产品，**你的目标应当是构建一台“持续学习机器”（continual learning machine / system），而不仅仅是训练一个静态模型（static model）**。
 
-![Josh Tobin 关于非静态数据分布与持续学习机器的推文](slides/02_non_static_distributions_tweet.jpg)
+![Josh Tobin 关于非静态数据分布与持续学习机器的推文](slides/02_non_static_distributions_tweet.webp)
 
 00:47 理想中的运转方式，就是课程前面反复提到的**数据飞轮（Data Flywheel）**：
 
@@ -88,7 +88,7 @@
 
 01:01 这套飞轮最乐观、最自动化的愿景，被 Andrej Karpathy 戏称为 **“假期行动（Operation Vacation）”**：只要把持续学习系统做得足够好，模型就会在无人干预下自动越变越好，ML 工程师可以直接去海滩度假，回来时模型已经自动升级了。
 
-![理想中的数据飞轮与 Operation vacation 愿景](slides/03_dream_data_flywheel_operation_vacation.jpg)
+![理想中的数据飞轮与 Operation vacation 愿景](slides/03_dream_data_flywheel_operation_vacation.webp)
 
 01:19 **但现实完全不是这么回事**。真实团队的经历通常分为四个阶段（见下方流程图中的 0 → 1 → 2 → 3）：
 
@@ -97,7 +97,7 @@
 - **2. 第一个线上故障（The first issue）**：坏消息来临（“Uh oh”）时，**最先发现问题的往往不是 ML 工程师本人**，而是业务方或产品经理（PM）注意到**核心指标下跌或收到用户投诉（Metric dips / user complains）**。产品/业务团队不得不先介入排查（**Product / business team investigates**），这一步就已经在烧公司的钱（图中标注 `$`）。
 - **3. 临时救火式修复（The fix）**：业务方排查半天终于定位到“似乎是模型出了问题（Seems to be the model）”，把锅甩回给几周甚至几个月没碰过这个模型的 ML 工程师。工程师只能做大量**临时分析（Ad-hoc analysis，`$$`）**——写一堆 SQL、东拼西凑几个 Jupyter Notebook 猜测原因，然后匆忙重训并重新部署（“I think I fixed it! Let's redeploy”，`$$`）；如果运气好能跑个 A/B 测试（“AB test looks good!”，`$`），测试通过后全量上线——结果又回到了原点：**依然没有持续的生产反馈（No ongoing feedback from prod）**，静待下一次爆雷。
 
-![现实中模型上线后的故障发现与临时救火流程](slides/04_reality_first_issue_and_fix.jpg)
+![现实中模型上线后的故障发现与临时救火流程](slides/04_reality_first_issue_and_fix.webp)
 
 02:51 由此得出的现状判断是：
 
@@ -110,7 +110,7 @@
 2. 给出深入学习每个环节的**路标与参考指针**；
 3. 给出务实、**循序渐进落地（adopt gradually）**的工程建议。
 
-![现实总结与本讲三个核心目标](slides/05_reality_and_lecture_goals.jpg)
+![现实总结与本讲三个核心目标](slides/05_reality_and_lecture_goals.webp)
 
 ---
 
@@ -120,7 +120,7 @@
 
 > **持续学习（Continual Learning）：训练一系列模型，以适应持续不断涌入的数据流（training a sequence of models to adapt to a continuous data stream）。**
 
-![持续学习的工程定义](slides/06_continual_learning_definition.jpg)
+![持续学习的工程定义](slides/06_continual_learning_definition.webp)
 
 03:52 你可以把持续学习看作套在常规训练流程外部的一个**外层循环（outer loop）**：
 
@@ -144,14 +144,14 @@
 | **5. Offline testing（离线测试）** | **对所有利益相关方而言，“足够好”的标准是什么？（What does "good enough" look like for all stakeholders?）** | 一份类似代码 PR 的**模型“成绩单”与明确签核流程（A "pull request" report card with clear sign-off process）** |
 | **6. Deployment / online testing（部署与在线测试）** | **我们怎么知道这次上线真的奏效了？（How do we know if it worked?）** | 一个**全量放量的决策信号（Signal to roll out fully）** |
 
-![重训练策略循环示意图之日志采集与无限数据流](slides/07_retraining_strategy_logging_stream.jpg)
+![重训练策略循环示意图之日志采集与无限数据流](slides/07_retraining_strategy_logging_stream.webp)
 
 06:24 在理想世界里，**一旦第一个版本的模型部署上线，ML 工程师的日常职责不再是直接手动训练模型，而是站在“重训练策略”之上，看护并持续优化这套策略本身**：
 
 - 从策略中接收**监控指标（Monitor metrics）**，判断策略适应现实变化的效果；
 - 向策略输出**规则调整（Tune the strategy）**，让策略越来越擅长自动提升模型。
 
-![完整的持续学习六步闭环与 ML 工程师调控策略的角色定位](slides/08_retraining_strategy_full_loop.jpg)
+![完整的持续学习六步闭环与 ML 工程师调控策略的角色定位](slides/08_retraining_strategy_full_loop.webp)
 
 07:01 回到现实：今天绝大多数团队最简单的重训练策略其实是 **“什么时候想起来就什么时候手动重训（retraining whenever you feel like it）”**——也就是 **Ad-hoc 重训练**。Josh 强调，**这其实并没有听上去那么糟糕**，在很多早期项目里，临时手动重训也能拿到很好的效果。
 
@@ -161,7 +161,7 @@
   1. **已经没有人全职持续迭代这个模型了（No one is actively working on the model anymore）**；或者
   2. **数据变化足够快，以至于重训练频率高于约每月 1 次（more than ~1x / month）就能带来明显收益**（口播中提到如每周一次甚至更频繁时，自动化能省下大量人力）。
 
-![何时从临时手动重训练过渡到自动化重训练](slides/09_when_to_move_on_from_adhoc.jpg)
+![何时从临时手动重训练过渡到自动化重训练](slides/09_when_to_move_on_from_adhoc.webp)
 
 ---
 
@@ -178,7 +178,7 @@
 | **5. Offline testing** | 每次训练完计算**测试集准确率（test-set accuracy）**；要么设一个阈值，要么每次人工审核并抽查预测 |
 | **6. Online testing** | 对已部署的模型做**抽样评估（spot evaluations）**，确认看起来健康即可 |
 
-![定期重训练基线策略的六步对照表](slides/10_baseline_periodic_retraining.jpg)
+![定期重训练基线策略的六步对照表](slides/10_baseline_periodic_retraining.webp)
 
 08:30 定期重训练是非常好的起点，但**它会在六类场景下失效（Where will this fail?）**，大致可归为三大痛点：
 
@@ -192,7 +192,7 @@
 3. **错误预测的代价极高（High cost of bad predictions）**：
    - **每一次重训练都会引入风险**——新数据可能损坏、遭受对抗攻击，或不再代表核心场景。**你重训得越频繁、业务对模型出错越敏感，你就必须在评估（eval）上越审慎**。
 
-![定期重训练基线策略的六大失效场景](slides/11_where_periodic_retraining_fails.jpg)
+![定期重训练基线策略的六大失效场景](slides/11_where_periodic_retraining_fails.webp)
 
 ---
 
@@ -206,7 +206,7 @@
 
 > 一句话总结：**监控/排障与重训练是一枚硬币的两面（monitoring / debugging and retraining are two sides of the same coin）**。
 
-![核心原则 监控排障与重训练是一体两面](slides/12_tldr_monitoring_and_retraining.jpg)
+![核心原则 监控排障与重训练是一体两面](slides/12_tldr_monitoring_and_retraining.webp)
 
 11:36 进入第 0 块基石：**生产环境中的模型监控与排障（0. Monitoring & debugging machine learning models in production）**。
 
@@ -216,11 +216,11 @@
 - 核心原则是：**只对真正重要、且在实践中确实会出故障的信号做监控告警（Monitor what matters & what breaks empirically）**；
 - 至于数据漂移（data drift）等其他信号，**照样计算，但主要把它们用于可观测性与排障（observability & debugging）**，而不是动辄发告警。
 
-![模型监控核心原则 TLDR](slides/13_monitoring_tldr.jpg)
+![模型监控核心原则 TLDR](slides/13_monitoring_tldr.webp)
 
 12:04 **什么是监控问题（The monitoring problem）？**本质上就是：你有一个衡量模型质量的指标（比如准确率），它在时间轴上形成一条时间序列；你要回答的问题只有一个——**“现在这样是坏了，还是正常？（Is this bad, or ok?）”**。
 
-![监控问题的本质 判断时间序列指标是否异常](slides/14_the_monitoring_problem.jpg)
+![监控问题的本质 判断时间序列指标是否异常](slides/14_the_monitoring_problem.webp)
 
 接下来我们将围绕三个问题展开：
 1. **监控什么指标（What metric(s) to monitor）**；
@@ -240,7 +240,7 @@
 5. **分布漂移（Distribution drift）**
 6. **系统指标（System metrics）** —— 最底层
 
-![最具价值的六层监控信号倒金字塔](slides/15_most_valuable_signals_funnel.jpg)
+![最具价值的六层监控信号倒金字塔](slides/15_most_valuable_signals_funnel.webp)
 
 ### 5.1 第 1 层：用户结果与反馈（Outcomes & user feedback）
 
@@ -256,7 +256,7 @@
 
 如何把用户反馈自然地嵌入产品体验中，本质上更偏向 **ML 产品管理（ML product management）** 问题。页面脚注引用了 **Lina Weichbrodt** 的演讲 *What I learned from monitoring more than 30 Machine Learning Use Cases*（https://www.youtube.com/watch?v=wWxqnZb-LSk）。
 
-![采集用户结果与反馈的典型产品信号](slides/16_capturing_outcomes_and_feedback.jpg)
+![采集用户结果与反馈的典型产品信号](slides/16_capturing_outcomes_and_feedback.webp)
 
 ### 5.2 第 2 层：模型性能指标（Model performance metrics）
 
@@ -266,7 +266,7 @@
 - **就算标签延迟，也没理由完全不监控准确率！**屏幕引用了 **Shreya Shankar**（`@sh_reya`，2022-05-04，93 Likes）的著名推文：很多人拿“我们标签有延迟”当借口干脆不监控准确率；其实完全可以建一个**值班轮换（on-call rotation）**，每天人工标注一小批线上预测，跑个定时任务更新指标——**“有一点信息 > 毫无信息（Some info > no info）”**。
 - Josh 补充：不必标很多，可以和团队每天开个 30 分钟的 **“标注派对（label party）”**，每人标 10~20 条线上数据，就足以看出模型性能随时间的变化趋势。
 
-![监控模型性能指标 损失错配与每日小批量标注派对](slides/17_monitoring_model_performance_metrics.jpg)
+![监控模型性能指标 损失错配与每日小批量标注派对](slides/17_monitoring_model_performance_metrics.webp)
 
 ### 5.3 第 3 层：代理指标（Proxy metrics）
 
@@ -276,7 +276,7 @@
 - 对个性化推荐算法而言：**个性化响应的占比（Share of personalized responses）**（引自 Lina Weichbrodt 的 30+ ML 用例监控演讲）——如果系统退化到总推热门兜底，占比就会下降；
 - **已知边界案例（Edge cases）**的出现频率本身也可以作为很好的代理指标（后文会回到这一点）。
 
-![代理指标的典型领域案例](slides/18_proxy_metrics.jpg)
+![代理指标的典型领域案例](slides/18_proxy_metrics.webp)
 
 15:03 **学术前沿插播：走向通用的代理指标（Toward universal proxy metrics）**。目前代理指标要么靠领域巧思、要么没有，但学术界正兴起一个令人兴奋的方向：**能否在未见过的无标签数据上，直接估计任意关心指标（如准确率）的表现？**屏幕展示了 5 篇代表性论文：
 
@@ -286,7 +286,7 @@
 4. ***Learning to Validate the Predictions of Black Box Classifiers on Unseen Data***（Sebastian Schelter @ NYU, Tammo Rukat @ Amazon Research, Felix Biessmann @ Beuth University Berlin）：用合成数据损坏生成样本训练辅助的性能预测器，在未见过的线上服务数据上估计得分（示例 **0.69**）；
 5. ***MANDOLINE: Model Evaluation under Distribution Shift***（Mayee Chen, Karan Goel, Nimit Sohoni, Fait Poms, Kayvon Fatahalian, Christopher Ré）：结合人工定义的切片（如 negation、male pronoun、strong sentiment）在源域验证集（Source Accuracy **91%**）与目标无标签测试集之间加权估计目标域准确率（Target Accuracy **84%**）。
 
-![走向通用代理指标的五篇代表性论文](slides/19_toward_universal_proxy_metrics.jpg)
+![走向通用代理指标的五篇代表性论文](slides/19_toward_universal_proxy_metrics.webp)
 
 15:43 **但是，存在一个理论天花板**：在同一篇 Garg 等人的论文中，**推论 1（Corollary 1）**明确证明：
 
@@ -295,7 +295,7 @@
 
 直觉上也很容易理解：如果你只看输入数据 $X$ 来猜测模型准不准，万一现实世界的标签分布 $P(Y|X)$ 变了，光看 $X$ 是绝对不可能察觉的。
 
-![分布外性能估计的不可能性推论 Corollary 1](slides/20_ood_performance_impossibility_corollary.jpg)
+![分布外性能估计的不可能性推论 Corollary 1](slides/20_ood_performance_impossibility_corollary.webp)
 
 ---
 
@@ -312,7 +312,7 @@
 - **有效性 / 合规性（Validity, aka Conformity）**：信息是否符合特定格式、类型、大小以及业务规则/最佳实践？
 - **关联完整性（Integrity）**：不同数据集能否正确关联（join）以反映更大图景？表间关系是否定义并实现良好？
 
-![数据质量测试的六个核心维度](slides/21_data_quality_testing_dimensions.jpg)
+![数据质量测试的六个核心维度](slides/21_data_quality_testing_dimensions.webp)
 
 16:33 常见的数据质量测试分为两大类：
 
@@ -322,7 +322,7 @@
   - **集合级合理性检查（Set-level sanity）**：例如大多数数据是否落在预期范围内？
   - **基于历史的集合级合理性检查（History-based set-level sanity）**：例如今天的记录总数是否相对历史出现异常？
 
-![数据质量测试的具体检查示例](slides/22_data_quality_testing_examples.jpg)
+![数据质量测试的具体检查示例](slides/22_data_quality_testing_examples.webp)
 
 16:45 **为什么数据质量测试如此值得做？因为数据问题才是实践中最常见的故障！**
 
@@ -333,7 +333,7 @@
 
 这类平平无奇的数据与权限事故，恰恰是生产中让模型“惨烈挂掉”的头号杀手。
 
-![Google 十五年 ML 故障报告 How ML Breaks 多数故障与数据及系统相关](slides/23_how_ml_breaks_data_problems.jpg)
+![Google 十五年 ML 故障报告 How ML Breaks 多数故障与数据及系统相关](slides/23_how_ml_breaks_data_problems.webp)
 
 ---
 
@@ -345,14 +345,14 @@
 
 17:37 根本原因只有一句话：**你的模型性能只有在评估数据与训练数据采样自同一分布时才有保证（Your model's performance is only guaranteed on data sampled from the same distribution as it was trained on）**。
 
-![为什么要测量分布漂移](slides/24_why_measure_distribution_drift.jpg)
+![为什么要测量分布漂移](slides/24_why_measure_distribution_drift.webp)
 
 17:46 现实中的业务代价可能极其巨大：
 
 - **疫情期间行为剧变**：MIT Technology Review 报道（Will Douglas Heaven, May 11, 2020）*“Our weird behavior during the pandemic is messing with AI models”*——像 “corona” 这样的词突然有了全新含义，疫情前的正常行为模型纷纷失灵，迫使人类紧急接管纠偏；
 - **某全球电商公司的真实故事**：重训练流水线里一个 bug 导致**新用户的推荐结果不再更新**，新用户连续几周看到的都是同一批过时推荐，直到很久后才被发现，**估计造成了数百万美元（`$Ms`）的营收损失**。
 
-![分布漂移在现实中造成的巨大业务影响](slides/25_distribution_drift_business_impact.jpg)
+![分布漂移在现实中造成的巨大业务影响](slides/25_distribution_drift_business_impact.webp)
 
 ### 7.2 数据漂移的四种类型（Types of data drift）
 
@@ -360,19 +360,19 @@
 
 1. **瞬时漂移（Instantaneous / Sudden drift）**：数值在某一时刻突然阶跃跳变。典型场景：模型部署到了新领域、预处理流水线引入了 bug、或发生新冠疫情这类重大外部冲击。
 
-![数据漂移类型一 瞬时阶跃漂移](slides/26_data_drift_instantaneous.jpg)
+![数据漂移类型一 瞬时阶跃漂移](slides/26_data_drift_instantaneous.webp)
 
 2. **渐进漂移（Gradual drift）**：数值随时间缓慢单调演进。典型场景：用户偏好随时间推移改变、语料库不断引入新概念。
 
-![数据漂移类型二 渐进漂移](slides/27_data_drift_gradual.jpg)
+![数据漂移类型二 渐进漂移](slides/27_data_drift_gradual.webp)
 
 3. **周期性漂移（Periodic / Seasonal drift）**：呈现规律的波峰波谷循环。典型场景：用户偏好具有季节性或周期性（如工作日 vs 周末、节假日）。
 
-![数据漂移类型三 周期性季节漂移](slides/28_data_drift_periodic.jpg)
+![数据漂移类型三 周期性季节漂移](slides/28_data_drift_periodic.webp)
 
 4. **临时性漂移（Temporary drift）**：短暂突起后又恢复原状。典型场景：恶意用户攻击模型、某批不同画像的新用户试用后很快流失、或有人以非预期方式使用产品。
 
-![数据漂移类型四 临时性异常漂移](slides/29_data_drift_temporary.jpg)
+![数据漂移类型四 临时性异常漂移](slides/29_data_drift_temporary.webp)
 
 ### 7.3 如何测量分布变化：三步法与窗口选择
 
@@ -383,23 +383,23 @@
    - 部分论文（如 Pinto et al., *Automatic Model Monitoring for Data Streams*, https://arxiv.org/abs/1908.04240）主张用生产数据的**滑动窗口**作参考；
    - **实践中最常用的做法**：直接拿**验证集（validation data）**作为参考窗口。
 
-![如何选择分布漂移的参考窗口](slides/30_selecting_reference_window.jpg)
+![如何选择分布漂移的参考窗口](slides/30_selecting_reference_window.webp)
 
 2. **第二步：选一段新的生产数据作为测量窗口（Measurement window）**。
    - 目前**没有特别有理论原则的通用选法**，高度依赖具体问题；
    - **务实方案**：挑选**一个或几个**包含合理样本量（不至于噪声太大）的窗口大小，然后沿时间轴**滑动它们**。
 
-![如何选择分布漂移的测量窗口](slides/31_selecting_measurement_window.jpg)
+![如何选择分布漂移的测量窗口](slides/31_selecting_measurement_window.webp)
 
 3. **第三步：用某种分布距离度量（distance metric）比较两个窗口**。
 
-![使用距离度量比较参考窗口与测量窗口](slides/32_comparing_windows_distance_metric.jpg)
+![使用距离度量比较参考窗口与测量窗口](slides/32_comparing_windows_distance_metric.webp)
 
 ### 7.4 一维情形下的分布距离度量
 
 19:42 先看最简单的 **1D 情形**：单个特征在参考窗口与生产窗口各有一条概率密度曲线（横轴 0~30，纵轴 Probability Density 0~0.2），要量化两条曲线之间的距离。
 
-![一维情形下的分布漂移密度对比图](slides/33_measuring_drift_1d_case.jpg)
+![一维情形下的分布漂移密度对比图](slides/33_measuring_drift_1d_case.webp)
 
 20:02 常见距离度量的优劣对比（详见 https://gantry.io/blog/youre-probably-monitoring-your-models-wrong/）：
 
@@ -410,7 +410,7 @@
   - **类别概率差的无穷范数（$L_\infty$ norm）或 1-范数（$L_1$ norm）**——Google 内部推荐的做法；
   - **推土机距离（Earth-mover's distance / Wasserstein distance）**——在统计学上更有原则性。
 
-![一维分布距离度量的推荐与避坑清单](slides/34_distribution_distance_metrics.jpg)
+![一维分布距离度量的推荐与避坑清单](slides/34_distribution_distance_metrics.webp)
 
 ---
 
@@ -430,7 +430,7 @@
    - 如 **最大均值差异（Maximum Mean Discrepancy, MMD）**（Gretton et al., JMLR 2012）或**近似推土机距离（approximate earth-mover's distance）**（https://arxiv.org/abs/1904.05877）；
    - **最大硬伤：极难解释（Hard to interpret）**——MMD 报警了，你根本不知道是哪个维度、什么原因坏了。
 
-![多特征高维情形下的分布漂移处理思路](slides/35_drift_many_features.jpg)
+![多特征高维情形下的分布漂移处理思路](slides/35_drift_many_features.webp)
 
 ### 8.2 更高维与非结构化数据：投影（Projections）
 
@@ -446,7 +446,7 @@
 
 > **重点提示**：请记住 **Projections（投影）** 这个概念，它不仅用于监控，后面在**手动数据策展**和**持续改进闭环**中还会反复出现！
 
-![使用投影将高维与非结构化数据降维后检测分布漂移](slides/36_higher_dimensions_projections.jpg)
+![使用投影将高维与非结构化数据降维后检测分布漂移](slides/36_higher_dimensions_projections.webp)
 
 ### 8.3 为什么分布漂移在价值榜上排得这么靠后？
 
@@ -457,7 +457,7 @@
    - **右图真实科研案例**：Josh 读博期间做机器人仿真到现实迁移（Domain Randomization）——训练数据全是物理仿真器生成的花花绿绿、低保真随机纹理图像（Training），测试数据是真实世界桌面方块照片（Test），直观上分布偏移极大，但模型依然成功泛化到了真实机器人上。
 2. **实践痛点**：要挑窗口大小、保留历史数据、选距离度量、写高维投影，工程成本不低且信号并不可靠。因此，**分布漂移更适合用来辅助排障（debugging），而不是作为首选告警信号**。
 
-![模型对某些分布偏移具有鲁棒性 二维决策边界与域随机化示例](slides/37_models_robust_to_some_shift.jpg)
+![模型对某些分布偏移具有鲁棒性 二维决策边界与域随机化示例](slides/37_models_robust_to_some_shift.webp)
 
 ---
 
@@ -474,7 +474,7 @@
 - **Distribution shift（分布偏移）**：价值偏低，可行性中等；
 - **System metrics（系统指标）**：价值最低，可行性极高。
 
-![监控信号的价值与测量可行性二维矩阵](slides/38_what_to_monitor_value_vs_feasibility.jpg)
+![监控信号的价值与测量可行性二维矩阵](slides/38_what_to_monitor_value_vs_feasibility.webp)
 
 27:06 基于这张矩阵，Josh 给出四条**极其务实的落地建议**：
 
@@ -483,7 +483,7 @@
 3. **如果你的模型输出是低维的**（如二分类打分），**顺手监控输出分布的漂移**也是性价比很高的好主意；
 4. **随着系统演进，践行“可观测性思维（observability mindset）”**。
 
-![该监控什么的四条务实落地建议](slides/39_what_to_monitor_recommendations.jpg)
+![该监控什么的四条务实落地建议](slides/39_what_to_monitor_recommendations.webp)
 
 28:14 **什么是可观测性思维（Observability mindset）？**（参考 Honeycomb 经典文章：https://www.honeycomb.io/blog/observability-a-manifesto/）
 
@@ -495,7 +495,7 @@
 1. **保留上下文与原始数据（Keep around the context / raw data）**：不能只存聚合后的折线图，必须能一路下钻（drill down）到导致指标下跌的具体样本本身（顺便也为重训练保留了数据）；
 2. **大胆测量你能想到的一切，但不要对所有东西都设告警（Measure everything you can think of, but don't necessarily alert on it）**：防止告警疲劳（alert fatigue）。**分布漂移就是典型例子——用来排障极好，用来告警则差得多**（例如昨天准确率突然掉了，你可以立刻去查昨天相对本月其余日子，哪些输入字段或投影发生了漂移）。
 
-![可观测性思维 监控已知未知与排障未知未知](slides/40_observability_mindset.jpg)
+![可观测性思维 监控已知未知与排障未知未知](slides/40_observability_mindset.webp)
 
 30:19 **关于监控的最后一条核心忠告：永远不要只看全局聚合指标（Go beyond aggregate metrics）**。
 
@@ -507,7 +507,7 @@
 - **对业务特别重要的用户群**（如核心付费大客户、新注册用户）；
 - **预期模型表现会天然存在差异的维度**（如不同语言、国家/地区、设备类型等）。
 
-![超越全局聚合指标 按重要子群与队列拆分监控](slides/41_go_beyond_aggregate_metrics.jpg)
+![超越全局聚合指标 按重要子群与队列拆分监控](slides/41_go_beyond_aggregate_metrics.webp)
 
 ---
 
@@ -524,29 +524,29 @@
 
 图中橙色虚线框明确标出：**实践中用得最多的是前两种——固定规则与指定区间（Used most in practice）**，而在存在明显周期/季节性时，第 3 种预测区间也很有用。
 
-![如何判断指标异常 四种规则与异常检测方法对比](slides/42_how_to_tell_metrics_are_bad.jpg)
+![如何判断指标异常 四种规则与异常检测方法对比](slides/42_how_to_tell_metrics_are_bad.webp)
 
 32:32 第三个问题：**有哪些监控工具可选？**分为三大阵营：
 
 1. **传统软件系统监控工具（System monitoring tools）**：如 **Datadog**、**Honeycomb**、**New Relic**、**Amazon CloudWatch**。这类工具非常成熟，各大云厂商也自带不错的基础方案，几乎任何能打日志的指标都能接进去告警。
 
-![传统系统监控工具 Datadog Honeycomb New Relic CloudWatch](slides/43_system_monitoring_tools.jpg)
+![传统系统监控工具 Datadog Honeycomb New Relic CloudWatch](slides/43_system_monitoring_tools.webp)
 
 2. **能否直接拿传统系统监控工具来监控 ML 指标？**
    - 结论：**可行，但极其痛苦（feasible but highly painful）**。
    - 屏幕引用了 **Shreya Shankar** 的深度博客 *The Modern ML Monitoring Mess: Failure Modes in Extending Prometheus (3/4)*（https://www.shreya-shankar.com/rethinking-ml-monitoring-3/），指出诸多技术障碍：例如**缺乏灵活的滑动窗口支持**、**难以处理跨组件数据关联**（如把推理时的预测结果与滞后到达的用户反馈/真实标签 join 起来）等。
 
-![使用传统系统监控工具监控 ML 指标的痛点](slides/44_system_tools_for_ml_metrics.jpg)
+![使用传统系统监控工具监控 ML 指标的痛点](slides/44_system_tools_for_ml_metrics.webp)
 
 3. **开源 ML 监控工具（OSS ML monitoring）**：最流行的两个是 **Evidently AI** 和 **WhyLogs**（幻灯片标题写作 `Why logs`）：
    - **Evidently AI**：能生成非常漂亮的漂移与数据质量报告（图中展示了 `worst concave points`、`worst perimeter`、`mean concave points` 等特征的参考/当前分布直方图与相似度检验 p-value）；但**它不解决数据基础设施和规模化问题**——你依然得自己把数据集搬运整理好喂给它，而且对非结构化数据和可观测性排障支持较弱。
    - **WhyLogs**：与 Evidently 类似，但更侧重解决**生产数据采集/日志侧**的难题——通过在推理端实时聚合**统计剖析（statistical profiles）**，不必把全量原始数据回传云端；对非结构化数据有一定支持，但在深度排障上同样受限。
 
-![开源 ML 监控工具 Evidently AI 与 WhyLogs 对比](slides/45_oss_ml_monitoring_evidently_whylogs.jpg)
+![开源 ML 监控工具 Evidently AI 与 WhyLogs 对比](slides/45_oss_ml_monitoring_evidently_whylogs.webp)
 
 4. **商业 ML 监控 / 可观测性 SaaS 厂商（ML monitoring / observability vendors）**：包括 Josh 自己的创业公司 **Gantry**，以及 **Aporia**、**Arize**、**Fiddler**、**Superwise**（图中左下六边形 `S` 标志）、**Arthur** 等。
 
-![商业 ML 监控与可观测性厂商生态](slides/46_ml_monitoring_vendors.jpg)
+![商业 ML 监控与可观测性厂商生态](slides/46_ml_monitoring_vendors.webp)
 
 ---
 
@@ -562,7 +562,7 @@
   2. **数据隐私合规限制（Data privacy concerns）**：法律或协议不允许直接查看用户原始数据；
   3. **数据传输代价高昂（Expensive data transfer）**：例如部署在边缘设备（edge）上，网络带宽受限。
 
-![日志采集阶段 什么时候全量记录以及何时受限](slides/47_logging_what_data_to_log.jpg)
+![日志采集阶段 什么时候全量记录以及何时受限](slides/47_logging_what_data_to_log.webp)
 
 35:23 当无法全量记录时，有两种替代策略：
 
@@ -571,11 +571,11 @@
 | **剖析（Profiling）** | 在边缘侧计算描述数据分布的**统计剖析（statistical profiles）**再回传 | • **数据安全**（不回传原始数据）<br>• **存储成本极低**<br>• **不会漏掉长尾分布里发生的事** | **安全/隐私高度敏感的应用**（Security-critical applications） |
 | **采样（Sampling）** | 挑选部分原始数据点回传“老家”（send back "home"） | • **对推理算力几乎无影响**<br>• **拿到真实原始数据**，可用于深度排障与重训练 | **绝大多数其他应用**（Most applications） |
 
-![无法全量记录时的两种策略 剖析与采样对比](slides/48_profiling_vs_sampling.jpg)
+![无法全量记录时的两种策略 剖析与采样对比](slides/48_profiling_vs_sampling.webp)
 
 36:24 **统计剖析（Statistical profiles）是如何工作的？**假设线上不断流入 “Cat” 和 “Dog” 两类样本：与其存下每一条原始记录，不如在边缘维护一个**直方图（histogram）**——每来一条 “Cat” 或 “Dog” 就把对应计数加 1（图中最终累计为 **7 条 "Cat"、7 条 "Dog"**）。计算机科学里有一类专门的紧凑数据结构叫做 **草图（Sketches）**，能用极小的内存空间高精度近似分位数、均值、准确率等大量统计量，非常值得延伸了解。
 
-![统计剖析与直方图草图的工作原理示例](slides/49_statistical_profiles_example.jpg)
+![统计剖析与直方图草图的工作原理示例](slides/49_statistical_profiles_example.webp)
 
 ---
 
@@ -594,7 +594,7 @@
   2. **手动策展（Manual curation）**——即**错误分析（error analysis）**；
   3. **自动策展（Automatic curation）**——即**主动学习（active learning）**。
 
-![数据策展的三个层级策略 L1 随机采样 L2 分层采样 L3 精选高价值数据](slides/50_curation_strategies_l1_l2_l3.jpg)
+![数据策展的三个层级策略 L1 随机采样 L2 分层采样 L3 精选高价值数据](slides/50_curation_strategies_l1_l2_l3.webp)
 
 ### 12.2 流派一：用户驱动策展（Feedback loops）
 
@@ -606,7 +606,7 @@
 - 用户手动改了模型给出的标签（User changed the label）；
 - 用户接管了自动化系统（User "intervened" with automatic system，如接管自动驾驶）。
 
-![通过用户反馈闭环进行数据策展](slides/51_user_driven_curation_feedback_loops.jpg)
+![通过用户反馈闭环进行数据策展](slides/51_user_driven_curation_feedback_loops.webp)
 
 ### 12.3 流派二：基于错误分析的手动策展（Manual curation via error analysis）
 
@@ -619,13 +619,13 @@
    - 做法：专门**写一个启发式函数或训练一个专门的小模型**，精准识别这种失败模式（图中橙框），同时排除掉表面相似但不会出错的场景（图中蓝框）；
    - 特点：**需要领域知识**，开发成本更高，但擅长捕捉**更微妙、更深层的错误模式**（相似度搜索太粗糙，容易捞出表面像但其实不会让模型出错的样本）。
 
-![基于错误分析的手动数据策展 相似度检索与投影检测对比](slides/52_manual_curation_error_analysis.jpg)
+![基于错误分析的手动数据策展 相似度检索与投影检测对比](slides/52_manual_curation_error_analysis.webp)
 
 ### 12.4 流派三：基于主动学习的自动策展（Active learning）
 
 42:01 第三种是让算法自动挑样本，即**主动学习（Active learning）**：面对海量无标签数据，判断**如果下一步拿去标注，哪些数据点最能提升模型性能**。核心机制是定义一个**采样/查询策略（sampling / query strategy）**，用**打分函数 $U(x)$** 对所有无标签样本排序，把得分最高的送去标注（参考 Lilian Weng 综述：https://lilianweng.github.io/posts/2022-02-20-active-learning/）。
 
-![使用主动学习与打分函数自动策展数据](slides/53_automatic_curation_active_learning.jpg)
+![使用主动学习与打分函数自动策展数据](slides/53_automatic_curation_active_learning.webp)
 
 42:31 五类经典打分函数速览：
 
@@ -635,7 +635,7 @@
 4. **最具代表性（Most representative）**：挑出一小组点，使得整个数据集里没有任何点离这组已采样本太远；
 5. **对训练影响最大（Big impact on training）**：挑预期梯度（expected gradient）最大、或在训练过程中模型预测“摇摆最剧烈”的样本。
 
-![主动学习五类经典打分函数速览](slides/54_active_learning_scoring_functions.jpg)
+![主动学习五类经典打分函数速览](slides/54_active_learning_scoring_functions.webp)
 
 ### 12.5 关键洞察：数据策展 ≈ 监控（data curation ~= monitoring）
 
@@ -649,7 +649,7 @@
 | **基于预测损失的主动学习** | **预测分布外性能（Predicted OOD performance）** | 训练一个损失预测器，同时用于告警和策展 |
 | **基于不确定性的主动学习** | **将不确定性作为代理指标（Uncertainty as a proxy metric）** | 捕捉图像分类器的不确定度，同时监控和采样本 |
 
-![数据策展与模型监控一一对应关系总表](slides/55_curation_equals_monitoring_table.jpg)
+![数据策展与模型监控一一对应关系总表](slides/55_curation_equals_monitoring_table.webp)
 
 ### 12.6 工业界案例、工具与落地建议
 
@@ -659,11 +659,11 @@
 - **Tesla（Andrej Karpathy 在 ScaledML 2020 分享的 Data Engine，https://www.youtube.com/watch?v=hx7BXih7zx8）**：一方面靠**反馈闭环**（驾驶员接管），另一方面把**基于投影的边界案例检测器直接部署到真实车队（deployed on the fleet!）**——一旦工程师发现新 corner case，就写个检测器推到车上，既自动策展又决定哪些样本值得回传；
 - **Cruise（Continuous Learning Machine）**：主要依托**反馈闭环**驱动持续学习机器。
 
-![OpenAI Tesla 与 Cruise 的数据策展工业实践](slides/56_data_curation_in_practice.jpg)
+![OpenAI Tesla 与 Cruise 的数据策展工业实践](slides/56_data_curation_in_practice.webp)
 
 45:55 **数据策展工具**：计算机视觉领域有 **Scale Nucleus** 和 **Aquarium**（非常擅长最近邻相似度采样），**Gantry** 也在做面向更广泛应用的策展工具。
 
-![数据策展工具 Scale Nucleus Aquarium 与 Gantry](slides/57_tools_for_data_curation.jpg)
+![数据策展工具 Scale Nucleus Aquarium 与 Gantry](slides/57_tools_for_data_curation.webp)
 
 46:12 **数据策展落地建议**：
 
@@ -672,7 +672,7 @@
 3. 如果没有反馈闭环，**基于置信度/不确定性的主动学习**实现门槛低、性价比高；
 4. **随着模型精度越来越高，找难样本会越来越费劲——手动看数据、做错误分析是不可避免的，应当拥抱它：“了解你的数据！（Know your data!）”**
 
-![数据策展的四条实用落地建议](slides/58_data_curation_recommendations.jpg)
+![数据策展的四条实用落地建议](slides/58_data_curation_recommendations.webp)
 
 ---
 
@@ -682,13 +682,13 @@
 
 Josh 再次强调：**从手动重训转向自动重训并非总是必须的**，但它可以**帮你省时间**并**带来更好的模型表现**。
 
-![重训练触发器概述 何时需要自动化重训练](slides/59_retraining_triggers_intro.jpg)
+![重训练触发器概述 何时需要自动化重训练](slides/59_retraining_triggers_intro.webp)
 
 47:33 **什么时候该切到自动化重训练？**前提是**你已经能稳定复现重训练后的模型性能**，并且满足以下之一：
 - 你打算转去做别的项目了（It's time to move on to other projects）；或者
 - 你发现自己不得不**每月重训练超过约 1 次（more than ~1x / month）**。
 
-![切换到自动化重训练的判断条件](slides/60_when_to_move_to_automated_retraining.jpg)
+![切换到自动化重训练的判断条件](slides/60_when_to_move_to_automated_retraining.webp)
 
 47:52 **核心建议：保持简单，直接定期重训练（just retrain periodically）**，比如每周一次。
 
@@ -699,18 +699,18 @@ Josh 再次强调：**从手动重训转向自动重训并非总是必须的**�
 3. **两条曲线之间的阴影面积 = 机会成本（Opportunity cost）**——也就是“因为没有更频繁重训而白白损失的模型性能”；
 4. **画出不同重训练周期的机会成本散点图**（右下图 `Performance degrades after a day or so`，纵轴 `Opportunity cost over 1 month`）：可以看到从 `15 minutes`、`60 minutes`、`4 hours` 到 `1 day`，机会成本都维持在 **0.01~0.03** 的极低水平，但一拉长到 `1 week` 就猛增到 **0.15**、`1 month` 飙升到 **0.19**——这说明在这个例子里，**性能大概在一天后显著退化，每天重训一次就是性能衰减与重训练/运维评估成本之间的最佳平衡点**。
 
-![定期重训练频率选择 通过衰减曲线与机会成本图权衡](slides/61_retrain_periodically_opportunity_cost.jpg)
+![定期重训练频率选择 通过衰减曲线与机会成本图权衡](slides/61_retrain_periodically_opportunity_cost.webp)
 
 49:03 **给学术界的研究倡议（Request for research）**：目前每次都要手动做这套数据分析来拍脑袋选周期，但其实完全可以研究出一种自动化方法，综合**性能衰减速度（Performance decay）**、**业务对性能的敏感度（Sensitivity to performance）**、**运维成本（Operational costs）**和**重训练成本（Retraining costs）**，自动求解最优重训练策略。
 
-![研究倡议 自动求解最优重训练触发策略](slides/62_request_for_research_triggers.jpg)
+![研究倡议 自动求解最优重训练触发策略](slides/62_request_for_research_triggers.webp)
 
 49:26 **进阶方案：基于性能指标的触发器（retrain based on performance triggers）**——例如设定规则“一旦准确率低于 **90%** 就自动触发重训练”。
 
 - **优点（Pros）**：能对计划之外的突发变化做出**更快响应**；**成本更优**（如果重训带不来提升就能直接跳过）。
 - **缺点（Cons）**：需要非常完善的**埋点与度量基础设施**来保证触发理由可靠且新模型确实变好；目前**缺乏扎实的理论支撑**；最重要的是**大幅增加运维复杂度**——不再是“每天早上 8 点准时上线我可以盯着”，而是随时可能半夜触发自动训练和发布，整套系统都得扛住这种不可预测性。
 
-![进阶触发方案 基于性能阈值的触发器优缺点对比](slides/63_performance_based_triggers.jpg)
+![进阶触发方案 基于性能阈值的触发器优缺点对比](slides/63_performance_based_triggers.webp)
 
 50:30 **再往前沿看：在线学习（Online learning）与在线自适应（Online adaptation）**：
 
@@ -719,7 +719,7 @@ Josh 再次强调：**从手动重训转向自动重训并非总是必须的**�
   - 所谓**策略（Policy）**，就是把模型原始预测结果转化为用户最终所见内容的规则，例如**分类阈值（classification threshold）**、**集成模型权重（ensemble weights）**，或者流量路由到哪一版模型；
   - 用 **多臂老虎机（multi-arm bandits）** 等算法随新数据流入实时微调策略权重，就能在数据剧烈变化、底层模型来不及频繁重训时快速适应。
 
-![在线学习与更实用的在线自适应策略调整](slides/64_online_learning_and_adaptation.jpg)
+![在线学习与更实用的在线自适应策略调整](slides/64_online_learning_and_adaptation.webp)
 
 ---
 
@@ -734,7 +734,7 @@ Josh 再次强调：**从手动重训转向自动重训并非总是必须的**�
   - 若数据**时效性不那么重要** → 用**采样或在线批选择（sampling or online batch selection）**；
 - 更前沿但目前**尚不推荐**的做法：**持续微调（continual fine-tuning）**。
 
-![数据集构建总览与四种方案选择指南](slides/65_dataset_formation_overview.jpg)
+![数据集构建总览与四种方案选择指南](slides/65_dataset_formation_overview.webp)
 
 ### 14.1 方案 1：全量可用数据训练（Option 1: train on all available data）
 
@@ -743,7 +743,7 @@ Josh 再次强调：**从手动重训转向自动重训并非总是必须的**�
 1. **必须做好数据版本控制（version controlled）**（例如使用 **W&B** 或 **DVC**），精确记录每次训练加了什么数据；
 2. **必须记录策展新增数据时所用的规则（curation "rules"）**——如果你不是均匀采样，后面做离线评估时必须知道采样偏差来自哪条规则，才能正确纠偏。
 
-![数据集构建方案一 使用全部可用数据并做好版本与策展规则记录](slides/66_dataset_option1_all_data.jpg)
+![数据集构建方案一 使用全部可用数据并做好版本与策展规则记录](slides/66_dataset_option1_all_data.webp)
 
 ### 14.2 方案 2：滑动窗口（Option 2: sliding window）
 
@@ -752,7 +752,7 @@ Josh 再次强调：**从手动重训转向自动重训并非总是必须的**�
 1. **对比新旧数据集的统计分布差异**，这是抓出数据流水线新 bug 的绝佳手段；
 2. **评估对比是个挑战**：因为新旧模型训练所用的数据不完全相同，比较两者时既要看**总体聚合指标（in aggregate）**，也要看它们在**交集数据（on the intersection）**上的表现。
 
-![数据集构建方案二 滑动时间窗口及新旧统计对比](slides/67_dataset_option2_sliding_window.jpg)
+![数据集构建方案二 滑动时间窗口及新旧统计对比](slides/67_dataset_option2_sliding_window.webp)
 
 ### 14.3 方案 3：在线批选择（Option 3: online batch selection）
 
@@ -772,7 +772,7 @@ $$
 
 右图（Figure 1，Clothing-1M 大规模网络抓取图像分类）显示，在 ResNet-50、MobileNet v2、DenseNet121、Inception v3、GoogleNet 多种架构上，**RHO-LOSS 相比均匀随机数据选择实现了高达 18 倍加速（`18x speedup`）**，且最终测试准确率更高（突破 71%，而均匀随机最高约 69%）。
 
-![数据集构建方案三 在线批选择与 RHO-LOSS 18 倍加速论文](slides/68_dataset_option3_online_batch_selection.jpg)
+![数据集构建方案三 在线批选择与 RHO-LOSS 18 倍加速论文](slides/68_dataset_option3_online_batch_selection.webp)
 
 ### 14.4 方案 4：持续微调（Option 4: continual fine-tuning）
 
@@ -781,7 +781,7 @@ $$
 - **巨大诱惑：极度省钱**！屏幕引用了 **Alex Egg** 的经典文章 ***Online Learning for Recommendations at Grubhub***，对比了 `(a) Stateless`（4 天滑动窗口 + 第 5 天留出测试）与 `(b) Stateful`（仅在新数据上按天增量微调，甚至可缩短到 10 分钟级）——**Grubhub 借此实现了 45 倍成本效益提升（45x more cost-effective）**。
 - **致命风险：灾难性遗忘（model may "forget" what it learned before）**。因此除非你已经在**离线评估体系上投入了极深的基础设施**、确信能测出所有历史能力的退化，否则今天不建议轻易采用持续微调。
 
-![数据集构建方案四 持续微调与 Grubhub 45 倍省钱案例](slides/69_dataset_option4_continual_finetuning.jpg)
+![数据集构建方案四 持续微调与 Grubhub 45 倍省钱案例](slides/69_dataset_option4_continual_finetuning.webp)
 
 ---
 
@@ -798,7 +798,7 @@ $$
 3. **所有已知的边界/错误案例（All "edge cases"）**；
 4. **对策展引入的采样偏差进行校正（Adjusted to account for sampling bias）**。
 
-![离线测试上线前对比的四个核心维度](slides/70_offline_testing_before_deployment.jpg)
+![离线测试上线前对比的四个核心维度](slides/70_offline_testing_before_deployment.webp)
 
 56:19 屏幕给出一份极其直观的**模型对比报告示例（A comparison report）**，绿色代表提升，浅红/深红代表退步：
 
@@ -822,7 +822,7 @@ $$
 
 看这张表就能瞬间体会切片评估的威力：**主验证集整体还涨了 +0.01，但如果一展开，立刻就会发现模型在 `0-18` 岁用户（Recall `-0.06`）和 `Gen Z slang`（Accuracy `-0.09`、Precision `-0.08`、Recall `-0.10`）上发生了严重退步！**如果只看全局平均分，这个隐患就会被直接放上线。
 
-![离线测试模型对比报告完整示例表](slides/71_offline_testing_comparison_report.jpg)
+![离线测试模型对比报告完整示例表](slides/71_offline_testing_comparison_report.webp)
 
 ### 15.2 评估集也是动态的（Evaluation sets are dynamic）
 
@@ -835,7 +835,7 @@ $$
 1. **推论 1**：**必须像版本控制训练集一样，版本控制你的评估集（version control your evaluation sets）**；
 2. **推论 2**：**如果数据演变极快，评估集里必须始终留出一块“最新鲜的数据”（most recent data，如过去一天或过去一小时）**，专门检验模型对最新分布的泛化能力。
 
-![评估集也是动态的 两大推论与版本控制原则](slides/72_evaluation_sets_are_dynamic.jpg)
+![评估集也是动态的 两大推论与版本控制原则](slides/72_evaluation_sets_are_dynamic.webp)
 
 ### 15.3 进阶测试：期望测试（Expectation tests）
 
@@ -846,7 +846,7 @@ $$
   1. ***Beyond Accuracy: Behavioral Testing of NLP Models with CheckList***（Marco Tulio Ribeiro @ Microsoft Research, Tongshuang Wu & Carlos Guestrin @ Univ. of Washington, Sameer Singh @ UC Irvine）：通过 **MFT（Minimum Functionality Test）**、**INV（Invariance，如替换城市名 `Chicago -> Dallas` 预测应不变）**、**DIR（Directional，方向性期望测试）** 测出商用模型惊人的失败率——Vocabulary（MFT **15.0%**、INV **16.2%**、DIR **34.6%**）、NER（MFT **0.0%**、INV **20.8%**）、Negation（MFT 高达 **76.4%**！如 *"I can't say I recommend the food."* 被误判为 positive）；
   2. ***Beyond NDCG: behavioral testing of recommender systems with RecList***（Patrick John Chia & Jacopo Tagliabue @ Coveo, Federico Bianchi @ Bocconi Univ., Chloe He @ Stanford, Brian Ko @ KOSA AI）：如买电视推荐 HDMI 线合理，但买 HDMI 线反过来推荐电视就不合理（非对称期望）。
 
-![进阶离线测试 基于 CheckList 与 RecList 的期望行为测试](slides/73_expectation_tests_checklist_reclist.jpg)
+![进阶离线测试 基于 CheckList 与 RecList 的期望行为测试](slides/73_expectation_tests_checklist_reclist.webp)
 
 ### 15.4 再次印证：离线测试 ≈ 监控（testing ~= monitoring）
 
@@ -858,7 +858,7 @@ $$
 
 因此 Josh 提出第二个**研究倡议（Request for research）**：**如何用离线指标（如准确率）去准确预测在线指标（如用户留存/参与度）**？
 
-![离线测试与在线监控的同构性及指标鸿沟](slides/74_testing_equals_monitoring.jpg)
+![离线测试与在线监控的同构性及指标鸿沟](slides/74_testing_equals_monitoring.webp)
 
 ---
 
@@ -871,7 +871,7 @@ $$
 3. **灰度逐步放量（Roll out gradually）**：按比例慢慢切流，而非一把全切；
 4. **发现问题立刻回滚（Roll back if you see issues during rollout）**：第一时间切回旧版再慢慢排查。
 
-![在线测试四步标准流程 影子模式 AB 测试 灰度放量与回滚](slides/75_online_testing_recap.jpg)
+![在线测试四步标准流程 影子模式 AB 测试 灰度放量与回滚](slides/75_online_testing_recap.webp)
 
 ---
 
@@ -890,7 +890,7 @@ $$
 5. **数据策展逻辑（Data curation logic）**：采样与筛选规则；
 6. **数据集（Datasets）**：每次训练和评估具体使用的数据集版本。
 
-![持续改进闭环的前置条件 统一存储与版本化重训练策略六要素](slides/76_store_and_version_strategy.jpg)
+![持续改进闭环的前置条件 统一存储与版本化重训练策略六要素](slides/76_store_and_version_strategy.webp)
 
 ### 17.2 端到端实战：一个 Emoji 导致反馈下跌的完整闭环
 
@@ -908,7 +908,7 @@ $$
 7. 🔵 **审阅新版模型对比报告**：拿到新的离线对比报告，此时报告里已经自动包含了刚新增的 **新用户子群** 和 **emoji 专项测试集**，确认全面达标；
 8. 🟠 **部署上线（Deploy）**：将新模型发布到生产，完成一轮完整的持续改进闭环！
 
-![完整的持续改进闭环流程图 蓝色排障调查与橙色策略演进交替推进](slides/77_continual_improvement_loop.jpg)
+![完整的持续改进闭环流程图 蓝色排障调查与橙色策略演进交替推进](slides/77_continual_improvement_loop.webp)
 
 ---
 
@@ -921,7 +921,7 @@ $$
 3. **作为 ML 工程师，在第一个最小可行模型上线之后，你的核心工作就是利用监控与可观测性体系，不断迭代优化这套重训练策略本身**；
 4. **和 ML 生命周期里的所有其他环节一样：从简单开始，随需求演进逐步增加复杂度（start simple, and add complexity as you go）**——早期手动重训完全没问题，等模型稳定、痛点显现后，再逐步引入自动化重训练与更智能的数据采样策展。
 
-![第 6 讲核心总结 Continual Learning Take-aways](slides/78_continual_learning_takeaways.jpg)
+![第 6 讲核心总结 Continual Learning Take-aways](slides/78_continual_learning_takeaways.webp)
 
 ---
 

@@ -79,7 +79,7 @@
 
 ## 1. 开场与嘉宾
 
-![Office Hours 41 标题页与嘉宾](slides/01_title.jpg)
+![Office Hours 41 标题页与嘉宾](slides/01_title.webp)
 
 **Saša Zelenović** 开场：欢迎新老听众。自己与 **Michael Goin** 从第一天起一起做 Office Hours。一月已经改成偏「周更」；二月看起来也像周更，他开玩笑说也许该把幻灯片左上角「Bi-weekly」改成 weekly——「先记下，以后再说」。
 
@@ -101,7 +101,7 @@
 
 ## 2. 后续 Office Hours 预告
 
-![近两周更新与后续 Office Hours](slides/02_whats_new_upcoming.jpg)
+![近两周更新与后续 Office Hours](slides/02_whats_new_upcoming.webp)
 
 投影片「What's new in the past two weeks?」：
 
@@ -123,7 +123,7 @@
 
 ## 3. Q1 2026 线下 Meetup
 
-![Q1 2026 Meetup 日程](slides/03_meetups_q1_2026.jpg)
+![Q1 2026 Meetup 日程](slides/03_meetups_q1_2026.webp)
 
 **「We are back on the road with in-person vLLM meetups」**。屏幕 **Q1 2026 Schedule**（***Dates subject to change. Follow @RedHat_AI on X***）：
 
@@ -148,7 +148,7 @@
 
 ## 4. What is vLLM
 
-![What is vLLM 生态页](slides/04_what_is_vllm.jpg)
+![What is vLLM 生态页](slides/04_what_is_vllm.webp)
 
 **Michael**：若还不熟——vLLM 是生产环境 LLM **推理与服务**的开源事实标准之一：好用、快，支持 **>100** 架构（口播还说「maybe even 200+」，**以屏幕 Broad Model Support (>100 arches) 为准**），关键模型常能 **day-0** 支持。
 
@@ -169,7 +169,7 @@
 
 ## 5. vLLM-Omni：FLUX.2 [klein] 与 Qwen3-TTS
 
-![vLLM-Omni Day-0 FLUX.2 klein 与 Qwen3-TTS](slides/05_vllm_omni_flux_qwen3tts.jpg)
+![vLLM-Omni Day-0 FLUX.2 klein 与 Qwen3-TTS](slides/05_vllm_omni_flux_qwen3tts.webp)
 
 投影片标题：**vLLM-Omni: Day-0 FLUX.2 [klein] and Qwen3-TTS**。
 
@@ -192,7 +192,7 @@ Michael：多模态 / 生成模型能 day-0 进 Omni，说明接口与工作流�
 
 ## 6. vLLM v0.14.0：Highlights
 
-![v0.14.0 Highlights](slides/06_v014_highlights.jpg)
+![v0.14.0 Highlights](slides/06_v014_highlights.webp)
 
 页眉：**🎉 660 commits from 251 contributors, including 86 new contributors! 🎉**（后续几页共用）。
 
@@ -224,7 +224,7 @@ Michael：多模态 / 生成模型能 day-0 进 Omni，说明接口与工作流�
 
 ## 7. v0.14.0：Model Support 与 Engine Core
 
-![v0.14.0 Model Support / Engine Core](slides/07_v014_models_engine.jpg)
+![v0.14.0 Model Support / Engine Core](slides/07_v014_models_engine.webp)
 
 **Model Support（摘录，以屏幕为准）**
 
@@ -245,7 +245,7 @@ Michael：多模态 / 生成模型能 day-0 进 Omni，说明接口与工作流�
 
 ## 8. v0.14.0：Hardware、Large-Scale Serving、Quantization
 
-![v0.14.0 Hardware / Serving / Quant](slides/08_v014_hw_serving_quant.jpg)
+![v0.14.0 Hardware / Serving / Quant](slides/08_v014_hw_serving_quant.webp)
 
 **Hardware & Performance（摘录，以屏幕为准）**
 
@@ -267,7 +267,7 @@ Michael：多模态 / 生成模型能 day-0 进 Omni，说明接口与工作流�
 
 ## 9. v0.14.0：API / Frontend 与 Breaking Changes
 
-![v0.14.0 API 与 Breaking Changes](slides/09_v014_api_breaking.jpg)
+![v0.14.0 API 与 Breaking Changes](slides/09_v014_api_breaking.webp)
 
 **API & Frontend（摘录）**
 
@@ -287,7 +287,7 @@ Michael：多模态 / 生成模型能 day-0 进 Omni，说明接口与工作流�
 
 ## 10. 官方 ROCm Wheels 与 Docker Images
 
-![Official ROCm Wheels and Docker Images](slides/10_rocm_wheels_images.jpg)
+![Official ROCm Wheels and Docker Images](slides/10_rocm_wheels_images.webp)
 
 投影片几乎是一张指向 **https://vllm.ai/#quick-start** 的画面。
 
@@ -302,9 +302,9 @@ Michael：AMD 团队与社区、core committers 一起，把 **上游 vLLM** 的
 
 ## 11. 专题交接与议程
 
-![Special topic 讲者页](slides/11_special_topic_speakers.jpg)
+![Special topic 讲者页](slides/11_special_topic_speakers.webp)
 
-![Today's Agenda](slides/12_compressor_agenda.jpg)
+![Today's Agenda](slides/12_compressor_agenda.webp)
 
 Michael 约 **20:37** 交接：「Red Hat and Cohere folks」讲 LLM Compressor。
 
@@ -326,7 +326,7 @@ Michael 约 **20:37** 交接：「Red Hat and Cohere folks」讲 LLM Compressor�
 
 ## 12. LLM Compressor 是什么
 
-![LLM Compressor 简介](slides/13_llm_compressor_intro.jpg)
+![LLM Compressor 简介](slides/13_llm_compressor_intro.webp)
 
 屏幕：
 
@@ -340,7 +340,7 @@ Michael 约 **20:37** 交接：「Red Hat and Cohere folks」讲 LLM Compressor�
 
 ## 13. v0.9 总览
 
-![What's new in v0.9](slides/14_v09_whats_new.jpg)
+![What's new in v0.9](slides/14_v09_whats_new.webp)
 
 **What's new in v0.9（以屏幕为准）**
 
@@ -360,9 +360,9 @@ Michael 约 **20:37** 交接：「Red Hat and Cohere folks」讲 LLM Compressor�
 
 ## 14. Attention 与 KV Cache 量化
 
-![Attention/KV 结构示意](slides/15_attention_kv_diagram.jpg)
+![Attention/KV 结构示意](slides/15_attention_kv_diagram.webp)
 
-![Arbitrary KV Quantization Experiments](slides/16_attention_kv_arbitrary.jpg)
+![Arbitrary KV Quantization Experiments](slides/16_attention_kv_arbitrary.webp)
 
 Kyle：
 
@@ -377,7 +377,7 @@ Kyle：
 
 ## 15. model_free_ptq（含 Mistral Large 3）
 
-![model_free_ptq](slides/17_model_free_ptq.jpg)
+![model_free_ptq](slides/17_model_free_ptq.webp)
 
 常规路径：按 HF 定义加载 → 校准/量化 → 存回 HF 格式 → vLLM 服务。对 **Mistral** 等 HF 定义支持不佳、或 **day-0** 只有 safetensors 的模型很痛苦。
 
@@ -407,11 +407,11 @@ model_free_ptq(
 
 ## 16. AutoRoundModifier（Intel AutoRound）
 
-![AutoRound 原理概览](slides/18_autoround_overview.jpg)
+![AutoRound 原理概览](slides/18_autoround_overview.webp)
 
-![AutoRound 代码与 gsm8k 精度](slides/19_autoround_code_accuracy.jpg)
+![AutoRound 代码与 gsm8k 精度](slides/19_autoround_code_accuracy.webp)
 
-![AutoRound Support Matrix；MxFP4 WIP](slides/20_autoround_support_matrix.jpg)
+![AutoRound Support Matrix；MxFP4 WIP](slides/20_autoround_support_matrix.webp)
 
 Kyle：LLM Compressor 已有 **GPTQ / AWQ** 等「冲准确率」的算法；本版合入 Intel 贡献的 **AutoRoundModifier**。
 
@@ -470,7 +470,7 @@ oneshot(
 
 ## 17. AWQ Enhancements
 
-![AWQ Enhancements](slides/21_awq_enhancements.jpg)
+![AWQ Enhancements](slides/21_awq_enhancements.webp)
 
 Brian（口播自称 Q2 起在团队的早期项目之一；Q4 花大量时间增强）：
 
@@ -487,7 +487,7 @@ Brian（口播自称 Q2 起在团队的早期项目之一；Q4 花大量时间�
 
 ## 18. Batched Calibration Support
 
-![Batched Calibration Support](slides/22_batched_calibration.jpg)
+![Batched Calibration Support](slides/22_batched_calibration.webp)
 
 背景：AWQ / GPTQ / FP4 等走 **sequential pipeline**——一次只把一层 decoder/MLP onload，算完再换。以前 forward 默认 **batch_size=1**（担心显存）。
 
@@ -526,7 +526,7 @@ oneshot(
 
 ## 19. v0.10+ Roadmap 与用户调研
 
-![v0.10 and beyond + Survey](slides/23_v010_roadmap_survey.jpg)
+![v0.10 and beyond + Survey](slides/23_v010_roadmap_survey.webp)
 
 **v0.10 and beyond（屏幕）**
 
@@ -549,9 +549,9 @@ oneshot(
 
 ## 20. Cohere 案例：为何需要 4-bit
 
-![Case Study 章节页](slides/24_cohere_case_study_section.jpg)
+![Case Study 章节页](slides/24_cohere_case_study_section.webp)
 
-![Quantization for On-Prem Deployment](slides/25_onprem_4bit_need.jpg)
+![Quantization for On-Prem Deployment](slides/25_onprem_4bit_need.webp)
 
 **Zewen Shen**（Cohere，Model Efficiency / Pre-Training 组织语境）：
 
@@ -572,9 +572,9 @@ oneshot(
 
 ## 21. North 生产：长上下文与 Token Masking
 
-![North 默认校准失败](slides/26_north_default_calib_issue.jpg)
+![North 默认校准失败](slides/26_north_default_calib_issue.webp)
 
-![Token masking 修复](slides/27_north_token_masking.jpg)
+![Token masking 修复](slides/27_north_token_masking.webp)
 
 **North**：Cohere 企业 AI 平台，做安全、可落地的 agent / 工作流自动化；模型强调 **tool-use / agentic**。
 
@@ -594,7 +594,7 @@ oneshot(
 
 ## 22. NVFP4 W4A16 + AWQ
 
-![NVFP4 W4A16](slides/28_nvfp4_w4a16_awq.jpg)
+![NVFP4 W4A16](slides/28_nvfp4_w4a16_awq.webp)
 
 **Ali Edalati**：
 
@@ -616,7 +616,7 @@ oneshot(
 
 ## 23. W4A8 Command A Reasoning
 
-![W4A8 Command A Reasoning](slides/29_w4a8_command_a.jpg)
+![W4A8 Command A Reasoning](slides/29_w4a8_command_a.webp)
 
 副标题（屏幕）：**Per-group INT4 weights plus per-token FP8 activations**。
 
@@ -642,7 +642,7 @@ oneshot(
 
 ## 24. Q&A 全记录
 
-![Q&A 开始（Meet 全幅）](slides/32_qa_after_cohere.jpg)
+![Q&A 开始（Meet 全幅）](slides/32_qa_after_cohere.webp)
 
 Brian 先致谢：token masking 是协作高光——超出常规 LLM eval，长 prompt / 长上下文校准真的重要。
 
@@ -650,7 +650,7 @@ Michael 开放提问（可开麦或继续打字）。
 
 ### Q1（Srikanth）：有没有博客同时展示 Compressor 前后的准确率与吞吐，并和其他压缩库对比？
 
-![Srikanth 提问](slides/33_qa_srikanth_compare_libs.jpg)
+![Srikanth 提问](slides/33_qa_srikanth_compare_libs.webp)
 
 **Michael** 复述需求：① 各量化方法准确率；② 方法带来的性能变化；③ 不同 compression library 实现对比。
 
@@ -670,7 +670,7 @@ Michael 开放提问（可开麦或继续打字）。
 
 ### Q2（接话）：MoE 的 router 与 expert 要不要不同精度？
 
-![MoE router 讨论](slides/34_qa_moe_router.jpg)
+![MoE router 讨论](slides/34_qa_moe_router.webp)
 
 听众：router 对 FP4/NVFP4 可能更敏感；或许 router 留更高精度、expert 用更低比特。
 
@@ -680,7 +680,7 @@ Michael 开放提问（可开麦或继续打字）。
 
 ### Q3（Thomas，自称推理新手）：生产模型一般能量化掉多少内存才开始严重掉点？
 
-![Thomas 提问内存](slides/35_qa_thomas_memory.jpg)
+![Thomas 提问内存](slides/35_qa_thomas_memory.webp)
 
 **Kyle**：
 
@@ -689,7 +689,7 @@ Michael 开放提问（可开麦或继续打字）。
 - **INT4 / FP4**：可能有轻微损失；错层、错算法、难量化模型会放大；成功时权重约 **4×** 减小  
 - 指向 **Red Hat AI** 的 HF org：大量 Compressor 产物卡上直接写 **accuracy recovery / eval**
 
-![HF model cards 讨论](slides/36_qa_hf_model_cards.jpg)
+![HF model cards 讨论](slides/36_qa_hf_model_cards.webp)
 
 Brian：聊天里贴了一张卡给 Thomas——例如可见 **Qwen3-Next** 一类走到 **W4A16** 时约 **98% recovery** 的复现说明（**具体模型卡以聊天链接 / HF 页面为准**；口播 ASR「Qwen 30 Qwen 3 next」）。
 
@@ -697,11 +697,11 @@ Brian：聊天里贴了一张卡给 Thomas——例如可见 **Qwen3-Next** 一�
 
 ## 25. 社区收束
 
-![Get involved](slides/30_get_involved.jpg)
+![Get involved](slides/30_get_involved.webp)
 
 屏幕 CTA：Contribute / 反馈 Office Hours / 加入 **Slack** / 加入 Red Hat 的 vLLM 使命（招聘）。
 
-![Thank you](slides/31_thank_you.jpg)
+![Thank you](slides/31_thank_you.webp)
 
 Michael：感谢 Kyle、Brian、Ali、Zewen。下周还有一场；Saša：可能再下一周会休息一下，之后回到更规律排期。下周专题：**CPU / KV offloading connector**——或许会默认开启并有更多性能故事。
 

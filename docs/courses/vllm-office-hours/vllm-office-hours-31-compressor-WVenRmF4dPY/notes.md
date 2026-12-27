@@ -72,7 +72,7 @@
 
 ## 1. 开场、嘉宾与 Meetup 预告
 
-![标题页：Office Hours 31 与三位嘉宾](slides/01_title.jpg)
+![标题页：Office Hours 31 与三位嘉宾](slides/01_title.webp)
 
 **Saša** 开场：欢迎来到约第 **30** 场 Office Hours（口播 “30 session”；本系列约一年）。今日流程：
 
@@ -85,7 +85,7 @@
 
 ## 2. Welcome 与 Meetup 预告
 
-![Welcome：互动、录像、Meetup](slides/02_welcome.jpg)
+![Welcome：互动、录像、Meetup](slides/02_welcome.webp)
 
 Housekeeping：
 
@@ -100,7 +100,7 @@ Housekeeping：
 
 ## 3. 近两周博客速览
 
-![New vLLM blogs](slides/03_blogs.jpg)
+![New vLLM blogs](slides/03_blogs.webp)
 
 幻灯列出（均有 “Read here” 链接）：
 
@@ -120,7 +120,7 @@ Housekeeping：
 
 ## 4. What's new / Upcoming
 
-![近两周项目更新与预告场次](slides/04_whats_new.jpg)
+![近两周项目更新与预告场次](slides/04_whats_new.webp)
 
 左侧 **vLLM Project Update**：
 
@@ -141,7 +141,7 @@ Housekeeping：
 
 ## 5. What is vLLM
 
-![About vLLM：安装与生态](slides/05_about_vllm.jpg)
+![About vLLM：安装与生态](slides/05_about_vllm.webp)
 
 幻灯要点：
 
@@ -154,7 +154,7 @@ Housekeeping：
 
 口播补充：项目约 **两年半**；贡献者口播已到 **1400+** 量级（幻灯指标卡仍写 **>1000 Contributors**，以屏幕为准）。定位：开源模型 serving 的事实标准——离线推理与在线 API 一体。
 
-![About vLLM：能力矩阵](slides/06_about_vllm_features.jpg)
+![About vLLM：能力矩阵](slides/06_about_vllm_features.webp)
 
 左侧：关键模型族、SOTA 推理加速研究、多样硬件（NVIDIA / AMD / Google TPU / AWS Neuron / Intel Gaudi·XPU / Huawei Ascend / x86·ARM CPU）。
 
@@ -173,7 +173,7 @@ Housekeeping：
 
 ## 6. Red Hat 对 vLLM 的贡献版图
 
-![Red Hat's vLLM contributions](slides/07_redhat_contributions.jpg)
+![Red Hat's vLLM contributions](slides/07_redhat_contributions.webp)
 
 五大块：
 
@@ -189,7 +189,7 @@ Housekeeping：
 
 ## 7. DeepSeek-V3.1 Launch
 
-![DeepSeek-V3.1 Launch 与 recipe](slides/08_deepseek_v31.jpg)
+![DeepSeek-V3.1 Launch 与 recipe](slides/08_deepseek_v31.webp)
 
 - Deployment recipe：https://docs.vllm.ai/projects/recipes/en/latest/DeepSeek/DeepSeek-V3_1.html
 - 幻灯嵌入 **@vllm_project** 宣布：Think / Non-Think 可按请求切换；多 GPU 扩展；适合 agents / tools / 快推理。
@@ -200,7 +200,7 @@ Housekeeping：
 
 ## 8. 社区项目：vLLM CLI
 
-![Community Project: vLLM CLI](slides/09_vllm_cli.jpg)
+![Community Project: vLLM CLI](slides/09_vllm_cli.webp)
 
 - https://github.com/Chen-zexi/vllm-cli
 - 早期 TUI：跟踪多进程 vLLM、多 GPU 占用、磁盘模型、部署 profile/config——类似 recipes 的本地管理器。口播称体量不大，但实用。
@@ -209,7 +209,7 @@ Housekeeping：
 
 ## 9. 更多 Meetup
 
-![More Meetups: Seoul, Shanghai, San Francisco](slides/10_meetups.jpg)
+![More Meetups: Seoul, Shanghai, San Francisco](slides/10_meetups.webp)
 
 幻灯：**Seoul, Shanghai, San Francisco**；并链一条 Rebellions 相关 X 帖。
 
@@ -223,7 +223,7 @@ Housekeeping：
 
 ## 10. vLLM v0.10.1：Model Support 与 Engine Core
 
-![v0.10.1 Model Support / Engine Core](slides/11_v0101_model_engine.jpg)
+![v0.10.1 Model Support / Engine Core](slides/11_v0101_model_engine.webp)
 
 页眉指标卡（对照标签）：
 
@@ -250,7 +250,7 @@ Housekeeping：
 
 ## 11. v0.10.1：Hardware Performance
 
-![v0.10.1 Hardware Performance](slides/12_v0101_hardware.jpg)
+![v0.10.1 Hardware Performance](slides/12_v0101_hardware.webp)
 
 | 平台 | 要点 |
 | --- | --- |
@@ -267,7 +267,7 @@ Housekeeping：
 
 ## 12. v0.10.1：API / Frontend 与 V0 Deprecation
 
-![v0.10.1 API & V0 Deprecation](slides/13_v0101_api_v0.jpg)
+![v0.10.1 API & V0 Deprecation](slides/13_v0101_api_v0.webp)
 
 **API & Frontend**：OpenAI 错误格式对齐、`tool_choice="required"` 空 tools 行为；**LLM.reward**；embedding 长输入 chunked；AsyncLLM abort 处理；多 API key；tuned config 路径；统计日志环境变量；multimodal cache；DeepGEMM E8M0；run-batch V1；HermesToolParser；多轮 benchmark；hybrid distributed + 多 API server 负载均衡；`request_id` 给外部 LB 等。
 
@@ -284,7 +284,7 @@ Housekeeping：
 
 ## 13. 专题交接：LLM Compressor Release Update
 
-![Today's special topic](slides/14_special_topic.jpg)
+![Today's special topic](slides/14_special_topic.webp)
 
 Michael 交接；Brian / Kyle 登场。议程口播：本季度主线 **Transforms**，外加 **非均匀量化**、**NVFP4**、**Block Quantization** 等。
 
@@ -292,7 +292,7 @@ Michael 交接；Brian / Kyle 登场。议程口播：本季度主线 **Transfor
 
 ## 14. llm-compressor v0.7 总览
 
-![llm-compressor v0.7](slides/15_llm_compressor_v07.jpg)
+![llm-compressor v0.7](slides/15_llm_compressor_v07.webp)
 
 副标题：**Compress LLMs for performant use in vLLM**。
 
@@ -315,7 +315,7 @@ Michael 交接；Brian / Kyle 登场。议程口播：本季度主线 **Transfor
 
 ## 15. Transforms：大思路与 Hadamard
 
-![Transforms: The big idea](slides/16_transforms_big_idea.jpg)
+![Transforms: The big idea](slides/16_transforms_big_idea.webp)
 
 **Computational Invariance in LLMs（SliceGPT）**
 
@@ -335,11 +335,11 @@ Michael 交接；Brian / Kyle 登场。议程口播：本季度主线 **Transfor
 
 Brian 用 Kyle 做的动画页逐步展开（**17→21**）：
 
-![QuIP 起点：y = xW](slides/17_quip_y_equals_xw.jpg)
+![QuIP 起点：y = xW](slides/17_quip_y_equals_xw.webp)
 
 线性层：\(y = xW\)（灰块 \(x\)、绿块 \(W\)）。
 
-![插入正交 U、V](slides/18_quip_insert_uv.jpg)
+![插入正交 U、V](slides/18_quip_insert_uv.webp)
 
 因 \(U^{T}U = I\)、\(V^{T}V = I\)：
 
@@ -347,17 +347,17 @@ Brian 用 Kyle 做的动画页逐步展开（**17→21**）：
 xW = x(U^{T} U)W(V^{T} V)
 \]
 
-![移括号并量化](slides/19_quip_quantize_formula.jpg)
+![移括号并量化](slides/19_quip_quantize_formula.webp)
 
 \[
 xW \approx x U^{T}\,\mathrm{quantize}(U W V^{T})\, V
 \]
 
-![合并后的块视图](slides/20_quip_merged_blocks.jpg)
+![合并后的块视图](slides/20_quip_merged_blocks.webp)
 
 块序列：\(x\) · \(U^{T}\) · \(UWV^{T}\) · \(V\)；量化的是旋转后的权重。
 
-![Online vs Merged rotations](slides/21_quip_online_rotations.jpg)
+![Online vs Merged rotations](slides/21_quip_online_rotations.webp)
 
 - **Merged Rotation**：把旋转**融进权重**（绿块 \(UWV^{T}\)），推理图几乎不变——「更新权重即可」。
 - **Online Rotations**：对激活侧仍需在计算图里做 Hadamard（可用 **FWHT / Qutlass / Hadacore** 等快核）；口播称 QuIP 侧 online 部分要在 Torch hook 或 **vLLM** 内支持。
@@ -368,9 +368,9 @@ xW \approx x U^{T}\,\mathrm{quantize}(U W V^{T})\, V
 
 ## 17. SpinQuant：R1–R4 与 v0.7 边界
 
-![SpinQuant 架构图](slides/22_spinquant.jpg)
+![SpinQuant 架构图](slides/22_spinquant.webp)
 
-![现场：Brian 讲解 SpinQuant（右侧摄像头条）](slides/33_live_spinquant_brian.jpg)
+![现场：Brian 讲解 SpinQuant（右侧摄像头条）](slides/33_live_spinquant_brian.webp)
 
 论文图：https://arxiv.org/pdf/2405.16406
 
@@ -392,7 +392,7 @@ xW \approx x U^{T}\,\mathrm{quantize}(U W V^{T})\, V
 
 ## 18. 上手代码：QuIPModifier / SpinQuantModifier
 
-![Getting Started with Transforms](slides/23_getting_started_code.jpg)
+![Getting Started with Transforms](slides/23_getting_started_code.webp)
 
 核心思路：在原有 quantization recipe **前面**加 transform modifier；`oneshot(..., pipeline="datafree")`——**无需校准数据集**。
 
@@ -430,7 +430,7 @@ Kyle：部分旋转 fuse、部分留作 online；后续会扩展 attention 上�
 
 ## 19. Transforms 路线图
 
-![Transforms Road Map](slides/24_transforms_roadmap.jpg)
+![Transforms Road Map](slides/24_transforms_roadmap.webp)
 
 | 阶段 | 内容 |
 | --- | --- |
@@ -444,7 +444,7 @@ Kyle：部分旋转 fuse、部分留作 online；后续会扩展 attention 上�
 
 ## 20. 其他更新：NVFP4、Block Quant、Mixed Precision
 
-![Other Updates, NvFP4, Block Quantization](slides/25_nvfp4_block_mixed.jpg)
+![Other Updates, NvFP4, Block Quantization](slides/25_nvfp4_block_mixed.webp)
 
 **New Features**
 
@@ -469,9 +469,9 @@ Kyle：部分旋转 fuse、部分留作 online；后续会扩展 attention 上�
 
 ## 21. Model Optimization 2025 路线图
 
-![Model Optimization Roadmap for 2025](slides/26_opt_roadmap_2025.jpg)
+![Model Optimization Roadmap for 2025](slides/26_opt_roadmap_2025.webp)
 
-![现场：Kyle 讲 2025 路线图（右侧摄像头条）](slides/34_live_roadmap_kyle.jpg)
+![现场：Kyle 讲 2025 路线图（右侧摄像头条）](slides/34_live_roadmap_kyle.webp)
 
 频道标签：**#sig-quantization**
 
@@ -487,7 +487,7 @@ Kyle：部分旋转 fuse、部分留作 online；后续会扩展 attention 上�
 
 ## 22. Recap 与反馈问题
 
-![Model Optimization Recap](slides/27_recap_feedback.jpg)
+![Model Optimization Recap](slides/27_recap_feedback.webp)
 
 - Transforms 已可实验（**QuIP, SpinQuant**）
 - 已加 **NvFP4**、**block quantization**、**mixed precision**
@@ -499,7 +499,7 @@ Kyle：部分旋转 fuse、部分留作 online；后续会扩展 attention 上�
 
 ## 23. Get involved
 
-![Get involved with the vLLM Community](slides/28_get_involved.jpg)
+![Get involved with the vLLM Community](slides/28_get_involved.webp)
 
 - 贡献：评论/审 PR、RFC、good first issue  
 - 反馈：录像邮件回复，或直接评本页  
@@ -512,13 +512,13 @@ Kyle：部分旋转 fuse、部分留作 online；后续会扩展 attention 上�
 
 问答阶段共享画面停在 **Get involved**，右侧保留摄像头条。
 
-![Q&A：Kyle 在 Get involved 页](slides/29_qa_get_involved_kyle.jpg)
+![Q&A：Kyle 在 Get involved 页](slides/29_qa_get_involved_kyle.webp)
 
-![Q&A：Michael + Kyle](slides/30_qa_get_involved_michael_kyle.jpg)
+![Q&A：Michael + Kyle](slides/30_qa_get_involved_michael_kyle.webp)
 
-![Q&A：Kyle；聊天有人要幻灯](slides/31_qa_get_involved_kyle_chat.jpg)
+![Q&A：Kyle；聊天有人要幻灯](slides/31_qa_get_involved_kyle_chat.webp)
 
-![Q&A：Michael 回答](slides/32_qa_get_involved_michael.jpg)
+![Q&A：Michael 回答](slides/32_qa_get_involved_michael.webp)
 
 ### Q1. 社区可贡献什么？（Michael → Kyle）
 

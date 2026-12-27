@@ -49,11 +49,11 @@
 
 ## 1. 开场与本场议程
 
-![标题页：嘉宾与主题](slides/01_title.jpg)
+![标题页：嘉宾与主题](slides/01_title.webp)
 
 Michael Goin 主持。本场是 **首次带嘉宾专题** 的 Office Hours 之一：Anyscale 的 **Cody Yu** 与 **Philipp Moritz** 深潜 **FP8 quantization**。
 
-![过去两周 What’s New](slides/02_whats_new_overview.jpg)
+![过去两周 What’s New](slides/02_whats_new_overview.webp)
 
 **vLLM v0.5.1**（上周发布）要点（开场速览，细节见第 10 节）：
 
@@ -71,7 +71,7 @@ Michael Goin 主持。本场是 **首次带嘉宾专题** 的 Office Hours 之�
 
 ## 2. vLLM 与 Neural Magic 简介
 
-![About vLLM](slides/03_vllm_intro.jpg)
+![About vLLM](slides/03_vllm_intro.webp)
 
 ### 2.1 vLLM 是什么
 
@@ -106,7 +106,7 @@ Michael Goin 主持。本场是 **首次带嘉宾专题** 的 Office Hours 之�
 
 ### 2.2 Neural Magic
 
-![About Neural Magic](slides/06_neural_magic.jpg)
+![About Neural Magic](slides/06_neural_magic.webp)
 
 使命：把开源 LLM 与 **vLLM** 带到企业。产品方向包括：
 
@@ -122,9 +122,9 @@ Michael Goin 主持。本场是 **首次带嘉宾专题** 的 Office Hours 之�
 
 ## 3. Anyscale / Ray 与嘉宾切入
 
-![About Anyscale（Philipp）](slides/07_anyscale_intro.jpg)
+![About Anyscale（Philipp）](slides/07_anyscale_intro.webp)
 
-![Anyscale 托管平台分层](slides/08_anyscale_platform.jpg)
+![Anyscale 托管平台分层](slides/08_anyscale_platform.webp)
 
 Philipp Moritz：
 
@@ -136,7 +136,7 @@ Philipp Moritz：
   - **Services**：在线服务（任意模型 / LLM）
 - 邀请：**Ray Summit 2024**（十月，旧金山）设有 **vLLM track**
 
-![Ray Summit 提及](slides/09_ray_summit.jpg)
+![Ray Summit 提及](slides/09_ray_summit.webp)
 
 随后进入 FP8 正题。
 
@@ -144,7 +144,7 @@ Philipp Moritz：
 
 ## 4. 为什么要关心 FP8
 
-![Why FP8？左侧收益 + 右侧 H100 表](slides/10_why_fp8.jpg)
+![Why FP8？左侧收益 + 右侧 H100 表](slides/10_why_fp8.webp)
 
 Philipp 的观点：**不要只把 FP8 当成“又一种量化花活”**，而更像是 **FP16 之后自然的下一档数据类型**——训练与推理都会用到。
 
@@ -185,7 +185,7 @@ Philipp 的观点：**不要只把 FP8 当成“又一种量化花活”**，而
 
 ## 5. FP8 数据格式：E4M3 与 E5M2
 
-![Float8 Data Types：E4M3 / E5M2 与 bit 布局](slides/11_fp8_datatypes.jpg)
+![Float8 Data Types：E4M3 / E5M2 与 bit 布局](slides/11_fp8_datatypes.webp)
 
 Cody Yu 接手讲实现细节。常用两种 **8-bit float**：
 
@@ -228,7 +228,7 @@ Y = (X * s).clamp(fmax, fmin).to(fp8)
 
 ## 6. vLLM v0.5.1 中的 FP8：动态/静态缩放与 checkpoint
 
-![FP8 in vLLM：scheme + support matrix + checkpoint 表](slides/12_fp8_vllm_schemes_checkpoint.jpg)
+![FP8 in vLLM：scheme + support matrix + checkpoint 表](slides/12_fp8_vllm_schemes_checkpoint.webp)
 
 ### 6.1 Activation 量化：Dynamic vs Static scaling
 
@@ -287,7 +287,7 @@ Neural Magic 已在 Hugging Face 上传大量现成 FP8 checkpoint（见第 8 �
 
 ## 7. 质量与性能结果
 
-![四张对比图：精度 / batching / dense ITL / MoE ITL](slides/13_quality_performance_charts.jpg)
+![四张对比图：精度 / batching / dense ITL / MoE ITL](slides/13_quality_performance_charts.webp)
 
 幻灯片标题：**FP8 E4M3 Quality and Performance Results**。
 
@@ -337,7 +337,7 @@ Neural Magic 已在 Hugging Face 上传大量现成 FP8 checkpoint（见第 8 �
 
 ## 8. 如何上手：服务端、离线与现成 FP8 模型
 
-![Getting Start with FP8 in vLLM](slides/14_getting_started_fp8.jpg)
+![Getting Start with FP8 in vLLM](slides/14_getting_started_fp8.webp)
 
 ### 8.1 OpenAI 兼容服务（Llama-3-70B-Instruct，4×H100 示例）
 
@@ -404,7 +404,7 @@ Cody / Michael 还提到：继续改进 MoE FP8 kernel、降低量化开销（CU
 
 ## 10. vLLM v0.5.1 What’s New 细节
 
-![What's New in vLLM v0.5.1](slides/15_whats_new_0_5_1.jpg)
+![What's New in vLLM v0.5.1](slides/15_whats_new_0_5_1.webp)
 
 Michael 快速过 release notes（可随时在问答回翻）：
 
@@ -448,7 +448,7 @@ Michael 快速过 release notes（可随时在问答回翻）：
 
 ## 11. 欢迎贡献的 Issue / RFC
 
-![vLLM Issue Requests For Help](slides/17_rfcs_contribute.jpg)
+![vLLM Issue Requests For Help](slides/17_rfcs_contribute.webp)
 
 幻灯片列出可推进社区的议题（编号以画面为准）：
 
@@ -467,7 +467,7 @@ Michael 快速过 release notes（可随时在问答回翻）：
 
 ## 12. 问答（预先提问 + 现场）
 
-![Q&A 阶段画面](slides/18_qa_screen.jpg)
+![Q&A 阶段画面](slides/18_qa_screen.webp)
 
 下面按主题整理；ASR 噪声已按上下文校正。
 
@@ -543,7 +543,7 @@ Cody 补充调度：
 - Philipp：用 **`py-spy`**；Ray 可用 **`ray stack`** 汇总各 worker 栈
 - 分布式卡住问题建议 **线下邮件**（口播给出 Anyscale 联系方式）对接正在做 disaggregated prefill 的同事
 
-![问答继续](slides/19_qa_continued.jpg)
+![问答继续](slides/19_qa_continued.webp)
 
 ### 12.11 文档：参数如何影响吞吐 vs 延迟？功能兼容矩阵？
 
@@ -558,13 +558,13 @@ Cody 补充调度：
 - 优先把 **“哪些选项能一起开”**、以及 **按硬件架构的能力矩阵** 写清楚，避免 cryptic runtime error
 - Michael：已在做 **quantization × hardware feature matrix**；最快推动方式是 **开 Issue / 直接 PR 文档**
 
-![讨论功能矩阵](slides/20_qa_later.jpg)
+![讨论功能矩阵](slides/20_qa_later.webp)
 
 ---
 
 ## 13. 收尾与社区
 
-![社区与后续活动](slides/21_resources_closing.jpg)
+![社区与后续活动](slides/21_resources_closing.webp)
 
 - 欢迎到 GitHub 找 **good first issue** / 上述 RFC，做 demo 与生态集成
 - **Ray Summit**（十月，Anyscale）有 **vLLM 专题 track**，talk 名单稍后公布
@@ -573,7 +573,7 @@ Cody 补充调度：
 - Neural Magic **在招人**（vLLM / 模型优化 / 大规模推理）
 - 录屏约 **48 小时内** 上 YouTube；幻灯片在各渠道再发一次
 
-![结束画面](slides/22_end.jpg)
+![结束画面](slides/22_end.webp)
 
 ---
 

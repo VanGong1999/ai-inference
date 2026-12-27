@@ -60,7 +60,7 @@
 
 ## 1. 开场：为何还要认真谈 DPO
 
-![开场：Nathan 与 Scott 双人连线](slides/01_intro_speakers.jpg)
+![开场：Nathan 与 Scott 双人连线](slides/01_intro_speakers.webp)
 
 Nathan 把本场定位为课程的 **第二场研究者对话**：不是再推一遍 DPO 公式，而是讲 **「有扎实学术结果之后，怎样真正塞进接近前沿的开放模型」**。嘉宾 **Scott Geng**（姓氏口播 **Gang**）是 Nathan 在 **Ai2** 合作数年的 UW 学生，后训练尤其是 **Olmo 3 的 DPO** 上扛了很重的活。
 
@@ -71,7 +71,7 @@ Nathan 把本场定位为课程的 **第二场研究者对话**：不是再推�
 
 Scott 补一段「承诺感」来源：最初只是把已有学术工作 **砸 GPU** 好玩；某周（口播约 **八月**）spreadsheet 显示 **AIME** 上的增益，竟然 **超过整个夏天 RLVR 努力的总和**——之后才真正决定把 DPO **钉成 Olmo 后训练管线中的一阶段**。即便已知「有效」，后面仍有一长串 **事先没想到的毛刺**（身份错乱、幻觉观感、Goodfire 后来挖出的数据样本等）。
 
-![标题页：Research in the Wild](slides/02_title_research_in_wild.jpg)
+![标题页：Research in the Wild](slides/02_title_research_in_wild.webp)
 
 屏幕标题：**Research in the Wild — What it takes to push academic work to the (open) frontier**（Scott Geng × Nathan Lambert, July 2026）。本场结构：先 **Part 1 学术**，再 **Part 2 野外落地**。
 
@@ -79,7 +79,7 @@ Scott 补一段「承诺感」来源：最初只是把已有学术工作 **砸 G
 
 ## 2. Preference Tuning 基础
 
-![Preference Tuning Basics：RLHF 目标与 DPO 损失](slides/03_preference_basics.jpg)
+![Preference Tuning Basics：RLHF 目标与 DPO 损失](slides/03_preference_basics.webp)
 
 Scott 光速复习（细节指向 Nathan 的书 / Lecture 6）：
 
@@ -99,7 +99,7 @@ Scott 光速复习（细节指向 Nathan 的书 / Lecture 6）：
 
 ## 3. DPO 算法动物园
 
-![Algorithm Zoo：变体名单与 margin / log-prob 曲线](slides/04_algorithm_zoo.jpg)
+![Algorithm Zoo：变体名单与 margin / log-prob 曲线](slides/04_algorithm_zoo.webp)
 
 屏幕（**以屏幕为准**）：
 
@@ -122,7 +122,7 @@ Nathan 对比时代：那段 preference 文献相对健康；如今 **agentic / 
 
 ## 4. 偏好数据规模化：UltraFeedback / Tülu
 
-![Tülu 3 / UltraFeedback 三阶段数据管线](slides/05_ultrafeedback.jpg)
+![Tülu 3 / UltraFeedback 三阶段数据管线](slides/05_ultrafeedback.webp)
 
 算法热之外，**同等甚至更重要的是数据侧**。当时学术侧可规模化拿偏好数据的代表管线：**UltraFeedback** + **Tülu 2/3** 一类。
 
@@ -160,7 +160,7 @@ Scott 调更新、更强学生模型时，拿已经偏旧的 UltraFeedback 做�
 
 ### 5.2 假设一句话
 
-![Delta Learning：弱数据上 SFT 伤、DPO 涨](slides/06_delta_hypothesis.jpg)
+![Delta Learning：弱数据上 SFT 伤、DPO 涨](slides/06_delta_hypothesis.webp)
 
 屏幕核心数字（**以屏幕为准**；学生为 **Tülu3 8B**，基线 **76.0% GSM**）：
 
@@ -177,9 +177,9 @@ Nathan 调侃：像在 DPO 设定里吃了 **GRPO 药丸**——但 DPO 对 **�
 
 ### 5.3 弱教师魔法：扔掉 22 模型池
 
-![SOTA UltraFeedback 式强模型池管线](slides/07_delta_sota_pipeline.jpg)
+![SOTA UltraFeedback 式强模型池管线](slides/07_delta_sota_pipeline.webp)
 
-![仅用弱模型池 + 尺寸启发式的简单配方](slides/08_delta_weak_recipe.jpg)
+![仅用弱模型池 + 尺寸启发式的简单配方](slides/08_delta_weak_recipe.webp)
 
 若相对差距才是主角，可以做「魔术」：
 
@@ -194,9 +194,9 @@ Nathan 调侃：像在 DPO 设定里吃了 **GRPO 药丸**——但 DPO 对 **�
 
 ## 6. 从论文到 Olmo 3：怎么「进配方」
 
-![Part 2: The Wild](slides/09_part2_the_wild.jpg)
+![Part 2: The Wild](slides/09_part2_the_wild.webp)
 
-![Olmo 3 模型流：Think / Instruct / RL-Zero](slides/10_olmo3_pipeline.jpg)
+![Olmo 3 模型流：Think / Instruct / RL-Zero](slides/10_olmo3_pipeline.webp)
 
 屏幕 **Olmo 3 (Dec 2025)** 模型流（**以屏幕为准**）：
 
@@ -219,9 +219,9 @@ Scott 回忆：
 
 Nathan 自嘲贡献时常是 **「别挡路」**。
 
-![Where we start：初始偏好数据设想](slides/11_olmo3_where_start.jpg)
+![Where we start：初始偏好数据设想](slides/11_olmo3_where_start.webp)
 
-![Where we end：强制弱模型进池 + delta 启发式](slides/12_olmo3_where_end.jpg)
+![Where we end：强制弱模型进池 + delta 启发式](slides/12_olmo3_where_end.webp)
 
 屏幕收束（**以屏幕为准**）：最终修 DPO 的方向是 **把弱模型塞进 judge / 配对池、挑最差作 rejected，并用 delta learning 启发式配对**；并注 **SmolLM3** 收敛到类似偏好数据设定（Bakouch et al. 2025；描述链 [SmolLM3 blog](https://huggingface.co/blog/smollm3)）。
 
@@ -231,7 +231,7 @@ Nathan 自嘲贡献时常是 **「别挡路」**。
 
 ## 7. Challenge 1：未研究透的数据细节
 
-![Challenge 1：身份 / 幻觉观感 / yolo_scottmix](slides/13_challenge1_data.jpg)
+![Challenge 1：身份 / 幻觉观感 / yolo_scottmix](slides/13_challenge1_data.webp)
 
 屏幕三条（外加 Goodfire 例子页）：
 
@@ -265,7 +265,7 @@ Scott 机制猜测：DPO 更容易出现 **过拟合 / reward hacking**；**比�
 
 ### 7.3 Fart fishing 与 WildChat 下游
 
-![Goodfire「fart fishing」：Dolci DPO 脏样本](slides/14_challenge1_fartfishing.jpg)
+![Goodfire「fart fishing」：Dolci DPO 脏样本](slides/14_challenge1_fartfishing.webp)
 
 近期 **Goodfire**（口播：偏 **mechinterp**、想做成业务；两人整体正面印象）用可解释性手段挖失败案例：帖子标题 **#4: fart fishing**——Dolci 偏好数据里有一簇「池塘放屁熏死鱼」同人；**大模型 chosen 写得很生动，小模型 rejected 拒绝**——于是偏好学习在教 **顺从写这类内容**。
 
@@ -277,7 +277,7 @@ Scott：Twitter 像发现惊天丑闻；其实他们 **早就知道**——Huggi
 
 ## 8. Challenge 2：组织与阶段交接
 
-![Challenge 2：并行管线与 SFT↔DPO 非单调](slides/15_challenge2_org.jpg)
+![Challenge 2：并行管线与 SFT↔DPO 非单调](slides/15_challenge2_org.webp)
 
 屏幕对比：
 
@@ -297,9 +297,9 @@ Scott：Twitter 像发现惊天丑闻；其实他们 **早就知道**——Huggi
 
 ## 9. Challenge 3：扩到 32B 的基础设施地狱
 
-![Challenge 3：train_loss 诡异上翘](slides/16_challenge3_loss.jpg)
+![Challenge 3：train_loss 诡异上翘](slides/16_challenge3_loss.webp)
 
-![Fix：NCCL + DeepSpeed + forward 细节 + 咖啡因](slides/17_challenge3_fix.jpg)
+![Fix：NCCL + DeepSpeed + forward 细节 + 咖啡因](slides/17_challenge3_fix.webp)
 
 Scott：**「我 PhD 最高压的一周」**——Olmo **32B** 是印第安纳琼斯式翻车现场。
 
@@ -327,7 +327,7 @@ Nathan：这本身就是 **DPO 难以在业界铺开的基建壁垒**；若公�
 
 ## 10. 未来：学术后训练还能贡献什么
 
-![The future?](slides/18_future.jpg)
+![The future?](slides/18_future.webp)
 
 Scott 抛给 Nathan：DPO / 学术工作 **未来如何被产业吸收**？
 

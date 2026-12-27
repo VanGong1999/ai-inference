@@ -69,9 +69,9 @@
 
 ## 1. 开场与嘉宾
 
-![标题页：Office Hours #32 与四位嘉宾](slides/01_title.jpg)
+![标题页：Office Hours #32 与四位嘉宾](slides/01_title.webp)
 
-![现场开场（右侧摄像头条）](slides/32_live_open.jpg)
+![现场开场（右侧摄像头条）](slides/32_live_open.webp)
 
 **Saša** 欢迎大家来到双周 **vLLM Office Hours**。本场主题：**Intelligent Inference Scheduling with vLLM and llm-d**。嘉宾：
 
@@ -85,7 +85,7 @@
 
 ## 2. Welcome 与 Meetup 预告
 
-![Welcome：互动、录像、Meetup](slides/02_welcome.jpg)
+![Welcome：互动、录像、Meetup](slides/02_welcome.webp)
 
 Housekeeping：
 
@@ -98,7 +98,7 @@ Housekeeping：
 
 ## 3. 近两周更新与 Meetup 预告
 
-![What’s new / Upcoming](slides/03_whats_new.jpg)
+![What’s new / Upcoming](slides/03_whats_new.webp)
 
 **Michael** 开场：本场没有正式 release 解读，但 **v0.10.2** 预计本周末或最迟周一切出。左侧 **vLLM Project Update**：
 
@@ -120,9 +120,9 @@ Housekeeping：
 
 ## 4. What is vLLM
 
-![About vLLM：安装与生态](slides/04_about_vllm.jpg)
+![About vLLM：安装与生态](slides/04_about_vllm.webp)
 
-![About vLLM：能力矩阵](slides/05_about_vllm_features.jpg)
+![About vLLM：能力矩阵](slides/05_about_vllm_features.webp)
 
 要点：
 
@@ -139,7 +139,7 @@ Housekeeping：
 
 ## 5. vLLM Recipes
 
-![vLLM Recipes](slides/06_recipes.jpg)
+![vLLM Recipes](slides/06_recipes.webp)
 
 - 站点：https://docs.vllm.ai/projects/recipes
 - 仓库：https://github.com/vllm-project/recipes
@@ -150,9 +150,9 @@ Housekeeping：
 
 ## 6. Inside vLLM 解剖文与 Modal Notebook
 
-![Inside vLLM Anatomy 博客](slides/07_anatomy_blog.jpg)
+![Inside vLLM Anatomy 博客](slides/07_anatomy_blog.webp)
 
-![Modal step-by-step Notebook](slides/08_modal_notebook.jpg)
+![Modal step-by-step Notebook](slides/08_modal_notebook.webp)
 
 - 博客：https://blog.vllm.ai/2025/09/05/anatomy-of-vllm.html
 - Modal Notebook：https://modal.com/notebooks/modal-labs/_/nb-x2wXrLH7aqi7HGVQ8Fosh2
@@ -161,7 +161,7 @@ Housekeeping：
 
 ## 7. Defeating Nondeterminism
 
-![Defeating Nondeterminism](slides/09_nondeterminism.jpg)
+![Defeating Nondeterminism](slides/09_nondeterminism.webp)
 
 - Thinking Machines 博客：https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/
 - vLLM PR：https://github.com/vllm-project/vllm/pull/24583
@@ -170,7 +170,7 @@ Housekeeping：
 
 ## 8. MoonshotAI Checkpoint Engine
 
-![Checkpoint Engine](slides/10_checkpoint_engine.jpg)
+![Checkpoint Engine](slides/10_checkpoint_engine.webp)
 
 - https://github.com/MoonshotAI/checkpoint-engine
 - 相关 X 帖：Rebellions、Kimi/Moonshot 动态（幻灯给出链接）
@@ -181,7 +181,7 @@ Housekeeping：
 
 ## 9. Multimodal Output Processing
 
-![Beyond text generation](slides/11_multimodal_output.jpg)
+![Beyond text generation](slides/11_multimodal_output.webp)
 
 - 博客：https://blog.vllm.ai/2025/09/05/beyond-text-generation.html
 
@@ -191,9 +191,9 @@ Housekeeping：
 
 ## 10. 专题交接
 
-![Today’s special topic](slides/12_special_topic.jpg)
+![Today’s special topic](slides/12_special_topic.webp)
 
-![现场专题开场（右侧摄像头条）](slides/33_live_special_topic.jpg)
+![现场专题开场（右侧摄像头条）](slides/33_live_special_topic.webp)
 
 三位主讲：**Abdullah**、**Kaushik**、**Nili**。Abdullah 先澄清：本场说的 **scheduling** 不是 vLLM **引擎内部**调度，而是跨多台 model server 的 **请求调度 / 智能负载均衡**；同类物如 **SGLang Router**、**Dynamo** 的智能路由。
 
@@ -201,7 +201,7 @@ Housekeeping：
 
 ## 11. 为何需要 LLM 优化的推理调度
 
-![Why LLM-optimized Inference Scheduling](slides/13_why_llm_scheduling.jpg)
+![Why LLM-optimized Inference Scheduling](slides/13_why_llm_scheduling.webp)
 
 核心论点：
 
@@ -217,7 +217,7 @@ Housekeeping：
 
 ## 12. Kubernetes Inference Gateway
 
-![The Kubernetes Inference Gateway](slides/14_inference_gateway.jpg)
+![The Kubernetes Inference Gateway](slides/14_inference_gateway.webp)
 
 **IGW** 是 k8s-native Inference Gateway：在 Gateway API 上扩展 API/协议，把自定义 **endpoint picking** 部署成服务。设计目标：
 
@@ -229,9 +229,9 @@ Housekeeping：
 
 ## 13. IGW APIs 与架构
 
-![Inference Gateway APIs](slides/15_igw_apis.jpg)
+![Inference Gateway APIs](slides/15_igw_apis.webp)
 
-![Inference Gateway Architecture](slides/16_igw_architecture.jpg)
+![Inference Gateway Architecture](slides/16_igw_architecture.webp)
 
 口播要点：用 Gateway / HTTPRoute / **InferencePool** 等 CRD 描述模型服务池；Gateway 通过 **Envoy ext-proc** 调用 **Endpoint Picker（EPP）** 做智能选端。EPP 循环大致是：**发现 → 过滤 → 打分（scorers）→ 选择**。
 
@@ -239,7 +239,7 @@ Housekeeping：
 
 ## 14. EPP 参考实现
 
-![The EPP Reference Implementation](slides/17_epp_reference.jpg)
+![The EPP Reference Implementation](slides/17_epp_reference.webp)
 
 - 上游提供 EPP 参考实现；
 - **可插拔**：主要扩展点是 **out-of-tree scorers**。
@@ -250,13 +250,13 @@ Abdullah：**scorer** 决定「哪个 model server 分更高」——例如队�
 
 ## 15. Load-aware Scheduling
 
-![LLM load-aware Scheduling](slides/18_load_aware.jpg)
+![LLM load-aware Scheduling](slides/18_load_aware.webp)
 
-![KV-cache 更均匀、近饱和仍少排队](slides/19_load_aware_kv_queue.jpg)
+![KV-cache 更均匀、近饱和仍少排队](slides/19_load_aware_kv_queue.webp)
 
-![更好的尾部 TTFT](slides/20_load_aware_ttft.jpg)
+![更好的尾部 TTFT](slides/20_load_aware_ttft.webp)
 
-![现场：Load-aware 图（右侧摄像头条）](slides/34_live_load_aware_charts.jpg)
+![现场：Load-aware 图（右侧摄像头条）](slides/34_live_load_aware_charts.webp)
 
 要点：
 
@@ -277,13 +277,13 @@ Abdullah：**scorer** 决定「哪个 model server 分更高」——例如队�
 
 ## 16. Prediction-based Scheduling
 
-![Prediction-based Scheduling 总览](slides/21_prediction_based.jpg)
+![Prediction-based Scheduling 总览](slides/21_prediction_based.webp)
 
-![Model details：XGBoost](slides/22_prediction_model.jpg)
+![Model details：XGBoost](slides/22_prediction_model.webp)
 
-![Coding Workload 结果](slides/23_prediction_coding.jpg)
+![Coding Workload 结果](slides/23_prediction_coding.webp)
 
-![Chatbot Workload 结果](slides/24_prediction_chatbot.jpg)
+![Chatbot Workload 结果](slides/24_prediction_chatbot.webp)
 
 **Kaushik**：下一代负载均衡在打分前预测该请求在各 server 上的 **TTFT / TPOT**，并用流式返回做 **online learning**。
 
@@ -307,7 +307,7 @@ Coding / Chatbot 两页均对比 **prediction based routing** vs **kv cache - qu
 
 ## 17. Classifier 单工作负载结果
 
-![Classifier：6×H100](slides/25_prediction_classifier.jpg)
+![Classifier：6×H100](slides/25_prediction_classifier.webp)
 
 **Infrastructure: 6 H100 80GB vLLM servers**
 
@@ -321,11 +321,11 @@ Coding / Chatbot 两页均对比 **prediction based routing** vs **kv cache - qu
 
 ## 18. Disaggregated Serving
 
-![Scheduling for Disaggregated Serving](slides/26_disagg_serving.jpg)
+![Scheduling for Disaggregated Serving](slides/26_disagg_serving.webp)
 
-![Disaggregated Serving Preliminary Results](slides/27_disagg_results.jpg)
+![Disaggregated Serving Preliminary Results](slides/27_disagg_results.webp)
 
-![现场：Disagg 结果图（右侧摄像头条）](slides/35_live_disagg.jpg)
+![现场：Disagg 结果图（右侧摄像头条）](slides/35_live_disagg.webp)
 
 **Nili / Abdullah**：Prefill（算 KV，偏 compute-bound）与 Decode（生成 token，偏 memory-bound）可拆到不同 worker；调度器可决定是否拆分、以及 KV 如何传递。
 
@@ -344,9 +344,9 @@ Coding / Chatbot 两页均对比 **prediction based routing** vs **kv cache - qu
 
 ## 19. Prefix-aware Scheduling（estimate）
 
-![Prefix-aware：estimation + 成功率图例](slides/28_prefix_estimate.jpg)
+![Prefix-aware：estimation + 成功率图例](slides/28_prefix_estimate.webp)
 
-![现场：Prefix estimate 图（右侧摄像头条）](slides/36_live_prefix_estimate.jpg)
+![现场：Prefix estimate 图（右侧摄像头条）](slides/36_live_prefix_estimate.webp)
 
 上游 EPP 的 prefix scorer 跟踪各 server 上前缀的 **estimation**，匹配更长者得分更高。
 
@@ -363,9 +363,9 @@ Coding / Chatbot 两页均对比 **prediction based routing** vs **kv cache - qu
 
 ## 20. Precise Prefix-aware（llm-d）
 
-![Precise prefix-aware](slides/29_prefix_precise.jpg)
+![Precise prefix-aware](slides/29_prefix_precise.webp)
 
-![现场：Precise prefix 图（右侧摄像头条）](slides/37_live_prefix_precise.jpg)
+![现场：Precise prefix 图（右侧摄像头条）](slides/37_live_prefix_precise.webp)
 
 **llm-d** 提供 **precise** prefix scorer：跟踪各 server 前缀的 **exact** 状态（而非估计），再结合 load。
 
@@ -377,9 +377,9 @@ Coding / Chatbot 两页均对比 **prediction based routing** vs **kv cache - qu
 
 ## 21. DP Aware Scheduling
 
-![DP Aware Scheduling](slides/30_dp_aware.jpg)
+![DP Aware Scheduling](slides/30_dp_aware.webp)
 
-![现场问答：DP Aware 页（右侧摄像头条；聊天有 Clayton 路线图链接）](slides/38_qa_dp_aware.jpg)
+![现场问答：DP Aware 页（右侧摄像头条；聊天有 Clayton 路线图链接）](slides/38_qa_dp_aware.webp)
 
 **Currently under development**：
 
@@ -393,7 +393,7 @@ Coding / Chatbot 两页均对比 **prediction based routing** vs **kv cache - qu
 
 ## 22. Get involved
 
-![Get involved](slides/31_get_involved.jpg)
+![Get involved](slides/31_get_involved.webp)
 
 - 贡献 / 评论 PR / RFC / good first issue；
 - 反馈 Office Hours；

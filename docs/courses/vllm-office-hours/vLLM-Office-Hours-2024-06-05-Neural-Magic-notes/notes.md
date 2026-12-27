@@ -47,9 +47,9 @@
 
 ## 1. 开场：vLLM 是什么 `[00:00:07]`
 
-![标题页：Neural Magic and vLLM Office Hours，2024-06-05，主讲 Michael Goin 与 Simon Mo](slides/01_title_00-00-05.jpg)
+![标题页：Neural Magic and vLLM Office Hours，2024-06-05，主讲 Michael Goin 与 Simon Mo](slides/01_title_00-00-05.webp)
 
-![开场画面：主讲人与会场](slides/02_speakers_intro_00-00-40.jpg)
+![开场画面：主讲人与会场](slides/02_speakers_intro_00-00-40.webp)
 
 Simon Mo 给新听众的快速概述：
 
@@ -68,7 +68,7 @@ Michael 补充：后面问答里可以继续展开细节。
 
 ## 2. Neural Magic 是什么 `[00:01:29]`
 
-![Neural Magic 介绍画面](slides/03_neural_magic_focus_00-01-35.jpg)
+![Neural Magic 介绍画面](slides/03_neural_magic_focus_00-01-35.webp)
 
 Michael Goin 的要点：
 
@@ -85,9 +85,9 @@ Michael Goin 的要点：
 
 ## 3. 自上次 Office Hours 以来：vLLM v0.4.3 `[00:02:48]`
 
-![What's New in vLLM v0.4.3 总览（左栏）](slides/04_whats_new_v0.4.3_00-03-00.jpg)
+![What's New in vLLM v0.4.3 总览（左栏）](slides/04_whats_new_v0.4.3_00-03-00.webp)
 
-![What's New in vLLM v0.4.3 续（含 Production / Quant / FP8 等）](slides/05_whats_new_v0.4.3_continued_00-04-20.jpg)
+![What's New in vLLM v0.4.3 续（含 Production / Quant / FP8 等）](slides/05_whats_new_v0.4.3_continued_00-04-20.webp)
 
 Michael 说明：本场用幻灯片 **摘要** 了 Simon 写在详细 release notes 里的亮点。以下按幻灯片栏目整理（PR 号以屏幕为准）。
 
@@ -153,7 +153,7 @@ Michael 说明：本场用幻灯片 **摘要** 了 Simon 写在详细 release no
 
 ## 4. 欢迎贡献：Issue Requests For Help `[00:09:28]`
 
-![vLLM Issue Requests For Help 清单](slides/06_issue_requests_for_help_00-09-36.jpg)
+![vLLM Issue Requests For Help 清单](slides/06_issue_requests_for_help_00-09-36.webp)
 
 面向有经验、想贡献的听众，幻灯片列出若干起点（编号以屏幕为准）：
 
@@ -174,7 +174,7 @@ Michael 说明：本场用幻灯片 **摘要** 了 Simon 写在详细 release no
 
 ## 5. 问答：训练后低比特量化对推理精度的影响 `[00:10:21]`
 
-![问答页：What impact does post-training quantization to low bits have on accuracy at inference?](slides/07_qa_ptq_accuracy_00-10-24.jpg)
+![问答页：What impact does post-training quantization to low bits have on accuracy at inference?](slides/07_qa_ptq_accuracy_00-10-24.webp)
 
 报名问题：**What impact does post-training quantization to low bits have on accuracy at inference?**
 
@@ -188,9 +188,9 @@ Michael 的框架性回答（强调 **取决于比特数与是否量化激活**�
 
 ### 5.2 Llama 2 博客：激活范围 outlier 与 selective quantization `[00:12:31]`
 
-![博客图：Llama 2 Sparse Fine-Tuned GSM8k 生成性能条形图](slides/08_blog_llama2_sparse_perf_00-13-00.jpg)
+![博客图：Llama 2 Sparse Fine-Tuned GSM8k 生成性能条形图](slides/08_blog_llama2_sparse_perf_00-13-00.webp)
 
-![博客图：Top 10 Layers by Range of Input Activations in Llama 2 7B](slides/09_blog_activation_ranges_00-13-20.jpg)
+![博客图：Top 10 Layers by Range of Input Activations in Llama 2 7B](slides/09_blog_activation_ranges_00-13-20.webp)
 
 Michael 现场打开 Neural Magic 早年关于 **Llama 2 + DeepSparse（CPU）** 的博客（量化原理同样适用于 GPU / vLLM）。屏幕上可见：
 
@@ -230,7 +230,7 @@ Michael 现场打开 Neural Magic 早年关于 **Llama 2 + DeepSparse（CPU）**
 
 ## 6. 问答：如何吃满 8×A100 80G 跑一个 Llama-3 70B 引擎 `[00:13:49]`
 
-![问答页同时列出 PTQ 与 8xA100 Llama-3 70B 问题](slides/10_qa_two_questions_00-14-10.jpg)
+![问答页同时列出 PTQ 与 8xA100 Llama-3 70B 问题](slides/10_qa_two_questions_00-14-10.webp)
 
 问题原文（屏幕）：**How to maximise the usage of a 8xA100 80G node for running one Llama-3 70B vLLM engine?**
 
@@ -266,9 +266,9 @@ Michael 的决策树：
 
 ## 7. Prefix Caching 回顾与开关 `[00:16:32]`
 
-![Automatic Prefix Caching 多轮对话示意](slides/11_prefix_caching_diagram_00-17-00.jpg)
+![Automatic Prefix Caching 多轮对话示意](slides/11_prefix_caching_diagram_00-17-00.webp)
 
-![继续讲解 Prefix Caching / 返回问答页](slides/12_enable_prefix_caching_flag_00-17-50.jpg)
+![继续讲解 Prefix Caching / 返回问答页](slides/12_enable_prefix_caching_flag_00-17-50.webp)
 
 Michael 说明：上一场 Office Hours 讲过 Prefix Caching，本场再快速过一遍。
 
@@ -330,9 +330,9 @@ Michael：这更偏 **研究 / 应用层**，不是单纯 serving 栈能一锤�
 
 ### 10.1 TGI 有而 vLLM 没有的？`[00:21:51]`
 
-![GitHub README：vLLM 特性总览](slides/13_github_readme_overview_00-22-40.jpg)
+![GitHub README：vLLM 特性总览](slides/13_github_readme_overview_00-22-40.webp)
 
-![GitHub：Supported Models 列表画面](slides/14_github_supported_models_00-23-20.jpg)
+![GitHub：Supported Models 列表画面](slides/14_github_supported_models_00-23-20.webp)
 
 Simon 的观点：
 
@@ -348,7 +348,7 @@ Simon 的观点：
 
 ### 10.3 负载均衡？多引擎怎么做？`[00:23:38]`
 
-![讨论负载均衡 / Prometheus / K8s 时的会场画面](slides/15_prometheus_or_k8s_talk_00-24-40.jpg)
+![讨论负载均衡 / Prometheus / K8s 时的会场画面](slides/15_prometheus_or_k8s_talk_00-24-40.webp)
 
 Simon：
 
@@ -374,7 +374,7 @@ Michael 建议：
 3. 再看前面的 Issue 清单：多模态、CPU、投机解码、**serving FLOPs 日志（#3490）** 等。
    - FLOPs 一项口播称：**多半可用 Python 估模型 FLOPs 与利用率**，但对社区理解「离光速性能还有多远」很重要，也容易获得认可。
 
-![再次展示 Issue Requests For Help](slides/16_contribute_issues_again_00-32-00.jpg)
+![再次展示 Issue Requests For Help](slides/16_contribute_issues_again_00-32-00.webp)
 
 并提醒在 GitHub 上找 **`good first issue`** 标签。
 
@@ -382,9 +382,9 @@ Michael 建议：
 
 ## 12. Ray vs Tensor Parallel；如何接入新并行库 `[00:32:55]`
 
-![讨论 Ray / Tensor Parallel 时的会场](slides/17_ray_vs_tp_discussion_00-33-20.jpg)
+![讨论 Ray / Tensor Parallel 时的会场](slides/17_ray_vs_tp_discussion_00-33-20.webp)
 
-![PR #4539 MultiprocessingGPUExecutor 详情页](slides/18_mp_executor_pr_00-34-40.jpg)
+![PR #4539 MultiprocessingGPUExecutor 详情页](slides/18_mp_executor_pr_00-34-40.webp)
 
 ### 12.1 「Ray」和「Tensor Parallel」不是同一层
 
@@ -432,11 +432,11 @@ Michael / Simon 澄清：
 
 ## 14. 如何加入社区 `[00:38:50]`
 
-![Get Involved With the Community](slides/19_get_involved_00-39-00.jpg)
+![Get Involved With the Community](slides/19_get_involved_00-39-00.webp)
 
-![同一页：强调 Meetup / Office Hours / Ray Summit](slides/20_get_involved_ray_summit_00-40-20.jpg)
+![同一页：强调 Meetup / Office Hours / Ray Summit](slides/20_get_involved_ray_summit_00-40-20.webp)
 
-![招聘与社区使命页（careers）](slides/21_careers_00-42-20.jpg)
+![招聘与社区使命页（careers）](slides/21_careers_00-42-20.webp)
 
 幻灯片四块（以屏幕为准）：
 
@@ -460,7 +460,7 @@ Simon 补充 Ray Summit：Anyscale 把整条 track 留给 vLLM / LLM 推理社�
 
 ## 15. Boston 线下活动？收尾 `[00:42:48]`
 
-![结束致谢画面](slides/22_closing_thanks_00-44-35.jpg)
+![结束致谢画面](slides/22_closing_thanks_00-44-35.webp)
 
 Naga 提问：未来会不会在 **Boston, Massachusetts** 办 LLM 活动？
 

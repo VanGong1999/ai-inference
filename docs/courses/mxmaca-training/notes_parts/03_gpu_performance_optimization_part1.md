@@ -24,21 +24,21 @@
 
 约 0:00，演示文稿停在 Part 3 标题页：**「GPU Programming with MXMACA」** / **Part 3**。下半露出目录页 **「WHAT IS MXMACA?」** 一类封面组合，缩放约 54%，计数约 **1/38**。
 
-![Part 3 标题页 1-38](../slides/03/03_0000_title_part3.png)
+![Part 3 标题页 1-38](../slides/03/03_0000_title_part3.webp)
 
 约 0:10，左侧/文档叠放仍是 Part 3 标题一类画面，Jupyter 在 `/mxmaca/doc/`。预期中的「涵盖PPT的前半部分」叠字在已保存帧里没有清晰出现。
 
-![约 0:10 的 Part 3 标题叠放](../slides/03/03_0010_doc_overlay_part3_title.png)
+![约 0:10 的 Part 3 标题叠放](../slides/03/03_0010_doc_overlay_part3_title.webp)
 
 约 0:22，可见「**MXMACA核函数优化理论指南**」「**GPU异构系统—计算架构**」一类页。右侧 PPT 约在此前后从 **1/38 跳到 5/38**，**第 2–4 页未清晰截到**，这里不根据其他分册补写这三页的正文。
 
-![核函数优化理论指南与计算架构；此时已跳到约 5-38](../slides/03/03_0022_核函数优化理论指南_计算架构.png)
+![核函数优化理论指南与计算架构；此时已跳到约 5-38](../slides/03/03_0022_核函数优化理论指南_计算架构.webp)
 
 约 0:35–0:49，编程视角的系统架构，以及 CPU 与 GPU 的 floorplan / 结构对比。约 1:02 叠字片段包括「CPU它的复杂性高」。约 1:15，GPU 示意图标签可见「非常多的运算单元（**Gores**）」——按屏幕抄录，几乎可以肯定是 Cores 的笔误。
 
-![CPU 与 GPU 架构对比](../slides/03/03_0049_CPU和GPU架构对比.png)
+![CPU 与 GPU 架构对比](../slides/03/03_0049_CPU和GPU架构对比.webp)
 
-![GPU 示意图标签写作 Gores](../slides/03/03_0115_非常多的运算单元_Gores.png)
+![GPU 示意图标签写作 Gores](../slides/03/03_0115_非常多的运算单元_Gores.webp)
 
 约 1:30，左侧叠页是「**GPU异构并行计算系统：编程视角**」对比表；右侧 PPT 约 **6/38**，上页「GPU异构系统—计算架构」（CPU Core / GPU Accelerated Processor 框图），下页「编程视角的系统架构」。对比表原文（拼写按屏幕）：
 
@@ -54,7 +54,7 @@
 
 右侧 6/38 上页的框图：CPU Core 含 Fetch / Decode、Arithmetic Logic Unit、Execution Context、Cache (large)、Out of order control logic、Branch predictor、Memory prefetcher；GPU Accelerated Processor 含 Fetch / Decode、多组 ALU、多组 CTX、Shared Execution Context，并标注 GPU Accelerated Processor ~ “CPU Core”。
 
-![编程视角对比表，以及 6-38 的 CPU Core / GPU AP 框图](../slides/03/03_0130_编程视角对比表.png)
+![编程视角对比表，以及 6-38 的 CPU Core / GPU AP 框图](../slides/03/03_0130_编程视角对比表.webp)
 
 ---
 
@@ -62,11 +62,11 @@
 
 约 2:38，「**如何提升GPU利用率**」：图示 Host 启动 Kernel 1 / Kernel 2，以及 Grid / Block / **wave** / thread。MetaX 把线程束标成 **wave**（不是 CUDA 的 warp）。叠字片段：「在线程块层级」「所有可用计算资源」。
 
-![如何提升 GPU 利用率：Grid、Block、wave、thread](../slides/03/03_0238_如何提升GPU利用率_Grid.png)
+![如何提升 GPU 利用率：Grid、Block、wave、thread](../slides/03/03_0238_如何提升GPU利用率_Grid.webp)
 
 约 3:10，「**GPU异构程序的核函数（kernel）**」编程模型页。叠字：「**优化GPU程序的核函数**」。
 
-![核函数 kernel 编程模型；叠字优化GPU程序的核函数](../slides/03/03_0310_核函数kernel_编程模型.png)
+![核函数 kernel 编程模型；叠字优化GPU程序的核函数](../slides/03/03_0310_核函数kernel_编程模型.webp)
 
 约 3:56，PPT 约 **7/38**。上页仍是「编程视角的系统架构」：Host（CPU、MMU、System Memory）经 **PCIe** 连到 Device（Command Engine、DMA、Accelerator Processor (APs) 内的 Instruction Unit (ISU)、Parallel Execute Unit (PEU)、On Chip Storage/Memory，以及 L2 Cache、Device Memory）。中间给出 **KISS编程模型**：
 
@@ -98,7 +98,7 @@
 
 叠字：「相信同学们已经很熟悉了」。
 
-![7-38 MXMACA 执行模型；叠字相信同学们已经很熟悉了](../slides/03/03_0356_MXMACA执行模型.png)
+![7-38 MXMACA 执行模型；叠字相信同学们已经很熟悉了](../slides/03/03_0356_MXMACA执行模型.webp)
 
 约 4:12，PPT **8/38**。下页「**线程束和线程块执行过程的逻辑视角和硬件视角**」：
 
@@ -110,7 +110,7 @@
 
 图从 Logic View 到 Hardware View（多层「64 threads」），再映射到 Multiprocessor；线程块被拆成多个 64 Threads 的 waves。叠字片段：「标量处理器」「是在一个加速处理器AP的」「一个线程块也只能在一个」「kernel它是由多个线程块组成的网格」。
 
-![8-38 执行模型与线程束的逻辑视角、硬件视角](../slides/03/03_0412_执行模型_线程束逻辑与硬件视角.png)
+![8-38 执行模型与线程束的逻辑视角、硬件视角](../slides/03/03_0412_执行模型_线程束逻辑与硬件视角.webp)
 
 ---
 
@@ -118,7 +118,7 @@
 
 约 5:13–5:21，对 PPT 中的链接 `device_query_solution.maca` 右键，打开 Gitee：可见仓库路径在 `Inkstone/mxmaca-training-series-for-uestc` 下的 `hw2/device_query_solution.maca`（源码中可见 `mxGetDeviceCount` / `mxGetDeviceProperties`）。叠字：「这个查询代码进行查询」。
 
-![Gitee 上的 device_query_solution.maca](../slides/03/03_0521_gitee_device_query_solution.png)
+![Gitee 上的 device_query_solution.maca](../slides/03/03_0521_gitee_device_query_solution.webp)
 
 约 5:34–5:56，终端操作：
 
@@ -148,13 +148,13 @@ Max grid dimensions: (2147483647, 2147483647, 2147483647)
 
 也就是说，这台演示设备上的线程束宽度是 **Threads in wave: 64**，单块最多 1024 线程，网格上限约为 \(2^{31}-1\)。设备名按屏幕写作 **Device 4019**。
 
-![./query 输出：Device 4019，Threads in wave 64](../slides/03/03_0556_query输出_device0信息.png)
+![./query 输出：Device 4019，Threads in wave 64](../slides/03/03_0556_query输出_device0信息.webp)
 
 约 6:17–6:23，叠字先写「**这个概念就等同于CUDA编程的warp**」，接着「**但与CUDA warp只有32个GPU**」（后半句被截断）。对比的是：**CUDA warp = 32**，**MetaX wave = 64**。另有叠字片段：「编程的一个至关重要的概念」「SIMD单元上并行执行」「在我们的GPU里面是」「那么硬件它也会分配一个SIMD单元」。
 
-![叠字：这个概念就等同于CUDA编程的warp](../slides/03/03_0617_wave等同于CUDA的warp.png)
+![叠字：这个概念就等同于CUDA编程的warp](../slides/03/03_0617_wave等同于CUDA的warp.webp)
 
-![叠字对比 CUDA warp 为 32 个线程](../slides/03/03_0623_CUDA_warp为32线程.png)
+![叠字对比 CUDA warp 为 32 个线程](../slides/03/03_0623_CUDA_warp为32线程.webp)
 
 ---
 
@@ -164,7 +164,7 @@ Max grid dimensions: (2147483647, 2147483647, 2147483647)
 
 叠字片段包括：「例如全局内存加载」「长延迟操作或」「第二个状态是就绪态」「指令操作数据准备就绪」「GPU硬件调度机制可以支持零开销的」「在cycle1」「其它就就绪态的线程束wave2到wave20」「这种机制使得计算单元」「长延迟操作的时间」「是GPU编程中的一个核心概念」。
 
-![10-38 Wave Scheduling Overview 与系统内存层次](../slides/03/03_0707_Wave调度概览_系统内存层次.png)
+![10-38 Wave Scheduling Overview 与系统内存层次](../slides/03/03_0707_Wave调度概览_系统内存层次.webp)
 
 ---
 
@@ -172,7 +172,7 @@ Max grid dimensions: (2147483647, 2147483647, 2147483647)
 
 约 8:50，左侧叠页「**线程束分化**」：一个 wave（64 线程，0–63）的时间图。图例含 coherent code / if clause / then clause / stall / execution。含义是：同一线程束里若走 `if/else` 等不同指令路径，GPU 会**串行地**执行各条路径，并禁用不执行当前分支的线程。叠字：「**插入讲解一下线程束分化的概念**」（后半「的概念」在画面上可见）；另有片段「同一线程束中」「分支如if/else」「不同指令执行路径」「GPU会串行地执行」「禁用不执行当前分支的」「因此在编程时」。
 
-![线程束分化时间图与叠字](../slides/03/03_0850_线程束分化.png)
+![线程束分化时间图与叠字](../slides/03/03_0850_线程束分化.webp)
 
 约 9:49，叠页「**线程束何时执行完毕？**」。正文：「带有变量上界的循环也可能会导致线程束分化」。示例代码：
 
@@ -183,7 +183,7 @@ for(i = 0; i < N; ++i) { A }
 
 图上各线程的 N 不同，因此结束时刻不同。可以看到的一组 N 值为 **8、6、7、4、5、6、8、7** 等（对应线程标号含 0、1、2、……、31，个别标号在截图里较糊）。叠字：「**导致线程束分化的不仅是**」（后半句未单独截全）。
 
-![变长循环导致线程束分化](../slides/03/03_0949_线程束何时执行完毕_变长循环.png)
+![变长循环导致线程束分化](../slides/03/03_0949_线程束何时执行完毕_变长循环.webp)
 
 ---
 
@@ -211,7 +211,7 @@ for(i = 0; i < N; ++i) { A }
 
 内存层次相关叠字（按屏幕，含笔误）：「和CUDA编程类似」「**全局内层(global memory)**」「**常量内层只读内层**」「由同一个线程块(block)」「存储临时数据」「私有内存(private memory)」「寄存器存放不了的私有数据」「用于存储局部变量」。这里把「内存」写成了「**内层**」，按屏幕转写，不改正文。
 
-![11-38 系统内存层次与软硬件性能建模](../slides/03/03_1006_系统内存层次_软硬件性能建模.png)
+![11-38 系统内存层次与软硬件性能建模](../slides/03/03_1006_系统内存层次_软硬件性能建模.webp)
 
 约 11:42，PPT **12/38**。下页「**Roofline Model 101**」给出公式：
 
@@ -229,7 +229,7 @@ for(i = 0; i < N; ++i) { A }
 
 图中有 Peak GFLOP/s、DRAM GB/s、Bandwidth Bound、app1 / app2 / app3。上页还写：「模型只给定上界，实测性能一定小于上界」「总存在一个上界会 bound 实测性能」。叠字：「Roofline模型是一种用于复杂软件」「这个模型的核心是内存访问」「计算访存比」「硬件性能的上限」「实际性能肯定会低于这个上限」「APP1在其所在的算术密度」「同理的还有APP2」「吞吐量」。
 
-![12-38 Roofline Model 101](../slides/03/03_1142_Roofline_Model_101.png)
+![12-38 Roofline Model 101](../slides/03/03_1142_Roofline_Model_101.webp)
 
 ---
 
@@ -262,7 +262,7 @@ for(i = 0; i < N; ++i) { A }
 
 页底表格与上述 Kernel 一致，并给出约数：**CPU (t5_0) 0.46s**（With OpenMP）、**GPU (t5_1) 3.46s**（Of Algorithm）、**GPU (t5_2) 0.044784s**（Keep the GPU busy）、**GPU (t5_3) 0.01981s**（Insure the GPU is working efficiently）、**GPU (t5_4) 0.011675s**、**GPU (t5_5) 0.003803s**（Expert directs the GPU）。脚注：`(Refer to "hw7" for all codes from t5_0 to t5_5)`。这些预印值与后文现场计时不是同一组，现场数字见第 15 节。
 
-![14-38 核函数优化大纲与第8章：访问和存储](../slides/03/03_1323_MXMACA核函数优化大纲_第8章访问存储.png)
+![14-38 核函数优化大纲与第8章：访问和存储](../slides/03/03_1323_MXMACA核函数优化大纲_第8章访问存储.webp)
 
 稍后叠字还有「位置在HW7(HomeWork7)的超链接里」。
 
@@ -272,7 +272,7 @@ for(i = 0; i < N; ++i) { A }
 
 约 13:45，Gitee 树打开 `…/tree/master/hw7`，可见 `readme.md`、`t5_0.cpp`、`t5_1.maca` … `t5_5.maca`。叠字：「**这里有t5_0到5的6个文件**」。README 小字大意是作业 7：CPU→GPU 移植、内核启动配置、定向内存访问、共享内存等；`t5_0.cpp` 是原始 CPU 代码（完整句以截图为准）。
 
-![Gitee hw7 目录：t5_0.cpp 与 t5_1 到 t5_5](../slides/03/03_1345_gitee_hw7_t5文件列表.png)
+![Gitee hw7 目录：t5_0.cpp 与 t5_1 到 t5_5](../slides/03/03_1345_gitee_hw7_t5文件列表.webp)
 
 约 13:58–14:08，回到 Jupyter。叠字：「我们先做一下实验准备」。现场键入并成功执行（按屏幕抄录，用户名为 **lnkstoneydz**）：
 
@@ -282,7 +282,7 @@ git clone https://gitee.com/lnkstoneydz/mxmaca-training-series-for-uestc.git
 
 输出可见：`Cloning into 'mxmaca-training-series-for-uestc'...`；`remote: Enumerating objects: 75, done.`；`Counting objects: 100% (75/75)`；`Compressing objects: 100% (72/72)`；`Total 75 (delta 27), reused 0 (delta 0), pack-reused 0 (from 0)`；`Unpacking objects: 100% (75/75), 156.30 KiB | 630.00 KiB/s, done.`。此时任务栏主机名已是 `…-r4dpm`。叠字：「**然后用mxcc编译成可执行程序**」。
 
-![现场 git clone mxmaca-training-series-for-uestc](../slides/03/03_1408_git_clone_mxmaca-training-series.png)
+![现场 git clone mxmaca-training-series-for-uestc](../slides/03/03_1408_git_clone_mxmaca-training-series.webp)
 
 约 14:18–14:30，`cd mxmaca-training-series-for-uestc/hw7` 后依次编译：
 
@@ -294,7 +294,7 @@ mxcc t5_3.maca -o t5_3 -fopenmp
 
 均回到提示符，未见报错。
 
-![mxcc 编译 t5_1 到 t5_3](../slides/03/03_1430_mxcc编译t5_1到t5_3.png)
+![mxcc 编译 t5_1 到 t5_3](../slides/03/03_1430_mxcc编译t5_1到t5_3.webp)
 
 约 14:41–14:49，继续：
 
@@ -317,7 +317,7 @@ switch (error)
 
 可执行文件仍生成。随后 `ls` 可见绿色可执行文件 **t5_1–t5_5**，以及 `readme.md`、`t5_0.cpp` 和各 `.maca` 源文件。本场**没有**在终端再编译运行 `t5_0.cpp`。
 
-![t5_5 链接 -lmclblas 的 Wswitch 警告与 ls](../slides/03/03_1449_mxcc_t5_5_mclblas警告_ls.png)
+![t5_5 链接 -lmclblas 的 Wswitch 警告与 ls](../slides/03/03_1449_mxcc_t5_5_mclblas警告_ls.webp)
 
 ---
 
@@ -335,7 +335,7 @@ switch (error)
 
 终端仍停在刚才的编译警告与 `ls`。
 
-![实战演练大纲：t5-0 到 t5-5](../slides/03/03_1503_核函数优化实战演练大纲.png)
+![实战演练大纲：t5-0 到 t5-5](../slides/03/03_1503_核函数优化实战演练大纲.webp)
 
 约 15:14，叠字：「**共享内存的合理使用和优化**」。
 
@@ -363,9 +363,9 @@ CPU execution time: 0.715659s
 
 对应叠字：「要实现的功能主要是」「生成一个平均向量」「相乘生成一个结果向量」「使用N组输入数据」「t5_0文件里」「这是在某台CPU机器上的测试结果」「**不使用Openmp**」（大小写按屏幕）「作为基准」。16:00–16:10 之间若还有「使用 OpenMP」一类叠字，本场没有单独截到。
 
-![Porting 页：功能说明与 t5_0 预印计时](../slides/03/03_1523_Porting_CPU到GPU_t5_0性能.png)
+![Porting 页：功能说明与 t5_0 预印计时](../slides/03/03_1523_Porting_CPU到GPU_t5_0性能.webp)
 
-![叠字：不使用Openmp](../slides/03/03_1600_不使用Openmp.png)
+![叠字：不使用Openmp](../slides/03/03_1600_不使用Openmp.webp)
 
 ---
 
@@ -380,7 +380,7 @@ CPU execution time: 0.715659s
 
 示意图用不同颜色标出平均与按行相乘的并行关系（thread 色块、矩阵行上的彩色圆点对应结果向量）。叠字：「t5_1」「它主要的算法改进有两点」「第一个是计算平均向量时并行执行」「第二个是matrix中」（后半句接幻灯正文「行向量和平均向量相乘时并行执行」）「我们在这个图中用不同的颜色」。
 
-![gpu_version1 的两点算法改进](../slides/03/03_1628_gpu_version1改进_t5_1.png)
+![gpu_version1 的两点算法改进](../slides/03/03_1628_gpu_version1改进_t5_1.webp)
 
 约 17:03，左侧改为深色代码窗：`template <typename T> __global__ void gpu_version1(...)`，图上标 thread1 / thread2 / thread1023；核函数里有对 N 的外层 `for (int k = 0; k < N; k++)`，以及 part1 求平均、part2 与 matrix 行向量相乘并用 `__shared__` / `__syncthreads()` 做规约的注释与代码（小字以截图为准）。底部启动配置可以看清：
 
@@ -392,7 +392,7 @@ macaCheckErrors("kernel launch failure");
 
 也就是 **只启动 1 个线程块、1024 个线程**。
 
-![gpu_version1 核函数代码与 <<<1, 1024>>> 启动](../slides/03/03_1703_gpu_version1核函数代码.png)
+![gpu_version1 核函数代码与 <<<1, 1024>>> 启动](../slides/03/03_1703_gpu_version1核函数代码.webp)
 
 约 17:03 之后到 17:53 约 50 秒，因抓拍工具掉线没有逐帧截到；播放器时间连续，未跳转。中间若有逐步讲解核函数或开始输入 `./t5_1` 的画面，本笔记无法补写。
 
@@ -406,11 +406,11 @@ Kernel execution time: 3.5266s
 
 （该帧里 Kernel 一行曾被叠字挡住一部分，后续更清晰的终端帧确认为 **3.5266s**。）叠字：「输出一个这个核函数的Roofline」。现场 Kernel **3.5266s** 甚至慢于同一次的 CPU 2.1463s，也慢于幻灯上 t5_0 的 OpenMP 基线。
 
-![现场运行 t5_1：Kernel 3.5266s，并叠出 Roofline](../slides/03/03_1753_t5_1运行_Roofline.png)
+![现场运行 t5_1：Kernel 3.5266s，并叠出 Roofline](../slides/03/03_1753_t5_1运行_Roofline.webp)
 
 约 18:17，左侧回到更清晰的「MXMACA执行模型(EXECUTION MODEL)」（与 3:56 / 7/38 同题）。叠字：「**它只启动了一个线程块**」。这被用来解释 t5_1 仍然慢、仍有改进空间——与源码里的 `gpu_version1<<<1, 1024>>>` 一致。
 
-![叠字：它只启动了一个线程块](../slides/03/03_1817_执行模型_只启动了一个线程块.png)
+![叠字：它只启动了一个线程块](../slides/03/03_1817_执行模型_只启动了一个线程块.webp)
 
 ---
 
@@ -425,9 +425,9 @@ Kernel execution time: 3.5266s
 
 该页底部紫色框再次给出**幻灯预印**计时：t5_1 Kernel 高亮为 **3.46420s**，t5_2 Kernel 高亮约 **0.04517s**（与大纲页紫色框的 0.044784s 同属预印样例，完整位数以相应截图为准）。不要把它们写成现场结果。
 
-![LAUNCH CONFIGURATION：t5_1 一个块 vs t5_2 的 N 个块](../slides/03/03_1831_LAUNCH_CONFIGURATION_t5_2.png)
+![LAUNCH CONFIGURATION：t5_1 一个块 vs t5_2 的 N 个块](../slides/03/03_1831_LAUNCH_CONFIGURATION_t5_2.webp)
 
-![完整代码改动与幻灯预印计时框](../slides/03/03_1853_完整代码改动_t5_2性能.png)
+![完整代码改动与幻灯预印计时框](../slides/03/03_1853_完整代码改动_t5_2性能.webp)
 
 约 19:02–19:18，现场运行：
 
@@ -439,11 +439,11 @@ Kernel execution time: 0.161906s
 
 （终端后段汇总帧把 Kernel 写成 **0.161906s**；叠字与部分文件名写作从 **3.52秒** 降到 **0.16190s**。）叠字：「可以看出核函数的执行时间从3.52秒」；稍后「想想看 两个」。
 
-![现场运行 t5_2：Kernel 约 0.16190s](../slides/03/03_1918_t5_2核函数0.16190s.png)
+![现场运行 t5_2：Kernel 约 0.16190s](../slides/03/03_1918_t5_2核函数0.16190s.webp)
 
 约 19:35–19:48，叠页「**mcProfiler report**」左右对比 t5_1 与 t5_2 的 Roofline 与 Memory / Compute 流程图。叠字：「输出两个核函数的」「我们可以看到现在核函数已经」「**所有的GPU线程都在干活了**」。
 
-![mcProfiler 对比 t5_1 与 t5_2](../slides/03/03_1935_mcProfiler_t5_1与t5_2对比.png)
+![mcProfiler 对比 t5_1 与 t5_2](../slides/03/03_1935_mcProfiler_t5_1与t5_2对比.webp)
 
 约 19:57，「**核函数启动配置要点**」：
 
@@ -459,7 +459,7 @@ Kernel execution time: 0.161906s
 
 叠字：「同学们可以参考一下」。观课记录曾对「128」是否被误看成「28」存疑；本页正文可以清楚读成 **128-256**。
 
-![核函数启动配置要点：waveSize 倍数与 128-256 线程](../slides/03/03_1957_核函数启动配置要点.png)
+![核函数启动配置要点：waveSize 倍数与 128-256 线程](../slides/03/03_1957_核函数启动配置要点.webp)
 
 ---
 
@@ -473,13 +473,13 @@ Kernel execution time: 0.161906s
 
 流程图里可见 L1 Cache Hit Rate 约 48.5% 一类数字（细部以截图为准）。叠字：「我们仔细看一下gpu_version2的」「二级缓存命中率已经很高了」「只有48.x%」（或「48.X%」，以截图为准）。
 
-![t5_2 的 L1 命中率只有约 48%](../slides/03/03_2007_t5_2的L1命中率仅48.png)
+![t5_2 的 L1 命中率只有约 48%](../slides/03/03_2007_t5_2的L1命中率仅48.webp)
 
 约 20:31–20:47，左侧给出更清晰的「**系统内存层次模型**」（与 11/38 同题，此时作为左侧重叠课件出现，右侧 PPT 仍是 14/38）：Host 侧 MXMACA Application / Runtime API / System Memory；Device 侧各 AP block 内 Register、Thread、Private Memory、Work-group Shared Resources（SMEM、L1 Cache），再往下 L2 Cache (SRAM)，最底 Global Memory / Constant Memory (HBM)。叠字：「我们前面讲述」「GPU从」（指针落在 HBM 条上）「**会比从二级缓存读起数据快很多**」（「读起」按屏幕，不改成「读取」）。
 
-![更清晰的系统内存层次模型](../slides/03/03_2031_系统内存层次模型_清晰版.png)
+![更清晰的系统内存层次模型](../slides/03/03_2031_系统内存层次模型_清晰版.webp)
 
-![叠字：会比从二级缓存读起数据快很多](../slides/03/03_2047_比从二级缓存读起数据快很多.png)
+![叠字：会比从二级缓存读起数据快很多](../slides/03/03_2047_比从二级缓存读起数据快很多.webp)
 
 ---
 
@@ -492,7 +492,7 @@ Kernel execution time: 0.161906s
 
 叠字：「核函数gpu_version2的代码」「访问要尽量对齐」。
 
-![一级缓存的对齐与非对齐访问](../slides/03/03_2056_线程内存访问模式_对齐与非对齐.png)
+![一级缓存的对齐与非对齐访问](../slides/03/03_2056_线程内存访问模式_对齐与非对齐.webp)
 
 约 21:16–21:26，左栏换成 `gpu_version2` 代码与分析。红框标在求平均的循环下标上。正文：
 
@@ -502,7 +502,7 @@ Kernel execution time: 0.161906s
 
 （「threadId」与「M(1024)」按屏幕抄录。）叠字：「我们仔细研究一下」「也就是属于右图这个非对齐」。
 
-![gpu_version2 相邻线程相差 M 1024，属第三种非对齐](../slides/03/03_2116_gpu_version2非对齐访问分析.png)
+![gpu_version2 相邻线程相差 M 1024，属第三种非对齐](../slides/03/03_2116_gpu_version2非对齐访问分析.webp)
 
 约 21:34–21:51，「**优化全局内存的访问（Global memory throughput）**」两栏：
 
@@ -511,7 +511,7 @@ Kernel execution time: 0.161906s
 
 页底紫色预印框再次小于现场数字：t5_2 Kernel 高亮约 **0.044764s**，t5_3 Kernel 高亮约 **0.019235s**（完整位数以截图为准）。叠字：「进行了针对性的代码优化」「内存中存储在相邻的位置」。
 
-![t5_2 非合并 vs t5_3 合并访问](../slides/03/03_2134_优化全局内存访问_t5_3.png)
+![t5_2 非合并 vs t5_3 合并访问](../slides/03/03_2134_优化全局内存访问_t5_3.webp)
 
 约 21:58–22:09，现场：
 
@@ -523,7 +523,7 @@ Kernel execution time: 0.074811s
 
 叠字：「执行时间进一步缩小到0.074」。
 
-![现场运行 t5_3：Kernel 0.074811s](../slides/03/03_2209_t5_3核函数0.074s.png)
+![现场运行 t5_3：Kernel 0.074811s](../slides/03/03_2209_t5_3核函数0.074s.webp)
 
 约 22:17–22:28，「**shuffle函数的妙用**」。左侧代码红框标出 `__shfl_down` / `__shfl_down_sync` 一类调用（完整符号以截图为准，可见 `v1 += __shfl_down_sync(0xffffffff, v1, offset)` 这种形式）。右侧三点：
 
@@ -533,11 +533,11 @@ Kernel execution time: 0.074811s
 
 叠字：「细心的同学」「shuffle函数」。此时终端已能完整读出 t5_3 的 0.074811s。
 
-![shuffle 函数的三点说明与红框调用](../slides/03/03_2217_shuffle函数的妙用.png)
+![shuffle 函数的三点说明与红框调用](../slides/03/03_2217_shuffle函数的妙用.webp)
 
 约 22:45–22:55，「**mcProfiler report**」对比 t5_2 与 t5_3 的 Roofline 与流程图（t5_3 一侧绿色计算块更明显，细部以截图为准）。叠字：「我们用mcProfiler工具对比一下核函数」「可以看到核函数3 gpu_version3的」。
 
-![mcProfiler 对比 t5_2 与 t5_3](../slides/03/03_2245_mcProfiler_t5_2与t5_3对比.png)
+![mcProfiler 对比 t5_2 与 t5_3](../slides/03/03_2245_mcProfiler_t5_2与t5_3对比.webp)
 
 ---
 
@@ -550,7 +550,7 @@ Kernel execution time: 0.074811s
 
 页底预印框约可见 t5_3 Kernel **0.019811s**、t5_4 Kernel **0.011675s**（与大纲页预印一致，不是现场数字）。叠字：「来进一步优化核函数的性能」。
 
-![使用共享内存：两阶段线程束规约](../slides/03/03_2313_使用共享内存_t5_4.png)
+![使用共享内存：两阶段线程束规约](../slides/03/03_2313_使用共享内存_t5_4.webp)
 
 约 23:23，现场连续输错：
 
@@ -561,7 +561,7 @@ bash: ./t5-4: No such file or directory
 bash: ./t5_44: No such file or directory
 ```
 
-![先输入 ./t5-4 和 ./t5_44，均不存在](../slides/03/03_2323_t5_4命令输错.png)
+![先输入 ./t5-4 和 ./t5_44，均不存在](../slides/03/03_2323_t5_4命令输错.webp)
 
 约 23:33，改正后：
 
@@ -573,7 +573,7 @@ Kernel execution time: 0.043257s
 
 比现场 t5_3 的 0.074811s 更快。叠字：「这里给出了」。
 
-![现场运行 t5_4：Kernel 0.043257s](../slides/03/03_2333_t5_4核函数0.043257s.png)
+![现场运行 t5_4：Kernel 0.043257s](../slides/03/03_2333_t5_4核函数0.043257s.webp)
 
 ---
 
@@ -604,11 +604,11 @@ mcDeviceSynchronize();
 
 （函数名在截图里读作 `mcblasSgemm`，枚举是 `MCLBLAS_OP_T` / `MCLBLAS_STATUS_SUCCESS`；未看清的参数以截图为准。）这也解释了编译时要加 `-lmclblas`。叠字：「MXMACA」「这个库函数加速的示例代码」。
 
-![使用 MXMACA 加速库：基于 mcBlas 的示例代码](../slides/03/03_2353_使用MXMACA加速库_t5_5.png)
+![使用 MXMACA 加速库：基于 mcBlas 的示例代码](../slides/03/03_2353_使用MXMACA加速库_t5_5.webp)
 
 约 24:15–24:23，`./t5_5` 跑完。叠字：「性能会进一步提升」。Kernel 一行在该帧被叠字挡住。
 
-![现场运行 t5_5，叠字称性能进一步提升](../slides/03/03_2423_t5_5运行_性能进一步提升.png)
+![现场运行 t5_5，叠字称性能进一步提升](../slides/03/03_2423_t5_5运行_性能进一步提升.webp)
 
 约 24:33，左侧叠页收起，终端完整可见本场现场结果（按汇总帧逐行抄录）：
 
@@ -645,7 +645,7 @@ Kernel execution time: 0.01458s
 
 指针随后移到右侧 14/38 大纲上的预印 kernel times，对照现场数字。预印值（3.46420s、0.044784s、0.01981s、0.011675s、0.003803s）普遍更小，只记为幻灯预印。
 
-![终端汇总本场 t5_1 到 t5_5 的全部运行结果](../slides/03/03_2433_全部t5运行结果汇总.png)
+![终端汇总本场 t5_1 到 t5_5 的全部运行结果](../slides/03/03_2433_全部t5运行结果汇总.webp)
 
 ---
 
@@ -653,15 +653,15 @@ Kernel execution time: 0.01458s
 
 约 24:58，叠字：「**总之**」。画面仍是全部 t5 结果 + 14/38 大纲页。24:58–25:10 之间若还有「三条通用法则」一类叠字，没有单独截到。
 
-![叠字：总之](../slides/03/03_2458_总之.png)
+![叠字：总之](../slides/03/03_2458_总之.webp)
 
 约 25:10，叠字：「**和4大优化目标**」。指针落在大纲页的「四大优化目标」条目上。右侧 PPT 仍是 14/38，下页仍是「第8章：访问和存储」。
 
-![叠字：和4大优化目标，指针落在大纲条目上](../slides/03/03_2510_和4大优化目标.png)
+![叠字：和4大优化目标，指针落在大纲条目上](../slides/03/03_2510_和4大优化目标.webp)
 
 约 25:22–25:35，叠字消失，画面停留在同一终端汇总与 14/38 大纲。官方时间走到 **25:35**，进度条为 **25:35 of 25:35**，播放按钮标题变为 **Replay**。本场未再按播放，未点 Replay，也未进入第 4 讲。
 
-![官方结束 25:35，播放按钮变为 Replay](../slides/03/03_2535_结束_Replay.png)
+![官方结束 25:35，播放按钮变为 Replay](../slides/03/03_2535_结束_Replay.webp)
 
 ---
 

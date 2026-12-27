@@ -29,7 +29,7 @@
 
 **Prefix caching** → **找工作 QA** → **开源 QA** → **Eviction** → **知识 QA** → **开源 QA**。
 
-![片头：三人连线，底部是本期章节栏](slides/00-00-02.jpg)
+![片头：三人连线，底部是本期章节栏](slides/00-00-02.webp)
 
 *`[0:00:02]` 片头。左上是稍后主讲的 **Yihua Cheng（一华）**，右上名牌为「月球大叔」，下方是飞行嘉宾 **Kaz**。烧录字幕：「今天的主题是简单的讲一下 prefix caching」（字幕里有时会把 caching 写成 catching，以标题和屏幕为准）。底部章节栏从左到右就是本期提纲。*
 
@@ -78,7 +78,7 @@
 
 月球大叔先交代今天的主题：先 **简单讲一下 Prefix Caching**，快速过一遍，然后做答疑。一华是常驻嘉宾，不再多做介绍；今天的飞行嘉宾是 **Kaz**。`[0:00:00]`–`[0:00:53]`
 
-![烧录字幕介绍 Kaz 和一华](slides/00-00-12.jpg)
+![烧录字幕介绍 Kaz 和一华](slides/00-00-12.webp)
 
 *`[0:00:12]` 月球大叔介绍两位嘉宾。烧录字幕把两句话挤在一起，写成了「然后 Kaz 大神是我之前跟大家提到过的 Yihua 大神」，容易读歪。结合口播，更准确的意思是：**一华大神之前已经介绍过、一直是常驻嘉宾；今天的飞行嘉宾是 Kaz。***
 
@@ -88,7 +88,7 @@ Kaz 的背景，现场是这样介绍的：本科转专业；转专业的路径�
 
 然后他们决定先暂停答疑，由一华共享屏幕，先讲一轮 Prefix Caching。月球大叔特别说明：这门课不想弄成教科书老师上课的样子，还是 **边讲边聊天**。共享权限申请好之后，一华的飞书文档出现在屏幕上。中间还有几句轻松的互相打趣（「Kaz 老师非常上镜」之类），与技术内容无关。`[0:02:03]`–`[0:03:00]`
 
-![一华开始共享飞书文档](slides/00-03-20.jpg)
+![一华开始共享飞书文档](slides/00-03-20.webp)
 
 *`[0:03:20]` 共享屏幕开始。文档标题是临时写的「FIXME -- vLLM prefix caching」，左边已经有「Prefix caching」一节。右侧三小窗从上到下是一华、月球大叔、Kaz。菜单栏时间是 Fri Apr 11 7:52 PM。*
 
@@ -100,7 +100,7 @@ Kaz 的背景，现场是这样介绍的：本科转专业；转专业的路径�
 
 月球大叔接了一句，说这就是最近硅谷特别流行的面试方式：**第一性原理**，让你抛开一切框架，去想这件事本身应该怎么完成。他劝观众不要先去「学各种乱七八糟的框架」，框架本身没那么神；你有需求，就先想自己写一个 class 怎么把这个需求完成。vLLM 官方文档里 prefix caching 一节、PD 分离一节、LoRA 一节，这些 section 只是给大家一个提纲挈领的路标。**比较合理的学习方式是：先假设没有 vLLM，自己把这件事过一遍、再想一遍，然后再去看 vLLM 怎么实现。** `[0:05:50]`–`[0:07:20]`
 
-![飞书里开始写最原始的 llm.inference 接口](slides/00-04-00-board.jpg)
+![飞书里开始写最原始的 llm.inference 接口](slides/00-04-00-board.webp)
 
 *`[0:04:00]` 一华开始在文档里写 `llm.inference(`，参数先写了 `input_tokens` 和 `previous_kv_cache`。烧录字幕提到 tokens 可能是 lists。完整接口下一张图里写完。*
 
@@ -125,7 +125,7 @@ new_kv_cache:  # kv cache of N + N' tokens
 - 真正的 HuggingFace 接口可能更复杂，tokens 也可能是 list of list，课堂上把它简化成 list of tokens。
 - 输出有两样：新生成的 **N' 个 output tokens**，以及一份 **新的 KV cache**。这份新 cache 对应的是 **N + N' 个 token**——也就是原来的输入再加上刚生成的部分。一华说也可以把它叫做 updated KV，名字怎么叫不重要。`[0:03:20]`–`[0:05:20]`
 
-![写完的原始推理接口，以及 Key / Value 的对应关系](slides/00-07-40-board.jpg)
+![写完的原始推理接口，以及 Key / Value 的对应关系](slides/00-07-40-board.webp)
 
 *`[0:07:40]` 接口已经写完。文档下方补了两行：**Key: tokens**，**Value: KV cache tensors**。这就是后面整个 prefix cache 系统的第一性抽象。*
 
@@ -153,7 +153,7 @@ class KVCacheStore:
 
 存的时候，只要把 tokens 告诉它，它就能把对应的 KV 存下来；取的时候，只要把 tokens 告诉它，它就能「非常自然地」帮你找到这份 KV，再返回回来。一华说，这就是一个 very high-level 的 interface，非常简单。`[0:07:20]`–`[0:09:00]`
 
-![KVCacheStore 的两个接口](slides/00-08-50-board.jpg)
+![KVCacheStore 的两个接口](slides/00-08-50-board.webp)
 
 *`[0:08:50]` 板书上的 `KVCacheStore`：`store(tokens, kv_cache_tensors)` 和 `retrieve(tokens) -> kv_cache_tensors`。烧录字幕：「然后取的时候我只需要把 token 告诉他，他就能 somehow 非常自然」地找到对应的 KV。*
 
@@ -182,7 +182,7 @@ kv_cache_store.retrieve("ABCDF")
 
 我们期望它返回的是 **前四个** `[KV1, KV2, KV3, KV4]`，而不是因为 key 不完全相等就什么都不回。这就是 **longest prefix** 匹配：系统里已经有 `ABCD` 对应的 KV，就应该把它取出来。`[0:09:00]`–`[0:11:50]`
 
-![Prefix-based matching 的标准例子](slides/00-11-20-board.jpg)
+![Prefix-based matching 的标准例子](slides/00-11-20-board.webp)
 
 *`[0:11:20]` 板书上的例子已经写全。先存 `ABCDE` 的五份 KV，再对 `ABCDF` 做 retrieve，期望命中前四个。烧录字幕把「最重要的一个抽象就是要做 prefix-based matching」认成了 free fix，以屏幕为准。*
 
@@ -196,7 +196,7 @@ kv_cache_store.retrieve("ABCDF")
 
 一个比较简化的方法，是先对进来的 tokens 做 **chunking（分块）**，把它切成一块一块的。例如进来的是 `ABCDEF`，先切成 `"AB"`, `"CD"`, `"EF"` 三块，再分别计算每一块对应的哈希，作为真正存到存储系统里的 key。`[0:12:50]`–`[0:13:30]`
 
-![提到 Trie，并准备用分块来简化](slides/00-12-50-board.jpg)
+![提到 Trie，并准备用分块来简化](slides/00-12-50-board.webp)
 
 *`[0:12:50]` 文档里写下了 `"Trie"`，下面准备把 `ABCDEF` 切块。烧录字幕：「所以一个比较简化版的方法，就是说你先给进来的这些 tokens 做一个 chunking」（字幕把 chunking 误识别成了 TRONKIN）。*
 
@@ -221,7 +221,7 @@ for chunk in chunked_tokens:  # ["AB", "CD", "EF"]
 
 月球大叔还打趣说：这不仅是在教 prefix caching 该怎么做，如果去面大公司的 LeetCode，这套思路也很完整。`[0:15:00]`–`[0:16:30]`
 
-![分块后的链式 prefix hash](slides/00-15-30-board.jpg)
+![分块后的链式 prefix hash](slides/00-15-30-board.webp)
 
 *`[0:15:30]` 板书上已经有 `"ABCDEF" -> "AB", "CD", "EF"`，以及上面那段 `prefix_hash` 循环。烧录字幕：「然后当前的这个 prefix hash 等于 function」。注意屏幕上第 3 行当时还写着 `hash(prefix_hash + chunk)`，下一张完整版会再多写一行把 `prefix_hash` 更新回去。*
 
@@ -256,7 +256,7 @@ for chunk_hash in ...:
 
 一华说，如果大家对这套逻辑背后的实现感兴趣，他们做的那个 **LMCache** 项目，就是基于这样一个 high-level idea：里面就是一个 store 方法、一个 retrieve 方法，把事情做完。`[0:16:30]`–`[0:19:00]`
 
-![接到 Redis 的 store / retrieve 伪代码](slides/00-18-20-board.jpg)
+![接到 Redis 的 store / retrieve 伪代码](slides/00-18-20-board.webp)
 
 *`[0:18:20]` 完整伪代码。烧录字幕：「其实我们做的那个 LMCache 那个 project，就是基于一个这样的一个 high level 的 idea」。文档左侧目录里已经出现 Prefix caching、Prefix-based matching，稍后会加上 Eviction。*
 
@@ -362,7 +362,7 @@ for chunk_hash in ...:
 
 回到技术主线。Eviction 是老生常谈：任何 cache system，当存储满了，总要决定把里面的什么丢掉。通用的 eviction 算法很多，**LRU、LFU**，以及各种 least-whatever-used，都可以用。`[0:54:00]`–`[0:54:40]`
 
-![Eviction 小节开始，先写下 LRU、LFU](slides/00-54-30-board.jpg)
+![Eviction 小节开始，先写下 LRU、LFU](slides/00-54-30-board.webp)
 
 *`[0:54:30]` 飞书文档新增 Eviction 一节，先写了 `LRU, LFU...`。上面还留着前面的 Redis 伪代码。烧录字幕提到：在 large language model 的 KV cache storage 里，有一个非常特殊的需求。*
 
@@ -378,7 +378,7 @@ for chunk_hash in ...:
 
 也就是先考虑丢掉 `EF` / KV3，而不是先砍掉作为前缀的 `AB`。至于用 LRU 还是 LFU，用链表还是别的结构去维护，都可以，这些实现跟传统系统里的 LRU 是一样的。要额外注意的，是这个「必须从尾巴往前」的约束。`[0:54:40]`–`[0:56:40]`
 
-![从 request 尾部开始 eviction 的例子](slides/00-55-50-board.jpg)
+![从 request 尾部开始 eviction 的例子](slides/00-55-50-board.webp)
 
 *`[0:55:50]` 板书上的 `"ABCDEF" --> ["AB", KV1], ["CD", KV2], ["EF", KV3]`。烧录字幕：「我会先从每一个 request 最后面就开始进行」。一华边讲边指着最后一块。*
 
@@ -396,7 +396,7 @@ computed_blocks, num_computed_tokens = (
 )
 ```
 
-![scheduler 里调用 get_computed_blocks](slides/00-57-50-code.jpg)
+![scheduler 里调用 get_computed_blocks](slides/00-57-50-code.webp)
 
 *`[0:57:50]` Neovim 打开的是 vLLM v1 仓库，标签页有 `kv_cache_manager.py`、`specialized_manager.py`、`block_pool.py`、`scheduler.py`。光标附近就是 `self.kv_cache_manager.get_computed_blocks(request)`。左侧还能看到 `(LMCache)` 终端和 `kv_transfer/kv_connector`。路径在 `/root/vllm/vllm/v1/core/`。*
 
@@ -425,7 +425,7 @@ def get_computed_blocks(
 
 `hash_request_tokens` 是从 `kv_cache_utils.py` 引进来的。一华在 `kv_cache_manager.py` 文件头上搜索并高亮了这个名字。`[0:58:10]`–`[1:00:20]`
 
-![get_computed_blocks：先 hash_request_tokens，再 find_longest_cache_hit](slides/00-59-20-code.jpg)
+![get_computed_blocks：先 hash_request_tokens，再 find_longest_cache_hit](slides/00-59-20-code.webp)
 
 *`[0:59:20]` `get_computed_blocks` 的核心两步都在屏幕上：`block_hashes = hash_request_tokens(self.caching_hash_fn, self.block_size, request)`，以及 `self.specialized_manager.find_longest_cache_hit(block_hashes)`。烧录字幕把 cache hit 误认成了 longest action，以源码为准。*
 
@@ -461,7 +461,7 @@ class SpecializedManager(ABC):
 
 文档字符串里还举了 sliding window 的例子：命中结果里可以用 `NULL` 表示被 skip 的 block，例如某种 window 下会返回类似 `[NULL, NULL, 7, KVCacheBlock, ...]` 这样的列表（具体数字以屏幕为准，注释比较密）。`[1:00:50]`–`[1:01:40]`
 
-![SpecializedManager 抽象类和 find_longest_cache_hit](slides/01-00-50-code.jpg)
+![SpecializedManager 抽象类和 find_longest_cache_hit](slides/01-00-50-code.webp)
 
 *`[1:00:50]` `SpecializedManager(ABC)` 的定义。烧录字幕也在问：它 handle 的就是 KV cache management logic，为啥不叫 KV cache manager。*
 
@@ -469,7 +469,7 @@ class SpecializedManager(ABC):
 
 往下就能看到子类 **`SlidingWindowManager(SpecializedManager)`**。它的 `find_longest_cache_hit` 和全注意力不一样：注释里写了要从右边开始搜（`Search from right and early stop when a match is found`），并且会处理被 skip 掉的 block，例如把 `[NULL, NULL, 7, NULL, 9]` 整理成另一串带 NULL 的结果。一华的重点是：普通 attention 和 sliding window 找 prefix 的方法确实不同，所以才需要这个抽象。`[1:01:40]`–`[1:02:40]`
 
-![SlidingWindowManager 从右边寻找 cache hit](slides/01-01-50-code.jpg)
+![SlidingWindowManager 从右边寻找 cache hit](slides/01-01-50-code.webp)
 
 *`[1:01:50]` `SlidingWindowManager` 的 `find_longest_cache_hit`。注释里写着从右边搜索，并处理 sliding window 下被 skip 的 block。*
 
@@ -488,7 +488,7 @@ class SpecializedManager(ABC):
 
 同时还能看到 `--enable-prefix-caching`，以及 `--prefix-caching-hash-algo`，可选 `builtin`（Python 内置 hash）或 `sha256`。`[1:04:20]`–`[1:08:40]`
 
-![命令行里的 --block-size 和 prefix caching 相关参数](slides/01-08-20-code.jpg)
+![命令行里的 --block-size 和 prefix caching 相关参数](slides/01-08-20-code.webp)
 
 *`[1:08:20]` `EngineArgs` / `arg_utils.py`（或 `config.py`，以标签页为准）里的参数定义。注意 help 写的是：这个值在 CUDA 设备上会被忽略；在 HPU 上默认是 128。默认的 16 当时还没有在这个文件里找到，结尾时一位观众在 `platforms` 里找到了，见第 20 节。*
 
@@ -516,11 +516,11 @@ def cache_full_blocks(
 
 往下还能看到：它会逐个处理新的 full blocks，必要时计算当前 block 的 hash（`hash_block_tokens` / `hash_fn`），再更新 `cached_block_hash_to_block` 这一类映射。同一段附近还有 `get_cached_block`（按 hash 取回已经 cache 的 block）和 `get_new_blocks`（从 free pool 里分配；注释写着 **This does not check block cache in this function**）。`[1:09:00]`–`[1:10:20]`
 
-![cache_full_blocks 的函数签名](slides/01-09-00-code.jpg)
+![cache_full_blocks 的函数签名](slides/01-09-00-code.webp)
 
 *`[1:09:00]` `block_pool.py` 里的 `get_cached_block` 和 `cache_full_blocks`。上面还能看到 `cached_block_hash_to_block` 以及 free block queue 相关字段。烧录字幕：「然后同时把这个算好的这些 blocks 也告诉他有多少个算好」。*
 
-![cache_full_blocks 的循环：计算 hash 并写入 cache](slides/01-09-40-code.jpg)
+![cache_full_blocks 的循环：计算 hash 并写入 cache](slides/01-09-40-code.webp)
 
 *`[1:09:40]` `cache_full_blocks` 函数体后半：为新的 full block 计算 hash，写入 cache；下面紧接着是 `get_new_blocks`。一华说具体大家可以自己去阅读，「位置是最核心的」。*
 
@@ -540,7 +540,7 @@ def maybe_evict_cached_block(self, block: KVCacheBlock) -> bool:
     """
 ```
 
-![maybe_evict_cached_block 以及分配时的 evict](slides/01-10-50-code.jpg)
+![maybe_evict_cached_block 以及分配时的 evict](slides/01-10-50-code.webp)
 
 *`[1:10-50]` 上面是分配循环里 `if the block is cached, evict it`，下面就是 `maybe_evict_cached_block`：如果这个 block 还在 `cached_block_hash_to_block` 里，就重置它的 hash metadata，并从 cache 里删掉。再往下还能看到 `touch`，用来更新 block 的引用计数，和 LRU 的「被碰到」有关。*
 
@@ -558,7 +558,7 @@ def maybe_evict_cached_block(self, block: KVCacheBlock) -> bool:
 
 `[1:11:20]`–`[1:14:40]`
 
-![FreeKVCacheBlockQueue：用双向链表实现 LRU](slides/01-14-20-code.jpg)
+![FreeKVCacheBlockQueue：用双向链表实现 LRU](slides/01-14-20-code.webp)
 
 *`[1:14:20]` `FreeKVCacheBlockQueue` 的类文档和 `__init__` / `popleft`。这就是一华说「完全可以拿来做一道算法题」的那段代码。注意文档里明确写了 LRU：least recently used 在队头。*
 
@@ -655,7 +655,7 @@ vLLM 现在其实是 **直接覆盖**。当然它还有另外一个模式，叫 
 
 一华说自己怎么不知道 0.8.3 已经支持 PD 了。他们打开正在做的那个 PR：标题是 **`[PD][V1] KV Connector API V1 #15980`**，作者是 **ApostaC**，一华说主要是自己和对方在 work on，里面已经有非常多讨论（口播说已经有 119 条；屏幕上还能看到 Changes approved、All checks have passed，以及 “wants to merge 81 comm…” 这类 GitHub 状态，具体数字以屏幕为准）。估计这个 PR 很快可以 merge；merge 完了以后就有这套 PD 的能力。他把这个 PR 发到了群里，请大家好好看一下。`[1:34:50]`–`[1:36:10]`
 
-![GitHub PR #15980：PD V1 KV Connector API](slides/01-35-20-pr.jpg)
+![GitHub PR #15980：PD V1 KV Connector API](slides/01-35-20-pr.webp)
 
 *`[1:35:20]` 现场打开的 GitHub PR：`github.com/vllm-project/vllm/pull/15980`，标题 `[PD][V1] KV Connector API V1`，作者 ApostaC。屏幕上显示 Changes approved、All checks have passed、No conflicts with base branch。烧录字幕把 PR 认成了 TR，把 merge 认成了 emerge，以屏幕为准。浏览器标签里还能看到 “PD Disaggregation discussion”。菜单栏时间已经到 Fri Apr 11 9:04 PM。*
 
@@ -676,7 +676,7 @@ if cache_config.block_size is None:
 
 后面还有注释：如果 `VLLM_ATTENTION_BACKEND` 是 **FLASHMLA**，会把 KV cache block size **强制设成 64**。一华猜测，它为什么不直接写死 16，是因为 initialization 时需要在不同的地方处理：先读到一个全局 / 默认值，真正去起这些 engine 的时候，还要再根据当前硬件平台进行调整。这下和刚才 `--block-size` 的 help（CUDA 上忽略用户指定、HPU 默认 128）也对上了。现场感叹「观众水平太高，真的又上课了」，这是一个互相学习的过程。`[1:37:00]`–`[1:38:10]`
 
-![cuda.py 里默认 block_size = 16，FlashMLA 会改成 64](slides/01-37-10-code.jpg)
+![cuda.py 里默认 block_size = 16，FlashMLA 会改成 64](slides/01-37-10-code.webp)
 
 *`[1:37:10]` `vllm/platforms/cuda.py` 里，`cache_config.block_size is None` 时被设成 **16**。下面的注释提到 FlashMLA 会把 block size 强制改为 64。这就是前面找了很久的那个默认值。*
 

@@ -74,7 +74,7 @@
 「本期主题」叠在课件上，三条线和标题一致：
 
 
-![本期主题：工业 vLLM 大模型部署、AI Infra 求职、手把手搞开源](slides/00-00-21.jpg)
+![本期主题：工业 vLLM 大模型部署、AI Infra 求职、手把手搞开源](slides/00-00-21.webp)
 
 *`[0:00:21]` 片头「本期主题」页。三条大字是本期主线；背后隐约还能看见「单机部署 vLLM」那页的提纲。右下角固定写着两个 GitHub 仓库：`vllm-project/vllm` 和 `vllm-project/production-stack`。*
 
@@ -86,7 +86,7 @@
 
 课件第一页就是「单机部署 vLLM」，提纲分四块：操作系统、硬件环境、常见模型和显存要求、本地安装和部署。
 
-![单机部署 vLLM 的提纲页](slides/00-00-51.jpg)
+![单机部署 vLLM 的提纲页](slides/00-00-51.webp)
 
 *`[0:00:51]` 「单机部署 vLLM」提纲。后面几十分钟会把这四条逐条讲完，并在课件上补上 Cloud: RunPod、显存公式、量化（Quantization）和 KV Cache。*
 
@@ -136,7 +136,7 @@
 - **Llama 8B** ≈ **16 GB** 权重显存。
 - **Llama 1B**（一华记得 Llama 3 系列有 1B 量级的小模型）≈ **2 GB**，一张很小的消费级卡，比如 **RTX 3060**，也有机会跑起来。`[0:05:48]`–`[0:06:14]`
 
-![课件上补上的显存公式：xB → 2x GB](slides/00-06-27.jpg)
+![课件上补上的显存公式：xB → 2x GB](slides/00-06-27.webp)
 
 *`[0:06:27]` 一华在「常见模型和显存要求」下补了公式和两个例子：`xB → 2x GB`，`llama-8b → 16GB`，`llama-1b → 2GB`。Cloud 一行写的是 RunPod。*
 
@@ -158,7 +158,7 @@
 
 计算结果是：**KV Cache Size = 4.0000 GB**。屏幕上还展开了计算细节（隐藏维度 4096、注意力头数 32、层数 32、数据类型 2 字节等），最后换算成 4 GB。`[0:08:20]`–`[0:09:22]`
 
-![KV Cache 计算器：Llama-3.1-8B、32768 token，结果 4 GB](slides/00-08-48.jpg)
+![KV Cache 计算器：Llama-3.1-8B、32768 token，结果 4 GB](slides/00-08-48.webp)
 
 *`[0:08:48]` 现场用的 KV Cache Size Calculator。同一模型、float16、32768 个 token，KV Cache 正好是 4 GB。*
 
@@ -173,7 +173,7 @@
 
 讲完后，课件上又补了 **Quantization** 和 **KVCache** 两行。
 
-![补全后的单机部署页：量化与 KVCache](slides/00-08-51.jpg)
+![补全后的单机部署页：量化与 KVCache](slides/00-08-51.webp)
 
 *`[0:08:51]` 提纲被写完整：公式、量化、KV Cache。接下来进入「本地安装和部署」的实战。*
 
@@ -223,7 +223,7 @@ sudo docker run -d \
 
 说明：以上按屏幕上的 `commands.sh` 逐行抄录。虚拟环境目录写的是 **`.env`**（不是更常见的 `.venv`）；`curl -o-` 也按屏幕原样保留；Docker 启动前有 `mkdir -p open-webui`，数据卷写的是 `open-webui:/app/backend/data`。若你本地复现，这几处以屏幕为准，也可按自己习惯改成 `.venv` 或绑定挂载路径。
 
-![正在 pip install vllm，右侧是完整 commands.sh](slides/00-11-15.jpg)
+![正在 pip install vllm，右侧是完整 commands.sh](slides/00-11-15.webp)
 
 *`[0:11:15]` 左侧正在安装依赖，右侧是全过程命令。模型写的是 `Qwen/Qwen2.5-7B-Instruct`；Open WebUI 用 Docker 官方镜像 `ghcr.io/open-webui/open-webui:main`，并加了 `--network host`。*
 
@@ -250,7 +250,7 @@ vllm serve Qwen/Qwen2.5-7B-Instruct
 - 服务监听 **`http://0.0.0.0:8000`**；
 - 已经注册的路由包括 `/health`、`/ping`、`/v1/models`、`/v1/chat/completions`、`/v1/completions` 等。
 
-![vLLM 启动成功：显存拆分和 HTTP 路由](slides/00-14-27.jpg)
+![vLLM 启动成功：显存拆分和 HTTP 路由](slides/00-14-27.webp)
 
 *`[0:14:27]` 左栏是启动日志：权重约 14.25 GB，KV Cache 约 16.75 GB，API 在 8000 端口。右栏仍是 commands.sh。下方黄字在说「然后去 get 东西」。*
 
@@ -268,7 +268,7 @@ vllm serve Qwen/Qwen2.5-7B-Instruct
 
 模型服务已经在 8000 端口跑着，但还不能像聊天产品那样直接互动。一华准备的前端是开源项目 **Open WebUI**（口播 open web UI）。他用 Docker 拉起之后，在浏览器里打开，地址是 **`http://localhost:8080`**（注意：vLLM 在 8000，WebUI 在 8080）。
 
-![第一次打开 Open WebUI，浏览器地址是 localhost:8080](slides/00-16-54.jpg)
+![第一次打开 Open WebUI，浏览器地址是 localhost:8080](slides/00-16-54.webp)
 
 *`[0:16:54]` 浏览器刚打开 Open WebUI。黄字：「这个操作就和你用过 django 或者……」。*
 
@@ -280,19 +280,19 @@ http://localhost:8000/v1
 
 **API 密钥：默认可以留空（empty）**，因为本地 vLLM 默认没有 API key；乱填也可以，空着就行。保存后，模型列表里就能识别到刚才的千问模型，然后开一个新对话即可。`[0:16:52]`–`[0:17:50]`
 
-![Open WebUI 里配置 OpenAI 兼容接口，API 密钥留空](slides/00-17-36.jpg)
+![Open WebUI 里配置 OpenAI 兼容接口，API 密钥留空](slides/00-17-36.webp)
 
 *`[0:17:36]` 外部连接指向 `http://localhost:8000/v1`。黄字：「所以是 empty 就可以」。*
 
 一华在新对话里发了一句类似 “what's your name” 的问题，模型开始回答。回到 vLLM 的服务终端，可以看到后端收到了对应请求：对 **`/v1/chat/completions` 的 POST**，返回 200，并打出吞吐、缓存命中等日志。对「老后端」来说，这些日志非常熟悉，没有认知门槛。`[0:17:50]`–`[0:18:17]`
 
-![对话已经打到 vLLM：POST /v1/chat/completions 200](slides/00-19-15.jpg)
+![对话已经打到 vLLM：POST /v1/chat/completions 200](slides/00-19-15.webp)
 
 *`[0:19:15]` 左上是请求与系统提示词，中间日志写着 `POST /v1/chat/completions HTTP/1.1 200 OK`，并有 generation throughput 等指标。左下 `docker ps` 显示 `open-webui` 容器是 healthy。*
 
 课件把这件事概括成一句话：**基于 vLLM 快速构建 PoC（Proof of Concept，概念验证）——3 分钟使用 vLLM + Open-WebUI 搭建类似 OpenAI 的 app。** `[0:22:12]` 左右切到这一页。
 
-![课件：3 分钟用 vLLM + Open WebUI 搭一个类 OpenAI 的应用](slides/00-22-12.jpg)
+![课件：3 分钟用 vLLM + Open WebUI 搭一个类 OpenAI 的应用](slides/00-22-12.webp)
 
 *`[0:22:12]` 单机 demo 的收束页。后面就从「能做 PoC」跨到「生产级部署」。*
 
@@ -340,7 +340,7 @@ http://localhost:8000/v1
 
 课件「大规模 vLLM 部署中的重难点」列出五条，第一条就是 **Kubernetes + 容器化部署**。
 
-![大规模部署提纲：官方镜像、Helm Chart、本地/云集群、资源分配](slides/00-26-06.jpg)
+![大规模部署提纲：官方镜像、Helm Chart、本地/云集群、资源分配](slides/00-26-06.webp)
 
 *`[0:26:06]` 第一条展开后的课件。官方镜像是 `vllm/vllm-openai`；实战用 `vllm-project/production-stack` 的 Helm Chart，覆盖本地集群和云集群（口播举了 Amazon EKS、Google GKE）。还要考虑 CPU / 内存 / GPU 怎么分配。*
 
@@ -378,7 +378,7 @@ vLLM **原生**就配了端口，你可以发探活或查询请求去监控每�
 
 `/metrics` 下面会吐出「一大坨」不同的指标，名字很多、看起来很乱。一华强调：下面分享的是 **他个人经验里、和性能最相关的那几个核心指标**，不是把所有 metric 背下来。`[0:27:39]`–`[0:33:12]`
 
-![vLLM 状态监测：/health、/metrics 和两个核心指标](slides/00-35-09.jpg)
+![vLLM 状态监测：/health、/metrics 和两个核心指标](slides/00-35-09.webp)
 
 *`[0:35:09]` 状态监测这一条的课件。黄字在解释 `num_running_requests` 和压力的关系是 workload dependent（取决于工作负载）。*
 
@@ -394,11 +394,11 @@ vLLM **原生**就配了端口，你可以发探活或查询请求去监控每�
 
 国内也可以搜：**阿里云可观测性、字节可观测性、小红书可观测性**。怀正当场搜「小红书 可观测性岗位」，结果里立刻出现「可观测性技术开发工程师-小红书」「小红书可观测实习生」等。他的判断是：这种规模的公司，不可能没有可观测性岗位。`[0:30:34]`–`[0:31:54]`
 
-![现场搜索 Datadog](slides/00-29-18.jpg)
+![现场搜索 Datadog](slides/00-29-18.webp)
 
 *`[0:29:18]` 怀正在 Google 搜索 Datadog，点出这是云监控即服务，下面直接有 Careers。*
 
-![现场搜索「小红书 可观测性岗位」](slides/00-31-24.jpg)
+![现场搜索「小红书 可观测性岗位」](slides/00-31-24.webp)
 
 *`[0:31:24]` 搜索结果里已经有小红书的可观测性工程师、实习生面经和 Metrics 架构文章。黄字：「你看你看有没有」。*
 
@@ -440,7 +440,7 @@ vLLM 一直在处理很多 request，最直接反映当前节点压力的，是�
 
 production-stack 里已经有一套可观测性 dashboard 的实例，代码量不大，几个文件就能部署起来。一华当场打开，能看到他刚才说的那些核心量。
 
-![production-stack 的 Grafana 仪表盘](slides/00-39-30.jpg)
+![production-stack 的 Grafana 仪表盘](slides/00-39-30.webp)
 
 *`[0:39:30]` 仪表盘标题是 vllm dashboard。可以看到：Available vLLM instances = 2；Request latency distribution；Request TTFT distribution；Number of running requests；Number of pending requests；GPU KV usage percent；GPU KV cache hit rate。这正是前面讲的那组核心信号。*
 
@@ -482,7 +482,7 @@ production-stack 里已经有一套可观测性 dashboard 的实例，代码量�
 - 实战中的路由算法实例：**Round-robin（轮询）**、**Session-based（按会话）**、**最大前缀匹配**；
 - 口播里贯穿始终的背景概念是 **prefix caching（前缀缓存）**，精剪字幕写成了 PREFIX catching。
 
-![负载均衡与路由：overload、轮询、按会话、最大前缀匹配](slides/00-47-45.jpg)
+![负载均衡与路由：overload、轮询、按会话、最大前缀匹配](slides/00-47-45.webp)
 
 *`[0:47:45]` 路由这一条的课件。黄字正在解释 prefix caching。*
 
@@ -524,7 +524,7 @@ Round-robin、按会话这些想法在传统 Web 里已经用了几十年。传�
 
 比较简单的方案是用 Kubernetes 自带的 **水平扩缩容** 能力，也就是 **HPA（Horizontal Pod Autoscaler，水平 Pod 自动扩缩器）**：通过配置规则，让集群根据当前状态动态决定扩还是缩。production-stack 的 tutorials 里有专门一节，手把手教如何配置 Kubernetes autoscaler，以及如何观察它有没有被触发。一华打开仓库时，文件列表里可以清楚看到 **`10-horizontal-autoscaling.md`**。`[0:53:55]`–`[0:55:21]`
 
-![GitHub 上 production-stack/tutorials，其中有 HPA 教程](slides/00-54-45.jpg)
+![GitHub 上 production-stack/tutorials，其中有 HPA 教程](slides/00-54-45.webp)
 
 *`[0:54:45]` `vllm-project/production-stack` 的 tutorials 目录。黄字：「这里面应该有一个是叫 HPA」。同一目录里还能看到从安装 K8s、最小 Helm 安装、基本 vLLM 配置，到从 PV 加载模型、多模型启动、KV Cache offload / 远程共享、benchmark、LoRA 等教程。左侧还有 `observability`、`proposals`、`helm`、`deployment_on_cloud` 等目录。*
 
@@ -559,7 +559,7 @@ Round-robin、按会话这些想法在传统 Web 里已经用了几十年。传�
 - **动态更新路由**
 - **重新发送请求**
 
-![容灾处理的三件事](slides/01-05-51.jpg)
+![容灾处理的三件事](slides/01-05-51.webp)
 
 *`[1:05:51]` 容灾这一条的课件。黄字正在说「或者这个路由层」。*
 
@@ -578,7 +578,7 @@ Round-robin、按会话这些想法在传统 Web 里已经用了几十年。传�
 
 他以 production-stack 为例，现场演示：如果你想要某个功能，哪怕现在还不太会做，也可以直接到仓库的 Issues 里提一个 **Feature Request**。直播里他们就把刚才「可视化部署」这件事写成标题，例如 **「UI for deployment」**，下面再用自然语言（甚至可以先用模型帮忙生成）描述：安装完系统之后，希望能打开例如 `localhost:3000` 做哪些事情。点 Create，社区里的人就会来看、来讨论。**最简单的第一步就是提 feature。** `[1:00:00]`–`[1:01:17]`
 
-![现场在 production-stack 里提 Feature Request：UI for deployment](slides/01-00-39.jpg)
+![现场在 production-stack 里提 Feature Request：UI for deployment](slides/01-00-39.webp)
 
 *`[1:00:39]` GitHub 的 “Create new issue” 表格，类型是 Feature Request，标题已填 `UI for deployment`。左侧还能看到仓库当时已有的 issue，包括 roadmap、文档、以及来自 ApostaC（一华的 GitHub）、HuishengZhang（怀正）等人的讨论。黄字：「然后最下面就可以 describe the feature」。*
 
@@ -600,7 +600,7 @@ Round-robin、按会话这些想法在传统 Web 里已经用了几十年。传�
 
 课件这一页的标题是 **「从开源社区到工业界」**。
 
-![从开源社区到工业界：番茄炒蛋比喻与开源的四个特点](slides/01-08-42.jpg)
+![从开源社区到工业界：番茄炒蛋比喻与开源的四个特点](slides/01-08-42.webp)
 
 *`[1:08:42]` 坤泰这一段的课件。工业界 HR 只要会做番茄炒蛋的人；学校教的是养鸡原理、番茄结构、营养学。开源社区的四个特点写在下面：无进入门槛、人人可贡献、人人认可、别人帮你宣传。*
 

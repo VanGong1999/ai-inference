@@ -83,13 +83,13 @@
 
 ## 1. 开场与系列位置
 
-![标题页：Training Agents Class 3 Reinforcement Learning](slides/01_title.jpg)
+![标题页：Training Agents Class 3 Reinforcement Learning](slides/01_title.webp)
 
 Ben 开场：这是 **Training Agents** 直播系列的 **第三场**，主题是 **reinforcement learning**；同场搭档是同事 **Sergio Paniego**。前两场是 **SFT on traces** 与 **distillation**——它们按顺序上最好，但也可独立回看；若已熟悉 SFT，可跳过第一场，但 **做 RL 前先掌握那些技能会轻松很多**。
 
-![系列进度：SFT → Distillation → GRPO → RL Envs](slides/02_series_position.jpg)
+![系列进度：SFT → Distillation → GRPO → RL Envs](slides/02_series_position.webp)
 
-![直播画面：系列进度页](slides/26b_live_series_overview.jpg)
+![直播画面：系列进度页](slides/26b_live_series_overview.webp)
 
 投影片流程图：
 
@@ -107,7 +107,7 @@ Ben 开场：这是 **Training Agents** 直播系列的 **第三场**，主题�
 
 ## 2. 今天换的是什么：学习信号
 
-![信号密度：SFT / Distillation / RL](slides/03_signal_change.jpg)
+![信号密度：SFT / Distillation / RL](slides/03_signal_change.webp)
 
 「学习景观」里真正变的是 **用来更新权重的信号**：
 
@@ -130,9 +130,9 @@ Ben 开场：这是 **Training Agents** 直播系列的 **第三场**，主题�
 
 ## 3. 议程：GRPO 五块积木
 
-![How GRPO works 过渡页](slides/04_how_grpo_works.jpg)
+![How GRPO works 过渡页](slides/04_how_grpo_works.webp)
 
-![本场将覆盖的五块](slides/05_agenda.jpg)
+![本场将覆盖的五块](slides/05_agenda.webp)
 
 Ben 预告五块：
 
@@ -148,7 +148,7 @@ Ben 预告五块：
 
 ## 4. RL 三件套与象棋类比
 
-![Policy / Rollout / Reward](slides/06_rl_three_functions.jpg)
+![Policy / Rollout / Reward](slides/06_rl_three_functions.webp)
 
 通用 RL 循环拆成三个函数：
 
@@ -156,9 +156,9 @@ Ben 预告五块：
 - **Rollout**：从 policy **采样** completions——模型自己对任务的尝试。  
 - **Reward**：completion → **一个数**（越高越好）。
 
-![象棋类比：RL / Off-policy KD / On-policy distillation](slides/07_chess_rl_kd_opd.jpg)
+![象棋类比：RL / Off-policy KD / On-policy distillation](slides/07_chess_rl_kd_opd.webp)
 
-![Distillation Landscape：采样轴 × 信号轴](slides/08_distillation_landscape.jpg)
+![Distillation Landscape：采样轴 × 信号轴](slides/08_distillation_landscape.webp)
 
 投影片把方法放到二维：
 
@@ -180,7 +180,7 @@ Ben 预告五块：
 
 ## 5. 一轮 GRPO：采样、打分、相对信号、更新
 
-![一轮 GRPO 示意图](slides/09_one_grpo_round.jpg)
+![一轮 GRPO 示意图](slides/09_one_grpo_round.webp)
 
 缩到 **一个训练 step** 的核心：
 
@@ -196,9 +196,9 @@ Ben 预告五块：
 
 ## 6. 组均值基线与优势
 
-![组即基线](slides/10_group_baseline.jpg)
+![组即基线](slides/10_group_baseline.webp)
 
-![分数变成优势](slides/11_scores_to_advantages.jpg)
+![分数变成优势](slides/11_scores_to_advantages.webp)
 
 名称里的 **Group Relative**：优化相对的是 **同一 prompt 下这一组 completion**，不是单独绝对分。
 
@@ -222,7 +222,7 @@ Ben 预告五块：
 
 ## 7. 两道护栏：epsilon 与 beta
 
-![两道护栏、两个时间尺度](slides/12_two_guardrails.jpg)
+![两道护栏、两个时间尺度](slides/12_two_guardrails.webp)
 
 防止政策 **漂得太离谱**：
 
@@ -239,7 +239,7 @@ Ben 预告五块：
 
 ## 8. 更新式在代码里长什么样
 
-![更新伪代码：单步 vs 复用 rollout 的 clip](slides/13_update_code.jpg)
+![更新伪代码：单步 vs 复用 rollout 的 clip](slides/13_update_code.webp)
 
 Ben 强调：这些在 **TRL 里已实现**，你通常 **不用手写**；看懂有助于调参。
 
@@ -262,7 +262,7 @@ Ben 强调：这些在 **TRL 里已实现**，你通常 **不用手写**；看�
 
 ## 9. 奖励函数是可测试的合同
 
-![奖励合同表：format × accuracy](slides/14_reward_contract.jpg)
+![奖励合同表：format × accuracy](slides/14_reward_contract.webp)
 
 把奖励看成 **合同**：**你希望模型学会什么** ↔ **Python 函数实际奖励什么**。  
 象棋版合同可以是 `is_checkmate` + `is_legal`；通用 agent 版常见拆成：
@@ -293,7 +293,7 @@ Ben 强调：这些在 **TRL 里已实现**，你通常 **不用手写**；看�
 
 ## 10. 组内必须有变异
 
-![太难 / 太易 / 可用：组内要有分歧](slides/15_reward_variation.jpg)
+![太难 / 太易 / 可用：组内要有分歧](slides/15_reward_variation.webp)
 
 因为优势相对 **组均值**：
 
@@ -331,9 +331,9 @@ Ben 的直球回答：**设计一个不允许被刷的函数**——说起来轻
 
 ## 12. 对照 DPO 与 PPO
 
-![DPO 离线偏好 vs GRPO 在线采样](slides/16_dpo_vs_grpo.jpg)
+![DPO 离线偏好 vs GRPO 在线采样](slides/16_dpo_vs_grpo.webp)
 
-![PPO 要训 critic；GRPO 用组均值代替](slides/17_ppo_drops_critic.jpg)
+![PPO 要训 critic；GRPO 用组均值代替](slides/17_ppo_drops_critic.webp)
 
 ### DPO（Direct Preference Optimization）
 
@@ -358,11 +358,11 @@ Ben 的直球回答：**设计一个不允许被刷的函数**——说起来轻
 
 ## 13. TRL 参数如何落入循环
 
-![GRPOTrainer 极简片段](slides/18_grpo_trainer_snippet.jpg)
+![GRPOTrainer 极简片段](slides/18_grpo_trainer_snippet.webp)
 
-![Experiments 分区页](slides/20_experiments_section.jpg)
+![Experiments 分区页](slides/20_experiments_section.webp)
 
-![TRL 中的 GRPO 示例代码页](slides/21_grpo_in_trl.jpg)
+![TRL 中的 GRPO 示例代码页](slides/21_grpo_in_trl.webp)
 
 概念循环 ↔ TRL 旋钮（口播）：
 
@@ -390,7 +390,7 @@ trainer = GRPOTrainer(
 
 ## 14. 怎么读训练曲线
 
-![Reading the run：healthy / stalled / collapsing](slides/19_reading_the_run.jpg)
+![Reading the run：healthy / stalled / collapsing](slides/19_reading_the_run.webp)
 
 Ben 的读图启发式（直播用 **Trackio** 看）：
 
@@ -417,11 +417,11 @@ Ben 的读图启发式（直播用 **Trackio** 看）：
 
 ## 15. 实验 1：最短可跑通的假奖励
 
-![实验 1：逼近 20 字符](slides/22_exp1_minimal.jpg)
+![实验 1：逼近 20 字符](slides/22_exp1_minimal.webp)
 
-![直播：实验 1 的 reward_len 脚本](slides/28b_live_exp1_script.jpg)
+![直播：实验 1 的 reward_len 脚本](slides/28b_live_exp1_script.webp)
 
-![直播：Trackio 项目 minimal，假奖励曲线上升](slides/28_live_trackio_exp1.jpg)
+![直播：Trackio 项目 minimal，假奖励曲线上升](slides/28_live_trackio_exp1.webp)
 
 Sergio：TRL 提供 **`GRPOTrainer`**；实验在 **Hugging Face Jobs** 上跑——**笔记本可提交脚本**，远程出模型与 Trackio。
 
@@ -438,13 +438,13 @@ Sergio：TRL 提供 **`GRPOTrainer`**；实验在 **Hugging Face Jobs** 上跑�
 
 ## 16. 实验 2：MBPP + 单测可验证奖励
 
-![实验 2：MBPP，reward = 通过测试比例](slides/23_exp2_mbpp.jpg)
+![实验 2：MBPP，reward = 通过测试比例](slides/23_exp2_mbpp.webp)
 
-![任务是否给信号](slides/24_task_signal_check.jpg)
+![任务是否给信号](slides/24_task_signal_check.webp)
 
-![扫组大小 k=2/8/16](slides/25_num_generations_sweep.jpg)
+![扫组大小 k=2/8/16](slides/25_num_generations_sweep.webp)
 
-![直播：可验证奖励代码讲解](slides/29_live_exp2_reward_code.jpg)
+![直播：可验证奖励代码讲解](slides/29_live_exp2_reward_code.webp)
 
 这是 **RLVR（reinforcement learning with verifiable rewards）**：**无奖励模型、无人标偏好**——跑断言即可。
 
@@ -482,9 +482,9 @@ Sergio：TRL 提供 **`GRPOTrainer`**；实验在 **Hugging Face Jobs** 上跑�
 
 ## 17. 实验 3：故意可被刷的奖励
 
-![实验 3：reward hacking](slides/26_exp3_reward_hacking.jpg)
+![实验 3：reward hacking](slides/26_exp3_reward_hacking.webp)
 
-![直播：gameable reward 脚本](slides/30_live_exp3_gameable.jpg)
+![直播：gameable reward 脚本](slides/30_live_exp3_gameable.webp)
 
 同一 MBPP + 同一模型，但训练奖励改成 **「Python 代码块数量（最多计 4 块）/4」**——**故意可刷**。  
 真实 `tests_reward` 仍计算，但 **`reward_weights = [1.0, 0.0]`**：**只训练可刷项，测试奖励仅日志**。
@@ -502,7 +502,7 @@ Sergio：TRL 提供 **`GRPOTrainer`**；实验在 **Hugging Face Jobs** 上跑�
 
 ## 18. Recap 与 Q&A 要点
 
-![Recap 六宫格](slides/27_recap.jpg)
+![Recap 六宫格](slides/27_recap.webp)
 
 投影片 Recap：
 

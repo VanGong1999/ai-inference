@@ -34,7 +34,7 @@
 
 标题页副标题正是：**“在真實的應用中還少了甚麼”**（在真实的应用中还少了什么）。
 
-![标题页：機器學習的下一步，副标题“在真實的應用中還少了甚麼”](slides/01_title.jpg)
+![标题页：機器學習的下一步，副标题“在真實的應用中還少了甚麼”](slides/01_title.webp)
 
 ---
 
@@ -58,7 +58,7 @@
 
 PPT 上半部分：猫咪图片 → Animal Classifier → “這是貓咪”（这是猫咪）；下半部分：动漫人物 → 分类器 → “我不知道 這是甚麼”（我不知道这是什么），标注为 **Anomaly Detection**。
 
-![机器能不能知道“我不知道”：动物分类器 vs 异常检测](slides/02_anomaly_detection.jpg)
+![机器能不能知道“我不知道”：动物分类器 vs 异常检测](slides/02_anomaly_detection.webp)
 
 ---
 
@@ -80,7 +80,7 @@ PPT 上半部分：猫咪图片 → Animal Classifier → “這是貓咪”（�
 
 老师由此发问：**今天我们看到种种惊人的机器学习成果，难道机器真的有那么聪明吗？会不会它跟汉斯一样，只是用了非常奇怪的方法来得到答案？**
 
-![神马汉斯：围观人群中的马汉斯](slides/03_clever_hans.jpg)
+![神马汉斯：围观人群中的马汉斯](slides/03_clever_hans.webp)
 
 ### 3.3 “马”辨识器：准确率很高，但看的是水印
 
@@ -102,7 +102,7 @@ PPT 展示：原图（Image，骑马的白马）→ 第一个模型的解释（D
 
 **结论**：**我们不知道今天的 AI 是不是真的那么聪明，所以我们需要一些技术，让 AI 不只是做出决定，还要告诉我们它为什么做出这样的决定。** 这就是 **Explainable AI（可解释的人工智能）**。
 
-![“马”辨识器：原图、DNN 与 FV 两个模型的解释热力图，以及左下角网站水印放大图](slides/04_horse_classifier_shortcut.jpg)
+![“马”辨识器：原图、DNN 与 FV 两个模型的解释热力图，以及左下角网站水印放大图](slides/04_horse_classifier_shortcut.webp)
 
 ---
 
@@ -135,7 +135,7 @@ PPT 展示：原图（Image，骑马的白马）→ 第一个模型的解释（D
 
 PPT：上方“人有錯覺”两个圆圈（去掉背景后）；下方“機器的錯覺？ Adversarial Attack”：熊猫图 + 噪声图 = 熊猫图，分别标注 “panda” 57.7% confidence 和 “gibbon” 99.3% confidence；底部“如何防止 Adversarial Attack 呢？”。
 
-![机器的错觉：人的错觉示例与对抗攻击——熊猫加噪声被判为长臂猿](slides/05_adversarial_attack.jpg)
+![机器的错觉：人的错觉示例与对抗攻击——熊猫加噪声被判为长臂猿](slides/05_adversarial_attack.webp)
 
 ---
 
@@ -150,7 +150,7 @@ PPT：上方“人有錯覺”两个圆圈（去掉背景后）；下方“機�
 
 那么，**机器也能「终身学习」吗？**
 
-![终身学习：人类一辈子都在学习新技能，先学线性代数再学机器学习](slides/06_lifelong_human.jpg)
+![终身学习：人类一辈子都在学习新技能，先学线性代数再学机器学习](slides/06_lifelong_human.webp)
 
 ### 5.2 今天的机器并没有终身学习
 
@@ -162,7 +162,7 @@ PPT：上方“人有錯覺”两个圆圈（去掉背景后）；下方“機�
 
 今天通常是：**一个机器学习任务，就为那个任务去学一个模型**。但这显然和人类不同。
 
-![终身学习：今天一般只让一个模型学习一个任务——AlphaGo 与 AlphaStar](slides/07_lifelong_alphago_alphastar.jpg)
+![终身学习：今天一般只让一个模型学习一个任务——AlphaGo 与 AlphaStar](slides/07_lifelong_alphago_alphastar.webp)
 
 ### 5.3 “一个任务一个模型”的两个问题
 
@@ -173,7 +173,7 @@ PPT 列出问题：
 1. **模型的数量无限增长**：如果每个任务都要学一个模型，模型数量会无限制增长，直到 **memory 存不下那么多模型**为止。
 2. **之前学到的技能对之后的学习没有帮助**：不同任务各学各的模型，技术之间**没有办法互通**，机器在某个任务学到的技能，**没办法帮助它在另一个任务学得更好**。
 
-![终身学习的两个问题：模型数量无限增长；之前学到的技能对之后的学习没有帮助](slides/08_lifelong_problems.jpg)
+![终身学习的两个问题：模型数量无限增长；之前学到的技能对之后的学习没有帮助](slides/08_lifelong_problems.webp)
 
 ### 5.4 为什么不让机器终身学习：Catastrophic Forgetting
 
@@ -186,7 +186,7 @@ PPT 列出问题：
 
 所以，**让同一个模型不断学习新任务**，是一个**尚待解决的问题**。老师说之后的课程会讲现在有哪些 **lifelong learning** 的技术。
 
-![灾难性遗忘：学会围棋，再学星际后“我不会下围棋了 QQ”，标注 Catastrophic Forgetting](slides/09_catastrophic_forgetting.jpg)
+![灾难性遗忘：学会围棋，再学星际后“我不会下围棋了 QQ”，标注 Catastrophic Forgetting](slides/09_catastrophic_forgetting.webp)
 
 ---
 
@@ -205,7 +205,7 @@ PPT 列出问题：
 - 今天能不能让机器**自己学出学习的算法**，再根据它自己学出来的学习算法去学习？
 - 这样有可能做到**过去根据人类设定的学习算法做不到的事情**。
 
-![学习如何学习：人类设计学习算法 vs 机器学会学习算法，标注 Meta-learning / Learn to learn](slides/10_meta_learning.jpg)
+![学习如何学习：人类设计学习算法 vs 机器学会学习算法，标注 Meta-learning / Learn to learn](slides/10_meta_learning.webp)
 
 ---
 
@@ -231,7 +231,7 @@ PPT 列出问题：
 - 机器看到一只马来貘——它**过去从来没有看过马来貘**——但**根据马来貘的文字描述**就认出“**我知道这是马来貘**”。
 - 这就是 **zero-shot learning** 的机制。
 
-![一定需要很多训练资料吗：Few-shot learning（看一张草泥马）与 Zero-shot learning（根据文字描述认出马来貘）](slides/11_few_zero_shot.jpg)
+![一定需要很多训练资料吗：Few-shot learning（看一张草泥马）与 Zero-shot learning（根据文字描述认出马来貘）](slides/11_few_zero_shot.webp)
 
 ---
 
@@ -256,7 +256,7 @@ PPT 图表：横轴 “Amount of game experience (in hours)”（游戏经验量
 
 图表来源：http://web.stanford.edu/class/psych209/Readings/LakeEtAlBBS.pdf
 
-![增强式学习：Frostbite 分数随游戏经验小时数变化，人类两小时内约 4000 分，DQN++ 需 900 多小时](slides/12_rl_frostbite.jpg)
+![增强式学习：Frostbite 分数随游戏经验小时数变化，人类两小时内约 4000 分，DQN++ 需 900 多小时](slides/12_rl_frostbite.webp)
 
 ### 8.3 例子二：AlphaStar
 
@@ -274,7 +274,7 @@ PPT 引用原文：
 
 **Reinforcement learning 为什么这么慢？有没有办法让它学得快一点？**
 
-![增强式学习：AlphaStar 训练引用——每个 agent 经历最多 200 年的实时星际对局](slides/13_rl_alphastar_quote.jpg)
+![增强式学习：AlphaStar 训练引用——每个 agent 经历最多 200 年的实时星际对局](slides/13_rl_alphastar_quote.webp)
 
 ---
 
@@ -287,7 +287,7 @@ PPT 引用原文：
 
 老师说这也是这学期会讲的内容之一。
 
-![神经网络压缩：把大神经网络缩小、剪掉多余参数；参数二元化，所有参数变成 +1 和 −1](slides/14_network_compression.jpg)
+![神经网络压缩：把大神经网络缩小、剪掉多余参数；参数二元化，所有参数变成 +1 和 −1](slides/14_network_compression.webp)
 
 ---
 
@@ -299,7 +299,7 @@ PPT 引用原文：
 
 PPT：“Training data and testing data have the same distribution”，下面是 MNIST 风格的 Training data 与 Testing data，都是黑底白字手写数字，非常相似。
 
-![机器学习的谎言：教科书假设训练资料和测试资料分布相同](slides/15_lie_same_distribution.jpg)
+![机器学习的谎言：教科书假设训练资料和测试资料分布相同](slides/15_lie_same_distribution.webp)
 
 ### 10.2 数字辨识的例子
 
@@ -320,7 +320,7 @@ PPT：“Training data and testing data have the same distribution”，下面�
 
 结果来源（PPT 底部）：The results are from: http://proceedings.mlr.press/v37/ganin15.pdf
 
-![机器学习的谎言：同分布测试 99.5%，彩色背景测试资料降到 57.5%，对应 Unsupervised Domain Adaptation](slides/16_domain_shift.jpg)
+![机器学习的谎言：同分布测试 99.5%，彩色背景测试资料降到 57.5%，对应 Unsupervised Domain Adaptation](slides/16_domain_shift.webp)
 
 ---
 
@@ -340,7 +340,7 @@ PPT 总结页“機器學習的下一步”列出九项：
 8. **Network Compression**（神經網路壓縮）
 9. **如果訓練資料和測試資料很不一樣……**
 
-![总结：机器学习的下一步九个主题](slides/17_summary.jpg)
+![总结：机器学习的下一步九个主题](slides/17_summary.webp)
 
 ---
 

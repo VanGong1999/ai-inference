@@ -65,7 +65,7 @@
 - **传统分布式系统监控（Infrastructure / System Monitoring）**：关注哪些实例在运行、健康检查（health check）、系统指标（CPU/内存/延迟/崩溃）。在我们的云上架构（EC2 前端 + AWS Lambda 后端）里，**AWS CloudWatch** 已经免费帮我们收集了这些日志，足以应对传统宕机故障（如数据库写入失败、前端服务器崩溃触发告警）。
 - **ML 模型监控（Specialized Model Monitoring）**：**如果手写识别模型输出了一堆胡言乱语（garbage text），程序并不会崩溃，AWS CloudWatch 也不会发出任何告警！** 传统系统监控无法告诉我们模型的预测质量是好是坏，因此必须专门构建**面向模型预测行为与用户反馈的监控体系**。
 
-![Lab 08 notebook 开篇与 Basic user feedback with gradio 介绍](slides/01_lab08_notebook_intro.jpg)
+![Lab 08 notebook 开篇与 Basic user feedback with gradio 介绍](slides/01_lab08_notebook_intro.webp)
 
 notebook 开篇给出了接入上一节 AWS Lambda 后端的代码：
 
@@ -94,7 +94,7 @@ frontend.launch(share=True)
 
 > **代码细节说明**：这里 `flagging=True` 是传给 FSDL 封装的 `app.make_frontend`，但你也可以直接把 `flagging=True` 传给原生的 `gradio.Interface`。FSDL 在中间加了一层逻辑，目的是支持把被标记的数据灵活接入不同的存储后端（本地 CSV 或 Gantry + S3）。
 
-![调用 app.make_frontend 并传入 flagging=True 启动 Gradio 前端](slides/02_gradio_flagging_code.jpg)
+![调用 app.make_frontend 并传入 flagging=True 启动 Gradio 前端](slides/02_gradio_flagging_code.webp)
 
 ### 2.2 在 Gradio 网页端实操裁剪与 Flagging
 
@@ -103,13 +103,13 @@ frontend.launch(share=True)
 2. **`Flag as offensive`**（标记为冒犯性内容）
 3. **`Flag as other`**（标记为其他）
 
-![独立 Gradio Text Recognizer 界面及右侧三个 Flag 按钮](slides/03_gradio_ui_flag_buttons.jpg)
+![独立 Gradio Text Recognizer 界面及右侧三个 Flag 按钮](slides/03_gradio_ui_flag_buttons.webp)
 
 讲者接着演示了一个非常有意思的模型探测（probing）实验：
 1. 点击下方 `Examples` 里的示例手写段落，使用 Gradio 图像上传组件内置的**编辑工具（画笔图标，目前主要支持裁剪）**；
 2. 将原段落裁剪成最后两行，并且**故意把其中大写字母 `T`（单词 `Tories` 的首字母）的顶部横杠切掉一点**。
 
-![在 Gradio 内置编辑器中裁剪手写段落并切掉 Tories 顶部](slides/04_gradio_crop_editor.jpg)
+![在 Gradio 内置编辑器中裁剪手写段落并切掉 Tories 顶部](slides/04_gradio_crop_editor.webp)
 
 点击 **Submit** 后，模型输出为：
 
@@ -120,7 +120,7 @@ never were." Interrupted by angry 1ovies, Mr. Brown retorted:
 
 **观察结果**：切掉 `Tories` 中 `T` 的顶部之后，模型不仅把 `T` 错认成了数字 **`1`**（这还算情有可原），连后面的字母 **`r` 也跟着变成了 `v`**（整个词变成了 **`1ovies`**）！这说明模型内部很可能存在类似语言先验的上下文依赖——当它认出前面是 `T` 时，会借助对 `Tories` 这个词的记忆去消歧后面的 `r`；一旦 `T` 没认出来，后面的 `r` 也随之崩坏。讲者点击 **`Flag as other`** 将这条有趣的行为记录下来。
 
-![裁剪后模型输出 1ovies 及右侧 Flag 按钮](slides/05_gradio_crop_prediction.jpg)
+![裁剪后模型输出 1ovies 及右侧 Flag 按钮](slides/05_gradio_crop_prediction.webp)
 
 ### 2.3 本地 `flagged/` 目录与「二进制数据存指针」模式
 
@@ -153,7 +153,7 @@ flagged_df
 | 0 | `Handwritten Text/0.png` | `Mr. Brown, passionate and warm-hearted, led\nL...` | `other` | `NaN` | `2022-09-14 18:16:24.764169` |
 | 1 | `Handwritten Text/1.png` | `never were." Interrupted by angry 1ovies, Mr. ...` | `other` | `NaN` | `2022-09-14 18:25:20.632367` |
 
-![本地 flagged/log.csv 读取为 pandas DataFrame，图像列存文件路径引用](slides/06_flagged_csv_dataframe.jpg)
+![本地 flagged/log.csv 读取为 pandas DataFrame，图像列存文件路径引用](slides/06_flagged_csv_dataframe.webp)
 
 **核心架构模式**：请重点看 `Handwritten Text` 列——里面存的**不是图片像素本身，而是指向本地文件的路径引用（`Handwritten Text/1.png`）**。这是 ML 系统与工程中极其常见的通用模式：**二进制大对象（图片、音频、视频）不直接存入表格或数据库，数据库里只存结构化元数据（字符串、数值、时间戳）以及指向二进制数据的指针/引用**。
 
@@ -170,7 +170,7 @@ if flagged_df is not None:
     display(read_image_pil(Path("flagged") / row["Handwritten Text"]))
 ```
 
-![根据本地文件路径重新加载并显示被标记的裁剪图片与模型输出](slides/07_flagged_reload_image.jpg)
+![根据本地文件路径重新加载并显示被标记的裁剪图片与模型输出](slides/07_flagged_reload_image.webp)
 
 ### 2.4 为什么自己玩模型远远不够？
 
@@ -193,7 +193,7 @@ if flagged_df is not None:
 
 因此，我们把用户反馈发送到了专门的模型监控与持续学习平台 **Gantry**（`https://gantry.io/`）。
 
-![notebook 中 Debugging production models with gantry 介绍](slides/08_gantry_intro_notebook.jpg)
+![notebook 中 Debugging production models with gantry 介绍](slides/08_gantry_intro_notebook.webp)
 
 ### 3.2 `GantryImageToTextLogger` 的两阶段云端日志设计
 
@@ -214,7 +214,7 @@ print(flagging.GantryImageToTextLogger.__init__.__doc__)
   - `version`：Gantry 校验使用的 schema 版本（不传则使用最新版本，不存在则自动创建）；
   - `api_key`：Gantry API Key，方便本地或 notebook 测试，也可通过环境变量 `GANTRY_API_KEY` 提供。
 
-![GantryImageToTextLogger 初始化文档输出，说明 S3 与 Gantry 参数](slides/09_gantry_logger_docstring.jpg)
+![GantryImageToTextLogger 初始化文档输出，说明 S3 与 Gantry 参数](slides/09_gantry_logger_docstring.webp)
 
 **两阶段上传流程**（延续「二进制与元数据分离」模式）：
 1. **第一阶段（`GantryImageToTextLogger._to_s3`）**：先把用户标记的输入图片上传到 **AWS S3** 对象存储；
@@ -253,7 +253,7 @@ df.columns
 - **`number of unique rows: 64`**（按 `inputs.image` 去重后为 64 张唯一图片，说明有很多同学重复提交或重复标记了示例图）
 - **主要列名**：`detoxify.obscene(outputs.output_text)`、`feedback.flag`、`image.greyscale_image_mean(inputs.image)`、`image.height(inputs.image)`、`image.width(inputs.image)`、`inputs.image`、`outputs.output_text`、`text_stats.basics.entropy(outputs.output_text)` 等（注：带函数调用括号的列是 Gantry 派生投影列，不带括号的则是应用直接上报的主列）。
 
-![使用 gantry.query 拉取两个月生产数据并查看行数与列名](slides/10_gantry_query_code.jpg)
+![使用 gantry.query 拉取两个月生产数据并查看行数与列名](slides/10_gantry_query_code.webp)
 
 ### 3.4 工具成熟度定位与 Gantry Beta 说明
 
@@ -279,7 +279,7 @@ df.columns
 **为什么强烈建议用专业监控服务而不是自己写日志脚本？**
 讲者特别指出：**「记录和处理时间（尤其是 datetime、时区、时间聚合）是一个非常棘手且痛苦的工程问题」**。无论是 Gantry 还是传统分布式监控工具，核心价值之一就是**把时间序列的追踪和聚合完全外包出去**。
 
-![Gantry UI 仪表盘首页：fsdl-text-recognizer 的 Timeline 视图](slides/11_gantry_timeline_overview.jpg)
+![Gantry UI 仪表盘首页：fsdl-text-recognizer 的 Timeline 视图](slides/11_gantry_timeline_overview.webp)
 
 ### 4.2 用户反馈分类（`category_percents(feedback.flag)`）与 P0 级行为风险
 
@@ -291,7 +291,7 @@ df.columns
 
 这说明用户抱怨模型时，主要是在反馈**「识别错了」**，而不是**「输出了冒犯或令人不适的内容」**——这是一个积极信号。
 
-![Gantry Timeline 底部 category_percents(feedback.flag) 悬停查看反馈比例](slides/12_gantry_flag_category_hover.jpg)
+![Gantry Timeline 底部 category_percents(feedback.flag) 悬停查看反馈比例](slides/12_gantry_flag_category_hover.webp)
 
 **为什么「行为监控（Behavioral Monitoring）」是 ML 产品的 P0 级问题？**
 讲者花了整整两分钟重点强调这一点：
@@ -313,7 +313,7 @@ df.columns
 
 讲者强调：这类自动毒性检测仍然属于我们在测试课里讨论过的**冒烟测试（Smoke Test）**范畴——**它不可能捕获所有令人不适或造成糟糕体验的表达方式，但能快速兜底最恶劣、最容易发现的典型问题**。
 
-![Timeline 顶部红箭头指向 mean(detoxify.obscene(outputs.output_text)) 指标](slides/13_gantry_obscene_timeline_arrow.jpg)
+![Timeline 顶部红箭头指向 mean(detoxify.obscene(outputs.output_text)) 指标](slides/13_gantry_obscene_timeline_arrow.webp)
 
 ### 5.2 什么是 Gantry Projections？两大核心优势
 
@@ -332,7 +332,7 @@ df.columns
 | 9 | `text_stats.basics.n_chars(outputs.output_text)` | 输出文本字符数 |
 | 10 | `text_stats.basics.entropy(outputs.output_text)` | 输出文本信息熵 |
 
-![Gantry Projections 页面列出全部 10 个输入输出派生指标](slides/14_gantry_projections_list.jpg)
+![Gantry Projections 页面列出全部 10 个输入输出派生指标](slides/14_gantry_projections_list.webp)
 
 **Projections 的两大工程优势**：
 1. **无需提前预知（Retroactive / Post-hoc）**：只要原始输入输出已经记录在案，**未来任何时候意识到某个指标很重要，都可以事后补算**，而不必重跑线上流量。
@@ -343,7 +343,7 @@ df.columns
 
 切回 Timeline，我们看到 `mean(detoxify.obscene(outputs.output_text))` 在 8 月 9–10 日左右突然出现了一个冲到约 **`30m`（即 0.03）** 的尖峰。
 
-![Timeline 视图中 detoxify.obscene 出现约 0.03 的尖峰](slides/15_gantry_obscene_bump.jpg)
+![Timeline 视图中 detoxify.obscene 出现约 0.03 的尖峰](slides/15_gantry_obscene_bump.webp)
 
 立刻会产生一个核心问题：**0.03 这个尖峰算严重事故还是正常波动？** 是我们的模型开始胡乱输出脏话了，还是仅仅有用户上传了一张包含粗口的手写图片？
 
@@ -368,7 +368,7 @@ df.columns
 
 先看左上角的 **`detoxify.obscene(outputs.output_text)`**（x 轴 0.00–0.15+）：**测试集（橙色）的低俗分甚至比生产环境（枣红色）略高**。既然我们在上线前对模型在测试集上的表现是满意的，就没有理由认为模型在生产环境出现了严重的低俗/冒犯行为恶化。（注：notebook 练习一会进一步追问——「如果测试集基准本身就有问题怎么办？」）
 
-![Distribution 标签页对比 2022-class 生产与 test-ingest 测试分布，高亮 detoxify.obscene](slides/16_gantry_distribution_obscene.jpg)
+![Distribution 标签页对比 2022-class 生产与 test-ingest 测试分布，高亮 detoxify.obscene](slides/16_gantry_distribution_obscene.webp)
 
 ### 6.3 没有生产真值标签时，如何调试模型质量？用代理信号（Proxy Signals）
 
@@ -390,17 +390,17 @@ df.columns
 - **测试集（橙色）** 几乎全部紧簇在 **`5.0 – 6.0`** 区间；
 - **生产环境（枣红色）** 却在 **`0.0 – 5.0` 的低熵区间** 拖出了一条明显的长尾，甚至在 0 附近出现了尖峰！
 
-![Distribution 标签页高亮 text_stats.basics.entropy(outputs.output_text)，生产环境低熵显著增多](slides/17_gantry_distribution_entropy.jpg)
+![Distribution 标签页高亮 text_stats.basics.entropy(outputs.output_text)，生产环境低熵显著增多](slides/17_gantry_distribution_entropy.webp)
 
 ### 6.5 添加低熵 Filter，直奔 Data 原始样本
 
 在 Gantry UI 右上角点击 **`+ Filter`**，对 `text_stats.basics.entropy(outputs.output_text)` 添加低熵过滤条件后，上方图例立刻更新为：**`2022-class: 85`**（占 239 条生产反馈的 35.6%！）、**`test-ingest: 232`**。
 
-![添加 text_stats.basics.entropy 低熵过滤后，生产样本筛选出 85 条](slides/18_gantry_low_entropy_filter.jpg)
+![添加 text_stats.basics.entropy 低熵过滤后，生产样本筛选出 85 条](slides/18_gantry_low_entropy_filter.webp)
 
 接着切换到 **Data** 标签页。在这里可以同时看到所有上报的输入、输出、反馈标签，以及旁边每一列派生投影的分布直方图（如 `ttr` 范围 `0.0–1.0`、`n_chars` 范围 `0.0–380`、`entropy` 范围 **`0.0–4.8`**，底部 `Total: 85`），支持常规的筛选、排序与下载。
 
-![Gantry Data 标签页展示低熵过滤后的 85 条记录与各列投影直方图](slides/19_gantry_data_tab_overview.jpg)
+![Gantry Data 标签页展示低熵过滤后的 85 条记录与各列投影直方图](slides/19_gantry_data_tab_overview.webp)
 
 向右滚动到 **`OUTPUT_TEXT`** 与 **`IMAGE`** 列，屏幕上立刻暴露出触目惊心的模型输出——**不仅存在严重重复，而且连完整的英文单词都不是，纯粹是重复乱码（total gibberish）**：
 
@@ -412,7 +412,7 @@ df.columns
 | 第 5–6 行 | `3.085` | `38.0` | `be was abo. # way has w...` | `1146.0 × 687.0` | —（黑底） |
 | 第 7–8 行 | `3.775` | `144.0` | `bey bey bey bugly dy. b...` | `2935.0 × 592.0` | — |
 
-![Data 标签页向右滚动显示 OUTPUT_TEXT 重复乱码及 IMAGE 尺寸与灰度均值](slides/20_gantry_data_low_entropy_gibberish.jpg)
+![Data 标签页向右滚动显示 OUTPUT_TEXT 重复乱码及 IMAGE 尺寸与灰度均值](slides/20_gantry_data_low_entropy_gibberish.webp)
 
 ---
 
@@ -436,19 +436,19 @@ df.columns
 - **尺寸完全统一**：**`IMAGE.WIDTH` 100% 为 `640.0`**，**`IMAGE.HEIGHT` 100% 为 `576.0`**；
 - **灰度均值极低**：**`IMAGE.GREYSCALE_IMAGE_MEAN` 集中在 `2.0 – 20`**（前几行分别为 `11.48`、`5.23`、`4.92`、`4.67`、`5.69`）。
 
-![test-ingest 测试集 Data 表格：全黑底白字、统一 640×576、灰度均值 2 到 20](slides/21_gantry_test_ingest_table.jpg)
+![test-ingest 测试集 Data 表格：全黑底白字、统一 640×576、灰度均值 2 到 20](slides/21_gantry_test_ingest_table.webp)
 
 点开两张测试集大图观察：它们都来自 **IAM 手写数据集**，**黑底白字、对比度高度一致、排版与尺寸完全相同**。
 
-![测试集 IAM 手写段落大图示例 1：黑底白字高对比度](slides/22_test_iam_sample_1.jpg)
+![测试集 IAM 手写段落大图示例 1：黑底白字高对比度](slides/22_test_iam_sample_1.webp)
 
-![测试集 IAM 手写段落大图示例 2：构图与对比度高度一致](slides/23_test_iam_sample_2.jpg)
+![测试集 IAM 手写段落大图示例 2：构图与对比度高度一致](slides/23_test_iam_sample_2.webp)
 
 ### 7.3 对比生产环境样本：揪出「前处理图像反转」这个经典 Bug
 
 切回生产环境低熵视图（`2022-class-low-entropy`），点开第一张图（灰度均值 `192.52`，模型输出 `# way bug o.`）：这是一张**白底黑字**的普通手写照片（写着 *“LAST Wednesday / We had a good / team building”*）。
 
-![生产样本：白底黑字手写照片，与训练时的黑底白字完全相反](slides/24_prod_light_bg_sample.jpg)
+![生产样本：白底黑字手写照片，与训练时的黑底白字完全相反](slides/24_prod_light_bg_sample.webp)
 
 **根因水落石出**：
 - 当初处理 **IAM 手写数据集** 时，为了获得更好的训练稳定性和更快的收敛速度，团队在**数据前处理（data pre-processing）**阶段把图片做了**像素反转（黑底白字）**；
@@ -459,7 +459,7 @@ df.columns
 
 一个直观的偷懒想法是：「那我在生产前处理里加一步颜色反转不就行了？」但继续翻看生产数据，立刻发现**也有不少用户上传的是黑底白字**（例如屏幕上展示的手机黑板/暗色模式笔记：*“4) Eating abits / - 3 meals per day / - no carbs dinner / - vegetables”*）。
 
-![生产样本：深色背景浅色文字，说明简单在线反转也会误伤用户](slides/25_prod_dark_bg_sample.jpg)
+![生产样本：深色背景浅色文字，说明简单在线反转也会误伤用户](slides/25_prod_dark_bg_sample.webp)
 
 **更深层的本质**：
 1. **文字的本质是高对比度，而不是固定底色**：我们需要的是能同时处理各种底色与亮度的模型，而不是硬编码一次反转。在训练时加入**亮度/颜色反转数据增强（brightness inversion augmentation）**比线上硬反转合理得多。
@@ -488,28 +488,28 @@ df.columns
 - **正确的产品思维**：对于人类来说，能读懂潦草手写字的人不可能读不懂工整印刷体；**一个能认手写却认不出印刷体的工具会严重违背用户直觉**。
 - **解决思路（数据合成极易解决）**：获取带标注的真实扫描印刷体或许麻烦，但**用代码渲染数字文本（Text Rendering）几乎是所有编程语言的看家本领**，可以极其廉价地合成海量高质量、自带完美真值标注的渲染文字数据。
 
-![失败模式 1：用户上传的数字渲染文字 I am curious about area-filling text rendering options](slides/26_failure_mode_printed_text.jpg)
+![失败模式 1：用户上传的数字渲染文字 I am curious about area-filling text rendering options](slides/26_failure_mode_printed_text.webp)
 
 ### 失败模式 2：非段落的复杂空间排布（Architecture Diagram / 多区域排版）
 
 - **现象**：我们的训练数据集是 **IAM Paragraphs**（规整的段落文本），但真实用户希望从各种复杂空间布局中提取文字——屏幕示例甚至有人直接上传了 **FSDL Text Recognizer 自己的系统架构图**（里面散落着 Weights & Biases、Lambda、AWS 等框图与连线）！
 - **解决思路（架构重设 + 数据改造）**：这类问题**棘手得多**，单靠加数据不够，很可能需要**较大幅度地重构模型架构与任务定义**（支持多区域文本检测与识别），同时既要收集复杂版面数据，也可以通过对现有的单行/段落数据进行空间拼接与变换来合成新布局。
 
-![失败模式 2：用户上传 FSDL 系统架构图，文字呈非段落复杂空间排布](slides/27_failure_mode_spatial_diagram.jpg)
+![失败模式 2：用户上传 FSDL 系统架构图，文字呈非段落复杂空间排布](slides/27_failure_mode_spatial_diagram.webp)
 
 ### 失败模式 3：超出 ASCII 字符集的特殊符号（Out-of-Vocabulary Symbols）
 
 - **现象**：为了图省事，模型目前只支持基本 **ASCII 字符集**，但真实手写笔记里经常出现**勾选符号（✓）、箭头（→）、数学或列表标记**（屏幕示例为一张横格纸手写会议/调试笔记，包含大量 `✓` 和 `→`）。
 - **解决思路（小幅扩展输出层 + 补充数据）**：需要**小幅修改模型输出词表/解码头**以支持更广的字符集，并收集或合成包含这些新符号的训练样本。
 
-![失败模式 3：白纸横格手写笔记包含勾选符号和箭头等 ASCII 字符集外符号](slides/28_failure_mode_out_of_vocab_symbols.jpg)
+![失败模式 3：白纸横格手写笔记包含勾选符号和箭头等 ASCII 字符集外符号](slides/28_failure_mode_out_of_vocab_symbols.webp)
 
 ### 失败模式 4：复杂异质背景（Heterogeneous Backgrounds）
 
 - **现象**：训练数据全是纯色背景，但真实用户上传的图片背景千奇百怪——屏幕示例是一张**小黄人表情包（Meme）**，上面是卡通画面，下方叠着一条推文截图（*“used to hate minions then i gru up 😈”*）。
 - **解决思路（纯数据合成可解）**：这是一个**几乎完全靠数据就能解决**的问题——直接从网上抓取海量通用自然图片，把我们的手写文本或渲染文本叠加到随机背景图之上，即可迅速缩小训练与生产的背景分布鸿沟。
 
-![失败模式 4：复杂异质背景的小黄人配文图片](slides/29_failure_mode_heterogeneous_bg.jpg)
+![失败模式 4：复杂异质背景的小黄人配文图片](slides/29_failure_mode_heterogeneous_bg.webp)
 
 ### 贯穿全部失败模式的底层规律：数据驱动一切
 
@@ -538,7 +538,7 @@ sns.displot(
 
 图表一目了然：**`test`（橙色）全部堆叠在横轴 `0–20` 极暗区间（Count 峰值接近 70）**，而 **`prod`（蓝色）横跨 `0–250` 全亮度区间**，大量集中在 `150–250` 的亮背景区域。
 
-![回到 notebook：使用 seaborn displot 对比 test 与 prod 的灰度均值分布](slides/30_notebook_greyscale_plot.jpg)
+![回到 notebook：使用 seaborn displot 对比 test 与 prod 的灰度均值分布](slides/30_notebook_greyscale_plot.webp)
 
 ### 9.1 为什么说「Notebook + DataFrame」不是模型监控的终极工具？
 
@@ -549,7 +549,7 @@ sns.displot(
 
 ### 9.2 课后两道练习（Exercises）
 
-![notebook 结尾的 Take-aways for exploratory model analysis 与 Exercises](slides/31_notebook_takeaways_exercises.jpg)
+![notebook 结尾的 Take-aways for exploratory model analysis 与 Exercises](slides/31_notebook_takeaways_exercises.webp)
 
 notebook 底部布置了两道循序渐进的实战练习：
 

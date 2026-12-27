@@ -31,7 +31,7 @@
 - **DSpark**：在 DFlash 式并行骨干之上加 **Markov Head**，从左到右给下一位置加低秩偏置，把块内依赖补回来。
 - **隐藏状态提取**：训练 Drafter 需要 Target 的内部激活。可以先落到盘上（离线），也可以经 KV Connector / Mooncake 在线流式传输。
 
-![标题页](../slides/12_ppt_01.jpg)
+![标题页](../slides/12_ppt_01.webp)
 
 *官方课件第 1 页。副标题：利用 vLLM、Mooncake 和 Speculators 训练投机解码 Drafter。*
 
@@ -41,11 +41,11 @@
 
 ## 第 1 章 投机解码在做什么 `[0:00:00]` – `[0:16:00]`
 
-![本次分享内容](../slides/12_ppt_02.jpg)
+![本次分享内容](../slides/12_ppt_02.webp)
 
 *官方课件第 2 页。四段：投机解码 → Speculators → DSpark → 集群规模训练（隐藏状态提取 + Mooncake）。*
 
-![投机解码原理](../slides/12_ppt_03.jpg)
+![投机解码原理](../slides/12_ppt_03.webp)
 
 *官方课件第 3 页。*
 
@@ -69,7 +69,7 @@
 
 随后直播间问：Drafter 给到 Target 的 **logprob，形状（shape）是什么样的**？要看具体模型，shape 并不统一。训练和推理时，有时会截取前面比较自信的部分；有时还会把 token embedding 做缩减——草稿模型不必掌握特别深、特别大的词表，把最常用的词汇掌握好就可以。`[0:07:52]`–`[0:09:15]`
 
-![Verifier 与 Draft Model 的关系示意](../slides/12_ppt_04.jpg)
+![Verifier 与 Draft Model 的关系示意](../slides/12_ppt_04.webp)
 
 *官方课件第 4 页。左侧是 Verifier Model，右侧是带自环的 Draft Model。前缀如 “The best … of” 由 Verifier 处理，Draft 再提议后续（图中有 both / worlds）。这一页几乎没有口播级标题，作为原理示意即可。*
 
@@ -87,7 +87,7 @@ EAGLE-3 通常是 **单层**；新的 DFlash / DSpark，结构往往是 **3 到 
 
 ## 第 2 章 Speculators：一个库覆盖训练到部署 `[0:16:00]` – `[0:32:00]`
 
-![Speculators](../slides/12_ppt_05.jpg)
+![Speculators](../slides/12_ppt_05.webp)
 
 *官方课件第 5 页。v0.6.0，Apache-2.0，Python 3.10+。*
 
@@ -108,7 +108,7 @@ vllm serve RedHatAI/Qwen3-8B-speculator.dflash
 - **数据与工具**：用 Target 重新生成训练回复；自动发现 assistant mask；TensorBoard / W&B 看曲线。
 - **部署**：HF 兼容格式可直传 Hub；`vllm serve` 从 `config.json` 自动检测；GuideLLM 一键压测。
 
-![Drafter 算法全景](../slides/12_ppt_06.jpg)
+![Drafter 算法全景](../slides/12_ppt_06.webp)
 
 *官方课件第 6 页。训练的 Drafter 即服务的 Drafter：同一个 checkpoint，同一份 config，无需胶水代码。*
 
@@ -123,7 +123,7 @@ vllm serve RedHatAI/Qwen3-8B-speculator.dflash
 
 口播把差异讲得更直白。传统「小模型加速大模型」、不再额外训练的路子已经比较过时，效果也不好，**库里不支持**。**EAGLE-3** 是他们最成熟、最经典的算法：把大模型隐藏状态当输入，一般是 Transformer 的一层，自回归地打草稿。**P-EAGLE** 的结构和 EAGLE-3 一样，再做多 token 预测，用 mask hidden states，并行，再加上前面说的 memory-saving；预测会更快，某些情况下他们观察到加速和 DFlash 差不多。**DFlash** 则不一样：用有点像扩散的层，在锚点位置做块级草稿，也是并行，比自回归快很多。**MTP** 是很多模型发布时自带的多 token 预测头，模型本身已具备多 token 能力，但打草稿时仍然是一个接一个，比并行预测慢。后面会着重讲 **DSpark**：既有并行打草稿的速度，又有接近自回归的精确度，是两全其美。`[0:18:59]`–`[0:21:47]`
 
-![RedHatAI 合集](../slides/12_ppt_07.jpg)
+![RedHatAI 合集](../slides/12_ppt_07.webp)
 
 *官方课件第 7 页。地址 hf.co/collections/RedHatAI/speculator-models。当时 28 个 drafter，还在增加。*
 
@@ -131,7 +131,7 @@ vllm serve RedHatAI/Qwen3-8B-speculator.dflash
 
 口播对应这组数字：他们自己也训了 **28 个**不一样的 Drafter，大部分是 EAGLE-3——算法最成熟，在 vLLM 上的支持也最稳定；还有 7 个 DFlash；DSpark 当时正在训一批，会逐步发布；还有一个 P-EAGLE。她欢迎大家去试，并反馈哪里有短板、哪里加速更明显。`[0:21:47]`–`[0:22:18]`
 
-![三条命令训练一个 Drafter](../slides/12_ppt_08.jpg)
+![三条命令训练一个 Drafter](../slides/12_ppt_08.webp)
 
 *官方课件第 8 页。准备数据 → 启动提取服务器 → 训练。例子用的是 `zai-org/GLM-5.2-FP8`。*
 
@@ -157,7 +157,7 @@ vllm serve RedHatAI/Qwen3-8B-speculator.dflash
 
 汪志鹏问：3 到 5 倍是否也跟具体算法有关？在 MTP 的时代，好像不太可能做到这么快。她同意：EAGLE-3 一次往往只能打大约 3 个草稿，接受长度大概在 2 点多到 3 左右，常常到不了 3 倍，可能是两倍，有时只有两点几、一点几倍。现在 DFlash / DSpark 越来越强，小模型也不再自回归，一次可以预测到 **16 个 token**，接受长度就可以做到很长。`[0:32:42]`–`[0:33:42]`
 
-![config.json，vLLM 自动检测](../slides/12_ppt_09.jpg)
+![config.json，vLLM 自动检测](../slides/12_ppt_09.webp)
 
 *官方课件第 9 页。*
 
@@ -177,7 +177,7 @@ Speculators 格式同时携带算法和训练时对应的 verifier。关键字�
 
 还有人问：**投机解码和 LoRA 如何兼容？** 她说这是 vLLM 侧的工作，不是她做的，只知道在 vLLM 里能做到兼容，细节不是特别清楚。如果同学感兴趣，下次可以请 vLLM 的同事来介绍。汪志鹏也觉得这更偏工程问题，提到可以后面请相关同事讲讲他们怎么做（转写为人名「季洁力」，确切名字不确定）。她主要做训练这一侧。`[0:35:37]`–`[0:36:34]`
 
-![DSpark 解码循环](../slides/12_ppt_10.jpg)
+![DSpark 解码循环](../slides/12_ppt_10.webp)
 
 *官方课件第 10 页。重型并行骨干 + 轻量序列头，由置信度调度。*
 
@@ -196,7 +196,7 @@ Speculators 格式同时携带算法和训练时对应的 verifier。关键字�
 
 口播把置信度头说成：输出这些 token 的同时，也说出对每个 token 有多自信；如果某些位置本身就不自信，**索性不提交给 Target**，进一步减轻 Target 的工作量，也能省掉不必要的计算。`[0:40:21]`–`[0:41:19]`
 
-![离线效果](../slides/12_ppt_11.jpg)
+![离线效果](../slides/12_ppt_11.webp)
 
 *官方课件第 11 页。接受长度含 bonus token；温度 1.0，链式草稿，关闭置信度调度器。Qwen3-14B 目标模型，论文 Table 1。*
 
@@ -220,7 +220,7 @@ Speculators 格式同时携带算法和训练时对应的 verifier。关键字�
 
 ## 第 4 章 在 vLLM 里跑，以及隐藏状态怎么运 `[0:42:16]` – `[1:12:56]`
 
-![vLLM Model Runner V2](../slides/12_ppt_12.jpg)
+![vLLM Model Runner V2](../slides/12_ppt_12.webp)
 
 *官方课件第 12 页。稳态接近零气泡。*
 
@@ -232,7 +232,7 @@ Target 前向、GPU 验证、整个 Drafter，在 **一次 worker 调用内完�
 - **完整 CUDA Graph**：整个草稿步骤捕获为一个 Graph，消除微小 Drafter 的每次 kernel 启动开销。
 - **GPU 端验证**：Shared-gumbel 随机性拒绝采样；整块一次验证，减少 TP 通信，并与 Graph 兼容。
 
-![隐藏状态从哪来](../slides/12_ppt_13.jpg)
+![隐藏状态从哪来](../slides/12_ppt_13.webp)
 
 *官方课件第 13 页。Drafter 要在数十亿 token 上蒸馏 Target 的内部状态。*
 
@@ -245,13 +245,13 @@ Target 前向、GPU 验证、整个 Drafter，在 **一次 worker 调用内完�
 - **离线**：先写入磁盘再训练。Target 或精度一改，整份 dump 作废；回读本身也是带宽墙。例子：**GLM-5.2 在 OpenPerfectBlend 上重生成，3.2B tokens × 72 KB/token ≈ 239 TB**。口播说，这么大的占用，生产环境里很少有这种 luxury。而且这些 hidden states 是针对这一个模型的，不能拿去训别的模型，等于喂一次就占两百多 TB，很不划算。`[0:47:26]`–`[0:48:22]`
 - **在线**：边训边流，不经过磁盘。produce → consume → free，每批即用即弃，**零陈旧**，路径上没有存储。她一般来说更推荐在线：一边用 vLLM 部署 Target 产生 hidden states，trainer 给 vLLM endpoint 发一批请求，把 hidden states 提取过来，用掉就删，路径上没有存储，也不占那份内存。`[0:48:22]`–`[0:49:18]`
 
-![把隐藏状态伪装成 KV](../slides/12_ppt_14.jpg)
+![把隐藏状态伪装成 KV](../slides/12_ppt_14.webp)
 
 *官方课件第 14 页。不新造提取通路，复用已经打磨好的 KVConnector。*
 
 做法是：从 Target 前向抽出辅助激活（例子仍是层 `[8, 23, 39, 55, 70]`），**直接落进 KV 槽位，无 reshape**，再沿用服务侧的 KV Connector 送到训练器。维度巧用：把辅助激活栈 `[T, L, H]` 里的层轴 L 伪装成 `num_heads`，`head_size = H`，严丝合缝。好处是：**无额外注意力计算，还白拿前缀缓存复用**。口播强调：他们没有为提取再新写一套通路，就是复用 vLLM 已经有的 KV Connector。`[0:49:18]`–`[0:50:41]`
 
-![为什么用 Mooncake connector](../slides/12_ppt_15.jpg)
+![为什么用 Mooncake connector](../slides/12_ppt_15.webp)
 
 *官方课件第 15 页。跨网络是分池的必然结果。*
 
@@ -268,7 +268,7 @@ Target 前向、GPU 验证、整个 Drafter，在 **一次 worker 调用内完�
 
 汪志鹏趁机给第 10 期打广告：那一期专门讲 KV Connector，请到了 LMCache 的 **易华** 和 Mooncake 的 **嘉豪**；感兴趣的同学可以看回放。她也说那一期讲得挺好。`[0:55:33]`–`[0:56:00]`
 
-![立即体验](../slides/12_ppt_16.jpg)
+![立即体验](../slides/12_ppt_16.webp)
 
 *官方课件第 16 页。结尾欢迎提问，并指向 vLLM Community Slack 的 `#speculators` 和 `#feat-spec-decode`。*
 

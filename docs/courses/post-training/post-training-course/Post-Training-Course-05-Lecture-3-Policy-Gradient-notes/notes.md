@@ -67,21 +67,21 @@
 
 ## 1. 开场：本集在课程中的位置
 
-![标题页：Lecture 3 Reinforcement Learning Motivation and Math](slides/01_title.jpg)
+![标题页：Lecture 3 Reinforcement Learning Motivation and Math](slides/01_title.webp)
 
 Nathan 把 RL / reasoning 相关若干讲称为整门课里 **“大头”之一**：书里大约 **20%+** 篇幅是 RL，所以拆成多集。本集对应 **Chapter 6 Part 1**——**动机 + 数学 + 算法直觉**；下一集再讲实现与代码。
 
-![课程地图：Chapter 6 Reinforcement Learning 高亮](slides/02_course_map.jpg)
+![课程地图：Chapter 6 Reinforcement Learning 高亮](slides/02_course_map.webp)
 
 课程是 **前半偏硬核、后半偏讨论** 的结构。此前已讲过优化工具、奖励模型、指令微调；本集开始把它们 **拼进最终训练 recipe 里常见的 RL 步**。
 
-![InstructGPT 风格三阶段管线示意](slides/03_pipeline_system.jpg)
+![InstructGPT 风格三阶段管线示意](slides/03_pipeline_system.webp)
 
-![RLHF 优化视角：policy / reference / reward 同框](slides/04_pipeline_rlhf_zoom.jpg)
+![RLHF 优化视角：policy / reference / reward 同框](slides/04_pipeline_rlhf_zoom.webp)
 
 口播把 RLHF 的 RL 步简化成：**至少三个模型在内存里**——正在训的 **policy**、冻结的 **reference**（正则化用）、**reward model**。对 prompt 生成 token → 与 reference 的 log-prob 比出 **KL penalty** → RM 打分 → 合成信号做一次 RL 更新。本集重点是蓝色框里的 **那些 RL 更新到底是什么**。
 
-![本集大纲：Motivation 到 GRPO 变体](slides/05_what_lecture_covers.jpg)
+![本集大纲：Motivation 到 GRPO 变体](slides/05_what_lecture_covers.webp)
 
 大纲七块：
 
@@ -97,7 +97,7 @@ Nathan 把 RL / reasoning 相关若干讲称为整门课里 **“大头”之一
 
 ## 2. 为何 RL 特别有用（常被低估的好处）
 
-![An under-documented benefit of RL](slides/06_underdocumented_benefit.jpg)
+![An under-documented benefit of RL](slides/06_underdocumented_benefit.webp)
 
 Lecture 2 讲过 rejection sampling，后面还会讲 DPO 等 **更简单** 的直接对齐；但 Nathan 强调：实现 RL 的基建更重，而它给出的梯度更新 **“总体上非常帮模型”**——难量化，但经验上：
 
@@ -110,7 +110,7 @@ Lecture 2 讲过 rejection sampling，后面还会讲 DPO 等 **更简单** 的�
 
 ## 3. Scaling RL 时代与 RLVR
 
-![The scaling RL era：o1 训练算力缩放示意](slides/07_scaling_rl_era.jpg)
+![The scaling RL era：o1 训练算力缩放示意](slides/07_scaling_rl_era.webp)
 
 我们已经处在 **scaling RL era**：o1 / R1 等 reasoning 模型用的就是本集算法族。屏幕要点：
 
@@ -118,7 +118,7 @@ Lecture 2 讲过 rejection sampling，后面还会讲 DPO 等 **更简单** 的�
 - **Test-time** compute 通过更长推理放大  
 - RL 从“锦上添花”变成 **核心能力驱动器**
 
-![RLVR：同一套算法，可验证奖励](slides/08_rlvr_same_algorithms.jpg)
+![RLVR：同一套算法，可验证奖励](slides/08_rlvr_same_algorithms.webp)
 
 **关键澄清**：本集数学对 **RLHF** 与 **RLVR** 几乎同一套；差别主要在奖励来源与超参（例如 KL 用多少）：
 
@@ -134,9 +134,9 @@ Lecture 2 讲过 rejection sampling，后面还会讲 DPO 等 **更简单** 的�
 
 ## 4. Classical RL vs RLHF
 
-![章节分隔：Policy gradients Core intuitions](slides/09_section_policy_gradients.jpg)
+![章节分隔：Policy gradients Core intuitions](slides/09_section_policy_gradients.webp)
 
-![Recall: Classical RL vs RLHF](slides/10_classical_vs_rlhf.jpg)
+![Recall: Classical RL vs RLHF](slides/10_classical_vs_rlhf.webp)
 
 **Classical RL**：agent 在 MDP \((\mathcal{S},\mathcal{A},P,r,\gamma)\) 里；奖励是环境逐步给出的已知函数；优化累计回报  
 \(J(\pi)=\mathbb{E}_{\tau\sim p_\pi}[\sum_t \gamma^t r(s_t,a_t)]\)。
@@ -150,13 +150,13 @@ Lecture 2 讲过 rejection sampling，后面还会讲 DPO 等 **更简单** 的�
 
 ## 5. 记号与把 LM 看成 episodic MDP
 
-![Notation in this lecture](slides/11_notation.jpg)
+![Notation in this lecture](slides/11_notation.webp)
 
 本集多用经典 RL 的 \((s,a)\)；LM 论文常见 \((x,y)\)（prompt / completion）。\((s,a)\) 更一般——算法本为逐步决策而写；许多 RLHF 实现又把 **整段 completion 当一个 action**，于是 \((x,y)\) 同样合法。
 
 约定：\(r_t\) 逐步奖励，\(R(\tau)\) 轨迹回报，\(\rho_t\) **重要性采样比**（刻意不用 \(r\) 表示 ratio，以免和 reward 混）。
 
-![Language models as episodic MDPs](slides/12_lm_as_mdp.jpg)
+![Language models as episodic MDPs](slides/12_lm_as_mdp.webp)
 
 | MDP 概念 | 语言模型 |
 | --- | --- |
@@ -174,7 +174,7 @@ Lecture 2 讲过 rejection sampling，后面还会讲 DPO 等 **更简单** 的�
 
 ## 6. 策略梯度在优化什么
 
-![What are we optimizing](slides/13_what_optimizing.jpg)
+![What are we optimizing](slides/13_what_optimizing.webp)
 
 选参数 \(\theta\)，使当前策略诱导的轨迹分布下 **平均回报** 最大：
 
@@ -188,7 +188,7 @@ J(\theta)=\mathbb{E}_{\tau\sim p_\theta}[R(\tau)]
 
 ## 7. 策略梯度如何“工作”：Ψ 与 log-policy
 
-![How a policy gradient works](slides/14_how_pg_works.jpg)
+![How a policy gradient works](slides/14_how_pg_works.webp)
 
 核心形状（口播反复强调）：
 
@@ -203,7 +203,7 @@ J(\theta)=\mathbb{E}_{\tau\sim p_\theta}[R(\tau)]
 
 屏幕上的 batch-size-1 直觉：梯度向量每个分量表示“增大该参数会否让该动作更可能”；真正更新是很多样本的 **净投票**。
 
-![The policy gradient equation 预览](slides/15_pg_equation.jpg)
+![The policy gradient equation 预览](slides/15_pg_equation.webp)
 
 预览终点：
 
@@ -217,7 +217,7 @@ J(\theta)=\mathbb{E}_{\tau\sim p_\theta}[R(\tau)]
 
 ## 8. V / Q / Advantage 与 Ψ 的菜单
 
-![Key RL quantities](slides/16_key_rl_quantities.jpg)
+![Key RL quantities](slides/16_key_rl_quantities.webp)
 
 三个贯穿全讲的量：
 
@@ -227,7 +227,7 @@ J(\theta)=\mathbb{E}_{\tau\sim p_\theta}[R(\tau)]
 
 LM 上 \(\gamma\) 常取 1。
 
-![What Psi_t can be 表](slides/17_what_psi_can_be.jpg)
+![What Psi_t can be 表](slides/17_what_psi_can_be.webp)
 
 屏幕给出一份（源自 Schulman 2015 系谱、口播称 **有点简化**）的 \(\Psi_t\) 菜单，例如：
 
@@ -245,9 +245,9 @@ LM 上 \(\gamma\) 常取 1。
 
 ## 9. 推导：从期望到可采样的梯度
 
-![Deriving the policy gradient 章节页](slides/18_section_deriving.jpg)
+![Deriving the policy gradient 章节页](slides/18_section_deriving.webp)
 
-![Setup: Differentiating an expectation](slides/19_setup_expectation.jpg)
+![Setup: Differentiating an expectation](slides/19_setup_expectation.webp)
 
 理想要 \(\nabla_\theta J(\theta)\)，但采样分布本身依赖 \(\theta\)。写成积分：
 
@@ -257,7 +257,7 @@ J(\theta)=\int_\tau p_\theta(\tau)\,R(\tau)\,d\tau
 
 难点：不能直接对“采样分布”求导却仍用同分布采样——需要 **log-derivative / score-function** 技巧，把 \(\nabla p\) 变成 \(p\cdot\nabla\log p\)，从而变成 **对 \(\tau\sim p_\theta\) 的期望**。
 
-![Expanding log probability of a trajectory](slides/20_log_derivative_expand.jpg)
+![Expanding log probability of a trajectory](slides/20_log_derivative_expand.webp)
 
 轨迹概率在 MDP 里可因子分解；对 \(\log p_\theta(\tau)\) 求导后，与 \(\theta\) 无关的转移项掉落，剩下 **策略 log-prob 之和** \(\sum_t\nabla_\theta\log\pi_\theta(a_t\mid s_t)\)。于是梯度可用 rollout 上的加权 log-prob 和来估计——这正是实现里 `log_prob * advantage` 的来源。
 
@@ -267,11 +267,11 @@ J(\theta)=\int_\tau p_\theta(\tau)\,R(\tau)\,d\tau
 
 ## 10. Return-to-go、baseline 与策略梯度定理
 
-![From full return to future rewards](slides/21_return_to_go.jpg)
+![From full return to future rewards](slides/21_return_to_go.webp)
 
 用 **整段 \(R(\tau)\)** 给每一步加权会把 **过去奖励** 也算进当前动作的信用——增加噪声。换成 **return-to-go** \(G_t=\sum_{t'\ge t}r_{t'}\)（只看未来）更合理。
 
-![Baselines keep the estimator unbiased](slides/22_baselines_unbiased.jpg)
+![Baselines keep the estimator unbiased](slides/22_baselines_unbiased.webp)
 
 再减去任意只依赖状态的 baseline \(b(s_t)\)：
 
@@ -281,9 +281,9 @@ J(\theta)=\int_\tau p_\theta(\tau)\,R(\tau)\,d\tau
 
 **期望不变、方差大降**。这是后面 REINFORCE / RLOO / advantage 的共同根基。
 
-![The policy gradient estimator](slides/23_pg_estimator.jpg)
+![The policy gradient estimator](slides/23_pg_estimator.webp)
 
-![Policy gradient derivation recap](slides/24_derivation_recap.jpg)
+![Policy gradient derivation recap](slides/24_derivation_recap.webp)
 
 汇总成 **策略梯度定理 / 估计器**：
 
@@ -299,17 +299,17 @@ J(\theta)=\int_\tau p_\theta(\tau)\,R(\tau)\,d\tau
 
 ## 11. 把 RLHF 接到语言模型上
 
-![Wiring RLHF for language models 章节页](slides/25_section_wiring.jpg)
+![Wiring RLHF for language models 章节页](slides/25_section_wiring.webp)
 
-![The RLHF training loop](slides/26_rlhf_training_loop.jpg)
+![The RLHF training loop](slides/26_rlhf_training_loop.webp)
 
 算法再炫，也要插回：采样 → 打分 →（KL）整形奖励 → 估计优势 → 更新。
 
-![The reference model](slides/27_reference_model.jpg)
+![The reference model](slides/27_reference_model.webp)
 
 **Reference** \(\pi_{\mathrm{ref}}\)：RL 开始时（常为 SFT ckpt）的 **冻结拷贝**。作用：**锚定**，防止策略为刷 RM 而漂到胡言 / 重复（reward hacking）。部分 reasoning / RLVR 跑法会弱化甚至丢掉它以省显存——但对经典 RLHF 更标准的是 **留着**。
 
-![KL divergence as regularization](slides/28_kl_regularization.jpg)
+![KL divergence as regularization](slides/28_kl_regularization.webp)
 
 逐步 KL 示意：
 
@@ -325,7 +325,7 @@ J(\theta)=\int_\tau p_\theta(\tau)\,R(\tau)\,d\tau
 
 ## 12. 两种“旧策略”：π_old vs π_ref
 
-![Two old policies — don't confuse them](slides/29_two_old_policies.jpg)
+![Two old policies — don't confuse them](slides/29_two_old_policies.webp)
 
 | | \(\pi_{\theta_{\mathrm{old}}}\) | \(\pi_{\mathrm{ref}}\) |
 | --- | --- | --- |
@@ -340,9 +340,9 @@ J(\theta)=\int_\tau p_\theta(\tau)\,R(\tau)\,d\tau
 
 ## 13. REINFORCE
 
-![REINFORCE 章节页](slides/30_section_reinforce.jpg)
+![REINFORCE 章节页](slides/30_section_reinforce.webp)
 
-![REINFORCE 核心说明](slides/31_reinforce_core.jpg)
+![REINFORCE 核心说明](slides/31_reinforce_core.webp)
 
 **REINFORCE** = 策略梯度的 **Monte Carlo 形态**：采样轨迹 → 算回报 → 用样本回报加权 log-prob 梯度。
 
@@ -354,7 +354,7 @@ J(\theta)=\int_\tau p_\theta(\tau)\,R(\tau)\,d\tau
 \Delta\theta=\alpha\,(G_t-b(s_t))\,\nabla_\theta\log\pi_\theta(a_t\mid s_t)
 \]
 
-![The baseline problem](slides/32_baseline_problem.jpg)
+![The baseline problem](slides/32_baseline_problem.webp)
 
 没有 baseline 时，只用 raw return：分不清 “难状态下的好动作” 与 “易状态下的坏动作”。Baseline（batch 均值、滑动均值、或学出来的 \(V_\phi\)）把信号变成 **相对期望好不好**。REINFORCE **可以没有 critic**；加上学到的 \(V\) 就开始走向 actor-critic / PPO。
 
@@ -362,7 +362,7 @@ J(\theta)=\int_\tau p_\theta(\tau)\,R(\tau)\,d\tau
 
 ## 14. RLOO：leave-one-out baseline
 
-![RLOO: Leave-one-out baseline](slides/33_rloo.jpg)
+![RLOO: Leave-one-out baseline](slides/33_rloo.webp)
 
 **REINFORCE Leave-One-Out**：每个 prompt 采样 **\(K\)** 条 completion；第 \(k\) 条的 baseline 是 **其余 \(K-1\) 条奖励均值**：
 
@@ -373,7 +373,7 @@ b(s,a_k)=\frac{1}{K-1}\sum_{i\neq k}R(s,a_i),\quad
 
 这是 **按 prompt** 的 baseline，天然反映题目难度。序列级优势通常 **广播到每个 token**（与无 critic 的 REINFORCE 一样）。
 
-![RLOO worked example](slides/34_rloo_example.jpg)
+![RLOO worked example](slides/34_rloo_example.webp)
 
 例：\(K=4\)，奖励 \([0.8,0.3,0.6,0.5]\) → 优势约 \([+0.333,-0.333,+0.067,-0.067]\)：最好的加强、最差的压制、中间弱更新。
 
@@ -383,9 +383,9 @@ b(s,a_k)=\frac{1}{K-1}\sum_{i\neq k}R(s,a_i),\quad
 
 ## 15. 为何还要 PPO
 
-![PPO 章节页](slides/35_section_ppo.jpg)
+![PPO 章节页](slides/35_section_ppo.webp)
 
-![If REINFORCE is so simple, why PPO](slides/36_why_ppo.jpg)
+![If REINFORCE is so simple, why PPO](slides/36_why_ppo.webp)
 
 本集算法都是 **on-policy**：每批从当前策略 **新鲜采样** 再更新；对比 DQN 等 **off-policy** 回放旧经验。
 
@@ -401,11 +401,11 @@ PPO（Schulman et al.，约 **2017**，**以屏幕引用为准**）长期是工�
 
 ## 16. PPO：约束更新、重要性采样与 clipping
 
-![PPO core idea 1: Constrained updates](slides/37_constrained_updates.jpg)
+![PPO core idea 1: Constrained updates](slides/37_constrained_updates.webp)
 
 **思想 1**：限制单次更新走多远（trust region 直觉）。有了更稳的梯度估计，才敢对同一批数据多走几步。
 
-![PPO core idea 2: Importance sampling](slides/38_importance_sampling.jpg)
+![PPO core idea 2: Importance sampling](slides/38_importance_sampling.webp)
 
 **思想 2**：用比率
 
@@ -415,7 +415,7 @@ PPO（Schulman et al.，约 **2017**，**以屏幕引用为准**）长期是工�
 
 度量 **本 batch 内** 策略相对采样时漂移了多少：\(\rho=1\) 几乎没变；\(>1\) 该 token 更可能；\(<1\) 更不可能。这就是前面强调的 \(\pi_{\theta_{\mathrm{old}}}\)，**不是** \(\pi_{\mathrm{ref}}\)。
 
-![The PPO clipped objective](slides/39_clipped_objective.jpg)
+![The PPO clipped objective](slides/39_clipped_objective.webp)
 
 把 surrogate 与 clipping 合成（论文记 \(L^{\mathrm{CLIP}}\)；本课用 \(J\) 表示要 **最大化** 的目标）：
 
@@ -425,7 +425,7 @@ J(\theta)=\mathbb{E}_t\Big[\min\big(\rho_t(\theta)\hat A_t,\;\mathrm{clip}(\rho_
 
 \(\varepsilon\) 典型 **0.1–0.2**。`min` 取更保守的一支，抑制过大更新。
 
-![Positive advantage 情形拆解](slides/40_positive_advantage.jpg)
+![Positive advantage 情形拆解](slides/40_positive_advantage.webp)
 
 当 \(\hat A_t>0\)（想提高该动作概率）大致三类：
 
@@ -435,7 +435,7 @@ J(\theta)=\mathbb{E}_t\Big[\min\big(\rho_t(\theta)\hat A_t,\;\mathrm{clip}(\rho_
 
 口播提醒：batch **第一步** 时常有 \(\rho\approx1\)，极端 clip 情况多出现在 **同批后续 epoch**。负优势时对称：过低的 \(\rho\) 被 clip，防止惩罚过头。零优势则整项为 0。
 
-![PPO clipping visualized](slides/41_clipping_visualized.jpg)
+![PPO clipping visualized](slides/41_clipping_visualized.webp)
 
 图示：正优势曲线在 \(1+\varepsilon\) 右侧变平；负优势在 \(1-\varepsilon\) 左侧变平——信任区 \([1-\varepsilon,1+\varepsilon]\) 外停止加码。
 
@@ -443,11 +443,11 @@ J(\theta)=\mathbb{E}_t\Big[\min\big(\rho_t(\theta)\hat A_t,\;\mathrm{clip}(\rho_
 
 ## 17. Value function、GAE 与 PPO-RLHF 全目标
 
-![The value function critic](slides/42_value_function.jpg)
+![The value function critic](slides/42_value_function.webp)
 
 PPO 是 **actor-critic**：策略（actor）+ 学出来的 \(V_\phi\)（critic）。Critic 估计状态价值，供优势估计；这是相对 REINFORCE **多出来的一块显存与训练负担**。
 
-![GAE](slides/43_gae.jpg)
+![GAE](slides/43_gae.webp)
 
 **GAE（Generalized Advantage Estimation）** 用 TD residual
 
@@ -465,7 +465,7 @@ PPO 是 **actor-critic**：策略（actor）+ 学出来的 \(V_\phi\)（critic�
 
 PPO-RLHF 借此得到 **token 级** 信用分配（相对 GRPO 的序列级优势）。
 
-![PPO-RLHF full policy objective](slides/44_ppo_full_objective.jpg)
+![PPO-RLHF full policy objective](slides/44_ppo_full_objective.webp)
 
 示意全目标：
 
@@ -478,7 +478,7 @@ J(\theta)\approx L^{\mathrm{CLIP}}(\theta)-\beta\,D_{\mathrm{KL}}[\pi_\theta\|\p
 1. **Clipping** — 限制 **每个 batch 内** 走多远  
 2. **KL** — 限制相对 **开跑 reference** 的总漂移  
 
-![PPO: Four models in memory](slides/45_ppo_four_models.jpg)
+![PPO: Four models in memory](slides/45_ppo_four_models.webp)
 
 | 模型 | 作用 | 是否更新 |
 | --- | --- | --- |
@@ -493,15 +493,15 @@ J(\theta)\approx L^{\mathrm{CLIP}}(\theta)-\beta\,D_{\mathrm{KL}}[\pi_\theta\|\p
 
 ## 18. GRPO：推理时代的默认算法
 
-![GRPO 章节页](slides/46_section_grpo.jpg)
+![GRPO 章节页](slides/46_section_grpo.webp)
 
-![GRPO: PPO for the reasoning era](slides/47_grpo_intro.jpg)
+![GRPO: PPO for the reasoning era](slides/47_grpo_intro.webp)
 
 **Group Relative Policy Optimization**（DeepSeekMath，Shao et al., **2024**）：保留 PPO 的 **clipped 目标**，但 **扔掉 value model**。每个 prompt 生成 **\(G\)** 条 completion，用 **组内奖励统计** 当 baseline。
 
 卖点：更好实现/调试、少一份模型拷贝、天然贴合 **RLVR**（0/1 正确性等方差大的信号）；随 DeepSeek R1 等爆火。口播：作者也调侃自己参与过 **RLVR** 一词的早期命名。
 
-![GRPO advantage](slides/48_grpo_advantage.jpg)
+![GRPO advantage](slides/48_grpo_advantage.webp)
 
 \[
 \hat A_i=\frac{R_i-\mathrm{mean}(R_1,\ldots,R_G)}{\mathrm{std}(R_1,\ldots,R_G)}
@@ -511,7 +511,7 @@ J(\theta)\approx L^{\mathrm{CLIP}}(\theta)-\beta\,D_{\mathrm{KL}}[\pi_\theta\|\p
 
 默认 GRPO 常把 **KL 放进 loss**（逐步），而不像经典 PPO-RLHF 那样先灌进 reward（实现细节 Lecture 4 再展开）。
 
-![GRPO vs PPO](slides/49_grpo_vs_ppo.jpg)
+![GRPO vs PPO](slides/49_grpo_vs_ppo.webp)
 
 | | PPO | GRPO |
 | --- | --- | --- |
@@ -527,7 +527,7 @@ J(\theta)\approx L^{\mathrm{CLIP}}(\theta)-\beta\,D_{\mathrm{KL}}[\pi_\theta\|\p
 
 ## 19. GSPO 与 CISPO
 
-![GSPO: Sequence-level ratios](slides/50_gspo.jpg)
+![GSPO: Sequence-level ratios](slides/50_gspo.webp)
 
 **GSPO**（屏幕引用 Zheng et al., **2025**；口播提到 **Qwen** 侧引入）：针对长序列上 **逐步 importance ratio 数值不稳**——单个 token 比率爆炸会主导更新；MoE 路由抖动时更明显。
 
@@ -539,7 +539,7 @@ J(\theta)\approx L^{\mathrm{CLIP}}(\theta)-\beta\,D_{\mathrm{KL}}[\pi_\theta\|\p
 
 目标形态对齐 GRPO，但 clip 作用在 **长度归一后的序列比** 上，给 clip 更多缓冲，减少 “一个 token 刚一飘就整段梯度被掐死”。
 
-![CISPO: Clipped importance sampling](slides/51_cispo.jpg)
+![CISPO: Clipped importance sampling](slides/51_cispo.webp)
 
 **CISPO**（屏幕：MiniMax Team, **2025**；口播：MiniMax M1；ASR 常听成 **SISPO**）：不 clip 目标里的 \(\rho\hat A\)，而是 **clip 重要性权重本身**，并用 **stop-gradient**：
 
@@ -555,7 +555,7 @@ J_{\mathrm{CISPO}}(\theta)=\sum_{i,t}\mathrm{sg}(\hat\rho_{i,t})\,A_{i,t}\,\log\
 
 ## 20. 本集总结与下一集预告
 
-![Lecture summary](slides/52_lecture_summary.jpg)
+![Lecture summary](slides/52_lecture_summary.webp)
 
 屏幕金句：在多数 RLHF 设定里，**数据质量与奖励信号质量主导效果**；算法选择更多决定 **稳定性、效率与工程负担**。所有方法优化的是 **同一条** 策略梯度目标，差别在于：
 
@@ -563,15 +563,15 @@ J_{\mathrm{CISPO}}(\theta)=\sum_{i,t}\mathrm{sg}(\hat\rho_{i,t})\,A_{i,t}\,\log\
 2. **更新如何被限制**：不 clip（REINFORCE）、目标 clip（PPO/GRPO）、权重 clip（CISPO）  
 3. **内存与算力**：2–4 个模型、训不训 value  
 
-![RL cheatsheet 入口](slides/53_rl_cheatsheet.jpg)
+![RL cheatsheet 入口](slides/53_rl_cheatsheet.webp)
 
 一页公式速查：**https://rlhfbook.com/rl-cheatsheet**（口播现场打开浏览器演示）。
 
-![Next lecture: RL implementation](slides/54_next_lecture.jpg)
+![Next lecture: RL implementation](slides/54_next_lecture.webp)
 
 **Lecture 4** 预告：把算法落成代码——loss 实现、per-sequence vs per-token **聚合**、该缓存哪些 log-prob/value、监控与 reward hacking、常见翻车。代码仓库：**https://rlhfbook.com/code**（口播偶发说成 `rlhf.com/code`，**以屏幕 / 课程站为准**）。
 
-![Thank you](slides/55_thank_you.jpg)
+![Thank you](slides/55_thank_you.webp)
 
 欢迎评论区提问（课程中有 Q&A 集）；联系 nathan@natolambert.com；Newsletter [interconnects.ai](https://www.interconnects.ai/)；幻灯片工具 **Colloquium**。
 

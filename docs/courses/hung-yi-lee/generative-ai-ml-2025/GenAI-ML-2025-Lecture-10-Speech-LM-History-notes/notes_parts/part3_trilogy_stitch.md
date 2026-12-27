@@ -1,6 +1,6 @@
 ## 10. 语音语言模型的三部曲与 Alignment／副语言 Demo
 
-![第 5 章：三部曲](../slides/40_chapter5_trilogy.jpg)
+![第 5 章：三部曲](../slides/40_chapter5_trilogy.webp)
 
 How to Train Speech LM（屏幕三部曲精神）：
 
@@ -8,11 +8,11 @@ How to Train Speech LM（屏幕三部曲精神）：
 2. **指令／对话数据**微调（可合成：文字模型写脚本＋TTS 朗读）。  
 3. **Alignment with Feedback（RLHF 类）**：人类或奖励模型偏好——与文字 RLHF 同构，但奖励可看声音维度。
 
-![Alignment with Feedback](../slides/41_alignment_feedback.jpg)
+![Alignment with Feedback](../slides/41_alignment_feedback.webp)
 
 实验室与 Amazon GAI 等合作（林冠廷、杨书文等）；评测见 **https://paras2sbench.github.io/** 等。
 
-![副语言能力 Demo](../slides/42_paralinguistic_demos.jpg)
+![副语言能力 Demo](../slides/42_paralinguistic_demos.webp)
 
 对齐后的对话能力（课堂播放）：
 
@@ -24,21 +24,21 @@ How to Train Speech LM（屏幕三部曲精神）：
 
 ## 11. 一边说一边思考：STITCH
 
-![第 6 章：一边说一边思考](../slides/43_chapter6_think_talk.jpg)
+![第 6 章：一边说一边思考](../slides/43_chapter6_think_talk.webp)
 
 文字侧 ChatGPT／DeepSeek 等可先产 **Reasoning Token**（不给用户看）再答。语音对话若每次先 silent reason **10–15 秒**，极不自然。人类会说「嗯，这真是个好问题」抢思考时间。
 
 曾以为要双 Decoder 并行（语音头＋推理头互 Attention）；**姜成翰**与 Microsoft：**STITCH**（Simultaneous Thinking and Talking with Chunked Reasoning，arXiv **2507.15375**）——**不改 LM 架构**。
 
-![STITCH 概念](../slides/44_stitch_idea.jpg)
+![STITCH 概念](../slides/44_stitch_idea.webp)
 
-![Chunked Reasoning](../slides/45_stitch_chunked.jpg)
+![Chunked Reasoning](../slides/45_stitch_chunked.webp)
 
 以 **GLM-4-Voice-9B** 为例：每组 **39 Token＝13 文字＋26 语音**；播当前音频时生成下一组。A100 上生 39 Token＋detokenize ≈ **0.5 s**，合成音频约 **2 s** → 缓冲充足。
 
 **STITCH**：在两组语音之间的「空档」插入 **Reasoning 文字 Token 块**；用户听到的是连贯语音（可先复述题目／套话），背后穿插思考。训练：语音对话资料 ASR→请 **GPT-4o** 写 reasoning→切段（如每 **100** reasoning token 一段）与语音 chunk（39 token）交错监督。
 
-![STITCH 结果与 Demo](../slides/46_stitch_results.jpg)
+![STITCH 结果与 Demo](../slides/46_stitch_results.webp)
 
 - 正确率可由约 **62%→78%** 量级；相对「让人干等完整 reasoning」只掉约 **1%**；**音频质量几乎不受损**（以论文为准）。  
 - 较慢 GPU → 语音 chunk 更慢 → reasoning 缓冲更短；chunk 大小需 **device-dependent**。更短 reasoning chunk → 更差但仍优于无 reasoning。  
@@ -49,13 +49,13 @@ How to Train Speech LM（屏幕三部曲精神）：
 
 ## 12. 超越回合制、Full Duplex 与结语
 
-![Full Duplex](../slides/47_full_duplex.jpg)
+![Full Duplex](../slides/47_full_duplex.webp)
 
 文字 Chat 是回合制；真实口语是 **Full Duplex**：可同时发声（「嗯嗯你说得对」）、可打断。林冠廷、上官思云等做 Full Duplex 能力评测（arXiv **2503.04721**、**2507.23159** 等，屏幕为准）。
 
 其他开放问题：Speech LM 是否「知道 10 秒有多长」（物理时间感，Kai-Wei Chang 等 **2509.26388**）……
 
-![Survey 与结语](../slides/48_survey_closing.jpg)
+![Survey 与结语](../slides/48_survey_closing.webp)
 
 完整版图见讲者参与的 Spoken Language Models survey；本讲是第一人称切片。**作业十**为 Speech Generation，会接触语音 Token（如前讲提到的 Mimi 等）。
 

@@ -70,7 +70,7 @@
 
 ## 1. 开场：第 56 场与三话题议程
 
-![Office Hours 56 标题页](slides/01_title.jpg)
+![Office Hours 56 标题页](slides/01_title.webp)
 
 **Saša Zelenović** 开场：这是第 **56** 场 Office Hours，他自己都觉得「很难相信已经做了 56 场」。同场主持 **Michael Goin**——除一场外几乎每场都在；身份是 Red Hat AI **Sr. Principal Engineer**，也是 **vLLM Core Maintainer**。Saša 开玩笑说「推理方面没有 Michael 答不上的问题」，并鼓励大家随时在聊天里提问、举手发言；末尾有专门 Q&A，也可以拖堂到下一小时。
 
@@ -90,7 +90,7 @@
 
 ## 2. 近两周预告与生态速览
 
-![近两周更新与后续场次](slides/02_whats_new_upcoming.jpg)
+![近两周更新与后续场次](slides/02_whats_new_upcoming.webp)
 
 Michael 接手后先列本场覆盖的项目更新清单：
 
@@ -109,7 +109,7 @@ Michael 接手后先列本场覆盖的项目更新清单：
 
 Saša 在开场也预告：两周后讲 multimodal 的 **vLLM Omni**，并在排 **semantic routing** 专场。报名入口与往期录像按钮在投影片底部。
 
-![vLLM 生态总览](slides/03_vllm_ecosystem.jpg)
+![vLLM 生态总览](slides/03_vllm_ecosystem.webp)
 
 若不熟悉 vLLM：它是最受欢迎的开源 LLM 推理引擎，**Apache 2.0**，托管于 **PyTorch Foundation**。投影片上的量级（以屏幕为准）：
 
@@ -135,7 +135,7 @@ vllm serve deepseek-ai/DeepSeek-V4-Pro -tp 8
 
 ## 3. Qwen3.8 Day-0 与相关博客
 
-![Qwen3.8 Day-0 博客页](slides/04_qwen38_day0.jpg)
+![Qwen3.8 Day-0 博客页](slides/04_qwen38_day0.webp)
 
 近一周左右 Qwen 发布 frontier 级模型。vLLM **Day-0** 支持最大档 **Qwen3.8-2.4T-A95B**（约 **2.4 万亿**参数）。相关链接（投影片）：
 
@@ -151,7 +151,7 @@ vllm serve deepseek-ai/DeepSeek-V4-Pro -tp 8
 
 ## 4. Decode Context Parallelism
 
-![Decode Context Parallelism 博客页](slides/05_decode_context_parallelism.jpg)
+![Decode Context Parallelism 博客页](slides/05_decode_context_parallelism.webp)
 
 博客：https://vllm.ai/blog/decode-context-parallelism
 
@@ -167,7 +167,7 @@ vllm serve deepseek-ai/DeepSeek-V4-Pro -tp 8
 
 ## 5. Adaptive Verification 与 DSpark
 
-![Adaptive Verification / DSpark 博客页](slides/06_adaptive_verification_dspark.jpg)
+![Adaptive Verification / DSpark 博客页](slides/06_adaptive_verification_dspark.webp)
 
 博客：https://vllm.ai/blog/dspark-adaptive-verification
 
@@ -191,7 +191,7 @@ Adaptive verification **不绑定** DSpark 独有机制，可推广到其它投�
 
 ## 6. vLLM Conference
 
-![vLLM Conference 日程页](slides/07_vllm_conference.jpg)
+![vLLM Conference 日程页](slides/07_vllm_conference.webp)
 
 - 时间：**August 25–26, 2026**，旧金山
 - 链接：https://vllm.ai/events/vllm-conference/2026
@@ -202,7 +202,7 @@ Adaptive verification **不绑定** DSpark 独有机制，可推广到其它投�
 
 ## 7. vLLM v0.27 发布要点
 
-![v0.27 发布亮点双栏](slides/08_v027_release.jpg)
+![v0.27 发布亮点双栏](slides/08_v027_release.webp)
 
 两周内体量（投影片大标题）：**561 commits**、**242 contributors**、其中 **64** 位首次向项目提交代码。
 
@@ -232,17 +232,17 @@ Michael 收束后把话筒交给 Francisco 与 TJ。
 
 ## 8. Lightning：Agentic API 跑 Codex / Claude Code
 
-![Lightning Topic 1 主持页](slides/09_lightning_agentic_api_hosts.jpg)
+![Lightning Topic 1 主持页](slides/09_lightning_agentic_api_hosts.webp)
 
 官方 deck 第 9 页只是主持卡：**Francisco Javier Arceo**（Red Hat AI）与 **Tun Jian Tan（TJ）**（Embedded LLM）。Francisco 随后切到自己的 Agentic API 投影片（本笔记用视频全幅帧）。
 
-![Agentic API 标题页视频帧](slides/09b_agentic_api_title_video.jpg)
+![Agentic API 标题页视频帧](slides/09b_agentic_api_title_video.webp)
 
 标语：**Open Models. Open Inference. Open Agents.** —— Running Codex and Claude Code CLIs with vLLM and Open Models。
 
 **TJ** 自我介绍：在做 vLLM / vLLM-Omni 的 **Rocket** 相关支持（口播；专名以屏幕为准）。动机一句话：**把有状态逻辑留在 vLLM 外面**，让 vLLM 继续当**无状态推理引擎**——于是与 Francisco / Red Hat 一起做 **Agentic API**。现场还有 contributor（口播称 house，以聊天为准）在线。
 
-![Agentic 需要的不止吐 token](slides/09c_agentic_needs_more_than_tokens.jpg)
+![Agentic 需要的不止吐 token](slides/09c_agentic_needs_more_than_tokens.webp)
 
 Francisco：agentic 工作负载**不能只靠 token generation**。他推荐阅读 OpenAI 开源 GPT-OSS 时关于 **Responses API** 的博文——他自己「花了一年」相关工作。四件关键事（投影片）：
 
@@ -255,7 +255,7 @@ Francisco：agentic 工作负载**不能只靠 token generation**。他推荐阅
 
 **Agentic API** = 围绕 vLLM 的高性能 **Rust** runtime：管状态、工具与客户端兼容。
 
-![职责互补：vLLM core vs Agentic API](slides/09d_complementary_by_design.jpg)
+![职责互补：vLLM core vs Agentic API](slides/09d_complementary_by_design.webp)
 
 - **vLLM core**：执行、调度、batching、分词——高吞吐模型服务。
 - **Agentic API**：tool execution + orchestration、tool/DB providers、跨 agent 协议兼容。
@@ -263,11 +263,11 @@ Francisco：agentic 工作负载**不能只靠 token generation**。他推荐阅
 
 用法直觉：把 **Codex / Claude Code / SDK** 接到 **Agentic API（Rust）**，声明要用的模型，再指向你的 **vLLM** 实例。
 
-![MVP 已交付](slides/09e_mvp_shipped.jpg)
+![MVP 已交付](slides/09e_mvp_shipped.webp)
 
 本周刚交 **MVP**：Codex 与 Claude Code 已可走开源权重 + vLLM，agent runtime **在推理引擎外**。列表勾选：state management（continuation + PostgreSQL persistence）、tool runtime、provider ecosystem（You.com 等）。正在与 **llm-d** 社区讨论，把这套做成更广义的 agentic inference；参与方提到 Embedded LLM、IBM、Red Hat、Google 等——仍早，会有 bump。
 
-![与 llm-d 的企业级扩容](slides/09f_enterprise_scale_llmd.jpg)
+![与 llm-d 的企业级扩容](slides/09f_enterprise_scale_llmd.webp)
 
 - **Agentic API**：管每个 agent loop  
 - **vLLM**：跑推理  
@@ -276,7 +276,7 @@ Francisco：agentic 工作负载**不能只靠 token generation**。他推荐阅
 
 ### 录制 Demo：一次请求、两轮推理
 
-![Agentic tool loop 录制 demo](slides/09g_recorded_demo_tool_loop.jpg)
+![Agentic tool loop 录制 demo](slides/09g_recorded_demo_tool_loop.webp)
 
 流程（投影片序号，以屏幕为准）：
 
@@ -291,7 +291,7 @@ Francisco：agentic 工作负载**不能只靠 token generation**。他推荐阅
 
 Claude Code 与 Codex 走**同一条** tool-aware runtime path。
 
-![放大后的 web search demo](slides/09h_demo_web_search_zoomed.jpg)
+![放大后的 web search demo](slides/09h_demo_web_search_zoomed.webp)
 
 现场录屏：左侧是 Agentic API / 服务端日志，右侧是 harness UI。第一问「什么是 GPT-5.6」且**禁止用工具**时，**Qwen3.8** 训练数据里没有该模型，只能含糊猜测。第二轮要求**联网搜索**：左侧出现 You.com 查询与链接，右侧生成「GPT-5.6 似乎是 OpenAI 于 **2026 年 8 月** 宣布的最新模型家族……」（以屏幕文案为准）。有听众反馈字太小，Francisco 放大后再讲。
 
@@ -301,11 +301,11 @@ Claude Code 与 Codex 走**同一条** tool-aware runtime path。
 
 ## 9. Lightning：Speculators v0.6 / v0.7 更新
 
-![Speculators Lightning 主持页](slides/10_lightning_speculators_host.jpg)
+![Speculators Lightning 主持页](slides/10_lightning_speculators_host.webp)
 
 **Rahul Tuli**（Red Hat AI，Speculators co-maintainer）：距离上次大约在 Office Hours **#51**，之后已发两版——**v0.6.0**（约 June 16）与 **v0.7.0**（约 July 30）。想系统学投机解码建议回看 #51。
 
-![Speculators v0.6 与 v0.7 对照](slides/11_speculators_v06_v07.jpg)
+![Speculators v0.6 与 v0.7 对照](slides/11_speculators_v06_v07.webp)
 
 ### v0.6.0 — algorithm coverage
 
@@ -326,7 +326,7 @@ Claude Code 与 Codex 走**同一条** tool-aware runtime path。
 - Tool-call & multi-turn **on-policy regen**：缓存的 tool 结果按位置拼回；口播：用 verifier 再生的回答训练 drafter，接受率更高
 - 另有 Eagle3 / P-EAGLE 的 sliding window、Mistral 支持、NVIDIA SPEED-Bench、EAL metric 等
 
-![HF 上 12 个新 Speculator](slides/12_hf_speculator_models.jpg)
+![HF 上 12 个新 Speculator](slides/12_hf_speculator_models.webp)
 
 合集：https://huggingface.co/collections/RedHatAI/speculator-models  
 
@@ -343,7 +343,7 @@ Claude Code 与 Codex 走**同一条** tool-aware runtime path。
 
 另有 Gemma 4 31B DSpark、Qwen3-30B-A3B DFlash ×2、Mellum2-12B DFlash、Qwen3-8B P-EAGLE 等。**Kimi-K3** DSpark 用多节点训练，hidden-state 经新的 **Mooncake** connector 在不相交节点组之间传（compute: **Verda**，以屏幕为准）。
 
-![Speculators 主线与路线图](slides/13_speculators_roadmap.jpg)
+![Speculators 主线与路线图](slides/13_speculators_roadmap.webp)
 
 **已合入 main（post-v0.7.0）**
 
@@ -374,11 +374,11 @@ Saša 为给 GuideLLM 留足时间，把后续问题压到总 Q&A。
 
 ## 10. 专题交接：GuideLLM 议程
 
-![GuideLLM 专题主持页](slides/14_guidellm_topic_hosts.jpg)
+![GuideLLM 专题主持页](slides/14_guidellm_topic_hosts.webp)
 
 **Samuel Monson**（Sr. SWE）与 **Jared O'Connell**（SWE），Red Hat AI。主题：**GuideLLM v0.7.0+: Benchmarking Reasoning, Tool Calling, and Agentic Traces**。
 
-![GuideLLM 议程五段](slides/15_guidellm_agenda.jpg)
+![GuideLLM 议程五段](slides/15_guidellm_agenda.webp)
 
 议程：
 
@@ -392,9 +392,9 @@ Saša 为给 GuideLLM 留足时间，把后续问题压到总 Q&A。
 
 ## 11. 性能基准：用户视角的延迟与吞吐
 
-![章节页 Benchmarking AI](slides/16_section_benchmarking_ai.jpg)
+![章节页 Benchmarking AI](slides/16_section_benchmarking_ai.webp)
 
-![TTFT 与 ITL 示意](slides/17_ttft_itl.jpg)
+![TTFT 与 ITL 示意](slides/17_ttft_itl.webp)
 
 性能基准主要看 **用户体验**：
 
@@ -404,7 +404,7 @@ Saša 为给 GuideLLM 留足时间，把后续问题压到总 Q&A。
 
 与 vLLM **内部**指标相关，但不等价：用户侧 TTFT 还隔着网络、网关、分词等——**以用户看到的为准**。
 
-![部署侧关注哪些指标](slides/18_deployment_metrics.jpg)
+![部署侧关注哪些指标](slides/18_deployment_metrics.webp)
 
 | 类别 | 例子 |
 | --- | --- |
@@ -417,7 +417,7 @@ Saša 为给 GuideLLM 留足时间，把后续问题压到总 Q&A。
 
 ## 12. 请求模式与数据集
 
-![五种请求模式](slides/19_request_patterns.jpg)
+![五种请求模式](slides/19_request_patterns.webp)
 
 要测不同瓶颈，需模拟不同流量：
 
@@ -429,7 +429,7 @@ Saša 为给 GuideLLM 留足时间，把后续问题压到总 Q&A。
 | **Poisson** | 开环 | 到达服从泊松，均值用户设定 |
 | **Trace** | 开环 / 录制 | 按数据集里预定义时间表发——真实录制时序，非纯数学生成 |
 
-![数据集类型](slides/20_datasets.jpg)
+![数据集类型](slides/20_datasets.webp)
 
 数据源：
 
@@ -449,9 +449,9 @@ Saša 为给 GuideLLM 留足时间，把后续问题压到总 Q&A。
 
 ## 13. GuideLLM 是什么：用例与架构
 
-![章节页 Reintroducing GuideLLM](slides/21_section_reintroducing_guidellm.jpg)
+![章节页 Reintroducing GuideLLM](slides/21_section_reintroducing_guidellm.webp)
 
-![四类典型用例](slides/22_guidellm_use_cases.jpg)
+![四类典型用例](slides/22_guidellm_use_cases.webp)
 
 GuideLLM 要解决的就是上面整套「用户视角 + 可复现压测」问题。典型问题：
 
@@ -462,7 +462,7 @@ GuideLLM 要解决的就是上面整套「用户视角 + 可复现压测」问�
 | 相对基线还能吃多少流量？ | **Regression & A/B**（含不同 speculator / vLLM 旋钮） |
 | 硬件最大 RPS 在性能掉点前是多少？ | **Hardware evaluation** |
 
-![并发架构与保证](slides/23_architecture_concurrency.jpg)
+![并发架构与保证](slides/23_architecture_concurrency.webp)
 
 **Concurrency design**（多层 Python 并行原语）：
 
@@ -478,18 +478,18 @@ GuideLLM 要解决的就是上面整套「用户视角 + 可复现压测」问�
 
 讲解此页时 Sam 网络卡顿，Jared 先顶了后半段；Sam 恢复后补完：并发设计支撑准确调度、低开销、性能结果可复现。
 
-![模块化可扩展](slides/24_modular_extensible.jpg)
+![模块化可扩展](slides/24_modular_extensible.webp)
 
 五大扩展面：**Data processing**（如新近 **Mooncake** 数据集）、**Backend**、**Scheduling**、**Constraints**（含社区贡献的「检测到服务器过载就停」）、**Outputs**（默认 JSON 全量机器可读；HTML 给人看图，正在大改）。
 
-![支持的后端](slides/25_supported_backends.jpg)
+![支持的后端](slides/25_supported_backends.webp)
 
 - **OpenAI HTTP**：Completions / Chat Completions / **Responses API**（更贴现代 agentic）  
 - **OpenAI Websocket**：Realtime Audio  
 - **In-process vLLM Python**：Batch LLM API、Streaming **AsyncLLMEngine**  
 - **LiteLLM SDK**（社区贡献）  
 
-![GuideLLM 架构总图](slides/26_architecture_diagram.jpg)
+![GuideLLM 架构总图](slides/26_architecture_diagram.webp)
 
 数据流概览（以屏幕为准）：**Dataset Creator**（HF 或合成）+ **Scheduling Strategy** → **Request Loader** → **Scheduler** → 多个 **Request Workers** ↔ **Backend（如 OpenAI HTTP）** ↔ **vLLM**；**Benchmarker** 汇总到 Console / `.json` / `.yaml` / `.csv`，旁路还有 Aggregator 与 Progress Display。本场不深挖每一框。
 
@@ -498,9 +498,9 @@ GuideLLM 要解决的就是上面整套「用户视角 + 可复现压测」问�
 
 ## 14. CLI、demo 与 YAML Run Config
 
-![章节页 Using GuideLLM](slides/27_section_using_guidellm.jpg)
+![章节页 Using GuideLLM](slides/27_section_using_guidellm.webp)
 
-![基础 CLI 示例](slides/28_cli_basic_example.jpg)
+![基础 CLI 示例](slides/28_cli_basic_example.webp)
 
 投影片命令：
 
@@ -523,15 +523,15 @@ guidellm run \
 
 口播：本地 **Qwen3-0.6B** + 同步 profile 很轻，适合冒烟。
 
-![Demo 标题页](slides/29_demo_title.jpg)
+![Demo 标题页](slides/29_demo_title.webp)
 
-![录制：CLI 跑到一半](slides/29b_guidellm_cli_running.jpg)
+![录制：CLI 跑到一半](slides/29b_guidellm_cli_running.webp)
 
 录屏（Sam 笔记本）：解析 tokenizer / dataset / preprocessors / finalizer / request loader / synchronous profile / outputs 后开始跑。进度条显示 synchronous running；实时 **Req / Tok / Counts**（TTFT、ITL、Comp 等）。聊天有人问合成数据用途——Sam 边跑边答：主要是「不需要自备数据」的一堆 token；要语义真实再用真实数据。
 
-![录制：跑完摘要表](slides/29c_guidellm_cli_completed.jpg)
+![录制：跑完摘要表](slides/29c_guidellm_cli_completed.webp)
 
-![Run Summary 与文本指标](slides/30_demo_run_summary_text_metrics.jpg)
+![Run Summary 与文本指标](slides/30_demo_run_summary_text_metrics.webp)
 
 官方 deck 把同一 demo 的表格定格进投影片。示例量级（以屏幕为准）：
 
@@ -539,15 +539,15 @@ guidellm run \
 - Input tokens completed ≈ **6959**；output completed ≈ **1920**  
 - Input tokens median ≈ **464**；output tokens median ≈ **128**（与 CLI 里声明的 256 不完全相同——以实际跑出的表为准；口播强调 Comp 计数涨到 15 后出报告）
 
-![Token 与延迟统计](slides/31_demo_token_latency_stats.jpg)
+![Token 与延迟统计](slides/31_demo_token_latency_stats.webp)
 
 继续：每请求 input/output/total token 的 median / p95；**Request latency / TTFT / ITL / TPOT** 统计。
 
-![服务器吞吐与输出列表](slides/32_demo_server_throughput_outputs.jpg)
+![服务器吞吐与输出列表](slides/32_demo_server_throughput_outputs.webp)
 
 再往下是 **Server throughput**（全部请求）以及默认输出列表（JSON 等）。口播：跑的过程中与结束后都会给足指标。
 
-![YAML Run Config 多档并发](slides/33_run_config_yaml.jpg)
+![YAML Run Config 多档并发](slides/33_run_config_yaml.webp)
 
 复杂场景用文件比超长 CLI 更合适。示例 `concurrent-8k-1k-equal.yaml`（大上下文）：
 
@@ -561,17 +561,17 @@ guidellm run \
 
 ## 15. Agentic Workloads：多轮、工具、子代理与 Trace
 
-![章节页 Agentic Workloads](slides/34_section_agentic_workloads.jpg)
+![章节页 Agentic Workloads](slides/34_section_agentic_workloads.webp)
 
-![从单轮到多轮](slides/35_evolution_basic_to_multiturn.jpg)
+![从单轮到多轮](slides/35_evolution_basic_to_multiturn.webp)
 
 左边仍是「单请求上的 TTFT / ITL」——LLM 基准的起点。更常见的是 **multiturn chat**：问答交替，工具必须理解 **history**，并把历史拼回后续请求，负载与单轮不同。
 
-![传统基准 vs Agentic 基准](slides/36_traditional_vs_agentic_benchmarking.jpg)
+![传统基准 vs Agentic 基准](slides/36_traditional_vs_agentic_benchmarking.webp)
 
 今天的 agentic 系统还有 **orchestration layer**：主对话、**sub-agent** LLM、工具调用，结果再汇回 harness。仅从「终端用户看到的一条响应」观测，会丢掉大量内部事件。GuideLLM 等工具正把焦点移到 **system / harness** 层：树状对话、tool calling、子代理等。右侧是 agentic chat 的示意（以屏幕为准）。
 
-![Tool calling：客户端与服务端 mock](slides/37_tool_calling.jpg)
+![Tool calling：客户端与服务端 mock](slides/37_tool_calling.webp)
 
 **Mock client-side tool calls**
 
@@ -584,7 +584,7 @@ guidellm run \
 
 - 由 GuideLLM 引导（投影片后半；实现细节以文档为准）  
 
-![多轮与 Subagent](slides/38_multiturn_subagents.jpg)
+![多轮与 Subagent](slides/38_multiturn_subagents.webp)
 
 **Multi-turn**
 
@@ -598,7 +598,7 @@ guidellm run \
 
 图示（口播）：主对话 turn 1 spawn **两个** sub-agent，各跑 **两轮**，只把**最后一轮**结果汇报回主对话 turn 2。
 
-![Trace 数据集](slides/39_trace_datasets.jpg)
+![Trace 数据集](slides/39_trace_datasets.webp)
 
 **Trace datasets**——重放真实录制，而非纯合成：
 
@@ -624,9 +624,9 @@ guidellm run \
 
 ## 16. 发布史、路线图与 HTML 预览
 
-![章节页 Status Update](slides/40_section_status_update.jpg)
+![章节页 Status Update](slides/40_section_status_update.webp)
 
-![GuideLLM 近几版时间线](slides/41_release_history.jpg)
+![GuideLLM 近几版时间线](slides/41_release_history.webp)
 
 | 版本 | 时间（投影片） | 要点 |
 | --- | --- | --- |
@@ -634,7 +634,7 @@ guidellm run \
 | **v0.6** | Apr 2026 | 多轮数据集 / 合成对话；进程内 **AsyncLLMEngine**；**Responses API**；TerraTorch geospatial |
 | **v0.7** | Jun 2026 | CLI 重做（backend / data / constraint 类型语法统一）；**Mooncake** trace replay；交互式 client/server **tool calls**；Websocket 音频转写后端 |
 
-![v0.8 / v0.9 路线图](slides/42_roadmap_v08_v09.jpg)
+![v0.8 / v0.9 路线图](slides/42_roadmap_v08_v09.webp)
 
 **v0.8.0**（目标约 **2026-09-30**）
 
@@ -651,16 +651,16 @@ guidellm run \
 
 注：大版本之间按需发 minor。
 
-![HTML 输出原型预览](slides/43_html_output_preview.jpg)
+![HTML 输出原型预览](slides/43_html_output_preview.webp)
 
 单个自包含 HTML，可分享；图表 + 上下文希望让技术与非技术读者都能读懂一次基准。旧 HTML「有点挑」，正在彻底重做得更轻。
 
-![怎样帮忙](slides/44_what_you_can_do.jpg)
+![怎样帮忙](slides/44_what_you_can_do.webp)
 
 - 讨论区讲清你的用例：https://github.com/vllm-project/guidellm/discussions ——尤其 **tool calling** 新实现是否够用  
 - 开源贡献：https://github.com/vllm-project/guidellm  
 
-![GuideLLM 致谢页](slides/45_thank_you_guidellm.jpg)
+![GuideLLM 致谢页](slides/45_thank_you_guidellm.webp)
 
 文档站：https://vllm-project.github.io/guidellm  
 
@@ -714,7 +714,7 @@ Saša：聊天区问题「可能创纪录」。Michael 主持挑选。**本段�
 
 约超时 10 分钟。欢迎加入 **slack.vllm.ai**，参与 **GuideLLM / Speculators / Agentic API / vLLM** 等开源项目——用户关心的功能会直接影响 roadmap。两周后再见（Sep 3 Omni）。
 
-![致谢与下期预告](slides/47_see_you_in_two_weeks.jpg)
+![致谢与下期预告](slides/47_see_you_in_two_weeks.webp)
 
 下期：**Sep 3 — vLLM-Omni Update & Demos**，报名 https://red.ht/office-hours 。
 

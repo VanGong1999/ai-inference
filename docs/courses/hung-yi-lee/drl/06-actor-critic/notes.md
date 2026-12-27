@@ -34,9 +34,9 @@
 
 ## 1. 开场：Actor-Critic 与 A3C / A2C
 
-![标题页：Actor-Critic，Hung-yi Lee](slides/01_title_actor_critic.png)
+![标题页：Actor-Critic，Hung-yi Lee](slides/01_title_actor_critic.webp)
 
-![A3C 标题页与论文出处](slides/02_a3c_title_paper.png)
+![A3C 标题页与论文出处](slides/02_a3c_title_paper.webp)
 
 这一讲讲 **Actor-Critic**。在 Actor-Critic 方法里，**最知名的就是 A3C**，全称 **Asynchronous Advantage Actor-Critic**。
 
@@ -51,9 +51,9 @@
 
 ## 2. 复习 Policy Gradient：梯度公式逐项解读
 
-![复习 Policy Gradient：梯度公式](slides/03_pg_review_formula.png)
+![复习 Policy Gradient：梯度公式](slides/03_pg_review_formula.webp)
 
-![复习 Policy Gradient：标出 G 与 baseline](slides/04_pg_g_baseline.png)
+![复习 Policy Gradient：标出 G 与 baseline](slides/04_pg_g_baseline.webp)
 
 先很快复习一下 **policy gradient**。更新 policy 的参数 θ 时，用下面这个式子计算梯度：
 
@@ -80,9 +80,9 @@ $$
 
 ## 3. 问题：累计奖励 G 是随机变量，非常不稳定
 
-![G 被标为 Very unstable，并画出同一 (s, a) 的多条可能轨迹](slides/05_pg_g_very_unstable.png)
+![G 被标为 Very unstable，并画出同一 (s, a) 的多条可能轨迹](slides/05_pg_g_very_unstable.webp)
 
-![同一 (s, a) 多次采样得到 G = 100, 3, 1, 2, −10](slides/06_pg_sampling_branches.png)
+![同一 (s, a) 多次采样得到 G = 100, 3, 1, 2, −10](slides/06_pg_sampling_branches.webp)
 
 问题在于：**$G$ 这个值非常 unstable（不稳定）**。屏幕上在 $G_t^n$ 下方用红字标出 **“Very unstable”**。
 
@@ -106,7 +106,7 @@ $$
 
 如果每次更新参数之前都能**采样足够多次**，其实没什么问题。但每次做 policy gradient、每次更新参数之前能做的采样次数**不可能太多，只能做非常少量的采样**。如果正好采样到差的结果，比如正好采到 **G = 100**，或者正好采到 **G = −10**，那更新结果显然会很差。
 
-![用期望值代替采样值：Can we estimate the expected value of G?](slides/07_pg_estimate_expectation.png)
+![用期望值代替采样值：Can we estimate the expected value of G?](slides/07_pg_estimate_expectation.webp)
 
 接下来要问的问题是：**能不能让整个 training process 变得比较 stable？能不能直接估测 G 这个随机变量的期望值？**
 
@@ -121,7 +121,7 @@ $$
 
 ## 4. 复习 Q-Learning：两种 Critic
 
-![复习 Q-Learning：状态价值函数 V 与状态-动作价值函数 Q](slides/08_q_learning_review_critics.png)
+![复习 Q-Learning：状态价值函数 V 与状态-动作价值函数 Q](slides/08_q_learning_review_critics.webp)
 
 要拿期望值代替采样值，就需要引入 **value based 的方法**，也就是之前介绍过的 **Q-learning**。讲 Q-learning 时说过，有**两种 function，也就是两种 critic**：
 
@@ -150,7 +150,7 @@ $$
 
 ## 5. Actor-Critic 的想法：用 Q 代替 G，用 V 当 baseline
 
-![Actor-Critic：E[G] = Q](slides/09_ac_expected_g_equals_q.png)
+![Actor-Critic：E[G] = Q](slides/09_ac_expected_g_equals_q.webp)
 
 接下来要做的事情其实完全可以想见：**随机变量 G 的期望值是什么？正好就是 Q**，因为这就是 Q 的定义。
 
@@ -162,7 +162,7 @@ Q 的定义就是：**在 policy 为 $\pi$ 的情况下，在某个 state $s$ �
 
 讲到这里讲者问：「大家有问题要问的吗？这个其实很直觉，就是应该要这么做。」
 
-![baseline 用 value function V 表示](slides/10_ac_baseline_value.png)
+![baseline 用 value function V 表示](slides/10_ac_baseline_value.webp)
 
 **baseline 怎么办？** baseline 有很多不同的加法和选择，但**一个常见的做法是用 value function 来表示 baseline**：
 
@@ -172,7 +172,7 @@ Q 的定义就是：**在 policy 为 $\pi$ 的情况下，在某个 state $s$ �
 
 所以把 $Q$ 减掉 $V$，**括号里这一项就会有正有负**。屏幕上 baseline $b$ 上方用蓝色箭头指向 **$V^{\pi_\theta}(s_t^n)$**。
 
-![把括号内整项替换为 Q − V](slides/11_ac_q_minus_v.png)
+![把括号内整项替换为 Q − V](slides/11_ac_q_minus_v.webp)
 
 于是很直觉地，把原来 policy gradient 里括号中的那一项，换成 **Q function 的值减去 V function 的值**：
 
@@ -186,13 +186,13 @@ $$
 
 ## 6. Advantage Actor-Critic：只估计一个 V 网络
 
-![Advantage Actor-Critic：Estimate two networks? We can only estimate one.](slides/12_aac_estimate_two_networks.png)
+![Advantage Actor-Critic：Estimate two networks? We can only estimate one.](slides/12_aac_estimate_two_networks.webp)
 
 可以直接这样实现，但有一个缺点：**要估计 2 个 network，而不是一个**——既要估计 Q 这个 network，也要估计 V 这个 network。这样一来，**估测不准的风险就变成两倍**。
 
 那么，能不能**只估测一个 network**？事实上，在 Actor-Critic 方法里**可以只估测 V 这个 network**，因为 **Q 的值可以用 V 的值来表示**。
 
-![Q = E[r + V(s')] 与近似式 Q ≈ r + V(s')](slides/13_aac_q_equals_r_plus_v.png)
+![Q = E[r + V(s')] 与近似式 Q ≈ r + V(s')](slides/13_aac_q_equals_r_plus_v.webp)
 
 屏幕上的两行式子：
 
@@ -212,7 +212,7 @@ $$
 4. **为什么前面要取期望值？** 因为在 $s_t$ 采取 $a_t$ 之后，会得到什么样的 reward、会跳到什么样的 state，**本身有随机性，不见得是你的 model 可以控制的**。小 $r$ 本身是一个 random variable。为了把这种随机性考虑进去，前面必须加上期望值，左边才等于右边。
 5. 现在**把期望值去掉，就当作左式等于右式**，即 $Q \approx r_t^n + V^\pi(s_{t+1}^n)$。
 
-![用 r + V(s') − V(s) 代替 Q − V](slides/14_aac_advantage_r_v_v.png)
+![用 r + V(s') − V(s) 代替 Q − V](slides/14_aac_advantage_r_v_v.webp)
 
 把这个式子代入，用 $r + V$ 取代 Q：
 
@@ -244,7 +244,7 @@ $$
 
 ## 7. Advantage Actor-Critic 的完整流程
 
-![Advantage Actor-Critic 算法循环](slides/15_aac_algorithm_loop.png)
+![Advantage Actor-Critic 算法循环](slides/15_aac_algorithm_loop.webp)
 
 整个流程如下：
 
@@ -266,7 +266,7 @@ $$
 
 ### 8.1 技巧一：Actor 与 Critic 共享前面几层参数
 
-![Tips：actor 与 critic 共享参数](slides/16_tips_shared_parameters.png)
+![Tips：actor 与 critic 共享参数](slides/16_tips_shared_parameters.webp)
 
 实现 Actor-Critic 时，有**两个几乎一定会用的 tip**。
 
@@ -288,7 +288,7 @@ $$
 
 ### 8.2 技巧二：用输出分布的熵做正则，鼓励探索
 
-![Tips：Use output entropy as regularization for π(s)](slides/17_tips_entropy_regularization.png)
+![Tips：Use output entropy as regularization for π(s)](slides/17_tips_entropy_regularization.webp)
 
 第二个技巧与 **exploration** 有关。讲 Q-learning 时已经说过，exploration 很重要。在 Actor-Critic 里，一个常见的 exploration 方法是：
 
@@ -305,9 +305,9 @@ $$
 
 ## 9. A3C：影分身式的异步并行
 
-![A3C：The idea is from 火影忍者](slides/18_a3c_naruto_idea.png)
+![A3C：The idea is from 火影忍者](slides/18_a3c_naruto_idea.webp)
 
-![鸣人的影分身一起修行](slides/19_a3c_naruto_shadow_clones.png)
+![鸣人的影分身一起修行](slides/19_a3c_naruto_shadow_clones.webp)
 
 讲完 Advantage Actor-Critic，接下来讲什么是 **A3C**。
 
@@ -326,7 +326,7 @@ Reinforcement learning 的一个问题是**很慢**。怎么增加训练速度�
 
 讲者说明：自己实作的时候，如果没有很多个 CPU，可能也不好做；**作业没有强制一定要做 A3C，可以 implement A2C 就好**。
 
-![A3C 架构：Global Network 与多个 Worker](slides/20_a3c_global_network_workers.png)
+![A3C 架构：Global Network 与多个 Worker](slides/20_a3c_global_network_workers.webp)
 
 A3C 的架构（屏幕标题 **“Asynchronous”**，图片来源标注）：
 
@@ -337,7 +337,7 @@ A3C 的架构（屏幕标题 **“Asynchronous”**，图片来源标注）：
 - 每个 worker 与自己的环境互动：**Environment 1、Environment 2、Environment 3、…、Environment n**。
 - **每个 worker 用一颗 CPU 去跑**。比如开 **8 个 worker**，就至少要 **8 颗 CPU**。
 
-![Worker 1：复制参数、采样、计算梯度](slides/21_a3c_copy_sample_gradient.png)
+![Worker 1：复制参数、采样、计算梯度](slides/21_a3c_copy_sample_gradient.webp)
 
 每个 worker 的工作步骤（屏幕逐步出现）：
 
@@ -347,7 +347,7 @@ A3C 的架构（屏幕标题 **“Asynchronous”**，图片来源标注）：
 
 讲者看到这里说：「我在想说，这个 gradient 的三角形方向怎么好像怪怪的，这个应该是倒三角形（∇）啦。不过没有关系，大家知道我的意思就好。」——屏幕上写的是 **Δθ**。
 
-![Worker 1 把梯度送回 Global Network，但全局参数可能已被其他 worker 改成 θ²](slides/22_a3c_asynchronous_update.png)
+![Worker 1 把梯度送回 Global Network，但全局参数可能已被其他 worker 改成 θ²](slides/22_a3c_asynchronous_update.webp)
 
 4. **Update global models**：worker 算出 gradient 以后，把 gradient 传回中央的控制中心，中央控制中心拿这个 gradient 去 update 原来的参数。图中 Global Network 旁写出 **$\theta^1 + \eta\Delta\theta$**。
 
@@ -362,7 +362,7 @@ A3C 的架构（屏幕标题 **“Asynchronous”**，图片来源标注）：
 
 ## 10. Pathwise Derivative Policy Gradient：棋灵王的比喻
 
-![Pathwise Derivative Policy Gradient 标题页与论文出处](slides/23_pathwise_title_papers.png)
+![Pathwise Derivative Policy Gradient 标题页与论文出处](slides/23_pathwise_title_papers.webp)
 
 讲完 A3C 之后，讲另一个方法：**Pathwise Derivative Policy Gradient**。这个方法很神奇：
 
@@ -374,9 +374,9 @@ A3C 的架构（屏幕标题 **“Asynchronous”**，图片来源标注）：
 > David Silver, Guy Lever, Nicolas Heess, Thomas Degris, Daan Wierstra, Martin Riedmiller, “Deterministic Policy Gradient Algorithms”, ICML, 2014  
 > Timothy P. Lillicrap, Jonathan J. Hunt, Alexander Pritzel, Nicolas Heess, Tom Erez, Yuval Tassa, David Silver, Daan Wierstra, “CONTINUOUS CONTROL WITH DEEP REINFORCEMENT LEARNING”, ICLR, 2016
 
-![棋灵王：Original Actor-critic 的 critic 只指出这一步不对](slides/24_hikaru_original_actor_critic.png)
+![棋灵王：Original Actor-critic 的 critic 只指出这一步不对](slides/24_hikaru_original_actor_critic.webp)
 
-![棋灵王：Pathwise derivative policy gradient 的 critic 还指出应该怎么下](slides/25_hikaru_pathwise_vs_original.png)
+![棋灵王：Pathwise derivative policy gradient 的 critic 还指出应该怎么下](slides/25_hikaru_pathwise_vs_original.webp)
 
 用**棋灵王**来比喻：左边是 **Actor**（阿光在下棋），右边是 **Critic**（佐为）。图片来源：`http://www.cartomad.com/comic/1090000811040111.html`。
 
@@ -389,7 +389,7 @@ A3C 的架构（屏幕标题 **“Asynchronous”**，图片来源标注）：
 
 ## 11. 连续动作：让 Actor 充当 arg max 的求解器
 
-![连续动作：Actor as the solver of this optimization problem](slides/26_continuous_action_actor_solver.png)
+![连续动作：Actor as the solver of this optimization problem](slides/26_continuous_action_actor_solver.webp)
 
 从 **Q-learning 的观点**来看：
 
@@ -416,7 +416,7 @@ A3C 的架构（屏幕标题 **“Asynchronous”**，图片来源标注）：
 1. **观点一**：原来的 Q-learning 可以加以改进——**learn 一个 actor 来决定 action，以解决 arg max 不好解的问题**。
 2. **观点二**：原来 Actor-Critic 的问题是，**critic 并没有给 actor 足够的资讯，它只告诉 actor 好或不好，没有告诉它什么样叫好**；现在有新的方法可以**直接告诉 actor 什么样叫做做好**。
 
-![π'(s) = arg max Q(s, a)，a 是 actor 的输出](slides/27_pathwise_actor_output.png)
+![π'(s) = arg max Q(s, a)，a 是 actor 的输出](slides/27_pathwise_actor_output.webp)
 
 算法本身很直觉。屏幕：
 
@@ -428,7 +428,7 @@ $$
 - 接下来要 learn 一个 **actor**，它的工作就是**解这个 arg max problem**：input 一个 state $s$，希望 output 一个 action $a$，这个 $a$ 被丢到 Q function 以后，**能让 $Q^\pi(s,a)$ 的值越大越好**。
 - 图中左侧写 **“Update $\pi \to \pi'$”**。
 
-![把 actor 与 Q 接成一个大网络，固定 Q，用 gradient ascent 更新 actor](slides/28_pathwise_gradient_ascent_large_network.png)
+![把 actor 与 Q 接成一个大网络，固定 Q，用 gradient ascent 更新 actor](slides/28_pathwise_gradient_ascent_large_network.webp)
 
 实际训练时：
 
@@ -448,14 +448,14 @@ $$
 
 ## 12. Pathwise Derivative Policy Gradient 的算法循环
 
-![Pathwise Derivative Policy Gradient 算法循环](slides/29_pathwise_algorithm_loop.png)
+![Pathwise Derivative Policy Gradient 算法循环](slides/29_pathwise_algorithm_loop.webp)
 
 1. 一开始有一个 actor $\pi$，它去**与环境互动**（顶部黄色框 **“$\pi$ interacts with the environment”**）。
 2. 用互动得到的资料去 **estimate Q value**（右侧绿色框 **“Learning $Q^\pi(s,a)$”**，标注 **“TD or MC”**）。
 3. estimate 完 Q value 以后，**把 Q value 固定**，只去更新 actor。actor learning 的方向，就是希望：假设这个 Q 估得很准，它真的知道在某个 state 采取什么样的 action 会得到很大的 value，那么 actor 在 given $s$ 时所采取的 $a$，要能**让最后 Q function 算出来的 value 越大越好**。用这个 criteria 去 update actor $\pi$（左侧蓝色框 **“Find a new actor $\pi'$ “better” than $\pi$”**，下方是更新式 $\theta^{\pi'} \leftarrow \theta^{\pi} + \eta\,\nabla_{\theta^{\pi}} Q^{\pi}(s,a)$ 和 actor–Q 串联的图）。
 4. 有了新的 $\pi$（左侧 **“$\pi = \pi'$”**）再去与环境互动，再 estimate Q，再得到新的 $\pi$ 去 maximize Q 的 output。
 
-![循环中加入 Replay Buffer 与 Exploration](slides/30_pathwise_replay_buffer_exploration.png)
+![循环中加入 Replay Buffer 与 Exploration](slides/30_pathwise_replay_buffer_exploration.webp)
 
 **本来在 Q-learning 里用得上的技巧，在这里也几乎都用得上**，比如 **replay buffer、exploration** 等等。屏幕上新增：
 
@@ -466,7 +466,7 @@ $$
 
 ## 13. 从 Q-Learning 算法到 Pathwise Derivative Policy Gradient：四处改动
 
-![Q-Learning Algorithm](slides/31_q_learning_algorithm.png)
+![Q-Learning Algorithm](slides/31_q_learning_algorithm.webp)
 
 先看原来的 **Q-learning 算法**（讲者说是「上週看過的」）。屏幕原文：
 
@@ -499,7 +499,7 @@ Q-Learning Algorithm
 - 学习 Q：希望 $Q(s_i, a_i)$ 与 $y$ 越接近越好，这是一个 **regression** problem。
 - 最后，**每 $C$ 个 step，把 $\hat{Q}$ 用 $Q$ 替代掉**（屏幕写 “Every C steps reset $\hat{Q} = Q$”；口播说「每 t 個 step」，以屏幕的 $C$ 为准）。
 
-![Q-Learning Algorithm → Pathwise Derivative Policy Gradient，标出 1–4 四处改动](slides/32_q_learning_to_pathwise_four_changes.png)
+![Q-Learning Algorithm → Pathwise Derivative Policy Gradient，标出 1–4 四处改动](slides/32_q_learning_to_pathwise_four_changes.webp)
 
 把它改成 **Pathwise Derivative Policy Gradient**，**只要做四个改变**。屏幕原文：
 
@@ -561,7 +561,7 @@ $$
 
 ## 14. 与 GAN 的联系
 
-![Connection with GAN：GANs 与 AC 使用的技巧对照表](slides/33_connection_with_gan_table.png)
+![Connection with GAN：GANs 与 AC 使用的技巧对照表](slides/33_connection_with_gan_table.webp)
 
 **GAN 和 Actor-Critic 的方法确实非常类似。** 讲者说这里不细讲，可以去找一篇 paper：
 

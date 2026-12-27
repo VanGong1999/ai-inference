@@ -39,7 +39,7 @@
 
 右边则是同一条序列上 **Attention（橙）** 与 **Feed-forward（蓝）** 的计算量随序列长度的变化：FFN 近似线性，注意力是位置之间的全连接、二次增长，很快就把 FFN 比下去。以前大模型、短序列时，主导代价往往是 FFN；窗口拉长之后，注意力越来越成为瓶颈。
 
-![上下文窗口 2018–2025 的对数增长，以及注意力相对 FFN 的二次代价](../slides/04/04-00-02-48.jpg)
+![上下文窗口 2018–2025 的对数增长，以及注意力相对 FFN 的二次代价](../slides/04/04-00-02-48.webp)
 
 *`[0:02:48]` Attention alternatives。左图 Evolution of LLM Context Window Sizes (2018-2025)，来源见页脚 https://www.meibel.ai/post/understanding-the-impact-of-increasing-llm-context-windows。右图横轴 Sequence length（约 0–15000），橙面积为 Attention，蓝面积为 Feed-forward。*
 
@@ -58,7 +58,7 @@
 
 FlashAttention **并没有把二次复杂度改掉**，但常数可以非常强。他说：如果目标已经是 **500 万、1000 万** token，这些技巧可能不够，需要更激进、量级更大的收益，于是才问：有没有对序列长度线性依赖的办法？
 
-![基础工具箱：局部+全局注意力图案，以及 FlashAttention 在 A100 上的吞吐](../slides/04/04-00-03-15.jpg)
+![基础工具箱：局部+全局注意力图案，以及 FlashAttention 在 A100 上的吞吐](../slides/04/04-00-03-15.webp)
 
 *`[0:03:15]` The ‘basic’ toolkit。左：Combine local + global attention；右：Systems engineering，图题 Attention forward + backward speed (A100 80GB SXM4)。底部：But what if we want more radical and potentially large gains?*
 
@@ -80,7 +80,7 @@ FlashAttention **并没有把二次复杂度改掉**，但常数可以非常强�
 
 屏幕自己说：**This is very silly, but surprisingly important.** 引用 **Shen et al 2018**、核版本的 **Katharopoulos 2020**，并提到与 fast weight programmers 的联系。
 
-![线性注意力：把 (QK^T)V 重排成 Q(K^T V)，从 n² 变成 2n d_v d_k](../slides/04/04-00-08-02.jpg)
+![线性注意力：把 (QK^T)V 重排成 Q(K^T V)，从 n² 变成 2n d_v d_k](../slides/04/04-00-08-02.webp)
 
 *`[0:08:02]` Linear attention。高亮的就是结合律那一行。注意屏幕写的是 \(2n d_v d_k\)，不是口播里随口的 “ndvdk” 约写。*
 
@@ -99,7 +99,7 @@ RNN 推理友好、训练不友好；线性注意力把两边的好处都拿到�
 
 他同时点破线性注意力的真正起点限制：**它是线性的，表达力不够好**——这是后面所有「加门、再加擦除」的出发点。截至他讲课，**还没有人在大规模上证明「纯线性、完全不要 softmax 全连接」就能打过混合**；后面例子全是 **hybrid**。
 
-![线性注意力的循环形式，以及训练/推理对偶；加权 S_{t-1} 就是 RetNet](../slides/04/04-00-09-52.jpg)
+![线性注意力的循环形式，以及训练/推理对偶；加权 S_{t-1} 就是 RetNet](../slides/04/04-00-09-52.webp)
 
 *`[0:09:52]` Recurrent form of linear attention。公式是 \(S_t=S_{t-1}+k_tv_t^{\top}\) 与 \(y_t=q_t^{\top}S_t\)。Note: if one weights \(S_{t-1}\) by \(\gamma\), you get a RetNet。*
 
@@ -107,7 +107,7 @@ RNN 推理友好、训练不友好；线性注意力把两边的好处都拿到�
 
 Minimax M1（以及 minimax-text-01）用的就是这个「基础」线性注意力，做成 **7 层线性 + 1 层完整 softmax 注意力** 的混合。性能总体强，可以和当时的 o3、DeepSeek-R1 等放在一起看；因为大部分层是线性的，对上下文长度的依赖要温和得多（不是严格线性，因为还有那些 softmax 层）。结论：就算机制非常简单，只要掺进一些二次连接，也可以在大规模上用起来。
 
-![Minimax M1：7 比 1 的线性/全注意力混合，以及更接近线性的 FLOPs 曲线](../slides/04/04-00-10-20.jpg)
+![Minimax M1：7 比 1 的线性/全注意力混合，以及更接近线性的 FLOPs 曲线](../slides/04/04-00-10-20.webp)
 
 *`[0:10:20]` Minimax M1。下方原话：Minimax M1 (and minimax-text-01) use a 7-to-1 hybrid (7 linear, 1 full) linear attention. Performance (generally) seems strong, and they show linear scaling in context length。中间表 Softmax vs Hybrid-lightning：BBH 28.2→**32.2**，DROP 27.4→**29.0**，MMLU 49.3→**49.5**，CMMLU 47.3→**46.0**（这里 softmax 略好），MATH 4.6→**6.8**，GSM8k 18.8→**18.5**，ARC-C 46.4→**47.4**，WG 65.6→**67.5**。右上 FLOPs 图里 MiniMax M1（红）随生成长度涨得比 DeepSeek R1（绿）、Qwen3-235B-A22B（橙）平缓。*
 
@@ -128,7 +128,7 @@ S_t&=\gamma_t S_{t-1}+k_tv_t^{\top},\quad y_t=q_t^{\top}S_t+v_t^{\top}D,\quad \g
 
 他后来补了一句：\(v_t^{\top}D\) 是 Mamba-2 给输出加的一个类似残差的通路，**不是状态更新论证的核心**，写上去是为了公式完整；课堂讨论时可以先忽略。\(D\) 是可调制的门，控制当前 value 有多少直接漏到注意力输出——因为你可能希望「当前 token 自己的 value」对下游仍然可见。
 
-![从线性注意力到 Mamba-2：γ_t 门控状态，输出再加 v_t^T D](../slides/04/04-00-12-30.jpg)
+![从线性注意力到 Mamba-2：γ_t 门控状态，输出再加 v_t^T D](../slides/04/04-00-12-30.webp)
 
 *`[0:12:30]` From linear attention to Mamba-2。红字标记的是 \(\gamma_t S_{t-1}\) 与 \(v_t^{\top}D\)。This continues to have duality properties (compute \(\gamma\) in parallel, apply duality)。*
 
@@ -136,7 +136,7 @@ S_t&=\gamma_t S_{t-1}+k_tv_t^{\top},\quad y_t=q_t^{\top}S_t+v_t^{\top}D,\quad \g
 
 上一讲提过的 Nemotron 3，把 **Mamba-2 当作轻量层**，隔一段再插入完整 softmax 注意力，并与 MoE 交错，用来管理推理成本和表达力。屏幕给的是 Nemotron-3-Nano-30B-A3B 的块结构（若干「Mamba-2 + MoE」和少量「Mamba-2 + Attention + MoE」），以及和 Qwen3、GPT-OSS 等对比的准确率 / 吞吐图。页脚原话是：**Mamba attention hybrid (3-1 ish) – comparable (or better) pref to other similar models**（这里的 pref 是 performance 的缩写）。他强调这些还是「小的前沿开源模型」，不是最大的那些，但已经说明这套东西能用，长上下文吞吐也更好。
 
-![Nemotron 3：大约 3:1 的 Mamba-2 / 注意力混合，并与同类模型比性能和吞吐](../slides/04/04-00-14-20.jpg)
+![Nemotron 3：大约 3:1 的 Mamba-2 / 注意力混合，并与同类模型比性能和吞吐](../slides/04/04-00-14-20.webp)
 
 *`[0:14:20]` Nemotron 3。Figure 1 标注 Nemotron-3-Nano-30B-A3B，caption 写 predominantly interleaved Mamba-2 and MoE layers, with a select few self attention layers。*
 
@@ -158,7 +158,7 @@ y_t&=q_t^{\top}S_t,\qquad \gamma_t=f(x_t),\;\beta_t=f(x_t).
 
 这条更新还在元学习最小二乘、**fast weight programming**、**test-time training** 里被不同动机重新发明出来，最后落到几乎同一套式子。
 
-![Gated Delta Net：β 控制是否写入，并用 I−β k k^T 沿当前 key 擦除](../slides/04/04-00-17-48.jpg)
+![Gated Delta Net：β 控制是否写入，并用 I−β k k^T 沿当前 key 擦除](../slides/04/04-00-17-48.webp)
 
 *`[0:17:48]` Gated delta net (and friends)。屏幕原文：The gated delta net adds a ‘no input operation’ gate (β = 0) / And erases anything in the direction of the current key (I − β_t k_t k_t^T)。*
 
@@ -166,7 +166,7 @@ y_t&=q_t^{\top}S_t,\qquad \gamma_t=f(x_t),\;\beta_t=f(x_t).
 
 Qwen 3.5 和它的前代 Qwen Next，是他当时会点名的最强开源模型之一，架构就是 **3 比 1 的 Gated Delta Net / 全注意力混合**（左图：1 个 Scaled Dot Product Attention 块 + 3 个 Gated Delta Rule / Gated DeltaNet 块，并且带 MoE）。中间是和闭源、前代模型的性能对比，混合看起来几乎不伤质量；右边 Decode Throughput vs Context 里，**Qwen3-Next** 的解码吞吐随上下文（4K 一直到 128K）明显上升，而 Qwen 3 基本走平。
 
-![Qwen 3.5 / Qwen Next：3:1 GDN 混合，长上下文解码吞吐明显更好](../slides/04/04-00-18-50.jpg)
+![Qwen 3.5 / Qwen Next：3:1 GDN 混合，长上下文解码吞吐明显更好](../slides/04/04-00-18-50.webp)
 
 *`[0:18:50]` Qwen 3.5 / Qwen Next。底部：The newest qwen are 3-1 GDN / Attention hybrids. Once again, pretty reasonable performance with good inference characteristics。*
 
@@ -179,7 +179,7 @@ Qwen 3.5 和它的前代 Qwen Next，是他当时会点名的最强开源模型�
 - 对最好的那几条（黄 / 橙 / 蓝，GDN 及其变体），**在低比例处几乎没有损失**；
 - 走到纯 RNN 时，各类架构都有明显掉点。单 key 检索是这些长上下文架构常针对优化的任务；QA 上也是同样的「混合比升高、表现平稳变差」的故事。
 
-![ByteDance Seed / UCSC：混合比升高后长上下文会掉，但小比例几乎不掉](../slides/04/04-00-19-02.jpg)
+![ByteDance Seed / UCSC：混合比升高后长上下文会掉，但小比例几乎不掉](../slides/04/04-00-19-02.webp)
 
 *`[0:19:02]` Hybrid performance。底部：Not many controlled ablations, but some evidence of low losses at small hybrid ratios。右图 Recall vs. ratio，横轴 3-1、6-1、12-1、24-1、pure。*
 
@@ -201,13 +201,13 @@ u_t=\operatorname{Attn}\bigl(h_t,\{\,c_s\mid I_{t,s}\in\operatorname{Top\text{-}
 
 indexer 头数很少，而且可以用 **FP8**，所以本身很便宜。更关键的工程点是：你 **不必从预训一开始就带着这个 indexer**。常见做法是先按普通 Transformer 做短上下文预训练，到 **长上下文扩展阶段** 再把 lightning indexer 插进去训练。DeepSeek 和（他认为的）GLM 都展示过这种 post hoc 适应。短上下文预训练 → 长上下文扩展 → 后训练，本就是开源模型的常规配方；DSA 等于在「反正都要做的第二阶段」把省计算的结构一起装上。出人意料的是，这个看起来可怕的、不可微的 Top-K，居然能接得上。
 
-![DSA：用轻量 indexer 做 Top-K，再只对子集做完整注意力；也可以后置于预训](../slides/04/04-00-25-12.jpg)
+![DSA：用轻量 indexer 做 Top-K，再只对子集做完整注意力；也可以后置于预训](../slides/04/04-00-25-12.webp)
 
 *`[0:25:12]` Alternative to hybrids: sparse adaptation。底部：The indexer can be very lightweight, giving significant gains / Can be ‘post hoc’ adapted after dense short context pretraining。*
 
 DeepSeek v3.2 在当时可以对上 Claude 4.5 Sonnet、Gemini 3 等；页上同时给出相对前代（无稀疏注意力）的 **prefill** 和 **decode** 代价曲线，二者随 token 位置的增长都平缓得多。GLM-5 也被他称为「最好的开源模型之一」，同样采用 DSA，并做了「只训练 indexer（warmup）/ 完整 DSA / 不做 DSA」的消融：完整 DSA 训练相对全注意力，在困难的长上下文检索上损失不大。屏幕 Table 6 是 GLM-4.7-Flash 在 RULER 上的数字（4K 到 128K）：例如 128K 处 GLM-4.7-Flash **79.21**，+DSA warmup **71.35**，+DSA **78.86**。
 
-![DeepSeek v3.2 / GLM5 的 DSA 效果：质量接近前沿，prefill/decode 更省](../slides/04/04-00-26-48.jpg)
+![DeepSeek v3.2 / GLM5 的 DSA 效果：质量接近前沿，prefill/decode 更省](../slides/04/04-00-26-48.webp)
 
 *`[0:26:48]` DSA – Deepseek Sparse Attention (v3.2, GLM5)。左下 (a) Prefilling、(b) Decoding 比较 DeepSeek-V3.1-Terminus 与 V3.2 的 cost；右下 Table 6 为 GLM-4.7-Flash with DSA 的 RULER。*
 
@@ -231,7 +231,7 @@ Top-K 选择会成为下一半的核心原语。他在这里停下来接受提�
 
 **增加专家数，可以不改变 FLOP。**
 
-![MoE：把大 FFN 换成许多 FFN 加选择器，专家变多不必增加 FLOP](../slides/04/04-00-35-05.jpg)
+![MoE：把大 FFN 换成许多 FFN 加选择器，专家变多不必增加 FLOP](../slides/04/04-00-35-05.webp)
 
 *`[0:35:05]` What’s a MoE? 图出自 Fedus et al 2022。左 Dense Model，右 Sparse Model，token 例子是 “The” / “Dog” 被送到不同 FFN。底部：Replace big feedforward with (many) big feedforward networks and a selector layer / You can increase the # experts without affecting FLOPs。*
 
@@ -241,13 +241,13 @@ Top-K 选择会成为下一半的核心原语。他在这里停下来接受提�
 
 **同一份 FLOP、把稀疏参数加多，模型往往更好。** 这是「参数多本身就好，哪怕每次只用一部分」的证据。他多次回到 Google 的 **Fedus et al. 2022**（Switch Transformer）：左边，激活参数保持不变、只增加专家数（图上从 **1e** 标到 **256e**），语言模型 test loss 从大约 **6.0** 一路降到大约 **4.85**；右边，同样训练步数下，专家越多，负对数困惑度越高（越好），Switch-Base 128e 明显在 T5-Base 之上。对训练和推理，这看起来都像「白捡」。
 
-![Fedus et al. 2022：同样 FLOP 下专家越多，test loss 越低、训练曲线越好](../slides/04/04-00-36-55.jpg)
+![Fedus et al. 2022：同样 FLOP 下专家越多，test loss 越低、训练曲线越好](../slides/04/04-00-36-55.webp)
 
 *`[0:36:55]` Why are MoEs getting popular? Same FLOP, more param does better。[Fedus et al 2022]。左：Test Loss vs Sparse Model Parameters（1e…256e）；右：Neg Log Perplexity vs Training Step，Switch-Base 128e / 64e / 32e / 16e 与 T5-Base。*
 
 同样的故事后来在开源里被复现。左侧把 Fedus 的训练时间轴标出 **7× Speedup**（更多专家、更短时间达到相近质量）。右侧是 **OlMoE**（他称为 AI2 的开源 MoE 分析，口播说 “AIQ folks”）：在 **128 张 H100** 上训练 **1.3B 稠密** 对照，和 **1.3B 激活 / 6.9B 总参数** 的 MoE。图注写 **~3× less FLOPs or tokens**，以及墙钟上 **~2× faster**。口播把训练加速说成「大概两倍之类」，与 OlMoE 图上的 ~2× 一致；7× 是 Fedus 那张时间轴上的标注，两者不要混。
 
-![OlMoE：MoE 相对稠密对照约 2 倍墙钟、约 3 倍更少的 FLOP/token](../slides/04/04-00-39-00.jpg)
+![OlMoE：MoE 相对稠密对照约 2 倍墙钟、约 3 倍更少的 FLOP/token](../slides/04/04-00-39-00.webp)
 
 *`[0:39:00]` Faster to train MoEs。左图仍是 Fedus，标注 7× Speedup；右图 Figure 4 MoE vs. Dense，引用 [OlMoE]。粉线 MoE，青线 Dense。*
 
@@ -287,7 +287,7 @@ DeepSeek 的消融（0 个共享 + 较粗的 16 个路由专家，对照更细�
 
 **OlMoE** 作为西方少有的仔细受控研究，结论略有出入：**细粒度专家有收益，共享专家几乎没有。** 上排比较「32 routed」和「31 routed + 1 shared」，曲线几乎贴在一起；下排比较 64 / 32 / 8 个专家，更多专家（尤其下游如 MMLU Var）看起来更好。
 
-![OlMoE 消融：细粒度专家有帮助，共享专家几乎没有](../slides/04/04-00-56-55.jpg)
+![OlMoE 消融：细粒度专家有帮助，共享专家几乎没有](../slides/04/04-00-56-55.webp)
 
 *`[0:56:55]` Ablations from OlMoE。标题原句：Gains from fine-grained experts, none from shared experts。*
 
@@ -295,7 +295,7 @@ DeepSeek 的消融（0 个共享 + 较粗的 16 个路由专家，对照更细�
 
 下面这张表是课上给出的近期配置（数字以屏幕为准）：
 
-![近期 MoE 的路由配置：路由专家数、激活数、共享数、细粒度比](../slides/04/04-00-57-20.jpg)
+![近期 MoE 的路由配置：路由专家数、激活数、共享数、细粒度比](../slides/04/04-00-57-20.webp)
 
 *`[0:57:20]` Expert routing setups for recent MoEs。列是 Routed / Active / Shared / Fine-grained ratio：*
 
@@ -320,7 +320,7 @@ DeepSeek 的消融（0 个共享 + 较粗的 16 个路由专家，对照更细�
 
 训练的核心矛盾：训练时也必须稀疏，否则付不起全部专家的 FLOP；但稀疏的门控 **不可微**，也看不到没选中的专家。屏幕列出三条出路，并问「猜猜实践中用哪条」——答案是第 3 条。
 
-![训练 MoE 的三条路：RL、随机扰动、启发式均衡损失；实践中是第三条](../slides/04/04-00-57-58.jpg)
+![训练 MoE 的三条路：RL、随机扰动、启发式均衡损失；实践中是第三条](../slides/04/04-00-57-58.webp)
 
 *`[0:57:58]` How do we train MoEs? Major challenge: we need sparsity for training-time efficiency… But sparse gating decisions are not differentiable! Solutions: 1. Reinforcement learning to optimize gating policies；2. Stochastic perturbations；3. Heuristic ‘balancing’ losses. Guess which one people use in practice?*
 
@@ -337,7 +337,7 @@ DeepSeek v1–2 几乎是把这套搬过来，再加一层系统意识：
 - **Per-expert balancing**：和 Switch 相同，\(\mathcal{L}_{\mathrm{ExpBal}}=\alpha_1\sum_i f_i P_i\)，其中 \(f_i\) 是选中专家 \(i\) 的 token 比例，\(P_i\) 是路由概率质量的平均；
 - **Per-device balancing**：把上面的 \(f,P\) 按设备聚合，让各机利用率都打满，而不只是专家之间均匀。
 
-![DeepSeek v1–2：专家均衡（同 Switch）再加上按设备聚合的均衡](../slides/04/04-01-09-50.jpg)
+![DeepSeek v1–2：专家均衡（同 Switch）再加上按设备聚合的均衡](../slides/04/04-01-09-50.webp)
 
 *`[1:09:50]` Example from deepseek (v1-2)。上框 (12)–(14) 是 \(\mathcal{L}_{\mathrm{ExpBal}}\)、\(f_i=\frac{N'}{K'T}\sum_t \mathbb{1}(\text{Token }t\text{ selects Expert }i)\)、\(P_i=\frac{1}{T}\sum_t s_{i,t}\)；下框 (15)–(17) 是 \(\mathcal{L}_{\mathrm{DevBal}}\)，\(f_i'\)、\(P_i'\) 按设备上的专家集合 \(\mathcal{E}_i\) 聚合。*
 
@@ -351,13 +351,13 @@ g'_{i,t}=\begin{cases}s_{i,t},& s_{i,t}+b_i\in\operatorname{Topk}(\{s_{j,t}+b_j\
 
 以及 \(\mathcal{L}_{\mathrm{Bal}}=\alpha\sum_i f_i P_i\) 那一组 (17)–(20)。也就是：主策略尽量去掉难看的辅助损失，但还没有完全摆脱。
 
-![DeepSeek v3：专家偏置 + 所谓 aux-loss-free，但仍保留 sequence-wise 辅助损失](../slides/04/04-01-07-50.jpg)
+![DeepSeek v3：专家偏置 + 所谓 aux-loss-free，但仍保留 sequence-wise 辅助损失](../slides/04/04-01-07-50.webp)
 
 *`[1:07:50]` DeepSeek v3 variation – per-expert biases。屏幕强调 They call this ‘auxiliary loss free balancing’，并引用 Complementary Sequence-Wise Auxiliary Loss 那段原文。*
 
 如果把负载均衡损失整个拿掉，后果是「相当灾难性的」。OlMoE 的消融里，有 LBL 的粉线训练 / 验证都正常；去掉之后损失明显变差。更说明问题的是专家占用：没有均衡时，几乎所有 token 冲进两三个专家（下左图黄 / 粉那两坨占满 batch）；有均衡时，各专家占用被摊平。没有它，等于训练中途把大量参数扔了。
 
-![去掉负载均衡：损失变差，而且几乎只有两三个专家在干活](../slides/04/04-01-08-50.jpg)
+![去掉负载均衡：损失变差，而且几乎只有两三个专家在干活](../slides/04/04-01-08-50.webp)
 
 *`[1:08:50]` What happens when removing load balancing losses? 出自 OlMoE Figure 9 / 10。粉 LBL，青 No LBL。下排是第一层 MoE 在 batch 内各专家所占 token 比例。*
 
@@ -381,7 +381,7 @@ g'_{i,t}=\begin{cases}s_{i,t},& s_{i,t}+b_i\in\operatorname{Topk}(\{s_{j,t}+b_j\
 
 **Upcycling** 是：先有一个训好的稠密模型，把 MLP **复制成许多专家**，路由器随机初始化，再继续训。随机路由会让专家逐渐分化，最终得到 MoE。早期论文显示，把稠密模型 upcycle，比继续训同一个稠密模型，语言建模可以更好。MiniCPM 把他 的 **2.4B** 升到 **13.4B** 总参（讲义写 top-k=2、8 专家、约 4B 激活，约 **520B** token），有接近「白捡」的收益。Qwen MoE 从 **Qwen 1.8B** 初始化，top-k=4、60 个专家中 4 个共享，得到 Qwen 1.5-MoE-A2.7B，是较早、也较成功的大规模 upcycling 之一。
 
-![Qwen 1.5-MoE-A2.7B：从 1.8B 稠密 upcycle，2.7B 激活打到接近 7B 稠密](../slides/04/04-01-21-30.jpg)
+![Qwen 1.5-MoE-A2.7B：从 1.8B 稠密 upcycle，2.7B 激活打到接近 7B 稠密](../slides/04/04-01-21-30.webp)
 
 *`[1:21:30]` Upcycling example – Qwen MoE。屏幕表：*
 
@@ -403,19 +403,19 @@ g'_{i,t}=\begin{cases}s_{i,t},& s_{i,t}+b_i\in\operatorname{Topk}(\{s_{j,t}+b_j\
 
 **v1（屏幕：16B – 2.8 active）**：已经是现代 MoE 的原型。**Shared (2) + Fine-grained (64/4) experts**，标准 Top-K 路由，标准的专家 + 设备辅助均衡。他称为「某种柏拉图理想型的 MoE」。
 
-![DeepSeek MoE v1：2 个共享 + 细粒度 64/4，标准 Top-K 与专家/设备均衡](../slides/04/04-01-22-10.jpg)
+![DeepSeek MoE v1：2 个共享 + 细粒度 64/4，标准 Top-K 与专家/设备均衡](../slides/04/04-01-22-10.webp)
 
 *`[1:22:10]` DeepSeek MoE v1-v2-v3，V1 (16B – 2.8 active)。左：\(h_t'=u_t+\sum_i \mathrm{FFN}_i^{(s)}(u_t)+\sum_i g_{i,t}\mathrm{FFN}_i^{(r)}(u_t)\)，\(s_{i,t}=\mathrm{Softmax}_i(u_t^{\top}e_i)\)，\(g_{i,t}\) 由 Top-K 选出；右：标准 \(\mathcal{L}_{\mathrm{ExpBal}}\)。*
 
 **v2（236B – 21 active）**：Shared (2) + Fine-grained **(160/10)** experts，**6 active**。新东西主要是系统： **Top-M device routing**（先为每个 token 选亲和度最高的 \(M\) 台设备，再在这些设备上的专家里做 Top-K；屏幕摘录说实践中 \(M>3\) 时，这种受限路由可以接近不受限 Top-K），以及同时平衡 **进、出** 通信的 **communication balancing loss** \(\mathcal{L}_{\mathrm{CommBal}}=\alpha_3\sum_i f_i''P_i''\)。他的点评：成功的语言模型训练不只是深度学习，还要真正尊重系统。v2 反映的就是这种哲学。
 
-![DeepSeek MoE v2：236B / 21 激活，Top-M 设备路由与通信均衡损失](../slides/04/04-01-23-05.jpg)
+![DeepSeek MoE v2：236B / 21 激活，Top-M 设备路由与通信均衡损失](../slides/04/04-01-23-05.webp)
 
 *`[1:23:05]` DeepSeek MoE v2。V2 (236B – 21 active)；Shared (2) + Fine-grained (160/10) experts, 6 active。*
 
 **v3**：屏幕标题误写成 **V2 (671B – 37 active)**，口播明确是 **v3**。结构是 **Shared (1) + Fine-grained (258) experts, 8 active**（与第 16 节表里 Routed=256 略有出入）。新东西：**Sigmoid+Softmax topK + topM**（分数改成 \(s_{i,t}=\mathrm{Sigmoid}(u_t^{\top}e_i)\)，再按 Top-K 归一），以及 **Aux-loss-free + seq-wise aux**（见第 17 节的偏置方案）。整体仍是同一家族，权重和均衡方式有迭代。
 
-![DeepSeek MoE v3：671B / 37 激活；屏幕标题误写为 V2](../slides/04/04-01-23-22.jpg)
+![DeepSeek MoE v3：671B / 37 激活；屏幕标题误写为 V2](../slides/04/04-01-23-22.webp)
 
 *`[1:23:22]` DeepSeek MoE v3。请注意标题那行写成了 V2 (671B – 37 active)，按口播这是 v3。New things: Sigmoid+Softmax topK + topM；Aux-loss-free + seq-wise aux。*
 
@@ -423,13 +423,13 @@ g'_{i,t}=\begin{cases}s_{i,t},& s_{i,t}+b_i\in\operatorname{Topk}(\{s_{j,t}+b_j\
 
 **MLA（Multihead Latent Attention / Multi-Head Latent Attention）**：不要直接从隐状态出 Q、K、V，先出更低维的 **latent** \(c\)，再由 \(c\) 生成 QKV。推理时 KV cache 只需存 \(c_t^{KV}\)，可以小得多。\(W^{UK}\) 还可以并进 Q 的投影。他们也对 query 做压缩，以节省训练显存。复杂性是 **与 RoPE 冲突**：没有 RoPE 时，内积可以写成对 \(c_t^{KV}\) 的形式，缓存仍然成立；有旋转之后，\(R_q,R_k\) 没法干净地吸进对 \(c\) 的线性里。解决办法是留出 **少数非 latent 的 key 维专门旋转**。屏幕图里可以看到 \(c_t^Q\)、\(c_t^{KV}\)（推理时缓存）以及一部分带 RoPE 的 \(k^R\)。
 
-![MLA：用低维 latent 生成 QKV，KV cache 只存 c；RoPE 要留出可旋转的非 latent 维](../slides/04/04-01-24-22.jpg)
+![MLA：用低维 latent 生成 QKV，KV cache 只存 c；RoPE 要留出可旋转的非 latent 维](../slides/04/04-01-24-22.webp)
 
 *`[1:24:22]` Bonus: What else do you need to make DeepSeek MoE v3? MLA : Multihead, latent attention。Basic idea: express the Q, K, V as functions of a lower-dim, ‘latent’ activation。图中标了 Cached During Inference 的 \(c_t^{KV}\)。*
 
 **MTP（multi-token prediction）**：用一些轻量模块同时预测未来多步，统计上可能让模型「多看一步」，系统上则内置了投机解码（speculative decoding）的草稿——Percy 会在推理课展开。屏幕立刻注明：**But they only do MTP with one token ahead**。右边对照的是 EAGLE 的草稿模型示意图。他觉得这是很酷的想法，但 **并没有怎么流行开来**。
 
-![MTP：轻量模块预测未来 token；屏幕注明他们实际上只多预测 1 步](../slides/04/04-01-25-10.jpg)
+![MTP：轻量模块预测未来 token；屏幕注明他们实际上只多预测 1 步](../slides/04/04-01-25-10.webp)
 
 *`[1:25:10]` MTP: Have small, lightweight models that predict multiple steps ahead。(But they only do MTP with one token ahead)。左是 DeepSeek v3 的 MTP 模块串，右是 EAGLE。公式：\(h_t^{k}=M_k[\mathrm{RMSNorm}(h_t^{k-1});\mathrm{RMSNorm}(\mathrm{Emb}(t_{i+k}))]\)，再经 Transformer 与 OutHead。*
 

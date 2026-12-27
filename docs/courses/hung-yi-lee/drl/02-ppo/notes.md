@@ -57,7 +57,7 @@
 
 ## 1. 开场与本节定位：从 on-policy 到 off-policy
 
-![00:20 本节标题页：From on-policy to off-policy / Using the experience more than once](slides/01_title_from_on_policy_to_off_policy.jpg)
+![00:20 本节标题页：From on-policy to off-policy / Using the experience more than once](slides/01_title_from_on_policy_to_off_policy.webp)
 
 开场先交代今天的课程安排（00:12–00:25）：
 
@@ -79,7 +79,7 @@
 
 ## 2. On-policy vs. Off-policy
 
-![01:20 On-policy vs. Off-policy 的定义](slides/02_on_policy_vs_off_policy.jpg)
+![01:20 On-policy vs. Off-policy 的定义](slides/02_on_policy_vs_off_policy.webp)
 
 讲 PPO 之前，先讲 **on-policy 与 off-policy 这两种 training 方法的区别**（00:41）。屏幕上的定义：
 
@@ -91,7 +91,7 @@
 - **On-policy**：**要 learn 的 agent** 与 **拿去跟环境互动的 agent** 是**同一个**；
 - **Off-policy**：**要 learn 的 agent** 与 **和环境互动的 agent** **不是同一个**。
 
-![01:35 用《棋魂》类比：左图「阿光下棋」，右图「佐为下棋、阿光在旁边看」](slides/03_hikaru_go_on_off_policy_analogy.jpg)
+![01:35 用《棋魂》类比：左图「阿光下棋」，右图「佐为下棋、阿光在旁边看」](slides/03_hikaru_go_on_off_policy_analogy.webp)
 
 讲者用**比较拟人化的讲法**和动画《棋魂》里的画面作比喻：
 
@@ -106,7 +106,7 @@
 
 ### 3.1 之前讲的 policy gradient 是 on-policy
 
-![02:40 On-policy → Off-policy：policy gradient 的梯度式，以及 on-policy 的问题](slides/04_pg_on_policy_resample.jpg)
+![02:40 On-policy → Off-policy：policy gradient 的梯度式，以及 on-policy 的问题](slides/04_pg_on_policy_resample.webp)
 
 为什么要考虑 off-policy？先回想已经讲过的 **policy gradient**。它是 **on-policy** 的做法，原因是：
 
@@ -137,7 +137,7 @@ $$
 
 ### 3.3 目标：用另一个 policy 收集的数据训练 θ，重复使用
 
-![03:35 目标：用 π_θ′ 的样本训练 θ，θ′ 固定，因此可以重复使用样本](slides/05_goal_reuse_sample_data.jpg)
+![03:35 目标：用 π_θ′ 的样本训练 θ，θ′ 固定，因此可以重复使用样本](slides/05_goal_reuse_sample_data.webp)
 
 第二条要点（逐步出现）：
 
@@ -159,7 +159,7 @@ $$
 
 ### 4.1 能从 p 采样时：样本平均近似期望
 
-![05:30 Importance Sampling：$E_{x\sim p}[f(x)] \approx \frac{1}{N}\sum_{i=1}^{N} f(x^i)$，$x^i$ 从 $p(x)$ 采样](slides/06_importance_sampling_expectation.jpg)
+![05:30 Importance Sampling：$E_{x\sim p}[f(x)] \approx \frac{1}{N}\sum_{i=1}^{N} f(x^i)$，$x^i$ 从 $p(x)$ 采样](slides/06_importance_sampling_expectation.webp)
 
 **Importance Sampling 不是只能用在 RL 上，它是一个 general 的想法**，可以用在很多地方。先介绍这个一般想法（04:44）：
 
@@ -178,7 +178,7 @@ $$
 
 ### 4.2 不能从 p 采样、只能从 q 采样时
 
-![07:50 Importance Sampling 推导完成：上下同乘 q(x)，改写成对 q 的期望，乘上权重 p(x)/q(x)](slides/07_importance_sampling_derivation.jpg)
+![07:50 Importance Sampling 推导完成：上下同乘 q(x)，改写成对 q 的期望，乘上权重 p(x)/q(x)](slides/07_importance_sampling_derivation.webp)
 
 现在的问题是：**没有办法从 $p$ sample data，只能从另外一个分布 $q$ sample data**。$q$ 可以是任何分布（在多数情况下成立）。
 
@@ -198,7 +198,7 @@ $$
 
 ### 4.3 importance weight 与适用条件
 
-![08:25 蓝框标出 importance weight p(x)/q(x)](slides/08_importance_weight.jpg)
+![08:25 蓝框标出 importance weight p(x)/q(x)](slides/08_importance_weight.webp)
 
 - 左右两边**唯一不同的地方**是：左边从 $p$ sample，右边从 $q$ sample；
 - 因为是从 $q$ sample，**每一笔 sample 出来的 data 需要乘上一个 weight**，用来**修正两个分布的差异**；
@@ -212,7 +212,7 @@ $$
 
 ### 5.1 问题：p 和 q 不能差太多
 
-![10:00 Issue of Importance Sampling：比较两个随机变量的方差，右上角方差公式](slides/09_issue_variance_question.jpg)
+![10:00 Issue of Importance Sampling：比较两个随机变量的方差，右上角方差公式](slides/09_issue_variance_question.webp)
 
 进入章节 “Issue of Importance Sampling”。
 
@@ -241,7 +241,7 @@ $$
 
 ### 5.2 方差推导
 
-![11:35 方差推导完成：右边随机变量的方差第一项多了 p(x)/q(x)](slides/10_variance_derivation.jpg)
+![11:35 方差推导完成：右边随机变量的方差第一项多了 p(x)/q(x)](slides/10_variance_derivation.webp)
 
 套用方差公式：
 
@@ -278,7 +278,7 @@ $$
 
 ### 5.3 具体例子：p 与 q 差距很大时会发生什么
 
-![12:25 例子：蓝色 p(x) 集中在左侧，绿色 q(x) 集中在右侧，红色 f(x) 左负右正](slides/11_issue_example_distributions.jpg)
+![12:25 例子：蓝色 p(x) 集中在左侧，绿色 q(x) 集中在右侧，红色 f(x) 左负右正](slides/11_issue_example_distributions.webp)
 
 如果前面的推导听不太懂也没关系，讲者举一个**具体例子**说明 $p$ 与 $q$ 差距很大时的问题。图中：
 
@@ -286,13 +286,13 @@ $$
 - **绿色曲线**是 $q(x)$，**高峰在右侧**；
 - **红色曲线**是 $f(x)$：**左侧为负，经过中间后在右侧变为正并趋于平坦**。
 
-![13:20 从 p 采样的期望是负的；只从 q 右侧采到少量样本时，估计值看起来是正的](slides/12_issue_few_samples_positive.jpg)
+![13:20 从 p 采样的期望是负的；只从 q 右侧采到少量样本时，估计值看起来是正的](slides/12_issue_few_samples_positive.webp)
 
 - 要计算 $E_{x\sim p}[f(x)]$：因为在 $p(x)$ 概率很高的**左侧区域**，$f(x)$ 是**负的**，所以**这一项算出来是负的**（屏幕：**“$E_{x\sim p}[f(x)]$ is negative”**）；
 - 改成从 $q$ sample：因为 $q$ 在**右侧**概率比较高，**如果 sample 的点不够多，可能都只 sample 到右侧**（图中右侧横轴上的三个绿点）；
 - 这些点的 $f(x)\frac{p(x)}{q(x)}$ **都是正的**，取平均以后也是正的（屏幕：**“$E_{x\sim p}[f(x)]$ is positive?”**，这里左边的下标仍写成 $p$，意思是用 $q$ 的样本去估计这个量）。
 
-![14:05 左侧偶尔采到的点带有 Very large weight，最终把估计拉回 negative](slides/13_issue_very_large_weight.jpg)
+![14:05 左侧偶尔采到的点带有 Very large weight，最终把估计拉回 negative](slides/13_issue_very_large_weight.webp)
 
 为什么会这样？**因为 sample 的次数不够多。**
 
@@ -308,7 +308,7 @@ $$
 
 ## 6. 把 Importance Sampling 用到 policy gradient：trajectory 层面
 
-![15:30 回到 On-policy → Off-policy：梯度中加入 p_θ(τ)/p_θ′(τ)](slides/14_off_policy_trajectory_gradient.jpg)
+![15:30 回到 On-policy → Off-policy：梯度中加入 p_θ(τ)/p_θ′(τ)](slides/14_off_policy_trajectory_gradient.webp)
 
 现在要把 Importance Sampling **用在 off-policy 的 case**，把 **on-policy training 的 algorithm 改成 off-policy training 的 algorithm**。
 
@@ -331,7 +331,7 @@ $$
 
 > 16:24–16:51 这一段字幕缺失。画面停留在上面这页，讲者用激光笔依次指向期望下标的 $p_{\theta'}$ 和分母的 $p_{\theta'}(\tau)$，内容是在解释这个修正项。16:51 字幕恢复时说“所以我们做了一下修正”。
 
-![17:20 修正后的要点：Sample the data from θ′；Use the data to train θ many times](slides/15_off_policy_sample_and_reuse.jpg)
+![17:20 修正后的要点：Sample the data from θ′；Use the data to train θ many times](slides/15_off_policy_sample_and_reuse.webp)
 
 逐步出现的两条要点：
 
@@ -353,7 +353,7 @@ $$
 
 ### 7.1 实际的 policy gradient 是按 state-action pair 计算的
 
-![17:50 Gradient for update：按 (s_t, a_t) 计算的 policy gradient，右上角公式 ∇f(x) = f(x)∇log f(x)](slides/16_gradient_state_action_advantage.jpg)
+![17:50 Gradient for update：按 (s_t, a_t) 计算的 policy gradient，右上角公式 ∇f(x) = f(x)∇log f(x)](slides/16_gradient_state_action_advantage.webp)
 
 上周讲过：**实际做 policy gradient 时，并不是给一整条 trajectory $\tau$ 都一样的分数，而是每一个 state/action pair 分开计算。** 实际 update 用的 gradient 是：
 
@@ -375,7 +375,7 @@ $$
 
 ### 7.2 换成 θ′ 采样，并补上 importance weight
 
-![19:50 换成从 π_θ′ 采样，并乘上 P_θ(s_t,a_t)/P_θ′(s_t,a_t)](slides/17_importance_weight_state_action.jpg)
+![19:50 换成从 π_θ′ 采样，并乘上 P_θ(s_t,a_t)/P_θ′(s_t,a_t)](slides/17_importance_weight_state_action.webp)
 
 用 Importance Sampling 把 on-policy 变成 off-policy，从 $\theta$ 变成 $\theta'$：
 
@@ -388,7 +388,7 @@ $$
 
 ### 7.3 advantage 的上标：实际来自采样数据
 
-![20:40 A^θ′(s_t,a_t) 被划掉，旁边写 “This term is from sampled data.”，并展开联合概率](slides/18_advantage_from_sampled_data.jpg)
+![20:40 A^θ′(s_t,a_t) 被划掉，旁边写 “This term is from sampled data.”，并展开联合概率](slides/18_advantage_from_sampled_data.webp)
 
 需要注意 advantage 的上标：
 
@@ -411,7 +411,7 @@ $$
 
 ### 7.4 丢掉状态概率比 p_θ(s_t)/p_θ′(s_t)
 
-![21:25 状态概率比 p_θ(s_t)/p_θ′(s_t) 被红线划掉](slides/19_drop_state_probability_ratio.jpg)
+![21:25 状态概率比 p_θ(s_t)/p_θ′(s_t) 被红线划掉](slides/19_drop_state_probability_ratio.webp)
 
 接下来做一个假设：**model 是 $\theta$ 时看到 $s_t$ 的概率，与 model 是 $\theta'$ 时看到 $s_t$ 的概率差不多**，于是把 $\dfrac{p_\theta(s_t)}{p_{\theta'}(s_t)}$ **删掉**（屏幕上用红线划掉）。
 
@@ -428,7 +428,7 @@ $$
 
 ### 7.5 从 gradient 反推目标函数
 
-![22:50 反推出的 off-policy 目标函数 J^θ′(θ)](slides/20_off_policy_objective.jpg)
+![22:50 反推出的 off-policy 目标函数 J^θ′(θ)](slides/20_off_policy_objective.webp)
 
 现在得到一个新的 gradient。可以**从 gradient 反推原来的 objective function**，用右上角的公式：
 
@@ -451,7 +451,7 @@ $$
 
 计算方式：用 $\theta'$ 与环境互动 sample 出 $s_t, a_t$，计算它们的 advantage，再乘上 $\dfrac{p_\theta(a_t|s_t)}{p_{\theta'}(a_t|s_t)}$。**这两个概率都好算**，advantage 可以从 sample 的结果中估测出来，所以**这一整项都可以算**。实际 update 参数时，就按照这个式子（的梯度）update。
 
-![25:30 目标函数旁出现红字 “When to stop?”](slides/21_when_to_stop.jpg)
+![25:30 目标函数旁出现红字 “When to stop?”](slides/21_when_to_stop.webp)
 
 屏幕在目标函数右边加上红字 **“When to stop?”**。现在虽然可以把 on-policy 换成 off-policy，但会遇到前面讲的 Importance Sampling 的 issue：
 
@@ -464,7 +464,7 @@ $$
 
 ### 8.1 PPO：把 KL 当作 penalty 放进目标函数
 
-![27:20 Proximal Policy Optimization (PPO)：J^θ′_PPO(θ) = J^θ′(θ) − β KL(θ, θ′)](slides/22_ppo_objective.jpg)
+![27:20 Proximal Policy Optimization (PPO)：J^θ′_PPO(θ) = J^θ′(θ) − β KL(θ, θ′)](slides/22_ppo_objective.webp)
 
 - PPO 的原始 paper，或它的前身 **TRPO** 的原始 paper，里面写了很多数学式，但**实际上做的事情**就是下面这样；
 - off-policy 方法要 optimize 的是 $J^{\theta'}(\theta)$，但它牵涉到 Importance Sampling，而做 Importance Sampling 时 **$p_\theta$ 不能跟 $p_{\theta'}$ 差太多**：**做 demonstration 的 model 不能跟真正的 model 差太多**；
@@ -488,7 +488,7 @@ $$
 
 ### 8.2 TRPO：把 KL 当作硬约束
 
-![28:40 PPO 与 TRPO 的式子同页对比](slides/23_ppo_trpo_comparison.jpg)
+![28:40 PPO 与 TRPO 的式子同页对比](slides/23_ppo_trpo_comparison.webp)
 
 **PPO 有一个前身叫做 TRPO**（Trust Region Policy Optimization）。屏幕下半部分：
 
@@ -513,7 +513,7 @@ $$
 
 ### 8.3 KL 衡量的是行为上的距离，不是参数上的距离
 
-![31:10 右上角标注：“θ cannot be very different from θ′” 与 “Constraint on behavior not parameters”](slides/24_constraint_on_behavior.jpg)
+![31:10 右上角标注：“θ cannot be very different from θ′” 与 “Constraint on behavior not parameters”](slides/24_constraint_on_behavior.webp)
 
 屏幕右上角逐步出现两行字：
 
@@ -548,9 +548,9 @@ $$
 
 ### 9.1 算法步骤
 
-![32:00 PPO algorithm：初始化 θ⁰，每轮用 θᵏ 收集数据并计算 advantage](slides/25_ppo_algorithm_collect_data.jpg)
+![32:00 PPO algorithm：初始化 θ⁰，每轮用 θᵏ 收集数据并计算 advantage](slides/25_ppo_algorithm_collect_data.webp)
 
-![32:40 PPO algorithm：目标 J^θᵏ(θ) 与 J^θᵏ_PPO(θ)，右侧 “Update parameters several times”](slides/26_ppo_algorithm_update_several_times.jpg)
+![32:40 PPO algorithm：目标 J^θᵏ(θ) 与 J^θᵏ_PPO(θ)，右侧 “Update parameters several times”](slides/26_ppo_algorithm_update_several_times.webp)
 
 屏幕 **PPO algorithm** 逐步出现：
 
@@ -583,7 +583,7 @@ $$
 
 ### 9.2 Adaptive KL Penalty：动态调整 β
 
-![34:40 PPO algorithm 完整页：底部 Adaptive KL Penalty 的两条规则](slides/27_adaptive_kl_penalty.jpg)
+![34:40 PPO algorithm 完整页：底部 Adaptive KL Penalty 的两条规则](slides/27_adaptive_kl_penalty.webp)
 
 PPO 的 paper 里还有 **adaptive KL penalty**。遇到的问题是：**$\beta$ 要设多少？**
 
@@ -611,7 +611,7 @@ PPO 的 paper 里还有 **adaptive KL penalty**。遇到的问题是：**$\beta$
 
 ### 10.1 PPO2 的目标函数
 
-![35:40 PPO2 algorithm 的 clipped 目标函数](slides/28_ppo2_clipped_objective.jpg)
+![35:40 PPO2 algorithm 的 clipped 目标函数](slides/28_ppo2_clipped_objective.webp)
 
 如果觉得算 KL divergence 很复杂，可以用 **PPO2**。屏幕上半部分保留 PPO1 的式子，下半部分是 **PPO2 algorithm**：
 
@@ -645,7 +645,7 @@ $$
 
 ### 10.2 clip 函数的图形
 
-![37:38 clip 函数（蓝色虚线）与未裁剪的比值（绿色对角线）](slides/29_clip_function_and_diagonal.jpg)
+![37:38 clip 函数（蓝色虚线）与未裁剪的比值（绿色对角线）](slides/29_clip_function_and_diagonal.webp)
 
 看第二项到底是什么（动画先只显示求和号与 clip 项，再画出坐标图，然后补回 min 与第一项）：
 
@@ -654,7 +654,7 @@ $$
 - 比值 **大于 $1+\varepsilon$** 时，输出 **$1+\varepsilon$**；**小于 $1-\varepsilon$** 时，输出 **$1-\varepsilon$**；**介于两者之间**时，**输入等于输出**；
 - 所以蓝色虚线是：左侧在 $1-\varepsilon$ 处水平，中间沿对角线上升，右侧在 $1+\varepsilon$ 处水平。
 
-![37:50 clip 曲线（蓝）与对角线（绿）](slides/30_clip_and_unclipped_lines.jpg)
+![37:50 clip 曲线（蓝）与对角线（绿）](slides/30_clip_and_unclipped_lines.webp)
 
 接着加入前面那一项：
 
@@ -665,7 +665,7 @@ $$
 
 ### 10.3 A > 0 与 A < 0 时的红色目标曲线
 
-![39:30 左图 A > 0、右图 A < 0 时 min 之后的红色目标曲线](slides/31_ppo2_min_positive_negative_advantage.jpg)
+![39:30 左图 A > 0、右图 A < 0 时 min 之后的红色目标曲线](slides/31_ppo2_min_positive_negative_advantage.webp)
 
 两张图：
 
@@ -696,7 +696,7 @@ $$
 
 ## 11. 实验结果：PPO 与其他方法在 MuJoCo 上的比较
 
-![41:10 Experimental Results：PPO 论文 Figure 3，多个 MuJoCo 环境上的算法比较](slides/32_experimental_results_mujoco.jpg)
+![41:10 Experimental Results：PPO 论文 Figure 3，多个 MuJoCo 环境上的算法比较](slides/32_experimental_results_mujoco.webp)
 
 最后一页投影片展示**文献上 PPO 与其他方法的比较**。屏幕右上角印出论文链接 **https://arxiv.org/abs/1707.06347**。
 

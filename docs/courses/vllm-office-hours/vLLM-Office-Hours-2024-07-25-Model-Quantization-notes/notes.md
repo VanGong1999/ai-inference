@@ -32,7 +32,7 @@
 
 ## 1. 片头与议程
 
-![标题页：vLLM Open Office Hours 2024-07-25，嘉宾主题 Model Quantization](slides/01_title.jpg)
+![标题页：vLLM Open Office Hours 2024-07-25，嘉宾主题 Model Quantization](slides/01_title.webp)
 
 本场是 Neural Magic 主办的双周 **vLLM Open Office Hours**。结构是：
 
@@ -48,7 +48,7 @@
 
 ## 2. vLLM 速览
 
-![About vLLM：模型、硬件、优化覆盖](slides/02_about_vllm.jpg)
+![About vLLM：模型、硬件、优化覆盖](slides/02_about_vllm.webp)
 
 **一句话**：vLLM 是开源（**Apache 2.0**）的 **LLM 推理与 serving** 库，目标是 **fast and easy-to-use**。
 
@@ -74,7 +74,7 @@
 
 ## 3. Neural Magic 与 nm-vllm
 
-![About Neural Magic：nm-vllm 企业发行版架构](slides/03_about_neural_magic.jpg)
+![About Neural Magic：nm-vllm 企业发行版架构](slides/03_about_neural_magic.webp)
 
 主持人 Michael 说明：本场几位（口播还提到 Sasa / Eldar）来自 **Neural Magic**——vLLM 的重要商业贡献方之一。
 
@@ -91,7 +91,7 @@
 
 ## 4. vLLM v0.5.2 / v0.5.3 更新
 
-![Whats New in vLLM v0.5.2 and v0.5.3 四象限](slides/04_whats_new_v052_v053.jpg)
+![Whats New in vLLM v0.5.2 and v0.5.3 四象限](slides/04_whats_new_v052_v053.webp)
 
 口播：通常约 **两周一个 release**，当时因「模型发布潮」一度接近 **每周发版**。幻灯片四块（数字 / PR 号以屏幕为准）：
 
@@ -128,7 +128,7 @@
 
 ## 5. 嘉宾专题：为何量化
 
-![Guest topic agenda：本讲覆盖 when/why/how、llm-compressor、SOTA 开源压缩模型](slides/05_guest_topic_agenda.jpg)
+![Guest topic agenda：本讲覆盖 when/why/how、llm-compressor、SOTA 开源压缩模型](slides/05_guest_topic_agenda.webp)
 
 Eldar 明确本讲 **是什么 / 不是什么**：
 
@@ -142,7 +142,7 @@ Eldar 明确本讲 **是什么 / 不是什么**：
 
 - 把野外所有量化技巧做成深度 tutorial（有需求可再开）
 
-![Why Model Quantization：收益列表 + 70B/405B 显存草算](slides/06_why_quantization_napkin.jpg)
+![Why Model Quantization：收益列表 + 70B/405B 显存草算](slides/06_why_quantization_napkin.webp)
 
 ### 量化能带来什么
 
@@ -185,7 +185,7 @@ Eldar 明确本讲 **是什么 / 不是什么**：
 
 量化选型被拆成流水线：**先想清楚部署画像与硬件，再选 scheme，再用工具落地。**
 
-![Step 1 左半：Online vs Offline](slides/07_step1_online_offline.jpg)
+![Step 1 左半：Online vs Offline](slides/07_step1_online_offline.webp)
 
 ### 问题 1：Online 还是 Offline inference？
 
@@ -204,7 +204,7 @@ Eldar 明确本讲 **是什么 / 不是什么**：
 
 进阶口播：**单路** online 偏 memory-bound；若 **多路并发（multi-stream）** 把 GPU 算力吃满，画像会 **更接近 offline**。
 
-![Step 1 完整：Online/Offline + GPU 代际](slides/08_step1_two_questions.jpg)
+![Step 1 完整：Online/Offline + GPU 代际](slides/08_step1_two_questions.webp)
 
 ### 问题 2：手里有什么 GPU？
 
@@ -219,7 +219,7 @@ Eldar 明确本讲 **是什么 / 不是什么**：
 
 ## 7. Step 2：选择合适的量化方案
 
-![Step 2：Online 用例 → Weight-only（W8A16 / W4A16）](slides/09_step2_online_scheme.jpg)
+![Step 2：Online 用例 → Weight-only（W8A16 / W4A16）](slides/09_step2_online_scheme.webp)
 
 ### Online 示例 → **Weight-only**
 
@@ -233,7 +233,7 @@ Eldar 明确本讲 **是什么 / 不是什么**：
   - Activations → 全精度（FP16）  
 - **Why？** 少搬权重比特；算力在全精度上相对「免费」
 
-![Step 2：Online vs Offline 对照表](slides/10_step2_online_offline_schemes.jpg)
+![Step 2：Online vs Offline 对照表](slides/10_step2_online_offline_schemes.webp)
 
 ### Offline 示例 → **Weight-and-activation（W8A8）**
 
@@ -249,7 +249,7 @@ Eldar 明确本讲 **是什么 / 不是什么**：
 
 ## 8. Step 3：用 llm-compressor 落地
 
-![llm-compressor 总览：HF 模型 + 数据集 → Safetensors → vLLM](slides/11_llm_compressor_overview.jpg)
+![llm-compressor 总览：HF 模型 + 数据集 → Safetensors → vLLM](slides/11_llm_compressor_overview.webp)
 
 ### 动机
 
@@ -268,7 +268,7 @@ Eldar 明确本讲 **是什么 / 不是什么**：
 
 ### 当前支持的压缩 scheme / 算法
 
-![Supported compression schemes and algorithms](slides/12_schemes_and_algorithms.jpg)
+![Supported compression schemes and algorithms](slides/12_schemes_and_algorithms.webp)
 
 **Schemes（屏幕）**
 
@@ -294,7 +294,7 @@ Eldar 明确本讲 **是什么 / 不是什么**：
 
 ### 9.1 INT4 Weight-Only（W4A16）——GPTQ
 
-![INT4 W4A16：Step 1 oneshot + GPTQModifier](slides/13_int4_w4a16_step1.jpg)
+![INT4 W4A16：Step 1 oneshot + GPTQModifier](slides/13_int4_w4a16_step1.webp)
 
 核心模式（以屏幕代码为准）：
 
@@ -325,7 +325,7 @@ oneshot(
 
 ### 9.2 INT8 Weight-and-Activation（W8A8）——SmoothQuant + GPTQ
 
-![INT8 W8A8：SmoothQuantModifier + GPTQModifier](slides/14_int8_w8a8_step1.jpg)
+![INT8 W8A8：SmoothQuantModifier + GPTQModifier](slides/14_int8_w8a8_step1.webp)
 
 相对 W4A16，**几乎只改 recipe**：
 
@@ -353,7 +353,7 @@ tokenizer.save_pretrained(SAVE_DIR)
 
 ### 9.3 FP8 Weight-and-Activation——QuantizationModifier
 
-![FP8 Step 1](slides/15_fp8_step1.jpg)
+![FP8 Step 1](slides/15_fp8_step1.webp)
 
 ```python
 from llmcompressor.transformers import oneshot
@@ -374,7 +374,7 @@ tokenizer.save_pretrained(SAVE_DIR)
 
 ### 9.4 Step 2：用 lm-evaluation-harness 评测（强烈推荐）
 
-![FP8：量化 + lm_eval](slides/16_fp8_step1_step2_eval.jpg)
+![FP8：量化 + lm_eval](slides/16_fp8_step1_step2_eval.webp)
 
 团队吐槽：HF 上很多量化模型 **缺评测**。`llm-compressor` 流程里可直接接上流行的 **`lm-evaluation-harness`**，并指定 **vLLM** 后端：
 
@@ -389,7 +389,7 @@ lm_eval --model vllm \
 
 ### 9.5 Step 3：vLLM 部署
 
-![FP8 三步完整：quantize → eval → vLLM.generate](slides/17_fp8_three_steps.jpg)
+![FP8 三步完整：quantize → eval → vLLM.generate](slides/17_fp8_three_steps.webp)
 
 ```python
 from vllm import LLM
@@ -405,7 +405,7 @@ output = model.generate("I love 4 bit models because")
 
 ## 10. 现成量化模型与 Llama 3.1 加餐
 
-![Where to Start：INT4 / INT8 / FP8 集合](slides/18_where_to_start_collections.jpg)
+![Where to Start：INT4 / INT8 / FP8 集合](slides/18_where_to_start_collections.webp)
 
 入口：[https://huggingface.co/neuralmagic](https://huggingface.co/neuralmagic)
 
@@ -421,9 +421,9 @@ output = model.generate("I love 4 bit models because")
 
 ### Bonus：Llama 3.1 刚发布时的量化冲刺
 
-![Bonus：Llama-3.1-8B 多种格式](slides/19_bonus_llama31_8b.jpg)
+![Bonus：Llama-3.1-8B 多种格式](slides/19_bonus_llama31_8b.webp)
 
-![Bonus：补上 70B FP8 变体](slides/20_bonus_llama31_8b_70b.jpg)
+![Bonus：补上 70B FP8 变体](slides/20_bonus_llama31_8b_70b.webp)
 
 
 Meta 发布 Llama 3.1（8B / 70B / 405B）后，团队加班推出可 **开箱即用** 的量化版。8B 示例（屏幕）：
@@ -439,7 +439,7 @@ Meta 发布 Llama 3.1（8B / 70B / 405B）后，团队加班推出可 **开箱�
 
 ## 11. 性能对比：ITL vs 请求速率
 
-![双图：A100 上 Llama3-8B；L40s 上 Llama3.1-8B 的 ITL 曲线](slides/21_benchmarks_itl.jpg)
+![双图：A100 上 Llama3-8B；L40s 上 Llama3.1-8B 的 ITL 曲线](slides/21_benchmarks_itl.webp)
 
 Michael：**不要把两张图当圣经**，但可用来建立直觉。纵轴 **Average ITL（ms，越低越好）**，横轴 **User requests/sec**。
 
@@ -466,7 +466,7 @@ Michael：**不要把两张图当圣经**，但可用来建立直觉。纵轴 **
 
 ## 12. Q&A 全记录
 
-![Lets Get to Your Questions](slides/22_qa_slide.jpg)
+![Lets Get to Your Questions](slides/22_qa_slide.webp)
 
 以下按场上顺序整理（ASR 专名已按常识校正，无法核对处标「以屏幕/issue 为准」）。
 
@@ -536,7 +536,7 @@ Eldar：最近合入的 **CPU offload** 是他们能在 **单机** 上推进 405
 
 ### 12.9 收尾号召
 
-![Get Involved With the Community](slides/23_closing.jpg)
+![Get Involved With the Community](slides/23_closing.webp)
 
 - 找 **good first issue**，做 example / demo
 - 给 Office Hours 反馈（录像会邮件发送）

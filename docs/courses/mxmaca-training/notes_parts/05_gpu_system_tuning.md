@@ -41,7 +41,7 @@
 
 任务栏可见主机 `root@openhydra-deploy-yandezheng-7f946dc8c-bfzn1`，路径 `~/notebook/mxmaca/doc`。部分子弹小字在 59% 缩放下略糊，以截图为准。
 
-![Part 4 封面与 WHAT IS MXMACA，计数已是 1 斜杠 40](../slides/05/05_0000_Part4_标题_WHAT_IS_MXMACA.png)
+![Part 4 封面与 WHAT IS MXMACA，计数已是 1 斜杠 40](../slides/05/05_0000_Part4_标题_WHAT_IS_MXMACA.webp)
 
 约 0:07–0:22 仍在同一开场双页附近。约 0:14 左侧曾露出 demo 目录。约 0:22 叠字可见「异构计算系统级的」。
 
@@ -71,13 +71,13 @@
 
 下页 **PyTorch结构图**：顶层椭圆为 `torch`、`torch.autograd`、`torch.nn`、`torch.multiprocessing`、`torch.utils`，标注 Python library components，汇入绿色的 **Python API**（旁注 **Top-level API**）。中层是 **Mid-level Engine**：Autograd C++、ATen C++、JIT C++。底层 Low-level Library 在这一帧被叠字挡住一部分，可见 TH C、THC CUDA 一类字样。右上角有 AMD、AWS、Google Cloud 等云厂商 logo。小字以截图为准。
 
-![6-40 PyTorch 对比表与结构图，叠字编程技巧和系统性能优化一些要点](../slides/05/05_0100_编程技巧和系统性能优化一些要点.png)
+![6-40 PyTorch 对比表与结构图，叠字编程技巧和系统性能优化一些要点](../slides/05/05_0100_编程技巧和系统性能优化一些要点.webp)
 
 约 1:11 起进入 **PyTorch C++ inline extension** 相关页。约 1:32 叠字「**底层库则是用C**」。约 1:41 叠字「**PyTorch打败TensorFlow的原因**」。幻灯说明：**Eager 模式提高了灵活性和可用性**（帮助 PyTorch 打败 TensorFlow）；算子增加使建模更容易，缺点是几年内激增到 **2,000 多个**算子。画面里对照了 Eager 图与 PyTorch 2.0 的 Trace and Compile / Cache / Compiled Graph。约 2:07 叠字提到「把一些性能瓶颈部分」；约 2:14「通过Cpp扩展加速」；约 2:34「**激增到2000多个**」。
 
-![PyTorch 打败 TensorFlow 原因与 Eager 模式](../slides/05/05_0141_PyTorch打败TensorFlow的原因.png)
+![PyTorch 打败 TensorFlow 原因与 Eager 模式](../slides/05/05_0141_PyTorch打败TensorFlow的原因.webp)
 
-![算子激增到 2000 多个](../slides/05/05_0234_激增到2000多个.png)
+![算子激增到 2000 多个](../slides/05/05_0234_激增到2000多个.webp)
 
 ---
 
@@ -105,7 +105,7 @@
 
 约 3:02 叠字「**项重要技术**」（前半被裁）。约 3:11 叠字「用于动态优化和即时编译」。约 3:20 的抓拍文件名里出现 PrimTorch，但清晰画面仍停在 **9/40** 这一页（四项技术列表里可以看到 PrimTorch 这一条），**没有单独截到 PrimTorch 的专页正文**。
 
-![9-40 PyTorch性能优化与 Torch Dynamo，列出四项重要技术](../slides/05/05_0302_PyTorch2.0的四项重要技术.png)
+![9-40 PyTorch性能优化与 Torch Dynamo，列出四项重要技术](../slides/05/05_0302_PyTorch2.0的四项重要技术.webp)
 
 约 3:38，PPT **10 / 40**。上页是完整的 Torch Dynamo 对照图。下页是 **PyTorch 2.0重要技术2 – AOTAutograd**：
 
@@ -114,7 +114,7 @@
 
 叠字可见「细讲解」（「分别进行了详细讲解」一类，前半被裁）。
 
-![10-40 Torch Dynamo 全图与 AOTAutograd，屏幕写作 backwards pas](../slides/05/05_0338_分别进行了详细讲解_AOTAutograd.png)
+![10-40 Torch Dynamo 全图与 AOTAutograd，屏幕写作 backwards pas](../slides/05/05_0338_分别进行了详细讲解_AOTAutograd.webp)
 
 约 **3:38–3:54**，官方时间连续前进，下一张清晰帧已经是 **14 / 40**「Training & Testing Neural Networks - in PyTorch」。也就是说，作为顶部页码的 11、12、13 页（按结构很可能是 PrimTorch、TorchInductor 的细部页）**没有单独截到完整页**。下文不根据文件名或其它讲义去补写这些未看清的页面。
 
@@ -128,27 +128,27 @@
 
 下页：**Step 2. `torch.nn.Module`**。示例 Linear Layer（Fully-connected Layer），`nn.Linear(in_features, out_features)`，图中 Input Tensor 标 `* x 32`，经过 `nn.Linear(32, 64)` 得到 Output Tensor `* x 64`，并注明第一维可为任意 batch。左侧还有 Define Neural Network / Loss Function / Optimization Algorithm 指向 Training 的总流程图，这一帧大部分被叠字挡住。
 
-![14-40 训练与测试神经网络，Step 1 Dataset 与 Step 2 Module](../slides/05/05_0354_完成训练任务的5个关键步骤.png)
+![14-40 训练与测试神经网络，Step 1 Dataset 与 Step 2 Module](../slides/05/05_0354_完成训练任务的5个关键步骤.webp)
 
 随后用**粉色文档叠页**讲解预处理、损失函数、优化器、学习率调度器。正文从画面可见处抄录；上沿若被裁掉单独标题，则以截图为准。
 
 约 4:04，叠页讲**预处理（Preprocess）**，可见条目包括：归一化、均值化/中心化、数据增强、尺寸调整、裁剪、填充。
 
-![粉色叠页：预处理](../slides/05/05_0404_预处理Preprocess叠页.png)
+![粉色叠页：预处理](../slides/05/05_0404_预处理Preprocess叠页.webp)
 
 约 4:25 仍是预处理叠页，背景已翻到损失函数 / Step 3 一带。约 4:40–4:50 出现「**Main Types of Neural Networks**」示意图，版权行可见 **Towards AI Co. - Pratik Shukla, Roberto Iriondo**，以及 `https://towardsai.net/neural-networks-topologies`、`pub@towardsai.net`。叠字「**神经网络模型**」，随后「**时序预测可能使RNN等**」。
 
-![Main Types of Neural Networks 图，叠字神经网络模型](../slides/05/05_0440_神经网络模型_Main_Types.png)
+![Main Types of Neural Networks 图，叠字神经网络模型](../slides/05/05_0440_神经网络模型_Main_Types.webp)
 
-![叠字：时序预测可能使RNN等](../slides/05/05_0450_时序预测可能使RNN等.png)
+![叠字：时序预测可能使RNN等](../slides/05/05_0450_时序预测可能使RNN等.webp)
 
 约 5:01–5:11，粉色叠页讲**损失函数（Loss）**用途，可见：评估性能、指导参数更新、选择优化方向、防止过拟合和欠拟合、支持多任务学习。背景页还出现 MSELoss / CrossEntropyLoss 以及训练流程。约 5:23，粉色叠页讲**优化器（Optimizer）**，可见：**SGD、动量、AdaGrad、RMSProp、Adam、AdaDelta**。
 
-![粉色叠页：优化器](../slides/05/05_0523_优化器Optimizer叠页.png)
+![粉色叠页：优化器](../slides/05/05_0523_优化器Optimizer叠页.webp)
 
 约 5:31，PPT 已翻到「**第11章: Torch Part#1 C++ inline extension**」的章标题页，但画面上仍叠着学习率内容。约 5:52，粉色叠页讲**学习率调度器**，可见：**StepLR、ExponentialLR、ReduceLROnPlateau、CosineAnnealingLR、CyclicLR、OneCycleLR**。
 
-![粉色叠页：学习率调度器](../slides/05/05_0552_学习率调度器叠页.png)
+![粉色叠页：学习率调度器](../slides/05/05_0552_学习率调度器叠页.webp)
 
 训练五步在后续总流程图里还会再次出现：**Step 3** 损失（MSELoss / CrossEntropyLoss）、**Optimization Algorithm**、**Step 5 Entire Procedure**（train / eval / test 代码框）。幻灯页脚曾见到约 printed 18 一类页码，以截图为准。
 
@@ -163,7 +163,7 @@
 - **Mid-level**：Autograd C++、ATEN C++、memory allocator、Dynamo+Inductor
 - 再往下的 Low-level 在下一帧完整露出
 
-![19-40 第11章 Part1 与 MXMACA PyTorch Overview 上半](../slides/05/05_0602_MXMACA_PyTorch_Overview.png)
+![19-40 第11章 Part1 与 MXMACA PyTorch Overview 上半](../slides/05/05_0602_MXMACA_PyTorch_Overview.webp)
 
 约 6:21，PPT **20 / 40**。上页 Overview 补全 **Low-level**：`maca kernels`、`pytorch origin kernels`（按屏幕拼写 origin）、`mcTriton`。下页标题是 **MXMACA PyTorch Adaption**——屏幕如此拼写，下文保持 **Adaption**，不改成 Adaptation。叠字「也支持我们GPU程序员」。栈图自上而下：
 
@@ -173,13 +173,13 @@
 
 左侧栈名在这一帧看起来像 **MACAMACA PyTorch**（不是清晰的 MXMACA PyTorch），以截图为准，不改正文。
 
-![20-40 Overview 的 Low-level 与 MXMACA PyTorch Adaption](../slides/05/05_0621_也支持我们GPU程序员_Adaption.png)
+![20-40 Overview 的 Low-level 与 MXMACA PyTorch Adaption](../slides/05/05_0621_也支持我们GPU程序员_Adaption.webp)
 
 约 6:34 叠字「这是MXMACA适配PyTorch的架构框图」。约 6:46–6:55，PPT **21–22 / 40** 一带进入 Demo / Practice：下载 Demo 并进入 `"11_torch"`；Configure environment variables；Run python program（举例子目录 `"01"`）；Copy output to /tmp；sftp 下载查看 `sample_gpu.png`；`sample.jpg --Mean filter--> sample_gpu.png`。约 6:46 叠字提到「PyTorch的Cpp inline extension技术」；约 6:55「一些计算密集型任务」。
 
 约 **7:06**，画面仍在 **22 / 40**，但缩放从 **59%** 变成 **54%**，会话切到后面的 `-z9rng` 主机。叠字「**进入11_torch 01目录**」。这次剪辑在已保存帧里**没有**把总页数从 41 改成 40——开场就已经是 /40。
 
-![7:06 剪辑后仍是 22-40，进入 11_torch 的 01 目录](../slides/05/05_0706_进入11_torch_01目录.png)
+![7:06 剪辑后仍是 22-40，进入 11_torch 的 01 目录](../slides/05/05_0706_进入11_torch_01目录.webp)
 
 
 ---
@@ -200,9 +200,9 @@ __global__ void image_mean_filter_radius_3_kernel
 
 **本场没有清楚看到对 `01` 目录执行 `python main.py`。** 随后改以 **`02`** 作为现场例子。
 
-![01 目录 main.py，注释写 cu、实际加载 maca 文件](../slides/05/05_0719_这里面写的几行代码_main_py.png)
+![01 目录 main.py，注释写 cu、实际加载 maca 文件](../slides/05/05_0719_这里面写的几行代码_main_py.webp)
 
-![mean_filter_kernel.maca 中的 3x3 均值滤波核](../slides/05/05_0740_mean_filter_kernel_maca代码.png)
+![mean_filter_kernel.maca 中的 3x3 均值滤波核](../slides/05/05_0740_mean_filter_kernel_maca代码.webp)
 
 ### 6.2 以 `02` 为例：配置环境变量并运行均值滤波
 
@@ -219,7 +219,7 @@ export CUCC_PATH=/opt/maca/tools/cu-bridge/
 export PATH=${CUCC_PATH}/tools:${CUCC_PATH}/bin:${PATH}
 ```
 
-![配置 MACA 与 CUDA 相关环境变量](../slides/05/05_0850_配置MACA与CUDA环境变量.png)
+![配置 MACA 与 CUDA 相关环境变量](../slides/05/05_0850_配置MACA与CUDA环境变量.webp)
 
 约 9:00 `ls` 可见 `main.py`。约 9:19，在 **`02`** 下现场执行 `python main.py`，终端输出（按屏幕）：
 
@@ -227,7 +227,7 @@ export PATH=${CUCC_PATH}/tools:${CUCC_PATH}/bin:${PATH}
 - Output 同行尺寸同样是 3×1080×1920、`torch.uint8`
 - 写出 `sample_gpu.png`
 
-![02 目录现场运行 python main.py，写出 sample_gpu.png](../slides/05/05_0919_python_main_输出sample_gpu.png)
+![02 目录现场运行 python main.py，写出 sample_gpu.png](../slides/05/05_0919_python_main_输出sample_gpu.webp)
 
 ### 6.3 `21`：`torch.profiler` 表与 tracing
 
@@ -246,13 +246,13 @@ prof.key_averages().table(sort_by=self.cuda_time_total, row_limit=-1)
 
 `image_mean_filter_radius_3_kernel` 一行可见：**CUDA total 1.748ms**、**avg 349.600us**、**5 calls**、**Self CUDA 57.77%**。STAGE 时间戳为 **2025-06-02 19:21:22.780**（这是 `-z9rng` 会话，日期是 6 月 2 日，不是后面 CNN 训练的 6 月 3 日）。随后生成 `Torch_trace_5.json` / `Torch_trace_10.json` 一类文件。
 
-![21 目录 profiler 表，CUDA time avg 与均值滤波核](../slides/05/05_1041_CUDA_time_avg排名靠前.png)
+![21 目录 profiler 表，CUDA time avg 与均值滤波核](../slides/05/05_1041_CUDA_time_avg排名靠前.webp)
 
 约 10:50–11:09，准备把 trace 下载下来，用浏览器 tracing 打开。叠字先提到 **chrome://tracing**；实际主窗口随后是 **edge://tracing**。约 11:16 载入刚下载的 trace。约 11:22–11:34 叠字讲解时间线操作：「键盘上打游戏常用的」；「**AD进行左移右移**」；「**WS进行放大缩小**」。
 
 约 11:42，选中 `image_mean_filter_radius_3_kernel`。时间线上 stream 0 可见该 kernel 与 `vectorized_elementwise` / `void at::native::vec...` 交替出现。选中该 kernel 时，属性面板可见 **Start 67.271 ms**、**Wall Duration 0.359 ms**，device 0、stream 0。叠字「**观察他的详细执行情况**」挡住了寄存器 / 共享内存等若干项，这些被挡住的数字不以「已核实」写出。约 11:49–11:55 叠字「以及它的一些」「资源占用」。
 
-![edge tracing 时间线，叠字观察他的详细执行情况](../slides/05/05_1142_观察他的详细执行情况.png)
+![edge tracing 时间线，叠字观察他的详细执行情况](../slides/05/05_1142_观察他的详细执行情况.webp)
 
 约 12:09 叠字「Torch inline extension的profiling」。约 **12:09–12:17** 又是一段连续播放但未单独截到过渡页的窗口。12:17 清晰帧已经是 **27 / 40**。按双页视图，26 页很可能已经作为 25 页的下半出现过，但不能把未截到的顶部 26/40 当成已经精读的专页，也不补写未出现的正文。
 
@@ -262,7 +262,7 @@ prof.key_averages().table(sort_by=self.cuda_time_total, row_limit=-1)
 
 约 12:17，PPT **27 / 40**，缩放 **54%**。上页章标题：**第11章: Torch**，副标题 **Part#2 AI训练和训练性能优化**。下页是 **PyTorch Training Neural Networks** 总流程：Define Neural Network、Loss Function、Optimization Algorithm 指向红色 Training，再与 Validation、Testing 并列；Load Data 在上方。标注 **Step 5 Entire Procedure**，并带 train / eval / test 代码框。叠字可见「化的一个部分」。主机仍是 `-z9rng`。
 
-![27-40 第11章 Part2 章标题与训练总流程](../slides/05/05_1217_第11章Part2_AI训练和训练性能优化.png)
+![27-40 第11章 Part2 章标题与训练总流程](../slides/05/05_1217_第11章Part2_AI训练和训练性能优化.webp)
 
 约 12:24–12:37 关掉上一窗口、再开新 Terminal，目录回到 `11_torch`。约 12:44 叠字「完成一个PyTorch训练的神经网络」。约 12:52 打开 `main_v0.py`。约 13:00，PPT **28 / 40**，下页标题「**创建一个常见的 CNN 分类模型训练代码**」，叠字同样是这句话。左侧 `11_torch/100` 可见：`data/`、`logs/`、`main_v0.py`、`main_v0_memviz.py`、`main_v0_profiling.py`、以及 `main_v1_profiling.py`、`main_v2_profiling.py`、`main_v3_profiling.py` 等（带 nvtx 的副本在树里也曾出现）。工作区名可见 **MXMACA-COURSES-ZJU**；仓库链接在后续幻灯里写作 gitee 上的 `Inkstoneydz/mxmaca-courses-zju`（有的路径也曾见到 `tristoney/mxmaca-courses-dlx` 一类写法，以各帧截图为准）。
 
@@ -295,13 +295,13 @@ class ClassificationModel(torch.nn.Module):
 
 后面 DataLoader 在不同副本里的 `batch_size` 不完全一样：有的视图曾见到 `batch_size=32`；后面 `main_v0_profiling.py` 与 v1 差分里清晰见到 **`batch_size=16`**，profiling 副本里还可见 `img_size=320`。各以对应截图为准，不把它们合成一个「唯一正确」的超参。
 
-![100 目录 main_v0.py 与常见的 CNN 分类模型训练代码页](../slides/05/05_1300_常见的CNN分类模型训练代码.png)
+![100 目录 main_v0.py 与常见的 CNN 分类模型训练代码页](../slides/05/05_1300_常见的CNN分类模型训练代码.webp)
 
 约 13:09 叠字「为了训练的时间最短」。约 13:18「MXMACA实验平台一起动手实践一下」。约 **13:31**，画面已切到主机 **`-wcs78`**，缩放 **55%**，`cd` 进入 `100`。约 13:39 提到 torch 的 README。约 13:54–14:11 讲训练数据集：公共数据集目录 **`/dataset-public/`** 下可见 `cifar-10-batches-py`、`coco` 等；`/100/data/` 里也有 `cifar-10-batches-py`。叠字「**我们试验平台的数据集在**」（「试验」按屏幕，不改成「实验」）。
 
-![叠字：我们试验平台的数据集在](../slides/05/05_1403_我们试验平台的数据集在.png)
+![叠字：我们试验平台的数据集在](../slides/05/05_1403_我们试验平台的数据集在.webp)
 
-![dataset-public 下的 cifar-10 数据](../slides/05/05_1411_dataset_public_cifar10.png)
+![dataset-public 下的 cifar-10 数据](../slides/05/05_1411_dataset_public_cifar10.webp)
 
 约 14:26 叠字「然后就是启动训练」。约 14:36 执行 `python main_v0.py`，Device cuda，日期 **2025-06-03**。完整训练起止与损失如下（**按终端放大后的数字抄录，保留全部小数**）：
 
@@ -318,7 +318,7 @@ Training time is 55868.414640426636ms
 
 约 14:54 叠字「可以看到该训练过程正常完成」。右侧幻灯「运行训练代码」页里嵌的是另一次示例日志：提示符写作 `(base) root@vf1-pod0:~/mxmaca-courses-zju/demo/11_torch/100#`，日期是 **2024-12-13**，示例 Training time 行约为 **69770.65901620483ms**（小字末位以截图为准）。那是幻灯里的预印输出，**不是本场终端的 55868.414640426636ms**。
 
-![现场 main_v0.py 五个 epoch 训练完成](../slides/05/05_1454_可以看到该训练过程正常完成.png)
+![现场 main_v0.py 五个 epoch 训练完成](../slides/05/05_1454_可以看到该训练过程正常完成.webp)
 
 ---
 
@@ -331,9 +331,9 @@ Training time is 55868.414640426636ms
 - 修改后的代码位置指向 gitee 上 `.../demo/11_torch/100/main_v0_profiling.py`。
 - **Profiling参数** 条目前半可见 `activities`（记录哪些设备的性能数据，如 ProfilerActivity.CPU、ProfilerActivity.CUDA）、`schedule`（通过定义 wait、warmup、active、repeat 控制采集时机）等。约 15:21 叠字「给出了各个profiling参数的讲解」，后半条目被叠字挡住，以截图为准。
 
-![31-40 运行训练代码示例日志与 profiling 参数说明](../slides/05/05_1506_main_v0_profiling_py.png)
+![31-40 运行训练代码示例日志与 profiling 参数说明](../slides/05/05_1506_main_v0_profiling_py.webp)
 
-![叠字：给出了各个profiling参数的讲解](../slides/05/05_1521_给出了各个profiling参数的讲解.png)
+![叠字：给出了各个profiling参数的讲解](../slides/05/05_1521_给出了各个profiling参数的讲解.webp)
 
 约 15:29 叠字「训练性能数据采集」。现场执行 `python main_v0_profiling.py`：
 
@@ -358,7 +358,7 @@ STAGE 行可见 Warm Up / Collection / Post Processing，并写出 `logs/classif
 
 叠字先是「**主要的时间是在这个**」，稍后对比时又写出「**它是699.9毫秒**」。面板精确值与叠字约数并存，**不把它们调成同一个数**。时间线上主 Python 线程（pid 可见 1090）有大量 `torchvision` transform、`aten::copy` / `aten::clone`；另有线程 1235。GPU stream 0 上可见卷积、ReLU、max pool 等色块。
 
-![v0.json 时间线，ProfilerStep2 面板 699.504 ms](../slides/05/05_1631_主要的时间是在这个_v0时间线.png)
+![v0.json 时间线，ProfilerStep2 面板 699.504 ms](../slides/05/05_1631_主要的时间是在这个_v0时间线.webp)
 
 约 16:43，PPT 来到 **34 / 40** 一带「**AI训练性能优化示例 (1/3)**」。约 16:52 叠字「就是在优化Data Loader」。
 
@@ -385,7 +385,7 @@ ds, batch_size=16, shuffle=True, num_workers=2)
 
 也就是相对 v0 **增加 `num_workers=2`**。此时 PPT 仍在 **34 / 40**，「AI训练性能优化示例 (1/3)」。Python 解释器状态栏可见 3.8.10 64-bit。终端里仍保留着刚才 v0 profiling 的 **7170.163436694946ms**。
 
-![v1 相对 v0 增加 num_workers=2 的差分](../slides/05/05_1712_v1_num_workers差分.png)
+![v1 相对 v0 增加 num_workers=2 的差分](../slides/05/05_1712_v1_num_workers差分.webp)
 
 随后执行 `python main_v1_profiling.py`：
 
@@ -405,9 +405,9 @@ train profiling time is 4974.73669052124ms
 
 叠字：「**我们看到这个ProfilerStep#2**」。约 18:18 画面回到 v0 时间线做对比，面板仍是 **699.504 ms**，叠字「**它是699.9毫秒**」。
 
-![v1.json 时间线，ProfilerStep2 面板 230.772 ms](../slides/05/05_1806_v1_ProfilerStep2时间线.png)
+![v1.json 时间线，ProfilerStep2 面板 230.772 ms](../slides/05/05_1806_v1_ProfilerStep2时间线.webp)
 
-![对比时回到 v0，叠字它是 699.9 毫秒](../slides/05/05_1818_它是699.9毫秒_v0对比.png)
+![对比时回到 v0，叠字它是 699.9 毫秒](../slides/05/05_1818_它是699.9毫秒_v0对比.webp)
 
 ### 9.2 v2：再增加 `pin_memory=True`
 
@@ -425,7 +425,7 @@ train profiling time is 4974.73669052124ms
 
 也就是相对 v1 **再增加 `pin_memory=True`**。叠字「**只是我们增加了一个新的**」。此时 PPT **35 / 40**：上页示例 (1/3)，下页示例 (2/3)。
 
-![v2 相对 v1 增加 pin_memory=True](../slides/05/05_1857_v2增加pin_memory.png)
+![v2 相对 v1 增加 pin_memory=True](../slides/05/05_1857_v2增加pin_memory.webp)
 
 执行 `python main_v2_profiling.py`：
 
@@ -438,7 +438,7 @@ train profiling time is 4675.509214401245ms
 
 约 19:24 叠字「v2的性能采集数据我们也生成了」。约 19:35 终端里可以同时看到 v1 的 **4974.73669052124ms** 与 v2 的 **4675.509214401245ms**。
 
-![终端同时可见 v1 4974.73669052124ms 与 v2 4675.509214401245ms](../slides/05/05_1935_v2耗时4675ms.png)
+![终端同时可见 v1 4974.73669052124ms 与 v2 4675.509214401245ms](../slides/05/05_1935_v2耗时4675ms.webp)
 
 约 20:00，标签为 **v2.json**。选中 **ProfilerStep#2**：
 
@@ -448,11 +448,11 @@ train profiling time is 4675.509214401245ms
 
 叠字：「**ProfilerStep#2的执行时间是253.45毫秒**」。面板精确值与叠字约数再次不完全相同，并存记录。时间线上 worker 线程里可以读到 `pin_memory` 相关跨度。
 
-![v2.json 时间线，面板 Wall Duration 253.458 ms，叠字 253.45 毫秒](../slides/05/05_2000_v2_ProfilerStep2_253ms.png)
+![v2.json 时间线，面板 Wall Duration 253.458 ms，叠字 253.45 毫秒](../slides/05/05_2000_v2_ProfilerStep2_253ms.webp)
 
 约 20:13，叠字变成「**258.7毫秒有了进一步的提升**」，但这一帧清晰可见的 tracing 标签仍是 **v1.json**，面板仍是 **230.772 ms**（Start 0.409 ms）。**258.7 这一叠字与当时面板数字对不上**，只转写，不调合，也不把它当成 v2 或 v3 的 ProfilerStep 时长。
 
-![叠字 258.7 毫秒，当时标签仍是 v1.json、面板 230.772 ms](../slides/05/05_2013_258.7毫秒有了进一步的提升.png)
+![叠字 258.7 毫秒，当时标签仍是 v1.json、面板 230.772 ms](../slides/05/05_2013_258.7毫秒有了进一步的提升.webp)
 
 约 20:24，PPT **36 / 40**。上页仍是「AI训练性能优化示例 (2/3)」，下页是「**锁页内存与数据交互**」：
 
@@ -464,7 +464,7 @@ train profiling time is 4675.509214401245ms
 - **原理：禁止CPU页交换**
 - 示意图对照 **Pageable Memory** 经 Page-Locked Memory（temporary）再到 Device **Global Memory (HBM)** 的 Pageable Data Transfer，与直接从 **Page-Locked Memory** 到 HBM 的 Pinned Data Transfer
 
-![36-40 锁页内存与数据交互，以及示例 2 斜杠 3](../slides/05/05_2024_pinned_memory_锁页内存.png)
+![36-40 锁页内存与数据交互，以及示例 2 斜杠 3](../slides/05/05_2024_pinned_memory_锁页内存.webp)
 
 ### 9.3 v3：`.to(device, non_blocking=True)`
 
@@ -482,7 +482,7 @@ y = data[1].to(device, non_blocking=True)
 
 也就是相对 v2，在拷到设备时加上 **`non_blocking=True`**。
 
-![v3 在 to device 时增加 non_blocking=True；PPT 示例 3 斜杠 3](../slides/05/05_2056_v3增加non_blocking.png)
+![v3 在 to device 时增加 non_blocking=True；PPT 示例 3 斜杠 3](../slides/05/05_2056_v3增加non_blocking.webp)
 
 约 21:06 叠字「启用non_blocking配置」。约 21:17 执行 `python main_v3_profiling.py`：
 
@@ -506,7 +506,7 @@ train profiling time is 4935.737609863281ms
 
 对话框里还留着 6 月 2 日的 `Torch_trace_...`（19:22）以及更早一批 v0/v1/v2 副本。文件名过滤框是 `v3`，指针停在当天的 v3 上。背景 tracing 页是空的，有 “Nothing selected. Top stuff.” 以及 “Try the new Perfetto UI!”。
 
-![Downloads 中选中当天的 v3.json](../slides/05/05_2153_选择v3_json打开.png)
+![Downloads 中选中当天的 v3.json](../slides/05/05_2153_选择v3_json打开.webp)
 
 约 22:16，终端里可以一次看清 v0–v3 四次 profiling 的墙钟时间（v0 完整训练的 55868… 行若已滚出窗口，以 14:54 那帧为准）：
 
@@ -519,7 +519,7 @@ train profiling time is 4935.737609863281ms
 
 选出 `v3.json` 之后，已保存的下一张仍能看清时间线标签的画面，显示的仍是 **v2.json** 标签。**本场没有截到一张明确标注为 v3 时间线、并给出 v3 ProfilerStep 毫秒数的画面**，因此不臆造该时长。
 
-![终端一次可见 v0 至 v3 的 profiling 墙钟时间，v3 为 4935.737609863281ms](../slides/05/05_2216_v3耗时4955ms.png)
+![终端一次可见 v0 至 v3 的 profiling 墙钟时间，v3 为 4935.737609863281ms](../slides/05/05_2216_v3耗时4955ms.webp)
 
 ---
 
@@ -536,15 +536,15 @@ train profiling time is 4935.737609863281ms
   - 目的：通过内存拷贝与计算的重叠，隐藏 PCIe 传输延迟
 - 右侧示意图：CPU 与 GPU 运算之间标 PCIe Gen4 x16、约 64GB/s；下面是系统内存（System Memory）与设备内存（Device Memory）。更小的带宽标注以截图为准。
 
-![38-40 示例 3 斜杠 3 与 MXMACA流和并发执行](../slides/05/05_2228_MXMACA流和并发执行.png)
+![38-40 示例 3 斜杠 3 与 MXMACA流和并发执行](../slides/05/05_2228_MXMACA流和并发执行.webp)
 
 约 22:35，PPT **39 / 40**：上页就是「MXMACA流和并发执行」，下页是 METAX 太空背景的 **Thanks**。此后直到结束，**40/40 从未变成顶部计数**。
 
-![39-40 流与并发页加上 Thanks，40 斜杠 40 从未居顶](../slides/05/05_2235_Thanks结尾页_39of40.png)
+![39-40 流与并发页加上 Thanks，40 斜杠 40 从未居顶](../slides/05/05_2235_Thanks结尾页_39of40.webp)
 
 约 22:42 叠字：「**我们的教学视频已经完整的覆盖了**」。约 22:48：「**系列课程的全部内容**」。约 22:55：「**同学们在学习理论知识的同时**」。约 23:00–23:12 后半句可能被切，未单独截到完整句，不补写。
 
-![39-40 与叠字：教学视频已经完整的覆盖了](../slides/05/05_2242_教学视频已经完整的覆盖了.png)
+![39-40 与叠字：教学视频已经完整的覆盖了](../slides/05/05_2242_教学视频已经完整的覆盖了.webp)
 
 约 23:12–23:23，画面叠上结束资源页：
 
@@ -554,7 +554,7 @@ train profiling time is 4935.737609863281ms
 
 后台仍是 39/40 + Thanks，终端仍停在 `11_torch/100`，并看得见 v3 的 **4935.737609863281ms**。官方时间走到 **23:23 / 23:23**，播放按钮变为 **Replay**。本场未再按播放，也未点 Replay。
 
-![官方结束 23:23，更多资源获取途径二维码叠层](../slides/05/05_2323_结束_更多资源获取途径.png)
+![官方结束 23:23，更多资源获取途径二维码叠层](../slides/05/05_2323_结束_更多资源获取途径.webp)
 
 ---
 

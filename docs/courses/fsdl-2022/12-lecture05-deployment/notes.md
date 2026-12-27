@@ -75,22 +75,22 @@
 
 （00:00 – 01:59）
 
-![Lecture 05 Deployment 封面页，主讲 Josh Tobin](slides/01_title_deployment.jpg)
+![Lecture 05 Deployment 封面页，主讲 Josh Tobin](slides/01_title_deployment.webp)
 
 本讲位于 FSDL 2022 机器学习全栈生命周期全景图的右侧 **Deployment** 板块，核心聚焦在 **Edge（边缘端）** 与 **Web（服务端）** 两类模型部署方式（图中黄色高亮框内包含 CoreML、OctoML、NVIDIA TensorRT、TensorFlow Lite、ONNX 以及 Algorithmia、Seldon、AWS Lambda、AWS ECS/EC2、Kubernetes 等工具）。
 
-![FSDL 2022 全栈生命周期全景图，高亮 Deployment 区域的 Edge 与 Web](slides/02_ml_lifecycle_deployment.jpg)
+![FSDL 2022 全栈生命周期全景图，高亮 Deployment 区域的 Edge 与 Web](slides/02_ml_lifecycle_deployment.webp)
 
 Josh 首先回答了一个看似显而易见、实则有深层含义的问题：**为什么要专门花一整周讲模型部署？**
 
 1. **显而易见的原因**：如果要做机器学习驱动的产品，就必须有办法把模型真正上线到生产环境。
 2. **更微妙、更核心的原因**：**部署本身是“把模型做好”的关键环节**。仅做离线评估（offline evaluation）时，很容易漏掉模型在真实场景中的微妙缺陷——模型在离线指标上表现很好，却并没有真正解决用户需要解决的问题。往往只有在第一次把模型部署上线后，团队才能看清模型到底好不好用。
 
-![梗图对比：训练完的模型（影子手势）与部署后的模型（真实狗头伸出手指）](slides/03_model_trained_vs_deployed_meme.jpg)
+![梗图对比：训练完的模型（影子手势）与部署后的模型（真实狗头伸出手指）](slides/03_model_trained_vs_deployed_meme.webp)
 
 然而现实中，很多数据科学家和机器学习工程师把模型部署当成**事后补救（afterthought）**，重视程度远不如训练、调参等环节。甚至很多数据科学家写了一个最简单的 Flask 应用，就觉得自己已经完成了软件工程（屏幕上用经典梗图调侃："DATA SCIENTIST AFTER WRITING A FLASK APP — You know, I'm something of a software engineer myself"）。
 
-![梗图：数据科学家写完一个 Flask 应用后的自我感觉](slides/04_data_scientist_flask_meme.jpg)
+![梗图：数据科学家写完一个 Flask 应用后的自我感觉](slides/04_data_scientist_flask_meme.webp)
 
 Josh 坦承，模型部署本身极其宽广且深入，足以单独开一整门课，他本人也不是这一领域的终极专家。因此本讲的目标非常务实：**给出覆盖绝大多数常见场景（约 80% 用例）的几条“快乐路径（happy paths）”，带你把第一个模型成功推上生产；同时对超出常规 80% 需求的高阶技术做一次全景巡礼，告诉你遇到瓶颈时该往哪个方向深入。**
 
@@ -103,7 +103,7 @@ Josh 坦承，模型部署本身极其宽广且深入，足以单独开一整门
   3. **学习扩展技巧（Learn the tricks to scale）**
   4. **只有在真的需要极致速度时，才考虑把模型移到边缘端（Consider moving your model to the edge when you *really* need to go fast ⚡）**
 
-![总览页：只有在真实世界里才能看清模型表现，尽早部署、保持简单并分四步演进](slides/05_only_irl_overview.jpg)
+![总览页：只有在真实世界里才能看清模型表现，尽早部署、保持简单并分四步演进](slides/05_only_irl_overview.webp)
 
 ---
 
@@ -111,13 +111,13 @@ Josh 坦承，模型部署本身极其宽广且深入，足以单独开一整门
 
 （01:59 – 04:32）
 
-![第一步章节页：搭建一个你自己和朋友/同事都能交互的原型](slides/06_step1_prototype_section.jpg)
+![第一步章节页：搭建一个你自己和朋友/同事都能交互的原型](slides/06_step1_prototype_section.webp)
 
 第一步的目标非常纯粹：**做出一个你自己可以试玩、也能随手发给朋友或同事体验并收集反馈的原型**。
 
 幸运的是，相比 FSDL 最初开课的年代，2022 年已经有一批非常优秀的原型部署工具：
 
-![原型部署工具示例：Hugging Face Hosted Inference API、Gradio 草图识别与 Streamlit NER](slides/07_prototype_tools.jpg)
+![原型部署工具示例：Hugging Face Hosted Inference API、Gradio 草图识别与 Streamlit NER](slides/07_prototype_tools.webp)
 
 屏幕展示了三个代表性工具的真实界面与代码：
 
@@ -135,7 +135,7 @@ gr.Interface(fn=sketch_recognition, inputs="sketchpad", outputs="label").launch(
 
 ### 原型部署最佳实践（Best Practices）
 
-![原型部署最佳实践：提供基础 UI、放到 Web URL 后、不要过度焦虑](slides/08_prototype_best_practices.jpg)
+![原型部署最佳实践：提供基础 UI、放到 Web URL 后、不要过度焦虑](slides/08_prototype_best_practices.webp)
 
 Josh 总结了三条非常落地的原型阶段原则：
 1. **一定要配一个基础 UI，不要只暴露一个 API（Have a basic UI）**：
@@ -150,7 +150,7 @@ Josh 总结了三条非常落地的原型阶段原则：
 
 ### 原型方案会在哪里失效？（Where will this fail?）
 
-![原型方案的局限：前端灵活性受限、无法扩展到高并发请求](slides/09_prototype_where_fail.jpg)
+![原型方案的局限：前端灵活性受限、无法扩展到高并发请求](slides/09_prototype_where_fail.webp)
 
 虽然原型工具很好用，但它们通常不能作为最终的生产部署方案，原因有二：
 1. **前端灵活性受限（Limited frontend flexibility）**：即便 Streamlit 比 Gradio 灵活得多，但仍然无法像定制前端那样自由设计复杂交互；最终你往往还是需要完全自定义的产品 UI。
@@ -164,7 +164,7 @@ Josh 总结了三条非常落地的原型阶段原则：
 
 从原型的局限出发，Josh 引入了一张抽象的 Web 应用架构图，用来分析**模型到底应该放在应用架构的什么位置**。
 
-![抽象应用架构图：Client、Server、Database 与 Local/Remote 边界](slides/10_architecture_client_server_db.jpg)
+![抽象应用架构图：Client、Server、Database 与 Local/Remote 边界](slides/10_architecture_client_server_db.webp)
 
 图中有三个核心组件：
 - **Client（客户端，Local 侧）**：用户用来与应用交互的终端设备，可以是浏览器、手机，也可以是汽车等硬件设备。
@@ -173,11 +173,11 @@ Josh 总结了三条非常落地的原型阶段原则：
 
 ### Model-in-service（模型内嵌在应用服务器中）
 
-![Model-in-service 架构图：模型直接打包运行在应用 Server 内部](slides/11_model_in_service_arch.jpg)
+![Model-in-service 架构图：模型直接打包运行在应用 Server 内部](slides/11_model_in_service_arch.webp)
 
 前面讲的原型部署方式（以及把模型直接塞进现有 Web 后端的做法）基本都属于 **Model-in-service**（视频章节标题写作 Model-in-server）：**把模型直接打包加载在 Web 应用服务器进程内部**。比如写一个 Streamlit 或 Gradio 脚本，脚本里既负责渲染 UI，又在同一个进程里加载并运行模型。
 
-![Model-in-service 优缺点对比表](slides/12_model_in_service_pros_cons.jpg)
+![Model-in-service 优缺点对比表](slides/12_model_in_service_pros_cons.webp)
 
 **优点（Pros）**：
 - **复用现有基础设施（Re-uses your existing infrastructure）**：用原型工具时上手极快；即使放在公司现有的 Web 服务里，模型开发者也不需要从零搭建新服务就能把模型跑起来试效果。
@@ -195,7 +195,7 @@ Josh 总结了三条非常落地的原型阶段原则：
 
 （07:44 – 11:42）
 
-![第二步章节页：把模型与 UI 分离](slides/13_step2_separate_model_ui.jpg)
+![第二步章节页：把模型与 UI 分离](slides/13_step2_separate_model_ui.webp)
 
 为了解决 Model-in-service 的诸多痛点，第二步的核心动作就是**把模型从 UI / Web 服务器中剥离出来**。这里有两种主流架构模式：
 1. **Option 1：批处理预测（Batch prediction / Model-in-database）**
@@ -203,7 +203,7 @@ Josh 总结了三条非常落地的原型阶段原则：
 
 ### Option 1：Batch prediction 的架构与工作方式
 
-![Option 1 Batch prediction 架构图：模型离线运行，直接与 Database 交互](slides/14_batch_prediction_arch.jpg)
+![Option 1 Batch prediction 架构图：模型离线运行，直接与 Database 交互](slides/14_batch_prediction_arch.webp)
 
 批处理预测把模型从在线请求链路里彻底拿出来，让模型**离线直接与数据库交互**：
 - **周期性运行（Periodically run）**：按固定频率（每小时、每天或每周）拉取新数据，批量运行模型推理，把预测结果直接写回应用数据库。
@@ -212,11 +212,11 @@ Josh 总结了三条非常落地的原型阶段原则：
   - **推荐系统（Recommender systems）**（尤其是早期版本）。
   - **营销自动化（Marketing automation）**，例如**销售线索打分/分层（lead segmentation）**：线索池是有限集合，提前给每条线索打好分写入数据库，销售团队打开后台直接读表即可。
 
-![Batch prediction 定义与适用场景：推荐系统与营销线索打分](slides/15_batch_prediction_what.jpg)
+![Batch prediction 定义与适用场景：推荐系统与营销线索打分](slides/15_batch_prediction_what.webp)
 
 ### 实现工具：数据处理与工作流编排工具
 
-![Batch prediction 工作流步骤与编排工具：Dagster、Airflow、AWS Step Functions、Metaflow、Prefect](slides/16_batch_prediction_workflow_tools.jpg)
+![Batch prediction 工作流步骤与编排工具：Dagster、Airflow、AWS Step Functions、Metaflow、Prefect](slides/16_batch_prediction_workflow_tools.webp)
 
 定时跑批处理预测的四个标准步骤正好构成一个 **DAG（有向无环图，Directed Acyclic Graph）**：
 1. 重新运行数据预处理（Re-run preprocessing）
@@ -230,7 +230,7 @@ Josh 总结了三条非常落地的原型阶段原则：
 
 ### Batch prediction 的优缺点
 
-![Batch prediction 优缺点对比表](slides/17_batch_prediction_pros_cons.jpg)
+![Batch prediction 优缺点对比表](slides/17_batch_prediction_pros_cons.webp)
 
 **优点（Pros）**：
 - **实现简单（Simple to implement）**：直接复用训练阶段已有的数据批处理工具，**无需新搭建任何在线 Web 服务器**，结果直接写进现有产品数据库。
@@ -249,17 +249,17 @@ Josh 总结了三条非常落地的原型阶段原则：
 
 （11:42 – 14:03）
 
-![Model-as-service 架构图：模型作为独立在线服务，Server 或 Client 通过网络调用](slides/18_model_as_service_arch.jpg)
+![Model-as-service 架构图：模型作为独立在线服务，Server 或 Client 通过网络调用](slides/18_model_as_service_arch.webp)
 
 如果不跑离线批处理，另一种分离方式就是把模型部署为**独立运行的在线服务（Model-as-service）**：
 - **模型运行在自己专属的 Web 服务器上**（Run your model on its own web server）。
 - **主应用后端（Server）或者客户端（Client）本身**通过网络向模型服务发起请求（“这个输入的预测结果是什么？”），模型服务实时返回预测结果。
 
-![Model-as-service 核心定义](slides/19_model_as_service_what.jpg)
+![Model-as-service 核心定义](slides/19_model_as_service_what.webp)
 
 ### Model-as-service 的优缺点
 
-![Model-as-service 优缺点对比表，标注为大多数 ML 产品的甜蜜点](slides/20_model_as_service_pros_cons.jpg)
+![Model-as-service 优缺点对比表，标注为大多数 ML 产品的甜蜜点](slides/20_model_as_service_pros_cons.webp)
 
 **优点（Pros）**：
 - **高可靠性（Dependability）**：模型代码出现 bug 时，**不太可能把主站 Web 应用一起拖垮崩溃**。
@@ -278,7 +278,7 @@ Josh 总结了三条非常落地的原型阶段原则：
 
 （14:03 – 16:05）
 
-![构建模型服务的基础模块总览：REST APIs、依赖管理、性能优化、水平扩展](slides/21_model_service_basics_agenda.jpg)
+![构建模型服务的基础模块总览：REST APIs、依赖管理、性能优化、水平扩展](slides/21_model_service_basics_agenda.webp)
 
 接下来 Josh 系统拆解**构建一个生产级模型服务需要掌握的核心基础模块**：
 1. **REST APIs**（服务对外通信的语言）
@@ -290,7 +290,7 @@ Josh 总结了三条非常落地的原型阶段原则：
 
 ### 什么是 REST API？
 
-![REST APIs 概述与 gRPC、GraphQL 对比](slides/22_rest_apis_overview.jpg)
+![REST APIs 概述与 gRPC、GraphQL 对比](slides/22_rest_apis_overview.webp)
 
 - **定义**：通过标准格式化的 **HTTP 请求**来返回模型预测结果（Serving predictions in response to canonically-formatted HTTP requests）。
 - **替代协议**：
@@ -299,7 +299,7 @@ Josh 总结了三条非常落地的原型阶段原则：
 
 ### REST API 调用示例
 
-![REST API 示例：使用 curl 发送 POST JSON 请求](slides/23_rest_api_example_curl.jpg)
+![REST API 示例：使用 curl 发送 POST JSON 请求](slides/23_rest_api_example_curl.webp)
 
 屏幕展示了通过终端向模型服务发送 HTTP `POST` 请求、携带 JSON 负载（payload）的典型形式：
 
@@ -311,7 +311,7 @@ josh@Joshs-MacBook-Pro ~ % curl -X POST --url https://api.fullstackdeeplearning.
 
 ### 请求与响应的格式标准：遗憾的是尚无统一标准
 
-![三大云厂商模型服务 REST API 请求格式对比：Google Cloud、Azure、AWS Sagemaker](slides/24_rest_api_formats_clouds.jpg)
+![三大云厂商模型服务 REST API 请求格式对比：Google Cloud、Azure、AWS Sagemaker](slides/24_rest_api_formats_clouds.webp)
 
 屏幕对比了三大主流云平台对模型推理请求体的 JSON 格式要求，各自互不兼容：
 
@@ -350,7 +350,7 @@ Josh 表示，由于发给 ML 服务的输入数据类型本身相对受限，�
 
 （16:05 – 18:26）
 
-![模型服务器的依赖管理：痛点与两种策略](slides/25_dependency_management.jpg)
+![模型服务器的依赖管理：痛点与两种策略](slides/25_dependency_management.webp)
 
 模型预测的结果不仅仅取决于**模型权重（model weights）**，还同时取决于**推理与预处理代码（code）**以及**软件依赖（dependencies）**——比如训练时 Jupyter Notebook 里装的 TensorFlow、PyTorch、scikit-learn、NumPy 的精确版本号。这三者必须全部准确存在于线上 Web 服务器上。
 
@@ -365,7 +365,7 @@ Josh 表示，由于发给 ML 服务的输入数据类型本身相对受限，�
 
 ### 策略一：开放神经网络交换格式 ONNX
 
-![ONNX 的愿景与现实局限](slides/26_onnx_promise_reality.jpg)
+![ONNX 的愿景与现实局限](slides/26_onnx_promise_reality.webp)
 
 - **愿景（The promise）**：**ONNX（Open Neural Network Exchange）**希望成为神经网络的通用互操作标准——“用任何语言/框架定义网络，在任何推理框架和硬件上一致运行”。（页底引用链接：`https://git.github.com/sayakpaul/ml-deployment-k8s-fastapi/`）
 - **现实（The reality）**：由于底层深度学习框架更新太快，**转换层（translation layer）经常出现 bug**，很多时候反而制造了比解决的更多的问题。
@@ -377,7 +377,7 @@ Josh 表示，由于发给 ML 服务的输入数据类型本身相对受限，�
 
 （18:26 – 24:40）
 
-![使用容器 Docker 管理依赖的四部分内容](slides/27_docker_overview.jpg)
+![使用容器 Docker 管理依赖的四部分内容](slides/27_docker_overview.webp)
 
 于是我们进入第二种、也是目前最主流的依赖管理策略：**使用容器（Docker）**。Josh 分四步讲清 Docker 的核心概念：
 1. **Docker vs 虚拟机（VM）**
@@ -387,14 +387,14 @@ Josh 表示，由于发给 ML 服务的输入数据类型本身相对受限，�
 
 ### Docker vs 虚拟机（VM）：去掉 Guest OS，实现轻量化
 
-![VM 与 Docker Container 架构对比图：去掉 Guest OS 变得轻量](slides/28_docker_vs_vm.jpg)
+![VM 与 Docker Container 架构对比图：去掉 Guest OS 变得轻量](slides/28_docker_vs_vm.webp)
 
 - **虚拟机（VM）**：在物理服务器（Server）和宿主机操作系统（Host OS）之上运行 Hypervisor，每个应用都必须打包一整套完整的**客户机操作系统（Guest OS）**加上 Bins/Libs 和 App。因为操作系统本身代码量庞大、运行开销极高，所以 VM 非常笨重。
 - **容器（Container / Docker）**：**直接去掉了每个实例里重复的 Guest OS**！在 Host OS 上运行轻量级的 **Docker Engine**，每个容器只打包应用自身及其必需的二进制文件与依赖库（Bins/Libs + App）。（页底参考：`https://medium.freecodecamp.org/a-beginner-friendly-introduction-to-containers-vms-and-docker-79a9e3e119b`）
 
 ### 轻量化带来的架构范式转变：按离散任务拆分容器
 
-![轻量带来重度使用：一个 Web 应用拆分为四个独立容器](slides/29_docker_lightweight_heavy_use.jpg)
+![轻量带来重度使用：一个 Web 应用拆分为四个独立容器](slides/29_docker_lightweight_heavy_use.webp)
 
 因为容器足够轻，工程实践不再像 VM 时代那样把所有东西塞进一台机器，而是**为每一个离散任务单独起一个容器**。例如一个典型的 Web 应用可能会拆成 **4 个独立容器**（全部共享底层 Kernel）：
 - **Web server**（如 Debian + Java + Tomcat）
@@ -406,7 +406,7 @@ Josh 表示，由于发给 ML 服务的输入数据类型本身相对受限，�
 
 ### Dockerfile、镜像分层与 docker run 流程
 
-![Dockerfile 代码示例、Build/Push/Pull 流程与 docker run 终端输出](slides/30_dockerfile_and_docker_run.jpg)
+![Dockerfile 代码示例、Build/Push/Pull 流程与 docker run 终端输出](slides/30_dockerfile_and_docker_run.webp)
 
 Docker 容器通过编写 **Dockerfile** 来定义构建步骤。屏幕左侧展示了完整的官方示例 Dockerfile（注：最后一行左下角被讲者摄像头部分遮挡，完整命令为 `CMD ["python", "app.py"]`）：
 
@@ -457,7 +457,7 @@ Status: Downloaded newer image for gordon/get-started:part2
 
 ### Docker 架构分离与强大生态
 
-![Docker 生态架构图：Client、DOCKER_HOST 与 Registry 三层分离](slides/31_docker_ecosystem.jpg)
+![Docker 生态架构图：Client、DOCKER_HOST 与 Registry 三层分离](slides/31_docker_ecosystem.webp)
 
 Docker 由三个解耦的组件构成（参考 `https://docs.docker.com/engine/docker-overview`）：
 1. **Client（客户端）**：运行在开发者笔记本上，负责发出 `docker build`、`docker pull`、`docker run` 指令。
@@ -466,7 +466,7 @@ Docker 由三个解耦的组件构成（参考 `https://docs.docker.com/engine/d
 
 这种分离让你既不受限于笔记本算力，又能直接复用全球社区维护的现成基础镜像——很多时候入门甚至不需要自己从头写镜像，直接拉一个现成镜像改改就能用；私有镜像也同样可以存放在仓库中。
 
-![Docker 流行度增长曲线：2014 年 1M 到 2017 年 12B 次拉取](slides/32_docker_pulls_popularity.jpg)
+![Docker 流行度增长曲线：2014 年 1M 到 2017 年 12B 次拉取](slides/32_docker_pulls_popularity.webp)
 
 凭借轻量与生态优势，Docker 已成为事实上的行业标准（near ubiquitous）。屏幕上的官方增长曲线展示了 2013–2017 年容器镜像拉取量（Pulls）的爆发式增长（纵轴 1,000,000,000 至 12,000,000,000）：
 - **2014**：**1M PULLS**（伴随 `libcontainer`）
@@ -477,7 +477,7 @@ Docker 由三个解耦的组件构成（参考 `https://docs.docker.com/engine/d
 
 ### 面向 ML 的 Docker 简化封装工具：Cog、BentoML、Truss
 
-![简化 ML 容器打包的三个开源工具：Cog、BentoML 与 Truss 的配置与代码示例](slides/33_docker_ml_wrappers.jpg)
+![简化 ML 容器打包的三个开源工具：Cog、BentoML 与 Truss 的配置与代码示例](slides/33_docker_ml_wrappers.webp)
 
 虽然 Docker 入门并不像听起来那么难，但仍有一定学习曲线。如果只做 ML 部署，有没有更省事的办法？Josh 重点推荐了三个开源工具：**Cog**、**BentoML** 和 **Truss**。它们都由模型托管服务商开源，既能无缝对接各自平台，也能把你的模型与依赖**打包成标准 Docker 容器**，让你部署到任何地方。
 
@@ -576,7 +576,7 @@ requirements:
 
 （24:40 – 33:18）
 
-![单机推理性能优化的 8 个核心主题](slides/34_single_machine_perf_agenda.jpg)
+![单机推理性能优化的 8 个核心主题](slides/34_single_machine_perf_agenda.webp)
 
 解决完接口和依赖后，下一步是**如何让单台机器上的模型推理更快、更高效**。Josh 对 8 个核心主题做了一次“旋风式巡礼”：
 1. GPU or no GPU?
@@ -590,7 +590,7 @@ requirements:
 
 ### 9.1 GPU 还是 CPU？（GPU or no GPU?）
 
-![GPU 推理的优缺点对比](slides/35_gpu_or_no_gpu.jpg)
+![GPU 推理的优缺点对比](slides/35_gpu_or_no_gpu.webp)
 
 - **GPU 的优点（GPU pros）**：
   - 很可能与训练阶段使用的硬件一致，避免跨硬件转换带来的意外。
@@ -599,13 +599,13 @@ requirements:
   - **部署配置更复杂（More complex to set up）**：Web 服务界在 CPU 上已经摸索出极成熟的路径，GPU 推理则远没那么顺畅。
   - **几乎总是更贵（Often more expensive）**。
 
-![核心强调页：模型在 GPU 上训练，绝不意味着推理必须用 GPU](slides/36_trained_on_gpu_not_serve_on_gpu.jpg)
+![核心强调页：模型在 GPU 上训练，绝不意味着推理必须用 GPU](slides/36_trained_on_gpu_not_serve_on_gpu.webp)
 
 Josh 用整页蓝底大字强调了一个业界最常见的误区：**“Just because your model was trained on a GPU, it does not mean you need to serve it on a GPU.”（仅仅因为你的模型是在 GPU 上训练的，绝不意味着你必须把它部署在 GPU 上做推理。）** 尤其是早期版本，务必认真评估是否真的需要 GPU，**很多时候 CPU 就能以低得多的成本跑出极高吞吐**。
 
 ### 9.2 并发（Concurrency）与线程调优
 
-![并发推理与 Roblox 博客代码示例：torch.set_num_threads(1)](slides/37_concurrency_roblox_bert.jpg)
+![并发推理与 Roblox 博客代码示例：torch.set_num_threads(1)](slides/37_concurrency_roblox_bert.webp)
 
 - **是什么（What?）**：在同一台宿主机上，不是只跑一个模型副本，而是**在不同的 CPU 或 CPU 核心上并行运行多个模型副本**。
 - **怎么做（How?）**：**务必小心线程调优（Be careful about thread tuning）**！必须明确告诉 PyTorch 每个副本只使用多少线程，否则多个 PyTorch 进程/副本会在同一台机器上疯狂争抢 CPU 线程，导致性能暴跌。
@@ -627,7 +627,7 @@ class BertModelInference:
 
 ### 9.3 模型蒸馏（Model Distillation）
 
-![模型蒸馏定义、实践现状与 DistilBERT 例外](slides/38_model_distillation.jpg)
+![模型蒸馏定义、实践现状与 DistilBERT 例外](slides/38_model_distillation.webp)
 
 - **是什么（What?）**：当你训练出一个体积庞大、效果出色但推理昂贵的大模型（教师模型）后，**训练一个小模型（学生模型）去模仿大模型的输出行为**，把大模型的知识压缩进小模型——通常小模型从头训练很难达到同等精度，但通过模仿教师模型却能做到。
 - **怎么做（How?）**：
@@ -637,7 +637,7 @@ class BertModelInference:
 
 ### 9.4 量化（Quantization）与 Hugging Face Optimum
 
-![量化定义、PyTorch/TFLite 内置支持与量化感知训练 QAT](slides/39_quantization.jpg)
+![量化定义、PyTorch/TFLite 内置支持与量化感知训练 QAT](slides/39_quantization.webp)
 
 - **是什么（What?）**：不再用训练时的全精度 64-bit 或 32-bit 浮点数（FP64/FP32）执行所有矩阵乘法，而是将部分或全部算子降到更低精度的数值表示——例如 **16-bit 浮点数（FP16）**甚至 **8-bit 整数（INT8）**。
 - **权衡**：会带来一定的精度损失（accuracy tradeoffs），但实践中往往**精度损失极小而性能收益巨大**，非常划算。
@@ -645,7 +645,7 @@ class BertModelInference:
   - **不要自己造轮子**，直接使用 **PyTorch**、**Hugging Face** 和 **TensorFlow Lite** 内置的量化工具（参考 `https://pytorch.org/blog/introduction-to-quantization-on-pytorch/`）。
   - **尽早在训练阶段就考虑量化**：使用**量化感知训练（Quantization-Aware Training, QAT）**，在训练时就模拟量化误差，通常比训练完再做训练后量化（PTQ）精度更高。
 
-![量化工具：Hugging Face Optimum 对 ONNX Runtime 与 Intel Neural Compressor 的支持矩阵](slides/40_quantization_optimum_tools.jpg)
+![量化工具：Hugging Face Optimum 对 ONNX Runtime 与 Intel Neural Compressor 的支持矩阵](slides/40_quantization_optimum_tools.webp)
 
 Josh 特别点名推荐了 Hugging Face 较新推出的 **🤗 Optimum** 扩展库（如果你本来就在用 Hugging Face 模型，几乎没有不试的理由）。屏幕上的功能支持对照表如下：
 
@@ -658,7 +658,7 @@ Josh 特别点名推荐了 Hugging Face 较新推出的 **🤗 Optimum** 扩展�
 
 ### 9.5 缓存（Caching）
 
-![缓存定义与 Python functools.cache 文档示例](slides/41_caching_functools.jpg)
+![缓存定义与 Python functools.cache 文档示例](slides/41_caching_functools.webp)
 
 - **是什么（What?）**：对于很多 ML 模型，用户请求的输入分布极度不均匀，**某些高频输入会反复出现**。与其每次都昂贵地跑一遍神经网络前向传播，不如**先查缓存，命中直接返回**。
 - **怎么做（How?）**：
@@ -680,7 +680,7 @@ def factorial(n):
 
 ### 9.6 动态批处理（Batching）
 
-![Batching 原理与工程难点：吞吐/延迟权衡与超时截断](slides/42_batching.jpg)
+![Batching 原理与工程难点：吞吐/延迟权衡与超时截断](slides/42_batching.webp)
 
 - **为什么单条推理时 GPU 往往没比 CPU 快多少？**：与训练阶段动辄大 batch 不同，在线推理默认是 **`batch_size = 1`**（来一个请求算一个），根本喂不饱 GPU 的并行算力。
 - **是什么（What?）**：**把并发到达的多个独立用户请求攒成一个 batch**，一次性喂给模型（尤其是 GPU）并行算完，再把结果拆分分别返回给对应用户，从而大幅提升吞吐量。
@@ -691,14 +691,14 @@ def factorial(n):
 
 ### 9.7 多模型共享 GPU（Sharing the GPU）
 
-![Sharing the GPU：单模型吃不满显存与算力时在同一张 GPU 上运行多个模型](slides/43_sharing_gpu.jpg)
+![Sharing the GPU：单模型吃不满显存与算力时在同一张 GPU 上运行多个模型](slides/43_sharing_gpu.webp)
 
 - **是什么（What?）**：在在线推理的 batch size 下，单个模型往往用不完一整张 GPU 的显存或算力（或者系统大部分时间都在等网络请求）。既然如此，何不**在同一张 GPU 上同时部署多个模型服务**？
 - **怎么做（How?）**：自己手写 GPU 共享极难，同样**应该直接选用开箱即用支持多模型共享的推理服务框架**。
 
 ### 9.8 GPU 模型推理服务库（Model Serving Libraries）
 
-![四大 GPU 模型推理服务库架构图：TensorFlow Serving、NVIDIA Triton、Ray Serve、TorchServe](slides/44_model_serving_libraries.jpg)
+![四大 GPU 模型推理服务库架构图：TensorFlow Serving、NVIDIA Triton、Ray Serve、TorchServe](slides/44_model_serving_libraries.webp)
 
 上面提到的动态批处理、GPU 共享等脏活累活，都已经被成熟的推理服务库封装好了。屏幕展示了四个核心工具的架构图：
 1. **TensorFlow Serving**（Client ↔ Servable handler ↔ Model manager with version policies ↔ Model loader ↔ Model source）：与 Google Cloud 生态深度集成。
@@ -714,7 +714,7 @@ def factorial(n):
 
 单机优化到极致后，只要用户量足够大，一台机器终究扛不住。这时就需要**水平扩展（Horizontal scaling）**。
 
-![水平扩展定义与两种主流实现方式：容器编排与 Serverless](slides/45_horizontal_scaling.jpg)
+![水平扩展定义与两种主流实现方式：容器编排与 Serverless](slides/45_horizontal_scaling.webp)
 
 - **是什么（What?）**：单机流量过载时，把流量拆分到多台机器上处理。
 - **怎么做（How?）**：在多台机器上运行多个相同的模型服务副本，前端架设**负载均衡器（load balancer）**分发流量。
@@ -724,13 +724,13 @@ def factorial(n):
 
 ### 10.1 容器编排：Kubernetes 与 ML 部署框架
 
-![从传统部署、虚拟化、单机容器到 Kubernetes 集群编排的演进](slides/46_container_orchestration_k8s.jpg)
+![从传统部署、虚拟化、单机容器到 Kubernetes 集群编排的演进](slides/46_container_orchestration_k8s.webp)
 
 前面讲 Docker 时，单个 Docker Host 负责管理单台服务器上的容器；但当你要跨多台机器水平扩展成百上千个容器时，就需要 **Kubernetes（k8s）** 来跨机协调调度（屏幕上展示了从 Traditional Deployment → Virtualized Deployment → Container Deployment → Kubernetes Deployment 的四代架构演进）。
 
 Josh 给出了非常实在的建议：**如果你对分布式基础设施感兴趣，k8s 非常值得学；但如果你的唯一目标只是把 ML 模型部署上线，从零深啃 k8s 往往属于过度设计（overkill）。**
 
-![构建在 Kubernetes 之上的 ML 部署框架：KFServing 与 Seldon Core](slides/47_k8s_ml_frameworks.jpg)
+![构建在 Kubernetes 之上的 ML 部署框架：KFServing 与 Seldon Core](slides/47_k8s_ml_frameworks.webp)
 
 业界有两个主流的、架在 k8s 之上的 ML 专用部署框架，能大幅降低 k8s 上部署模型的难度：
 - **KFServing（Kubeflow Serving，后演进为 KServe）**：底层基于 Kubernetes + Istio + Knative，支持 PyTorch、TensorFlow、XGBoost、ONNX、scikit-learn 等框架。
@@ -740,7 +740,7 @@ Josh 给出了非常实在的建议：**如果你对分布式基础设施感兴�
 
 ### 10.2 无服务器架构（Serverless）：模型服务的推荐起点
 
-![Serverless 工作原理：打包为 zip 或 Docker 容器部署到 AWS Lambda，标注 Start here!](slides/48_serverless_how_start_here.jpg)
+![Serverless 工作原理：打包为 zip 或 Docker 容器部署到 AWS Lambda，标注 Start here!](slides/48_serverless_how_start_here.webp)
 
 **Serverless（无服务器函数）**拿掉了绝大部分基础设施运维负担，**极其适合机器学习模型服务**：
 - **工作方式**：把应用代码和依赖打包成 `.zip` 文件或 **Docker 容器**，暴露**单个入口函数（single entry point function）**——在 ML 场景里几乎就是 `model.predict`。
@@ -748,13 +748,13 @@ Josh 给出了非常实在的建议：**如果你对分布式基础设施感兴�
 - **按实际计算时长计费（Only pay for compute-time）**：传统 Web 服务器只要开着就要 24 小时付费；而 Serverless 只在真正执行推理时计费。如果你的模型每天只在白天 8 小时有流量，剩下 16 小时零费用。
 - **Josh 的强烈推荐**（屏幕上用大号蓝色五角星标注 **Start here!**）：**一旦走出原型阶段，如果你不是基础设施专家、想快速上线生产级模型服务，Serverless 是首选起点！**
 
-![梗图：如果你压根没有服务器，你的服务器就永远不会宕机](slides/49_serverless_meme.jpg)
+![梗图：如果你压根没有服务器，你的服务器就永远不会宕机](slides/49_serverless_meme.webp)
 
 （屏幕配了一张经典梗图：“YOUR SERVERS CAN'T GO DOWN IF YOU DON'T HAVE ANY”。）
 
 ### Serverless 的六大局限（Cons）
 
-![Serverless 的六个缺点列表](slides/50_serverless_cons.jpg)
+![Serverless 的六个缺点列表](slides/50_serverless_cons.webp)
 
 Serverless 并非银弹，存在 6 个明显短板：
 1. **部署包体积受限（Limited size of deployment package）**：虽然近年上限有所放宽，但超大模型依然可能撞上限额。
@@ -766,7 +766,7 @@ Serverless 并非银弹，存在 6 个明显短板：
 
 ### 离 Serverless GPU 还有多远？
 
-![两家 Serverless GPU 推理创业公司：Banana 与 Pipeline](slides/51_serverless_gpus.jpg)
+![两家 Serverless GPU 推理创业公司：Banana 与 Pipeline](slides/51_serverless_gpus.webp)
 
 Josh 指出，“Serverless 只能跑 CPU”这个限制不会永远存在，2022 年已经出现主打 **Serverless GPU 推理**的早期创业公司，如果你需要 GPU 推理又不想自己管 GPU 机器，值得关注：
 - **Banana**：主打 “Serverless GPUs for Inference — Host your machine learning models on serverless GPUs with ease”。
@@ -780,7 +780,7 @@ Josh 指出，“Serverless 只能跑 CPU”这个限制不会永远存在，202
 
 ### 11.1 模型发布（Model Rollouts）：灰度、回滚、分流与影子流量
 
-![Model rollouts 核心定义与四项关键能力](slides/52_model_rollouts.jpg)
+![Model rollouts 核心定义与四项关键能力](slides/52_model_rollouts.webp)
 
 - **Serving vs Rollouts 的区分**：**Serving（服务化）**解决的是“如何让模型能响应线上请求”；**Rollouts（发布）**解决的是“如何安全地管理和更新这些线上服务”。
 - **生产发布必备的四项能力**：
@@ -793,7 +793,7 @@ Josh 提醒：模型发布是一个极具挑战性的基础设施难题，超出
 
 ### 11.2 托管方案全景（Managed Options）
 
-![托管模型服务全景分类：云厂商、端到端 ML 平台与创业公司](slides/53_managed_options.jpg)
+![托管模型服务全景分类：云厂商、端到端 ML 平台与创业公司](slides/53_managed_options.webp)
 
 如果你不想自己折腾扩展与发布，托管服务分为三大阵营：
 1. **云厂商（Cloud providers）**：**Google AI（Vertex AI）**、**Amazon SageMaker**、**Azure Machine Learning**。如果你本来就深度绑定某家云，优先考察自家方案。
@@ -804,7 +804,7 @@ Josh 提醒：模型发布是一个极具挑战性的基础设施难题，超出
 
 ### 11.3 深入剖析 AWS SageMaker（Double-click on Sagemaker）
 
-![SageMaker 部署 Hugging Face 模型的代码示例](slides/54_sagemaker_deploy_code.jpg)
+![SageMaker 部署 Hugging Face 模型的代码示例](slides/54_sagemaker_deploy_code.webp)
 
 作为最流行的托管方案，Josh 专门拆解了 **Amazon SageMaker**。它的**快乐路径（happy path）**是你的模型属于主流支持格式（如 Hugging Face 或 scikit-learn）——此时甚至**不需要自己写 Dockerfile**，只需把普通类换成 SageMaker 封装类，一行 `.deploy()` 即可上线：
 
@@ -840,7 +840,7 @@ Josh 对 SageMaker 的客观评价：
 - **主要短板一（自定义容器不够友好）**：一旦超出标准 Hugging Face / scikit-learn 范式，你还是得自己打包容器，而 SageMaker 部署自定义容器的接口体验没那么直觉。
 - **主要短板二（价格溢价）**：
 
-![SageMaker 成本对比：比裸 EC2 贵约 50-100%，Serverless 版仅比 Lambda 贵约 20%](slides/55_sagemaker_cost.jpg)
+![SageMaker 成本对比：比裸 EC2 贵约 50-100%，Serverless 版仅比 Lambda 贵约 20%](slides/55_sagemaker_cost.webp)
 
 - **常驻实例**：视机型而定，**比裸租 AWS EC2 贵约 50%–100%**。
 - **Serverless 实例划算得多**：**只比原生 AWS Lambda 贵约 20%**。如果你本来就打算走 Serverless，又已经在 AWS 上，多付 20% 溢价换取顺畅得多的 ML 部署体验非常值得考虑。
@@ -851,7 +851,7 @@ Josh 对 SageMaker 的客观评价：
 
 （43:28 – 44:33）
 
-![构建模型服务的四条核心总结](slides/56_model_service_takeaways.jpg)
+![构建模型服务的四条核心总结](slides/56_model_service_takeaways.webp)
 
 Josh 把整个云端模型服务章节浓缩为 **4 条黄金结论**：
 1. **如果用 CPU 推理，靠多起几台服务器水平扩展或直接用 Serverless 通常就完全够用**（而且你大概率并不需要 GPU 推理）。
@@ -865,13 +865,13 @@ Josh 把整个云端模型服务章节浓缩为 **4 条黄金结论**：
 
 （44:33 – 48:00）
 
-![第三步章节页：是否迁移到边缘端？](slides/57_step3_move_to_edge.jpg)
+![第三步章节页：是否迁移到边缘端？](slides/57_step3_move_to_edge.webp)
 
 如果连云端模型服务都满足不了需求，才进入第三步：**把模型彻底从 Web 服务器移出去，推到用户手边的终端设备（Edge）上运行**。
 
 ### 什么时候才应该考虑边缘部署？
 
-![何时考虑边缘部署：刚性场景与延迟/精度权衡](slides/58_when_consider_edge.jpg)
+![何时考虑边缘部署：刚性场景与延迟/精度权衡](slides/58_when_consider_edge.webp)
 
 1. **显而易见的刚性需求（Sometimes, it's obvious）**：
    - **没有可靠的网络连接**：例如在沙漠里行驶的自动驾驶汽车、离线机器人。
@@ -883,11 +883,11 @@ Josh 把整个云端模型服务章节浓缩为 **4 条黄金结论**：
 
 ### 边缘预测的架构与优缺点
 
-![Edge prediction 架构图：模型直接运行在 Client 设备本地](slides/59_edge_prediction_arch.jpg)
+![Edge prediction 架构图：模型直接运行在 Client 设备本地](slides/59_edge_prediction_arch.webp)
 
 在 **Edge prediction** 架构中，模型直接跑在 **Client（本地客户端）** 上：**先把模型权重下发到客户端设备，由客户端直接加载并在本地执行推理**。
 
-![Edge deployment 优缺点对比表](slides/60_edge_deployment_pros_cons.jpg)
+![Edge deployment 优缺点对比表](slides/60_edge_deployment_pros_cons.webp)
 
 **优点（Pros）**：
 1. **最低延迟（Lowest-latency）**：彻底省去网络往返，带来极致交互响应。
@@ -911,13 +911,13 @@ Josh 把整个云端模型服务章节浓缩为 **4 条黄金结论**：
 
 ### 1. NVIDIA 设备 → TensorRT
 
-![边缘部署工具：NVIDIA TensorRT 架构图](slides/61_edge_tool_tensorrt.jpg)
+![边缘部署工具：NVIDIA TensorRT 架构图](slides/61_edge_tool_tensorrt.webp)
 
 - 只要目标硬件是 **NVIDIA GPU** 或 **NVIDIA 边缘计算设备（如 Jetson）**，**NVIDIA TensorRT** 基本就是标准答案（课件注：Model optimizer and inference runtime for TensorFlow + NVIDIA devices，图展示了从 CNN/Transformer/RNN 经过水平/垂直算子融合、混合精度、逐点融合、内核自动调优到 Graph Runtime 的优化流水线）。
 
 ### 2. 手机单平台 → CoreML（iOS）与 ML Kit（Android）
 
-![边缘部署工具：Apple CoreML 与 Google ML Kit](slides/62_edge_tool_coreml_mlkit.jpg)
+![边缘部署工具：Apple CoreML 与 Google ML Kit](slides/62_edge_tool_coreml_mlkit.webp)
 
 如果你明确只面向单一手机操作系统，优先用平台原厂方案：
 - **Apple CoreML**：发布于 Apple WWDC 2017，**仅支持推理（Inference only）**，深度整合 Apple 生态（Vision、Natural Language、GameplayKit，底层调用 Accelerate/BNNS 与 Metal Performance Shaders），参考 `https://coreml.store/`。
@@ -925,25 +925,25 @@ Josh 把整个云端模型服务章节浓缩为 **4 条黄金结论**：
 
 ### 3. 跨 iOS & Android 的 PyTorch 方案 → PyTorch Mobile
 
-![边缘部署工具：PyTorch Mobile 工作流](slides/63_edge_tool_pytorch_mobile.jpg)
+![边缘部署工具：PyTorch Mobile 工作流](slides/63_edge_tool_pytorch_mobile.webp)
 
 - 如果你用 PyTorch 训练，又希望同时覆盖 **iOS 和 Android**，可以采用 **PyTorch Mobile**（通过 TorchScript 序列化并优化，分别集成到 Android JNI/Java 或 iOS Objective-C/C++ 运行时）。
 
 ### 4. 跨手机与通用嵌入式设备的 TensorFlow 方案 → TensorFlow Lite（TFLite）
 
-![边缘部署工具：TFLite 面向手机与边缘设备](slides/64_edge_tool_tflite.jpg)
+![边缘部署工具：TFLite 面向手机与边缘设备](slides/64_edge_tool_tflite.webp)
 
 - **TFLite** 不仅支持手机（iOS/Android），还广泛支持既非手机也非 NVIDIA 的各类嵌入式/微控制器边缘设备（工作流：Pick a model → Convert via TFLite Converter → Deploy → Optimize）。
 
 ### 5. 浏览器端推理 → TensorFlow.js
 
-![边缘部署工具：TensorFlow.js 浏览器端推理](slides/65_edge_tool_tfjs.jpg)
+![边缘部署工具：TensorFlow.js 浏览器端推理](slides/65_edge_tool_tfjs.webp)
 
 - 如果出于性能、零服务端成本或隐私考虑，想把模型直接跑在**用户浏览器**里，**TensorFlow.js** 是主力选择（Josh 表示截至 2022 年尚未看到特别成熟的 PyTorch 浏览器端部署方案）。
 
 ### 6. 跨框架、跨硬件的统一编译运行时 → Apache TVM
 
-![边缘部署工具：Apache TVM 统一中间表示与多后端运行时架构](slides/66_edge_tool_apache_tvm.jpg)
+![边缘部署工具：Apache TVM 统一中间表示与多后端运行时架构](slides/66_edge_tool_apache_tvm.webp)
 
 面对上面碎片化的“训练框架 × 目标硬件”矩阵（甚至有些格子根本没现成工具，比如把 PyTorch 跑到非手机的嵌入式芯片上），**Apache TVM** 试图打造一个**既不绑定训练框架、也不绑定目标硬件的统一推理编译运行时**（“一次构建，到处运行”）：
 - 上层接各类框架模型，经由 **Unified IR（`IRModule` 高层可微函数 + `TensorIR`）** 与 **Learning-based AutoScheduling（基于学习的自动调度）**，下层编译到 LLVM、C、CUDA/Metal/OpenCL/Vulkan/ROCm、WASM/WebGPU 或自定义后端，在 CPU、DSP、微控制器、GPU、浏览器 WASM VM、VTA 及自定义 NPU 上以极小可移植运行时（C/Java/Rust/Go/JS/C++）执行。
@@ -951,7 +951,7 @@ Josh 把整个云端模型服务章节浓缩为 **4 条黄金结论**：
 
 ### 7. 值得持续关注的新兴生态（Watch this space）
 
-![边缘编译与部署新兴生态：MLIR、TinyML 与 Modular](slides/67_edge_watch_this_space.jpg)
+![边缘编译与部署新兴生态：MLIR、TinyML 与 Modular](slides/67_edge_watch_this_space.webp)
 
 边缘编译优化是创业与开源极其活跃的前沿方向，Josh 点名了四个值得盯紧的名字：
 - **OctoML**（围绕 Apache TVM 成立的商业化创业公司）
@@ -969,11 +969,11 @@ Josh 把整个云端模型服务章节浓缩为 **4 条黄金结论**：
 
 ### 案例一：MobileNets（视觉端侧经典架构）
 
-![MobileNets 核心结构对比：标准卷积、1x1 卷积、Inception 与深度可分离卷积](slides/68_efficient_models_mobilenets_arch.jpg)
+![MobileNets 核心结构对比：标准卷积、1x1 卷积、Inception 与深度可分离卷积](slides/68_efficient_models_mobilenets_arch.webp)
 
 - **核心思想**：把传统卷积神经网络（CNN）里计算极其昂贵的大核标准卷积（Standard `3×3 Conv`，同时耦合空间维度 spatial 与通道维度 channel），拆解替换为廉价得多的**深度可分离卷积（Depthwise Separable Convolution = `3×3 Depthwise Conv + BN + ReLU` + `1×1 Pointwise Conv + BN + ReLU`）**，从而大幅削减计算量与参数量。（参考博客：`https://medium.com/@yu4u/why-mobilenet-and-its-variants-e-g-shufflenet-are-fast-1c7048b9618d`）
 
-![MobileNets 与 AlexNet、GoogleNet、VGG 16 在 ImageNet Top-1 精度与 MACs 计算量上的对比散点图](slides/69_mobilenets_accuracy_macs.jpg)
+![MobileNets 与 AlexNet、GoogleNet、VGG 16 在 ImageNet Top-1 精度与 MACs 计算量上的对比散点图](slides/69_mobilenets_accuracy_macs.webp)
 
 屏幕上的散点图（横轴对数刻度 **MACs (M)**，范围 `10^1` 至 `10^4`；纵轴 **ImageNet Top-1 Accuracy %**，范围 `40%` 至 `75%`；圆点面积代表参数量大小）直观展示了 MobileNet 家族的碾压级效率：
 - **VGG 16**（深灰大圆点）：精度约 71%–72%，但计算量超过 `10^4` M MACs，体积极其庞大。
@@ -983,7 +983,7 @@ Josh 把整个云端模型服务章节浓缩为 **4 条黄金结论**：
 
 ### 案例二：DistilBERT（NLP 蒸馏标杆）
 
-![推荐案例研究 DistilBERT：参数减半，保留 95% GLUE 基准性能](slides/70_case_study_distilbert.jpg)
+![推荐案例研究 DistilBERT：参数减半，保留 95% GLUE 基准性能](slides/70_case_study_distilbert.webp)
 
 屏幕摘录了 Hugging Face 官方 DistilBERT 博客的核心段落（`https://medium.com/huggingface/distilbert-8cf3380435b5`）：
 - 以英文 `bert-base-uncased` 作为教师模型，遵循 Hinton 等人的方法，采用**蒸馏损失（distillation loss）与掩码语言模型损失（masked language modeling loss）的线性组合**进行训练。
@@ -996,7 +996,7 @@ Josh 把整个云端模型服务章节浓缩为 **4 条黄金结论**：
 
 （52:05 – 56:15）
 
-![边缘部署的四条核心工程思维](slides/71_edge_mindsets.jpg)
+![边缘部署的四条核心工程思维](slides/71_edge_mindsets.webp)
 
 Josh 总结了他向多位资深边缘部署一线实践者请教后沉淀出的 **4 条核心思维方式（Mindsets）**：
 
@@ -1013,7 +1013,7 @@ Josh 总结了他向多位资深边缘部署一线实践者请教后沉淀出的
 
 ### 边缘部署总结
 
-![边缘部署的三条核心结论](slides/72_edge_conclusion.jpg)
+![边缘部署的三条核心结论](slides/72_edge_conclusion.webp)
 
 1. **Web 部署比边缘部署容易得多，能用 Web 就别上边缘**（注：课件原文笔误写作 "so use it if you need to"，口播明确强调的是“只有在真的需要时才用边缘部署”，详见文末勘误）。
 2. **根据可用硬件和训练框架挑选对应的边缘框架**；如果需要跨多类设备的高灵活性，可以尝试 **Apache TVM**。
@@ -1025,7 +1025,7 @@ Josh 总结了他向多位资深边缘部署一线实践者请教后沉淀出的
 
 （56:15 – 57:28）
 
-![全讲结尾总结：尽早部署、保持简单、按四步渐进演进](slides/73_final_takeaways.jpg)
+![全讲结尾总结：尽早部署、保持简单、按四步渐进演进](slides/73_final_takeaways.webp)
 
 回到开场的核心命题：**部署不仅是做出 ML 产品的必经之路，更是让模型真正变好的关键——只有在真实世界（IRL）里，你才能看到模型到底能不能解决用户问题。**
 

@@ -68,7 +68,7 @@
 
 ## 1. 开场：第 50 场与议程
 
-![Office Hours 50 标题页](slides/01_title.jpg)
+![Office Hours 50 标题页](slides/01_title.webp)
 
 **Saša Zelenović** 开场：欢迎来到第 **50** 场 Office Hours——他说自己「等这一刻很久了」，**50** 是个好看的整数；从开播到现在大约一年半，后面还有很多场。同场还有：
 
@@ -89,7 +89,7 @@ Saša 强调：在 CPU 上跑 GenAI / AI 是「老问题」了，很多听众都
 
 ## 2. 后续 Office Hours 与 Meetup 预告
 
-![近两周更新与后续场次](slides/02_whats_new_upcoming.jpg)
+![近两周更新与后续场次](slides/02_whats_new_upcoming.webp)
 
 投影片左侧「vLLM Project Update」清单（本场 Michael 会逐项展开）：
 
@@ -111,7 +111,7 @@ Saša 强调：在 CPU 上跑 GenAI / AI 是「老问题」了，很多听众都
 
 Saša 补充：两周后 **Deepika** 等 Red Hat 同学讲 Speculators（新库内容、新技巧、新投机解码模型）；**June 25** 由 Red Hat **首席 AI 架构师 Christopher Newland** 讲 **Semantic Router**——他刚在 Boston meetup 讲过银行场景：把敏感信息留在本地模型，非敏感任务再走更大的基础 / 闭源模型。报名与往期录像按钮在投影片底部。
 
-![Upcoming Meetups](slides/03_upcoming_meetups.jpg)
+![Upcoming Meetups](slides/03_upcoming_meetups.webp)
 
 Meetup 预告（Saša）：
 
@@ -128,7 +128,7 @@ Michael 接过来说：自己也没意识到已经是第 **50** 场；今天会�
 
 ## 3. vLLM 生态速览
 
-![vLLM 生态总览](slides/04_vllm_ecosystem.jpg)
+![vLLM 生态总览](slides/04_vllm_ecosystem.webp)
 
 Michael 快速扫一遍「什么是 vLLM」：高吞吐、内存高效的开源 LLM **推理服务**引擎，是当前最流行的生产级 serving 引擎之一。投影片量级（以屏幕为准）：
 
@@ -159,7 +159,7 @@ Michael 点题：今天 Intel 会讲他们在 vLLM 上的 **CPU 优化**；vLLM 
 
 ## 4. 近两周博客：Nemotron Omni 与 Mooncake
 
-![Nemotron 3 Nano Omni 博客页](slides/05_nemotron_omni.jpg)
+![Nemotron 3 Nano Omni 博客页](slides/05_nemotron_omni.webp)
 
 博客：`vllm.ai/blog/2026-04-28-nemotron-omni`  
 **Multimodal Agentic AI with NVIDIA Nemotron 3 Nano Omni Using vLLM**
@@ -171,7 +171,7 @@ Michael 点题：今天 Intel 会讲他们在 vLLM 上的 **CPU 优化**；vLLM 
 - 与 **Qwen 等 Omni** 在 Blackhole GPU 上的效率对比有数字；企业向许可较友好
 - 有兴趣看架构与效率的同学建议读原文
 
-![Mooncake Store 博客页](slides/06_mooncake_store.jpg)
+![Mooncake Store 博客页](slides/06_mooncake_store.webp)
 
 博客：`vllm.ai/blog/2026-05-06-mooncake-store`  
 **Serving Agentic Workloads at Scale with vLLM × Mooncake**
@@ -186,7 +186,7 @@ Michael 点题：今天 Intel 会讲他们在 vLLM 上的 **CPU 优化**；vLLM 
 
 ## 5. Artificial Analysis 榜首与 kernel fusion
 
-![Artificial Analysis 榜首与融合内核](slides/07_artificial_analysis.jpg)
+![Artificial Analysis 榜首与融合内核](slides/07_artificial_analysis.webp)
 
 博客：`vllm.ai/blog/2026-05-11-vllm-tops-artificial-analysis`
 
@@ -212,7 +212,7 @@ Michael 的解读：低 batch / 低并发时，**kernel launch 开销**会被放
 
 ## 6. TurboQuant 研究与准确率提醒
 
-![TurboQuant 综合研究页](slides/08_turboquant.jpg)
+![TurboQuant 综合研究页](slides/08_turboquant.webp)
 
 博客：`vllm.ai/blog/2026-05-11-turboquant`  
 **A Comprehensive Study of TurboQuant: Accuracy and Performance**
@@ -230,7 +230,7 @@ Michael 的核心立场：
 
 ## 7. VeRL-Omni 与 Elastic Expert Parallelism
 
-![VeRL-Omni 博客页](slides/09_verl_omni.jpg)
+![VeRL-Omni 博客页](slides/09_verl_omni.webp)
 
 博客：`vllm.ai/blog/2026-05-14-verl-omni`  
 **VeRL-Omni: RL Training for Diffusion and Omni-Modality Models**
@@ -239,7 +239,7 @@ Michael 的核心立场：
 - 与流行 RL 库 **VeRL** 打通，做 omni / 多模态输出模型的 RL 栈与示例
 - 建议直接跟博客里的例子上手
 
-![Elastic Expert Parallelism 页](slides/10_elastic_ep.jpg)
+![Elastic Expert Parallelism 页](slides/10_elastic_ep.webp)
 
 博客：`vllm.ai/blog/2026-05-14-elastic-expert-parallelism`
 
@@ -256,7 +256,7 @@ Michael 口播补充：宽专家并行（wide EP）部署大 MoE（如 DeepSeek�
 
 ## 8. vLLM v0.21 发布要点
 
-![v0.21 发布亮点双栏](slides/11_v021_release.jpg)
+![v0.21 发布亮点双栏](slides/11_v021_release.webp)
 
 横幅（以屏幕为准）：**367 commits · 202 contributors · 其中 49 位新贡献者**。
 
@@ -290,9 +290,9 @@ Michael：这是一长串，细节欢迎 Q&A 再挖；接下来交给 Krzysztof�
 
 ## 9. 专题交接：Intel CPU 议程
 
-![Special Topic 主持页](slides/12_special_topic_intel.jpg)
+![Special Topic 主持页](slides/12_special_topic_intel.webp)
 
-![Intel 专题议程](slides/13_intel_agenda.jpg)
+![Intel 专题议程](slides/13_intel_agenda.webp)
 
 **Krzysztof Wiśniewski** 自我介绍：Intel 软件工程师；此前为 vLLM 做过 **Intel Gaudi** 相关支持，现在更多对接客户落地。今天目标：讲清楚 **如何在 Intel CPU 上用好 vLLM**。
 
@@ -310,7 +310,7 @@ Michael：这是一长串，细节欢迎 Q&A 再挖；接下来交给 Krzysztof�
 
 ## 10. 在线 GenAI 用例矩阵与 Xeon 定位
 
-![在线用例 CPU vs GPU 矩阵](slides/14_use_cases_matrix.jpg)
+![在线用例 CPU vs GPU 矩阵](slides/14_use_cases_matrix.webp)
 
 投影片标题：**Use cases for GenAI (for online use cases)**。横轴 **Input Tokens**，纵轴 **Output Tokens**；大约在输入 **~2K** 处置竖虚线，左侧偏 **CPU Zone**，右侧标 **GPU Zone**（规则的 thumb，随模型/硬件变化）。
 
@@ -325,7 +325,7 @@ Michael：这是一长串，细节欢迎 Q&A 再挖；接下来交给 Krzysztof�
 
 口播：他们在「在线」场景里把支持说到大约 **4K 总上下文** 量级（后面 Q&A 细化为约 **2K prefill + 2K decode** 的经验法则）；长文档摘要等场景实测可以更长，但要以 SLA 为准。
 
-![CPU Positioning for LLM Inference](slides/15_cpu_positioning.jpg)
+![CPU Positioning for LLM Inference](slides/15_cpu_positioning.webp)
 
 **Where Xeon Hunts（适合）**
 
@@ -349,7 +349,7 @@ Michael：这是一长串，细节欢迎 Q&A 再挖；接下来交给 Krzysztof�
 
 ## 11. Xeon AI Performance Advisor（XPA）演示
 
-![Xeon AI Performance Advisor 投影片](slides/16_xeon_ai_performance_advisor.jpg)
+![Xeon AI Performance Advisor 投影片](slides/16_xeon_ai_performance_advisor.webp)
 
 工具定位（投影片）：交互式 Web，帮你给 **Xeon** 上的 AI 负载选配置；也并进 **XPA**。目标把「决策周期从数周压到数分钟」，并给出**客户可复现**的验证脚本。
 
@@ -361,7 +361,7 @@ Highlights：
 
 ### Live demo（屏幕为准）
 
-![XPA 推荐结果演示](slides/16b_xpa_demo_recommendations.jpg)
+![XPA 推荐结果演示](slides/16b_xpa_demo_recommendations.webp)
 
 Krzysztof 打开 **AI Performance Advisor**，示例路径（口播叙述 + 屏幕控件）：
 
@@ -380,7 +380,7 @@ Krzysztof 打开 **AI Performance Advisor**，示例路径（口播叙述 + 屏�
 
 下方有全量实测对比表（吞吐、延迟、资源数、TCO）。口播曾提到 **r8i** 与约 **$40k/年**——**与本帧不一致，以屏幕为准**。
 
-![XPA 复现命令弹窗](slides/16c_xpa_reproduce_commands.jpg)
+![XPA 复现命令弹窗](slides/16c_xpa_reproduce_commands.webp)
 
 点开某条结果可看：
 
@@ -394,7 +394,7 @@ Krzysztof 打开 **AI Performance Advisor**，示例路径（口播叙述 + 屏�
 
 ## 12. AI Software Catalog 与示例方案
 
-![AI Software Catalog 投影片](slides/17_ai_software_catalog.jpg)
+![AI Software Catalog 投影片](slides/17_ai_software_catalog.webp)
 
 定位：Xeon AI 方案的**统一入口**，对标逐步做成类似 **NGC / NIM** 体验。
 
@@ -409,7 +409,7 @@ Krzysztof 打开 **AI Performance Advisor**，示例路径（口播叙述 + 屏�
 
 ### Catalog live demo
 
-![Catalog Models 列表演示](slides/17b_catalog_models_demo.jpg)
+![Catalog Models 列表演示](slides/17b_catalog_models_demo.webp)
 
 打开 Software Catalog → **Models**：可按 Provider / Family / Hardware（**Xeon Gen 4–6**）过滤；卡片含任务标签（chat、vision、asr …）。
 
@@ -420,7 +420,7 @@ Krzysztof 打开 **AI Performance Advisor**，示例路径（口播叙述 + 屏�
 - **Deployment**：直接可跑的命令 + 样例请求
 - **Docker Compose** 一键起服
 
-![Docker Compose 三步演示](slides/17c_catalog_docker_compose_demo.jpg)
+![Docker Compose 三步演示](slides/17c_catalog_docker_compose_demo.webp)
 
 屏幕上的三步示例（以该帧为准）：
 
@@ -437,7 +437,7 @@ docker compose run --rm bench
 
 ### Example Solutions
 
-![Example Solutions 卡片墙](slides/18_example_solutions.jpg)
+![Example Solutions 卡片墙](slides/18_example_solutions.webp)
 
 投影片展示多张方案卡（Open source / Proprietary 混排），例如：
 
@@ -454,11 +454,11 @@ docker compose run --rm bench
 
 ## 13. 已验证模型与 CPU 功能支持
 
-![Catalog 内已验证模型卡片](slides/19_validated_models_catalog.jpg)
+![Catalog 内已验证模型卡片](slides/19_validated_models_catalog.webp)
 
 Catalog 里已上架的一截（以屏幕为准）：Llama 3.1 8B / 3.2 3B、Granite 3.2 2B、Qwen3 1.7B/4B/8B、Qwen2.5-VL-7B、Qwen3 Coder MoE、Whisper Large v3、Gemma 4 E2B/E4B/26B-A4B 等，标签多为 **Xeon (Gen 4–6)**。
 
-![Validated Models 总表](slides/20_validated_models_table.jpg)
+![Validated Models 总表](slides/20_validated_models_table.webp)
 
 投影片总表分两列（**以屏幕为准**；口播称还有「已验证但尚未进 Catalog」的条目）：
 
@@ -470,7 +470,7 @@ Llama 4 Scout 17B-16E、Llama 4 Maverick 17B-128E、Qwen3-30B-A3B、Qwen3-235B-A
 
 口播：稠密模型可走 **BF16 / INT8 / INT4**，也可用 **AWQ** 等；MoE 同样在推进。
 
-![Supported features](slides/21_supported_features.jpg)
+![Supported features](slides/21_supported_features.webp)
 
 CPU 路径已支持的能力勾选：
 
@@ -484,7 +484,7 @@ CPU 路径已支持的能力勾选：
 
 ## 14. NUMA、Core Pinning 与 Kubernetes
 
-![Core Pinning 概念页](slides/22_core_pinning.jpg)
+![Core Pinning 概念页](slides/22_core_pinning.webp)
 
 Krzysztof 先讲 **NUMA（Non-Uniform Memory Access）**：
 
@@ -497,7 +497,7 @@ Krzysztof 先讲 **NUMA（Non-Uniform Memory Access）**：
 **vLLM 默认行为（投影片）**：默认 **一个 NUMA node → 一个 rank**。  
 `tensor_parallel_size=2` 就会吃掉 **两个** NUMA node。Docker 上你通常看得到整机核，也可用 **`--cpuset-cpus`** 收窄。
 
-![Kubernetes 上 Core Pinning 问题](slides/23_core_pinning_k8s.jpg)
+![Kubernetes 上 Core Pinning 问题](slides/23_core_pinning_k8s.webp)
 
 **Kubernetes 陷阱**：`requests/limits` 管的是 **CPU 时间份额**，不是「给你 16 颗物理核独占」。
 
@@ -507,7 +507,7 @@ Krzysztof 先讲 **NUMA（Non-Uniform Memory Access）**：
 - 进程却看到整颗 NUMA（例：**64** 线程）并按 64 去建线程
 - 实际每线程大约只有 **1/4** 的 CPU 时间 → **延迟与吞吐双杀**
 
-![Kubernetes 解决方案三路径](slides/24_k8s_solutions.jpg)
+![Kubernetes 解决方案三路径](slides/24_k8s_solutions.webp)
 
 三条路（以屏幕为准）：
 
@@ -524,7 +524,7 @@ Krzysztof 先讲 **NUMA（Non-Uniform Memory Access）**：
 
 ## 15. 扩缩策略与 Embedding / Reranking
 
-![Scaling 三步](slides/25_scaling.jpg)
+![Scaling 三步](slides/25_scaling.webp)
 
 推荐步骤：
 
@@ -534,7 +534,7 @@ Krzysztof 先讲 **NUMA（Non-Uniform Memory Access）**：
    - 延迟已经够 → **加 replica**（或 data parallel）提高并发  
    - 延迟不够 → **加 rank + tensor parallelism** 把单请求做快
 
-![Embedding and Reranking](slides/26_embedding_reranking.jpg)
+![Embedding and Reranking](slides/26_embedding_reranking.webp)
 
 - Embedding / Reranking **CPU 上同样支持**
 - 比「整模生成」轻得多：建议起点 **每 replica 约 4 颗物理核**
@@ -544,7 +544,7 @@ Krzysztof 先讲 **NUMA（Non-Uniform Memory Access）**：
 
 ## 16. 主线 Takeaways 与上手入口
 
-![Main Takeaways](slides/27_main_takeaways.jpg)
+![Main Takeaways](slides/27_main_takeaways.webp)
 
 四条：
 
@@ -553,7 +553,7 @@ Krzysztof 先讲 **NUMA（Non-Uniform Memory Access）**：
 3. **Accessibility**：各大 **CSP** 都能买到  
 4. **Innovation**：从 **第 4 代 Xeon** 起的 **Intel AMX** 显著加速推理  
 
-![Start inference on Xeon today](slides/28_start_inference_catalog.jpg)
+![Start inference on Xeon today](slides/28_start_inference_catalog.webp)
 
 行动号召：把 **Software Catalog** 当单一事实来源（咨询与技术支持入口），并持续跟 Catalog 更新；页上有扫码入口。
 
@@ -563,7 +563,7 @@ Krzysztof：自己在 Slack 也在，欢迎会后追问。
 
 ## 17. Q&A 全记录
 
-![Q and A 页视频帧](slides/29_qa_slide_video.jpg)
+![Q and A 页视频帧](slides/29_qa_slide_video.webp)
 
 （直播 Q&A 页；PDF 导出末页是 Thank you，**不用收尾页冒充问答**。）
 
@@ -608,7 +608,7 @@ Michael：这个 Performance Advisor「挺酷」。
 
 Michael 感谢特邀嘉宾与听众。Saša：两周后 **Speculators**；再两周后是议程上的 **Semantic Router**（口播 ASR 误成 “Samantha Crowder”，**以投影片 June 25 Semantic Router / Christopher Newland 为准**）。欢迎来 **London / Istanbul** meetup。继续泡 **`slack.vllm.ai`**，并加入 office-hours 频道。祝福 Krzysztof 第二天休假愉快。
 
-![Get involved with the vLLM Community](slides/30_get_involved.jpg)
+![Get involved with the vLLM Community](slides/30_get_involved.webp)
 
 社区页四块：贡献功能 / 评 PR / 参与 RFC 与 good first issue；给 Office Hours 反馈；加入 Developer Slack；加入 Red Hat 的 vLLM 招聘使命。
 

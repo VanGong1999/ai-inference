@@ -38,11 +38,11 @@
 
 ## 1. 开场、免责声明与语音语言模型是什么
 
-![标题与免责声明](slides/01_title_disclaimer.jpg)
+![标题与免责声明](slides/01_title_disclaimer.webp)
 
 本学期**最后一堂课**。多数生成式 AI 基本观念已在前几讲覆盖；本讲从讲者**第一人称**与团队经验，讲「语音语言模型」这几年怎么长出来——**不是完整 encyclopedia overview**，而是一线研究者在概念／资源／想法受限时如何看问题、后来如何转变。
 
-![语音 LM：输入语音、输出语音](slides/02_speech_lm_definition.jpg)
+![语音 LM：输入语音、输出语音](slides/02_speech_lm_definition.webp)
 
 - 课堂多数「语言模型」＝**文字进、文字出**。  
 - **语音语言模型**＝**语音进、语音出**（Speech in, Speech out）。  
@@ -52,7 +52,7 @@
 
 ## 2. Dialog／Command、≠TTS、Cascade vs End-to-End
 
-![Dialog Mode vs Command Mode](slides/03_dialogue_vs_command.jpg)
+![Dialog Mode vs Command Mode](slides/03_dialogue_vs_command.webp)
 
 文献里「Speech Language Model」**用词极乱**——同是语音进语音出，功能可完全不同。课堂粗分两种：
 
@@ -63,22 +63,22 @@
 
 有人把 Command 类叫做 **Speech Aware Language Model**。本讲默认讨论 **对话模式**。
 
-![不是 TTS](slides/04_not_tts.jpg)
+![不是 TTS](slides/04_not_tts.webp)
 
 **≠ TTS**：TTS 是文字进、把文字念出来；对话 Speech LM 是**回应**你。但许多 TTS 也自称 Speech LM（背后同样是语音 Token 接龙）→ 审稿常拿 TTS 论文来比，更添混乱。
 
 ### Cascade／Agentic vs End-to-End
 
-![ASR＋LLM＋TTS 级联](slides/05_cascade_asr_llm_tts.jpg)
+![ASR＋LLM＋TTS 级联](slides/05_cascade_asr_llm_tts.webp)
 
-![Agentic：AudioGPT／Speech Copilot](slides/06_agentic_audiogpt.jpg)
+![Agentic：AudioGPT／Speech Copilot](slides/06_agentic_audiogpt.webp)
 
 不必 End-to-End 也能做语音进语音出：
 
 1. **Cascade**：ASR → 文字 LLM → TTS（台大图书馆门口数字人等多为此类）。  
 2. **Agentic**：文字 LLM 当核心，调用 ASR／TTS／语音转换／Speech Enhancement 等工具（例：**AudioGPT、Speech Copilot**）。
 
-![Cascade vs E2E 优劣](slides/07_cascade_vs_e2e.jpg)
+![Cascade vs E2E 优劣](slides/07_cascade_vs_e2e.webp)
 
 | | Cascade／非 E2E | End-to-End |
 |--|-----------------|------------|
@@ -91,13 +91,13 @@
 
 ## 3. 从 ASR 史鉴往知来：Deep Learning 与 End-to-End
 
-![Whisper：今天的 E2E ASR](slides/08_whisper_and_history.jpg)
+![Whisper：今天的 E2E ASR](slides/08_whisper_and_history.webp)
 
 今天同学多只知 **Whisper**（巨型 Transformer，声音→文字）。几年前主流是 **Cascade ASR**：**Acoustic Model＋Lexicon＋Language Model**——很多人相信「语音辨识太难，E2E 做不到」。
 
 ### Interspeech 2015：E2E 初现
 
-![Interspeech 2015 E2E](slides/09_e2e_interspeech2015.jpg)
+![Interspeech 2015 E2E](slides/09_e2e_interspeech2015.webp)
 
 - 真正意义上 E2E ASR 重要节点：**Interspeech 2015**（约十年前；NeurIPS 2014 另有偏 Phoneme 的工作，课堂略过）。  
 - 讲者当年站在 Poster 前觉得「太潮」，但结果惨：Switchboard **WER 38.8%**，而 2014 正常系统已约 **10.4%**——看起来像「训坏了」。  
@@ -105,13 +105,13 @@
 
 ### ICASSP 2010：Deep Learning 也不是一出来就跪
 
-![ICASSP 2010 Hinton 线](slides/10_dl_icassp2010.jpg)
+![ICASSP 2010 Hinton 线](slides/10_dl_icassp2010.webp)
 
 - 较早把 DL 放进 ASR：Hinton 组、第一作者 **Abdel-rahman Mohamed**，Restricted Boltzmann Machine 做 Phone Recognition（ICASSP **2010**）。  
 - **无人理会**；当时更红的是 Subspace GMM 等。TIMIT 上他们约 **26.7%** PER，论文诚实引用 HMM **24.8%**——且较的是 Monophone，没用 Triphone。  
 - 随后数年：拥护 vs「DL 没用／取巧」的争论，**慢慢**才压过非 DL 支派。
 
-![一般人想像 vs 实际演进](slides/11_tech_evolution_myth.jpg)
+![一般人想像 vs 实际演进](slides/11_tech_evolution_myth.webp)
 
 **一般人想像**：HMM 瓶颈 → 聪明人上 DL 全场跪 → 再瓶颈 → E2E 再跪。  
 **一线实际**：新技术常以**不起眼、远差 SOTA**的姿态出现；媒体吹捧时往往已越过旧方法。启示：
@@ -124,19 +124,19 @@
 
 ## 4. 序章：Spoken Content Retrieval 与 Audio Word Vector
 
-![序章](slides/12_chapter1_prologue.jpg)
+![序章](slides/12_chapter1_prologue.webp)
 
 进入「尚无 Speech LM 概念」的准备期。讲者 **2012** 博士论文做 **Spoken Content Retrieval**（在大量音档里搜内容）；2014 回台大后延续此线。
 
-![Spoken Content Retrieval](slides/13_spoken_content_retrieval.jpg)
+![Spoken Content Retrieval](slides/13_spoken_content_retrieval.webp)
 
 目标：人说关键词（如「ICASSP」——甚至不在 ASR 词典里）时，在**信号层**比对资料库音档找出出现处。难点：直接比两段可变长波形常用 **DTW**，大库难实时。
 
-![Audio Word Vector](slides/14_audio_word2vec.jpg)
+![Audio Word Vector](slides/14_audio_word2vec.webp)
 
 思路：把音档切成小段 → 每段压成固定维 **Audio Word Vector**；Query 同样成向量 → 向量相似度可近似最近邻、接近常数时间。实现：专題生**钟毓安**；当时无 Transformer，用 **一层 LSTM 编码＋一层 LSTM 重建**（Autoencoder 式）、**无标注**训练——此前类似工作多为有监督。
 
-![Segmental Audio Word Vector](slides/15_segmental_awv.jpg)
+![Segmental Audio Word Vector](slides/15_segmental_awv.webp)
 
 **边界问题**：文字有标点，波形**没有**词界。2017 **王育轩**等从 LSTM Gate 找边界。进一步：**Segmental Audio Word Vector**——模型同时学「怎么切」与「切完怎么向量化」（数字串「314159…」切成可复用 Pattern A/B 才好记的类比）。当年输入是信号处理得到的约 **0.01 s／frame** 特征，不是 raw sample。训练若只最大化重建，模型会倾向「每帧一段」（最好记）→ 需额外约束；成功后可无监督得到 segment 序列，再朝 Phoneme／ASR 走。
 
@@ -144,13 +144,13 @@
 
 ## 5. 无监督 ASR、Mockingjay／wav2vec／HuBERT 与 SUPERB
 
-![无监督 ASR＋GAN](slides/16_unsupervised_asr_gan.jpg)
+![无监督 ASR＋GAN](slides/16_unsupervised_asr_gan.webp)
 
 把 Audio Segment 向量对齐到 Phoneme：用**无语音标注**文字语料转成 Phoneme 序列，训 **Discriminator** 分辨「真 Phoneme 串」vs「模型从声音生成的 Phoneme 串」（GAN 精神）。首批结果 Phone Error Rate 约 **60%+**（错比多）——但相对「无师自通」已振奋；约对应历史上刚用 HMM 时期的正确率量级。讲者一度以为「有生之年到顶」。
 
 ### SSL Representation：Mockingjay、APC、wav2vec、HuBERT
 
-![Mockingjay：语音版 BERT](slides/17_mockingjay_bert_speech.jpg)
+![Mockingjay：语音版 BERT](slides/17_mockingjay_bert_speech.webp)
 
 2018 起 NLP 有 BERT；语音侧训 Transformer 读波形出 Representation，用小 Linear Head 重建被遮处——**Mockingjay**（课堂：当时几乎无人用 Transformer 训语音 LM）。要点：
 
@@ -158,15 +158,15 @@
 - 预测太近的未来 frame 效果差（钟毓安相关）；至少隔开若干 frame。  
 - 联系第 9 讲：直接生成 Continuous Representation 而无 Diffusion／Flow Head 很难——2019「奥陶纪」时尚无此概念。
 
-![wav2vec／HuBERT](slides/18_wav2vec_hubert.jpg)
+![wav2vec／HuBERT](slides/18_wav2vec_hubert.webp)
 
 **wav2vec**（约 2019）／二代（2020）、**HuBERT**（2021）等当时多称 **Representation Model**，未必叫生成模型。有监督学习曲线抬升时，无监督表征＋少量标注逐步逼近。
 
 ### SUPERB：十项全能评测宇宙
 
-![SUPERB](slides/19_superb_intro.jpg)
+![SUPERB](slides/19_superb_intro.webp)
 
-![不同层编码不同信息](slides/20_superb_layers.jpg)
+![不同层编码不同信息](slides/20_superb_layers.webp)
 
 问题：表征是否通用？很多模型末层对 **Speaker ID** 甚至不如 fbank。**杨书文**领导 **SUPERB**（Speech Processing Universal PERformance Benchmark）；成员含 Meta 的李尚文、Abdelrahman、CMU Shinji 等。
 
@@ -174,7 +174,7 @@
 - 证明 SSL 模型可「十项全能」，Citation 在 Interspeech 近五年论文中极高（口播约第 4）。  
 - 品牌化：**AV-SUPERB、ML-SUPERB、Dynamic-SUPERB、Indic-SUPERB、TS-SUPERB**…＝SUPERB 宇宙。
 
-![wav2vec-U／后续](slides/21_wav2vec_u_reborn.jpg)
+![wav2vec-U／后续](slides/21_wav2vec_u_reborn.webp)
 
 无监督 ASR 曾错过一次突破：Meta 用 wav2vec **中间层（约第 15 层）**等改进后，TIMIT Phone Error Rate 可到约 **15%**，几乎「破台」逼近监督红线——讲者本以为无监督不可能追上监督。
 
@@ -188,7 +188,7 @@
 
 ## 6. Speech QA、S3PRL 与初代语音语言模型 GSLM／AudioLM
 
-![Speech QA／TOEFL](slides/22_speech_qa_toefl.jpg)
+![Speech QA／TOEFL](slides/22_speech_qa_toefl.webp)
 
 **Speech QA／Listening Comprehension** 是实验室长期梦想：给一段上课录音或故事音档＋问题，直接出答案。
 
@@ -197,13 +197,13 @@
 - 有 **HuBERT** 等表征后：Encoder 出 Representation＋**Downstream**（常 **BERT 初始化**）可做成 E2E Speech QA；模型名课堂提 **Dual**（含诸多训练巧思，细节见讲者 2022「史前」演讲）。  
 - 结果图：横轴 ASR WER、纵轴 QA 指标（如 F1）——**Cascade（ASR＋Text QA）**随 WER 升高而崩；**纯 E2E**与 ASR WER 解耦，当 WER **>约 25%** 时 E2E 可反超 Cascade。
 
-![S3PRL](slides/23_s3prl_toolkit.jpg)
+![S3PRL](slides/23_s3prl_toolkit.webp)
 
 **S3PRL**（杨书文、刘廷伟等）：统一调用各种语音 Representation 做下游任务的 Toolkit——https://github.com/s3prl/s3prl
 
 ### 初代 Speech LM：GSLM
 
-![第 2 章：初代语音语言模型](slides/24_chapter2_gslm.jpg)
+![第 2 章：初代语音语言模型](slides/24_chapter2_gslm.webp)
 
 讲了这么久才「真正」进入 Speech LM：**Generative Spoken Language Modeling (GSLM)**——从 raw audio 做生成式口语建模。
 
@@ -213,19 +213,19 @@
 2. **Autoregressive LM**：预测下一 Token（与文字 LM 同构）。  
 3. **Detokenizer**：Token→波形（需另训或与 Codec 联合）。
 
-![Semantic vs Acoustic Token](slides/25_semantic_acoustic_tokens.jpg)
+![Semantic vs Acoustic Token](slides/25_semantic_acoustic_tokens.webp)
 
 另一路：**Neural Speech Codec**（Tokenizer＝Compression，Codec 的 Co；与 Detokenizer 联合训，重建越像越好）→ **Acoustic Token**。AudioLM 等区分 **Semantic Token**（偏内容的表征量化）与 **Acoustic Token**（音色／细节）。
 
-![AudioLM：全都要](slides/26_audiolm_all_tokens.jpg)
+![AudioLM：全都要](slides/26_audiolm_all_tokens.webp)
 
 **AudioLM** 精神：「小孩子才做选择」——生成时 **Semantic＋多级 Acoustic** 都要；多种 Token 的排序策略见上学期 ML 最后一堂约 **27:00–39:00** 录影。
 
-![初代续写很烂](slides/27_early_speech_lm_weak.jpg)
+![初代续写很烂](slides/27_early_speech_lm_weak.webp)
 
 初代能力：多像「把未完成句子讲下去」，无 Chat Template 就不会问答。课堂例：给「某人刺杀了总统…」续写——听起来像人话，问 ChatGPT 却说不知所云。**2023 年**已有 ChatGPT，语音侧仍如此。
 
-![SpeechPrompt／In-context](slides/28_speechprompt.jpg)
+![SpeechPrompt／In-context](slides/28_speechprompt.webp)
 
 期待像文字模型的 **In-context Learning**——早期 Speech LM **几乎没有**；需再 **Fine-tune**（**SpeechPrompt** 等，Kai-Wei Chang）。从 unlabeled speech 不会自动涌现 ICL。
 
@@ -237,13 +237,13 @@
 
 数据／算力不对等（屏幕论文图）：只比 **Content** 接龙是否合理，文字 LM 已吊打 Speech LM；横轴算力 **log scale**——达同等内容能力，语音侧约需文字的 **10×～100×** 算力。口播类比：Llama 3 级文字信息量若换成语音，约需播放自 **28.5 万年前**至今的音档量级——极惊人。且尚未计入情绪／语者／环境等。
 
-![GPT-4o Voice 冲击](slides/29_gpt4o_voice_shock.jpg)
+![GPT-4o Voice 冲击](slides/29_gpt4o_voice_shock.webp)
 
 - **2024-05**：GPT-4o 发布会展示「理想中的」语音 LM——懂文字以外信息、流畅互动；实验室半夜两点全员在线，戏称语音界也要体会 NLP 的「灭顶之灾」。  
 - 立刻准备 Benchmark 等 API——但**几天不上线**；先放出的 App 实为 **Cascade**，网红「语音模式」多为假 E2E。  
 - 真正 Advanced Voice 约 **9 月底**才上线，体验惊艳；数月后社区逐渐摸清可能做法，研究空间仍在。
 
-![Moshi](slides/30_moshi.jpg)
+![Moshi](slides/30_moshi.webp)
 
 **Kyutai（法国）Moshi**：约 **2024-07** Demo 可在线互动（讲者认为「世界第一个可互动 Speech LM」更应算 Moshi）；**10 月**开源权重与技术报告。讲者在 4o Demo 后一周有影片猜测「用强大文字模型打底」——后来路径与猜测相近。
 
@@ -251,7 +251,7 @@
 
 ## 8. 如何利用强大文字模型：初始化、Interleaving、Hybrid 生成
 
-![第 3 章：利用文字模型](slides/31_chapter3_use_text_llm.jpg)
+![第 3 章：利用文字模型](slides/31_chapter3_use_text_llm.webp)
 
 ### 已知有效：文字初始化
 
@@ -263,7 +263,7 @@ Speech QA 时代已用 **BERT 初始化** Downstream。对 Speech LM：用 **Lla
 
 ### 关键猜想（后被广泛印证）：同时生成文字与语音 Token
 
-![Text–Speech Hybrid](slides/32_text_speech_hybrid.jpg)
+![Text–Speech Hybrid](slides/32_text_speech_hybrid.webp)
 
 从文字 LM 初始化，并训练模型 **同时产生文字 Token 与语音 Token**。真正给用户听的是语音 Token→Detokenizer；**仍要练文字生成**是为了对抗 **Forgetting**——只练语音会忘掉文字世界学到的压缩知识（「文字是语音的压缩」）。
 
@@ -271,9 +271,9 @@ Speech QA 时代已用 **BERT 初始化** Downstream。对 Speech LM：用 **Lla
 
 文字约 **3–4 Hz**（一秒 3–4 token）；语音 Token 常 **50 Hz**（0.02 s／token）→ 长度差一个数量级以上，Alignment 复杂。
 
-![先文后语音 vs 词级](slides/33_text_then_speech.jpg)
+![先文后语音 vs 词级](slides/33_text_then_speech.webp)
 
-![交错／双 Head](slides/34_interleaved_tokens.jpg)
+![交错／双 Head](slides/34_interleaved_tokens.webp)
 
 | 策略 | 做法 | 利弊 |
 |------|------|------|
@@ -290,13 +290,13 @@ Speech QA 时代已用 **BERT 初始化** Downstream。对 Speech LM：用 **Lla
 
 官方标题注明：**2025 技术从 1:42:00 开始**（≈6120 s）。此前 Hybrid 已铺垫；此处进入「学校算力不够 Web-scale」时的表示学习突破。
 
-![50 Hz vs 3–4 Hz → Attention 百倍算力](slides/35_compute_50hz_vs_4hz.jpg)
+![50 Hz vs 3–4 Hz → Attention 百倍算力](slides/35_compute_50hz_vs_4hz.webp)
 
 学 **Paralinguistic**（文字以外）往往要 Web-scale；上千小时 fine-tune 多只能问答。序列长度 ≥10× → Attention 成本 ≥**100×**——大公司可硬砸；学校需要更聪明的 Token。
 
-![第 4 章：寻找更合适表示](slides/36_chapter4_better_repr.jpg)
+![第 4 章：寻找更合适表示](slides/36_chapter4_better_repr.webp)
 
-![TASTE 设计目标](slides/37_taste_design_goals.jpg)
+![TASTE 设计目标](slides/37_taste_design_goals.webp)
 
 与 **MTK Research** 合作（曾亮轩、陈宜昌共同一作，李冠仪等；arXiv **2504.07053**）。若 Hybrid 生成是主流，语音 Token 应：
 
@@ -305,7 +305,7 @@ Speech QA 时代已用 **BERT 初始化** Downstream。对 Speech LM：用 **Lla
 
 ### TASTE 架构（TASTE Align Speech Tokenization and Embedding）
 
-![TASTE Detokenizer](slides/38_taste_detokenizer.jpg)
+![TASTE Detokenizer](slides/38_taste_detokenizer.webp)
 
 1. 预训练 Speech Encoder（论文用 **Whisper Encoder**）→ 固定时间步 Representation；从**两层**取 Key／Value（层选择靠经验／实验）。  
 2. 以 ASR 得到的**文字 Token 作 Query**，对 Key／Value 做 Attention → 每个文字 Query 一个向量 → **Quantization** 成离散语音 Token → Token 数＝文字 Token 数。  
@@ -313,7 +313,7 @@ Speech QA 时代已用 **BERT 初始化** Downstream。对 Speech LM：用 **Lla
 
 **小实验**：慢语速／快语速句各抽 Token，**对调**某片段 Token 再合成 → 可听到时长／韵律随 Token 走，说明 Token 编码了长度等副信息。
 
-![TASTE 中英 Demo](slides/39_taste_demos.jpg)
+![TASTE 中英 Demo](slides/39_taste_demos.webp)
 
 接龙 Demo：中英文续写、幻觉自我介绍、配音梗接龙、情绪句失真与笑声生成等——屏幕有正例与「跑调／音色漂移」反例。另提 **Dynamic Token Rate／SyllableLM** 等粗语义单位方向。
 
@@ -321,7 +321,7 @@ Speech QA 时代已用 **BERT 初始化** Downstream。对 Speech LM：用 **Lla
 
 ## 10. 语音语言模型的三部曲与 Alignment／副语言 Demo
 
-![第 5 章：三部曲](slides/40_chapter5_trilogy.jpg)
+![第 5 章：三部曲](slides/40_chapter5_trilogy.webp)
 
 How to Train Speech LM（屏幕三部曲精神）：
 
@@ -329,11 +329,11 @@ How to Train Speech LM（屏幕三部曲精神）：
 2. **指令／对话数据**微调（可合成：文字模型写脚本＋TTS 朗读）。  
 3. **Alignment with Feedback（RLHF 类）**：人类或奖励模型偏好——与文字 RLHF 同构，但奖励可看声音维度。
 
-![Alignment with Feedback](slides/41_alignment_feedback.jpg)
+![Alignment with Feedback](slides/41_alignment_feedback.webp)
 
 实验室与 Amazon GAI 等合作（林冠廷、杨书文等）；评测见 **https://paras2sbench.github.io/** 等。
 
-![副语言能力 Demo](slides/42_paralinguistic_demos.jpg)
+![副语言能力 Demo](slides/42_paralinguistic_demos.webp)
 
 对齐后的对话能力（课堂播放）：
 
@@ -345,21 +345,21 @@ How to Train Speech LM（屏幕三部曲精神）：
 
 ## 11. 一边说一边思考：STITCH
 
-![第 6 章：一边说一边思考](slides/43_chapter6_think_talk.jpg)
+![第 6 章：一边说一边思考](slides/43_chapter6_think_talk.webp)
 
 文字侧 ChatGPT／DeepSeek 等可先产 **Reasoning Token**（不给用户看）再答。语音对话若每次先 silent reason **10–15 秒**，极不自然。人类会说「嗯，这真是个好问题」抢思考时间。
 
 曾以为要双 Decoder 并行（语音头＋推理头互 Attention）；**姜成翰**与 Microsoft：**STITCH**（Simultaneous Thinking and Talking with Chunked Reasoning，arXiv **2507.15375**）——**不改 LM 架构**。
 
-![STITCH 概念](slides/44_stitch_idea.jpg)
+![STITCH 概念](slides/44_stitch_idea.webp)
 
-![Chunked Reasoning](slides/45_stitch_chunked.jpg)
+![Chunked Reasoning](slides/45_stitch_chunked.webp)
 
 以 **GLM-4-Voice-9B** 为例：每组 **39 Token＝13 文字＋26 语音**；播当前音频时生成下一组。A100 上生 39 Token＋detokenize ≈ **0.5 s**，合成音频约 **2 s** → 缓冲充足。
 
 **STITCH**：在两组语音之间的「空档」插入 **Reasoning 文字 Token 块**；用户听到的是连贯语音（可先复述题目／套话），背后穿插思考。训练：语音对话资料 ASR→请 **GPT-4o** 写 reasoning→切段（如每 **100** reasoning token 一段）与语音 chunk（39 token）交错监督。
 
-![STITCH 结果与 Demo](slides/46_stitch_results.jpg)
+![STITCH 结果与 Demo](slides/46_stitch_results.webp)
 
 - 正确率可由约 **62%→78%** 量级；相对「让人干等完整 reasoning」只掉约 **1%**；**音频质量几乎不受损**（以论文为准）。  
 - 较慢 GPU → 语音 chunk 更慢 → reasoning 缓冲更短；chunk 大小需 **device-dependent**。更短 reasoning chunk → 更差但仍优于无 reasoning。  
@@ -370,13 +370,13 @@ How to Train Speech LM（屏幕三部曲精神）：
 
 ## 12. 超越回合制、Full Duplex 与结语
 
-![Full Duplex](slides/47_full_duplex.jpg)
+![Full Duplex](slides/47_full_duplex.webp)
 
 文字 Chat 是回合制；真实口语是 **Full Duplex**：可同时发声（「嗯嗯你说得对」）、可打断。林冠廷、上官思云等做 Full Duplex 能力评测（arXiv **2503.04721**、**2507.23159** 等，屏幕为准）。
 
 其他开放问题：Speech LM 是否「知道 10 秒有多长」（物理时间感，Kai-Wei Chang 等 **2509.26388**）……
 
-![Survey 与结语](slides/48_survey_closing.jpg)
+![Survey 与结语](slides/48_survey_closing.webp)
 
 完整版图见讲者参与的 Spoken Language Models survey；本讲是第一人称切片。**作业十**为 Speech Generation，会接触语音 Token（如前讲提到的 Mimi 等）。
 

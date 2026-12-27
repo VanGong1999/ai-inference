@@ -76,7 +76,7 @@
 
 ## 1. 开场：先修是什么、给谁看
 
-![标题页：Course Prereqs — The ML Foundations of LLM Post-Training](slides/01_title.jpg)
+![标题页：Course Prereqs — The ML Foundations of LLM Post-Training](slides/01_title.webp)
 
 观众问得最多的是：**读 RLHF Book / 听这门课之前需要会什么？** 本集被定位为 **LLM post-training 的 ML 基础**：书中会反复出现的那一类数学与直觉。目标读者是 **硕士 / 博士**（“当年自己学训模型时希望有人写的那本书”），但 Nathan 强调：在如今 AI 工具帮助下，只要愿意投入时间，材料其实相当可及。
 
@@ -88,7 +88,7 @@
 
 ## 2. 本集覆盖范围
 
-![What this review covers](slides/02_what_review_covers.jpg)
+![What this review covers](slides/02_what_review_covers.webp)
 
 幻灯片写明假设：会一点入门 ML（loss / 梯度 / 概率）和基本 PyTorch 张量操作；本集是 **自回归语言模型** 与课程反复用到的少数概念的复习：
 
@@ -99,13 +99,13 @@
 
 口播补充：相对正课各讲，这是 **较短、较简单** 的一集，给人一个入口。
 
-![分隔页：Language models](slides/03_section_language_models.jpg)
+![分隔页：Language models](slides/03_section_language_models.webp)
 
 ---
 
 ## 3. 什么是语言模型
 
-![What a language model is](slides/04_what_lm_is.jpg)
+![What a language model is](slides/04_what_lm_is.webp)
 
 **定义**：语言模型学习一串 **tokens**（词 / 子词）的 **联合概率**，方式是 **自回归**——每一步预测只依赖前面的 token。
 
@@ -123,7 +123,7 @@ P_\theta(x)=\prod_{t=1}^{T} P_\theta(x_t \mid x_1,\ldots,x_{t-1}).
 
 ## 4. LM head
 
-![The LM head](slides/05_lm_head.jpg)
+![The LM head](slides/05_lm_head.webp)
 
 Transformer **backbone** 在每个 token 上输出一个 **hidden state** 向量；**LM head** 是最后一层 **线性投影**，把 hidden 维投回 **词表（tokenizer 空间）**：
 
@@ -139,7 +139,7 @@ Transformer **backbone** 在每个 token 上输出一个 **hidden state** 向量
 
 ## 5. Softmax 与 log-probabilities
 
-![Softmax & log-probabilities](slides/06_softmax_logprobs.jpg)
+![Softmax & log-probabilities](slides/06_softmax_logprobs.webp)
 
 **Softmax** 把第 \(t\) 步的 logits \(z^{(t)}\) 变成下一 token 分布：
 
@@ -164,7 +164,7 @@ P_\theta(x_t \mid x_{<t})=\mathrm{softmax}(z^{(t)})_{x_t}=\frac{e^{z^{(t)}_{x_t}
 
 ## 6. 一张 LM 训练样本的解剖（张量形状）
 
-![Anatomy：tensor-shape path](slides/07_anatomy_shapes.jpg)
+![Anatomy：tensor-shape path](slides/07_anatomy_shapes.webp)
 
 后面各讲会谈 **shift logits、gather 目标 log-prob、masking**。这里先用张量形状把整条路径走通：
 
@@ -185,19 +185,19 @@ input_ids  ∈ ℕ^{B × L}          # 输入：token ID，batch B，长度 L
 
 幻灯片把同一段代码 **逐行点亮**（多页 cascade）。笔记合并成完整版；嵌入关键 cascade 截图便于对照屏幕。
 
-![Anatomy：logits = model(...).logits](slides/08_anatomy_logits.jpg)
+![Anatomy：logits = model(...).logits](slides/08_anatomy_logits.webp)
 
-![Anatomy：drop last position](slides/09_anatomy_shift.jpg)
+![Anatomy：drop last position](slides/09_anatomy_shift.webp)
 
-![Anatomy：labels = input_ids 后移一格（去掉首 token）](slides/10_anatomy_labels.jpg)
+![Anatomy：labels = input_ids 后移一格（去掉首 token）](slides/10_anatomy_labels.webp)
 
-![Anatomy：shift completion_mask](slides/11_anatomy_mask.jpg)
+![Anatomy：shift completion_mask](slides/11_anatomy_mask.webp)
 
-![Anatomy：log_softmax](slides/12_anatomy_log_softmax.jpg)
+![Anatomy：log_softmax](slides/12_anatomy_log_softmax.webp)
 
-![Anatomy：gather true-token log-probs](slides/13_anatomy_gather.jpg)
+![Anatomy：gather true-token log-probs](slides/13_anatomy_gather.webp)
 
-![Anatomy：完整路径 + 说明](slides/14_anatomy_seq_sum.jpg)
+![Anatomy：完整路径 + 说明](slides/14_anatomy_seq_sum.webp)
 
 **完整代码路径（官方 Markdown / 屏幕一致）**：
 
@@ -224,7 +224,7 @@ seq_log_probs = (token_log_probs * completion_mask).sum(dim=-1)           # 去�
 
 ## 8. Post-training 里常见的三种 mask
 
-![Three masks commonly come up in post-training code](slides/15_three_masks.jpg)
+![Three masks commonly come up in post-training code](slides/15_three_masks.webp)
 
 **Masking 是 LLM 代码里 silent bugs 的高发区。** 三种 mask 干三件不同的事：
 
@@ -242,7 +242,7 @@ seq_log_probs = (token_log_probs * completion_mask).sum(dim=-1)           # 去�
 
 ## 9. 解码速览
 
-![A small decoding review](slides/16_decoding_review.jpg)
+![A small decoding review](slides/16_decoding_review.webp)
 
 生成是在 \(\pi_\theta\) 上 **采样 / 搜索**——**权重相同，取 token 的方式可以很多**：
 
@@ -258,7 +258,7 @@ seq_log_probs = (token_log_probs * completion_mask).sum(dim=-1)           # 去�
 
 ## 10. 用交叉熵训练 LM
 
-![Training an LM: Cross-entropy](slides/17_cross_entropy.jpg)
+![Training an LM: Cross-entropy](slides/17_cross_entropy.webp)
 
 每一步用交叉熵比较模型预测分布与 **真实下一 token 标签** \(q_t\)。标签是 one-hot，于是对词表求和塌缩成一项：
 
@@ -274,13 +274,13 @@ H(q_t,\,P_\theta)=-\sum_{v\in\mathcal{V}} q_t(v)\,\log P_\theta(v\mid x_{<t})=-\
 
 **“预测下一 token”本身就是监督学习**——标签就是序列里的下一个 token。实践上最小化该 loss ≈ 抬高正确 token 的概率。口播自嘲这页公式他“本该再核对一下”，故 **以屏幕与官方投影片为准**。
 
-![分隔页：Optimization & fine-tuning](slides/18_section_optimization.jpg)
+![分隔页：Optimization & fine-tuning](slides/18_section_optimization.webp)
 
 ---
 
 ## 11. 梯度下降与训练循环
 
-![Gradient descent & the training loop](slides/19_gradient_descent.jpg)
+![Gradient descent & the training loop](slides/19_gradient_descent.webp)
 
 训练反复做一步：
 
@@ -300,7 +300,7 @@ H(q_t,\,P_\theta)=-\sum_{v\in\mathcal{V}} q_t(v)\,\log P_\theta(v\mid x_{<t})=-\
 
 ## 12. Pretraining → mid-training → SFT
 
-![Pretraining → mid-training → SFT](slides/20_pre_mid_sft.jpg)
+![Pretraining → mid-training → SFT](slides/20_pre_mid_sft.webp)
 
 **Pretraining 末端的边界很模糊，却对 post-training 极重要**：
 
@@ -314,13 +314,13 @@ H(q_t,\,P_\theta)=-\sum_{v\in\mathcal{V}} q_t(v)\,\log P_\theta(v\mid x_{<t})=-\
 
 口播加码：今天 mid-training 还承担把智能的 next-token 模型 **预热到推理 / agentic 行为**；它是 pretraining 与书里讲的 post-training 之间的 **杂交带**。书中少写 mid-training，更多因为 **文档化极差**——又是那句潜台词：**数据越好模型越好**，以及 **recipe 整体大于零件之和**（强依赖前序阶段）。至少要认识这个词。
 
-![分隔页：Probability essentials](slides/21_section_probability.jpg)
+![分隔页：Probability essentials](slides/21_section_probability.webp)
 
 ---
 
 ## 13. KL 散度与熵
 
-![KL divergence (and entropy)](slides/22_kl_definition.jpg)
+![KL divergence (and entropy)](slides/22_kl_definition.webp)
 
 **Kullback–Leibler divergence** 度量一个分布相对另一个分布有多不同：
 
@@ -340,7 +340,7 @@ H(q_t,\,P_\theta)=-\sum_{v\in\mathcal{V}} q_t(v)\,\log P_\theta(v\mid x_{<t})=-\
 
 ## 14. 熵 / 交叉熵 / KL 的统一图景与 Monte Carlo
 
-![Three quantities, one identity](slides/23_entropy_identity.jpg)
+![Three quantities, one identity](slides/23_entropy_identity.webp)
 
 信息论三件套（\(\ln\) → nats，\(\log_2\) → bits）：
 
@@ -358,7 +358,7 @@ H(p,q)=H(p)+\mathcal{D}_{\mathrm{KL}}(p\,\|\,q).
 
 因此最小化交叉熵 **就是** 最小化到真分布的 KL——\(H(p)\) 由数据固定。LM 训练里标签 \(p\) 是 one-hot，故 \(H(p)=0\)，**交叉熵 = KL = NLL**。在 RLHF 里则是 **故意加上** KL 项，让策略靠近 reference。
 
-![Monte Carlo estimate of KL](slides/24_kl_monte_carlo.jpg)
+![Monte Carlo estimate of KL](slides/24_kl_monte_carlo.webp)
 
 对整段序列直接求和不可行，但 KL 是 **期望**，可用 **Monte Carlo**：从策略抽样，对 log-ratio 取平均：
 
@@ -376,7 +376,7 @@ H(p,q)=H(p)+\mathcal{D}_{\mathrm{KL}}(p\,\|\,q).
 
 ## 15. Sigmoid 与成对偏好似然
 
-![Sigmoid & pairwise likelihood](slides/25_sigmoid_pairwise.jpg)
+![Sigmoid & pairwise likelihood](slides/25_sigmoid_pairwise.webp)
 
 偏好（“回复 \(y_w\) 优于 \(y_l\)”）是 **二元** 结果，故把分数差挤过 **sigmoid** 变成概率：
 
@@ -392,13 +392,13 @@ H(p,q)=H(p)+\mathcal{D}_{\mathrm{KL}}(p\,\|\,q).
 
 **Lecture 2** 会完整推导 **Bradley–Terry** 来训 reward model；**Lecture 6** 的 DPO 会 **复用同一个** \(\sigma(\Delta r)\) 形状。口播提醒：sigmoid 与 softmax 公式字母很像，别混。
 
-![分隔页：Reinforcement learning framing](slides/26_section_rl.jpg)
+![分隔页：Reinforcement learning framing](slides/26_section_rl.webp)
 
 ---
 
 ## 16. 把语言模型看成 MDP
 
-![Language models as an MDP](slides/27_mdp_framing.jpg)
+![Language models as an MDP](slides/27_mdp_framing.webp)
 
 强化学习在 **马尔可夫决策过程** \((\mathcal{S},\mathcal{A},P,r,\gamma)\) 里研究试错智能体。映射到语言模型：
 
@@ -423,7 +423,7 @@ H(p,q)=H(p)+\mathcal{D}_{\mathrm{KL}}(p\,\|\,q).
 
 ## 17. RL 的目标，以及为何需要 RLHF
 
-![The goal of RL, and why for language models](slides/28_goal_of_rl.jpg)
+![The goal of RL, and why for language models](slides/28_goal_of_rl.webp)
 
 RL 的目标是选择 \(\theta\) 以最大化策略自身下的 **期望奖励**：
 
@@ -443,7 +443,7 @@ J(\theta)=\mathbb{E}_{y\sim\pi_\theta}[R(x,y)].
 
 ## 18. 这些工具如何变成 post-training
 
-![These tools become post-training](slides/29_tools_become_posttraining.jpg)
+![These tools become post-training](slides/29_tools_become_posttraining.webp)
 
 本 deck 全是基础机械——**概率、loss、梯度、采样**。Post-training = 把这些机械对准一个 **已预训练** 的模型，并喂入比 raw next-token **更丰富的反馈**：
 
@@ -464,7 +464,7 @@ J(\theta)=\mathbb{E}_{y\sim\pi_\theta}[R(x,y)].
 
 ## 19. 觉得生疏时的延伸阅读
 
-![If any felt rusty](slides/30_rusty_resources.jpg)
+![If any felt rusty](slides/30_rusty_resources.webp)
 
 - **RL** — Sutton & Barto, *Reinforcement Learning: An Introduction*；David Silver 的 UCL 课程；UC Berkeley **CS285**
 - **从零做 LM** — Sebastian **Raschka**, *Build a Large Language Model (From Scratch)*

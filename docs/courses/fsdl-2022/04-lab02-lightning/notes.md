@@ -53,13 +53,13 @@
 
 ## 1. 开场：Lab 02 的两个 notebook
 
-![开场：讲者在终端监控画面前介绍 Lab 02](slides/01_intro_speaker.png)
+![开场：讲者在终端监控画面前介绍 Lab 02](slides/01_intro_speaker.webp)
 
 **00:00** 讲者开场：欢迎来到 **FSDL 2022 的第二个实验（the second lab）**。今天覆盖两块内容：**PyTorch Lightning** 和 **卷积神经网络（convolutional neural networks）**。
 
 开场画面是讲者的圆形摄像头叠在终端壁纸上。壁纸里能看到 `htop` 进程列表、`nvidia-smi`（日期 **Fri Aug 5 18:05:03 2022**，Driver Version **470.86**）等监控输出。这只是背景，不是本集讲解内容。
 
-![GitHub 仓库根目录：full-stack-deep-learning/fsdl-text-recognizer-2022-labs](slides/02_github_repo_root.png)
+![GitHub 仓库根目录：full-stack-deep-learning/fsdl-text-recognizer-2022-labs](slides/02_github_repo_root.webp)
 
 和上一集一样，从 **labs 的 GitHub 仓库**开始。屏幕上的仓库是：
 
@@ -72,7 +72,7 @@
 
 讲者说：无论是在 GitHub 上看，还是已经 clone 到本地，进入 **lab02** 文件夹。
 
-![lab02/notebooks 目录：lab01_pytorch.ipynb、lab02a_lightning.ipynb、lab02b_cnn.ipynb](slides/03_lab02_notebooks.png)
+![lab02/notebooks 目录：lab01_pytorch.ipynb、lab02a_lightning.ipynb、lab02b_cnn.ipynb](slides/03_lab02_notebooks.webp)
 
 **lab02** 里有三个子目录：
 
@@ -90,7 +90,7 @@
 
 讲者说明：一个讲 **PyTorch Lightning**，一个讲 **卷积神经网络**。他再次通过 **Colab** 使用这些 notebook。
 
-![README 底部的 Colab 徽章，箭头指向 Lab 02a 和 Lab 02b](slides/04_readme_colab_badges.png)
+![README 底部的 Colab 徽章，箭头指向 Lab 02a 和 Lab 02b](slides/04_readme_colab_badges.webp)
 
 回到仓库主页，向下滚到 README 底部。标题是：
 
@@ -114,7 +114,7 @@
 
 ## 2. Why Lightning?：手写训练循环的局限
 
-![lab02a 的 Why Lightning?：训练循环伪代码，损失写成 some_loss_function(inputs, outputs)](slides/05_why_lightning_pseudocode.png)
+![lab02a 的 Why Lightning?：训练循环伪代码，损失写成 some_loss_function(inputs, outputs)](slides/05_why_lightning_pseudocode.webp)
 
 **约 00:42** 打开第一个 notebook：**Lab 02a: PyTorch Lightning**。它介绍 **PyTorch Lightning**，也就是架在 PyTorch 之上的**训练框架**。
 
@@ -181,9 +181,9 @@ for batch in dataloader:
 
 ## 3. Lightning 的四个关键部件
 
-![目录中的红色箭头指向 The pl.Trainer](slides/06_toc_lightning_trainer.png)
+![目录中的红色箭头指向 The pl.Trainer](slides/06_toc_lightning_trainer.webp)
 
-![目录中的红色箭头指向 Extra Goodies 下的 pl.Callback](slides/07_toc_lightning_callback.png)
+![目录中的红色箭头指向 Extra Goodies 下的 pl.Callback](slides/07_toc_lightning_callback.webp)
 
 **约 01:55** 讲者说：PyTorch Lightning 是一个**功能非常丰富**的库，组件很多。本集聚焦其中**最重要的几个**：
 
@@ -207,7 +207,7 @@ for batch in dataloader:
 
 ## 4. FSDL 代码库里的 Lightning：lit_models 与 run_experiment.py
 
-![Training with PyTorch Lightning in the FSDL Codebase：lit_models 与 training 目录的代码单元](slides/08_fsdl_codebase_training.png)
+![Training with PyTorch Lightning in the FSDL Codebase：lit_models 与 training 目录的代码单元](slides/08_fsdl_codebase_training.webp)
 
 **约 02:32** 画面进入 **Training with PyTorch Lightning in the FSDL Codebase**。屏幕文字：
 
@@ -217,7 +217,7 @@ for batch in dataloader:
 
 口播对应：现在 `text_recognizer` 库多了一个新组件 **`lit_models`**，里面放 **PyTorch Lightning modules**。目前只有一个**基线版本（baseline）**，后续实验会继续往里加。
 
-![列出 text_recognizer/lit_models 与 training 目录](slides/09_lit_models_and_training_ls.png)
+![列出 text_recognizer/lit_models 与 training 目录](slides/09_lit_models_and_training_ls.webp)
 
 屏幕上的单元和输出：
 
@@ -245,7 +245,7 @@ for batch in dataloader:
 
 讲者说：这个脚本可以在 Jupyter notebook 里运行。notebook 里有示例命令，展示如何拿到脚本的帮助文档。但**不一定只能把它当脚本用**：它也是 `training` 里**可导入的模块**，可以把它带进 Jupyter notebook，查看它的组成部分，动态地试用。
 
-![run_experiment 的文档字符串：示例命令与 --help](slides/10_run_experiment_docstring.png)
+![run_experiment 的文档字符串：示例命令与 --help](slides/10_run_experiment_docstring.webp)
 
 导入并打印文档：
 
@@ -310,7 +310,7 @@ python training/run_experiment.py --model_class=MLP --data_class=MNIST --help
 
 讲者说：**这个训练脚本真正被用起来，是在第二个实验里训练卷积神经网络。** 于是切到 Lab 02b。
 
-![Extra Goodies：LightningDataModule、Callback、torchmetrics](slides/11_extra_goodies.png)
+![Extra Goodies：LightningDataModule、Callback、torchmetrics](slides/11_extra_goodies.webp)
 
 在切走之前，画面下方露出 **Extra Goodies**：
 
@@ -338,7 +338,7 @@ python training/run_experiment.py --model_class=MLP --data_class=MNIST --help
 
 ## 5. 切到 Lab 02b：卷积内容留给 notebook，视频聚焦训练脚本
 
-![lab02b：Training a CNN on EMNIST with the Lightning Trainer and run_experiment](slides/12_lab02b_training_section.png)
+![lab02b：Training a CNN on EMNIST with the Lightning Trainer and run_experiment](slides/12_lab02b_training_section.webp)
 
 **约 03:56** 打开 **lab02b_cnn.ipynb**。讲者说：第二个实验 **Lab 02b** 讲卷积神经网络。关于**卷积是什么、为什么用卷积**，以及**怎样设计卷积神经网络**，notebook 里材料很多。**请自己把 notebook 读一遍来获取这些信息。** 这个视频里，他想聚焦的是**使用 `run_experiment` 脚本**，也就是屏幕上的这一节：
 
@@ -398,7 +398,7 @@ print(training.run_experiment.main.__doc__)
 
 ## 6. 用 run_experiment 在 EMNIST 上训练 CNN
 
-![启动训练前的单元：有 GPU 就用 GPU，模型 CNN，数据 EMNIST](slides/13_training_cell_before_run.png)
+![启动训练前的单元：有 GPU 就用 GPU，模型 CNN，数据 EMNIST](slides/13_training_cell_before_run.webp)
 
 **Let's run training!**
 
@@ -428,7 +428,7 @@ gpus = int(torch.cuda.is_available())  # use GPUs if they're available
 
 也就是：先是 Lightning 的日志和硬件信息，然后是模型摘要（模块名、参数量、模型磁盘大小）。**`torchmetrics` 也会出现在摘要里，因为它们本身也是 `nn.Module`。** 这里跟踪的是**训练、验证和测试**上的准确率。还可能看到 **validation sanity check**：Lightning 会在第一个训练 epoch 之前，先拿几批验证数据过一遍模型，目的是避免训练跑到第一个 epoch 末尾才因为验证循环崩溃——那时有时已经训练了几个小时。若要关掉这项检查，用 **`--num_sanity_val_steps=0`**。
 
-![训练输出：硬件信息与 CNN 模型摘要，进度 6%，140/2542](slides/14_hardware_and_model_summary.png)
+![训练输出：硬件信息与 CNN 模型摘要，进度 6%，140/2542](slides/14_hardware_and_model_summary.webp)
 
 **约 04:31** 讲者按输出顺序讲解。
 
@@ -479,7 +479,7 @@ LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
 - **1.7 M Trainable params**，**0 Non-trainable params**，**1.7 M Total params**。
 - 估计模型参数大小 **6.616 MB**。
 
-![epoch 进度条推进到 41%，1040/2542，箭头指向进度条](slides/15_epoch_progress_bar.png)
+![epoch 进度条推进到 41%，1040/2542，箭头指向进度条](slides/15_epoch_progress_bar.webp)
 
 **第三步：进度条。** 讲者说，这个进度条显示的是**一个训练 epoch 的进度**。随着 batch 往前走，进度条不断填满。他还说，**还有一些指标报告发生在他的头像后面**。
 
@@ -500,7 +500,7 @@ LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
 
 一个 epoch 一共 **2542** 个 batch。
 
-![epoch 接近结束：Epoch 0 90%，下面出现 Validation Dataloader 0 47%](slides/16_validation_progress.png)
+![epoch 接近结束：Epoch 0 90%，下面出现 Validation Dataloader 0 47%](slides/16_validation_progress.webp)
 
 **第四步：epoch 快结束时，验证开始。** 讲者说 “you can see the validation started there”。屏幕上训练条到了 **85%（2160/2542）**、**90%（2280/2542）** 一带时，下面出现：
 
@@ -510,7 +510,7 @@ Validation Dataloader 0: 47%
 Validation Dataloader 0: 90%
 ```
 
-![训练结束：Epoch 0 100%，测试指标 test/acc 与 test/loss，以及保存的 checkpoint 路径](slides/17_test_metrics_and_checkpoint.png)
+![训练结束：Epoch 0 100%，测试指标 test/acc 与 test/loss，以及保存的 checkpoint 路径](slides/17_test_metrics_and_checkpoint.webp)
 
 **第五步：验证结束后，在测试集上跑模型。** 讲者说，会得到训练、验证和测试上的性能指标，并且能看到模型被存成了 **checkpoint**。
 
@@ -545,7 +545,7 @@ notebook 对这一段的说明是：第一个也是唯一一个 epoch 结束时�
 
 ## 7. 从 checkpoint 重载模型，并交互式看预测
 
-![查找最新 checkpoint：输出 training/logs/lightning_logs/version_3/epoch=0000-validation.loss=0.573.ckpt](slides/18_find_latest_checkpoint.png)
+![查找最新 checkpoint：输出 training/logs/lightning_logs/version_3/epoch=0000-validation.loss=0.573.ckpt](slides/18_find_latest_checkpoint.webp)
 
 **约 05:12**，描述章节是 **Loading checkpoints and interacting with models**。讲者说：下面这一组单元会带着你**从 checkpoint 重新加载模型**，然后在 notebook 里运行它们、摆弄它们。
 
@@ -615,7 +615,7 @@ reloaded_model = text_recognizer.lit_models.BaseLitModel.load_from_checkpoint(
 
 如果训练命令里改过 model/data 参数，这里也要改。建议像 `gpus` 那样把参数定义成变量，再放进这个字典，就不用记得手动同步或复制粘贴。
 
-![重载后的预测：打印 output: N，并显示对应手写字符图像](slides/19_reload_and_predict_N.png)
+![重载后的预测：打印 output: N，并显示对应手写字符图像](slides/19_reload_and_predict_N.webp)
 
 模型重载之后，就可以在样本上跑，看它表现如何：
 
@@ -673,7 +673,7 @@ notebook 接着写道：
 
 ## 8. 合成文本行：EMNISTLines
 
-![Creating lines of text from handwritten characters: EMNISTLines](slides/20_synthetic_emnist_lines_intro.png)
+![Creating lines of text from handwritten characters: EMNISTLines](slides/20_synthetic_emnist_lines_intro.webp)
 
 **约 06:43**，描述章节是 **Training a CNN on synthetic data**。讲者说，这个 lab 最后要做的，是尝试解决**单字符歧义**这个问题。
 
@@ -750,7 +750,7 @@ line_xs.shape, line_ys.shape
 
 第一次运行可能要几分钟，之后数据会持久化到磁盘。数据准备仍然走 **LightningDataModule** 接口，所以可以取一个 batch 来看。
 
-![合成行样例：标签 n-o-t- -u-s- -t-h-a-t- -k-i-l-l-e-d- 后接填充 <P>，图像为 not US that killed](slides/21_synthetic_line_not_us.png)
+![合成行样例：标签 n-o-t- -u-s- -t-h-a-t- -k-i-l-l-e-d- 后接填充 <P>，图像为 not US that killed](slides/21_synthetic_line_not_us.webp)
 
 展示一行合成数据的单元：
 
@@ -774,7 +774,7 @@ n-o-t- -u-s- -t-h-a-t- -k-i-l-l-e-d-<P>-<P>-<P>-<P>-<P>-<P>-<P>-<P>-<P>-<P>-<P>-
 
 图像内容是 **not US that killed**。字符之间用 `-` 连接；空格在标签里显示为空；行尾不够长的位置用填充符 **`<P>`** 补齐。
 
-![合成行样例：标签 c-o-u-r-s-e-s 后接大量 <P>，图像为 courses](slides/22_synthetic_line_courses.png)
+![合成行样例：标签 c-o-u-r-s-e-s 后接大量 <P>，图像为 courses](slides/22_synthetic_line_courses.webp)
 
 讲者重新运行这个随机抽样单元，又看到几条合成行。其中一条标签是：
 
@@ -784,7 +784,7 @@ c-o-u-r-s-e-s-<P>-<P>-<P>-<P>-<P>-<P>-<P>-<P>-<P>-<P>-<P>-<P>-<P>-<P>-<P>-<P>-<P
 
 图像内容是 **courses**。这一行比上一行短，所以后面的 **`<P>`** 更多。
 
-![合成行样例：feet He hovered over her，标签末尾带 <P>](slides/23_synthetic_line_feet_hovered.png)
+![合成行样例：feet He hovered over her，标签末尾带 <P>](slides/23_synthetic_line_feet_hovered.webp)
 
 再一条标签是：
 

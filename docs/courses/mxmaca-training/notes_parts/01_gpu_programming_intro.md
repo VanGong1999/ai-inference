@@ -26,7 +26,7 @@
 
 > 本教学视频以开源项目 mxmaca-courses-zju
 
-![标题页与 Gitee 仓库地址](../slides/01/01_0003_title_gitee.png)
+![标题页与 Gitee 仓库地址](../slides/01/01_0003_title_gitee.webp)
 
 约 0:20，手写补充完整句：
 
@@ -34,7 +34,7 @@
 
 同帧贴出一张公开课海报。可以清楚读到的信息包括： **浙江大学DeepSeek系列专题线上公开课 | 第一期**；主题行 **解码DeepSeek「破圈」之力 / 探索人工智能技术明日世界**；时间 **2025年02月7日（周五）19:30**；画面中的人名是 **吴飞**、**陈文智**。海报上还有更小的「演讲主题」行，这里不把未逐字核对的细目写成确定内容。
 
-![开源课程归属批注与公开课海报](../slides/01/01_0020_gitee_zju_course_note.png)
+![开源课程归属批注与公开课海报](../slides/01/01_0020_gitee_zju_course_note.webp)
 
 约 0:43–0:44，同一标题页左侧展开 **沐曦GPU教学和科研平台**，图示 **算法 ↔ 算力 ↔ 数据**。可见教材封面：《**沐曦异构并行计算软件栈——MXMACA C/C++程序设计入门与提高**》，旁边是一台标有 METAX 的服务器机柜，右下是教室照片。手写：
 
@@ -42,7 +42,7 @@
 
 约 0:44 这行手写被擦掉，露出较干净的平台页。
 
-![沐曦 GPU 教学科研平台与教材、教室](../slides/01/01_0043_platform_classroom_note.png)
+![沐曦 GPU 教学科研平台与教材、教室](../slides/01/01_0043_platform_classroom_note.webp)
 
 约 1:12，切到 JupyterLab，路径在 `mxmaca/demo`。左侧目录树可见：`00_hello`、`01_thread`、`02_memory`、`03_array`、`04_sugar`、`05_math`、`06_thrust`、`07_atomic`、`08_access`、`09_algorithm`、`10_debug`、`11_torch`，以及 `include`。右侧 PowerPoint 已打开官方 Part 1 演示文稿（计数 **1/44**），上半是标题页 **「GPU Programming with MXMACA —— Part 1」**，下半是目录页 **「WHAT IS MXMACA?」**。手写：
 
@@ -50,7 +50,7 @@
 
 也就是说，本讲计划覆盖的动手目录是这三个；后面实际做到第 1 章中途，`02_memory` 只在结束时被打开预览。
 
-![Jupyter demo 目录与 Part 1 开篇](../slides/01/01_0112_jupyter_demo_dirs.png)
+![Jupyter demo 目录与 Part 1 开篇](../slides/01/01_0112_jupyter_demo_dirs.webp)
 
 ---
 
@@ -60,7 +60,7 @@
 
 > **MXMACA是一个遵从GPU事实行业标准的异构编程语言**
 
-![MXMACA 定义手写批注](../slides/01/01_0154_what_is_mxmaca_hetero.png)
+![MXMACA 定义手写批注](../slides/01/01_0154_what_is_mxmaca_hetero.webp)
 
 随后在同一页上陆续增删手写：
 
@@ -85,7 +85,7 @@
 
 图中 CPU 与 METAX GPU 之间用 **PCIe** 连线。
 
-![WHAT IS MXMACA 与异构计算页（清场）](../slides/01/01_0229_what_is_mxmaca_hetero_clean.png)
+![WHAT IS MXMACA 与异构计算页（清场）](../slides/01/01_0229_what_is_mxmaca_hetero_clean.webp)
 
 约 2:42–3:13，演示文稿约 **3/44**，下半翻到 **MXMACA C/C++程序典型范式**。示意图左侧是 Serial Code / Parallel Code 交替，右侧在 CPU Platform 与 GPU Platform 之间用 “I/O between CPU and GPU” 来回切换。手写：
 
@@ -93,7 +93,7 @@
 - **主机通常指的是CPU以及它的系统内存**
 - **设备则指的是GPU以及GPU上的一些设备内存（通常叫显存）**
 
-![主机 / 设备 / 显存批注与典型范式](../slides/01/01_0313_device_gpu_memory_note.png)
+![主机 / 设备 / 显存批注与典型范式](../slides/01/01_0313_device_gpu_memory_note.webp)
 
 ---
 
@@ -105,7 +105,7 @@
 - 通常CPU平台做一些串行的任务和一个程序的全局控制
 - **把其中一部分可以并行处理的计算密集型的任务交给GPU平台去完成**
 
-![第 0 章封面与范式分工批注](../slides/01/01_0351_gpu_parallel_tasks_note.png)
+![第 0 章封面与范式分工批注](../slides/01/01_0351_gpu_parallel_tasks_note.webp)
 
 约 3:58，演示文稿约 **5/44**，下半是 **MXMACA 编译器兼容 C++17**。右侧代码指向 `demo/00_hello/01/main.cpp`。幻灯要点（对照屏幕与同一页公开 PDF）：
 
@@ -117,7 +117,7 @@
 
 > 首先是用"Hello, World!"代码来实验并理解GPU编程的入门知识
 
-![第 0 章封面与 C++17 兼容性页](../slides/01/01_0358_ch0_compiler_cpp17.png)
+![第 0 章封面与 C++17 兼容性页](../slides/01/01_0358_ch0_compiler_cpp17.webp)
 
 约 4:14，演示文稿约 **6/44**，下半页标题 **编写一段在 GPU 上运行的代码**，示例指向 `00_hello/02`：
 
@@ -139,7 +139,7 @@ int main() {
 - 运行以后，就会在 GPU 上执行 `printf`。
 - 这里的 `kernel` 函数在 GPU 上执行，称为**核函数**；用 `__global__` 修饰的就是核函数。
 
-![编写在 GPU 上运行的核函数](../slides/01/01_0414_gpu_kernel_code.png)
+![编写在 GPU 上运行的核函数](../slides/01/01_0414_gpu_kernel_code.webp)
 
 ### 3.1 先进入 `00_hello/01`：还是主机上的 printf
 
@@ -160,7 +160,7 @@ int main() {
 
 此例还没有核函数，是主机侧 `printf`，和后面的 GPU kernel 例不同。
 
-![cat 00_hello/01/main.cpp](../slides/01/01_0450_cat_main_cstdio_note.png)
+![cat 00_hello/01/main.cpp](../slides/01/01_0450_cat_main_cstdio_note.webp)
 
 约 4:58，手写把这行和 CPU 上的写法对比，但把 `world` 写成了 **word**：
 
@@ -171,7 +171,7 @@ int main() {
 - 所以MXMACA的语法基本上就完全兼容C++
 - 所以我们的MXMACA编程就可以非常方便地重用所有的C++现有的任何代码库以及引用相应的头文件
 
-![手写误作 hello word 的对比](../slides/01/01_0458_cpu_printf_same_note.png)
+![手写误作 hello word 的对比](../slides/01/01_0458_cpu_printf_same_note.webp)
 
 约 5:35–5:54，在同一目录执行 **`make`**，再 **`./main`**。`make` 展开的编译行是：
 
@@ -189,11 +189,11 @@ Hello, world!
 
 > 就跟CPU上其它C++的编程语言一样
 
-![00_hello/01：make 与 ./main 输出 Hello, world!](../slides/01/01_0544_make_run_hello_output.png)
+![00_hello/01：make 与 ./main 输出 Hello, world!](../slides/01/01_0544_make_run_hello_output.webp)
 
 约 5:54，左侧文件树中也出现了刚生成的 `main`。
 
-![编译后文件树出现可执行文件 main](../slides/01/01_0554_main_binary_created.png)
+![编译后文件树出现可执行文件 main](../slides/01/01_0554_main_binary_created.webp)
 
 ---
 
@@ -207,7 +207,7 @@ Hello, world!
 - 这是因为 GPU 和 CPU 之间的通信，为了高效，是**异步**的。也就是 CPU 调用 `kernel<<<1, 1>>>()` 后，并不会立即在 GPU 上执行完毕，再返回。实际上只是把 kernel 这个任务推送到 GPU 的执行队列上，然后立即返回，并不会等待执行完毕。
 - 因此可以调用 **`mcDeviceSynchronize()`**，让 CPU 陷入等待，等 GPU 完成队列的所有任务后再返回。从而能够在 `main` 退出前等到 kernel 在 GPU 上执行完。
 
-![同步页：mcDeviceSynchronize](../slides/01/01_0605_sync_mcDeviceSynchronize.png)
+![同步页：mcDeviceSynchronize](../slides/01/01_0605_sync_mcDeviceSynchronize.webp)
 
 ### 4.2 先跑 `00_hello/02`：确实没有输出
 
@@ -219,17 +219,17 @@ Hello, world!
 - **我们需要用一个三重尖括号语法启动 `"kernel<<<1,1>>>()"`，让这个核函数在GPU上运行**
 - 这里面有两个 `"1,1"` 有什么用？我们晚点再介绍
 
-![手写强调三重尖括号启动核函数](../slides/01/01_0710_triple_chevron_launch_note.png)
+![手写强调三重尖括号启动核函数](../slides/01/01_0710_triple_chevron_launch_note.webp)
 
 约 7:27–7:38，在 `02` 目录 `make`（同样走到 `mxcc -x maca …`），`ls` 见到 `main`，再执行 `./main`：**标准输出没有出现 Hello, world!**，提示符立刻回到下一行。这与 PPT「没有反应？」完全一致——进程在 GPU 侧 `printf` 完成（或刷出）之前就已经结束了。
 
-![00_hello/02：无同步时 ./main 没有 hello 输出](../slides/01/01_0738_hello02_run_no_output.png)
+![00_hello/02：无同步时 ./main 没有 hello 输出](../slides/01/01_0738_hello02_run_no_output.webp)
 
 ### 4.3 彩蛋 1：GPU 软硬件任务交互
 
 约 7:47，手写引入 **沐曦GPU驱动软件的技术原理**，随后叠出标题 **「彩蛋1 — GPU软硬件任务交互的技术原理」**。先给出 CPU 与 GPU 经 PCIe 相连的示意图。
 
-![彩蛋 1 开篇：CPU–PCIe–GPU](../slides/01/01_0822_easter_egg1_clean.png)
+![彩蛋 1 开篇：CPU–PCIe–GPU](../slides/01/01_0822_easter_egg1_clean.webp)
 
 约 8:30，叠出 **Ring Buffer** 图：
 
@@ -247,7 +247,7 @@ Hello, world!
 - **我们GPU的驱动软件就是负责这个生产者消费者模型的端到端的管理工作**
 - 也就是代码送到GPU上去
 
-![Ring Buffer 与命令包的生产 / 消费](../slides/01/01_0859_ring_buffer_clean.png)
+![Ring Buffer 与命令包的生产 / 消费](../slides/01/01_0859_ring_buffer_clean.webp)
 
 约 9:51，右侧加上 **Command Status** 状态机。主链可见：
 
@@ -257,7 +257,7 @@ Hello, world!
 
 **不匹配**：框图英文是 **COMPLETE**，手写写成了 **COMPLETION**。两者都按原样保留，不以其中一方「改正」另一方。
 
-![Command Status 状态机与手写译名](../slides/01/01_1002_command_status_annotated.png)
+![Command Status 状态机与手写译名](../slides/01/01_1002_command_status_annotated.webp)
 
 约 10:31–11:21，手写把状态机和即将看到的 `00_hello/03` 对上：
 
@@ -285,7 +285,7 @@ int main() {
 }
 ```
 
-![00_hello/03 源码：加入 mcDeviceSynchronize](../slides/01/01_1133_cat_hello03_sync_source.png)
+![00_hello/03 源码：加入 mcDeviceSynchronize](../slides/01/01_1133_cat_hello03_sync_source.webp)
 
 约 11:49，在 `03` 执行 `make` 与 `./main`，这次标准输出出现：
 
@@ -299,7 +299,7 @@ Hello, world!
 
 对比 `02` 与 `03` 可以直接读出的工程要点（屏幕 + 演示共同支持，不是口播臆造）：**核函数启动是异步的，需要 `mcDeviceSynchronize()`（或其它同步手段）才能在 `main` 结束前看到 GPU 侧 printf。**
 
-![00_hello/03：同步后成功打印 Hello, world!](../slides/01/01_1149_hello03_make_run_success.png)
+![00_hello/03：同步后成功打印 Hello, world!](../slides/01/01_1149_hello03_make_run_success.webp)
 
 ---
 
@@ -341,7 +341,7 @@ int main() {
 - 其实也可以有参数
 - 所以函数的用法是：host可以调用global,
 
-![设备函数页（清场）](../slides/01/01_1248_device_functions_clean.png)
+![设备函数页（清场）](../slides/01/01_1248_device_functions_clean.webp)
 
 ### 5.2 声明为内联函数
 
@@ -357,7 +357,7 @@ int main() {
 - 注意声明为 `__inline__` **不一定就保证内联了**，如果函数太大编译器可能会放弃内联化。因此 MXMACA 还提供 **`__forceinline__`** 这个关键字来强制一个函数为内联。GCC 也有相应的 `__attribute__(( "always_inline" ))`。
 - 此外，还有 **`__noinline__`** 来禁止内联优化。
 
-![声明为内联函数](../slides/01/01_1304_inline_functions_clean.png)
+![声明为内联函数](../slides/01/01_1304_inline_functions_clean.webp)
 
 ### 5.3 彩蛋 2：MXMACA 异构程序的编译原理
 
@@ -367,7 +367,7 @@ int main() {
 - Context 之下四组：**Programs**、**Kernels**、**Memory Objects**（其下 **Images**、**Buffers**）、**Command Queues**（其下可见 **In Order Queue** / **Out of Order Queue**，以及 GPU / CPU）
 - 底栏流程：**Compile Code → Create Data & Arguments → Send to Execution**
 
-![彩蛋 2：上下文、程序、内核、内存对象与命令队列](../slides/01/01_1309_easter_egg2_compile_principle.png)
+![彩蛋 2：上下文、程序、内核、内存对象与命令队列](../slides/01/01_1309_easter_egg2_compile_principle.webp)
 
 手写按出现顺序是：
 
@@ -399,7 +399,7 @@ mxcc main.cpp -x maca -o a.out
   - ELF packaged in **fatbin** format（Metadata, Kernel_Object, Kernels in GPU ISA, Constant Segments）
 - 底部：**Merge and generate the final ELF**
 
-![mxcc 把同一份源码拆成 host / device 再合并为最终 ELF](../slides/01/01_1510_easter_egg2_mxcc_compile_flow_clean.png)
+![mxcc 把同一份源码拆成 host / device 再合并为最终 ELF](../slides/01/01_1510_easter_egg2_mxcc_compile_flow_clean.webp)
 
 手写：
 
@@ -407,7 +407,7 @@ mxcc main.cpp -x maca -o a.out
 - **我们的编译器mxcc前端会分离出主机代码和设备代码（分别进行编译生成elf文件）**
 - 最后再会并生成最终的ELF文件（「会并 / 合并」以屏幕为准）
 
-![手写：mxcc 前端分离主机代码与设备代码](../slides/01/01_1457_easter_egg2_mxcc_frontend_split_note.png)
+![手写：mxcc 前端分离主机代码与设备代码](../slides/01/01_1457_easter_egg2_mxcc_frontend_split_note.webp)
 
 ### 5.4 动手跑 `00_hello/04`
 
@@ -432,7 +432,7 @@ int main() {
 }
 ```
 
-![00_hello/04 源码：__device__ __inline__](../slides/01/01_1521_cat_hello04_inline_source.png)
+![00_hello/04 源码：__device__ __inline__](../slides/01/01_1521_cat_hello04_inline_source.webp)
 
 手写：
 
@@ -448,7 +448,7 @@ Hello, world!
 
 编译命令行与前面几例相同，仍是 `/opt/maca/mxgpu_llvm/bin/mxcc -x maca main.cpp -o main -I../../include --maca-path=/opt/maca`。
 
-![00_hello/04：内联设备函数同样打印 Hello, world!](../slides/01/01_1610_hello04_make_run_success.png)
+![00_hello/04：内联设备函数同样打印 Hello, world!](../slides/01/01_1610_hello04_make_run_success.webp)
 
 ---
 
@@ -469,7 +469,7 @@ Hello, world from CPU!
 
 **注意**：这一段主要是翻 PPT。终端 cwd 仍停在 `00_hello/04`，本场**没有清楚看到**讲师在终端里再进 05 目录把该例完整 `make` / `./main`。下面只记幻灯预印，不把这些输出写成「本场已在终端复核」。
 
-![主机函数页（00_hello/05，预印输出）](../slides/01/01_1638_host_functions_clean.png)
+![主机函数页（00_hello/05，预印输出）](../slides/01/01_1638_host_functions_clean.webp)
 
 约 16:45，演示文稿计数跳到约 **16/44**，上下两页连翻。也就是说，公开 Part 1 PDF 里夹在「主机函数」与 `__MACA_ARCH__` 之间的若干页（默认就是 `__host__`、`__host__ __device__` 双重修饰、`constexpr`、`#ifdef __MACA_ARCH__` 等）在本讲**没有展开讲解**，这里也不补写。
 
@@ -489,7 +489,7 @@ Host code path!
 
 同样，本场未在终端里逐步复核这些分支程序的实际运行，输出以幻灯预印为准。
 
-![快速翻到的 __MACA_ARCH__ 两页（约 16/44）](../slides/01/01_1645_maca_arch_version.png)
+![快速翻到的 __MACA_ARCH__ 两页（约 16/44）](../slides/01/01_1645_maca_arch_version.webp)
 
 ---
 
@@ -508,7 +508,7 @@ Host code path!
 
 右侧示例为 `kernel<<<1, 3>>>();`，并带有 `mcDeviceSynchronize();`，路径是 `01_thread/01`。
 
-![第 1 章封面与三重尖括号含义](../slides/01/01_1658_ch1_threads_triple_chevron.png)
+![第 1 章封面与三重尖括号含义](../slides/01/01_1658_ch1_threads_triple_chevron.webp)
 
 约 17:15，Jupyter 已切到 `/demo/01_thread`，左侧子目录可见 01–10。下半页标题 **获取线程编号**。要点：
 
@@ -519,7 +519,7 @@ Host code path!
 
 示例：`printf("Thread %d\n", threadIdx.x);`，启动仍是 `kernel<<<1, 3>>>();`。预印三行 `Thread 0` / `Thread 1` / `Thread 2`。手写提到这与刚才核函数启动里的两个数字 `"1,1"` 有关。
 
-![获取线程编号 threadIdx.x](../slides/01/01_1725_threadidx_clean.png)
+![获取线程编号 threadIdx.x](../slides/01/01_1725_threadidx_clean.webp)
 
 约 17:34，终端进入 `01_thread/01`（从 `00_hello/04` 执行 `cd ../../01_thread/01/`），`ls` / `make` / `./main`。输出为三行：
 
@@ -533,7 +533,7 @@ Hello, world!
 
 > 原来我们把这个第二个参数从1改成3以后
 
-![01_thread/01：<<<1, 3>>> 打印三遍 Hello, world!](../slides/01/01_1742_thread01_make_run.png)
+![01_thread/01：<<<1, 3>>> 打印三遍 Hello, world!](../slides/01/01_1742_thread01_make_run.webp)
 
 约 18:08–18:31，继续手写：
 
@@ -541,7 +541,7 @@ Hello, world!
 - 用于处理大吞吐量的数据
 - 我们GPU编程如何管理这么多线程呢？
 
-![第二个参数是线程数量](../slides/01/01_1808_second_param_is_thread_count_note.png)
+![第二个参数是线程数量](../slides/01/01_1808_second_param_is_thread_count_note.webp)
 
 ---
 
@@ -560,7 +560,7 @@ Hello, world!
 
 > 解决这个难题的钥匙就是流处理器(stream)
 
-![异构编程的 GPU 流式处理器思维](../slides/01/01_1849_stream_processor_thinking_clean.png)
+![异构编程的 GPU 流式处理器思维](../slides/01/01_1849_stream_processor_thinking_clean.webp)
 
 约 19:06–20:17，在该图上继续手写（部分字迹较淡，不能辨认处已标明）：
 
@@ -572,7 +572,7 @@ Hello, world!
 - 我们并不知道每个小学生能做什么啊
 - 如图所示（前半是否还有字，以屏幕为准）
 
-![把 GPU 计算比作一帮小学生一起做题](../slides/01/01_1943_gpu_like_students_computing_note.png)
+![把 GPU 计算比作一帮小学生一起做题](../slides/01/01_1943_gpu_like_students_computing_note.webp)
 
 约 20:40，叠层换成 **GPU编程—核函数的线程层次**。左侧 **Host** 发出 **Kernel 1**、**Kernel 2**；右侧 **Device** 上有 **Grid 1**、**Grid 2**。层次标签可见：
 
@@ -585,7 +585,7 @@ Hello, world!
 
 > **MXMACA编程提供了一个两层的线程层次结构**
 
-![核函数的线程层次：grid / block / wave / thread](../slides/01/01_2052_kernel_thread_hierarchy_clean.png)
+![核函数的线程层次：grid / block / wave / thread](../slides/01/01_2052_kernel_thread_hierarchy_clean.webp)
 
 约 21:04–21:12，手写补充：
 
@@ -594,7 +594,7 @@ Hello, world!
 
 约 21:35，层次叠层撤下，回到 Jupyter 与「三重尖括号 / threadIdx」那两页 PPT。
 
-![网格由启动核函数的第一个配置参数给出](../slides/01/01_2112_grid_is_first_launch_param_note.png)
+![网格由启动核函数的第一个配置参数给出](../slides/01/01_2112_grid_is_first_launch_param_note.webp)
 
 ---
 
@@ -614,7 +614,7 @@ Thread 2
 
 大小写是 **`Thread`**（与幻灯预印、源码 `printf("Thread %d\n", threadIdx.x);` 一致）。这与 PPT「从 0 开始打印 0、1、2」一致。手写大意：我们可以通过 `"02"` 目录代码和代码打印出来的日志，看出来。
 
-![01_thread/02：打印 Thread 0 / 1 / 2](../slides/01/01_2204_thread02_make_run_threadidx.png)
+![01_thread/02：打印 Thread 0 / 1 / 2](../slides/01/01_2204_thread02_make_run_threadidx.webp)
 
 约 22:37，演示文稿约 **20/44**。上半「获取线程编号」预印 **Thread 0 / Thread 1 / Thread 2**。下半页标题按屏幕原文是 **获取线程数块的线程数量**（「数块」疑为「块」的笔误，公开 PDF 同一页也是这个标题；观课记录曾记作「线程块内」，**以屏幕为准**）。要点：
 
@@ -624,7 +624,7 @@ Thread 2
 - 预印：`Thread 0 of 3`（完整三行在下一页上半给出）
 - 路径指向 `01_thread/03`
 
-![获取线程编号与 blockDim](../slides/01/01_2237_blockdim.png)
+![获取线程编号与 blockDim](../slides/01/01_2237_blockdim.webp)
 
 约 23:02，终端进入 `01_thread/03` 并编译运行。输出可见：
 
@@ -636,7 +636,7 @@ Thread 2 of 3
 
 手写提到：和结合这个代码打印的日志；以及如何获取线程块内线程的线程数量（衍字以屏幕为准）。
 
-![01_thread/03：Thread 0/1/2 of 3](../slides/01/01_2312_thread03_blockdim_output.png)
+![01_thread/03：Thread 0/1/2 of 3](../slides/01/01_2312_thread03_blockdim_output.webp)
 
 约 23:45，再下翻到约 **21/44**。上半「获取线程数块的线程数量」预印三行 `Thread 0/1/2 of 3`。下半页标题 **线程之上：线程块**，代码路径指向 `01_thread/04`，启动写成 `kernel<<<2, 3>>>();`。要点：
 
@@ -646,7 +646,7 @@ Thread 2 of 3
 
 预印输出变成两遍 0–2，共六行 `Thread 0 of 3` … `Thread 2 of 3`。
 
-![线程之上：线程块，<<<2, 3>>>](../slides/01/01_2345_thread_blocks.png)
+![线程之上：线程块，<<<2, 3>>>](../slides/01/01_2345_thread_blocks.webp)
 
 约 24:03–24:09，演示文稿约 **22/44**。上半仍是「线程之上：线程块」，下半标题 **获取线程块编号和数量**。要点：
 
@@ -669,7 +669,7 @@ Block 1 of 2, Thread 2 of 3
 
 官方时间到 **24:09 / 24:09**，本讲结束。
 
-![结束画面：blockIdx / gridDim 页，约 22/44；Jupyter 已预览 02_memory](../slides/01/01_2409_lecture_end_blockidx_griddim.png)
+![结束画面：blockIdx / gridDim 页，约 22/44；Jupyter 已预览 02_memory](../slides/01/01_2409_lecture_end_blockidx_griddim.webp)
 
 ---
 

@@ -31,31 +31,31 @@
 
 这组「新工业革命」的幻灯片，是他两年前求职时做的。屏幕上的参数曲线写的是：**Scaling in Model Size: 100M to 500B in Four Years**（2018 年的 1 亿，到 2022 年的 5000 亿）。图上能读到 ELMo 94M、BERT-Large 340M、GPT-2 1.5B、T5 11B、GPT-3 175B、Megatron-Turing NLG 530B。右侧的新能力三条是：像人的对话、写代码（包括「这套幻灯片里的 kernel」）、分析复杂文本。口播立刻把时间线拉到今天：frontier 大概已经是 **5 到 10 万亿参数**。
 
-![两年前的求职幻灯片：四年从 1 亿做到 5000 亿参数](../slides/18/18-00-02-40.jpg)
+![两年前的求职幻灯片：四年从 1 亿做到 5000 亿参数](../slides/18/18-00-02-40.webp)
 
 **图：`18-00-02-40.jpg`（00:02:40）。** *100M to 500B in Four Years* 以及 2022 的 **500 billion**，以屏幕为准。这是旧图；口播补充的 5–10 万亿不要画进这条曲线。
 
 类比来自 1902 年的曼哈顿：屏幕写 **130,000** 匹工作用马，每天产 **22 磅** 粪。当时的结论是「对马粪毫无办法」。口播接着说：十年后的 **1912** 年，汽车数量已经超过马——问题不是被「解决」的，而是被替换掉的。干净的全幅页只留下了 1902 这一半（1912 的汽车图出现时镜头在讲者身上），1912 这一句以口播为准。
 
-![1902 年曼哈顿的 13 万匹工作用马](../slides/18/18-00-03-48.jpg)
+![1902 年曼哈顿的 13 万匹工作用马](../slides/18/18-00-03-48.webp)
 
 **图：`18-00-03-48.jpg`（00:03:48）。** *1902: 130,000 horses working in Manhattan… (producing 22 pounds of manure a day!)* 以屏幕为准。
 
 对语言模型来说，规模很大程度上是 GPU 堆出来的，所以 **GPUs are the new oil**。屏幕两侧是 2025 年的两则新闻：左是 **January 21, 2025** 的 Stargate，标题写成 *OpenAI $500B Investment in GPU Data Centers*；右是 **May 13, 2025**，HUMAIN 与 NVIDIA 在沙特建 AI 工厂。红色注释是 *(History Rhymes…)*。
 
-![GPU 是新的石油：Stargate 的 5000 亿美元和沙特的 AI 工厂](../slides/18/18-00-04-50.jpg)
+![GPU 是新的石油：Stargate 的 5000 亿美元和沙特的 AI 工厂](../slides/18/18-00-04-50.webp)
 
 **图：`18-00-04-50.jpg`（00:04:50）。** $500B、两则新闻的日期，以屏幕为准。
 
 但油必须进引擎才有用。推理引擎和 kernel，就是把电变成智力的那一层。模型本身是操作的 DAG（注意力、前馈、残差）。课上希望留下的一句话是：如果你懂推理、懂推理引擎、懂 GPU kernel，你就能在算法这一层做全栈创新。
 
-![推理是把电变成智力的引擎；模型是操作的 DAG](../slides/18/18-00-05-35.jpg)
+![推理是把电变成智力的引擎；模型是操作的 DAG](../slides/18/18-00-05-35.webp)
 
 **图：`18-00-05-35.jpg`（00:05:35）。** 标题 *And Inference is the Engine Turning Electricity into Intelligence*，以及 *ML Models are DAGs of Operations*，以屏幕为准。
 
 今天三条线：token 的一生；用 megakernel 做更快的解码；以及一个新的环状模型 **Parcae**。中间那张柱状图已经提前剧透了后文的结果：Llama-1B、BF16、batch size 1 的解码吞吐，把 vLLM、SGLang 和 Megakernel 放在 H100 与 B200 上比。
 
-![本讲三条线：token 的一生、Megakernels、Parcae](../slides/18/18-00-06-28.jpg)
+![本讲三条线：token 的一生、Megakernels、Parcae](../slides/18/18-00-06-28.webp)
 
 **图：`18-00-06-28.jpg`（00:06:28）。** 三个栏目以屏幕为准。柱状图的精确高度见后文 41:30 的放大页。
 
@@ -76,7 +76,7 @@
 
 角落还有 **Bug Stories**：NaNs、KV 损坏、可观测性。
 
-![一条推理引擎里都有哪些积木](../slides/18/18-00-08-48.jpg)
+![一条推理引擎里都有哪些积木](../slides/18/18-00-08-48.webp)
 
 **图：`18-00-08-48.jpg`（00:08:48）。** 流水线各站的标签以屏幕为准。
 
@@ -92,7 +92,7 @@ SLA 目标以屏幕为准：
 
 左侧的示例分位数（屏幕注明 *example values*）包括：输入/输出长度与 cache 命中率，p50 是 **512 / 256、60%**，p99 是 **4096 / 1024、98%**；每段会话的轮数 p50=**7**、p99=**50**；轮间隔 p50=**10s**、p99=**300s**。底下一句说得很干脆：同样的延迟目标，会因为 ISL、OSL、命中率、轮数和轮间隔，变得很容易，或根本做不到。轮间隔还决定 KV 要在 GPU 上挂多久。
 
-![TTFT 小于 500 毫秒，TBT 小于 30 毫秒](../slides/18/18-00-13-32.jpg)
+![TTFT 小于 500 毫秒，TBT 小于 30 毫秒](../slides/18/18-00-13-32.webp)
 
 **图：`18-00-13-32.jpg`（00:13:32）。** 三个 SLA 框和示例分位数以屏幕为准。
 
@@ -102,7 +102,7 @@ SLA 目标以屏幕为准：
 
 例子：10,000 个 token 的提示进模型，只要先算出 1 个下一个 token——这就是 prefill，和训练时一次吃进整段序列很像，也是 FlashAttention 这类 kernel 能吃饱 GPU 的地方。之后每生成一个 token 都要把整份权重再扫一遍，于是变成内存带宽瓶颈。口播还提到 280 GB 显存的 GPU：模型太大时要在多卡上切，专家也可以按 token 路由到不同 GPU。
 
-![从请求到 token：prefill 算力密集，decode 受内存带宽限制](../slides/18/18-00-13-45.jpg)
+![从请求到 token：prefill 算力密集，decode 受内存带宽限制](../slides/18/18-00-13-45.webp)
 
 **图：`18-00-13-45.jpg`（00:13:45）。** *compute-bound* / *memory-bandwidth-bound* / *one token per step*，以及底部的循环，以屏幕为准。
 
@@ -110,7 +110,7 @@ SLA 目标以屏幕为准：
 
 调度不是「等所有人做完再开下一批」。屏幕上的六步示意：长请求 A 还在跑，短请求 B 先结束并把槽位让出来；新请求 C 在中途加入；再让出槽位给 D。右侧两个检查是：KV 块还够不够；microbatch 有没有超过最大 token 数。底部写：**chunked prefill**——长提示切成块，和 decode 交错，避免一次 prefill 把整条流水线堵住。
 
-![连续批处理：中途加入新请求，长提示切块](../slides/18/18-00-17-45.jpg)
+![连续批处理：中途加入新请求，长提示切块](../slides/18/18-00-17-45.webp)
 
 **图：`18-00-17-45.jpg`（00:17:45）。** Step 1–6 的示意和底部 *chunked prefill* 以屏幕为准。
 
@@ -118,7 +118,7 @@ SLA 目标以屏幕为准：
 
 同一套系统提示会被很多会话共用。屏幕上的 radix tree：先走共享的 `s_p1…s_p3`（system prompt），命中后再只为新 token 补计算。图例写：一个方块是 **32** 个 token，形状是 `[layers, 32, hidden_dim]`，块哈希是 `f(content, parent)`。前缀对得上，就不用把 10,000 个 token 再 prefill 一遍。
 
-![用 radix tree 共享系统提示的 KV](../slides/18/18-00-18-22.jpg)
+![用 radix tree 共享系统提示的 KV](../slides/18/18-00-18-22.webp)
 
 **图：`18-00-18-22.jpg`（00:18:22）。** *system prompt (shared)*、cache hit / cache miss，以及 32 token 的图例，以屏幕为准。
 
@@ -126,7 +126,7 @@ SLA 目标以屏幕为准：
 
 一张卡放不下时，常见两种切法。**张量并行**：权重矩阵切到 GPU 0–3，每张卡都有所有层的一份，用 allreduce 同步激活。**专家并行**：learned router 把 token 送到拥有对应专家的卡上，每张卡拿的是完整的专家，而不是一层的一片。
 
-![张量并行切权重，专家并行按路由分专家](../slides/18/18-00-19-00.jpg)
+![张量并行切权重，专家并行按路由分专家](../slides/18/18-00-19-00.webp)
 
 **图：`18-00-19-00.jpg`（00:19:00）。** *every GPU has a shard of all layers* 与 *each GPU owns full experts*，以屏幕为准。
 
@@ -136,7 +136,7 @@ prefill 像训练，要吃满算力；decode 很吃带宽，而且每生成一�
 
 NVIDIA 买推理芯片、以及 OpenAI 和 Cerebras 的合作，课上也被放在这个差异上：decode 和 prefill 太不一样，有人会用 Groq 的 LPU 或 Cerebras 的晶圆专门做 decode（口播说 “LPU Grok chips”，指的是 Groq）。
 
-![Prefill 工人冲算力，Decode 工人冲吞吐](../slides/18/18-00-19-58.jpg)
+![Prefill 工人冲算力，Decode 工人冲吞吐](../slides/18/18-00-19-58.webp)
 
 **图：`18-00-19-58.jpg`（00:19:58）。** TP4、KV holding buffer、RDMA fetch，以及 wide EP / attention DP，以屏幕为准。
 
@@ -150,7 +150,7 @@ NVIDIA 买推理芯片、以及 OpenAI 和 Cerebras 的合作，课上也被放�
 
 底部写：**production observability catches what unit tests miss**。口播补充：有一次被怪到量化头上，真正原因却是 kernel 读了未初始化的显存，再送进注意力。循环要跑上万步时，这种错误会一直被放大。
 
-![生产可观测性抓住单元测试漏掉的 bug](../slides/18/18-00-22-12.jpg)
+![生产可观测性抓住单元测试漏掉的 bug](../slides/18/18-00-22-12.webp)
 
 **图：`18-00-22-12.jpg`（00:22:12）。** 三个红框标题和底部那句话以屏幕为准。
 
@@ -164,7 +164,7 @@ KV 越大，重复前缀就越能命中。GPU 显存先被用满，于是层层�
 
 调度队列在请求真正排上之前，就可以提前把 KV 块预取上来。预填工人之间还可以用 RDMA 共享 cache，避免热门前缀被重复 prefill。目标写在底部：**KV cache is already in GPU memory by the time the request runs**。如果你能预知未来，就把下一轮要用的块先搬回来。
 
-![KV 从 HBM 下放到钉住的 CPU 内存和 NVMe，并提前预取](../slides/18/18-00-27-38.jpg)
+![KV 从 HBM 下放到钉住的 CPU 内存和 NVMe，并提前预取](../slides/18/18-00-27-38.webp)
 
 **图：`18-00-27-38.jpg`（00:27:38）。** 三层存储和 prefetch / RDMA sharing 以屏幕为准。标题里的 *hierss* 是屏幕拼写。
 
@@ -174,7 +174,7 @@ KV 越大，重复前缀就越能命中。GPU 显存先被用满，于是层层�
 
 但节点会挂。一张卡掉了，它上面的专家和正在飞的 KV 都没了。屏幕给出三步：取消受影响的请求，从 cache 或从头再 prefill；把孤儿专家迁到还活着的 GPU 和热备上；把故障节点上还在飞的请求排空。底部：**at 32+ GPUs per worker, failures are routine**——必须自动检测、迁移专家、重放请求。口播的问题是：模型已经切到 64 张卡、要服务上万亿 token 时，一张 GPU 挂了怎么办？
 
-![NVL72 上的 Wide EP，以及节点故障时怎么收场](../slides/18/18-00-27-40.jpg)
+![NVL72 上的 Wide EP，以及节点故障时怎么收场](../slides/18/18-00-27-40.webp)
 
 **图：`18-00-27-40.jpg`（00:27:40）。** E0–E35 的 all-to-all，以及节点故障的三条动作，以屏幕为准。
 
@@ -182,7 +182,7 @@ KV 越大，重复前缀就越能命中。GPU 显存先被用满，于是层层�
 
 **1M+ Context — Context Parallelism**：把 **1,000,000+** token 的上下文切到 GPU 0–5，每张卡只存本地 KV，分区间做 cross-partition attention。底部写：按序列切，是为了避免 pipeline bubble；这是一种「纯粹靠工程才能用起来」的能力。
 
-![百万 token 上下文按序列切到多卡](../slides/18/18-00-31-12.jpg)
+![百万 token 上下文按序列切到多卡](../slides/18/18-00-31-12.webp)
 
 **图：`18-00-31-12.jpg`（00:31:12）。** *1,000,000+ tokens* 和每张卡的 local KV cache，以屏幕为准。
 
@@ -196,11 +196,11 @@ Together 和斯坦福前几个月的工作：**CPD**。不是所有请求都该�
 
 口播给出的经验是：大约 **10%** 的请求非常新、会带来成千上万的新 token，不要把它们和热请求挤在同一组 prefill GPU 上。结果页的标题是 **CPD: Up to 40% faster long-context LLM serving**。柱状图以屏幕为准：左边 **2P1D vs. CPD 1D** 标了 **40% faster**，右边 **2P2D vs. CPD 2D** 标了 **35% faster**（图例：2P=2 个 prefill 节点，1D/2D 是 decode 节点数）。口播说的「到 40%」对应左边这根柱。
 
-![按冷热请求把 prefill 拆开](../slides/18/18-00-33-22.jpg)
+![按冷热请求把 prefill 拆开](../slides/18/18-00-33-22.webp)
 
 **图：`18-00-33-22.jpg`（00:33:22）。** Cold / Warm / Decode 三条路径和分布式 KV，以屏幕为准。
 
-![CPD 最高加快 40%，另一组对照是 35%](../slides/18/18-00-34-02.jpg)
+![CPD 最高加快 40%，另一组对照是 35%](../slides/18/18-00-34-02.webp)
 
 **图：`18-00-34-02.jpg`（00:34:02）。** 40% 与 35% 两处标注以屏幕为准，不要合成一个数。
 
@@ -210,7 +210,7 @@ decode 的根本困难是：每吐一个 token，都要把整个模型再跑一�
 
 屏幕上的两张图把浪费画了出来：先是「有的处理器先做完、别人还在收尾」；再把一次 attention 拆成 Kernel Launch、Load from Memory、中间的计算、Write to Memory、**Tail Effects (stragglers)**、Kernel Teardown，然后下一轮再 Launch。空档会在 kernel 之间累积。
 
-![Kernel 启动、收尾和 straggler 留出的空档](../slides/18/18-00-36-45.jpg)
+![Kernel 启动、收尾和 straggler 留出的空档](../slides/18/18-00-36-45.webp)
 
 **图：`18-00-36-45.jpg`（00:36:45）。** 红色框里的 Launch / Load / Write / Tail Effects / Teardown 以屏幕为准。
 
@@ -218,19 +218,19 @@ decode 的根本困难是：每吐一个 token，都要把整个模型再跑一�
 
 一个关键手法：在 QKV + RoPE 还没算完时，就开始把 KV cache 往 attention 里搬；attention 还没结束，就开始加载后面 O 投影的权重。控制粒度细了，才能把「下一步要用的数据」和「这一步还在算的东西」叠起来。
 
-![融合成一个 megakernel，注意力核加快 1.3 到 1.7 倍](../slides/18/18-00-38-28.jpg)
+![融合成一个 megakernel，注意力核加快 1.3 到 1.7 倍](../slides/18/18-00-38-28.webp)
 
 **图：`18-00-38-28.jpg`（00:38:28）。** ThunderGQA、BAD / GOOD，以及 1.3–1.7x，以屏幕为准。
 
 实现上他们写了比较复杂的 CUDA：每个子核一个文件，再加一块虚拟化的共享内存。配套库是 **ThunderKittens**（可以想成偏底层的 Triton）。屏幕上的金字塔把存储层次写全：寄存器 tile **64 KB、130 TB/s**（`rt<M, N>`）；swizzled shared tile **227 KB、33 TB/s**（`st<M, N>`）；L2 **50 MB、12 TB/s**；HBM **80 GB、3 TB/s**。右边是 load/store worker 和 compute worker 的示意代码。问句是：什么样的抽象，才能抓住这些硬件模式？
 
-![ThunderKittens：按寄存器、共享内存、L2、HBM 分层的抽象](../slides/18/18-00-40-40.jpg)
+![ThunderKittens：按寄存器、共享内存、L2、HBM 分层的抽象](../slides/18/18-00-40-40.webp)
 
 **图：`18-00-40-40.jpg`（00:40:40）。** 金字塔上的容量和带宽以屏幕为准。
 
 回报写在结果页上：**Payoff: Near Speed-of-Light Decoding Inference**。同一张 Llama-1B、BF16、batch size 1 的解码吞吐图被放大：紫色 vLLM、橙色 SGLang、青色 Megakernel，左右是 H100 和 B200。红色结论：**Megakernel achieves 72% bandwidth utilization on H100 — near GPU speed of light!** 柱的精确高度以原图为准；课上强调的是「已经相当接近这块 GPU 物理上能搬动的速度」。
 
-![H100 上达到 72% 的带宽利用率](../slides/18/18-00-41-30.jpg)
+![H100 上达到 72% 的带宽利用率](../slides/18/18-00-41-30.webp)
 
 **图：`18-00-41-30.jpg`（00:41:30）。** 72% 这行以屏幕为准。图例是 VLLM / SGLang / Megakernel。
 
@@ -240,7 +240,7 @@ decode 的根本困难是：每吐一个 token，都要把整个模型再跑一�
 
 结构画成：一个前处理 \(\mathcal{P}\) 给出 \(h_0\)，然后同一块 \(\overline{\mathcal{R}}\) 反复作用，得到 \(h_1,h_2,\ldots,h_T\)，最后再进一个 \(\mathcal{C}\) 得到输出。好处（口播）包括：同样参数可以多做几次计算、表达能力更强。但早期的 looped Transformer 超参极不稳定，会出很大的 loss spike。
 
-![把激活传回同一组 Transformer 块](../slides/18/18-00-43-35.jpg)
+![把激活传回同一组 Transformer 块](../slides/18/18-00-43-35.webp)
 
 **图：`18-00-43-35.jpg`（00:43:35）。** \(\mathcal{P}\) / \(\overline{\mathcal{R}}\) / \(\mathcal{C}\) 的接法以屏幕为准。
 
@@ -258,13 +258,13 @@ h_{t+1}=\overline{A}^{t}h_1+\Bigl(\sum_{n=0}^{t-1}\overline{A}^{n}\Bigr)\overlin
 
 （指数 \(t\) 和 \(n\) 在屏幕上被红框标出。）关键量是 \(\overline{A}\) 的 **谱半径** \(\rho(\overline{A})\)。Addition 的 \(\rho=1\)，只是边际稳定；Concatenation 的谱半径可以是任意实数，因而是不稳定的。
 
-![线性化之后，稳定性由谱半径决定](../slides/18/18-00-50-15.jpg)
+![线性化之后，稳定性由谱半径决定](../slides/18/18-00-50-15.webp)
 
 **图：`18-00-50-15.jpg`（00:50:15）。** 闭式解和 *Key Quantity: Spectral Radius* 以屏幕为准。Addition / Concatenation 两行也在表里。
 
 **Parcae** 的修法是给 \(A\) 加 **负对角**，给 \(B\) 加 **范数**：\(\overline{A}=\mathrm{ZOH}(\mathrm{Diag}(-\exp(\mathbb{R}^{d_h})))\)，\(\overline{B}=\mathrm{Euler}(\mathbb{R}^{d_h\times d_e})\)，从而 \(\rho(\overline{A})<1\)，LTI 意义下是 **stable**。屏幕把三行对照写全。
 
-![用负对角和范数把谱半径压到小于 1](../slides/18/18-00-51-52.jpg)
+![用负对角和范数把谱半径压到小于 1](../slides/18/18-00-51-52.webp)
 
 **图：`18-00-51-52.jpg`（00:51:52）。** PARCAE 一行的 \(\mathrm{ZOH}\) / \(\mathrm{Euler}\) / \(\rho(\overline{A})<1\) / *stable*，以屏幕为准。
 
@@ -276,7 +276,7 @@ h_{t+1}=\overline{A}^{t}h_1+\Bigl(\sum_{n=0}^{t-1}\overline{A}^{n}\Bigr)\overlin
 
 屏幕把「只缩放参数和数据」的等损失线画出来，并多问了一句：**Recurrence?** 口播里有一句「训一个 1 万亿参数的模型、用 35 万亿 token」，对应的是传统「参数和数据一起放大」的想象；具体刻度以这页图为准，不要把口播的「1T / 35T」写进图上没有标出的格子。
 
-![传统缩放律只调节参数和数据，循环次数是新的轴](../slides/18/18-00-55-48.jpg)
+![传统缩放律只调节参数和数据，循环次数是新的轴](../slides/18/18-00-55-48.webp)
 
 **图：`18-00-55-48.jpg`（00:55:48）。** \(\hat{\mathcal{L}}(N,D)\) 以及 *What to Scale* 三条，以屏幕为准。
 
@@ -294,7 +294,7 @@ h_{t+1}=\overline{A}^{t}h_1+\Bigl(\sum_{n=0}^{t-1}\overline{A}^{n}\Bigr)\overlin
 
 课上的读法是：把循环次数和参数、数据一起按幂律放大，往往比「同样 FLOP、不加循环、只堆数据」更好。口播的总结是：三个量应该一起缩放。
 
-![同样 FLOP 下，最优循环次数往往优于固定深度](../slides/18/18-00-58-35.jpg)
+![同样 FLOP 下，最优循环次数往往优于固定深度](../slides/18/18-00-58-35.webp)
 
 **图：`18-00-58-35.jpg`（00:58:35）。** 140M / 370M 两张表的格子以屏幕为准。
 
@@ -302,7 +302,7 @@ h_{t+1}=\overline{A}^{t}h_1+\Bigl(\sum_{n=0}^{t-1}\overline{A}^{n}\Bigr)\overlin
 
 幻灯片上的 takeaway 只有一句：**Understanding inference and GPU kernels enables full-stack innovation in ML algorithms.**
 
-![收束：懂推理和 kernel，才能做全栈的算法创新](../slides/18/18-00-59-48.jpg)
+![收束：懂推理和 kernel，才能做全栈的算法创新](../slides/18/18-00-59-48.webp)
 
 **图：`18-00-59-48.jpg`（00:59:48）。** 这一句以屏幕为准。后面大约十分钟是问答，镜头停在讲者身上，下面按口播整理。
 

@@ -35,14 +35,14 @@
 
 口播算了一笔账：按这个量级，OpenAI **不到四天** 产生的 token（因而至少是那份算力）就赶上 DeepSeek v4 的训练总量。前沿模型训练可能会用更多 token，但推理产生的 token 仍然只会更多。
 
-![推理出现在何处；OpenAI 8.6T/天 vs DeepSeek v4 的 32T 训练](../slides/10/10-00-03-05.jpg)
+![推理出现在何处；OpenAI 8.6T/天 vs DeepSeek v4 的 32T 训练](../slides/10/10-00-03-05.webp)
 
 **图：`10-00-03-05.jpg`（00:03:05）。** 屏幕原文是 *OpenAI processes ~8.6T tokens per day*，以及 *DeepSeek v4 was trained on 32T tokens*，链接指向 Hugging Face 上的 `DeepSeek_V4.pdf`。黄条强调智能体：query → internal trace → output for human，生成的 token 数可以不受限制地增长。
 
 
 更重要的是场景变了。聊天机器人时代，大部分 token 是给人读的，人是瓶颈，推理快到某个点就「够了」。智能体时代是：查询进来 → 内部思考 / 推理 / 调用工具 / 自省 → 最后才给一点人类可读输出。多数 token **不是给人读的**，token 数就是算力开销，而且没有上限——问题够野心，你就会需要更多推理。
 
-![讲义开场：Inference 框图与本讲第一部分提纲](../slides/10/10-00-00-32.jpg)
+![讲义开场：Inference 框图与本讲第一部分提纲](../slides/10/10-00-00-32.webp)
 
 **图：`10-00-00-32.jpg`（00:00:32）。** 上图是 model + prompt → Inference → response。黄条是 *Understanding the inference workload*，下面将依次走 landscape、Transformer 回顾、算力强度、推理的算力强度、吞吐与延迟。
 
@@ -53,7 +53,7 @@
 - **TensorRT-LLM**（NVIDIA）：为 GPU 高度优化；
 - **llama.cpp**：纯 C++，支持 CPU、可本地跑。
 
-![服务商、开源包，以及「快」的三种度量](../slides/10/10-00-05-05.jpg)
+![服务商、开源包，以及「快」的三种度量](../slides/10/10-00-05-05.webp)
 
 **图：`10-00-05-05.jpg`（00:05:05）。** 口播说 vLLM 是 go-to，SGLang 对智能体很好但还没那么普及，TensorRT 很快但更窄，llama.cpp 适合 CPU。屏幕随即问 *What does "fast" mean (metrics)?*
 
@@ -63,7 +63,7 @@
 2. **Latency（秒/token）**：对 **一条** 查询，token 出现有多快（流式速度），也偏交互；
 3. **Throughput（tokens/秒）**：对 **许多** 查询，token 出现有多快，偏批处理（你有一拍字节数据要过模型，不在乎单条谁先谁后）。
 
-![三种「快」：TTFT、单请求延迟、多请求吞吐](../slides/10/10-00-06-00.jpg)
+![三种「快」：TTFT、单请求延迟、多请求吞吐](../slides/10/10-00-06-00.webp)
 
 **图：`10-00-06-00.jpg`（00:06:00）。** 黄条是 TTFT。下面即将对比：训练可以沿序列做 matmul，推理必须按生成顺序逐步走，更难把算力用满。
 
@@ -81,7 +81,7 @@
 - \(N = KG\)（GQA：头被分到 K 个组）——约 20:00 学生纠正：K 应是 group 数，G 是每组头数，Percy 同意稍后改；
 - 训练时 \(S=T\)（用 S 个输入 token 预测 T 个输出 token）。
 
-![einops 风格记号与 Transformer 里的收缩维 / 批维](../slides/10/10-00-09-22.jpg)
+![einops 风格记号与 Transformer 里的收缩维 / 批维](../slides/10/10-00-09-22.webp)
 
 **图：`10-00-09-22.jpg`（00:09:22）。** 黄条链到 Scaling book 的 Transformers 章。屏幕例子：BTD × DH → BTH（D 是收缩维）；BD × BD → B。下方是带 \(W_Q,W_K,W_V,W_O\) 的框图，以及 symbol / dimension 对照表（B 是 batch，L 是层数，等）。
 
@@ -101,7 +101,7 @@
 
 若计算强度 > 加速器强度，就是 **compute-bound（好）**；小于则是 **memory-bound（坏）**。结论：对这个 matmul，**当且仅当 \(B>295\)** 才算力受限。极端情形 \(B=1\) 就是矩阵–向量乘，强度为 1，读一张 \(D\times F\) 的矩阵却只做 \(2DF\) 次浮点——这基本上就是推理时发生的事。
 
-![H100 加速器强度 295.2239；B>295 才算力受限](../slides/10/10-00-17-42.jpg)
+![H100 加速器强度 295.2239；B>295 才算力受限](../slides/10/10-00-17-42.webp)
 
 **图：`10-00-17-42.jpg`（00:17:42）。** 检查框里写 `intensity = B`，`accelerator_intensity = 295.2239`。黄条强调 compute-bound 是好的。数字以屏幕的 **989e12 / 3.35e12 / 295.2239** 为准，口播常说「大约 295」。
 
@@ -109,7 +109,7 @@
 
 朴素推理：每次把整段历史再送进 Transformer，采样一个 token 再拼回去。生成到第 \(T\) 步时，一次前向已是 \(O(T^2)\)（注意力），生成 T 个 token 就是 **\(O(T^3)\)**。因为是因果 Transformer，前面 token 的键值不会因为后面追加的 token 而改变（双向模型就不是这样），所以大量前缀工作可以共享。解决办法：把 **KV cache** 存在 HBM 里。
 
-![朴素推理要把历史一遍遍送进模型，复杂度是 O(T³)](../slides/10/10-00-23-02.jpg)
+![朴素推理要把历史一遍遍送进模型，复杂度是 O(T³)](../slides/10/10-00-23-02.webp)
 
 **图：`10-00-23-02.jpg`（00:23:02）。** 课堂手绘例子是 *Never gonna give you up*：每次采样一个 token（up / never / gonna），再拼回 prompt。屏幕写 *generating T tokens requires O(T^3) FLOPs (one feedforward pass is O(T^2))*。黄条给出办法：*store KV cache in HBM*。
 
@@ -119,7 +119,7 @@ KV cache 的形状：对每个序列（B）、每个 token（S）、每一层（
 1. **Prefill**：给定 prompt，并行编码成向量（可像训练一样并行），填满 KV cache，TTFT 基本上就是这段时间；
 2. **Generation**：逐个生成新 token（顺序），只需为新 token 写回新的 KV。
 
-![注意力算术强度：prefill 为 S/2，生成仅为 S/(S+1)](../slides/10/10-00-31-52.jpg)
+![注意力算术强度：prefill 为 S/2，生成仅为 S/(S+1)](../slides/10/10-00-31-52.webp)
 
 **图：`10-00-31-52.jpg`（00:31:52）。** 检查框给出注意力（只计 FlashAttention 里的矩阵乘）的强度：
 
@@ -140,7 +140,7 @@ MLP 部分（只看矩阵乘，含 up / gate / down 三次，GeLU 可融合）�
 
 若 \(BT\ll D,F\)，强度简化为 **\(BT\)**。因此：
 
-![MLP 的算术强度在 BT ≪ D,F 时简化为 B·T](../slides/10/10-00-27-50.jpg)
+![MLP 的算术强度在 BT ≪ D,F 时简化为 B·T](../slides/10/10-00-27-50.webp)
 
 **图：`10-00-27-50.jpg`（00:27:50）。** 检查框 `intensity = B*T`。断言是 `flops == 6*B*T*D*F`，`bytes_transferred == 4*B*T*D + 4*B*T*F + 6*D*F`。下面写 prefill 容易靠做大 B·T 变成算力受限；generation 则一次只出一个 token，而且交互里的并发 B 不可预测。
 
@@ -176,7 +176,7 @@ MLP 部分（只看矩阵乘，含 up / gate / down 三次，GeLU 可融合）�
 | \(V\) | 32000 | 词表 |
 | `memory_bandwidth` | \(3.35\times 10^{12}\) | 字节/秒（H100） |
 
-![Llama 2 13B 的形状与 H100 带宽](../slides/10/10-00-36-20.jpg)
+![Llama 2 13B 的形状与 H100 带宽](../slides/10/10-00-36-20.webp)
 
 **图：`10-00-36-20.jpg`（00:36:20）。** 数字全部按这张配置表。
 
@@ -209,7 +209,7 @@ S\cdot(KH)\cdot L\cdot 2\cdot 2
 | latency（秒） | **0.0080** | **0.0238** | **0.0719** |
 | throughput（tok/s） | **124.6755** | **2689.4807** | **3561.7685** |
 
-![B=1 / 64 / 256 的理论延迟与吞吐](../slides/10/10-00-42-35.jpg)
+![B=1 / 64 / 256 的理论延迟与吞吐](../slides/10/10-00-42-35.webp)
 
 **图：`10-00-42-35.jpg`（00:42:35）。** 延迟按屏幕四位小数记。\(B=256\) 的 memory 已是约 240.8 GB，屏幕紧接着设 `h100_memory = 80e9` 并 `assert b256.memory > h100_memory`：放不进一张 H100，而且吞吐增益也在递减（从 64 到 256，吞吐只从约 2689 到约 3562）。
 
@@ -223,7 +223,7 @@ S\cdot(KH)\cdot L\cdot 2\cdot 2
 
 **Grouped-query attention（GQA, Ainslie+ 2023）**：N 个 query 头，只有 K 个 key/value 头，每个 KV 头服务 \(N/K\) 个 query 头。MHA 是 \(K=N\)，MQA 是 \(K=1\)，GQA 在中间。KV cache 缩小 **\(N/K\)** 倍；因为内存受限，这会直接变成速度。
 
-![MHA / GQA / MQA：KV 头逐步被 query 头共享](../slides/10/10-00-47-42.jpg)
+![MHA / GQA / MQA：KV 头逐步被 query 头共享](../slides/10/10-00-47-42.webp)
 
 **图：`10-00-47-42.jpg`（00:47:42）。** 上图来自 GQA 论文 Figure 2：MHA 每个 query 头有自己的 KV，MQA 全体共享一对 KV，GQA 按组共享。黄条是 MQA 的 K=1。下方时间曲线对比 MHA 与 GQA 的 time per sample——序列变长后 MHA 明显变慢。
 
@@ -239,7 +239,7 @@ S\cdot(KH)\cdot L\cdot 2\cdot 2
 
 GQA 不仅缩小了 KV（参数量也从约 13.02B 降到约 11.34B，因为 KV 投影变小），还让 \(B=256\) **重新装进 80 GB**（65.6 GB < 80 GB）。屏幕在 \(K=8,B=64\) 那一行注释写着 *Worse latency, but better throughput (and it fits in memory now!)*——对照检查框，0.0100 其实 **好于** MHA \(B=64\) 的 0.0238，这条注释更像是从「加大 batch」那句复制来的，或是相对 \(B=1\) 而言。**数字以检查框为准**：先做 GQA，延迟和吞吐一起变好，再把 batch 加到 256，延迟从 0.0100 恶化到 0.0196，吞吐再翻倍，并且仍然装得下。任何有损改动最后都要看准确率，GQA 论文给出了时间和质量的对照。
 
-![GQA 1:5 让 13B 在 B=256 时重新装进 80 GB](../slides/10/10-00-50-52.jpg)
+![GQA 1:5 让 13B 在 B=256 时重新装进 80 GB](../slides/10/10-00-50-52.webp)
 
 **图：`10-00-50-52.jpg`（00:50:52）。** 三个检查框数字全部按屏幕。底下准确率对照链到 Ainslie+ 2023。
 
@@ -247,7 +247,7 @@ GQA 不仅缩小了 KV（参数量也从约 13.02B 降到约 11.34B，因为 KV 
 
 **Multi-head latent attention（MLA, 2024）**：普通注意力的 KV cache 存的是 \(K=W_K h,\ V=W_V h\)（\(N\cdot H\) 维）；MLA 只存压缩向量 \(c=W_c h\)（C 维），需要时再投影上去。DeepSeek v2：把 \(N\cdot H=16384\) 压到 \(C=512\)。波折是 MLA 和 RoPE 不兼容，还要再加 64 维给 RoPE，总共 **512+64=576** 维。延迟 / 吞吐的改善同样来自 KV 变小。准确率上，该论文 Table 8 显示 MHA 好于 GQA（尽管更贵）——口播说这和 GQA 论文「GQA 其实还行」有点张力；Table 9 显示 MLA 甚至略好于 MHA，同时便宜得多。
 
-![MLA：推理时只缓存压缩后的 latent KV](../slides/10/10-00-52-42.jpg)
+![MLA：推理时只缓存压缩后的 latent KV](../slides/10/10-00-52-42.webp)
 
 **图：`10-00-52-42.jpg`（00:52:42）。** 标注 **[DeepSeek-AI+ 2024]**。从左到右是 MHA、GQA、MQA、MLA；MLA 把阴影的 Cached During Inference 收成一条 Compressed Latent KV，需要时再投影。黄条及下面几行给出 16384 → 512，再加上 RoPE 的 64 维得到 576。
 
@@ -260,7 +260,7 @@ GQA 不仅缩小了 KV（参数量也从约 13.02B 降到约 11.34B，因为 KV 
 
 这一节的目标统一为：在不太伤准确率的前提下缩小 KV cache。手段是更低维的 KV（GQA、MLA、CLA），以及部分层上的局部注意力。讲义还点到线性注意力 / 状态空间模型（Mamba 2、GatedDeltaNet）和扩散模型，作为「其它想法」。
 
-![缩小 KV 的小结，以及 DeepSeek v4 的 CSA / DSA / HCA](../slides/10/10-01-04-02.jpg)
+![缩小 KV 的小结，以及 DeepSeek v4 的 CSA / DSA / HCA](../slides/10/10-01-04-02.webp)
 
 **图：`10-01-04-02.jpg`（01:04:02）。** 屏幕三条机制是 CSA（每 m 个 token 压成 1 个）、DSA（选 top k）、HCA（压得更狠）。黄条是 *Lower-dimensional KV cache (GQA, MLA, CLA)*；下面还写了部分层上的局部注意力，以及 Mamba 2、GatedDeltaNet、扩散模型等其它想法。再往下讲义进入 `quantization()`。
 
@@ -280,7 +280,7 @@ GQA 不仅缩小了 KV（参数量也从约 13.02B 降到约 11.34B，因为 KV 
 - **量化感知训练（QAT）**：前向里量化再反量化，让权重学会带着量化误差工作；好处是效果好，坏处是要付一次昂贵的大规模训练。
 - **训练后量化（PTQ）**：训完再做，便宜得多；在样本上估计每层 / 每张量的 scale 和 zero point。**GPTQ** 用 Hessian 信息去改还没量化的权重，补偿量化误差。
 
-![精度梯子与 QAT / PTQ / GPTQ](../slides/10/10-01-06-00.jpg)
+![精度梯子与 QAT / PTQ / GPTQ](../slides/10/10-01-06-00.webp)
 
 **图：`10-01-06-00.jpg`（01:06:00）。** 屏幕把 fp8 标成 **[Peng+ 2023]**（e4m3，范围 \([-240,240]\)，*can train if you dare*），int8 / int4 标成 **[Baalen+ 2023]**，GPTQ 标成 **[Frantar+ 2022]**。黄条是 PTQ 要用样本去估每层或每张量的 scale 和 zero point。
 
@@ -289,7 +289,7 @@ GQA 不仅缩小了 KV（参数量也从约 13.02B 降到约 11.34B，因为 KV 
 
 剪枝的思路更粗暴：从贵模型里「撕掉」不重要的部分，再修回来。NVIDIA 的一篇论文（arXiv:2407.14679）给出的算法是：（1）在小校准集（**1024** 条样本）上识别重要的层 / 头 / 隐维；（2）去掉不重要的层得到更小模型；（3）把原模型 **蒸馏** 进剪枝后的模型。讲义源码在结果图后面留了一个 `# TODO`，课上仍把算法和结果图过完了。对应「从零配方」是定义更快的架构再训练；「蒸馏配方」是定义更快架构、用原模型（即使结构不同）初始化，再蒸馏修好。
 
-![NVIDIA 的剪枝–蒸馏循环（Muralidharan+ 2024）](../slides/10/10-01-08-00.jpg)
+![NVIDIA 的剪枝–蒸馏循环（Muralidharan+ 2024）](../slides/10/10-01-08-00.webp)
 
 **图：`10-01-08-00.jpg`（01:08:00）。** 屏幕写作 **[Muralidharan+ 2024]**。五步循环：Trained LLM → Estimate importance → Rank → Trim → Distillation，中间标了 Iterative。校准集大小按屏幕是 1024 samples。
 
@@ -311,11 +311,11 @@ P[B]&=p(B)\cdot 1+p(A)\cdot\bigl(1-\tfrac{q(A)}{p(A)}\bigr)\cdot 1=q(B).
 
 实务上常见配对是 70B 配 8B draft，或 8B 配 1B draft；draft 要尽量接近目标（可蒸馏）。扩展包括 **Medusa**（draft 并行出多个 token）和 **EAGLE**（draft 吃目标模型的高层特征）。小结：多亏数学，这是精确采样；它利用的是「检查 vs 生成」的不对称；draft 模型本身还有很大的训练创新空间。前面讲的缩小 KV 的手法，也可以用到投机解码的 draft / 目标模型上。
 
-![没有投机解码时一次走一个 token，有它时小模型先起草一整段](../slides/10/10-01-13-15.jpg)
+![没有投机解码时一次走一个 token，有它时小模型先起草一整段](../slides/10/10-01-13-15.webp)
 
 **图：`10-01-13-15.jpg`（01:13:15）。** 这是课上播放的 Google 示意图（*WITHOUT / WITH SPECULATIVE DECODING*）。上面大模型逐步吐出 *My favorite thing about fall is*；下面小模型先起草 *the change in the leaves. The trees*，再由大模型并行验收。口播对应的直觉：大模型逐 token 会慢，投机解码则是小模型连写、大模型一次性检查。
 
-![投机采样的加速与接受率随起草长度 K 变化](../slides/10/10-01-16-02.jpg)
+![投机采样的加速与接受率随起草长度 K 变化](../slides/10/10-01-16-02.webp)
 
 **图：`10-01-16-02.jpg`（01:16:02）。** 表上可见（屏幕）：XSum ROUGE-2 上 SpS (Greedy) 是 0.156、7.00 ms/token、**2.01×**，对照 ArS 的 0.157 与 14.1 ms；HumanEval (100 Shot) 上 SpS (Nucleus) 是 47.0%、5.73 ms/token、**2.46×**，对照 ArS 的 45.1% 与 14.1 ms。下图横轴是 draft tokens 数 K：采样时间先降后可能回升，接受率随 K 下降，单次 loop 时间随 K 上升。底下实务配对：70B 配 8B，或 8B 配 1B，并尽量蒸馏对齐。
 
@@ -326,7 +326,7 @@ P[B]&=p(B)\cdot 1+p(A)\cdot\bigl(1-\tfrac{q(A)}{p(A)}\bigr)\cdot 1=q(B).
 
 **连续批处理**来自 **Orca**（*A Distributed Serving System for Transformer-Based Generative Models*，OSDI 2022）：训练时你有一块密实的 \(B\times S\) token；推理时请求参差不齐到达和结束，是 ragged array。解决是 **iteration-level scheduling**：逐步 decode，新请求一到就进批，不必等整段生成结束。
 
-![投机采样小结之后，进入 Orca 的连续批处理](../slides/10/10-01-17-30.jpg)
+![投机采样小结之后，进入 Orca 的连续批处理](../slides/10/10-01-17-30.webp)
 
 **图：`10-01-17-30.jpg`（01:17:30）。** 上面三条是投机采样小结。黄条进入 `continuous_batching()`，链到 Orca 论文和 talk。底下两张示意：左边静态批处理要等最长的序列结束，右边请求结束（END）后空位可以立刻被新序列占用。
 
@@ -335,11 +335,11 @@ P[B]&=p(B)\cdot 1+p(A)\cdot\bigl(1-\tfrac{q(A)}{p(A)}\bigr)\cdot 1=q(B).
 
 **PagedAttention** 是 vLLM 论文（arXiv:2309.06180）带进来的操作系统类比。旧做法是请求一到就为 prompt+response **预留到最大长度** 的一整段 KV，于是有内部碎片（实际生成短得多）和外部碎片（段与段之间的空洞），像磁盘碎片一样。PagedAttention 把一条序列的 KV 切成 **非连续的 block**，按需分配。多条序列还可以共享 KV：共享系统提示、同一 prompt 采多个回答；在 block 级做 **copy-on-write**。vLLM 其它优化包括：把 block 读取和注意力融合成一个 kernel（减少 launch 开销）、用最新的 FlashAttention / FlashDecoding、用 CUDA graphs 再砍 launch 开销。一句话：用操作系统里的分页思想，让动态负载下的显存真正用得起来。
 
-![旧式预留：内部碎片和外部碎片](../slides/10/10-01-20-00.jpg)
+![旧式预留：内部碎片和外部碎片](../slides/10/10-01-20-00.webp)
 
 **图：`10-01-20-00.jpg`（01:20:00）。** 论文屏幕写作 **[Kwon+ 2023]**。例子是 *Four score and seven years ago our fathers brought forth*：请求 A 的 prompt 只用了 7 个 KV state，却为将来预留了大量 `<rsv>`，图上标了 **2038 slots never used (internal fragmentation)**，两段请求之间还有 *External fragmentation*。黄条把问题直接比成硬盘碎片。
 
-![Block 级 KV 与跨序列的前缀共享](../slides/10/10-01-21-58.jpg)
+![Block 级 KV 与跨序列的前缀共享](../slides/10/10-01-21-58.webp)
 
 **图：`10-01-21-58.jpg`（01:21:58）。** 上面是把 *Four score and seven / years ago our fathers / brought* 放进非连续 block（请求之间还可以指向同一块，例如 “It was the best of times”）。下面是共享系统提示的例子：两条翻译请求共用同一段 few-shot prefix，只有 task input（*cheese* vs *I love you*）不同。
 
@@ -348,7 +348,7 @@ P[B]&=p(B)\cdot 1+p(A)\cdot\bigl(1-\tfrac{q(A)}{p(A)}\bigr)\cdot 1=q(B).
 
 推理很重要：它是实际使用、评测和强化学习都会碰到的工作负载，特征与训练不同（内存受限、动态到达）。手法上，既有新架构、量化、剪枝 / 蒸馏，也有投机采样；系统侧则把投机执行、分页这些老想法搬了进来。口播最后还强调：没来得及充分展开、但潜力很大的，是 **新架构** 本身。下一讲将回到 Tatsu 的 scaling law 进阶篇。
 
-![本讲小结五条](../slides/10/10-01-24-15.jpg)
+![本讲小结五条](../slides/10/10-01-24-15.webp)
 
 **图：`10-01-24-15.jpg`（01:24:15）。** 屏幕 Summary：推理重要（使用、评测、强化学习）；与训练不同（内存受限、动态）；手法包括新架构、量化、剪枝 / 蒸馏、投机采样；系统侧是投机执行和分页；以及 *New architectures have huge potential for improvement*。
 

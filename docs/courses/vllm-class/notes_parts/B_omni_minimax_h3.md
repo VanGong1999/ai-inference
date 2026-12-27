@@ -30,7 +30,7 @@
 - **DLO**：Distributed Layerwise Offload，配合 TP 把部分层放到 Host，卡上只留驻留块。现场把「以前仓里较粗的 CPU offload / 单卡按层卸载」和「多卡共享一份 Host 权重的分布式卸载」区分开。
 - **Packed sequence**：把文本、视频、音频行打进同一条序列，用 token tags、mask、`cu_seqlens` 保持模态身份。
 
-![标题](../slides/B_ppt_01.jpg)
+![标题](../slides/B_ppt_01.webp)
 
 *官方课件第 1 页。*
 
@@ -40,7 +40,7 @@
 
 约 `[0:00:30]`，莫梓峰先定调：当时时间紧，**day-0 的主要目标是让它能跑通，而不是先追求快**。过去不到一周他们又做了很多优化，性能已经比 day-0 有显著提升，后面也会讲到这些。
 
-![Executive Summary](../slides/B_ppt_02.jpg)
+![Executive Summary](../slides/B_ppt_02.webp)
 
 *官方课件第 2 页。*
 
@@ -50,21 +50,21 @@
 
 另一点也和「常见的两套权重 = 两个模态」不同：H3 的 **两套权重对应的是两个不同任务**。一套用于文本生成音视频，以及首末帧 / 中间补帧这类 FL 任务；另一套换成 Ref2VA 的 DiT，输入参考视频或音频再往后补，有点像图像生成里的参考图续写。巧的是，**两套权重的 DiT 虽然不同，encoder 和 VAE 完全一致**。于是就有了后面「一份服务、按请求路由到不同 DiT」的想法。
 
-![Recipe 能力](../slides/B_ppt_03.jpg)
+![Recipe 能力](../slides/B_ppt_03.webp)
 
 *官方课件第 3 页。来源：vLLM Recipes · MiniMax-H3，Aug 2026。*
 
 联合音视频时长 **4–15 秒**，固定 **24 FPS**，立体声。上下文可以混合文本、图像、视频和音频。能力覆盖角色、运动、声音和节奏的创建与编辑。Video API 支持同步返回 MP4，或异步 job polling。
 
-![H3-Base 全图](../slides/B_ppt_04.jpg)
+![H3-Base 全图](../slides/B_ppt_04.webp)
 
 *官方课件第 4 页。端到端图：条件编码 → packed sequence → Omni Transformer → 双 VAE 解码。*
 
-![技术架构](../slides/B_ppt_05.jpg)
+![技术架构](../slides/B_ppt_05.webp)
 
 *官方课件第 5 页。每一种模态都被压进同一条联合生成路径：条件编码器 → packed sequence → 共享 DiT → 同步音视频。*
 
-![任务模式选择的是 checkpoint 足迹，不是另一套 API](../slides/B_ppt_06.jpg)
+![任务模式选择的是 checkpoint 足迹，不是另一套 API](../slides/B_ppt_06.webp)
 
 *官方课件第 6 页。Text Encoder 与 Video / Audio VAE 始终是共享壳。*
 
@@ -90,27 +90,27 @@ combined 只是多加一份 DiT，Text Encoder 和双 VAE 仍然是单实例。
 
 ## 第 2 章 服务契约和推理热路径 `[0:08:00]` – `[0:16:00]`
 
-![Serving contract](../slides/B_ppt_07.jpg)
+![Serving contract](../slides/B_ppt_07.webp)
 
 *官方课件第 7 页。一个 Video API 承载全部 H3 任务，返回混流 MP4：H.264 视频 + 同步立体声 AAC。请求是 multipart prompt + references + `extra_params.task`；执行可以同步返回，或经 `/v1/videos` 异步轮询。*
 
-![代码架构](../slides/B_ppt_08.jpg)
+![代码架构](../slides/B_ppt_08.webp)
 
 *官方课件第 8 页。vLLM-Omni 把 H3 做成可路由的分阶段管线：Registry → route → stage → pack/diffuse → decode。*
 
-![Combined 全流程](../slides/B_ppt_09.jpg)
+![Combined 全流程](../slides/B_ppt_09.webp)
 
 *官方课件第 9 页。共享编码 → 共享 pack/route → 选中的 DiT → 共享双 VAE 解码。*
 
-![Packed sequence](../slides/B_ppt_10.jpg)
+![Packed sequence](../slides/B_ppt_10.webp)
 
 *官方课件第 10 页。来源：`packed_sequence.py` 与 transformer。用 token tags、masks、`cu_seqlens` 以及 SP 的 prepare/gather，让文本、视频、音频行在 DiT 里仍保持模态身份。口播也提到 packed / DiT pack 相关改动当时已经跑过，还有同学在继续做打包相关工作。*
 
-![Denoise runtime](../slides/B_ppt_11.jpg)
+![Denoise runtime](../slides/B_ppt_11.webp)
 
 *官方课件第 11 页。来源：`denoise_loop.py` 与 scheduler。每一步同时更新视频和音频目标；走 CFG-distilled 的 **positive-only** 路径，双 sigma 时间表，Euler **η = 0**。一次 DiT 前向更新两种模态。*
 
-![为什么服务很难](../slides/B_ppt_12.jpg)
+![为什么服务很难](../slides/B_ppt_12.webp)
 
 *官方课件第 12 页。来源：MiniMax-H3 README；vLLM-Omni PR #5779。*
 
@@ -122,11 +122,11 @@ combined 只是多加一份 DiT，Text Encoder 和双 VAE 仍然是单实例。
 
 约 `[0:09:59]`，汪志鹏请莫梓峰按 **issue #5700** 把正在做的优化过一遍（口播有时听成「775700」，课件和仓库编号是 **#5700**）。
 
-![优化路线](../slides/B_ppt_13.jpg)
+![优化路线](../slides/B_ppt_13.webp)
 
 *官方课件第 13 页。来源：H3 recipe + issue #5700。顺序是：先能跑 → 管理驻留 → kernel / 并行 → cache / scheduler。这和开场「day-0 先跑通，一周内再追性能」是对上的。*
 
-![优化栈](../slides/B_ppt_14.jpg)
+![优化栈](../slides/B_ppt_14.webp)
 
 *官方课件第 14 页。驻留：CPU offload、TP2 + DLO、encoder TP。并行：Ulysses、tiled VAE patch parallel。Kernel：TRTLLM / FA4 / AITER，以及 regional compile。*
 
@@ -138,7 +138,7 @@ combined 只是多加一份 DiT，Text Encoder 和双 VAE 仍然是单实例。
 
 ### 显存驻留、DLO 和单卡退化
 
-![显存驻留](../slides/B_ppt_15.jpg)
+![显存驻留](../slides/B_ppt_15.webp)
 
 *官方课件第 15 页。把「模型有多大」和「当前阶段驻留多少」分开。*
 
@@ -160,19 +160,19 @@ combined 只是多加一份 DiT，Text Encoder 和双 VAE 仍然是单实例。
 
 汪志鹏的理解是：**DLO 主要针对显存不够的情况。** 若显存本身非常大，例如全是 GB300 / B300，其实不必开 DLO，更有用的可能是他在做的 **continuous batching**——以前默认 DiT 一定是 compute-bound，但在高端卡上发现常常填不满算力，那才是连续批处理该出场的场景。
 
-![Packed attention 的正确边界](../slides/B_ppt_16.jpg)
+![Packed attention 的正确边界](../slides/B_ppt_16.webp)
 
 *官方课件第 16 页。PR #5779。下发前先裁掉 padding：有效 58,758 / 对齐 58,816，去掉 **58** 个 pad token，避免 SAGE 出现非有限输出。**TRTLLM 现为默认**。*
 
-![跨步缓存](../slides/B_ppt_17.jpg)
+![跨步缓存](../slides/B_ppt_17.webp)
 
 *官方课件第 17 页。开源 PR #5840 / #5853。速度和质量档位绑在一起。TeaCache 测试约 **1.07×**；Cache-DiT 有请求级 profile，High profile 时延 **−25.9%**。两者当时仍是 open PR。复用的前提是步与步之间变化足够小。Cache-DiT 的原理在后面问答里另有展开。*
 
-![Step scheduling](../slides/B_ppt_18.jpg)
+![Step scheduling](../slides/B_ppt_18.webp)
 
 *官方课件第 18 页。开源 PR #5810。把去噪循环交给调度器：按请求调度每一步，穿插活跃 job，中止已取消的工作，并为 continuous batching 做准备。这就是上面莫梓峰正在做、并在 H100 / B300 上观察收益的那条工作。*
 
-![已验证的杠杆](../slides/B_ppt_19.jpg)
+![已验证的杠杆](../slides/B_ppt_19.webp)
 
 *官方课件第 19 页。来源：vLLM Recipes，测试 profile 与 workload 相关。*
 
@@ -181,7 +181,7 @@ combined 只是多加一份 DiT，Text Encoder 和双 VAE 仍然是单实例。
 - Regional compile：稳态收益约 **9.5%**
 - Cache-DiT：去噪 **−30.2%**，带质量折中
 
-![按显存和拓扑选 profile](../slides/B_ppt_20.jpg)
+![按显存和拓扑选 profile](../slides/B_ppt_20.webp)
 
 *官方课件第 20 页。*
 
@@ -198,7 +198,7 @@ combined 只是多加一份 DiT，Text Encoder 和双 VAE 仍然是单实例。
 
 目录里还有云端部署、DLO 多卡共享、答疑、测试配置与 CacheDiT、总结。下面三条命令按课件原文抄录。
 
-![FL2VA 启动](../slides/B_ppt_21.jpg)
+![FL2VA 启动](../slides/B_ppt_21.webp)
 
 *官方课件第 21 页。启动只下载 `FL2VA/**`。用于 T2VA 和首末帧生成。显存紧时，口播建议就用这种单任务启动，不必上 combined。*
 
@@ -216,11 +216,11 @@ vllm serve "$MODEL_ROOT" --omni \
   --diffusion-attention-backend CUDNN_ATTN
 ```
 
-![Ref2VA 启动](../slides/B_ppt_22.jpg)
+![Ref2VA 启动](../slides/B_ppt_22.webp)
 
 *官方课件第 22 页。启动只下载 `Ref2VA/**`。用于混合图像、视频、音频参考。命令与上一条的差别主要是 `--task-type ref2va`。*
 
-![combined 启动](../slides/B_ppt_23.jpg)
+![combined 启动](../slides/B_ppt_23.webp)
 
 *官方课件第 23 页。一份 API 覆盖全部 H3 任务：共享模块只加载一次，请求用 `extra_params.task` 选择 FL2VA DiT 或 Ref2VA DiT。*
 
@@ -237,7 +237,7 @@ vllm serve "$MODEL_ROOT" --omni \
 # ref2va       → Ref2VA DiT
 ```
 
-![收束](../slides/B_ppt_24.jpg)
+![收束](../slides/B_ppt_24.webp)
 
 *官方课件第 24 页。一句话：一个 Video API，三条 H3 任务路由，以及按显存预算选择的 serving profile。*
 

@@ -59,7 +59,7 @@
 
 他先放了一段已经做好的演示：把一个推理模型加载进 PyTorch 会话，外面套了一个叫 **Chainlit** 的界面。他在 **Mac mini** 上本地运行，提问例如 **what is 1 plus 1**。模型给的回答非常冗长——这是推理模型的标志之一；另一个标志是它会使用 **`<think>` 一类的 think tags**。think tags 的细节本集先按下，后面再讲。这种「简单问题、很长回答」很典型；当然也可以把模型训得更简洁，上一集提过 **effort level**。`[0:00:25]`–`[0:01:14]`
 
-![用 Chainlit 在本地打开「Qwen3 from Scratch」聊天界面](../slides/02-00-00-32.jpg)
+![用 Chainlit 在本地打开「Qwen3 from Scratch」聊天界面](../slides/02-00-00-32.webp)
 
 *`[0:00:32]` 本地网页界面标题是 Qwen3 from Scratch，上面还有一个小的架构示意图。输入框写着 Type your message here。这就是附录 G 里介绍的 Chainlit 包装层；本集后半仍回到 Jupyter 一步步搭生成循环。*
 
@@ -118,7 +118,7 @@ Apple Silicon 就是 M 系列芯片（M1 到 M5，他开玩笑说以后大概还
 
 写上一本 *Build a Large Language Model (From Scratch)* 时，MPS「还没准备好」。他打开一个讨论 / issue：标题屏幕上是 **MPS differences while training - Can anything be done?**（编号 #625，提问者 vonomitt，日期写着 Apr 17, 2025；侧边还能看到 Answered by rasbt）。读者在 CPU 上贴出的训练日志里，loss 是下降的：例如 Ep 1 从 Train loss **2.637** 一路降到大约 **0.508**（同一段里一开始还打印过 Training loss 2.826 / Validation 5.763，那是另一处输出）。**口播字幕写成「from 2.6 to 5.6 which is great」，与「下降是好事」以及屏幕数字都不一致，应以屏幕日志为准，不要采信 2.6→5.6 这条。** 读者接着写：在 MPS 上前几步还差不多，大约从 step 30 开始「goes off the rails」。同样设置，CPU 收敛、MPS 不收敛。代码本身没有 bug，问题出在 MPS 库，让人很懊恼。`[0:11:19]`–`[0:12:24]`
 
-![上一本书的 GitHub 讨论：CPU 上 loss 下降，MPS 上后半段跑飞](../slides/02-00-12-02.jpg)
+![上一本书的 GitHub 讨论：CPU 上 loss 下降，MPS 上后半段跑飞](../slides/02-00-12-02.webp)
 
 *`[0:12:02]` 讨论页截图。CPU 日志里 Train loss 从 2.637 逐步降到 0.508 一带；下方开始出现 Device: mps 的日志。标题和编号以屏幕为准。*
 
@@ -143,7 +143,7 @@ Apple Silicon 就是 M 系列芯片（M1 到 M5，他开玩笑说以后大概还
 
 接下来几节讲：文本如何被拆成 **token / 子词（subword tokens）**，再变成整数，送进 LLM；LLM 输出 token，再变回文本。分词器内部怎么实现，超出本书范围。
 
-![书中总图：输入文本经 encode 变成 token ID，经 LLM 再 decode 成输出文本](../slides/02-00-16-20.jpg)
+![书中总图：输入文本经 encode 变成 token ID，经 LLM 再 decode 成输出文本](../slides/02-00-16-20.webp)
 
 *`[0:16:20]` Manning livebook 里第 2 章的总图（地址栏是 livebook.manning.com）。下面是用户输入 “Explain large language models.”，切成 Ex / plain / large / language / models 等，对应输入 ID 在图上是 840、20772、3460、4128、4119、13；上面是模型生成的 token（图上示例为 Large language models are advanced）及其 ID。左侧注明 encode 把文本变成 ID，decode 把 ID 变回文本。数字以屏幕为准。*
 
@@ -219,7 +219,7 @@ Apple Silicon 就是 M 系列芯片（M1 到 M5，他开玩笑说以后大概还
 
 更细的图是这样的：把 *explain large language models* 作为上下文提供给模型——这一步有时叫 **prefill（预填充）**。模型生成下一个 token，图里是 **large**，把它 **追加** 到输入末尾，再整段送回去，这是第 2 轮；再生成一个 token，再追加……若要生成 4 个 token，就要把 LLM **跑 4 次**。这正是文本生成相对贵的原因：每个新 token 都要再跑一遍整网。后面的 **KV caching** 能加速，但 **并不改变「一次一个 token」这个本质**。`[0:35:32]`–`[0:36:39]`
 
-![一次一个 token：四轮迭代，每轮把新词追加回输入](../slides/02-00-36-05.jpg)
+![一次一个 token：四轮迭代，每轮把新词追加回输入](../slides/02-00-36-05.webp)
 
 *`[0:36:05]` 图上四轮分别生成 “Large”、“language”、“models”、“are”。第 1 轮输入是 “Explain large language models.”；第 2 轮输入已经带上 Large，依此类推。右侧笔记本里还能看到模型打印出的层，最后有 `out_features=151936`，与词表大小一致。*
 
@@ -247,7 +247,7 @@ Apple Silicon 就是 M 系列芯片（M1 到 M5，他开玩笑说以后大概还
 
 模型输出有多个维度（也是为了将来支持 batch）。整理后的形状是：**6 × 151,936**——6 行对应 6 个输入 token，151,936 列是 **词表大小**，也就是模型可能发出的所有 token。`[0:43:45]`–`[0:44:39]`
 
-![在 `torch.inference_mode()` 下得到形状为 (6, 151936) 的输出张量](../slides/02-00-45-40.jpg)
+![在 `torch.inference_mode()` 下得到形状为 (6, 151936) 的输出张量](../slides/02-00-45-40.webp)
 
 *`[0:45:40]` 上一格的输入是 `tensor([[840, 20772, 3460, 4128, 4119, 13]])`，与书里那张总图的输入 ID 一致。`with torch.inference_mode(): output_tensor = model(...)` 之后 `squeeze(0)`，打印 `Formatted Output tensor shape: torch.Size([6, 151936])`。张量是 `bfloat16`。他用光标点了某一行里的一个较大分数（11.4375），为后面「选最大的作为下一个 token」做铺垫。*
 
@@ -308,7 +308,7 @@ token 数用张量的 **`numel()`**（有多少个元素）来数，再除以耗
 
 他用列表收集生成的 ID（也提到可以预分配张量；列表对这么短的序列足够，虽然反复 append 理论上不高效）。现场一次运行的结果是：总共大约 **8.54 秒**，大约 **每秒 4 个 token**。
 
-![generate_stats 的一次现场结果：约 8.54 秒、约 4 tokens/秒](../slides/02-01-14-05.jpg)
+![generate_stats 的一次现场结果：约 8.54 秒、约 4 tokens/秒](../slides/02-01-14-05.webp)
 
 *`[1:14:05]` 计时函数打印总耗时和 tokens per second。口播是 8.54 秒、4 tokens/秒；若你屏幕上小数略有不同，以当次运行为准。录制时电脑还开着摄像头等，他后来说这可能让现场数字略慢于干净重跑。*
 
@@ -323,7 +323,7 @@ token 数用张量的 **`numel()`**（有多少个元素）来数，再除以耗
 
 KV cache 的图是「一次一个 token」那张图的改装版。第一轮仍对完整输入做计算，得到第一个新 token（图里是 large）。以前会把 large 和整段输入拼回去再算一遍；现在，**「explain large language models」对应的 Key / Value 已经算过、存在缓存里**。下一轮不必重新编码整段，只需处理新 token，旧的中间结果从缓存取。看起来图很复杂，底下的代码其实不多。更细的图解见他的博客 / *LLMs From Scratch* 里「understanding and coding the KV cache」那篇文章。`[1:15:10]`–`[1:17:22]`
 
-![KV cache 示意图：已计算过的中间表示被存起来，后面不再需要整段拼接输入](../slides/02-01-15-25.jpg)
+![KV cache 示意图：已计算过的中间表示被存起来，后面不再需要整段拼接输入](../slides/02-01-15-25.webp)
 
 *`[1:15:25]` 图上方写着：输入 “Explain large language models.” 的中间表示被存进 KV cache；模型为下一个 token（这里是 “Large”）保存一份表示，并从先前步骤取回表示。下方注明 The concatenated inputs are not needed anymore。右侧能看到刚刚流式生成出来的英文解释。*
 
@@ -398,7 +398,7 @@ model_compiled = torch.compile(model)
 | KV cache | NVIDIA DGX Spark GPU | **68** | 1.47 GB |
 | KV cache compiled | NVIDIA DGX Spark GPU | **98** | 1.47 GB |
 
-![预先跑好的速度与显存对比表：CPU / Mac GPU（MPS）/ H100 / DGX Spark](../slides/02-01-35-22.jpg)
+![预先跑好的速度与显存对比表：CPU / Mac GPU（MPS）/ H100 / DGX Spark](../slides/02-01-35-22.webp)
 
 *`[1:35:22]` 完整表格（这一帧能看到最后一行 Spark + KV cache compiled = 98）。模型列全部是 Qwen3Model。口播里说 H100「最高到 141」，那是 KV cache compiled 那一行；表上真正最快的是 H100 上 **只编译、不开 KV cache 的 164**。他说这是小模型 + 短提示下的一种「假象」，提示变长后 KV cache 应更有利；这份 cache 实现也不是为 GPU 极致优化的。Spark 比 Mac mini GPU 快一点，但不是一个数量级。显存大约 **1.5–1.8 GB**，非常小，几乎任何电脑都该跑得动；后面训练章节会更吃内存。CPU 上 KV cache compiled 的 68，和口播里「68 到 78」的对比对象应对照此表理解。`[1:32:53]`–`[1:35:32]`
 

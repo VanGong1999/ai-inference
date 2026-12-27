@@ -38,7 +38,7 @@
 
 ### 为什么要拆 Attention 和 FFN `[0:00:00]` – `[0:07:11]`
 
-![AFD Plugin 标题](../slides/13a_ppt_01.jpg)
+![AFD Plugin 标题](../slides/13a_ppt_01.webp)
 
 *官方 AFD 课件第 1 页。副标题：vLLM 中的 Attention–FFN 解耦。*
 
@@ -46,7 +46,7 @@
 
 江晨舟先介绍仓库：这是 vLLM 下的一个 **外部插件**，做 Attention–FFN 分离。当时开源大约 **20 天**，还是比较早期的实验性质插件，模型适配、性能和收益场景都还在摸索，工业界落地情况也是大家很关心的问题。仓库当时主要精力在 **昇腾** 硬件；GPU 更多是 demo，没有过多追求性能，希望社区一起把 GPU 和其他硬件 backend 补上。汪志鹏请他们先讲清楚什么是 AFD，他们说后面就会讲。口播还提到，这个想法最早也是 **字节** 那边提出来的（后文宇轩会把它说成一篇叫 fer 的文章，没有开源）。`[0:01:00]`–`[0:02:54]`
 
-![动机：资源需求不匹配](../slides/13a_ppt_02.jpg)
+![动机：资源需求不匹配](../slides/13a_ppt_02.webp)
 
 *官方 AFD 课件第 2 页。*
 
@@ -59,7 +59,7 @@
 
 口播把两条轴讲得更具体。Attention 访存要求高：除了读自身权重，还要大量读历史信息，比如 KV；若是带压缩 KV 的新注意力（口播提到 DSA / 压缩 KP 一类），或带线性记忆模块的结构，读的内容会不一样，但都偏访存。Attention 的访存和计算会随 batch 增长，整体计算强度相对稳定。MoE / FFN 则基本是矩阵乘，访存量比较固定，主要就是专家权重。Decode 下，FFN 利用率常常不足：把 batch 不断打大时，Attention 时间大致随 batch 线性增加，FFN 从很小的 batch 到某个区间却仍可能是 **HBM 带宽受限**，算力没有用起来。短上下文时一张卡的 KV 容量允许更大并发，FFN 还能喂得比较饱；上下文变长，或追求时延、batch 开不大时，FFN 大部分时间是在访存——专家权重要读很多，真正算的却不多，计算资源就浪费了。`[0:02:54]`–`[0:05:46]`
 
-![解耦带来的三件事](../slides/13a_ppt_03.jpg)
+![解耦带来的三件事](../slides/13a_ppt_03.webp)
 
 *官方 AFD 课件第 3 页。方法是把 Attention 与 FFN 部署到独立集群，通过 RDMA / NVLink / UB 交换激活。*
 
@@ -75,13 +75,13 @@
 
 ### 插件架构、Connector 契约与 CAMP2P 流水 `[0:07:11]` – `[0:22:18]`
 
-![项目概览](../slides/13a_ppt_04.jpg)
+![项目概览](../slides/13a_ppt_04.webp)
 
 *官方 AFD 课件第 4 页。仓库 github.com/vllm-project/afd-plugin。*
 
 AFD Plugin 是 vLLM 的 **外部插件**：把 Attention 与 FFN / MoE 拆成独立运行角色，通过 Connector 交换激活，两侧资源按负载独立扩缩。接入路径是 `vllm.general_plugins`、role worker、model wrapper 与 `additional_config`。覆盖 **CUDA 与 Ascend NPU**，支持同步 Decode 与异步 Prefill Connector。兼容边界写得很严：**不修改 vLLM / vLLM-Ascend 的 source tree**。当时状态是 **experimental**，还需要在更多硬件和大规模场景里验证。口播对应：插件走 vLLM 已有的 `general_plugins`，社区里不少仓库也是这样接入的；覆盖 GPU 和昇腾 NPU，后面会讲昇腾上的性能探索，GPU 还是初步实现，欢迎感兴趣的同学参与。工作主要在 decode，以及异步 prefill（prefill 的动机和前面说的 FFN 利用率不同，后面单独讲）。`[0:10:10]`–`[0:11:37]`
 
-![架构拆分](../slides/13a_ppt_05.jpg)
+![架构拆分](../slides/13a_ppt_05.webp)
 
 *官方 AFD 课件第 5 页。*
 
@@ -96,11 +96,11 @@ AFD Plugin 是 vLLM 的 **外部插件**：把 Attention 与 FFN / MoE 拆成独
 
 直播间问：现在 AFD 还有什么问题没解决？汪志鹏觉得 **Model Runner 从 v1 到 v2** 就是一个很好的切入点，也想听他们分享如果给仓库做贡献，有哪些方向。江晨舟先把仓库讲完再集中回答。贡献方向包括：在模型侧适配之后，用已有 Connector 把收益测出来；给已有 Connector 做性能优化，或 **新增一个通信 backend**——他比较欢迎大家加新的通信后端；另外也可以听后面宇轩的 FastAFD，那侧对 GPU 研究更深，他们也希望能把那一套集成进来。他自己这边更多是提供 vLLM 上的框架接入，以及昇腾上的实验情况。`[0:12:38]`–`[0:16:30]`
 
-![运行架构示意](../slides/13a_ppt_06.jpg)
+![运行架构示意](../slides/13a_ppt_06.webp)
 
 *官方 AFD 课件第 6 页。Attention 负责调度、KV Cache 与采样；激活值和计算结果由 Connector 双向传递。*
 
-![Connector 基类契约](../slides/13a_ppt_07.jpg)
+![Connector 基类契约](../slides/13a_ppt_07.webp)
 
 *官方 AFD 课件第 7 页。对应 `afd_plugin/connectors/base.py` 与 `docs/design/module/connector_contracts.md`。*
 
@@ -111,7 +111,7 @@ Base 只定义语义和时序，具体后端由 P2P、CAMP2P、CAM Async 实现�
 - FFN 数据面：`recv_attn_output()` 取 payload，`send_ffn_output(output, context)` 返回。
 - 可选控制面：同步 Connector 才启用，用 `control_plane` 传 DP metadata；CAM Async 则由 dispatch payload 驱动。
 
-![CAMP2P 双微批完全重叠](../slides/13a_ppt_08.jpg)
+![CAMP2P 双微批完全重叠](../slides/13a_ppt_08.webp)
 
 *官方 AFD 课件第 8 页。*
 
@@ -130,7 +130,7 @@ Decode 时会把一个 step **切成两个 uBatch**。这套基础设施来自�
 
 ### Prefill 异步分离与两边的性能实验 `[0:22:18]` – `[0:36:30]`
 
-![Prefill 异步分离](../slides/13a_ppt_09.jpg)
+![Prefill 异步分离](../slides/13a_ppt_09.webp)
 
 *官方 AFD 课件第 9 页。对比同步方案与 AFD 异步方案，并给出四个通信算子。*
 
@@ -141,13 +141,13 @@ Decode 时会把一个 step **切成两个 uBatch**。这套基础设施来自�
 - **combine_send**：本地专家算完后，按 dispatch_recv 的元信息把路由专家和共享专家的结果按原路写回对应 Attention 卡。
 - **combine_recv**：Attention 卡等所有 Expert 卡回传完成，按路由表读出每个 token 的 top-k 输出与共享专家输出，再按门控分数加权累加。
 
-![分别启动 Attention 与 FFN](../slides/13a_ppt_10.jpg)
+![分别启动 Attention 与 FFN](../slides/13a_ppt_10.webp)
 
 *官方 AFD 课件第 10 页。GPU P2P serving 示例，来自项目 README。*
 
 同一组 `host` / `port` 与 rank 数必须在两侧保持一致。Attention 侧和 FFN 侧都是 `vllm serve`，差别主要在 `--additional-config` 里的 `"role": "attention"` 或 `"ffn"`，以及各自的 `--port`（例子是 18000 / 18001）。Connector 用 `P2pNcclAFDConnector`，双方指向同一组通信 `host/port`（例子是 `127.0.0.1:6239`），并声明 `num_attention_ranks` 与 `num_ffn_ranks`。模型例子是 DeepSeek-V2-Lite，并打开 `--enable-expert-parallel --enforce-eager`。
 
-![同步 Decode 结果](../slides/13a_ppt_11.jpg)
+![同步 Decode 结果](../slides/13a_ppt_11.webp)
 
 *官方 AFD 课件第 11 页。单位：output tokens/s/die。*
 
@@ -162,7 +162,7 @@ Decode 时会把一个 step **切成两个 uBatch**。这套基础设施来自�
 
 口播补充：这是刚开源时、基于 **v0.19**、在 **910C** 上、用 DeepSeek V3.2、定长 16K / 32K 测的。图上前面平稳的部分是满并发，后面往下滑是请求逐渐跑完。提高比例之后，单卡吞吐有一定提升，但还有空间——当时 **卡不够了**，没能再测更高比例。后面 FastAFD 的同学说过，他们在更极端的比例上还能把单卡吞吐再抬一截。收益主要来自 Attention 侧 KV 容量变高：权重拆开后，Attention 卡主要只留 Attention 权重，专家权重放到 FFN，平均每卡 KV 容量上升，batch 就能打得更大；只要 FFN 还停在前面那张图的访存受限区间里，吞吐就能上去。这里开了专家均衡，是因为跑的是 benchmark；16F 也和 EP64 里每卡 4 个专家对齐，可以看成 256:64 的等比例缩小。`[0:28:34]`–`[0:31:02]`
 
-![异步 Prefill 结果](../slides/13a_ppt_12.jpg)
+![异步 Prefill 结果](../slides/13a_ppt_12.webp)
 
 *官方 AFD 课件第 12 页。*
 
@@ -177,7 +177,7 @@ Decode 时会把一个 step **切成两个 uBatch**。这套基础设施来自�
 
 用法上，所有 AFD 开关走 `additional_config`，用 role 指定 Attention 或 FFN，并指定 Connector。KV 或 EPD 有自己的命令行；这是外部插件，所以先走 additional_config，如果以后有机会进主仓，再看要不要改。异步实验用的是真实线上数据集，在不平衡情况下，TTFT 和 SLO 达成率都有提升；口播里对照大约是 **3:1**（Attention DP 与 FFN EP 的配置，他提到 PPT 上有一处笔误）。精确数字以课件为准。`[0:28:02]`–`[0:32:00]`
 
-![下一步路线图](../slides/13a_ppt_13.jpg)
+![下一步路线图](../slides/13a_ppt_13.webp)
 
 *官方 AFD 课件第 13 页。路线图基于 vllm-project.github.io PR #263（课件标注 2026-07-23 访问）。*
 
@@ -192,11 +192,11 @@ Decode 时会把一个 step **切成两个 uBatch**。这套基础设施来自�
 
 口播里的下一步还包括：Model Runner v2、更多模型适配，以及当时很热的 DeepSeek V4 等，希望先在 preview 上把收益分析清楚，有收益就同步发布可复现的 recipe；GPU 上也欢迎大家参与 Connector 开发和减少侵入式修改、提高可回顾性的重构。CI / 兼容性和版本发布已经做了一部分：GPU 上刚有一个比较初步的 CI，**前一天刚加上**。仓库还是实验性质，升级不会特别频繁，大概 **一个月一次**；他们长期基于 v0.19 开发，当时正在集中往更新版本升级（口播「0016」，确切目标版本以仓库为准）。也欢迎 AMD 等其他硬件后端，他们会看护，但更希望社区来做。当时他们自己的重点，是异步这条线能不能找到工业场景落地。项目发布后已有社区同学表示想支持新的硬件后端（转写为「文网现成」，确切名字不确定）。有些事项没写在这页路上，但已经形成 RFC，感兴趣可以去仓库里看，比如削减模型侵入式修改的设计。还有小伙伴在做异步 NPU。社区有想法也可以直接往上提。`[0:32:00]`–`[0:35:20]`
 
-![社区入口](../slides/13a_ppt_14.jpg)
+![社区入口](../slides/13a_ppt_14.webp)
 
 *官方 AFD 课件第 14 页（页码印的是 15）。项目首页、Developer Slack 频道 `C0B4C1D84GG`，以及微信交流群。二维码以仓库最新版为准。*
 
-![社区进展（2026-08-12 口径）](../slides/13a_ppt_15.jpg)
+![社区进展（2026-08-12 口径）](../slides/13a_ppt_15.webp)
 
 *官方 AFD 课件第 15 页（页码印的是 14）。只把已合并事项标为完成；Open PR / Issue 不等于正式支持或生产就绪。*
 
@@ -234,37 +234,37 @@ Decode 时会把一个 step **切成两个 uBatch**。这套基础设施来自�
 
 ### 共置 MoE 为什么会「饿死」 `[0:36:30]` – `[0:46:00]`
 
-![FastAFD 标题](../slides/13b_ppt_01.jpg)
+![FastAFD 标题](../slides/13b_ppt_01.webp)
 
 *官方 FastAFD 课件第 1 页。副标题：Open-Source Large-Scale Attention-FFN Disaggregation on Blackwell NVL72。*
 
 这一场的问题不是单个请求，而是 **prefill 完成之后、固定 resident batch 下的稳态 decode**：在 GB200 NVL72 上，怎样通过 AFD 提高大型 MoE 的稳态 decode 吞吐和 GPU 资源效率。所有主要结果都按 **tokens/s/GPU** 归一化，**FastAFD 额外使用的 FFN GPU 也计入分母**。后面会解释 **1.35–1.45×** 的每卡吞吐到底从哪来。
 
-![合作者](../slides/13b_ppt_02.jpg)
+![合作者](../slides/13b_ppt_02.webp)
 
 *官方 FastAFD 课件第 2 页。Yichao Fu、Yuxuan Zhang、Junda Chen 为 UC San Diego 博士生；Ruitian Wang 为 SJTU intern。标题页还列有 Hao Zhang。*
 
 宇轩感谢邀请，说这一场主要补充说明 **GPU 上的 AFD 实现**，是在 **GB200 Blackwell NVL72** 机柜上做的。开头他把结果说成大约有 30%–40% 的增幅，后面会把收益来源和口径讲清楚；精确数字以课件的每卡吞吐 **1.35–1.45×** 为准。合作者是 Yichao Fu、Junda Chen（口播「一超富」「俊达城」），都来自 Hao 的实验室，还有上海交大的 Ruitian Wang。`[0:46:08]`–`[0:47:07]`
 
-![Attention 与 MoE 不在同一根轴上扩展](../slides/13b_ppt_03.jpg)
+![Attention 与 MoE 不在同一根轴上扩展](../slides/13b_ppt_03.webp)
 
 *官方 FastAFD 课件第 3 页（页码 02）。*
 
 Decode Attention 的工作量大致跟 **活跃请求数 × 上下文长度** 相关，核心资源是 KV cache 容量和 HBM 带宽。上下文越长，每条请求占用的 KV 越多，同一张 GPU 上能同时 resident 的请求就越少。MoE FFN 则不同：decode 时每条请求当前只贡献一个 token，Expert GEMM 是否高效，主要取决于每个专家实际收到多少 routed tokens。token 太少就是一堆 tiny GEMM，Tensor Core 很难吃满。矛盾是：**Attention 要 KV 预算，MoE 要聚合出足够大的 Expert batch**——两条不同的 scaling axis。这里讨论的是放置和组批的错配，并不是说 Attention 与 FFN 的 Transformer 依赖消失了。
 
-![共置用同一个 admitted batch 喂所有模块](../slides/13b_ppt_04.jpg)
+![共置用同一个 admitted batch 喂所有模块](../slides/13b_ppt_04.webp)
 
 *官方 FastAFD 课件第 4 页（页码 03）。*
 
 共置布局里，每个 worker 同时保存 KV cache 和 Expert 权重，所有 GPU 在同一阶段执行同一种 module。每一层仍然要走 routing → dispatch → Expert → combine，才能进下一层。串行依赖不是这一讲最重要的点；更重要的是：**Attention 因 KV 限制而接纳的 request batch，也就是这一步 MoE 能拿到的 token pool**。KV 容量和 Expert 组批被共置放置绑在了一起。
 
-![长上下文把喂给 MoE 的 decode batch 压小](../slides/13b_ppt_05.jpg)
+![长上下文把喂给 MoE 的 decode batch 压小](../slides/13b_ppt_05.webp)
 
 *官方 FastAFD 课件第 5 页（页码 04）。*
 
 这张实验把 context 从 2K 加到 128K，同时相应降低 decode batch，使每张 rank 上 resident 的 KV 总量大致不变。蓝线 Attention 仍然读取相近总量的 KV，主要受 HBM 带宽约束，MFU 变化不大。红线 MoE FFN 则不同：resident batch 从 **395 降到 6**，每一步能送给专家的当前 token 越来越少，**MoE MFU 从 2K 时的 28% 降到 128K 时的 0.5%**。长上下文伤害共置 MoE，不只是 Attention 自己变贵，而是它通过 KV 容量把 Expert batch 一起压小了。
 
-![更大的 EP 先有帮助，然后收益递减](../slides/13b_ppt_06.jpg)
+![更大的 EP 先有帮助，然后收益递减](../slides/13b_ppt_06.webp)
 
 *官方 FastAFD 课件第 6 页（页码 05）。不要讲成「EP 没用」。*
 
@@ -280,31 +280,31 @@ Decode Attention 的工作量大致跟 **活跃请求数 × 上下文长度** �
 
 ### AFD 改变了什么，以及它为什么不一定更快 `[0:46:00]` – `[0:55:47]`
 
-![AFD 改的是放置，不是模型计算](../slides/13b_ppt_07.jpg)
+![AFD 改的是放置，不是模型计算](../slides/13b_ppt_07.webp)
 
 *官方 FastAFD 课件第 7 页（页码 06）。*
 
 Attention workers 保存请求状态和 KV cache，执行 Attention、dense path、router 和采样。FFN workers 保存 Expert 权重，对来自多个 Attention worker 的 routed tokens 做 grouped Expert GEMM。每一层走 **M→N dispatch** 和 **N→M combine**。必须强调这条依赖仍然成立：对微批 i，**Expert(k,i) 完成之后要先 Combine(k,i)，Attention(k+1,i) 才能开始**。AFD 没有删除 FFN 依赖，只是改了放置和组批机会。
 
-![共享 FFN 池跨 worker 聚合 token](../slides/13b_ppt_08.jpg)
+![共享 FFN 池跨 worker 聚合 token](../slides/13b_ppt_08.webp)
 
 *官方 FastAFD 课件第 8 页（页码 07）。灰色虚线是测得的共置 1:1 曲线；彩色曲线是在这条 MoE 曲线上模拟不同 A:F 配比的聚合效果。*
 
 固定一个 FFN 池，让更多 Attention workers 向它提供 token，每个本地专家拿到的 routed-token batch 会变大，MoE MFU 可以明显提高。单个 Attention worker 的 resident batch 很小（很长的 context）时，这种跨 worker 聚合尤其重要。但这一页只是 placement opportunity 的动机，**还不是端到端加速**——真正的系统结果必须扣除额外 FFN GPU、通信和 runtime 时延。
 
-![越过边界的是 routed hidden states，不是请求状态](../slides/13b_ppt_09.jpg)
+![越过边界的是 routed hidden states，不是请求状态](../slides/13b_ppt_09.webp)
 
 *官方 FastAFD 课件第 9 页（页码 08）。*
 
 Attention 侧完成当前层 Attention 和 routing 后，把当前 token 的 hidden states 与 routing metadata 发到 FFN server。FFN 汇总后执行对应专家，再把输出返回到来源 Attention ranks；Attention 侧做 top-k reduction，再进入下一层或下一步采样。Expert 权重从 Attention GPU 挪到 FFN GPU，但 **请求状态、KV cache 和采样都留在 Attention 侧**。
 
-![重叠发生在微批之间，不是越过依赖](../slides/13b_ppt_10.jpg)
+![重叠发生在微批之间，不是越过依赖](../slides/13b_ppt_10.webp)
 
 *官方 FastAFD 课件第 10 页（页码 09）。理想参照：计算大致平衡，通信能放进周期，并用足够的微批隐藏两个方向。*
 
 蓝色是 Attention 侧，绿色是 FFN/Expert，橙色箭头是 M2N / N2M。例如 Expert(k,i) 在 FFN 侧运行时，Attention 侧可以处理 Attention(k,i+1)——这是合法的跨微批重叠。但 Attention(k+1,i) 不能提前开始，同一微批的依赖链完全保留。理想模型把 pipeline period 写成 **T_f = max(T_a, T_e)**。要接近这个理想状态，需要 Attention 与 FFN 大致平衡、单向通信 T_c 能放进 period，并且微批数足够隐藏两个方向的通信。
 
-![必须藏住的三类成本](../slides/13b_ppt_11.jpg)
+![必须藏住的三类成本](../slides/13b_ppt_11.webp)
 
 *官方 FastAFD 课件第 11 页（页码 10）。NVLink 让 AFD 在物理上可行；Blackwell 的 FP8 和 HBM 也让调好的共置 vLLM 很难被超过。*
 
@@ -316,13 +316,13 @@ AFD 不是天然更快。FastAFD 必须隐藏三类新增或被放大的成本�
 
 ### 在 GB200 上把边界留在 GPU 里 `[0:55:47]` – `[1:04:31]`
 
-![GPU 侧的 M2N / N2M](../slides/13b_ppt_12.jpg)
+![GPU 侧的 M2N / N2M](../slides/13b_ppt_12.webp)
 
 *官方 FastAFD 课件第 12 页（页码 11）。*
 
 在单个 NVLink / NVSwitch domain 内，这是一个二分通信：M→N 时 Attention ranks 发布路由后的 **FP8 tokens 和 metadata**；N→M 时 FFN ranks 把 **BF16 Expert 输出** 返回到来源 Attention ranks。一些走 RDMA 的 AFD 设计会让 payload 留在 GPU 显存，但由 CPU 做网络 post/poll。FastAFD 针对 GB200 NVL72 的 NVLink 域，使用 **DeepEP 风格的 GPU kernel + CUDA events**，把这条边界的 post/poll 从 CPU 移开。好处是路径可被 **CUDA Graph** 捕获，并减少 CPU control gap；代价是通信 kernel 会占用 GPU SM，后面的融合必须把这些成本一起摊薄。这不是在评判所有先前 AFD 系统的优劣，只是说明 FastAFD 针对 NVLink 域选择的实现路径。
 
-![MegaMoE 把搬运和专家计算融在一起](../slides/13b_ppt_13.jpg)
+![MegaMoE 把搬运和专家计算融在一起](../slides/13b_ppt_13.webp)
 
 *官方 FastAFD 课件第 13 页（页码 12）。流水是 M2N receive → grouped Expert GEMMs + SwiGLU → N2M return。*
 
@@ -333,13 +333,13 @@ AFD 不是天然更快。FastAFD 必须隐藏三类新增或被放大的成本�
 
 重点不是「融合让每个算子神奇地更快」，而是减少边界上暴露出来的 buffer、launch、event 和 stage latency，使 **T_e 更容易藏在 Attention period 下**。
 
-![一步提前的调度](../slides/13b_ppt_14.jpg)
+![一步提前的调度](../slides/13b_ppt_14.webp)
 
 *官方 FastAFD 课件第 14 页（页码 13）。ZMQ 只承载 step 级命令和返回的采样结果；routing 与 M2N/N2M 仍留在 worker GPU 上。*
 
 当 Attention 和 MLP workers 正在执行 step t 的计划 P(t) 时，coordinator 同时处理上一个采样结果，并准备下一步的 P(t+1)。当前 GPU step 结束后，下一份计划已经就绪，workers 可以直接 launch，而不必先停下来等一次完整的集群调度往返。这就是 **one-step-ahead scheduling**。
 
-![Graph replay 把稳态 decode 路径收紧](../slides/13b_ppt_15.jpg)
+![Graph replay 把稳态 decode 路径收紧](../slides/13b_ppt_15.webp)
 
 *官方 FastAFD 课件第 15 页（页码 14）。Nsight trace 只做定性阅读，不要从像素宽度推导新的时延数字。*
 
@@ -347,7 +347,7 @@ GPU 工作呈现为重复、紧密排列的 replay periods；下面的 CPU 线�
 
 ### 实验口径、1.35–1.45×，以及收益预测公式 `[1:04:31]` – `[1:17:53]`
 
-![实验方法](../slides/13b_ppt_16.jpg)
+![实验方法](../slides/13b_ppt_16.webp)
 
 *官方 FastAFD 课件第 16 页（页码 15）。*
 
@@ -362,7 +362,7 @@ GPU 工作呈现为重复、紧密排列的 replay periods；下面的 CPU 线�
 
 FFN-only GPU 也在分母里，FastAFD **不会因为多出来的 GPU 被免费加分**。这项实验衡量的是总体资源效率，不是 aggregate throughput 的简单放大。
 
-![主结果：每卡 1.35–1.45×](../slides/13b_ppt_17.jpg)
+![主结果：每卡 1.35–1.45×](../slides/13b_ppt_17.webp)
 
 *官方 FastAFD 课件第 17 页（页码 16）。每个橙色柱上方标了对应的 node 数和 A:F 配比。*
 
@@ -377,7 +377,7 @@ FFN-only GPU 也在分母里，FastAFD **不会因为多出来的 GPU 被免费�
 
 纵轴是 decode throughput per GPU，额外 FFN GPU 已经计入。
 
-![加速比的三个因子](../slides/13b_ppt_18.jpg)
+![加速比的三个因子](../slides/13b_ppt_18.webp)
 
 *官方 FastAFD 课件第 18 页（页码 17）。*
 
@@ -391,7 +391,7 @@ FFN-only GPU 也在分母里，FastAFD **不会因为多出来的 GPU 被免费�
 2. **whole-step latency ratio**（runtime）：AFD 增加通信和同步，但 FastAFD 尽量让 FFN 与通信藏在 Attention period 下，避免 T_AFD 被明显拉长。**只有这个因子能被 runtime 机制直接推动。**
 3. **dedicated FFN-node tax**（拓扑）：只有 M 个 Attention 节点承载请求，但总 GPU 数还包括 N 个 FFN 节点，必须为额外资源付费。
 
-![FFN 被藏住时，可以用共置 vLLM 预测 period](../slides/13b_ppt_19.jpg)
+![FFN 被藏住时，可以用共置 vLLM 预测 period](../slides/13b_ppt_19.webp)
 
 *官方 FastAFD 课件第 19 页（页码 18）。*
 
@@ -399,7 +399,7 @@ FFN-only GPU 也在分母里，FastAFD **不会因为多出来的 GPU 被免费�
 
 **T_AFD ≈ 1.5 × T_FMHA + 2 × T_dense**（前提是 T_e ≤ T_a）
 
-![预测与实测相差不超过 2.2%](../slides/13b_ppt_20.jpg)
+![预测与实测相差不超过 2.2%](../slides/13b_ppt_20.webp)
 
 *官方 FastAFD 课件第 20 页（页码 19）。Identity 本身没有近似，残差来自对整个 T_AFD 的预测。*
 
@@ -412,13 +412,13 @@ FFN-only GPU 也在分母里，FastAFD **不会因为多出来的 GPU 被免费�
 
 Resident-batch 比是测得的，M/(M+N) 由拓扑精确决定，所以残差主要来自对 T_AFD 的预测。在 FFN 仍然 hidden 的工作点上，共置 vLLM 的分解可以很好地解释 FastAFD 的 step period。
 
-![最佳 A:F 由模型平衡决定](../slides/13b_ppt_21.jpg)
+![最佳 A:F 由模型平衡决定](../slides/13b_ppt_21.webp)
 
 *官方 FastAFD 课件第 21 页（页码 20）。上排是每卡吞吐，下排是对应的 decode-step 时延。*
 
 **不存在一个适用于所有模型的固定配比。** MiniMax 每个 token 大约激活 **10B** 参数，在测得的配比范围内 FFN 路径仍能被隐藏，step latency 基本不变，每卡吞吐一直提升到 **17:1**。Qwen 每个 token 大约激活 **22B** 参数，FFN 更重；随着 Attention fan-in 增加，T_e 最终超过 T_a，FFN 变成暴露的关键路径，step latency 上升，吞吐也在最佳点之后下降。实际规则是：**选择仍满足 T_e ≤ T_a 的最大 M**。
 
-![每个 runtime 机制保护哪一项](../slides/13b_ppt_22.jpg)
+![每个 runtime 机制保护哪一项](../slides/13b_ppt_22.webp)
 
 *官方 FastAFD 课件第 22 页（页码 21）。*
 
@@ -438,7 +438,7 @@ Resident-batch 比是测得的，M/(M+N) 由拓扑精确决定，所以残差主
 
 操作规则仍是：**在 T_e ≤ T_a 的前提下取最大的 M**。实现已开源。
 
-![致谢与仓库](../slides/13b_ppt_23.jpg)
+![致谢与仓库](../slides/13b_ppt_23.webp)
 
 *官方 FastAFD 导出第 23 张，对应 PPTX 第 24 页。仓库 https://github.com/hao-ai-lab/FastAFD ，博客 https://haoailab.com/blogs/fastafd/ ，Twitter @haoailab。*
 

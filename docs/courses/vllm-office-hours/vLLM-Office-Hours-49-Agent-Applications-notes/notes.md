@@ -63,7 +63,7 @@
 
 ## 1. 开场：第 49 场、Summit 与嘉宾
 
-![Office Hours 49 标题页](slides/01_title.jpg)
+![Office Hours 49 标题页](slides/01_title.webp)
 
 **Saša Zelenović** 开场：欢迎来到第 **49** 场 Office Hours——他自己都期待下一场能叫「第 50」。一年半多做了 49 场，感谢老面孔回来，也欢迎新人。
 
@@ -73,7 +73,7 @@ Summit 对比：去年还要向很多人解释「**vLLM 是什么**」；今年�
 
 本场没有「大版本」可讲（大版本在两周前 **v0.20**），因此 Michael 缺席也无妨。专题嘉宾来自 **AMD**：**Mahdi、Eda、Andy**——AMD 是 vLLM 重要贡献方，也长期支持 Office Hours / Meetup。主题：**Latest Trends in AI Agent Applications and vLLM**。
 
-![今日专题与 AMD 嘉宾](slides/04_special_topic_speakers.jpg)
+![今日专题与 AMD 嘉宾](slides/04_special_topic_speakers.webp)
 
 投影片上三位：
 
@@ -87,7 +87,7 @@ Summit 对比：去年还要向很多人解释「**vLLM 是什么**」；今年�
 
 ## 2. vLLM 是什么：生态速览
 
-![What is vLLM 生态总览](slides/02_what_is_vllm.jpg)
+![What is vLLM 生态总览](slides/02_what_is_vllm.webp)
 
 若你是 Office Hours 新人：vLLM 已成为最流行的开源 LLM **推理引擎**之一。投影片量级（**以屏幕为准**）：
 
@@ -129,7 +129,7 @@ Saša 口播强调「**any model on top of any hardware**」：Nvidia / AMD GPU�
 
 ## 3. 近两周：v0.20 系列与下场预告
 
-![近两周更新与下场](slides/03_whats_new_v020.jpg)
+![近两周更新与下场](slides/03_whats_new_v020.webp)
 
 本场没有新的「大版本发布讲解」——两周前 Michael 已讲过 **v0.20**。投影片列出：
 
@@ -156,7 +156,7 @@ Saša：Intel CPU 场次刚在 Summit 做过，反响很好——仍有大量人
 
 约 **07:56** Saša 把舞台交给 Mahdi / Eda；Andy 稍晚会加入（Mahdi 说约 **11:30 PST**，大约十五分钟后）。
 
-![AMD 专题标题](slides/05_amd_title.jpg)
+![AMD 专题标题](slides/05_amd_title.webp)
 
 Mahdi：感谢 Red Hat / vLLM 长期合作。Eda 自我介绍：AMD **software development engineer**，本场主要在聊天里协助 Q&A。Mahdi / Eda / Andy 同属 AMD AI 侧、与伙伴（含 vLLM）合作，目标是让 AMD 硬件上的 AI 负载 **Day-0** 可用，并持续 scoping 相关软件项目。
 
@@ -164,7 +164,7 @@ Mahdi 强调：vLLM 支持 **OpenAI-compatible endpoint**，因此几乎所有�
 
 中间有个小插曲：观众提醒「是不是忘了共享屏幕」——Mahdi 笑说刚做口播 intro，随后切到投影片。
 
-![议程](slides/06_agenda.jpg)
+![议程](slides/06_agenda.webp)
 
 议程（屏幕）：
 
@@ -181,7 +181,7 @@ Mahdi 强调：vLLM 支持 **OpenAI-compatible endpoint**，因此几乎所有�
 
 ## 5. AMD × vLLM：一等公民伙伴与 CI
 
-![强化 vLLM 软件能力的三块](slides/07_strengthening_vllm_capabilities.jpg)
+![强化 vLLM 软件能力的三块](slides/07_strengthening_vllm_capabilities.webp)
 
 Mahdi：AMD 于 **January** 左右以 **first-class partner** 身份更深加入 vLLM 生态。实践上分三块（屏幕「Strengthening vLLM software capabilities」）：
 
@@ -198,7 +198,7 @@ Mahdi：AMD 于 **January** 左右以 **first-class partner** 身份更深加入
 
 关键变化：**工作已 upstream 进 vLLM main**——不必再盯一个脆弱 fork；官方 stable / nightly 镜像直接可用；PR 会在 AMD 硬件上被 CI 抓住问题。
 
-![CI From Red to Green](slides/08_ci_red_to_green.jpg)
+![CI From Red to Green](slides/08_ci_red_to_green.webp)
 
 **vLLM on AMD CI: From Red to Green**（屏幕数字）：
 
@@ -220,7 +220,7 @@ Mahdi：93% 是成为 first-class partner 生态的重要里程碑；目标 **10
 
 ## 6. ROCm PR 动量、Wheels 与 Docker
 
-![Merged AMD ROCm PRs by Month](slides/09_rocm_pr_momentum.jpg)
+![Merged AMD ROCm PRs by Month](slides/09_rocm_pr_momentum.webp)
 
 图表标题：**Merged vLLM AMD ROCm PRs by Month**。过滤条件（屏幕）：
 
@@ -230,7 +230,7 @@ Range：**2025-03-01 → 2026-03-31**
 
 口播说「合计大约 **1,000**」「上月（**March 2026**）差不多 **200**」——图表峰值 **Mar 2026 ≈ 181**，总计 **928**；**以屏幕为准**。从 2025 年中到 2026 年初明显抬升（11 月起跳），AMD 在持续加资源。
 
-![官方 Wheels 安装](slides/10_wheels_install.jpg)
+![官方 Wheels 安装](slides/10_wheels_install.webp)
 
 过去很多人 `pip install vllm` 会装到非 AMD 兼容轮子。现在官方 wheels 索引可直接装（屏幕示例）：
 
@@ -241,7 +241,7 @@ uv pip install vllm --extra-index-url \
 
 口播：去 **vllm.ai** 选 ROCm，会指向最新测过的 wheel；大幅减少「从源码硬编」的痛苦。
 
-![Docker 部署示例](slides/11_docker_deploy.jpg)
+![Docker 部署示例](slides/11_docker_deploy.webp)
 
 生产向容器示例（屏幕；命令以屏幕为准）：
 
@@ -269,7 +269,7 @@ docker run --rm --group-add=video \
 
 ## 7. Day-0 模型支持
 
-![Day 0 Model Support on AMD MI300X](slides/12_day0_models.jpg)
+![Day 0 Model Support on AMD MI300X](slides/12_day0_models.webp)
 
 AMD 与主要模型方幕后协作，跟踪早期发布，争取 **Day-0** 可用。本场点名近一月左右、对 **agentic** 特别相关的几档（屏幕，**MI300X**）：
 
@@ -287,7 +287,7 @@ Mahdi：只要开源，就会尽量 Day-0；并同步准备博客/指南。
 
 ## 8. AITER：ROCm 上的默认内核后端
 
-![AITER 介绍与性能](slides/13_aiter.jpg)
+![AITER 介绍与性能](slides/13_aiter.webp)
 
 **AITER: AI Tensor Engine for ROCm**  
 仓库：https://github.com/ROCm/aiter ——投影片写明是 **Default kernel backend for vLLM on AMD**。
@@ -327,7 +327,7 @@ export VLLM_ROCM_USE_AITER=1  # enables all AITER optimizations in vLLM
 
 ## 9. 面向 Agentic 的 vLLM 特性
 
-![vLLM Features for Agentic Workloads](slides/14_agentic_features.jpg)
+![vLLM Features for Agentic Workloads](slides/14_agentic_features.webp)
 
 Mahdi：Agent 多轮里大量 token（系统提示、历史）反复出现；需要服务端真正吃掉这些重复。六块特性（屏幕）：
 
@@ -372,9 +372,9 @@ Mahdi：Agent 多轮里大量 token（系统提示、历史）反复出现；需
 
 ## 10. vLLM × Mooncake：共享 KV 池
 
-![Mooncake 架构官方投影片](slides/15_mooncake.jpg)
+![Mooncake 架构官方投影片](slides/15_mooncake.webp)
 
-![讲解中的 Mooncake 画面含指标](slides/15b_mooncake_live.jpg)
+![讲解中的 Mooncake 画面含指标](slides/15b_mooncake_live.webp)
 
 博文：https://vllm.ai/blog/mooncake-store
 
@@ -398,9 +398,9 @@ Mahdi：分析本身不一定跑在 AMD 上，但既然 ROCm 已 upstream，应�
 
 ## 11. AMD × vLLM Semantic Router
 
-![Semantic Router 投影片](slides/16_semantic_router.jpg)
+![Semantic Router 投影片](slides/16_semantic_router.webp)
 
-![讲解中的 Semantic Router 架构](slides/16b_semantic_router_live.jpg)
+![讲解中的 Semantic Router 架构](slides/16b_semantic_router_live.webp)
 
 标头：**v0.2 Athena · March 2026 · AMD co-leads this project**。
 
@@ -425,7 +425,7 @@ Mahdi 点名同事（口播 **Haiqian**，以博客署名/屏幕为准）与 vLL
 
 ## 12. Agent 框架兼容与 OpenClaw 工作坊
 
-![Agentic Frameworks 一览](slides/17_agentic_frameworks.jpg)
+![Agentic Frameworks 一览](slides/17_agentic_frameworks.webp)
 
 口号：**OpenAI-compatible API: point `base_url` at vLLM, set `api_key`, done.**
 
@@ -444,9 +444,9 @@ vllm serve <model> --port 8000  →  http://host:8000/v1
 | **LangGraph / LangChain** | `ChatOpenAI(base_url=vllm_url)` |
 | **AutoGen / AG2**（Microsoft） | `OpenAIChatCompletionClient`；嵌套 agent |
 
-![OpenClaw 工作坊与提供商列表](slides/18_openclaw_workshop.jpg)
+![OpenClaw 工作坊与提供商列表](slides/18_openclaw_workshop.webp)
 
-![现场画面：提供商列表含 vLLM](slides/18b_openclaw_providers_live.jpg)
+![现场画面：提供商列表含 vLLM](slides/18b_openclaw_providers_live.webp)
 
 **OpenClaw Workshop at DeepLearning.ai Conference using vLLM**。
 
@@ -458,7 +458,7 @@ Mahdi / Eda 上月在 **deeplearning.ai** 相关会议上办工作坊，口播�
 
 ## 13. AMD Developer Program 与专题收束
 
-![AMD Developer Program 权益](slides/19_amd_dev_program.jpg)
+![AMD Developer Program 权益](slides/19_amd_dev_program.webp)
 
 扫码加入免费 **AMD Developer Program**（屏幕列举）：
 
@@ -472,7 +472,7 @@ Mahdi / Eda 上月在 **deeplearning.ai** 相关会议上办工作坊，口播�
 
 Mahdi：正好约半小时讲完，进入 Q&A；答不上的会转给合适的人。
 
-![AMD Q&A 页](slides/20_qa_amd.jpg)
+![AMD Q&A 页](slides/20_qa_amd.webp)
 
 Q&A 页提示链接：`rocm.blogs.amd.com` · `github.com/vllm-project` · `blog.lmcache.ai`。
 
@@ -540,7 +540,7 @@ Mahdi 起初当问题解读：MCP 可以本地或远程托管一组工具；也�
 
 ## 15. 社区收尾与下场预告
 
-![Get involved](slides/21_get_involved.jpg)
+![Get involved](slides/21_get_involved.webp)
 
 Saša：Red Hat（以及想来 AMD）都在招做 vLLM 的人——工程与开发者布道等角色都有；感兴趣可 Slack 他。
 
@@ -550,7 +550,7 @@ Saša：Red Hat（以及想来 AMD）都在招做 vLLM 的人——工程与开�
 - **再两周**：**Speculators**（更深投机）  
 - 有人现场建议做 **Semantic Router** 更新——Saša **当场约上**，大约 **45 天**后  
 
-![Thank you 收尾页](slides/22_thank_you.jpg)
+![Thank you 收尾页](slides/22_thank_you.webp)
 
 感谢 AMD 团队与所有观众；**两周后再见**。
 

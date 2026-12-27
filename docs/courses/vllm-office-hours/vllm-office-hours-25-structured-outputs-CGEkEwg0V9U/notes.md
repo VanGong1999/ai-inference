@@ -70,7 +70,7 @@
 
 ## 1. 片头、主持与场次定位
 
-![片头：Office Hours #25 Structured Outputs](slides/01_title.jpg)
+![片头：Office Hours #25 Structured Outputs](slides/01_title.webp)
 
 封面写明 **vLLM Office Hours #25 - May 8, 2025**，副题 **Special Topic: Structured Outputs in vLLM**。讲者卡片：
 
@@ -79,7 +79,7 @@
 
 右上角摄像头条为 **Saša Zelenović**（主持）。口播强调：这是将近一年、**第 25 场**双周 Office Hours；前一晚刚结束 **New York City meetup**，后续会把其中 **torch.compile**（Meta + Red Hat）等内容带到 Office Hours。
 
-![主持与讲者同框](slides/02_hosts.jpg)
+![主持与讲者同框](slides/02_hosts.webp)
 
 现场点名各国旗帜与观众（含常客 **Max / Brazil**、New York、Santa Cruz、Vermont 等）。Saša 把话筒交给 Michael。
 
@@ -87,11 +87,11 @@
 
 ## 2. Housekeeping 与议程预告
 
-![Housekeeping](slides/03_housekeeping.jpg)
+![Housekeeping](slides/03_housekeeping.webp)
 
 常见开场提醒：本场 **录制并直播**；回放在 Office Hours 页 / YouTube / X；问题可到 **vLLM Developer Slack**。
 
-![What’s New 双栏议程](slides/05_whats_new_agenda.jpg)
+![What’s New 双栏议程](slides/05_whats_new_agenda.webp)
 
 **What’s New [in the Past Two Weeks]** 一页把三件事并排：
 
@@ -107,7 +107,7 @@
 
 ## 3. About vLLM 与 Red Hat 贡献
 
-![About vLLM](slides/06_about_vllm.jpg)
+![About vLLM](slides/06_about_vllm.webp)
 
 Michael 用一页总览把 **Structured Outputs** 放进产品能力清单：
 
@@ -117,11 +117,11 @@ Michael 用一页总览把 **Structured Outputs** 放进产品能力清单：
 - 增长数字（屏幕）：**Millions of Downloads**；**>1000 Contributors**；**>20 Sponsors**
 - Star History 标注：**Apr 10, 2025 · vllm-project/vllm: 43988**（stars）
 
-![Red Hat contributes](slides/07_redhat_contributes.jpg)
+![Red Hat contributes](slides/07_redhat_contributes.webp)
 
 强调 Red Hat 是顶尖商业贡献方，并产出企业向发行版 / 产品中的 vLLM。
 
-![vLLM in Red Hat AI](slides/08_redhat_ai.jpg)
+![vLLM in Red Hat AI](slides/08_redhat_ai.webp)
 
 把「软件 + 人 + 流程」包装成企业部署成功路径（口播：企业要跨模型、跨硬件、跨部署位置——vLLM 是核心）。
 
@@ -129,11 +129,11 @@ Michael 用一页总览把 **Structured Outputs** 放进产品能力清单：
 
 ## 4. 社区博客：PyTorch Foundation 与 Arctic Inference
 
-![PyTorch Foundation](slides/09_pytorch_foundation.jpg)
+![PyTorch Foundation](slides/09_pytorch_foundation.webp)
 
 - vLLM（以及口播中的 DeepSpeed）迁入新成立的 **PyTorch Foundation**，便于与 PyTorch 团队在特性上更紧协作。
 
-![博客与 Arctic Inference](slides/10_blogs.jpg)
+![博客与 Arctic Inference](slides/10_blogs.webp)
 
 另提 Snowflake 侧 **Speculative Decoding in vLLM with Arctic Inference**：作为 **plugin** 开源，对 coding 类负载尤其有兴趣可试用。
 
@@ -141,7 +141,7 @@ Michael 用一页总览把 **Structured Outputs** 放进产品能力清单：
 
 ## 5. What’s New：vLLM v0.8.5
 
-![v0.8.5 标题数字](slides/12_v085_highlights1.jpg)
+![v0.8.5 标题数字](slides/12_v085_highlights1.webp)
 
 屏幕头条（必须抄进笔记）：
 
@@ -175,7 +175,7 @@ Michael 用一页总览把 **Structured Outputs** 放进产品能力清单：
 
 - `--disable-chunked-mm-input` 等不能再显式设成 `False`；改为 **`no-` 前缀**风格，例如 `--enable-chunked-prefill` / `--no-enable-chunked-prefill`（#16533）
 
-![v0.8.5 性能与硬件页](slides/14_v085_perf_hw.jpg)
+![v0.8.5 性能与硬件页](slides/14_v085_perf_hw.webp)
 
 后续页继续列：
 
@@ -200,11 +200,11 @@ Michael 用一页总览把 **Structured Outputs** 放进产品能力清单：
 
 ## 6. 专题交接与 Agenda
 
-![交接页](slides/18_topic_handoff.jpg)
+![交接页](slides/18_topic_handoff.webp)
 
 Michael 交棒；Russell 抢屏开始专题。
 
-![Agenda：What we’ll discuss today](slides/19_agenda_russell.jpg)
+![Agenda：What we’ll discuss today](slides/19_agenda_russell.webp)
 
 幻灯 **Agenda**（页码约 **12**）：
 
@@ -220,7 +220,7 @@ Michael 交棒；Russell 抢屏开始专题。
 
 ## 7. 用户视角：Structured Output 是什么
 
-![Structured Output Feature](slides/20_feature_overview.jpg)
+![Structured Output Feature](slides/20_feature_overview.webp)
 
 Russell 的一句话定义：
 
@@ -234,7 +234,7 @@ Russell 的一句话定义：
 
 ## 8. Example #1：Choices
 
-![Choices 示例](slides/21_example_choice.jpg)
+![Choices 示例](slides/21_example_choice.webp)
 
 - **Force the response to be from a list of choices.**
 - Prompt 例：`Please choose a color: red, blue, or green.`
@@ -246,7 +246,7 @@ Russell 的一句话定义：
 
 这对期望「只要一个颜色词」的代码是灾难。
 
-![Choices 成功后的心情](slides/22_example_choice_happy.jpg)
+![Choices 成功后的心情](slides/22_example_choice_happy.webp)
 
 打开 structured output、传入 `["red","blue","green"]` 后，得到干净的 **`green`**——口播梗：**less headache, more happy**。
 
@@ -261,14 +261,14 @@ extra_body = {"guided_choice": ["red", "blue", "green"]}
 
 ## 9. Example #2：JSON Schema
 
-![JSON 示例](slides/23_example_json.jpg)
+![JSON 示例](slides/23_example_json.webp)
 
 - **Force the response to follow a JSON schema.**
 - Prompt：生成含 **`name` (string)**、**`age` (integer)**、**`is_student` (boolean)** 的对象。
 
 不用约束时，模型可能吐出「看起来像 JSON、但含注释」的文本——**注释在 JSON 里非法**，解析失败。
 
-![JSON 成功](slides/24_example_json_happy.jpg)
+![JSON 成功](slides/24_example_json_happy.webp)
 
 给出 schema 后，得到可 `json.loads` 的合法对象。口播再次用「心情对比」强调：**enforce at generation time**。
 
@@ -276,12 +276,12 @@ extra_body = {"guided_choice": ["red", "blue", "green"]}
 
 ## 10. Example #3：Regular Expressions
 
-![Regex 日期](slides/25_example_regex.jpg)
+![Regex 日期](slides/25_example_regex.webp)
 
 - 例：日期 **`YYYY-MM-DD`**
 - 屏幕正则：`^\d{4}-\d{2}-\d{2}$`
 
-![Regex Side Quest](slides/26_example_regex_sidequest.jpg)
+![Regex Side Quest](slides/26_example_regex_sidequest.webp)
 
 Russell 的冷笑话：用成功后你可能**还是头痛**——因为复杂正则本身难调。
 
@@ -294,7 +294,7 @@ Russell 的冷笑话：用成功后你可能**还是头痛**——因为复杂�
 
 ## 11. Example #4：Grammar（EBNF / Lark）
 
-![Grammar / 简化 SQL](slides/27_example_grammar.jpg)
+![Grammar / 简化 SQL](slides/27_example_grammar.webp)
 
 - **EBNF / Lark grammars**（具体方言依赖后端）
 - 文档示例风格的**极简 SQL**：
@@ -320,7 +320,7 @@ number ::= "1 " | "2 "
 
 ## 12. Example #5：Structural Tag
 
-![Structural Tag](slides/28_example_structural_tag.jpg)
+![Structural Tag](slides/28_example_structural_tag.webp)
 
 **新能力（v0.8.5）**，也是 Russell 认为「表达约束里最复杂、也最激动人心」的一块：
 
@@ -349,7 +349,7 @@ number ::= "1 " | "2 "
 
 ## 13. API 集成：OpenAI Server 与 Python LLM
 
-![API 集成双栏](slides/30_api_integration.jpg)
+![API 集成双栏](slides/30_api_integration.webp)
 
 | OpenAI-compatible server（request body 可选字段） | Python `LLM` |
 | --- | --- |
@@ -367,9 +367,9 @@ number ::= "1 " | "2 "
 
 ## 14. 概念模型：概率、Sampler 与 bitmask
 
-![概念章节页](slides/31_conceptual_section.jpg)
+![概念章节页](slides/31_conceptual_section.webp)
 
-![Sampler 概率](slides/32_sampler_probs.jpg)
+![Sampler 概率](slides/32_sampler_probs.webp)
 
 玩具问题：**Is vLLM Fast?**  
 模型吐出的是下一 token 的概率分布，例如：
@@ -380,7 +380,7 @@ number ::= "1 " | "2 "
 
 **Sampler** 从中抽样。若你只允许 `Yes` / `No`，结构化输出会在采样前 **mask 掉非法 token**，于是最终选中 **Yes**。
 
-![状态机与约束环](slides/33_state_bitmask.jpg)
+![状态机与约束环](slides/33_state_bitmask.webp)
 
 数据流（屏幕）：
 
@@ -396,7 +396,7 @@ number ::= "1 " | "2 "
 
 ## 15. 代码落点：structured_output / scheduler / model_runner
 
-![Where’s the code](slides/34_code_locations.jpg)
+![Where’s the code](slides/34_code_locations.webp)
 
 屏幕指针（V1）：
 
@@ -413,13 +413,13 @@ number ::= "1 " | "2 "
 
 ## 16. 后端取舍：xgrammar vs Guidance
 
-![Benchmarks 引言](slides/35_benchmarks_intro.jpg)
+![Benchmarks 引言](slides/35_benchmarks_intro.webp)
 
 基准软件版本字符串（屏幕）：
 
 > **using 0.8.5.dev459+gf62cad643**
 
-![Trade-offs](slides/36_tradeoffs.jpg)
+![Trade-offs](slides/36_tradeoffs.webp)
 
 **Bitmask calculation 时机**
 
@@ -438,14 +438,14 @@ number ::= "1 " | "2 "
 
 ## 17. 基准：V0 vs V1 与 Test #1（缓存友好）
 
-![V0 vs V1 系统影响](slides/37_v0_vs_v1.jpg)
+![V0 vs V1 系统影响](slides/37_v0_vs_v1.webp)
 
 - V1：**Structured Output request initialization is non-blocking**
 - V0：一条 guided decoding 请求就能拖慢**整个系统**（生产曲线上标注 **「Guided decoding slows entire system」**；Y 轴 **Average Time per Output Token**，高峰约 **160–260 ms** 量级，相对基线 ~**40 ms**）
 
 ### Test #1 设定（屏幕）
 
-![Test #1 setup](slides/38_test1_setup.jpg)
+![Test #1 setup](slides/38_test1_setup.webp)
 
 - Structured output：**Off** / **On w/ xgrammar** / **On w/ guidance**
 - 启动例：`vllm serve --guided-decoding-backend xgrammar`
@@ -459,7 +459,7 @@ number ::= "1 " | "2 "
 
 ### Mean TTFT：V0 把 V1「压没」
 
-![Mean TTFT V0 vs V1](slides/39_ttft_v0v1.jpg)
+![Mean TTFT V0 vs V1](slides/39_ttft_v0v1.webp)
 
 图题：**Structured Output -- Mean TTFT**  
 图例：**V1 (Off)** / **V1 (xgrammar)** / **V1 (guidance)** / **V0 (xgrammar)**  
@@ -472,7 +472,7 @@ Y：**Time (ms)** 到 **1500**；X：仅 **QPS 1 与 5**（因为 V0 太高）�
 
 ### Mean TPOT：开销极小
 
-![Mean TPOT xgrammar-bench](slides/40_tpot_cached.jpg)
+![Mean TPOT xgrammar-bench](slides/40_tpot_cached.webp)
 
 图题：**Structured Output -- Mean TPOT**  
 Y：**0–10 ms**；X：QPS **1…25**；图例 Off / On(xgrammar) / On(guidance)。
@@ -484,7 +484,7 @@ Y：**0–10 ms**；X：QPS **1…25**；图例 Off / On(xgrammar) / On(guidance
 
 ### Mean TTFT：仅看 V1
 
-![Mean TTFT V1 only](slides/41_ttft_v1_cached.jpg)
+![Mean TTFT V1 only](slides/41_ttft_v1_cached.webp)
 
 Y 缩到 **~40 ms**：
 
@@ -498,7 +498,7 @@ Y 缩到 **~40 ms**：
 
 ## 18. 基准：Test #2（json-unique 最坏情况）
 
-![Test #2 setup](slides/42_test2_setup.jpg)
+![Test #2 setup](slides/42_test2_setup.webp)
 
 - Dataset：**json-unique**
 - 每请求 schema **唯一**：基底 **10 个字段** + 再塞一个 **UUID 风格唯一字段** → 逼停缓存
@@ -507,7 +507,7 @@ Y 缩到 **~40 ms**：
 
 ### Mean TTFT（unique）
 
-![TTFT json-unique](slides/43_ttft_unique.jpg)
+![TTFT json-unique](slides/43_ttft_unique.webp)
 
 图例：Off / On(xgrammar) / On(xgrammar w/ 64 threads) / On(guidance)  
 Y 到 **~250 ms**：
@@ -519,7 +519,7 @@ Y 到 **~250 ms**：
 
 ### Mean TPOT（unique）
 
-![TPOT json-unique](slides/44_tpot_unique.jpg)
+![TPOT json-unique](slides/44_tpot_unique.webp)
 
 Y **0–15 ms**：
 
@@ -532,7 +532,7 @@ Y **0–15 ms**：
 
 ## 19. Takeaways 与 Future Work
 
-![Takeaways](slides/45_takeaways.jpg)
+![Takeaways](slides/45_takeaways.webp)
 
 屏幕结论：
 
@@ -546,7 +546,7 @@ Y **0–15 ms**：
 
 口播：两者都已经「非常快」；他必须构造极端 case 才拉开差距。若你只在 V0 试过——**请再试一次 V1**。
 
-![Future Work](slides/46_future_work.jpg)
+![Future Work](slides/46_future_work.webp)
 
 - **Jump Decoding**（当时已有开放 PR；Aaron/Erin 在做）：约束已确定下一串必发 token 时，**跳过无意义的逐步采样 / GPU 计算**
 - 与 **tool calling / reasoning output** 更深集成
@@ -556,7 +556,7 @@ Y **0–15 ms**：
 
 ## 20. Q&A 全记录
 
-![Q&A 开始](slides/47_qa_start.jpg)
+![Q&A 开始](slides/47_qa_start.webp)
 
 ### Q1：Structural tags 是否支持「触发后套 CFG」（如 markdown ` ```python ` 代码块）？
 
@@ -571,7 +571,7 @@ Y **0–15 ms**：
 
 **Aaron / Erin**（vLLM 开发者，现场插话）：triggers 让 xgrammar 知道何时开始施加 bitmask；碰到 end token 后模型可再自由生成。
 
-![讨论 structural tags](slides/48_qa_structural_tags.jpg)
+![讨论 structural tags](slides/48_qa_structural_tags.webp)
 
 ### Q2：Douglas — 强制结构会不会「污染」后续上下文？
 
@@ -599,7 +599,7 @@ Y **0–15 ms**：
 
 Saša 类比经典数据库：**过程逻辑放得离引擎越近，往往越可控、越能吃到性能**。
 
-![社区收尾](slides/51_closing_community.jpg)
+![社区收尾](slides/51_closing_community.webp)
 
 收尾：欢迎加入 **vLLM Slack** 的 structured-output 频道反馈；有需求就在 Slack / GitHub ping——「让我们知道它对你重要」。
 

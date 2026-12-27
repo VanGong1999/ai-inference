@@ -65,7 +65,7 @@
 
 ## 1. 开场：为什么还要学 DPO
 
-![Lecture 6 标题页](slides/01_title.jpg)
+![Lecture 6 标题页](slides/01_title.webp)
 
 Nathan 开场：这是配套 RLHF Book 的 **Lecture 6**，主题是 **Direct Preference Optimization（DPO）及其同类算法**。本集 **偏数学**，但他认为：很多人急着冲进 **RL / agentic RL**，若跳过 DPO，会漏掉后训练故事与实践的一大块——DPO 仍是理解「有哪些工具能改模型」的关键一课。
 
@@ -75,7 +75,7 @@ Nathan 开场：这是配套 RLHF Book 的 **Lecture 6**，主题是 **Direct Pr
 
 ## 2. DPO 为什么是大事
 
-![Why DPO was and is such a big deal](slides/02_why_dpo_big_deal.jpg)
+![Why DPO was and is such a big deal](slides/02_why_dpo_big_deal.webp)
 
 **时间线与影响（口播 + 投影片）**：
 
@@ -88,7 +88,7 @@ Nathan 开场：这是配套 RLHF Book 的 **Lecture 6**，主题是 **Direct Pr
 - 两边合在一起证明：**相对纯 SFT，DPO 是真增益**；随后 2024 年社区疯狂改 DPO 变体， intellectually 很兴奋。他个人判断：长期看 **各类 DPO 变体的历史影响可能不如 RL 方法**，但当时它让研究社区 **对齐到同一类问题** 上继续推 SOTA。
 - **术语**：他把「在静态成对偏好数据上、像 DPO 那样直接训」的一族算法叫 **Direct Alignment Algorithms（DAAs）**。名字没怎么流行开，但书里仍沿用。
 
-![The DPO debate meme](slides/03_dpo_debate_meme.jpg)
+![The DPO debate meme](slides/03_dpo_debate_meme.webp)
 
 放出时引发激烈的 **「DPO vs RL」** 辩论（梗图致谢 Tom Goldstein）。本集后半会回到：离线 DAA 更简单，在线 RL 往往天花板更高。
 
@@ -96,7 +96,7 @@ Nathan 开场：这是配套 RLHF Book 的 **Lecture 6**，主题是 **Direct Pr
 
 ## 3. 本集承诺与四步计划
 
-![This lecture outline](slides/04_this_lecture.jpg)
+![This lecture outline](slides/04_this_lecture.webp)
 
 **DPO 的承诺**：
 
@@ -117,7 +117,7 @@ Nathan 开场：这是配套 RLHF Book 的 **Lecture 6**，主题是 **Direct Pr
 
 ## 4. DPO 在管线里的位置
 
-![Where DPO sits in the pipeline](slides/05_pipeline.jpg)
+![Where DPO sits in the pipeline](slides/05_pipeline.webp)
 
 经典 RLHF 三块：
 
@@ -137,7 +137,7 @@ Nathan 开场：这是配套 RLHF Book 的 **Lecture 6**，主题是 **Direct Pr
 
 ## 5. 一眼看终点：最优策略与损失
 
-![DPO at a glance](slides/06_at_a_glance.jpg)
+![DPO at a glance](slides/06_at_a_glance.webp)
 
 整条推导最终落在两个对象上。
 
@@ -168,11 +168,11 @@ losses = -F.logsigmoid(beta * logits)
 
 ## 6. P1：从 RLHF 目标推出最优策略
 
-![Section break: Deriving the optimal policy](slides/07_section_p1.jpg)
+![Section break: Deriving the optimal policy](slides/07_section_p1.webp)
 
 ### 6.1 从熟悉的 RLHF 目标出发
 
-![Start with the RLHF optimization problem](slides/08_rlhf_objective.jpg)
+![Start with the RLHF optimization problem](slides/08_rlhf_objective.webp)
 
 \[
 \max_{\pi}\ \mathbb{E}_{x\sim\mathcal{D},\,y\sim\pi}\big[r(x,y)\big]-\beta\,\mathcal{D}_{\mathrm{KL}}(\pi\|\pi_{\mathrm{ref}}).
@@ -182,7 +182,7 @@ losses = -F.logsigmoid(beta * logits)
 
 ### 6.2 把 KL 折进期望
 
-![Fold the KL into the expectation](slides/09_fold_kl.jpg)
+![Fold the KL into the expectation](slides/09_fold_kl.webp)
 
 用定义 \(\mathcal{D}_{\mathrm{KL}}(\pi\|\pi_{\mathrm{ref}})=\mathbb{E}_{y\sim\pi}[\log\frac{\pi}{\pi_{\mathrm{ref}}}]\)，写成：
 
@@ -193,7 +193,7 @@ losses = -F.logsigmoid(beta * logits)
 
 ### 6.3 改成最小化并整理
 
-![Flip to a minimization](slides/10_flip_minimization.jpg)
+![Flip to a minimization](slides/10_flip_minimization.webp)
 
 乘 \(-1\)（max→min），再除以 \(\beta\) 合并：
 
@@ -203,7 +203,7 @@ losses = -F.logsigmoid(beta * logits)
 
 ### 6.4 收成单个对数比
 
-![Fold into one log-ratio](slides/11_fold_log_ratio.jpg)
+![Fold into one log-ratio](slides/11_fold_log_ratio.webp)
 
 用 \(\tfrac{1}{\beta}r=\log e^{r/\beta}\)：
 
@@ -215,7 +215,7 @@ losses = -F.logsigmoid(beta * logits)
 
 ### 6.5 配分函数 \(Z(x)\)
 
-![Introduce the partition function Z(x)](slides/12_partition_z.jpg)
+![Introduce the partition function Z(x)](slides/12_partition_z.webp)
 
 问题：\(\pi_{\mathrm{ref}} e^{r/\beta}\) **对 \(y\) 求和未必为 1**，不是分布。用配分函数归一化：
 
@@ -228,15 +228,15 @@ Z(x)=\sum_{y}\pi_{\mathrm{ref}}(y\mid x)\exp\!\big(\tfrac{1}{\beta} r(x,y)\big)
 
 ### 6.6 把 \(Z(x)\) 写进目标，再认成 KL
 
-![Revisiting the objective with Z(x)](slides/13_objective_with_z.jpg)
+![Revisiting the objective with Z(x)](slides/13_objective_with_z.webp)
 
-![Turn the objective into a KL](slides/14_objective_as_kl.jpg)
+![Turn the objective into a KL](slides/14_objective_as_kl.webp)
 
 整理后目标等价于 \(\mathcal{D}_{\mathrm{KL}}(\pi\|q)\) 再加一项 **与 \(\pi\) 无关** 的 \(\log Z(x)\)（最小化时可丢掉）。
 
 ### 6.7 Gibbs → 闭式最优策略
 
-![Apply Gibbs inequality to read off pi star](slides/15_gibbs_optimal_policy.jpg)
+![Apply Gibbs inequality to read off pi star](slides/15_gibbs_optimal_policy.webp)
 
 **Gibbs 不等式**：\(\mathcal{D}_{\mathrm{KL}}(\pi\|q)\ge 0\)，等号 **当且仅当** \(\pi=q\)。因此最优策略就是：
 
@@ -250,9 +250,9 @@ Z(x)=\sum_{y}\pi_{\mathrm{ref}}(y\mid x)\exp\!\big(\tfrac{1}{\beta} r(x,y)\big)
 
 ## 7. P2：从策略反解隐式奖励
 
-![Section break: Recovering the reward](slides/16_section_p2.jpg)
+![Section break: Recovering the reward](slides/16_section_p2.webp)
 
-![Invert pi for the implicit reward](slides/17_invert_reward.jpg)
+![Invert pi for the implicit reward](slides/17_invert_reward.webp)
 
 从 \(\pi^{*}\) 两边取 \(\log\)、拆积、整理 \(r^{*}\)：
 
@@ -266,9 +266,9 @@ r^{*}(x,y)=\beta\log\frac{\pi^{*}(y\mid x)}{\pi_{\mathrm{ref}}(y\mid x)}+\beta\l
 
 ## 8. P3：接到 Bradley-Terry
 
-![Section break: Bradley-Terry](slides/18_section_p3.jpg)
+![Section break: Bradley-Terry](slides/18_section_p3.webp)
 
-![Recall the Bradley-Terry model](slides/19_bradley_terry.jpg)
+![Recall the Bradley-Terry model](slides/19_bradley_terry.webp)
 
 成对偏好是奖励上的 softmax（见 Lecture 2 / 书 Chapter 5）：
 
@@ -280,13 +280,13 @@ p^{*}(y_1\succ y_2\mid x)=\frac{\exp(r^{*}(x,y_1))}{\exp(r^{*}(x,y_1))+\exp(r^{*
 
 ### 代入并消去 \(Z(x)\)
 
-![Substitute then cancel Z(x)](slides/20_substitute_cancel_z.jpg)
+![Substitute then cancel Z(x)](slides/20_substitute_cancel_z.webp)
 
 把 \(r^{*}=\beta\log\frac{\pi^{*}}{\pi_{\mathrm{ref}}}+\beta\log Z\) 代入后，每一项都带同一因子 \(Z(x)^{\beta}\)，**成对相消**。棘手的配分函数消失。
 
 ### 化成 sigmoid
 
-![Divide through to a sigmoid](slides/21_divide_sigmoid.jpg)
+![Divide through to a sigmoid](slides/21_divide_sigmoid.webp)
 
 令 \(\Delta_i=\beta\log\frac{\pi^{*}(y_i\mid x)}{\pi_{\mathrm{ref}}(y_i\mid x)}\)，再乘 \(e^{-\Delta_1}\)：
 
@@ -300,11 +300,11 @@ p^{*}(y_1\succ y_2\mid x)=\frac{\exp(r^{*}(x,y_1))}{\exp(r^{*}(x,y_1))+\exp(r^{*
 
 ## 9. P4：DPO 损失与梯度
 
-![Section break: loss and gradient](slides/22_section_p4.jpg)
+![Section break: loss and gradient](slides/22_section_p4.webp)
 
 ### 9.1 损失：观测偏好的负对数似然
 
-![The DPO loss](slides/23_dpo_loss.jpg)
+![The DPO loss](slides/23_dpo_loss.webp)
 
 数据里观测到 \(y_c\succ y_r\)。要让模型认为该偏好 **更可能** → 最大化 \(\log p\)，等价于最小化 NLL：
 
@@ -324,7 +324,7 @@ p^{*}(y_1\succ y_2\mid x)=\frac{\exp(r^{*}(x,y_1))}{\exp(r^{*}(x,y_1))+\exp(r^{*
 
 ### 9.2 梯度在做什么
 
-![The DPO gradient](slides/24_dpo_gradient.jpg)
+![The DPO gradient](slides/24_dpo_gradient.webp)
 
 令 \(u=\beta\log\frac{\pi_\theta(y_c)}{\pi_{\mathrm{ref}}(y_c)}-\beta\log\frac{\pi_\theta(y_r)}{\pi_{\mathrm{ref}}(y_r)}\)（sigmoid 内项）。链式法则与 \(\sigma'(u)=\sigma(u)(1-\sigma(u))\)、以及 \(1-\sigma(u)=\sigma(-u)\) 后，得到紧凑形式。最终可写成（官方投影片终稿）：
 
@@ -346,7 +346,7 @@ p^{*}(y_1\succ y_2\mid x)=\frac{\exp(r^{*}(x,y_1))}{\exp(r^{*}(x,y_1))+\exp(r^{*
 
 ## 10. 推导小结
 
-![Recap: The DPO derivation](slides/25_recap_derivation.jpg)
+![Recap: The DPO derivation](slides/25_recap_derivation.webp)
 
 一条链：
 
@@ -364,11 +364,11 @@ p^{*}(y_1\succ y_2\mid x)=\frac{\exp(r^{*}(x,y_1))}{\exp(r^{*}(x,y_1))+\exp(r^{*
 
 ## 11. 弱点：likelihood displacement 与 β
 
-![Section: weaknesses and practice](slides/26_section_practice.jpg)
+![Section: weaknesses and practice](slides/26_section_practice.webp)
 
 ### 11.1 Chosen 概率也可能下降
 
-![Likelihood displacement](slides/27_likelihood_displacement.jpg)
+![Likelihood displacement](slides/27_likelihood_displacement.webp)
 
 DPO 损失只关心 chosen 与 rejected **log-ratio 的间隔（margin）**，不关心绝对值。因此模型可以靠 **把 rejected 压得更快** 来降 loss，同时 **chosen 的绝对概率也在掉**。
 
@@ -380,7 +380,7 @@ DPO 损失只关心 chosen 与 rejected **log-ratio 的间隔（margin）**，�
 
 ### 11.2 \(\beta\) 与「静态 KL」
 
-![The beta parameter and the static KL](slides/28_beta_static_kl.jpg)
+![The beta parameter and the static KL](slides/28_beta_static_kl.webp)
 
 - **大 \(\beta\)**：紧贴 \(\pi_{\mathrm{ref}}\)，几乎不动；
 - **小 \(\beta\)**：敢偏离，容易 **过优化**。
@@ -391,7 +391,7 @@ DPO 损失只关心 chosen 与 rejected **log-ratio 的间隔（margin）**，�
 
 ## 12. DAA 动物园：IPO / cDPO / ODPO / ORPO / SimPO
 
-![Zoo of DAAs part 1](slides/29_zoo_daa_1.jpg)
+![Zoo of DAAs part 1](slides/29_zoo_daa_1.webp)
 
 每个变体多半是 **改损失一行** 去修某个局限。Nathan 统称 **DAAs**。
 
@@ -401,7 +401,7 @@ DPO 损失只关心 chosen 与 rejected **log-ratio 的间隔（margin）**，�
 - **cDPO（Conservative DPO）**：原 DPO 论文已讨论——假设标签以概率 \(\varepsilon\) 翻转，软化目标。
 - **ODPO（Offset DPO）**：要求 chosen 相对 rejected 超过一个 **与偏好强度相关的偏移 margin**。
 
-![Zoo of DAAs part 2](slides/30_zoo_daa_2.jpg)
+![Zoo of DAAs part 2](slides/30_zoo_daa_2.webp)
 
 **干脆丢掉参考模型**：
 
@@ -414,7 +414,7 @@ DPO 损失只关心 chosen 与 rejected **log-ratio 的间隔（margin）**，�
 
 ## 13. 实现其实很简单
 
-![Implementation is genuinely simple](slides/31_implementation.jpg)
+![Implementation is genuinely simple](slides/31_implementation.webp)
 
 训练时 **不生成**、**不另训奖励模型**。核心仍是前面的几行 logsigmoid。
 
@@ -426,7 +426,7 @@ DPO 损失只关心 chosen 与 rejected **log-ratio 的间隔（margin）**，�
 
 ## 14. 合成偏好与离线 vs 在线
 
-![DAAs work with synthetic preference data](slides/32_synthetic_prefs.jpg)
+![DAAs work with synthetic preference data](slides/32_synthetic_prefs.webp)
 
 DAA 需要的是 **反馈数据**，不一定是人类反馈——**AI 反馈同样好用**。
 
@@ -434,7 +434,7 @@ DAA 需要的是 **反馈数据**，不一定是人类反馈——**AI 反馈同
 - **On-policy 数据**（部分 completion 来自正在调的模型）有助于对比损失对准正确 token 空间（Tülu 3 专门研究过）。
 - **Delta Learning**（口播/投影片：Geng 等）：chosen 与 rejected 之间的 **差距** 往往比「谁生成的」更重要（例：Qwen3-32B chosen vs Qwen3-0.6B rejected）；**Olmo 3** 用过这类想法。
 
-![DPO vs RL: Offline vs online](slides/33_offline_vs_online.jpg)
+![DPO vs RL: Offline vs online](slides/33_offline_vs_online.webp)
 
 | | DPO / 其他 DAA | PPO 等在线策略梯度 |
 | --- | --- | --- |
@@ -448,11 +448,11 @@ DAA 需要的是 **反馈数据**，不一定是人类反馈——**AI 反馈同
 
 ## 15. 今天 DPO 站在哪里
 
-![Where does this leave us today](slides/34_where_today.jpg)
+![Where does this leave us today](slides/34_where_today.webp)
 
 问题：很多模型用过 DPO、它又这么简单，为何在 **frontier** 叙事里出现得少？
 
-![Hypotheses for DPO's role today](slides/35_hypotheses_today.jpg)
+![Hypotheses for DPO's role today](slides/35_hypotheses_today.webp)
 
 **仍在用 DPO（或近亲）的近例（投影片日期）**：
 
@@ -468,9 +468,9 @@ DAA 需要的是 **反馈数据**，不一定是人类反馈——**AI 反馈同
 
 收尾：后续讲座继续；欢迎在视频下提问，他会在下一轮 Q&A 回答；课程按夏季分几批发。
 
-![References 1](slides/36_references_1.jpg)
+![References 1](slides/36_references_1.webp)
 
-![References 2](slides/37_references_2.jpg)
+![References 2](slides/37_references_2.webp)
 
 ---
 

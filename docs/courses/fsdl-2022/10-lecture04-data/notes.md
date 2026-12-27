@@ -78,13 +78,13 @@
 
 ## 1. 开场：机器学习有一半是在处理数据
 
-![标题页：FSDL 2022 · Data Management · Sergey Karayev](slides/01_title.jpg)
+![标题页：FSDL 2022 · Data Management · Sergey Karayev](slides/01_title.webp)
 
 00:00 Sergey 开场：欢迎来到 Full Stack Deep Learning 第四周，今天讲 **数据管理（data management）**。他介绍了坐在旁边的助手 Mishka（画面里能看到）。标题页日期被左下角摄像头遮住，只能看到 **2022**。
 
 他先点出一个很多人进入机器学习领域后才意识到的事实：**机器学习的很大一部分其实就是在和数据打交道**——整理数据集、查看数据、清洗和加工数据。**“这差不多是问题的一半”**，而且对很多人来说，这占了工作的一半以上。但与此同时，**这并不是人们愿意做的事**。
 
-![两条关于数据工作的推文与 Vicki Boykis 的投票](slides/02_why_data_matters_tweets.jpg)
+![两条关于数据工作的推文与 Vicki Boykis 的投票](slides/02_why_data_matters_tweets.webp)
 
 幻灯片用三条推文说明这一点：
 
@@ -105,7 +105,7 @@
 
 ## 2. 本讲三个要点
 
-![Key Points](slides/03_key_points.jpg)
+![Key Points](slides/03_key_points.webp)
 
 00:36 Sergey 给出本讲的要点：
 
@@ -115,33 +115,33 @@
 
 ## 3. 数据来源多种多样，终点都是本地文件系统加 GPU
 
-![MLOps 全景图，高亮 Data 一列](slides/04_mlops_landscape_data.jpg)
+![MLOps 全景图，高亮 Data 一列](slides/04_mlops_landscape_data.webp)
 
 01:18 课程的 MLOps 全景图中，本讲关注左侧 **Data** 一列：Sources（数据来源）、Datasets（数据集）、Processing（处理）、Exploration（探索）、Labeling（标注）、Versioning（版本控制）。
 
-![Many possibilities：数据来源到训练](slides/05_many_possibilities.jpg)
+![Many possibilities：数据来源到训练](slides/05_many_possibilities.webp)
 
 01:28 **数据来源有很多可能**：Images（图像）、Text Corpus（文本语料）、Logs（日志）、DB records（数据库记录）。但在深度学习中，**最终都要把数据放到 GPU 旁边的某种本地文件系统磁盘上**（右侧 **Local Filesystem** + **GPU**），才能把数据送进 GPU 训练。**具体怎么做，每个项目、每家公司都不一样**（箭头上写着 “Different for every project / company!”）。
 
-![图像：Simply Download](slides/06_images_simply_download.jpg)
+![图像：Simply Download](slides/06_images_simply_download.webp)
 
 01:53 如果训练图像，可能**直接下载（Simply Download）**就行，比如从 S3 下载。
 
-![文本语料：Spark 处理，pandas 分析并选子集](slides/07_text_corpus_spark_pandas.jpg)
+![文本语料：Spark 处理，pandas 分析并选子集](slides/07_text_corpus_spark_pandas.webp)
 
 01:59 如果有大量文本，可能需要用 **Spark** 以分布式方式**处理（Process）**，再用 **pandas** **分析并选出子集（Analyze and select subset）**，放到本地机器上。
 
-![日志和数据库记录：snowflake 聚合并处理](slides/08_logs_db_snowflake.jpg)
+![日志和数据库记录：snowflake 聚合并处理](slides/08_logs_db_snowflake.webp)
 
 02:09 如果有一套完善的流程，用数据湖接收日志和数据库记录，再从中**聚合并处理（Aggregate and process）**，图中用 **snowflake** 表示这一步。
 
-![The Basics：Filesystem、Object Storage、Databases](slides/09_the_basics.jpg)
+![The Basics：Filesystem、Object Storage、Databases](slides/09_the_basics.webp)
 
 02:20 路径总是不同，但**基础总是一样的**，涉及三样东西：**Filesystem（文件系统）**、**Object Storage（对象存储）**、**Databases（数据库）**。
 
 ## 4. 基础存储之一：文件系统与磁盘速度
 
-![Filesystem](slides/10_filesystem.jpg)
+![Filesystem](slides/10_filesystem.webp)
 
 02:28 **文件系统是最基础的抽象**。它的基本单位是 **file（文件）**：
 
@@ -150,7 +150,7 @@
 
 02:42 磁盘可能是本地物理连接，也可能是云端挂载，甚至可能是分布式文件系统（现在较少见）。本讲讨论的是**直接连接的磁盘**。
 
-![Local Disk Speeds](slides/11_local_disk_speeds.jpg)
+![Local Disk Speeds](slides/11_local_disk_speeds.webp)
 
 02:59 关于磁盘，首先要知道的是：**磁盘的速度和带宽差距很大**，从通常是旋转磁性盘片的**机械硬盘**，到通过 **SATA** 或 **NVMe** 协议连接的**固态硬盘**。
 
@@ -166,7 +166,7 @@
 
 ## 5. 你应该知道的延迟数字
 
-![Latency numbers you should know (with human-scale numbers in parens)](slides/12_latency_numbers.jpg)
+![Latency numbers you should know (with human-scale numbers in parens)](slides/12_latency_numbers.webp)
 
 03:32 讲者说，做这页幻灯片时意识到还有一些**应该知道的延迟数字**。网上有一份著名的文档，最初归功于 **Jeff Dean**，而 Jeff Dean 似乎又把它归功于 Google 的 **Peter Norvig**。讲者**在括号里加上了换算到人类尺度的数字**。
 
@@ -187,7 +187,7 @@
 
 ## 6. 本地数据格式
 
-![Local Data Format](slides/13_local_data_format.jpg)
+![Local Data Format](slides/13_local_data_format.webp)
 
 05:15 数据在本地磁盘上应该用什么格式存？
 
@@ -198,7 +198,7 @@
 
 ## 7. 基础存储之二：对象存储
 
-![Object Storage](slides/14_object_storage.jpg)
+![Object Storage](slides/14_object_storage.webp)
 
 05:48 **对象存储可以理解为文件系统之上的一层 API**。右上角列出 **S3**、**ceph**、**Google Cloud Storage**。
 
@@ -210,7 +210,7 @@
 
 ## 8. 基础存储之三：数据库
 
-![Database](slides/15_database.jpg)
+![Database](slides/15_database.webp)
 
 06:34 **数据库是对结构化数据进行持久、快速、可扩展的存储和检索的系统**。右上角是 **MongoDB**、**PostgreSQL**、**MySQL** 的标志。
 
@@ -222,7 +222,7 @@
 
 ## 9. 你大概应该用数据库
 
-![You should probably be using a database](slides/16_probably_use_database.jpg)
+![You should probably be using a database](slides/16_probably_use_database.webp)
 
 07:38 讲者强调：**你大概应该使用数据库**。
 
@@ -234,7 +234,7 @@
 
 ## 10. 数据仓库：OLAP 与 OLTP、ETL
 
-![Data Warehouse：OLAP、OLTP 与 ETL 架构图](slides/17_data_warehouse_olap_oltp.jpg)
+![Data Warehouse：OLAP、OLTP 与 ETL 架构图](slides/17_data_warehouse_olap_oltp.webp)
 
 08:40 **数据仓库是用于在线分析处理（Online Analytical Processing，OLAP）的存储**，与之相对的是用于**在线事务处理（Online Transaction Processing，OLTP）**的数据库。右上角是 **Google Cloud BigQuery**、**snowflake**、**amazon REDSHIFT**。
 
@@ -250,7 +250,7 @@
 
 ## 11. 数据湖：ELT，以及湖仓合一的趋势
 
-![Data Lake](slides/18_data_lake_elt.jpg)
+![Data Lake](slides/18_data_lake_elt.webp)
 
 10:02 **数据湖是来自多个来源的数据的非结构化聚合**，例如数据库、日志、昂贵的数据转换结果。
 
@@ -260,20 +260,20 @@
 
 来源：https://medium.com/data-ops/throw-your-data-in-a-lake-32cd21b6de02
 
-![Trend: both Lake and House](slides/19_trend_lakehouse.jpg)
+![Trend: both Lake and House](slides/19_trend_lakehouse.webp)
 
 10:24 **趋势是把两者统一起来**：结构化和非结构化数据应该能放在一起。幻灯片写着 **Both structured and unstructured data together**。两个大平台是 **Snowflake** 和 **Databricks**。
 
 - 左图 Snowflake：左侧 DATA 分为 Unstructured、Semi-Structured、Structured、Streaming；上层包括 **DATA WAREHOUSE**、**DATA LAKE**、**UNISTORE**，再往上是 **COLLABORATION**、**DATA ENGINEERING**、**CYBERSECURITY**、**DATA SCIENCE & ML**、**APPLICATIONS**；底层是 **INTELLIGENT INFRASTRUCTURE**、**ELASTIC PERFORMANCE ENGINE**、**OPTIMIZED STORAGE**，以及 **CROSS-CLOUD SNOWGRID**。
 - 右图 **databricks Lakehouse Platform**：自下而上是 **Cloud Data Lake**（All structured and unstructured data，支持 Microsoft Azure、aws、Google Cloud）、**Delta Lake**（Data reliability and performance）、**Unity Catalog**（Fine-grained governance for data and AI），顶层是 **Data Warehousing**、**Data Engineering**、**Data Streaming**、**Data Science and ML**。
 
-![If you're interested in this stuff：Designing Data-Intensive Applications](slides/20_ddia_book.jpg)
+![If you're interested in this stuff：Designing Data-Intensive Applications](slides/20_ddia_book.webp)
 
 10:37 如果你对这些内容感兴趣，讲者推荐一本**很好的书**，它从第一性原理出发讲解这些内容：**Designing Data-Intensive Applications**，作者 **Martin Kleppmann**，副标题 “THE BIG IDEAS BEHIND RELIABLE, SCALABLE, AND MAINTAINABLE SYSTEMS”，O'REILLY。链接：https://dataintensive.net
 
 ## 12. 探索数据：SQL 与 DataFrame
 
-![SQL and DataFrames：SQL 与 pandas 对 tips 数据做同样的分组聚合](slides/21_sql_and_dataframes.jpg)
+![SQL and DataFrames：SQL 与 pandas 对 tips 数据做同样的分组聚合](slides/21_sql_and_dataframes.webp)
 
 10:48 数据存好之后，如果想探索它，就得**说数据的语言**，而**数据的语言主要是 SQL**，并且越来越多地是 **DataFrame**。
 
@@ -327,7 +327,7 @@ Yes    Fri   15.0  2.714000
 
 ## 13. pandas、Dask 与 RAPIDS
 
-![Pandas：散点图示例，Dask 与 RAPIDS](slides/22_pandas_dask_rapids.jpg)
+![Pandas：散点图示例，Dask 与 RAPIDS](slides/22_pandas_dask_rapids.webp)
 
 11:35 **pandas 是 Python 数据科学的主力工具（workhorse）**。示例代码读取 tips.csv 并画散点图：
 
@@ -355,7 +355,7 @@ Out[12]: <matplotlib.axes._subplots.AxesSubplot at 0xc5120b0>
 
 ## 14. 处理数据：每晚训练照片流行度预测器
 
-![Motivational Example](slides/23_processing_motivational_example.jpg)
+![Motivational Example](slides/23_processing_motivational_example.webp)
 
 12:10 讲数据处理时，先看一个启发性的例子：
 
@@ -369,14 +369,14 @@ Out[12]: <matplotlib.axes._subplots.AxesSubplot at 0xc5120b0>
 
 ## 15. 任务依赖与工作流编排：Airflow、Prefect、Dagster
 
-![Task Dependencies](slides/24_task_dependencies.jpg)
+![Task Dependencies](slides/24_task_dependencies.webp)
 
 - **Some tasks can't start until others are finished.**（有些任务必须等其他任务完成后才能开始。）
 - **Finishing a task should kick off its dependencies.**（一个任务完成后，应该启动依赖它的任务。）
 
 图中是一个有向依赖图：A → B；B → C、B → D、B → E；G → D；C → E、D → E；E → F。
 
-![Ideally](slides/25_ideally_workflow.jpg)
+![Ideally](slides/25_ideally_workflow.webp)
 
 理想情况下：
 
@@ -384,7 +384,7 @@ Out[12]: <matplotlib.axes._subplots.AxesSubplot at 0xc5120b0>
 - **Work needs to be spread over many machines**（工作需要分散到多台机器上）；
 - **Many dependency graphs are executing all at once**（很多依赖图同时在执行）——不只是我们在跑这个任务，机器上也不只这一个任务，那么如何调度多个这样的任务？
 
-![Airflow：用 Python 指定任务 DAG](slides/26_airflow_dag_python.jpg)
+![Airflow：用 Python 指定任务 DAG](slides/26_airflow_dag_python.webp)
 
 13:32 **Airflow** 是 Python 中相当标准的解决方案：
 
@@ -415,7 +415,7 @@ c.set_upstream(a)
 
 来源：https://www.slideshare.net/PyData/how-i-learned-to-time-travel-or-data-pipelining-and-scheduling-with-airflow-67650418
 
-![Distributing work](slides/27_distributing_work.jpg)
+![Distributing work](slides/27_distributing_work.webp)
 
 13:55 为了分发这些任务：
 
@@ -425,7 +425,7 @@ c.set_upstream(a)
 
 来源：http://site.clairvoyantsoft.com/making-apache-airflow-highly-available/
 
-![Prefect](slides/28_prefect.jpg)
+![Prefect](slides/28_prefect.webp)
 
 14:09 **Prefect**：**Improvements over Airflow**（对 Airflow 的改进），更现代。代码示例：
 
@@ -446,13 +446,13 @@ c.set_upstream(a)
 
 右侧是 **PREFECT CORE** 的 “**Focus on Your Code**” / “**Execution in Your Cloud; Orchestration in Ours**”：STEP 01 - CORE **Build Your Flow**；STEP 02 - CLOUD **Register Your Flow**；STEP 03 - CORE **Run the Flow**；STEP 04 - CLOUD **Monitor and Manage**。
 
-![Dagster](slides/29_dagster.jpg)
+![Dagster](slides/29_dagster.webp)
 
 14:15 **Dagster**：**Another contender**（另一个竞争者），是另一个旨在替代 Airflow 的方案。页面文字：**Dagster is a data orchestrator for machine learning, analytics, and ETL**。三个特点：**Implement components in any tool, such as Pandas, Spark, SQL, or DBT.**；**Define your pipelines in terms of the data flow between reusable, logical components.**；**Test locally and run anywhere with a unified view of data pipelines and assets.**
 
 ## 16. 尽量保持简单：命令行工具比 Hadoop 集群快 235 倍
 
-![Keep things simple whenever possible](slides/30_keep_things_simple_unix.jpg)
+![Keep things simple whenever possible](slides/30_keep_things_simple_unix.webp)
 
 14:21 这一部分最主要的建议是：**不要过度设计**。
 
@@ -487,11 +487,11 @@ find . -type f -name '*.pgn' -print0 \
 
 ## 17. 特征存储：为什么需要，有哪些方案
 
-![MLOps 全景图，Feature Store 在 Deployment 一栏](slides/31_landscape_feature_store.jpg)
+![MLOps 全景图，Feature Store 在 Deployment 一栏](slides/31_landscape_feature_store.webp)
 
 15:50 你可能听说过**特征存储（feature store）**。全景图中 Feature Store 位于 Deployment 一栏，旁边是 Monitoring。
 
-![Why feature stores?](slides/32_why_feature_stores.jpg)
+![Why feature stores?](slides/32_why_feature_stores.webp)
 
 - **All the data processing generates artifacts for training**（所有数据处理都会生成训练时需要的产物）。
 - **How do we**
@@ -499,7 +499,7 @@ find . -type f -name '*.pgn' -print0 \
 
 16:20 **特征存储是解决这个问题的方案——但你可能并不需要它。**
 
-![Meet Michelangelo: Uber's Machine Learning Platform](slides/33_uber_michelangelo.jpg)
+![Meet Michelangelo: Uber's Machine Learning Platform](slides/33_uber_michelangelo.webp)
 
 16:26 讲者第一次看到特征存储，是在 **Uber** 介绍其机器学习平台 **Michelangelo** 的博客里。他们有**离线训练**流程和**在线预测**流程，并且**两者各有特征存储，必须保持同步**。
 
@@ -510,11 +510,11 @@ find . -type f -name '*.pgn' -print0 \
 
 来源：https://eng.uber.com/michelangelo-machine-learning-platform/
 
-![Tecton：The Enterprise Feature Store for Machine Learning](slides/34_tecton.jpg)
+![Tecton：The Enterprise Feature Store for Machine Learning](slides/34_tecton.webp)
 
 16:50 **Tecton** 大概是特征存储领域领先的 **SaaS** 方案。页面标题：“**The Enterprise Feature Store for Machine Learning**”，副标题 “Build a library of great features. Serve them in production. Do it at scale.” 图中 **Real-Time Data** 与 **Batch Data** 以 **Raw Data** 进入 **Feature Store**，经过 **Transform**、**Store**、**Serve**，输出 **Feature Data**，供 **Online and Offline Predictions** 和 **Model Training** 使用。链接：https://www.tecton.ai
 
-![Feast：An open source feature store for machine learning](slides/35_feast.jpg)
+![Feast：An open source feature store for machine learning](slides/35_feast.webp)
 
 16:58 开源方案中，**Feast** 是常见的一个。页面介绍：Feast is the bridge between your data and your machine learning models. It allows teams to register, ingest, serve, and monitor features in production. 代码示例：
 
@@ -538,7 +538,7 @@ prediction = my_model.predict(online_features)
 
 页面下方四块：**Register**（注册表，供协作、开发）、**Ingest**（从批量和流式来源导入数据）、**Serve**（一致的特征读取接口，同时服务训练数据和在线低延迟 API）、**Monitor**（发布运行指标、统计信息，并接入现有监控基础设施）。
 
-![Featureform：What is Featureform](slides/36_featureform.jpg)
+![Featureform：What is Featureform](slides/36_featureform.webp)
 
 17:03 讲者最近还看到 **Featureform**，看起来也不错。页面写道：Featureform is a **virtual feature store**. It enables data scientists to define, manage, and serve their ML model's features. Featureform sits atop your existing infrastructure and orchestrates it to work like a traditional feature store. 图中包含 **Data Scientist**、**Feature Repository**、**Online Store Features**、**Models**、**Offline Store Training Sets**、**Batch Sources**、**Real-time Sources**、**Feature Governance**、**Feature Monitoring**、**Compute & Storage**。
 
@@ -546,7 +546,7 @@ prediction = my_model.predict(online_features)
 
 ## 18. 存储与处理的最佳实践小结
 
-![In summary](slides/37_in_summary_storage.jpg)
+![In summary](slides/37_in_summary_storage.webp)
 
 17:16 小结：
 
@@ -560,17 +560,17 @@ prediction = my_model.predict(online_features)
 
 ## 19. 机器学习数据集：Hugging Face Datasets 与 Activeloop
 
-![MLOps 全景图，高亮 Datasets](slides/38_landscape_datasets.jpg)
+![MLOps 全景图，高亮 Datasets](slides/38_landscape_datasets.webp)
 
 18:16 那么专门为机器学习训练准备的**数据集**呢？
 
-![Huggingface Datasets](slides/39_huggingface_datasets.jpg)
+![Huggingface Datasets](slides/39_huggingface_datasets.webp)
 
 18:22 **Hugging Face Datasets** 是一个很好的数据中心：
 
 - **Over 8K datasets for vision, NLP, etc**（视觉、NLP、语音等方向有 8000 多个数据集）。页面截图上写着 **Datasets 8,721**，列出的数据集包括 red_caps、super_glue、GEM/wiki_lingua、codeparrot/github-code-clean、CodedotAI/code_clippy_github、sil-ai/bloom-lm 等。
 
-![Example Dataset：Github-Code，底层为 Parquet 分片](slides/40_github_code_parquet.jpg)
+![Example Dataset：Github-Code，底层为 Parquet 分片](slides/40_github_code_parquet.webp)
 
 18:33 示例数据集 **Github-Code**：
 
@@ -600,7 +600,7 @@ load_dataset 这一行的数据集名中间和行尾被红圈以及卡片右边�
 
 文件列表 github-code/data 显示大量 Parquet 分片，文件名形如 **train-00000-of-01126.parquet**、**train-00001-of-01126.parquet** 等，都以 **LFS** 存储，前几行大小为 **286 MB、289 MB、291 MB、287 MB、291 MB、288 MB、289 MB、288 MB**；提交信息 **fix dedup and add scala/typescript**，提交号 **d1387b6**，提示 **This view is limited to 50 entries.** 讲者口播：有**几千个 Parquet 表，每个大约半个 GB**，可以一块一块下载。
 
-![RedCaps：12M 图文对](slides/41_redcaps.jpg)
+![RedCaps：12M 图文对](slides/41_redcaps.webp)
 
 19:07 另一个示例数据集 **RedCaps**，讲者说它是最近发布的：
 
@@ -610,7 +610,7 @@ load_dataset 这一行的数据集名中间和行尾被红圈以及卡片右边�
 
 卡片：**RedCaps is a large-scale dataset of 12M image-text pairs collected from Reddit.**（RedCaps 是从 Reddit 收集的大规模数据集，包含 1200 万图文对。）卡片预处理说明：**This dataset doesn't download the images locally by default. Instead, it exposes URLs to the images.**（该数据集默认不把图像下载到本地，而是提供图像的 URL。）JSON 文件如 abandoned_2017.json、abandoned_2018.json、abandoned_2019.json、abandoned_2020.json、abandonedporn_2017.json 等。讲者说：**数据真正的基础格式就是 JSON 文件**，里面是指向对象的 URL，可以再去下载。
 
-![CommonVoice：14K 小时语音](slides/42_common_voice.jpg)
+![CommonVoice：14K 小时语音](slides/42_common_voice.webp)
 
 19:45 另一个示例数据集 **CommonVoice**：
 
@@ -618,7 +618,7 @@ load_dataset 这一行的数据集名中间和行尾被红圈以及卡片右边�
 
 卡片 common_voice_8_0：**The dataset currently consists of 14122 validated hours in 87 languages**（目前包含 **87** 种语言、**14122** 小时经过验证的语音）。格式是 **MP3 文件加记录转录文本的文本文件**。
 
-![Activeloop](slides/43_activeloop.jpg)
+![Activeloop](slides/43_activeloop.webp)
 
 20:00 **Another interesting dataset-focused solution**（另一个有趣的以数据集为中心的方案）：**Activeloop**。
 
@@ -626,17 +626,17 @@ load_dataset 这一行的数据集名中间和行尾被红圈以及卡片右边�
 
 网站写着 **Database for AI**、**AI-native way of working with data. No boilerplate code.** 统计：**4.8k GITHUB STARS (TRENDING #1 IN PYTHON)**、**75+ CONTRIBUTORS (+10%)**、**1K+ COMMUNITY MEMBERS (+31%)**。
 
-![Activeloop 的 COCO Training 数据集查看器](slides/44_activeloop_coco_viewer.jpg)
+![Activeloop 的 COCO Training 数据集查看器](slides/44_activeloop_coco_viewer.webp)
 
 20:13 Activeloop 有一个很酷的数据查看器，这里展示的是微软 **COCO** 计算机视觉数据集（“**COCO Training**”）。标签：**object detection**、**image**、**pose estimation**、**segmentation**；**Created by activeloop**；**Last updated 11/02/2021**；**Size of dataset Not Available**；**Number of tensors Not Available**；说明 “COCO is large-scale object detection, segmentation, and captioning dataset.”，基于 COCO 2017。右侧是分割结果缩略图。讲者说，要把数据拿到本地，只需一个简单的 **hub.load**。
 
 ## 20. 标注之前：也许不必标注——自监督学习
 
-![May not have to label data!](slides/45_may_not_have_to_label.jpg)
+![May not have to label data!](slides/45_may_not_have_to_label.webp)
 
 20:31 接下来讲**标注**。关于标注，首先要说的是：**也许我们不必标注数据！**
 
-![Self-supervised learning](slides/46_self_supervised_learning.jpg)
+![Self-supervised learning](slides/46_self_supervised_learning.webp)
 
 20:41 **自监督学习（self-supervised learning）是一个非常重要的想法：用数据的一部分去标注数据的另一部分**。幻灯片右侧写着 **Very important idea: Use parts of data to label other parts**。
 
@@ -658,7 +658,7 @@ load_dataset 这一行的数据集名中间和行尾被红圈以及卡片右边�
 
 参考：https://ai.facebook.com/blog/self-supervised-learning-the-dark-matter-of-intelligence 与 https://lilianweng.github.io/lil-log/2019/11/10/self-supervised-learning.html
 
-![CLIP: (1) Contrastive pre-training](slides/47_clip_contrastive.jpg)
+![CLIP: (1) Contrastive pre-training](slides/47_clip_contrastive.webp)
 
 21:23 甚至可以**跨模态**进行：
 
@@ -671,7 +671,7 @@ load_dataset 这一行的数据集名中间和行尾被红圈以及卡片右边�
 
 ## 21. 数据增强、合成数据与让用户帮你标注
 
-![Image data augmentation](slides/48_image_data_augmentation.jpg)
+![Image data augmentation](slides/48_image_data_augmentation.webp)
 
 22:08 **Image data augmentation**：
 
@@ -682,7 +682,7 @@ load_dataset 这一行的数据集名中间和行尾被红圈以及卡片右边�
 
 链接：https://towardsdatascience.com/1000x-faster-data-augmentation-b91bafee896c
 
-![Augmentation can replace labels：SimCLR](slides/49_simclr_augmentation_replaces_labels.jpg)
+![Augmentation can replace labels：SimCLR](slides/49_simclr_augmentation_replaces_labels.webp)
 
 22:36 有意思的是，**增强甚至可以替代标签**：
 
@@ -694,7 +694,7 @@ load_dataset 这一行的数据集名中间和行尾被红圈以及卡片右边�
 
 链接：https://ai.googleblog.com/2020/04/advancing-self-supervised-and-semi.html
 
-![Other data augmentation](slides/50_other_data_augmentation.jpg)
+![Other data augmentation](slides/50_other_data_augmentation.webp)
 
 23:18 非视觉数据的增强：
 
@@ -704,7 +704,7 @@ load_dataset 这一行的数据集名中间和行尾被红圈以及卡片右边�
 
 链接：https://github.com/makcedward/nlpaug
 
-![Synthetic data](slides/51_synthetic_data_ocr.jpg)
+![Synthetic data](slides/51_synthetic_data_ocr.webp)
 
 23:54 **合成数据**也能让你免费得到标签：因为你是**用标签生成数据**，所以你知道标签是什么。
 
@@ -712,7 +712,7 @@ load_dataset 这一行的数据集名中间和行尾被红圈以及卡片右边�
 
 幻灯片引用 Dropbox 博客 **“Creating a Modern OCR Pipeline Using Computer Vision and Deep Learning”**（Brad Neuberg | April 12, 2017），图为 **Synthetically generated word images**（合成生成的单词图像）。链接：https://blogs.dropbox.com/tech/2017/04/creating-a-modern-ocr-pipeline-using-computer-vision-and-deep-learning/
 
-![This can get pretty deep!](slides/52_synthetic_receipts_deep.jpg)
+![This can get pretty deep!](slides/52_synthetic_receipts_deep.webp)
 
 24:10 但这件事**可以做得很深**：甚至可以用 **3D 渲染引擎**生成非常逼真的视觉数据，并且**确切知道图像中每个东西的标签**。幻灯片展示了一个收据识别项目，列出需要模拟的因素：
 
@@ -733,7 +733,7 @@ load_dataset 这一行的数据集名中间和行尾被红圈以及卡片右边�
 
 署名：**Andrew Moffat - https://github.com/amoffat/metabrite-receipt-tests**
 
-![Ask your users to label data for you!](slides/53_ask_users_to_label.jpg)
+![Ask your users to label data for you!](slides/53_ask_users_to_label.webp)
 
 24:25 如果你有用户，也可以**请用户帮你标注数据**：
 
@@ -743,11 +743,11 @@ load_dataset 这一行的数据集名中间和行尾被红圈以及卡片右边�
 
 ## 22. 通常仍要标注：标注界面、规则与质量保证
 
-![But usually: label data...](slides/54_usually_label_data.jpg)
+![But usually: label data...](slides/54_usually_label_data.webp)
 
 24:48 **但通常你还是得标注一些数据。** 幻灯片是一张卫星图像及其语义分割结果，图例：**Buildings、Misc.、Roads、Tracks、Trees、Crops、Standing Water、Large Vehicles、Small Vehicles**。
 
-![标注界面：HIVE](slides/55_annotation_ui_hive.jpg)
+![标注界面：HIVE](slides/55_annotation_ui_hive.webp)
 
 24:54 **数据标注总有一套标准功能**：
 
@@ -759,7 +759,7 @@ load_dataset 这一行的数据集名中间和行尾被红圈以及卡片右边�
 
 界面左上角是 **HIVE**，导航为 Home、Products、Documentation、About。下方工具：**Categorization**、**Bounding Box**、**Semantic Segmentation**、**Line Annotation**、**Keypoint Annotation**、**Cuboid Annotation**、**Contour Annotation**、**Poly Mask Annotation**、**Polygonal Annotation**。图中车辆标注为 **Car - Sedan**、**Car - Hatchback**。
 
-![Training the annotators is crucial](slides/56_training_annotators_quality.jpg)
+![Training the annotators is crucial](slides/56_training_annotators_quality.webp)
 
 25:06 **更重要的是训练标注员**。无论谁来标注，都要确保他们有一本**完整的规则手册**，因为对任务可以有多种合理的理解。
 
@@ -783,7 +783,7 @@ load_dataset 这一行的数据集名中间和行尾被红圈以及卡片右边�
 
 ## 23. 标注劳动力：全服务公司、自雇标注员与众包
 
-![Sources of Labor](slides/57_sources_of_labor.jpg)
+![Sources of Labor](slides/57_sources_of_labor.webp)
 
 25:46 从哪里找人来标注？
 
@@ -791,7 +791,7 @@ load_dataset 这一行的数据集名中间和行尾被红圈以及卡片右边�
 - **Hire own annotators, promote best ones to quality control**（自己雇标注员，通常是兼职，把最能干的人提升到质量控制岗位）
 - 也可以**众包**，过去流行用 **Mechanical Turk**。
 
-![Full Service Companies](slides/58_full_service_companies.jpg)
+![Full Service Companies](slides/58_full_service_companies.webp)
 
 26:06 **Data labeling requires separate software stack, temporary labor, and quality assurance. Makes sense to outsource.**（数据标注需要单独的软件栈、临时劳动力和质量保证，所以外包是合理的。）讲者口播：全服务公司为你提供软件栈、完成标注的劳动力和质量保证，使用它们大概是合理的。
 
@@ -802,7 +802,7 @@ load_dataset 这一行的数据集名中间和行尾被红圈以及卡片右边�
 
 ## 24. 标注工具：Scale.ai、Labelbox、Supervisely、Label Studio、Diffgram
 
-![Scale.ai is a dominant data labeling solution](slides/59_scale_ai.jpg)
+![Scale.ai is a dominant data labeling solution](slides/59_scale_ai.webp)
 
 26:46 **Scale.ai 大概是当今占主导地位的数据标注方案**。它采用 **API 方式**：你为他们创建任务，然后接收结果。
 
@@ -820,11 +820,11 @@ cyclists in each frame.',
 });
 ~~~
 
-![And there are many others：Labelbox 与 Supervisely](slides/60_labelbox_supervisely.jpg)
+![And there are many others：Labelbox 与 Supervisely](slides/60_labelbox_supervisely.webp)
 
 27:00 **还有很多其他标注工具**，比如 **Labelbox** 和 **SUPERVISELY**，还有许许多多。Labelbox 页面写着 “The best way to … manage training d…”。Supervisely 的标签页包括 BOUNDING BOX、POLYGON、PIXELWISE、TAG、HOTKEYS、LABELING HISTORY，提示 “Leverage best in class annotation platform”；图中框的标签有 plant_size: medium、macbook pro 2016、lamp_color: black。
 
-![Label Studio](slides/61_label_studio.jpg)
+![Label Studio](slides/61_label_studio.webp)
 
 27:06 **Label Studio** 是一个开源方案：
 
@@ -834,13 +834,13 @@ cyclists in each frame.',
 
 界面截图包括 “2. Edit Labeling config”、“3. Inspect Interface preview”、“Label the image with polygons”、“Classify the text”，以及任务网格 **Tasks 14/14**、**Image / Grid**、**Unlabeled**。它有很多针对文本、图像的界面，可以自定义界面，**甚至可以接入模型，用主动学习来辅助标注**。
 
-![Diffgram](slides/62_diffgram.jpg)
+![Diffgram](slides/62_diffgram.webp)
 
 27:33 **Another open-source solution may be even better**（另一个开源方案也许更好）。讲者说自己没有亲自用过 Diffgram，但对方声称比 Label Studio 更好，看起来也不错。对比标题 **Overall Diffgram has:**，条目包括：Easier UI based customization；More extensive automations；Similar media type coverage；Greater depth of image features；Greater depth of video features；Greater depth of text features；3D Support (Missing in Labelstudio)；Feature Store – Ingest, Store, Query, Stream (Missing in Labelstudio)；Better Scale；Overall Richness of Features；Ease of use, with everything available on the UI；All in one product, truly open source。横幅：**Open Source Data Labeling Platform**。
 
 ## 25. 数据探索与弱监督：Aquarium、Scale Nucleus、Snorkel
 
-![Aquarium 与 Scale Nucleus](slides/63_aquarium_scale_nucleus.jpg)
+![Aquarium 与 Scale Nucleus](slides/63_aquarium_scale_nucleus.webp)
 
 27:44 讲者见过一些软件提供一个有意思的功能：
 
@@ -848,7 +848,7 @@ cyclists in each frame.',
 
 具体做法是用当前模型在你的数据上评估，然后探索它的表现，从而方便地选出需要进一步标注的数据子集，或者发现标注中的错误，并理解模型在数据上的表现。**Aquarium Learning** 和 **Scale Nucleus** 都是这类方案。链接：https://scale.com/nucleus 与 https://www.aquariumlearning.com
 
-![Weak supervision：Snorkel](slides/64_weak_supervision_snorkel.jpg)
+![Weak supervision：Snorkel](slides/64_weak_supervision_snorkel.webp)
 
 28:16 你可能听说过 **Snorkel**，它使用**弱监督（weak supervision）**的思想。
 
@@ -872,7 +872,7 @@ def lf_contains_link(x):
 
 ## 26. 标注结论
 
-![Conclusions](slides/65_labeling_conclusions.jpg)
+![Conclusions](slides/65_labeling_conclusions.webp)
 
 29:08 标注部分的结论：
 
@@ -883,11 +883,11 @@ def lf_contains_link(x):
 
 ## 27. 数据版本控制的四个层级
 
-![MLOps 全景图，高亮 Versioning](slides/66_landscape_versioning.jpg)
+![MLOps 全景图，高亮 Versioning](slides/66_landscape_versioning.webp)
 
 29:52 本讲最后一部分是**版本控制**。
 
-![Data Versioning 的四个层级](slides/67_data_versioning_levels.jpg)
+![Data Versioning 的四个层级](slides/67_data_versioning_levels.webp)
 
 29:56 讲者把数据版本控制看作一个**谱系**：
 
@@ -896,7 +896,7 @@ def lf_contains_link(x):
 - **Level 2: versioned as a mix of assets and code**（作为资产与代码的混合来版本化）
 - **Level 3: specialized data versioning solution**（专门的数据版本控制方案）
 
-![Level 0](slides/68_versioning_level0.jpg)
+![Level 0](slides/68_versioning_level0.webp)
 
 30:06 **Level 0 是不好的**，标有红色叉：
 
@@ -904,14 +904,14 @@ def lf_contains_link(x):
 - **Problem: Deployed machine learning models are part code, part data. If data is not versioned, deployed models are not versioned.**（问题：部署的机器学习模型一部分是代码，一部分是数据。如果数据没有版本，部署的模型实际上也没有版本。）
 - **Problem you will face: inability to get back to a previous level of performance**（你会遇到的问题：性能某天下降时，无法回到之前的高性能水平）。
 
-![Level 1](slides/69_versioning_level1.jpg)
+![Level 1](slides/69_versioning_level1.webp)
 
 30:44 **Level 1**（红色叉）：
 
 - **Data is versioned by storing a snapshot of everything at training time**（每次训练时保存所有数据的快照，存在某处）。
 - **This kind of works, but would be far better to be able to version data just as easily as code.**（这样勉强可行，因为可以通过重新训练回到那个性能；但如果能像版本化代码一样轻松地版本化数据，而不用单独的流程，会好得多。）
 
-![Level 2](slides/70_versioning_level2.jpg)
+![Level 2](slides/70_versioning_level2.webp)
 
 31:03 **Level 2**（绿色勾）：
 
@@ -922,7 +922,7 @@ def lf_contains_link(x):
 
 - **Data files can get big, but using git-lfs lets us store them just as easily as code.**（数据文件可能很大，但用 **git-lfs**（Large File Storage）就能像存代码一样轻松地存它们。）git add 会像版本化代码文件一样版本化数据文件。**这完全可行。**
 
-![Level 3](slides/71_versioning_level3.jpg)
+![Level 3](slides/71_versioning_level3.webp)
 
 31:55 **Level 3** 同时标有绿色勾和红色叉：
 
@@ -933,7 +933,7 @@ def lf_contains_link(x):
 
 ## 28. 版本控制方案对比与 DVC
 
-![Data Versioning Solutions](slides/72_versioning_solutions_table.jpg)
+![Data Versioning Solutions](slides/72_versioning_solutions_table.webp)
 
 32:22 幻灯片比较了不同的版本控制方案。列：**Open Source**、**Data Format Agnostic**、**Cloud/Storage Agnostic\***（脚注：Supports most common cloud and storage types）、**Simple to Use**、**Easy Support for BIG Data**。
 
@@ -948,7 +948,7 @@ def lf_contains_link(x):
 
 底部红字：**Warning: This is biased toward DVC**（警告：这张表偏向 DVC），因为表格出自一个相当于 “DVC 的 GitHub” 的方案 **DAGsHub**。来源：https://dagshub.com/blog/data-version-control-tools/
 
-![DVC：Open-source Version Control System for Machine Learning Projects](slides/73_dvc_pipeline.jpg)
+![DVC：Open-source Version Control System for Machine Learning Projects](slides/73_dvc_pipeline.webp)
 
 32:35 **DVC 的工作方式**：左侧标题 **Open-source Version Control System for Machine Learning Projects**。
 
@@ -1016,7 +1016,7 @@ $ dvc pipeline show --ascii model.pkl.dvc --outs
 
 ## 29. 研究领域：隐私
 
-![Research Area: Privacy](slides/74_privacy_federated_differential.jpg)
+![Research Area: Privacy](slides/74_privacy_federated_differential.webp)
 
 33:20 最后一件事：FSDL 经常收到关于**隐私敏感数据**的问题。**这仍然是一个研究领域，没有可以真正推荐的现成方案。**
 

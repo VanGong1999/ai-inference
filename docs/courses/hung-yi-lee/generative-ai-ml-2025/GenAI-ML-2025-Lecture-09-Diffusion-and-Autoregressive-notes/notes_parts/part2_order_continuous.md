@@ -2,15 +2,15 @@
 
 ## 6. 接龙顺序：Raster、MaskGIT、Next-Scale、VAR
 
-![人画画不是严格左到右上到下](../slides/14_raster_order_limit.jpg)
+![人画画不是严格左到右上到下](../slides/14_raster_order_limit.webp)
 
 文字／经典图像 AR 常 **Raster order**（左→右、上→下）。人画画不是这样；图像可换生成顺序，甚至让机器自己决定顺序。
 
 ### MaskGIT（Masked Generative Image Transformer）
 
-![MaskGIT 训练：随机遮罩再还原](../slides/15_maskgit_train.jpg)
+![MaskGIT 训练：随机遮罩再还原](../slides/15_maskgit_train.webp)
 
-![推理：全 mask → 保留高置信少数 → 迭代](../slides/16_maskgit_inference.jpg)
+![推理：全 mask → 保留高置信少数 → 迭代](../slides/16_maskgit_inference.webp)
 
 **训练**：
 
@@ -29,9 +29,9 @@
 
 ### Next-Scale／MUSE／VAR
 
-![先小图再放大：另一层 AR](../slides/17_next_scale_muse.jpg)
+![先小图再放大：另一层 AR](../slides/17_next_scale_muse.webp)
 
-![VAR：同一模型跨尺度接龙](../slides/18_var_visual_ar.jpg)
+![VAR：同一模型跨尺度接龙](../slides/18_var_visual_ar.webp)
 
 - **Next-scale prediction**：先低分辨率 token 图，再据此生成更高清——「草图→细节」（猫下围棋／西洋棋逐步变清）。**MUSE** 等可在 256 再用 MaskGIT 扩到 512。  
 - **VAR（Visual Autoregressive Modeling）**：跨尺度也用 **同一组参数** end-to-end——尺度间 AR × 尺度内 AR。  
@@ -39,9 +39,9 @@
 
 ## 7. 离散 Token 的天花板与 Continuous Token
 
-![离散量化限制画质上限](../slides/19_discrete_token_ceiling.jpg)
+![离散量化限制画质上限](../slides/19_discrete_token_ceiling.webp)
 
-![Continuous Token：向量值 Token](../slides/20_continuous_tokens.jpg)
+![Continuous Token：向量值 Token](../slides/20_continuous_tokens.webp)
 
 画质要求升高后，离散码本成瓶颈：失真来自 **Token 表示力**，不是接龙模型不够大。蒙娜丽莎经某 16×16、8192 码本 tokenizer 还原：脸歪、皱纹怪——「一两年前可接受，今天不行」。
 
@@ -51,7 +51,7 @@
 
 ## 8. 连续目标为何难接龙：MSE 对不上分布
 
-![MSE 把分布压成单点均值](../slides/21_mse_fails_for_distribution.jpg)
+![MSE 把分布压成单点均值](../slides/21_mse_fails_for_distribution.webp)
 
 离散时：输出词表分布，与 one-hot 真值算 **Cross-Entropy**——天然对齐 **分布**。
 

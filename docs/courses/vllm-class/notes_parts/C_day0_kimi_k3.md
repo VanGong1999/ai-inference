@@ -34,7 +34,7 @@
 - **PDL（Programmatic Dependent Launch）**：让两个 kernel 部分重叠，而不是严格串行启动。
 - **DSpark**：Inferact 训的投机 / 解码侧权重。开源 K3 **没有原生 MTP**，所以才需要另训一份。
 
-![标题](../slides/C_ppt_01.jpg)
+![标题](../slides/C_ppt_01.webp)
 
 *官方课件第 1 页。目标句是把 K3 做到 **460 tok/s**。*
 
@@ -42,25 +42,25 @@
 
 ## 第 1 章 架构与性能概览 `[0:00:00]` – `[0:12:00]`
 
-![Architecture Overview 章节页](../slides/C_ppt_02.jpg)
+![Architecture Overview 章节页](../slides/C_ppt_02.webp)
 
 *官方课件第 2 页。*
 
-![架构图](../slides/C_ppt_03.jpg)
+![架构图](../slides/C_ppt_03.webp)
 
 *官方课件第 3 页。图来自 K3 官方博客。口播对比前代：相对 K2（以及更早的预览），注意力由原来的 MLA 变成 **MLA + KDA**，MLA 上也有一些小修改；MoE 侧引入 **LatentMoE**。层数由原来的 **61 层变为 93 层**，总参数量和激活参数量都明显增加，上下文也更长，这得益于 KDA 与 MLA 的混合注意力，并且 K3 **原生支持多模态输入**。层栈细节以图为准，不从像素补未念出的宽度。*
 
-![Performance](../slides/C_ppt_04.jpg)
+![Performance](../slides/C_ppt_04.webp)
 
 *官方课件第 4 页。他们重点优化大家更看重的 **单并发** 场景。口播读出的数字是：某一档并行（ASR 作「TPR」，结合后面「更大 scale 用 TP16」，很可能是 **TP8**，但不把音节写死）在投机 / DSpark 一侧为 1 时，大约 **110 多 tok/s**；训了 DSpark 之后可以到约 **410**；更大 scale 例如 **TP16 可以到 464**。这与标题里的 **460 tok/s** 对应。具体命令、硬件和是否开投机，以 recipe 和这篇性能页为准，口播声明这些曲线都可以用 recipe 里的命令复现。*
 
-![LatentMoE：减少通信](../slides/C_ppt_05.jpg)
+![LatentMoE：减少通信](../slides/C_ppt_05.webp)
 
 *官方课件第 5 页。普通 MoE 是 hidden 经 router 分发给不同 expert 再合起来，通信量一直偏大。LatentMoE 的做法是：在入口先对 hidden 做一次降维（口播举例从 512 降到 256，这是讲解用的数量级，不以它代替论文里的真实宽度），数据量变小，计算和通信都下降，出口再升维，恢复原来的宽度。*
 
 现场有人问降维和不降维有没有对比收益。回答是：这是模型本身的设计，要看 **K3 技术报告**，以及更早那篇相关论文（口播提到是 NVIDIA 此前的工作）。共享专家这边没有做降维，只有普通 / routed 专家做了；加上这些线性层之后，在 TP 时会多出一些开销，需要和别的计算掩盖或做融合，后面由朱泳晔展开。
 
-![Kimi Delta Attention](../slides/C_ppt_06.jpg)
+![Kimi Delta Attention](../slides/C_ppt_06.webp)
 
 *官方课件第 6 页。数学说明指向 https://zhiyuan1i.github.io/posts/kda-mathematics 。口播只把 level idea 讲清楚：维护一个状态 \(S_t\)，新 token 进来时先对上一步状态做衰减（衰减还和当前 token 的 K 有关），再加上当前的贡献，注意力输出类似 \(S_t\) 乘 Q。细节请看课件上的公式和那篇博客，主讲说自己不打算把数学讲到同一深度。本场重点是：线性 / KDA 给 Infra 带来了哪些挑战、他们如何解决。*
 
@@ -76,37 +76,37 @@
 
 KDA 维护的是一个状态，而不是全注意力里那种随序列增长的 KV。口播用「vLLM is a popular inference engine」这类前缀举例：走到后面的 token 时，前面的状态已经被 **原地覆盖**。好处是不用再维护随长度增长的 KV，HBM 压力和计算复杂度都更小；坏处是打破了 vLLM 原来的假设——缓存总是随序列连续增长，并且已经写下的内容不会被后面的 token 改掉。于是内存管理和前缀缓存都要重做。
 
-![状态无法回滚](../slides/C_ppt_07.jpg)
+![状态无法回滚](../slides/C_ppt_07.webp)
 
 *官方课件第 7 页。页码印的是 8。核心挑战：states can’t be rolled back to represent a prefix。*
 
 图上的例子是前缀从 “vLLM” 扩成 “vLLM is” 再扩成 “vLLM is a”：先前写好的 KDA 状态会被覆盖。课件引用一句：**SSM's modeling win complicates their systems win.**
 
-![这打破了 vLLM 的假设](../slides/C_ppt_08.jpg)
+![这打破了 vLLM 的假设](../slides/C_ppt_08.webp)
 
 *官方课件第 8 页。vLLM 默认 KV cache 连续增长、只追加。线性状态则不然，因此要重新做两件事：memory management 和 prefix caching。*
 
-![Hybrid Memory Allocator 的两种视图](../slides/C_ppt_09.jpg)
+![Hybrid Memory Allocator 的两种视图](../slides/C_ppt_09.webp)
 
 *官方课件第 9 页。同一块 `KVCacheTensor`（Shared）上，Attention View 看到的是 Key/Value 页，Mamba View 看到的是 Conv/SSM 页，page size 对齐。口播的说法是：底层永远申请同一类 tensor，上层再把它解释成 QKV，或解释成 Mamba / KDA 状态。*
 
-![按 LCM 切页，避免碎片](../slides/C_ppt_10.jpg)
+![按 LCM 切页，避免碎片](../slides/C_ppt_10.webp)
 
 *官方课件第 10 页。*
 
 把内存切成大小为所有分配尺寸最小公倍数的页，例如 LCM(X, Y, Z) = 6 KB。然后再无碎片地切开：Full Attention 若是 1 KB，则一页里放 6 个；滑动窗口 2 KB，放 3 个；Mamba 3 KB，放 2 个。
 
-![对齐 Attention 与 Mamba 的 page 大小](../slides/C_ppt_11.jpg)
+![对齐 Attention 与 Mamba 的 page 大小](../slides/C_ppt_11.webp)
 
 *官方课件第 11 页。四步：先算两类原始大小（通常不相等）→ 把 attention 的 `block_size` 调到能装下 Mamba → 若仍不等就 pad Mamba 页 → 保证每组 KV cache 的 `page_size_bytes` 相同。目标是 attention >= mamba，最终 Size Aligned。口播补充：KDA / Mamba 一类往往比 attention 大很多，所以是把 attention 的页不断向上扩，直到刚好不小于对方；多出来的用一点 padding。可能会浪费例如约 **12%** 的内存，但管理会方便很多，于是可以只用一个统一的 allocator。*
 
-![Hybrid KV Cache Manager](../slides/C_ppt_12.jpg)
+![Hybrid KV Cache Manager](../slides/C_ppt_12.webp)
 
 *官方课件第 12 页。`KVCacheManager` 下面有 Unitary 与 Hybrid 两套 `KVCacheCoordinator`（以及 NoPrefixCache）。Hybrid 再分出 FullAttention Manager、MambaManager、SlidingWindow 等单类型管理器。K3 用的是 Hybrid coordinator；以后若有新的缓存种类，主要是加一个 manager，再在 coordinator 里补对应逻辑。*
 
 现场有人问：Mamba 这类状态更新模型，能不能和自回归模型一样复用 KV 前缀？回答是 **可以**，只要把状态按照下面的 block 对齐规则存下来。
 
-![Block-aligned Scheduling](../slides/C_ppt_13.jpg)
+![Block-aligned Scheduling](../slides/C_ppt_13.webp)
 
 *官方课件第 13 页。这是 Mamba / 线性注意力在 vLLM 里做前缀缓存的办法。*
 
@@ -118,17 +118,17 @@ KDA 维护的是一个状态，而不是全注意力里那种随序列增长的 
 
 ## 第 3 章 大状态、部分命中，以及投机与低时延 `[0:36:00]` 起
 
-![现有对齐的弱点](../slides/C_ppt_14.jpg)
+![现有对齐的弱点](../slides/C_ppt_14.webp)
 
 *官方课件第 14 页。*
 
 要对齐不同 KV cache group 的 page 大小。如果一种 cache 比另一种大很多，较小的那种可能被迫用很大的 `block_size` 去对齐。K3 上，**KDA 状态大约比 MLA cache 大 600 倍**，DP 情况下 block size 会到 **6k+ token**，前缀缓存变得很低效：典型模型几乎每个 block 边界都能命中，而 K3 若共享前缀大约 5k，一个 6k+ 的 block 就 **命中不了**，只能频繁重算。
 
-![最值得缓存的是什么](../slides/C_ppt_15.jpg)
+![最值得缓存的是什么](../slides/C_ppt_15.webp)
 
 *官方课件第 15 页。最有价值的是 **System Prompt**，以及 **每一轮的边界**。多轮对话会把历史回传给服务，真正值得留下来的往往就是这两处。把它们存住，就能在真实用量里明显提高命中、减轻缓存压力。*
 
-![Partial Cache Hit](../slides/C_ppt_16.jpg)
+![Partial Cache Hit](../slides/C_ppt_16.webp)
 
 *官方课件第 16 页。vLLM RFC **#45702**（Moonshot 提出，他们集成进框架；K3 相关公众号 / 文章里也提到过这个设计）：引入 `hash_block_size`，让命中粒度从 `block_size` 里解耦。例子：`block_size = 6`，`hash_block_size = 2`。*
 
@@ -142,27 +142,27 @@ Request A 写入时既注册整块 hash `H0 = hash([a b c d e f])`，也注册�
 - 已端到端支持，欢迎试用和反馈；在 K3 上命中提升应该会非常明显。当时这个能力要 **手动打开**。
 - 开投机解码时，每个投机出来的 token 都要存一份状态，因为线性状态不能像全注意力那样轻松 rollback。
 
-![Marconi-style 选择性保留](../slides/C_ppt_17.jpg)
+![Marconi-style 选择性保留](../slides/C_ppt_17.webp)
 
 *官方课件第 17 页。标题是 Marconi-style selective retention。口播把「小巧思」讲成：用来解决 **system prompt 如何命中**。检测方式很简单——当下一个请求到来时，如果发现 **MLA 命中了、KDA 没有命中**，就说明灰色这段有缓存价值。原来按对齐模式可能一次 forward 切成 8 份，而 system prompt 的边界落在第 6 份，当时没能力单独存下来；第二次命中时，就把切分改成只切到第 6 份，把这个状态存住。动画以原页为准。还有一些边角问题当场没有展开。*
 
-![另外两个坑](../slides/C_ppt_18.jpg)
+![另外两个坑](../slides/C_ppt_18.webp)
 
 *官方课件第 18 页。全注意力和线性状态共用同一块物理 tensor，再加上 padding，复用时可能出现 NaN，**复用前要把 block 清零**。在 PD 分离里，清零这种 GPU 操作和 RDMA write 会有并发 / data race，需要更精细的时序设计。*
 
-![DSpark](../slides/C_ppt_19.jpg)
+![DSpark](../slides/C_ppt_19.webp)
 
 *官方课件第 19 页。标题指出权重 / 方案为 **Inferact/Kimi-K3-DSpark**。口播：他们给 decoder 引入了线性依赖，以提升接受率；blog 和 recipe 里有使用教程。汪志鹏插话：上一期直播专门介绍过 DSpark，是「Helen」同学讲的（ASR，拼写以那一期字幕 / 课件为准）。他们联调时也训了这份权重，**batch = 1 时加速将近 4 倍**，非常欢迎使用。训练用的框架口播作「pect」，训练和推理放在不同机器上，hidden 经「mon」传输——名称对不齐，请看 blog / 教程，不要把 ASR 写成框架名。*
 
-![低时延优化](../slides/C_ppt_20.jpg)
+![低时延优化](../slides/C_ppt_20.webp)
 
 *官方课件第 20 页。前面这些性能并不全来自算法，很大一块是朱泳晔和其他同学做的 kernel。优化主要针对 **小并发 / agent「越快越好」** 的场景。三条：非常激进地使用 **PDL**；小并发下把矩阵乘换成他们自己写的、更「激进」的实现，而不是直接用 NVIDIA 库里的算法；以及针对 Latent MoE 结尾的特殊优化。*
 
-![PDL](../slides/C_ppt_21.jpg)
+![PDL](../slides/C_ppt_21.webp)
 
 *官方课件第 21 页。没有 PDL 时两个 kernel 串行启动；并发小时，启动阶段会浪费不少资源。有了 PDL，可以在第一个 kernel 结束前就启动第二个，先做那些 **不依赖上一个 kernel 输出** 的事，例如算「该读第几个 token」这类 index，等数据写进 global memory 再做一次同步。等于把 GPU 能打满的都打满。现场汇总：PDL 大约贡献 **3%–4%**。插入位置要放在读取有依赖的数据之前，正确性可以保证；若重叠段把前一个 kernel 拖慢，两端加起来也可能变慢，性能要按 kernel 实测。*
 
-![Latent MoE Tail](../slides/C_ppt_22.jpg)
+![Latent MoE Tail](../slides/C_ppt_22.webp)
 
 *官方课件第 22 页。融合 routed experts 和 shared experts 的 reduction；并把 latent up projection **按列切分**，避免把计算复制一份。*
 
@@ -175,7 +175,7 @@ Request A 写入时既注册整块 hash `H0 = hash([a b c d e f])`，也注册�
 
 这一块本身大约有 **20%–30%** 的提升，在小 batch 端到端里也很明显。现场汇总时，MoE 相关大约 **9%–10%**，他们为小并发专门写的矩阵乘大约 **7%–8%**。这些是口播里的量级，换负载要重测。
 
-![参考](../slides/C_ppt_23.jpg)
+![参考](../slides/C_ppt_23.webp)
 
 *官方课件第 23 页。除了前面已列出的 blog、recipe、PR #50000、RFC #45702 和 DSpark 仓库，还有 MLSys 2025 poster、Kimi 官方博客、arXiv:2601.18089、KDA 数学说明、MoonshotAI/Kimi-Linear 与 Kimi-K3 仓库。主讲特别说 PR **#50000** 是个「靓号」，用 AI 扫这个 PR 的分支，大致能覆盖本场大多数内容，下面也还有一些 server issue / test 可以跟。直播没讲完的还有 KDA kernel、profiling 时看到的 CPU overhead、以及针对 DSpark 推理的更细优化，请看 blog。*
 

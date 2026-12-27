@@ -67,7 +67,7 @@
 
 ## 1. 开场：第 46 场、行程与议程
 
-![Office Hours 46 标题页](slides/01_title.jpg)
+![Office Hours 46 标题页](slides/01_title.webp)
 
 **Saša Zelenović** 开场：欢迎回到 **第 46** 场 Office Hours。中间「被迫」放了较长假，他其实不太愿意停，但回来很兴奋。近一个月他和 **Michael** 到处跑 Meetup：口播提到 **Austria、Poland、Sweden**，以及约在 **3/30** 的 **Boston** Meetup；前一晚 Michael 还在家乡 **Knoxville** 办了场。议程很满。
 
@@ -75,7 +75,7 @@
 
 本场主题：**vLLM-Omni**。嘉宾 **Gao Han** 从中国连线（口播约 **凌晨 2 点**），是 Omni 项目 committer；类似内容曾在 **Hong Kong Meetup** 讲过、反响很好。因停更约一个半月，Michael 需要一口气过完 **三个** vLLM 正式版。
 
-![近两周更新与下场预告](slides/02_whats_new_upcoming.jpg)
+![近两周更新与下场预告](slides/02_whats_new_upcoming.webp)
 
 投影片「Upcoming」日程（**以屏幕为准**）：
 
@@ -95,7 +95,7 @@
 
 ## 2. vLLM 是什么：生态速览
 
-![What is vLLM 生态总览](slides/03_what_is_vllm.jpg)
+![What is vLLM 生态总览](slides/03_what_is_vllm.webp)
 
 **Michael Goin** 接手：先快速回顾「什么是 vLLM」，再过博客与三连 release，最后交给 Han。
 
@@ -131,7 +131,7 @@ vllm serve deepseek-ai/DeepSeek-V3.2 -tp 8
 
 ### 3.1 P-EAGLE：并行投机解码
 
-![P-EAGLE 博客页](slides/04_p_eagle.jpg)
+![P-EAGLE 博客页](slides/04_p_eagle.webp)
 
 链接：**vllm.ai/blog/p-eagle**。
 
@@ -139,7 +139,7 @@ vllm serve deepseek-ai/DeepSeek-V3.2 -tp 8
 
 ### 3.2 Model Runner V2
 
-![Model Runner v2](slides/05_model_runner_v2.jpg)
+![Model Runner v2](slides/05_model_runner_v2.webp)
 
 链接：**vllm.ai/blog/mrv2**。
 
@@ -151,7 +151,7 @@ vllm serve deepseek-ai/DeepSeek-V3.2 -tp 8
 
 ### 3.3 从 vLLM 抽取 Hidden States
 
-![Extracting hidden states](slides/06_extract_hidden_states.jpg)
+![Extracting hidden states](slides/06_extract_hidden_states.webp)
 
 链接：**vllm.ai/blog/extract-hidden-states**。
 
@@ -159,7 +159,7 @@ vllm serve deepseek-ai/DeepSeek-V3.2 -tp 8
 
 ### 3.4 Gemma 4 Day-0 四硬件齐发
 
-![Gemma 4 on vLLM](slides/07_gemma4.jpg)
+![Gemma 4 on vLLM](slides/07_gemma4.webp)
 
 链接：**vllm.ai/blog/gemma4**。
 
@@ -167,13 +167,13 @@ vllm serve deepseek-ai/DeepSeek-V3.2 -tp 8
 
 ### 3.5 WideEP 容错（AnyScale × Ray Serve LLM）
 
-![WideEP Fault Tolerance](slides/08_wideep_fault_tolerance.jpg)
+![WideEP Fault Tolerance](slides/08_wideep_fault_tolerance.webp)
 
 AnyScale 博客讲 **elastic EP**、跨 **DP groups** 的韧性：几十张 GPU 上挂掉一张时如何继续服务、再平衡。口播推荐对 **WideEP / YDP** 基础设施感兴趣的人精读。
 
 ### 3.6 TurboQuant：KV cache 压缩
 
-![TurboQuant](slides/09_turboquant.jpg)
+![TurboQuant](slides/09_turboquant.webp)
 
 Michael 本人也参与量化方向。社区在发布后很快有插件/外挂打通；上游树内集成在推进（屏幕相关讨论/PR 线索含 **#38479** 等；口播也点到）。目标：无需额外依赖就能跑 **TurboQuant** 这类 KV 压缩，并支撑「能压到多低」的研究。
 
@@ -183,7 +183,7 @@ Michael 本人也参与量化方向。社区在发布后很快有插件/外挂�
 
 ### 4.1 v0.17
 
-![v0.17 What's new](slides/10_v017_whats_new.jpg)
+![v0.17 What's new](slides/10_v017_whats_new.webp)
 
 屏幕横幅（**以屏幕为准**）：**🎉 699 commits from 272 contributors, including 48 new contributors! 🎉**
 
@@ -199,7 +199,7 @@ Michael 本人也参与量化方向。社区在发布后很快有插件/外挂�
 
 ### 4.2 v0.18
 
-![v0.18 What's new](slides/11_v018_whats_new.jpg)
+![v0.18 What's new](slides/11_v018_whats_new.webp)
 
 屏幕横幅：**🎉 445 commits from 213 contributors, including 61 new contributors! 🎉**（口播约「450」——**以屏幕 445 为准**）。
 
@@ -214,7 +214,7 @@ Michael 本人也参与量化方向。社区在发布后很快有插件/外挂�
 
 ### 4.3 v0.19
 
-![v0.19 What's new](slides/12_v019_whats_new.jpg)
+![v0.19 What's new](slides/12_v019_whats_new.webp)
 
 屏幕横幅：**🎉 448 commits from 197 contributors, including 54 new contributors! 🎉**
 
@@ -235,9 +235,9 @@ Michael 收束：感谢社区写详尽 issue；三连讲完，交给 **Han** 深
 
 ## 5. 专题交接：Intro to vLLM-Omni
 
-![Special topic 标题](slides/13_special_topic_omni.jpg)
+![Special topic 标题](slides/13_special_topic_omni.webp)
 
-![About us：维护者](slides/14_about_maintainers.jpg)
+![About us：维护者](slides/14_about_maintainers.webp)
 
 **Gao Han** 确认音频后开讲：感谢邀请；人在 **Hong Kong**，接近午夜但仍愿意讲。自我定位：vLLM-Omni **core maintainer**；同事还包括 **Roger Wang**（主仓与 Omni 双 committer）、**Hongsheng Liu**（屏幕 About us）。
 
@@ -249,11 +249,11 @@ Michael 收束：感谢社区写详尽 issue；三连讲完，交给 **Han** 深
 
 ## 6. Omni 总览：Stage、目标与三类模型
 
-![Omni overview 大海报](slides/15_omni_overview_poster.jpg)
+![Omni overview 大海报](slides/15_omni_overview_poster.webp)
 
-![Our Goal](slides/16_our_goal.jpg)
+![Our Goal](slides/16_our_goal.webp)
 
-![Omni-Modality 范围](slides/17_omni_modality_scope.jpg)
+![Omni-Modality 范围](slides/17_omni_modality_scope.webp)
 
 一句话：**主仓 vLLM 擅长文本生成**（即便输入是图/视频，输出仍主要是文本）；**vLLM-Omni** 要把能力推到**异构多模态生成**——图像、音频、视频等。
 
@@ -285,7 +285,7 @@ Michael 收束：感谢社区写详尽 issue；三连讲完，交给 **Han** 深
 
 ### 7.1 离线：`Omni` 类
 
-![Omni class API](slides/18_api_omni_class.jpg)
+![Omni class API](slides/18_api_omni_class.webp)
 
 设计原则：**尽量与主仓一致**。离线入口类名 **`Omni`**，用 HF repo id 初始化。
 
@@ -313,9 +313,9 @@ outputs = omni.generate("A cup of coffee on the table")
 
 ### 7.2 在线：`--omni` + OpenAI 兼容
 
-![Qwen3-Omni chat completions](slides/19_api_openai_qwen3_omni.jpg)
+![Qwen3-Omni chat completions](slides/19_api_openai_qwen3_omni.webp)
 
-![Qwen-Image generations](slides/20_api_openai_qwen_image.jpg)
+![Qwen-Image generations](slides/20_api_openai_qwen_image.webp)
 
 服务器侧与主仓几乎相同，关键是带上 **`--omni`**，让引擎走 Omni 路径：
 
@@ -341,7 +341,7 @@ curl -X POST http://localhost:8091/v1/images/generations \
 
 ### 7.3 Demo 入口
 
-![Serving demos](slides/21_serving_demos.jpg)
+![Serving demos](slides/21_serving_demos.webp)
 
 三块（屏幕）：
 
@@ -353,11 +353,11 @@ curl -X POST http://localhost:8091/v1/images/generations \
 
 ## 8. 模型覆盖、贡献者与安装
 
-![Broad model support 40+](slides/22_broad_model_support.jpg)
+![Broad model support 40+](slides/22_broad_model_support.webp)
 
-![Contributors](slides/23_contributors.jpg)
+![Contributors](slides/23_contributors.webp)
 
-![GitHub / 安装 / Stars](slides/24_github_install_stars.jpg)
+![GitHub / 安装 / Stars](slides/24_github_install_stars.webp)
 
 - 屏幕：**supports 40+ popular omni and diffusion model architectures (growing rapidly)**。
 - 点名品牌墙含：**Qwen-Omni / Qwen-Image**、**BAGEL**、**LongCat**、**Mistral**、**SD3**、**Wan**、**MiMo**、**Flux**、**StepFun**、**GLM**、**Ovis-Image** 等。
@@ -376,11 +376,11 @@ uv pip install vllm-omni
 
 ## 9. 系统走读：为何需要 Omni、AR vs DiT
 
-![Walkthrough goals](slides/25_walkthrough_goals.jpg)
+![Walkthrough goals](slides/25_walkthrough_goals.webp)
 
-![三类多模态骨干](slides/26_multimodality_model_types.jpg)
+![三类多模态骨干](slides/26_multimodality_model_types.webp)
 
-![AR vs DiT 对比表](slides/27_ar_vs_dit_comparison.jpg)
+![AR vs DiT 对比表](slides/27_ar_vs_dit_comparison.webp)
 
 走读目标：
 
@@ -423,15 +423,15 @@ uv pip install vllm-omni
 
 ## 10. 主架构、硬件插件与入口重构
 
-![Main architecture](slides/28_main_architecture.jpg)
+![Main architecture](slides/28_main_architecture.webp)
 
-![Hardware plugin](slides/29_hardware_plugin.jpg)
+![Hardware plugin](slides/29_hardware_plugin.webp)
 
-![Interface design / 入口重构](slides/30_interface_design_refactor.jpg)
+![Interface design / 入口重构](slides/30_interface_design_refactor.webp)
 
-![AR module design](slides/31_ar_module_design.jpg)
+![AR module design](slides/31_ar_module_design.webp)
 
-![Qwen3-Omni config YAML](slides/32_config_yaml_qwen3_omni.jpg)
+![Qwen3-Omni config YAML](slides/32_config_yaml_qwen3_omni.webp)
 
 主架构组件（屏幕）：
 
@@ -453,19 +453,19 @@ uv pip install vllm-omni
 
 ## 11. 原生拆分部署、流水线与 Async Chunk
 
-![Natively disaggregated serving](slides/33_natively_disagg_serving.jpg)
+![Natively disaggregated serving](slides/33_natively_disagg_serving.webp)
 
-![Qwen3-Omni pipeline stages](slides/34_pipeline_qwen3_omni_stages.jpg)
+![Qwen3-Omni pipeline stages](slides/34_pipeline_qwen3_omni_stages.webp)
 
-![Async Chunk 设计](slides/35_async_chunk_design.jpg)
+![Async Chunk 设计](slides/35_async_chunk_design.webp)
 
-![Async Chunk 组件](slides/36_async_chunk_components.jpg)
+![Async Chunk 组件](slides/36_async_chunk_components.webp)
 
-![Qwen3-Omni Async Chunk 指标](slides/37_async_chunk_qwen3_omni_metrics.jpg)
+![Qwen3-Omni Async Chunk 指标](slides/37_async_chunk_qwen3_omni_metrics.webp)
 
-![Qwen3-TTS 指标](slides/38_async_chunk_qwen3_tts_metrics.jpg)
+![Qwen3-TTS 指标](slides/38_async_chunk_qwen3_tts_metrics.webp)
 
-![多节点拆分扩展示意](slides/39_scaling_disagg_multinode.jpg)
+![多节点拆分扩展示意](slides/39_scaling_disagg_multinode.webp)
 
 ### 11.1 拆分与流水线
 
@@ -513,15 +513,15 @@ uv pip install vllm-omni
 
 ## 12. 加速矩阵与 Diffusion 模块
 
-![Omni 模型加速支持矩阵](slides/40_acceleration_support_matrix.jpg)
+![Omni 模型加速支持矩阵](slides/40_acceleration_support_matrix.webp)
 
-![Diffusion module design](slides/41_diffusion_module_design.jpg)
+![Diffusion module design](slides/41_diffusion_module_design.webp)
 
-![Diffusion 请求流](slides/42_diffusion_request_flow.jpg)
+![Diffusion 请求流](slides/42_diffusion_request_flow.webp)
 
-![Diffusion X2I 加速矩阵](slides/43_diffusion_accel_x2i.jpg)
+![Diffusion X2I 加速矩阵](slides/43_diffusion_accel_x2i.webp)
 
-![Diffusion X2V / X2A 加速矩阵](slides/44_diffusion_accel_x2v_x2a.jpg)
+![Diffusion X2V / X2A 加速矩阵](slides/44_diffusion_accel_x2v_x2a.webp)
 
 ### 12.1 Omni 侧功能矩阵（屏幕摘要）
 
@@ -550,15 +550,15 @@ X2I / X2V / X2A 大表用 ✅ / ❌ / 进行中标记各模型×技术组合（B
 
 ## 13. 总结、发版节奏与路线图
 
-![Summary](slides/45_summary.jpg)
+![Summary](slides/45_summary.webp)
 
-![Release schedule](slides/46_release_schedule.jpg)
+![Release schedule](slides/46_release_schedule.webp)
 
-![Community collaboration](slides/47_community_collaboration.jpg)
+![Community collaboration](slides/47_community_collaboration.webp)
 
-![Future roadmap](slides/48_future_roadmap.jpg)
+![Future roadmap](slides/48_future_roadmap.webp)
 
-![Networking / Slack / WeChat](slides/49_networking_slack_wechat.jpg)
+![Networking / Slack / WeChat](slides/49_networking_slack_wechat.webp)
 
 **Summary（屏幕五条）**：
 
@@ -590,7 +590,7 @@ X2I / X2V / X2A 大表用 ✅ / ❌ / 进行中标记各模型×技术组合（B
 
 ### 14.1 中途断线插话（约 32:50）
 
-![断线期间 Meet 画面](slides/52_video_reconnect_mid_qa.jpg)
+![断线期间 Meet 画面](slides/52_video_reconnect_mid_qa.webp)
 
 嘉宾短暂失联时，聊天区问题由 Michael 先答：
 
@@ -600,11 +600,11 @@ X2I / X2V / X2A 大表用 ✅ / ❌ / 进行中标记各模型×技术组合（B
 
 ### 14.2 收尾 Q&A（约 1:10:25）
 
-![Q&A 开始](slides/53_video_qa_start.jpg)
+![Q&A 开始](slides/53_video_qa_start.webp)
 
-![Open WebUI 相关讨论画面](slides/54_video_qa_openwebui.jpg)
+![Open WebUI 相关讨论画面](slides/54_video_qa_openwebui.webp)
 
-![继续讨论](slides/55_video_qa_discussion.jpg)
+![继续讨论](slides/55_video_qa_discussion.webp)
 
 音频一度「机器人音」——原来是 **Michael** 侧不稳定，不是 Han。恢复后双方致谢。
 
@@ -623,9 +623,9 @@ X2I / X2V / X2A 大表用 ✅ / ❌ / 进行中标记各模型×技术组合（B
 
 ## 15. 社区收尾
 
-![Get involved](slides/50_get_involved.jpg)
+![Get involved](slides/50_get_involved.webp)
 
-![Thank you](slides/51_thank_you.jpg)
+![Thank you](slides/51_thank_you.webp)
 
 Michael / Saša：感谢大家听满延长场；下周（**Apr 16 LLM Compressor**）见。Han 再次感谢。
 

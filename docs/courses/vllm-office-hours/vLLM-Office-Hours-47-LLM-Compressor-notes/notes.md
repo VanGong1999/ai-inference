@@ -70,7 +70,7 @@
 
 ## 1. 开场与嘉宾
 
-![Office Hours 47 标题页与嘉宾](slides/01_title.jpg)
+![Office Hours 47 标题页与嘉宾](slides/01_title.webp)
 
 **Saša Zelenović** 开场：欢迎大家「一周后再见」——上周是 **vLLM Omni** 专场，本周专题是 **LLM Compressor** 更新。他自嘲：搬到 vLLM 的 Google 幻灯片模板后，名字有时不再印在标题旁，但自己仍是 Red Hat **Technical Marketing**。同场嘉宾：
 
@@ -85,7 +85,7 @@
 
 ## 2. 后续 Office Hours 预告
 
-![近两周更新与后续 Office Hours](slides/02_whats_new_upcoming.jpg)
+![近两周更新与后续 Office Hours](slides/02_whats_new_upcoming.webp)
 
 投影片「What's new in the past two weeks?」分两栏：
 
@@ -110,7 +110,7 @@
 
 ## 3. vLLM 生态速览
 
-![What is vLLM 生态指标](slides/03_vllm_ecosystem.jpg)
+![What is vLLM 生态指标](slides/03_vllm_ecosystem.webp)
 
 **Michael Goin**：先确认大家知道 **vLLM**——生产环境 LLM 服务的事实标准之一，最受欢迎的开源推理引擎。
 
@@ -140,7 +140,7 @@ Michael 还预告：团队正在推一版大的 **0.20**，对接 **Torch 2.11**
 
 ### 4.1 Hugging Face：用 Codex + HF Jobs 做便宜 OCR 批处理
 
-![Codex and HF Jobs blog](slides/04_codex_hf_jobs.jpg)
+![Codex and HF Jobs blog](slides/04_codex_hf_jobs.webp)
 
 博客：https://huggingface.co/blog/nielsr/ocr-papers-jobs
 
@@ -148,7 +148,7 @@ Michael：Hugging Face 同事写了一篇很酷的文——他们给「papers ev
 
 ### 4.2 vLLM Korea Meetup 2026
 
-![vLLM Korea Meetup 2026](slides/05_korea_meetup.jpg)
+![vLLM Korea Meetup 2026](slides/05_korea_meetup.webp)
 
 博客：https://vllm.ai/blog/vllm-korea-meetup-2026
 
@@ -156,7 +156,7 @@ Michael：Hugging Face 同事写了一篇很酷的文——他们给「papers ev
 
 ### 4.3 Qwen3.6 发布
 
-![Qwen3.6 Release](slides/06_qwen36_release.jpg)
+![Qwen3.6 Release](slides/06_qwen36_release.webp)
 
 Recipes 入口（屏幕）：https://docs.vllm.ai/projects/recipes/en/latest/Qwen/Qwen3.5.html
 
@@ -168,9 +168,9 @@ Michael：就在当天，**Qwen** 放出 **Qwen3.6** 开源线的第一批——
 
 ## 5. 专题交接：LLM Compressor v0.10 议程
 
-![Today’s special topic](slides/07_special_topic.jpg)
+![Today’s special topic](slides/07_special_topic.webp)
 
-![Model Optimization with LLM Compressor v0.10 议程](slides/08_agenda_v010.jpg)
+![Model Optimization with LLM Compressor v0.10 议程](slides/08_agenda_v010.webp)
 
 **Kyle Sayers** 与 **Charles Hernandez** 自我介绍：同属 Red Hat AI Model Optimization，是 **LLM Compressor** 核心贡献者。
 
@@ -199,7 +199,7 @@ Release 标签：`github.com/vllm-project/llm-compressor/releases/tag/0.10.0`
 
 ## 6. LLM Compressor 在推理链路中的位置
 
-![LLM Compressor 管线示意](slides/09_llm_compressor_pipeline.jpg)
+![LLM Compressor 管线示意](slides/09_llm_compressor_pipeline.webp)
 
 屏幕两行定位：
 
@@ -218,15 +218,15 @@ Release 标签：`github.com/vllm-project/llm-compressor/releases/tag/0.10.0`
 
 ## 7. Layer-Sequential Calibration：为什么要 Offload
 
-![Layer-Sequential Calibration 总览](slides/10_layer_sequential_overview.jpg)
+![Layer-Sequential Calibration 总览](slides/10_layer_sequential_overview.webp)
 
-![AUX 附着第 1 个 Decoder Layer](slides/11_layer_sequential_aux1.jpg)
+![AUX 附着第 1 个 Decoder Layer](slides/11_layer_sequential_aux1.webp)
 
-![AUX 下移到第 2 层](slides/12_layer_sequential_aux2.jpg)
+![AUX 下移到第 2 层](slides/12_layer_sequential_aux2.webp)
 
-![AUX 下移到第 3 层](slides/13_layer_sequential_aux3.jpg)
+![AUX 下移到第 3 层](slides/13_layer_sequential_aux3.webp)
 
-![AUX 到达更深层 / 近 LM Head](slides/14_layer_sequential_aux4.jpg)
+![AUX 到达更深层 / 近 LM Head](slides/14_layer_sequential_aux4.webp)
 
 **Calibrate One Layer at a Time**（屏幕要点）：
 
@@ -243,7 +243,7 @@ Release 标签：`github.com/vllm-project/llm-compressor/releases/tag/0.10.0`
 
 ## 8. 从 Accelerate 迁到 compressed-tensors 原生 Offloading
 
-![Migration from Accelerate to CT-native Offloading](slides/15_migrate_ct_offloading.jpg)
+![Migration from Accelerate to CT-native Offloading](slides/15_migrate_ct_offloading.webp)
 
 屏幕 **Important**：
 
@@ -264,7 +264,7 @@ Kyle（过敏季嗓子不好）：旧 Accelerate 方案当年很香，直接挂�
 
 ## 9. Offload Cache 抽象与五种 Offload 模式
 
-![Offload Cache Base Class](slides/16_offload_cache_abstraction.jpg)
+![Offload Cache Base Class](slides/16_offload_cache_abstraction.webp)
 
 核心抽象：**Offload Cache**（ABC）
 
@@ -287,7 +287,7 @@ def offload(self, tensor: torch.Tensor | None) -> torch.Tensor:
     return send_tensors(tensor, device=self.offload_device, copy=False)
 ```
 
-![Offload Modes for Large Models](slides/17_offload_modes.jpg)
+![Offload Modes for Large Models](slides/17_offload_modes.webp)
 
 **五种形态（屏幕两行）**：
 
@@ -309,7 +309,7 @@ def offload(self, tensor: torch.Tensor | None) -> torch.Tensor:
 
 ## 10. 代码：`auto_offload` 单进程与分布式
 
-![Loading Models with auto_offload](slides/18_auto_offload_single.jpg)
+![Loading Models with auto_offload](slides/18_auto_offload_single.webp)
 
 ```python
 from compressed_tensors.offload import offloaded_model
@@ -325,7 +325,7 @@ with offloaded_model():
 - **`device_map="auto_offload"`**：走 CT 路径  
 - **`offload_folder`**：磁盘 offload 时新 tensor 的落盘目录  
 
-![Loading Distributed Models with auto_offload](slides/19_auto_offload_distributed.jpg)
+![Loading Distributed Models with auto_offload](slides/19_auto_offload_distributed.webp)
 
 ```python
 from compressed_tensors.offload import dist_init, offloaded_model
@@ -345,23 +345,23 @@ with offloaded_model():  # enables CT offloading
 
 ## 11. DDP：为什么需要、与 Sequential Onloading 如何配合
 
-![DDP 章节页](slides/20_ddp_section.jpg)
+![DDP 章节页](slides/20_ddp_section.webp)
 
 **Charles Hernandez**：v0.10 大做原生 offload，一大动机就是解锁 **DDP**。极大模型量化曾经要 **一整天**；无论对内发模型还是对外可用性，都必须加速。
 
-![Sequential Onloading + DDP（动画起始）](slides/21_sequential_ddp_1.jpg)
+![Sequential Onloading + DDP（动画起始）](slides/21_sequential_ddp_1.webp)
 
-![Sequential Onloading + DDP：模块 onload](slides/22_sequential_ddp_2.jpg)
+![Sequential Onloading + DDP：模块 onload](slides/22_sequential_ddp_2.webp)
 
-![Sequential Onloading + DDP：双卡前向](slides/23_sequential_ddp_3.jpg)
+![Sequential Onloading + DDP：双卡前向](slides/23_sequential_ddp_3.webp)
 
-![Sequential Onloading + DDP：通信步](slides/24_sequential_ddp_4.jpg)
+![Sequential Onloading + DDP：通信步](slides/24_sequential_ddp_4.webp)
 
-![Sequential Onloading + DDP：assign 量化](slides/25_sequential_ddp_5.jpg)
+![Sequential Onloading + DDP：assign 量化](slides/25_sequential_ddp_5.webp)
 
-![Sequential Onloading + DDP：写回前](slides/26_sequential_ddp_6.jpg)
+![Sequential Onloading + DDP：写回前](slides/26_sequential_ddp_6.webp)
 
-![Sequential Onloading + DDP：量化结果写回 offload](slides/27_sequential_ddp_7.jpg)
+![Sequential Onloading + DDP：量化结果写回 offload](slides/27_sequential_ddp_7.webp)
 
 （投影片 **21–27** 为同一主题动画的多帧：模块在 **CPU/Disk offload** 与 **GPU0 / GPU1** 之间 onload、跑激活、通信、写回量化结果。Charles 笑称：他和 Kyle **故意没对齐**画图风格，和前面 Sequential Calibration 图「各画各的」。）
 
@@ -378,7 +378,7 @@ with offloaded_model():  # enables CT offloading
 
 ## 12. GPTQ + DDP 通信图
 
-![GPTQ + DDP](slides/28_gptq_ddp.jpg)
+![GPTQ + DDP](slides/28_gptq_ddp.webp)
 
 口播（Charles）：**GPTQ** 是他们在 **v0.10** 里先收完的一条；其它算法后来也补齐。
 
@@ -395,7 +395,7 @@ with offloaded_model():  # enables CT offloading
 
 ## 13. AutoRound + DDP 通信图
 
-![Autoround + DDP](slides/29_autoround_ddp.jpg)
+![Autoround + DDP](slides/29_autoround_ddp.webp)
 
 **AutoRound**：累积的是 **gradient**，需要跨 rank **All-Reduce**。
 
@@ -405,7 +405,7 @@ with offloaded_model():  # enables CT offloading
 
 ## 14. AWQ + DDP 通信图
 
-![AWQ + DDP](slides/30_awq_ddp.jpg)
+![AWQ + DDP](slides/30_awq_ddp.webp)
 
 **AWQ** 最绕：
 
@@ -420,7 +420,7 @@ with offloaded_model():  # enables CT offloading
 
 ## 15. DDP 示例代码（Qwen3-30B-A3B AWQ）
 
-![DDP Example 代码](slides/31_ddp_example_code.jpg)
+![DDP Example 代码](slides/31_ddp_example_code.webp)
 
 屏幕标注 **1 / 2 / 2.5 / 3.5**（Charles 口播对照）：
 
@@ -443,7 +443,7 @@ with offloaded_model():  # enables CT offloading
 
 ## 16. DDP Speedups 表（以屏幕为准）
 
-![DDP Speedups](slides/32_ddp_speedups.jpg)
+![DDP Speedups](slides/32_ddp_speedups.webp)
 
 **重要**：下表数字全部来自投影片；这是 **量化作业墙钟时间 / 显存**，**不是**推理 Acceptance Rate，也**不要**把「Time 变小」误读成「模型推理加速比」。加速比 = 单卡时间 ÷ 多卡时间（同模型同算法）。
 
@@ -489,7 +489,7 @@ with offloaded_model():  # enables CT offloading
 
 ## 17. Next Steps：v0.11+ Roadmap
 
-![Next Steps / Q2 2026 Roadmap](slides/33_next_steps_roadmap.jpg)
+![Next Steps / Q2 2026 Roadmap](slides/33_next_steps_roadmap.webp)
 
 屏幕 **v0.11 and beyond**（另有 GitHub issue 标题形如 **Q2 2026 Roadmap (WIP) #2624**）：
 
@@ -566,7 +566,7 @@ Michael：同意。
 
 ### 收束与招聘
 
-![Get involved with the vLLM Community](slides/34_get_involved.jpg)
+![Get involved with the vLLM Community](slides/34_get_involved.webp)
 
 Michael：感谢听众与生态参与者。加入 **`slack.vllm.ai`**——有 **LLM Compressor** 频道可直接问 Kyle / Charles，还有 **sig-quantization** 讨论 vLLM / Compressor / 其它集成。Red Hat **在招人**。
 
@@ -574,7 +574,7 @@ Saša 追问招什么？Michael：runtime（vLLM）、**LLM Compressor / Specula
 
 下次：**两周后 April 30**（性能 triage 专场）。
 
-![Thank you](slides/35_thank_you.jpg)
+![Thank you](slides/35_thank_you.webp)
 
 （收尾页：Thank you, and see you next week! ——仅作收束，不作为问答配图。）
 

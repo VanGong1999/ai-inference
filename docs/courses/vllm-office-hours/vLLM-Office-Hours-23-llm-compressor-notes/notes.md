@@ -30,14 +30,14 @@
 - 这是 vLLM 双周 Office Hours，第 23 期。主讲人：**Kyle Sayers**（原 Neural Magic 第一位本科实习生，后转正，随收购加入 Red Hat）和 **Rahul Tuli**（加入 Neural Magic 约 4 年，此前做模式识别研究）。**Michael Goin** 负责介绍 vLLM 的项目进展。
 - 会议鼓励随时打断提问。录像会发到 YouTube 和 LinkedIn，幻灯片链接在视频简介里。会后可以继续在 vLLM Developer Slack 和 Discord 讨论。
 
-![本期议程](images/01_whats_new.jpg)
+![本期议程](images/01_whats_new.webp)
 *▲ 03:45 本期议程：vLLM v0.8.3 更新（Llama 4 Day 0 支持、V1 引擎支持混合注意力窗口、CUTLASS FP8 Grouped GEMM）、今日主题、下期预告（4 月 24 日 Google TPU 团队讲 vLLM 在 TPU 上的性能），以及 5 月 7 日纽约 Meetup。*
 
 ---
 
 ## 第 1 部分：vLLM 概览与 Red Hat 的贡献（05:00–09:10）
 
-![About vLLM](images/02_about_vllm.jpg)
+![About vLLM](images/02_about_vllm.webp)
 *▲ 05:30 vLLM 简介：开源模型服务事实上的标准。*
 
 要点：
@@ -49,20 +49,20 @@
 - **应用层**：Tool Calling、结构化输出。
 - **并行方式**：张量、流水线、专家、数据并行，支持多机部署。
 
-![Red Hat 对 vLLM 的贡献](images/03_redhat_contrib.jpg)
+![Red Hat 对 vLLM 的贡献](images/03_redhat_contrib.webp)
 *▲ 07:40 Red Hat（Neural Magic）是 vLLM 最大的商业贡献者之一：推理 kernel（Marlin、Machete、CUTLASS 等）、torch.compile 集成、降低系统开销（V1 重构）、生产特性（Prometheus 指标、Grafana 看板），以及 compressed-tensors 格式和 LLM Compressor。*
 
-![Red Hat AI 中的 vLLM](images/04_redhat_ai.jpg)
+![Red Hat AI 中的 vLLM](images/04_redhat_ai.webp)
 *▲ 08:55 vLLM 是 Red Hat AI 产品（OpenShift AI、RHEL AI）的核心推理服务器，“用一个平台在各种加速器上运行任意模型”。*
 
 ---
 
 ## 第 2 部分：vLLM v0.8.3 发布要点（09:10–13:05）
 
-![v0.8.3 第一页](images/05_v083_part1.jpg)
+![v0.8.3 第一页](images/05_v083_part1.webp)
 *▲ 09:20 v0.8.3：来自 100 多位贡献者，其中 38 位是新人。*
 
-![v0.8.3 第二页](images/06_v083_part2.jpg)
+![v0.8.3 第二页](images/06_v083_part2.webp)
 *▲ 11:30 API、文档和硬件方面的更新。*
 
 | 方向 | 更新内容 |
@@ -78,7 +78,7 @@
 
 ## 第 3 部分：Llama 4 支持（13:05–15:30）
 
-![Llama 4](images/07_llama4.jpg)
+![Llama 4](images/07_llama4.webp)
 *▲ 13:20 Llama 4 Day 0 支持。左：Meta 官方 FP8 checkpoint 就是用 LLM Compressor 做的；右上：Maverick 部署命令；右下：吞吐对比。*
 
 幻灯片上的部署命令（原样保留）：
@@ -105,24 +105,24 @@ VLLM_DISABLE_COMPILE_CACHE=1 vllm serve \
 - 社区对 Llama 4 在不同平台上的质量有争议，而 vLLM 被当作“模型应有行为”的参考实现。FP8 版本相对未量化模型**几乎不掉点**，所以用 FP8 部署“几乎是不用犹豫的选择”。
 - 吞吐图显示 **Maverick-FP8 的输出 token 吞吐明显高于 DeepSeek-R1**。如果两者在你的场景中效果相当，Maverick 的架构更省钱。
 
-![1000 位贡献者](images/08_contributors.jpg)
+![1000 位贡献者](images/08_contributors.webp)
 *▲ 15:00 vLLM 达到 1000 位独立代码贡献者（录制当天早上刚达成）。*
 
 ---
 
 ## 第 4 部分：为什么要优化模型（Rahul，16:00–25:40）
 
-![本讲不讲什么](images/09_not_about.jpg)
+![本讲不讲什么](images/09_not_about.webp)
 *▲ 16:40 本讲不是各种优化技术的深入教程，而是简要介绍何时、为何、如何用 LLM Compressor 优化模型，以便在 vLLM 上更高效地推理。*
 
 ### 4.1 模型增长远快于显存增长
 
-![模型规模 vs GPU 显存](images/10_model_vs_gpu_growth.jpg)
+![模型规模 vs GPU 显存](images/10_model_vs_gpu_growth.webp)
 *▲ 17:20 来自 2024 年 NVIDIA GTC 的图：最大的 MoE 模型约 1.8T 参数，而当时最大的 GPU（Blackwell B200）只有 192GB。需要高效的算法和系统来弥补这个差距。*
 
 ### 4.2 显存账：Llama 4 需要几张卡？
 
-![显存计算表](images/11_memory_table.jpg)
+![显存计算表](images/11_memory_table.webp)
 *▲ 18:20 按“参数量 × 每参数字节数”估算权重显存，以 80GB 卡计。*
 
 | 模型 | 精度 | 权重大小 | 所需 80GB GPU |
@@ -141,7 +141,7 @@ VLLM_DISABLE_COMPILE_CACHE=1 vllm serve \
 
 ### 4.3 收益二：加速线性层
 
-![加速线性层](images/12_accelerate_layers.jpg)
+![加速线性层](images/12_accelerate_layers.webp)
 *▲ 23:30 左：2:4 结构化稀疏（每 4 个参数中有 2 个为 0 时，GPU 可提供 2 倍 FLOPs、省约 40% 显存，再加上 FP8 W8A8 可以最大化 H100 性能）；右：Llama 3.1 70B 在 4×A100 上的平均 TPOT（越低越好），对比 w16a16、w4a16、w8a8。*
 
 加速的两个来源：
@@ -152,13 +152,13 @@ VLLM_DISABLE_COMPILE_CACHE=1 vllm serve \
 
 ### 4.4 收益三：精度几乎不降
 
-![DeepSeek-R1 量化评测](images/13_deepseek_r1_evals.jpg)
+![DeepSeek-R1 量化评测](images/13_deepseek_r1_evals.webp)
 *▲ 24:20 DeepSeek-R1-Distill-Llama-70B 量化后的推理评测（pass@1）：AIME 中 BF16 为 67.8、FP W8A8 为 69.2、INT W8A8 为 67.8、INT W4A16 为 65.6；MATH-500 均约 95；GPQA Diamond 为 65.6 / 65.2 / 65.0 / 64.0。*
 
 - 精细的量化手段可以让大多数模型达到约 **99% 的精度恢复**。
 - 少数任务上量化后反而更好，讲者认为量化起到了一定**正则化**作用。
 
-![小结](images/14_why_optimize_summary.jpg)
+![小结](images/14_why_optimize_summary.webp)
 *▲ 25:10 为什么要优化：①降低显存需求（多出的显存可以给 KV Cache）；②加速线性层；③精细量化对模型质量影响可以忽略。*
 
 ---
@@ -167,7 +167,7 @@ VLLM_DISABLE_COMPILE_CACHE=1 vllm serve \
 
 ### 5.1 第一步：回答两个关键问题
 
-![Step 1](images/15_step1_questions.jpg)
+![Step 1](images/15_step1_questions.webp)
 *▲ 29:15 问题 1：在线推理还是离线推理？问题 2：用的是哪一代 GPU？*
 
 **问题 1：在线还是离线？**
@@ -184,7 +184,7 @@ VLLM_DISABLE_COMPILE_CACHE=1 vllm serve \
 
 ### 5.2 第二步：选择量化方案
 
-![Step 2](images/16_step2_scheme.jpg)
+![Step 2](images/16_step2_scheme.webp)
 *▲ 33:20 根据场景选择量化方案。*
 
 | | 在线推理 | 离线推理 |
@@ -206,7 +206,7 @@ VLLM_DISABLE_COMPILE_CACHE=1 vllm serve \
 
 ### 5.3 LLM Compressor 支持什么
 
-![支持的方案与算法](images/17_supported_schemes.jpg)
+![支持的方案与算法](images/17_supported_schemes.webp)
 *▲ 35:30 LLM Compressor 支持的压缩方案和算法。*
 
 - **压缩方案**：只量化权重（W4A16、W8A16）；权重 + 激活量化（W8A8，INT8 和 FP8）；NVIDIA 支持的 2:4 结构化稀疏；非结构化稀疏；KV Cache 量化。
@@ -219,12 +219,12 @@ VLLM_DISABLE_COMPILE_CACHE=1 vllm serve \
 
 ### 6.1 它在模型生命周期中的位置
 
-![模型生命周期](images/18_lifecycle.jpg)
+![模型生命周期](images/18_lifecycle.webp)
 *▲ 37:10 预训练或微调后的模型 + 校准数据集 → LLM Compressor（GPTQ、SparseGPT、SmoothQuant 等算法）→ compressed-tensors 格式的 checkpoint → vLLM 高效推理。仓库：https://github.com/vllm-project/llm-compressor*
 
 ### 6.2 第 1 步：选模型和量化方案
 
-![选择方案](images/19_pick_scheme.jpg)
+![选择方案](images/19_pick_scheme.webp)
 *▲ 38:00 示例模型是 `meta-llama/Meta-Llama-3-8B-Instruct`（Hugging Face 格式）。*
 
 幻灯片给出的选择指南：
@@ -235,7 +235,7 @@ VLLM_DISABLE_COMPILE_CACHE=1 vllm serve \
 
 ### 6.3 第 2 步：加载模型
 
-![加载模型](images/20_load_model.jpg)
+![加载模型](images/20_load_model.webp)
 *▲ 38:40 用标准 Transformers 接口加载。*
 
 ```python
@@ -250,7 +250,7 @@ model = AutoModelForCausalLM.from_pretrained(MODEL_ID, device_map="auto")
 
 ### 6.4 第 3 步：定义 recipe（选择算法）
 
-![定义 recipe](images/21_recipe.jpg)
+![定义 recipe](images/21_recipe.webp)
 *▲ 39:10 示例用最朴素的 RTN 算法，由 `QuantizationModifier` 实现。*
 
 ```python
@@ -269,7 +269,7 @@ recipe = QuantizationModifier(
 
 ### 6.5 第 4 步：调用 oneshot 执行压缩
 
-![oneshot](images/22_oneshot.jpg)
+![oneshot](images/22_oneshot.webp)
 *▲ 39:40 把模型和 recipe 传给 `oneshot()`，其余由 LLM Compressor 完成。*
 
 ```python
@@ -287,7 +287,7 @@ oneshot(
 - `dataset` 和 `splits`：**校准数据集**，这里取 ultrachat_200k 的前 512 条。
 - **什么时候必须提供校准数据集**：用 GPTQ 等高级算法，或者要量化激活时。只做权重量化、又不用高级算法（如纯 RTN W4A16）时，**可以不提供**。
 
-![压缩过程](images/23_compressing.jpg)
+![压缩过程](images/23_compressing.webp)
 *▲ 40:20 运行时会显示正在量化哪一层，以及每层引入了多少误差。*
 
 ### 6.6 第 5 步：保存与部署
@@ -297,7 +297,7 @@ oneshot(
 - **稀疏**：用 **bitmask** 表示稀疏张量，效率更高。
 - 量化和稀疏同时存在时，两种压缩器一起用。
 
-![部署到 vLLM](images/24_deploy_vllm.jpg)
+![部署到 vLLM](images/24_deploy_vllm.webp)
 *▲ 40:40 vLLM 原生加载，自动判断哪些层被压缩、各层该用哪个 kernel，不需要额外处理。*
 
 ```python
@@ -315,7 +315,7 @@ llm = LLM(model="Meta-Llama-3.1-8B-FP8")
 
 ### 7.1 算法可以组合
 
-![组合算法](images/25_compose_algorithms.jpg)
+![组合算法](images/25_compose_algorithms.webp)
 *▲ 42:20 recipe 可以是一个 modifier 列表，按顺序执行。*
 
 ```python
@@ -348,7 +348,7 @@ recipe = [
 
 ### 7.2 生态集成
 
-![生态](images/26_ecosystem.jpg)
+![生态](images/26_ecosystem.webp)
 *▲ 44:10 生态：compressed-tensors 已集成进 Transformers，有经过评测、可直接部署的量化模型，与上游 SFT 框架集成，并被 Meta 采用。*
 
 - 和 Hugging Face 合作，**Transformers 能原生加载 compressed-tensors 模型并推理**。注意：这主要用于**验证精度**，不追求性能，性能部署仍然用 vLLM。
@@ -362,19 +362,19 @@ recipe = [
 
 ### 8.1 为什么需要校准
 
-![朴素量化](images/27_calib_naive.jpg)
+![朴素量化](images/27_calib_naive.webp)
 *▲ 46:20 朴素做法：把 BF16 的**整个**取值范围线性映射到 FP8 范围。*
 
 - BF16 的动态范围很大。直接整体映射时，大量实际值在量化后离原值很远，反量化回来精度不够，**量化误差很大**。
 
-![校准后量化](images/28_calib_minmax.jpg)
+![校准后量化](images/28_calib_minmax.webp)
 *▲ 48:20 校准做法：先统计张量（比如某个激活）在真实数据上通常的 **min/max**，只把这个范围 [x.min, x.max] 映射到 FP8。缩放因子更小，更多值能被精确表示。*
 
 - **校准 = 用代表性数据跑模型，观察每个激活的常见范围，据此定出量化 scale**。这是做好量化的必需步骤。
 
 ### 8.2 什么时候需要校准数据集
 
-![何时需要校准](images/29_when_calib.jpg)
+![何时需要校准](images/29_when_calib.webp)
 *▲ 50:10 两类情况需要校准数据集。*
 
 1. **量化激活的方案**：W8A8（FP8）、W8A8（INT8）、KV Cache 量化（本质上也是一种激活量化）。
@@ -388,7 +388,7 @@ recipe = [
 
 ### 8.3 校准的显存和性能挑战
 
-![校准的显存与性能考量](images/30_calib_perf_memory.jpg)
+![校准的显存与性能考量](images/30_calib_perf_memory.webp)
 *▲ 51:40 校准和推理的约束不同。*
 
 **显存方面：**
@@ -407,7 +407,7 @@ recipe = [
 
 ### 9.1 核心思路
 
-![逐层顺序校准](images/31_layer_sequential.jpg)
+![逐层顺序校准](images/31_layer_sequential.webp)
 *▲ 54:50 一次只校准一层。*
 
 - 类似**流水线并行**，但不是把各段分布在多张 GPU 上，而是**一次只把一层加载到 GPU**，让所有样本跑完这一层，再用这一层的输出作为下一层的输入。
@@ -419,14 +419,14 @@ recipe = [
 
 ### 9.2 推广到多模态和 MoE
 
-![多模态与 MoE](images/32_multimodal_moe.jpg)
+![多模态与 MoE](images/32_multimodal_moe.webp)
 *▲ 57:40 多模态模型：视觉 decoder 层和文本 decoder 层同样逐层切分。MoE：粒度要细到**专家**。*
 
 - 为什么 MoE 不能以整层为单位：一个 MoE 层包含注意力和 feed-forward 里的**全部专家**。以 DeepSeek 为例有约 256 个专家（讲者口述 “255”），一次全部加载，即使 800GB 的机器也不现实，所以要拆到专家粒度分别压缩。
 
 ### 9.3 伪代码：交换两层循环
 
-![伪代码 v1](images/33_pseudocode_v1.jpg)
+![伪代码 v1](images/33_pseudocode_v1.webp)
 *▲ 59:10 左：传统校准；右：逐层顺序校准。*
 
 ```python
@@ -458,10 +458,10 @@ for layer in model.layers:
 
 ### 9.4 修正量化误差的传播
 
-![量化误差](images/34_quant_error.jpg)
+![量化误差](images/34_quant_error.webp)
 *▲ 60:20 同一输入分别经过全精度权重和压缩权重，输出会有差异（量化误差）。*
 
-![伪代码 v2](images/35_pseudocode_v2.jpg)
+![伪代码 v2](images/35_pseudocode_v2.webp)
 *▲ 61:00 改进：压缩完一层后，**用压缩后的层把所有样本重新跑一遍**，用新的输出作为下一层的输入。*
 
 ```python
@@ -482,7 +482,7 @@ for layer in model.layers:
 
 ### 9.5 模型 tracing（实现上的难点）
 
-![Model Tracing](images/36_model_tracing.jpg)
+![Model Tracing](images/36_model_tracing.webp)
 *▲ 61:40 要逐层执行，需要先得到模型的计算图。指南：`src/llmcompressor/transformers/tracing/GUIDE.md`*
 
 - 计算图用 **torch FX tracing** 得到，和 torch.compile 背后的 TorchDynamo 原理相同：记录执行过程，再分段或逐层回放。
@@ -494,16 +494,16 @@ for layer in model.layers:
 
 ## 第 10 部分：已支持的模型与总结（63:30–69:30）
 
-![已压缩模型](images/37_models_compressed.jpg)
+![已压缩模型](images/37_models_compressed.webp)
 *▲ 63:50 已用 LLM Compressor 压缩的模型：文本（Llama 3 系列，口述还提到 MiniCPM、Mistral）、视觉（Mllama/Llama 3.2、Phi3 Vision、Pixtral、Qwen2.5 VL、Llava）、音频（Whisper v3）、MoE（Mixtral、DeepSeek v2.5）；正在支持：DeepSeek v3、Llama 4 Scout。*
 
 - 压缩后的模型都附带评测，发布在 Hugging Face 的 **Red Hat AI 组织**（hf.co/RedHatAI）。
 - 当时 Llama 4 Scout 已用 **FP8 Dynamic** 方案发布。DeepSeek V3 和 Llama 4 的压缩研究代码正在整理，准备公开，方便大家自己压缩。
 
-![多模态精度恢复](images/38_accuracy_vl.jpg)
+![多模态精度恢复](images/38_accuracy_vl.webp)
 *▲ 65:30 量化后的视觉语言模型（Pixtral-Large、Pixtral-12B、Qwen2.5-VL 72B/7B/3B 等）在视觉和文本基准上的平均分，与 BF16 基线接近，可以“完全恢复精度”。*
 
-![回顾与未来工作](images/39_review_future.jpg)
+![回顾与未来工作](images/39_review_future.webp)
 *▲ 66:00 回顾与未来工作。*
 
 **回顾：**
@@ -513,7 +513,7 @@ for layer in model.layers:
 
 **未来工作：** 支持 DeepSeek R1 和 Llama 4 的压缩；旋转变换（Hadamard 矩阵，如 **SpinQuant**、**QuaRot**，以及学习这些矩阵）；为投机解码压缩（Eagle）；FP8 Attention；Blackwell FP4 量化。
 
-![社区](images/40_community.jpg)
+![社区](images/40_community.webp)
 *▲ 68:20 参与社区：在 GitHub issue 和 PR 下评论、参与 RFC 讨论、加入 vLLM Developer Slack；5 月 7 日纽约 Meetup（IBM 办公室，1 Madison）；Red Hat 在招 vLLM 工程师。*
 
 ---

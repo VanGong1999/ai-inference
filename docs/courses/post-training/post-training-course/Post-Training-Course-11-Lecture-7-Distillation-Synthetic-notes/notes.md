@@ -68,11 +68,11 @@
 
 ## 1. 开场：合成数据如何走进现代后训练
 
-![Lecture 7 标题页](slides/01_title.jpg)
+![Lecture 7 标题页](slides/01_title.webp)
 
 Nathan 开场：这是配套 RLHF Book 的 **Lecture 7**，相对独立——讲 **合成数据如何进入现代后训练**，以及由此催生的核心方法 **on-policy distillation（OPD）**；也覆盖 **Constitutional AI / RLAIF** 与 **rubrics**。录制语境约 **2026**；他强调 OPD 是近年工具箱里 **最新进入「核心方法」档** 的一员，也是本书较晚补进的章节之一。
 
-![Why synthetic data took over](slides/02_why_synthetic.jpg)
+![Why synthetic data took over](slides/02_why_synthetic.webp)
 
 **早期 RLHF**：高质量回复与可靠反馈几乎只能靠 **人类数据**。模型变强后，这个假设迅速瓦解。投影片三点：
 
@@ -86,7 +86,7 @@ Nathan 开场：这是配套 RLHF Book 的 **Lecture 7**，相对独立——讲
 
 ## 2. 本集计划与定义
 
-![This lecture outline](slides/03_this_lecture.jpg)
+![This lecture outline](slides/03_this_lecture.webp)
 
 **定义（投影片加粗）**：**合成数据** = 用于训练某个 AI 模型、且 **至少有一部分由另一个 AI 模型生成** 的训练数据。定义非常宽。
 
@@ -104,11 +104,11 @@ Nathan 开场：这是配套 RLHF Book 的 **Lecture 7**，相对独立——讲
 
 ## 3. 在书中的位置与管线角色
 
-![Lecture 7 where it sits](slides/04_where_sits.jpg)
+![Lecture 7 where it sits](slides/04_where_sits.webp)
 
 对应书结构里 **「Data & preferences」** 一块的第 **12** 章：**Synthetic data & CAI**。前面已讲完指令微调、奖励模型、RL、推理、直接对齐、拒绝采样等核心训练块；后面还有偏好本质、过优化、正则、评测、人设等。
 
-![Where synthetic data sits in a pipeline](slides/05_pipeline.jpg)
+![Where synthetic data sits in a pipeline](slides/05_pipeline.webp)
 
 后训练管线的移动部件：
 
@@ -124,9 +124,9 @@ Nathan 开场：这是配套 RLHF Book 的 **Lecture 7**，相对独立——讲
 
 ## 4. Part 1：合成数据的用途与人机平衡
 
-![Part 1 section](slides/06_part1_roles.jpg)
+![Part 1 section](slides/06_part1_roles.webp)
 
-![What synthetic data is used for](slides/07_what_used_for.jpg)
+![What synthetic data is used for](slides/07_what_used_for.webp)
 
 同一「教师」模型可被复用到多种角色：
 
@@ -137,7 +137,7 @@ Nathan 开场：这是配套 RLHF Book 的 **Lecture 7**，相对独立——讲
 - **过滤** completion 质量（如 Superfiltering）；
 - 把答案 **核验** 成 RL 奖励。
 
-![The balance between human and synthetic data](slides/08_balance_human.jpg)
+![The balance between human and synthetic data](slides/08_balance_human.webp)
 
 **并非均匀取代人类数据**：
 
@@ -153,11 +153,11 @@ Nathan 开场：这是配套 RLHF Book 的 **Lecture 7**，相对独立——讲
 
 ## 5. Model collapse：过时的恐慌
 
-![Model collapse figure](slides/09_model_collapse_1.jpg)
+![Model collapse figure](slides/09_model_collapse_1.webp)
 
 常见批评（Shumailov et al., 2024）：模型反复吃自己的生成，会把有效训练分布 **收窄**——尾部先丢，稀有事实与风格被低估，小错误跨代放大。
 
-![Model collapse is avoidable](slides/10_model_collapse_2.jpg)
+![Model collapse is avoidable](slides/10_model_collapse_2.webp)
 
 Nathan 的立场：**真正灾难式的 collapse** 多半是 **未过滤、单模型、纯自训练** 闭环的失败模式。实践中可通过：
 
@@ -172,7 +172,7 @@ Nathan 的立场：**真正灾难式的 collapse** 多半是 **未过滤、单�
 
 ## 6. 标志性数据集与规模跃迁
 
-![Canonical early synthetic datasets](slides/11_canonical_datasets.jpg)
+![Canonical early synthetic datasets](slides/11_canonical_datasets.webp)
 
 几个定义时代的数据集（投影片表）：
 
@@ -189,7 +189,7 @@ Nathan 的立场：**真正灾难式的 collapse** 多半是 **未过滤、单�
 
 ## 7. 「蒸馏」的两种含义
 
-![Two meanings of distillation](slides/12_two_meanings.jpg)
+![Two meanings of distillation](slides/12_two_meanings.webp)
 
 1. **技术义（Knowledge Distillation）**：训练较小 **学生** 去匹配更强 **教师** 的 **完整输出分布**——**软标签**，不是 one-hot（Hinton et al., 2015）。本集后半会认真推。
 2. **口语义（今天社区用法）**：「用更弱模型去训练在更强模型的 **输出** 上。」人们说「中国开源模型在蒸馏 GPT/Claude」时，多半指这个。
@@ -200,11 +200,11 @@ Nathan 的立场：**真正灾难式的 collapse** 多半是 **未过滤、单�
 
 ## 8. Part 2 铺垫：经典 KD 与合成数据管线
 
-![Classic knowledge distillation](slides/13_classic_kd.jpg)
+![Classic knowledge distillation](slides/13_classic_kd.webp)
 
 **Distillation 1**：经典 KD——学生对齐教师的 **软概率分布**，用 **KL**；师生看同一输入；温度 \(\tau>1\) 软化分布，暴露类间关系（Hinton et al., 2015）。
 
-![Synthetic-data generation pipeline](slides/14_synth_pipeline.jpg)
+![Synthetic-data generation pipeline](slides/14_synth_pipeline.webp)
 
 **Distillation 2**：合成数据生成管线——prompt → 强模型生成 completion → 配对成数据集 → 用标准监督学习微调更小模型。更复杂的管线会编辑 completion、造偏好对、做质量过滤。图故意画得很简单。
 
@@ -219,9 +219,9 @@ Nathan 的立场：**真正灾难式的 collapse** 多半是 **未过滤、单�
 
 ## 9. 记号、词级 KD、序列级 KD
 
-![Part 2 section](slides/15_part2_opd.jpg)
+![Part 2 section](slides/15_part2_opd.webp)
 
-![Setup and notation](slides/16_setup_notation.jpg)
+![Setup and notation](slides/16_setup_notation.webp)
 
 Hinton / Vinyals / Dean 的 KD 用 **软标签**（下一 token 的完整分布），而不是下一词预测的 one-hot。迁到自回归 LM 时，把损失 **按 token 分解**。
 
@@ -237,7 +237,7 @@ Hinton / Vinyals / Dean 的 KD 用 **软标签**（下一 token 的完整分布�
 
 **\(u\) vs \(a\) 的分裂，就是「on-policy」要表达的全部要点。**
 
-![Word-level KD](slides/17_word_kd.jpg)
+![Word-level KD](slides/17_word_kd.webp)
 
 **词级（per-token）KD**（Kim & Rush, 2016 把 Hinton 软标签接到每个位置）：
 
@@ -249,7 +249,7 @@ q(u_j = k \mid s, u_{<j})\,\log p(u_j = k \mid s, u_{<j}).
 
 在每个位置匹配教师对 **整个词表** 的下一 token 分布——软标签。听起来贵，其实仍是每个位置 \(|\mathcal{V}|\) 个概率，与普通交叉熵同阶 \(O(J\,|\mathcal{V}|)\)。**难的是整段序列上的匹配**（下一页）。脚注：把 “word-level” 读成 tokenizer 上的 per-token。
 
-![Sequence-level KD](slides/18_seq_kd.jpg)
+![Sequence-level KD](slides/18_seq_kd.webp)
 
 **序列级 KD**：教师在整段序列空间 \(\mathcal{U}\) 上的分布求和不可行（指数级序列），于是用 **mode 近似**：教师用 beam search 等生成一条高概率 \(\hat{u}=\mathrm{BeamSearch}_q(s)\)，学生对其做普通 NLL：
 
@@ -268,7 +268,7 @@ q(u_j = k \mid s, u_{<j})\,\log p(u_j = k \mid s, u_{<j}).
 
 ## 10. SEQ-KD ≡ 在教师生成文本上做 SFT（前向 KL）
 
-![SEQ-KD connects to SFT final](slides/19_seq_kd_equals_sft.jpg)
+![SEQ-KD connects to SFT final](slides/19_seq_kd_equals_sft.webp)
 
 推导骨架（两页动画收束到本页）：
 
@@ -287,7 +287,7 @@ q(u_j = k \mid s, u_{<j})\,\log p(u_j = k \mid s, u_{<j}).
 
 ## 11. 曝光偏差与 DAgger 类比
 
-![Exposure bias](slides/20_exposure_bias.jpg)
+![Exposure bias](slides/20_exposure_bias.webp)
 
 **Offline KD** 在 **教师轨迹** \(u\sim\pi_T\) 上按 token 匹配（\(q=\pi_T,\,p=\pi_\theta\)）：
 
@@ -306,7 +306,7 @@ q(u_j = k \mid s, u_{<j})\,\log p(u_j = k \mid s, u_{<j}).
 
 因为 \(\pi_T\neq\pi_\theta\)，训练与测试前缀来自不同状态分布——**exposure bias（曝光偏差）**：学生更容易 **错误累积**（Arora et al., 2022；Song & Zheng, 2026 survey）。
 
-![DAgger analogy](slides/21_dagger.jpg)
+![DAgger analogy](slides/21_dagger.webp)
 
 接到模仿学习：**DAgger**（Ross et al., 2011）在 **智能体自己的 rollout** 上训练，由 oracle（教师）标注「本该采取的动作」。
 
@@ -316,7 +316,7 @@ q(u_j = k \mid s, u_{<j})\,\log p(u_j = k \mid s, u_{<j}).
 
 ## 12. 从 off-policy 到 on-policy
 
-![From off-policy to on-policy](slides/22_off_to_on.jpg)
+![From off-policy to on-policy](slides/22_off_to_on.webp)
 
 - Offline KD 里，一个次优 token 就能把学生生成轻轻推到 **分布外**；训练时从没见过这类前缀，下一步更容易再错。
 - **On-policy distillation**：**迭代地由学生采样**，在学生 **自己访问过的状态** 上用教师监督。
@@ -327,7 +327,7 @@ q(u_j = k \mid s, u_{<j})\,\log p(u_j = k \mid s, u_{<j}).
 
 ## 13. OPD 目标：学生采样 + 反向 KL
 
-![The on-policy distillation objective](slides/23_opd_objective.jpg)
+![The on-policy distillation objective](slides/23_opd_objective.webp)
 
 令 \(a=(a_1,\ldots,a_L)\) 为从 **学生** \(\pi_\theta(\cdot\mid s)\) 采样的 completion，token 级状态 \(s_t=(s,a_{<t})\)；教师 \(\pi_T\) **固定**：
 
@@ -349,7 +349,7 @@ q(u_j = k \mid s, u_{<j})\,\log p(u_j = k \mid s, u_{<j}).
 
 ## 14. 前向 KL vs 反向 KL
 
-![Forward vs reverse KL](slides/24_fwd_rev_kl.jpg)
+![Forward vs reverse KL](slides/24_fwd_rev_kl.webp)
 
 **谁被采样，谁就站在 KL 的左边**——方向由采样分布决定：
 
@@ -366,7 +366,7 @@ q(u_j = k \mid s, u_{<j})\,\log p(u_j = k \mid s, u_{<j}).
 
 ## 15. 把 KD 当成 RL advantage
 
-![KD as an RL advantage derivation](slides/25_kd_advantage_1.jpg)
+![KD as an RL advantage derivation](slides/25_kd_advantage_1.webp)
 
 近期实现（口播点名 Thinking Machines 2025 博文为实践 canonical；投影片引 Lu et al. 等）直接把 KD 距离当奖励：把 **负的** 每 token 反向 KL 贡献当作 advantage。
 
@@ -385,7 +385,7 @@ A_t^{\mathrm{OPD}}
 = \log \pi_T(a_t \mid s_t) - \log \pi_\theta(a_t \mid s_t).
 \]
 
-![KD as an RL advantage takeaways](slides/26_kd_advantage_2.jpg)
+![KD as an RL advantage takeaways](slides/26_kd_advantage_2.webp)
 
 要点：
 
@@ -400,7 +400,7 @@ A_t^{\mathrm{OPD}}
 
 ## 16. MOPD 与 OPSD
 
-![Multi-teacher OPD](slides/27_mopd.jpg)
+![Multi-teacher OPD](slides/27_mopd.webp)
 
 **MOPD（Multi-teacher On-Policy Distillation）**：多个教师——领域专家（数学、代码）或更早 checkpoint——对每个 prompt 有混合权重 \(w_k(s)\)（\(\sum_k w_k(s)=1\)）：
 
@@ -412,7 +412,7 @@ A_t^{\mathrm{OPD}}
 
 规模化组织可分工：多组训专家教师，再蒸馏进最终学生（投影片举例 DeepSeek-V4-Pro、MiMo-V2-Flash）。更多映射见 Nathan 与 Finbarr Timbers 的课程对话视频。
 
-![Self-distillation OPSD](slides/28_opsd.jpg)
+![Self-distillation OPSD](slides/28_opsd.webp)
 
 **OPSD（On-Policy Self-Distillation）**：绝对前沿没有「更强教师」可蒸馏。教师变成 **同一模型，但条件在特权信息上**——推理时学生看不到的 hint（Zhao et al., 2026 Self-Distilled Reasoner 等）。自蒸馏梯度告诉模型：hint 之后的那些 token 路径是错的，用 OPD 风格损失把课吸收进去。
 
@@ -425,7 +425,7 @@ A_t^{\mathrm{OPD}}
 
 口播补充：这类方法通常需要 **领域内已经很强的底座** 与良好的分布控制；弱模型上的学术复现可能吃力，但前沿上自蒸馏可以非常有杀伤力。
 
-![OPD becoming popular](slides/29_opd_popular.jpg)
+![OPD becoming popular](slides/29_opd_popular.webp)
 
 伴随推理 / agentic 模型，师生 KD 回潮。投影片点名用新形态知识蒸馏训练的领先模型包括：**Qwen3**、**MiMo-V2-Flash**（引入 MOPD）、**DeepSeek-V4-Pro** 等。
 
@@ -435,15 +435,15 @@ A_t^{\mathrm{OPD}}
 
 ## 17. 从离线 KD 到自蒸馏：三张方向图
 
-![Sequence KD directionality](slides/30_directionality_seqkd.jpg)
+![Sequence KD directionality](slides/30_directionality_seqkd.webp)
 
 **Sequence KD**：教师 **离线** 生成 rollout；学生用交叉熵去匹配这些 **固定目标**。
 
-![OPD directionality](slides/31_directionality_opd.jpg)
+![OPD directionality](slides/31_directionality_opd.webp)
 
 **On-policy distillation**：谁生成翻转——rollout 来自 **学生**（例如在 RL 环内）；独立教师对学生访问过的每个 token 打 **per-token KL**。
 
-![OPSD directionality](slides/32_directionality_opsd.jpg)
+![OPSD directionality](slides/32_directionality_opsd.webp)
 
 **On-policy self-distillation**：一个模型分饰两角——把特权信息（hint）写入上下文，造出教师轨迹，**没有**独立教师模型。
 
@@ -453,11 +453,11 @@ A_t^{\mathrm{OPD}}
 
 ## 18. Part 3：RLAIF 与 Constitutional AI
 
-![Part 3 section](slides/33_part3_rlaif.jpg)
+![Part 3 section](slides/33_part3_rlaif.webp)
 
 口播（约 37:11）：蒸馏数学告一段落，进入更偏综述的 AI 反馈与宪法式方法——但密度依旧不低。
 
-![RLAIF](slides/34_rlaif.jpg)
+![RLAIF](slides/34_rlaif.webp)
 
 **RLAIF（Reinforcement Learning from AI Feedback）**：用 AI 近似人类数据步骤，最早从成对偏好做起。初期有「到底行不行」的争论，后来逐渐变成默认选项。成本印象（投影片估计）：
 
@@ -466,21 +466,21 @@ A_t^{\mathrm{OPD}}
 
 人类劳动成本大致平坦，模型性价比持续下降 → 让更多人能做 RLHF 实验。
 
-![Bias-variance tradeoff](slides/35_bias_variance.jpg)
+![Bias-variance tradeoff](slides/35_bias_variance.webp)
 
 Nathan 听过的口语经验法则：
 
 - **人类数据**：高噪声、**低偏差**——难收集过滤，但收拾好后信号很可靠；
 - **合成偏好**：低噪声、**高偏差**——上手快，但可能把系统性的二阶效应烤进数据。
 
-![Balancing human and AI feedback](slides/36_balancing_feedback.jpg)
+![Balancing human and AI feedback](slides/36_balancing_feedback.webp)
 
 - 早期 RLAIF 文献常宣称 AI 可完全替代人类（尤其聊天任务）；
 - 后续更细：在更广评测（含推理）上，最好的混合往往是 **难例给人、多数给 AI**；
 - 尚无研究在 **所有领域** 画清人机配比——也反映开放学术难啃高质量人类数据；
 - **工业现实**：人类偏好数据仍被视为重大护城河（也可能来自 prompt 分布、隐式反馈等）；人类数据仍在用。
 
-![Building specialized judge models](slides/37_judge_models.jpg)
+![Building specialized judge models](slides/37_judge_models.webp)
 
 若大量用 AI 反馈或 LLM-as-a-judge：要不要专用 judge？
 
@@ -488,7 +488,7 @@ Nathan 听过的口语经验法则：
 - 专用 critic（Prometheus / Prometheus 2 等）存在，但在公开后训练配方里 **并不普遍**；
 - 均衡点：前沿模型本身已被狠狠训过「会评判」→ 除非任务有 **公网没有的私有数据**，否则很少需要自建。
 
-![CAI intro](slides/38_cai_intro.jpg)
+![CAI intro](slides/38_cai_intro.webp)
 
 **Constitutional AI（CAI）**：Anthropic 为早期 Claude 记录下来的、最早大规模把合成数据用于 RLHF 的方法之一（Bai et al., 2022）。「CAI」既指那套具体技术，也常被口语化；Anthropic 现在仍用 constitution，但流程已大变——确实容易混淆。
 
@@ -498,14 +498,14 @@ Nathan 听过的口语经验法则：
 
 CAI 用两种方式造合成数据：指令侧 + 偏好侧；**更有名、影响更大的是偏好侧**。
 
-![CAI original diagram](slides/39_cai_diagram.jpg)
+![CAI original diagram](slides/39_cai_diagram.webp)
 
 两阶段（原论文图）：
 
 1. **监督阶段（上）**：模型按 constitution 对 red-team 回复做 critique & revise，微调得到 **SL-CAI**；
 2. **RL 阶段（下，RLAIF）**：在 AI 比较上训偏好模型，再 RL 得到最终 **RL-CAI**。
 
-![CAI stage 1](slides/40_cai_stage1.jpg)
+![CAI stage 1](slides/40_cai_stage1.webp)
 
 **Stage 1**：constitution \(\mathcal{C}\) 是人类写的原则集（「是否鼓励暴力？」「是否真实？」等）。模型反复采样原则 \(c_i\)，把对 prompt \(x\) 的最新输出 \(y^i\) 改到更符合 \(c_i\)：
 
@@ -517,7 +517,7 @@ CAI 用两种方式造合成数据：指令侧 + 偏好侧；**更有名、影�
 
 再在精炼数据集上微调。这类 critique 手法也广泛用于过滤与合成数据生成。
 
-![CAI stage 2](slides/41_cai_stage2.jpg)
+![CAI stage 2](slides/41_cai_stage2.webp)
 
 **Stage 2**：给反馈模型：prompt \(x\)、原则子集、两条 completion \(y_0,y_1\)（标 A/B）。模型选更优质、更符合原则的一边 → 之后按常规 RLHF 走，故称 **RLAIF**。
 
@@ -527,9 +527,9 @@ CAI 用两种方式造合成数据：指令侧 + 偏好侧；**更有名、影�
 
 ## 19. Part 4：Rubrics——按 prompt 的 AI 反馈
 
-![Part 4 section](slides/42_part4_rubrics.jpg)
+![Part 4 section](slides/42_part4_rubrics.webp)
 
-![Why rubrics became popular](slides/43_rubrics_why.jpg)
+![Why rubrics became popular](slides/43_rubrics_why.webp)
 
 口播（约 45:50）：rubrics 在 **RLVR** 之后变热——人们想把 RL 扔到更多领域，但很多任务 **没有** 清晰可验证答案。
 
@@ -540,7 +540,7 @@ CAI 用两种方式造合成数据：指令侧 + 偏好侧；**更有名、影�
 - 约 **2024 末–2025**，随 LLM judge 与合成数据实践成熟而涌现；也受益于 RL 在前沿后训练中更可及；
 - 已在科学推理、事实性等方向见增益（Gunjal / Viswanathan / Rezaei / Liu 等）。
 
-![A rubric example](slides/44_rubric_example.jpg)
+![A rubric example](slides/44_rubric_example.webp)
 
 对无唯一正确答案的 prompt，按带标签标准打分。例（缩写）：博物馆策展人荐 5 件冷门展品……
 
@@ -549,11 +549,11 @@ CAI 用两种方式造合成数据：指令侧 + 偏好侧；**更有名、影�
 
 标签编码优先级（数字也可以）；各子项贡献总分。
 
-![Per-prompt generation via a meta-prompt](slides/45_meta_prompt.jpg)
+![Per-prompt generation via a meta-prompt](slides/45_meta_prompt.webp)
 
 **按 prompt 生成 rubric**，以提高质量并抗过优化。例如：领域级基础 rubric + 监督 LM 按题细化（Gunjal et al., 2025）。Meta-prompt 会要求 7–20 条、标题、描述、权重（Essential / Important / Optional / Pitfall）并输出 JSON——真实 meta-prompt 很长且要贴合训练设置。
 
-![Where rubrics are going](slides/46_rubrics_going.jpg)
+![Where rubrics are going](slides/46_rubrics_going.webp)
 
 前沿扩展：高级指令遵循、deep research agent、研究 agent 评测、长文结构化 checklist 等——**非常通用的工具**。
 
@@ -561,13 +561,13 @@ CAI 用两种方式造合成数据：指令侧 + 偏好侧；**更有名、影�
 
 ## 20. 结论
 
-![Synthetic data is the most common tool](slides/47_most_common_tool.jpg)
+![Synthetic data is the most common tool](slides/47_most_common_tool.webp)
 
 收束金句：**除了搭基建以外，合成数据是研究者做出强模型时最常用的单一工具。**
 
 这些技术会继续变复杂；Nathan 写书起步时，搭合成数据工作流还挺费劲，现在已是熟路。细节上仍有大量开放问题，但往往是 **问题域本身的技术反射**，而不是「该不该用合成」的二选一。
 
-![Thank you](slides/48_thank_you.jpg)
+![Thank you](slides/48_thank_you.webp)
 
 欢迎提问；联系邮箱与 Interconnects / rlhfbook.com 见投影片。下一课进入偏好与偏好数据等主题。
 

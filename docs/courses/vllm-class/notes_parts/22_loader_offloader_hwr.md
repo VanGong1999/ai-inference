@@ -29,7 +29,7 @@
 - **HWR**：已有的 Host 权重复用。按精确内容身份查找，通过 Lease 映射只读权重；当时接入范围包括 MiniMax H3、FLUX.2-klein。
 - **块环**：计算当前块的同时预取后继块，计算与传输走不同流。
 
-![标题](../slides/22_ppt_01.jpg)
+![标题](../slides/22_ppt_01.webp)
 
 *官方课件第 1 页。面向 vLLM-Omni 的 Diffusion 权重管理。*
 
@@ -37,25 +37,25 @@
 
 ## 第 1 章 现在为什么要重构
 
-![现有 Loader：两条入口](../slides/22_ppt_02.jpg)
+![现有 Loader：两条入口](../slides/22_ppt_02.webp)
 
 *官方课件第 2 页。*
 
 DiT 经 `load_weights` 写入，Loader 参与映射、切分与量化。编码器与 VAE 则在构造阶段直接加载 HF 权重，**部分权重处于 Loader 的管理范围之外**。也就是说，同一套模型里，不是所有组件都走同一条加载路径。
 
-![现有 Offloader：三套后端](../slides/22_ppt_03.jpg)
+![现有 Offloader：三套后端](../slides/22_ppt_03.webp)
 
 *官方课件第 3 页。入口是 `get_offload_backend()`。*
 
 三套后端各自管理生命周期：整组件按组件切换驻留（部分模型自行管理阶段）；逐层按重复块执行，本地 H2D 与逐块预取；分布式逐层由各 rank 持有分片，支持 AllGather 与 rank-local。共同要处理的工作——Host 表示、钩子安装、传输同步与资源清理——仍分散在不同实现中。
 
-![现有 HWR](../slides/22_ppt_04.jpg)
+![现有 HWR](../slides/22_ppt_04.webp)
 
 *官方课件第 4 页。HWR 提供 Host 权重复用，GPU 搬运仍由 Offloader 完成。*
 
 多个 worker 按精确内容身份查找，通过 Lease 映射同一份只读权重。当时接入范围是 MiniMax H3、FLUX.2-klein，表示与 offload 策略需要满足接入条件。
 
-![Host 内存：私有副本 vs 同机共享](../slides/22_ppt_05.jpg)
+![Host 内存：私有副本 vs 同机共享](../slides/22_ppt_05.webp)
 
 *官方课件第 5 页。公式只计权重主体。*
 
@@ -65,7 +65,7 @@ DiT 经 `load_weights` 写入，Loader 参与映射、切分与量化。编码�
 
 ## 第 2 章 目标架构：Loader、HWM、Offloader 各管一段
 
-![三个模块的职责](../slides/22_ppt_06.jpg)
+![三个模块的职责](../slides/22_ppt_06.webp)
 
 *官方课件第 6 页。Runner 推进启动流程；现有 HWR 包保持独立。*
 
@@ -75,19 +75,19 @@ Checkpoint 进入 Loader，再写入 Host 存储（由 HWM 分配），Offloader
 - **HWM**：分配 Host 存储，管理同机共享与 rank 分片。
 - **Offloader**：规划权重驻留，执行 H2D 与 AllGather。
 
-![模型要声明组件结构](../slides/22_ppt_07.jpg)
+![模型要声明组件结构](../slides/22_ppt_07.webp)
 
 *官方课件第 7 页。每个参数与持久 buffer 恰好属于一个组件。*
 
 模型提供组件边界与角色、结构信息与权重来源（例如 DiT、编码器、VAE）。Offloader 决定搬运单元与驻留位置、装入时机与传输方式。统一规划驻留，不再让部分组件自己偷偷管生命周期。
 
-![启动事务](../slides/22_ppt_08.jpg)
+![启动事务](../slides/22_ppt_08.webp)
 
 *官方课件第 8 页。写入前完成资源准入。流水是：结构与规划 → 资源准入 → 权重写入 → 提交服务。*
 
 提交之前，事务持有存储与运行期资源；失败则释放资源，丢弃模型实例。提交之后，资源移交给 OffloadRuntime，基础权重的内容与布局保持不变。副本内各 rank 在确认点共同推进启动。
 
-![Loader：只写入最终可用的权重](../slides/22_ppt_09.jpg)
+![Loader：只写入最终可用的权重](../slides/22_ppt_09.webp)
 
 *官方课件第 9 页。先分配存储，再写入最终字节。*
 
@@ -97,25 +97,25 @@ Checkpoint 进入 Loader，再写入 Host 存储（由 HWM 分配），Offloader
 
 ## 第 3 章 HWM 怎么存，Offloader 怎么搬
 
-![同机共享一份 Host 权重](../slides/22_ppt_10.jpg)
+![同机共享一份 Host 权重](../slides/22_ppt_10.webp)
 
 *官方课件第 10 页。*
 
 共享条件：同一部署与本机环境，内容身份与规划一致，可跨 stage、跨副本共享。权重放在 **memfd** 里，封存后只读映射给各 worker；不同部署各自占一份，互相隔离。
 
-![多个 rank 分摊重复块](../slides/22_ppt_11.jpg)
+![多个 rank 分摊重复块](../slides/22_ppt_11.webp)
 
 *官方课件第 11 页。以两个 rank 为例，Host 占用大约是 **Mrank ≈ W/N**。*
 
 重复块按 rank 等分。本 rank 分片先 H2D，再通过 AllGather 拼成完整计算块。冷启动走瘦路径，限制额外占用；块外部分仍需单机容纳。
 
-![封存、共享与回收](../slides/22_ppt_12.jpg)
+![封存、共享与回收](../slides/22_ppt_12.webp)
 
 *官方课件第 12 页。每次部署启动都从 checkpoint 构建权重。*
 
 封存之前，由写入进程构建最终内容，失败会使相关副本启动失败。封存之后，已绑定的映射继续有效；最后持有者释放后，由内核回收内存。
 
-![Offload 策略三要素](../slides/22_ppt_13.jpg)
+![Offload 策略三要素](../slides/22_ppt_13.webp)
 
 *官方课件第 13 页。**Offload 策略 = Unit + Trigger + Transport。***
 
@@ -127,19 +127,19 @@ Checkpoint 进入 Loader，再写入 Host 存储（由 HWM 分配），Offloader
 
 示例：整组件 + 使用触发 + rank-local；逐层（单个重复块）+ 块环 + rank-local / AllGather。
 
-![使用触发：按执行阶段切换组件](../slides/22_ppt_14.jpg)
+![使用触发：按执行阶段切换组件](../slides/22_ppt_14.webp)
 
 *官方课件第 14 页。示例策略显式选中编码器、DiT 与 VAE。*
 
 编码器执行时装入编码器，DiT 与选中的 VAE 让出；进入去噪计算时装入 DiT，选中的编码器与 VAE 让出；VAE 执行时装入 VAE，DiT 与其他选中的 VAE 让出。驻留跟着执行阶段走，而不是所有组件一直占着加速卡。
 
-![块环：算当前块，预取后继块](../slides/22_ppt_15.jpg)
+![块环：算当前块，预取后继块](../slides/22_ppt_15.webp)
 
 *官方课件第 15 页。计算与传输在不同流中重叠。*
 
 当前计算使用已就绪的当前块，并在计算期间保留其设备存储；同时提前准备后继块，真正执行之前等待数据就绪。
 
-![Transport](../slides/22_ppt_16.jpg)
+![Transport](../slides/22_ppt_16.webp)
 
 *官方课件第 16 页。*
 
@@ -149,19 +149,19 @@ Checkpoint 进入 Loader，再写入 Host 存储（由 HWM 分配），Offloader
 
 ## 第 4 章 共存、迁移门槛和发布
 
-![总开关](../slides/22_ppt_17.jpg)
+![总开关](../slides/22_ppt_17.webp)
 
 *官方课件第 17 页。配置入口是 `diffusion-weight-stack`，在 legacy 与 unified 之间选择。*
 
 共存期默认仍是 **legacy**（保留现有加载与后端）。**unified** 会把新的 Loader、HWM 与 Offloader 整体启用。迁移家族需要提供逐张量对比证据。
 
-![实施路线 M1–M7](../slides/22_ppt_18.jpg)
+![实施路线 M1–M7](../slides/22_ppt_18.webp)
 
 *官方课件第 18 页。各项实现按依赖合入，完成后进入门槛验收。*
 
 启动与加载是 M1 / M2；搬运与迁移是 M3 / M4 / M5；验收与切换是 M6；删除旧实现是 M7。模块实现要完成三块职责，模型迁移要统一组件声明和「只建结构」的构造方式，并提供统一配置、启动日志与内存数据。
 
-![上线门槛：四类证据](../slides/22_ppt_19.jpg)
+![上线门槛：四类证据](../slides/22_ppt_19.webp)
 
 *官方课件第 19 页。满足门槛后才切换默认值；迁移例外另列。*
 
@@ -170,7 +170,7 @@ Checkpoint 进入 Loader，再写入 Host 存储（由 HWM 分配），Offloader
 3. **模型迁移**：全部注册 pipeline 能只建结构，迁移家族的对比证据完整。
 4. **生命周期**：验证共享、进程终止、睡眠唤醒，以及启动失败后的资源释放。
 
-![发布流程](../slides/22_ppt_20.jpg)
+![发布流程](../slides/22_ppt_20.webp)
 
 *官方课件第 20 页。*
 

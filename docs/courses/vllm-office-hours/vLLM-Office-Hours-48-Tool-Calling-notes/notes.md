@@ -78,7 +78,7 @@
 
 ## 1. 开场与嘉宾
 
-![Office Hours 48 标题页与嘉宾](slides/01_title.jpg)
+![Office Hours 48 标题页与嘉宾](slides/01_title.webp)
 
 口播开场时 **Saša** 似乎在休假（ASR：「is out on vacation right now」）。紧接着 Michael 说明今天内容很多：刚有一次很大的 **vLLM** 发布，并且有 **Rob** 和 **Ben**（Red Hat AI）对过去一段时间里 vLLM 内置 **tool calling** 支持与基础设施的深入讲解。**Michael Goin** 自我介绍：做 **vLLM** 近 **两年半**，Red Hat AI **Sr. Principal Engineer**、**vLLM Core Maintainer**。本场除项目更新外，专题是 **Tool Calling**，嘉宾：
 
@@ -91,7 +91,7 @@
 
 ## 2. 近两周议程与后续 Office Hours
 
-![近两周更新与后续 Office Hours](slides/02_whats_new_upcoming.jpg)
+![近两周更新与后续 Office Hours](slides/02_whats_new_upcoming.webp)
 
 投影片「What's new in the past two weeks?」：
 
@@ -120,7 +120,7 @@
 
 ## 3. vLLM 生态速览
 
-![What is vLLM 生态指标](slides/03_what_is_vllm.jpg)
+![What is vLLM 生态指标](slides/03_what_is_vllm.webp)
 
 Michael 先确保观众知道 **vLLM** 是什么：高吞吐、内存高效的开源 **LLM** 推理服务引擎；大规模生产中最常用的开源 LLM serving。
 
@@ -154,7 +154,7 @@ $ vllm serve deepseek-ai/DeepSeek-V3.2 -tp 8
 
 ## 4. vLLM Recipes 重设计
 
-![vLLM Recipes Redesign](slides/04_recipes_redesign.jpg)
+![vLLM Recipes Redesign](slides/04_recipes_redesign.webp)
 
 Michael 最想强调的一项：新地址 **recipes.vllm.ai**，并欢迎贡献（`github.com/vllm-project/recipes`）。核心问题「How do I run model X on hardware Y for task Z?」现在有可点击答案。
 
@@ -172,7 +172,7 @@ Michael 最想强调的一项：新地址 **recipes.vllm.ai**，并欢迎贡献�
 
 ## 5. 单节点 Prefill/Decode Disaggregation（MORI-IO）
 
-![Single-Node P/D Disagg / MORI-IO 博文](slides/05_pd_disagg_moriio.jpg)
+![Single-Node P/D Disagg / MORI-IO 博文](slides/05_pd_disagg_moriio.webp)
 
 博文：`vllm.ai/blog/moriio-kv-connector`（投影片标题：**Why Your Single-Node vLLM Setup Needs P/D Disaggregation**）。
 
@@ -186,7 +186,7 @@ Michael 最想强调的一项：新地址 **recipes.vllm.ai**，并欢迎贡献�
 
 ## 6. MiniMax M2.7 + Blackwell Ultra
 
-![MiniMax M2.7 + Blackwell Ultra 优化](slides/06_minimax_blackwell.jpg)
+![MiniMax M2.7 + Blackwell Ultra 优化](slides/06_minimax_blackwell.webp)
 
 NVIDIA 开发者博文（链接以投影片为准）：讲述如何把 **MiniMax M2** 系列在 **vLLM** 上对 **Blackwell Ultra**（口播：**B300 / GB300**）做内核级优化。
 
@@ -200,7 +200,7 @@ NVIDIA 开发者博文（链接以投影片为准）：讲述如何把 **MiniMax
 
 ## 7. Gemma 4 on Jetson
 
-![Gemma 4 on Jetson AI Lab](slides/07_gemma4_jetson.jpg)
+![Gemma 4 on Jetson AI Lab](slides/07_gemma4_jetson.webp)
 
 入口：`jetson-ai-lab.com/tutorials/gemma4-on-jetson`。
 
@@ -210,7 +210,7 @@ NVIDIA 开发者博文（链接以投影片为准）：讲述如何把 **MiniMax
 
 ## 8. FP8 KV-cache 与 Attention 量化
 
-![FP8 KV-cache 博文图](slides/08_fp8_kvcache.jpg)
+![FP8 KV-cache 博文图](slides/08_fp8_kvcache.webp)
 
 博文：`vllm.ai/blog/fp8-kvcache`（标题：**The State of FP8 KV-Cache and Attention Quantization in vLLM**）。由 Red Hat AI 的 **Eldar** 主导，并与 **AWS Research** 合作；Michael 也是作者之一。
 
@@ -224,7 +224,7 @@ NVIDIA 开发者博文（链接以投影片为准）：讲述如何把 **MiniMax
 
 ## 9. Speculators v0.5
 
-![Speculators v0.5 Online Training 与 DFlash](slides/09_speculators_v05.jpg)
+![Speculators v0.5 Online Training 与 DFlash](slides/09_speculators_v05.webp)
 
 发布：`github.com/vllm-project/speculators/releases/tag/v0.5.0`。
 
@@ -238,7 +238,7 @@ NVIDIA 开发者博文（链接以投影片为准）：讲述如何把 **MiniMax
 
 ## 10. Hy3、MiMo-V2.5、Ling-2.6-flash
 
-![Day-0 模型支持拼贴](slides/10_hy3_mimo_ling.jpg)
+![Day-0 模型支持拼贴](slides/10_hy3_mimo_ling.webp)
 
 Michael 快速点名近两周 Day-0 支持：
 
@@ -252,9 +252,9 @@ Michael 快速点名近两周 Day-0 支持：
 
 ## 11. DeepSeek V4：Day 0 到 Week 1
 
-![DeepSeek V4 Day 0](slides/11_deepseek_v4_day0.jpg)
+![DeepSeek V4 Day 0](slides/11_deepseek_v4_day0.webp)
 
-![DeepSeek V4 Week 1](slides/12_deepseek_v4_week1.jpg)
+![DeepSeek V4 Week 1](slides/12_deepseek_v4_week1.webp)
 
 博文：`vllm.ai/blog/deepseek-v4`。
 
@@ -276,9 +276,9 @@ Michael 提醒：Week 2/3 还有大量优化；见博文与 tracking issue。
 
 ## 12. vLLM v0.20 发布要点
 
-![v0.20：Models / Quant / Engine](slides/13_v020_models_engine.jpg)
+![v0.20：Models / Quant / Engine](slides/13_v020_models_engine.webp)
 
-![v0.20：Engine Core / Hardware / API](slides/14_v020_core_hardware.jpg)
+![v0.20：Engine Core / Hardware / API](slides/14_v020_core_hardware.webp)
 
 横幅：**752 commits** from **320** contributors，含 **123** new contributors。
 
@@ -327,9 +327,9 @@ Michael 提醒：Week 2/3 还有大量优化；见博文与 tracking issue。
 
 ## 13. 专题交接：Tool Calling Update
 
-![Today's special topic: Tool Calling](slides/15_tool_calling_topic.jpg)
+![Today's special topic: Tool Calling](slides/15_tool_calling_topic.webp)
 
-![Agenda](slides/16_agenda.jpg)
+![Agenda](slides/16_agenda.webp)
 
 **Rob Greenberg** 主持幻灯；**Ben Browning** 负责评测、路线图与 demo。议程：
 
@@ -346,9 +346,9 @@ Michael 提醒：Week 2/3 还有大量优化；见博文与 tracking issue。
 
 ## 14. 什么是 Tool Calling
 
-![What is Tool Calling 流程](slides/17_what_is_tool_calling.jpg)
+![What is Tool Calling 流程](slides/17_what_is_tool_calling.webp)
 
-![Tool Calling Happens Here](slides/18_tool_calling_happens_here.jpg)
+![Tool Calling Happens Here](slides/18_tool_calling_happens_here.webp)
 
 高层例子：用户问「伦敦现在几点？」——模型无法只靠训练数据给出实时答案，需要调用外部工具。
 
@@ -365,7 +365,7 @@ Rob 强调：真实 agent 很少「只转一圈」；循环会反复进行。更
 
 ## 15. 为什么 Tool Calling 重要
 
-![Why does tool calling matter](slides/19_why_matters.jpg)
+![Why does tool calling matter](slides/19_why_matters.webp)
 
 口播金句：若 **2025** 是模型之年，**2026** 是 **Agent** 之年。开源权重模型近几个月在 **reasoning** 上跃进；模型不再只是答题，而是规划、决定何时行动、反思结果再串步骤——**tool calling 是胶水**。
 
@@ -387,7 +387,7 @@ Rob 强调：真实 agent 很少「只转一圈」；循环会反复进行。更
 
 ## 16. 三件套：LLM · Chat Template · Tool Call Parser
 
-![The Three-Part System](slides/20_three_part_system.jpg)
+![The Three-Part System](slides/20_three_part_system.webp)
 
 三者必须对齐到所用模型——**一个不匹配就会静默断链**：
 
@@ -405,7 +405,7 @@ Rob：很多人觉得「开源模型不行」，根因经常是这一环，而�
 
 ## 17. vLLM 在 Agentic Stack 中的角色
 
-![What is vLLM's role / Agentic Stack](slides/21_vllm_role.jpg)
+![What is vLLM's role / Agentic Stack](slides/21_vllm_role.webp)
 
 屏幕叙述：开源权重模型推理能力猛进；同时 agent harness / SDK 在上下文管理、记忆、长程问题上快速演进。**vLLM** 是把两端粘成完整栈、让爱好者 / 创业公司 / 企业都能依赖的基础设施。
 
@@ -413,7 +413,7 @@ Rob：很多人觉得「开源模型不行」，根因经常是这一环，而�
 
 ## 18. Part 1：语言模型与交错推理
 
-![Part 1: The Language Model](slides/22_language_model.jpg)
+![Part 1: The Language Model](slides/22_language_model.webp)
 
 现代 reasoning 模型「边想边说」。困难不在第一句回答，而在 **交错推理（interleaved reasoning）**：
 
@@ -442,7 +442,7 @@ Rob：很多人觉得「开源模型不行」，根因经常是这一环，而�
 
 ## 19. Part 2：Chat Templates
 
-![Part 2: Chat Templates 正确与错误示例](slides/23_chat_templates.jpg)
+![Part 2: Chat Templates 正确与错误示例](slides/23_chat_templates.webp)
 
 Chat template 做什么：
 
@@ -475,7 +475,7 @@ vllm serve meta-llama/Llama-3.3-70B-Instruct \
 
 ## 20. Part 3：Tool Call Parsers
 
-![Part 3: Tool Call Parsers](slides/24_tool_call_parsers.jpg)
+![Part 3: Tool Call Parsers](slides/24_tool_call_parsers.webp)
 
 Parser 把模型吐出的非结构化文本变成应用可执行的结构（JSON / Python 等）。
 
@@ -504,7 +504,7 @@ Parser 把模型吐出的非结构化文本变成应用可执行的结构（JSON
 
 ## 21. 如何衡量成功：评测矩阵
 
-![How Do We Measure Successful Tool Calling](slides/25_measure_success.jpg)
+![How Do We Measure Successful Tool Calling](slides/25_measure_success.webp)
 
 **没有单一评测覆盖全栈**——模型级、Agent 级、端到端各自暴露不同失败模式。
 
@@ -521,7 +521,7 @@ Ben：日常会用这些 eval + 「vibe check」（Claude Code / OpenCode / 你�
 
 ## 22. Tool Calling 常见翻车点
 
-![Where Tool Calling Goes Wrong](slides/26_where_goes_wrong.jpg)
+![Where Tool Calling Goes Wrong](slides/26_where_goes_wrong.webp)
 
 四种反复出现的失败——**多数是静默的**：模型发出了合法调用，parser 读不出来。
 
@@ -536,9 +536,9 @@ Ben：日常会用这些 eval + 「vibe check」（Claude Code / OpenCode / 你�
 
 ## 23. 路线图总览与新模型接入
 
-![vLLM Tool Calling Roadmap](slides/27_roadmap.jpg)
+![vLLM Tool Calling Roadmap](slides/27_roadmap.webp)
 
-![Supporting New Models](slides/28_supporting_new_models.jpg)
+![Supporting New Models](slides/28_supporting_new_models.webp)
 
 战略目标：把 vLLM 夯实为 **agent-driven ecosystem** 的首选引擎。
 
@@ -554,7 +554,7 @@ Ben：模型厂商贡献 parser 时常是 copy-paste——为了不挡 Day-0，�
 
 ## 24. 交错 Thinking 的多轮 Prompt 示例
 
-![Example Multi-Turn Prompt with Interleaved Thinking](slides/29_multiturn_interleaved.jpg)
+![Example Multi-Turn Prompt with Interleaved Thinking](slides/29_multiturn_interleaved.webp)
 
 屏幕展示 **Gemma 4** 风格的 token 文本表示（模型实际吃的是 token id）：用户要求移动 `final_report.pdf` 并创建目录 → 模型在 `<|channel>thought` 中规划 → `cd` / `mkdir` / `mv` 的 tool_call 与 tool_response 交错 → 最终自然语言确认。
 
@@ -564,13 +564,13 @@ Ben：模型厂商贡献 parser 时常是 copy-paste——为了不挡 Day-0，�
 
 ## 25. Parsers / Structured Outputs / API 对等与可用性
 
-![Parsers & Test Suites](slides/32_parsers_test_suites.jpg)
+![Parsers & Test Suites](slides/32_parsers_test_suites.webp)
 
-![Structured Outputs](slides/33_structured_outputs.jpg)
+![Structured Outputs](slides/33_structured_outputs.webp)
 
-![Inference API Parity](slides/34_api_parity.jpg)
+![Inference API Parity](slides/34_api_parity.webp)
 
-![Usability Improvements](slides/35_usability.jpg)
+![Usability Improvements](slides/35_usability.webp)
 
 **Parsers & Test Suites**
 
@@ -599,11 +599,11 @@ Ben：模型厂商贡献 parser 时常是 copy-paste——为了不挡 Day-0，�
 
 ## 26. Live Demo：Claude Code + OpenCode × Gemma 4
 
-![OpenCode demo 截图 1（投影片）](slides/30_opencode_demo1.jpg)
+![OpenCode demo 截图 1（投影片）](slides/30_opencode_demo1.webp)
 
-![OpenCode / Claude Code 改 Rust 服务（投影片）](slides/31_opencode_demo2.jpg)
+![OpenCode / Claude Code 改 Rust 服务（投影片）](slides/31_opencode_demo2.webp)
 
-![Live：Ben 分享屏幕跑 OpenCode](slides/39_opencode_live_video.jpg)
+![Live：Ben 分享屏幕跑 OpenCode](slides/39_opencode_live_video.webp)
 
 投影片 30–31 是测试记录截图；现场约 **48:30** 起 Ben 分享屏幕做 **live vibe check**：
 
@@ -644,9 +644,9 @@ Ben：模型厂商贡献 parser 时常是 copy-paste——为了不挡 Day-0，�
 
 Michael 感谢 Rob / Ben 与社区、模型实验室；欢迎提 issue / PR、反馈 Office Hours 选题、加 Developer Slack；Red Hat AI inference 工程组招人。约 **1:03:21** 结束，两周后再见。
 
-![Get involved](slides/37_get_involved.jpg)
+![Get involved](slides/37_get_involved.webp)
 
-![Thank you](slides/38_thank_you.jpg)
+![Thank you](slides/38_thank_you.webp)
 
 ---
 

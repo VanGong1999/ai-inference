@@ -71,7 +71,7 @@
 
 ## 1. 开场与嘉宾
 
-![Office Hours 40 标题页与嘉宾](slides/01_title.jpg)
+![Office Hours 40 标题页与嘉宾](slides/01_title.webp)
 
 **Saša Zelenović** 开场：与 **Michael Goin** 已共同主持 Office Hours 到 **第 40** 场，约一年半；感谢社区把节目撑下来。一月通常是 **bi-weekly**，但一月变成了偏 **weekly**，二月看起来也类似。
 
@@ -89,7 +89,7 @@
 
 ## 2. 后续 Office Hours 预告
 
-![近两周更新与后续 Office Hours](slides/02_whats_new_upcoming.jpg)
+![近两周更新与后续 Office Hours](slides/02_whats_new_upcoming.webp)
 
 投影片「What's new in the past two weeks?」：
 
@@ -111,7 +111,7 @@
 
 ## 3. What is vLLM
 
-![What is vLLM 生态页](slides/03_what_is_vllm.jpg)
+![What is vLLM 生态页](slides/03_what_is_vllm.webp)
 
 **Michael**：本周原希望讲 **v0.14** 正式发布，但仍在 release candidate 最终冲刺；下期再完整讲 release。先做社区与周边更新。
 
@@ -129,7 +129,7 @@
 
 ## 4. Native KV Offloading Connector
 
-![vLLM Native KV Offloading Connector](slides/04_kv_offloading.jpg)
+![vLLM Native KV Offloading Connector](slides/04_kv_offloading.webp)
 
 博客：https://blog.vllm.ai/2026/01/08/kv-offloading-connector.html
 
@@ -150,7 +150,7 @@
 
 ## 5. Unsloth：7× 更长上下文 RL
 
-![7x Longer Context RL with vLLM + Unsloth](slides/05_unsloth_rl.jpg)
+![7x Longer Context RL with vLLM + Unsloth](slides/05_unsloth_rl.webp)
 
 链接：https://unsloth.ai/docs/new/grpo-long-context
 
@@ -169,7 +169,7 @@
 
 ## 6. 重要 RFC
 
-![Important vLLM RFCs](slides/06_rfcs.jpg)
+![Important vLLM RFCs](slides/06_rfcs.webp)
 
 入口：https://github.com/vllm-project/vllm/issues?q=state%3Aopen%20label%3ARFC
 
@@ -194,9 +194,9 @@ Michael：欢迎在 RFC 上留言——社区兴趣直接决定他们花时间�
 
 ## 7. 专题交接与目录
 
-![Today's special topic: Intro to Speculators](slides/07_special_topic_speakers.jpg)
+![Today's special topic: Intro to Speculators](slides/07_special_topic_speakers.webp)
 
-![Content table](slides/08_content_table.jpg)
+![Content table](slides/08_content_table.webp)
 
 三位自我介绍（口播）：
 
@@ -216,7 +216,7 @@ Michael：欢迎在 RFC 上留言——社区兴趣直接决定他们花时间�
 
 ## 8. Speculative Decoding 是什么
 
-![Speculative Decoding 定义](slides/09_sd_intro.jpg)
+![Speculative Decoding 定义](slides/09_sd_intro.webp)
 
 **Helen** 开讲。屏幕定义：
 
@@ -230,9 +230,9 @@ Michael：欢迎在 RFC 上留言——社区兴趣直接决定他们花时间�
 
 ## 9. 工作原理：Vanilla vs Speculative
 
-![Vanilla vs Speculative Decoding](slides/10_vanilla_vs_sd.jpg)
+![Vanilla vs Speculative Decoding](slides/10_vanilla_vs_sd.webp)
 
-![Vanilla text generation](slides/11_vanilla_generation.jpg)
+![Vanilla text generation](slides/11_vanilla_generation.webp)
 
 **Vanilla**：tokenize文本 → LLM forward → 得到下一 token 的概率分布 → decoding 采样一个 token → 拼回输入再跑。一次 forward **只产出一个 token**，完全串行。
 
@@ -240,19 +240,19 @@ Michael：欢迎在 RFC 上留言——社区兴趣直接决定他们花时间�
 
 ## 10. 三步：投机、并行校验、拒绝采样
 
-![三步总览](slides/12_sd_three_steps.jpg)
+![三步总览](slides/12_sd_three_steps.webp)
 
 屏幕写明三步：**Token Speculation**、**Parallel verification**、**Rejection Sampling**。
 
-![Token Speculation](slides/13_token_speculation.jpg)
+![Token Speculation](slides/13_token_speculation.webp)
 
 示例：输入 *What colour is the sun?*，**k = 3** 时 draft 预测后三个 token。图中示意概率（**以屏幕为准**）：**it 0.9**、**is 0.7**、**orange 0.8**。
 
-![Parallel verification](slides/14_parallel_verification.jpg)
+![Parallel verification](slides/14_parallel_verification.webp)
 
 把 draft 序列喂给 base，在「假设它们正确」的条件下一次性前向：得到对各已投机 token 的置信，并额外得到 **下一个** 由 base 给出的候选 token。
 
-![Rejection sampling](slides/15_rejection_sampling.jpg)
+![Rejection sampling](slides/15_rejection_sampling.webp)
 
 按 draft 概率与 base 概率做接受/拒绝。屏幕表格示意（**以屏幕为准**）：
 
@@ -263,7 +263,7 @@ Michael：欢迎在 RFC 上留言——社区兴趣直接决定他们花时间�
 
 口播：base 对 *it / is* 较有信心，对 *orange* 较低 → 拒绝该 token，其后 draft 结果一并丢弃。
 
-![SD generation 动画式回顾](slides/16_sd_generation_recap.jpg)
+![SD generation 动画式回顾](slides/16_sd_generation_recap.webp)
 
 回顾：**Autoregressive draft** → **Target 并行校验** → **从 target 分布采样**。图例含 prefill / draft / accepted / rejected。即使最坏情况下全部 draft 被拒，仍至少得到 **1** 个来自 base 的 token。
 
@@ -271,7 +271,7 @@ Michael：欢迎在 RFC 上留言——社区兴趣直接决定他们花时间�
 
 ## 11. 何时使用（不是万能药）
 
-![When to use — 引言引用](slides/17_when_to_use_quote.jpg)
+![When to use — 引言引用](slides/17_when_to_use_quote.webp)
 
 **Rahul** 接手。屏幕引用：
 
@@ -284,7 +284,7 @@ Michael：欢迎在 RFC 上留言——社区兴趣直接决定他们花时间�
 
 现代 GPU 算术极强；**低 batch** 时核心常空转，时间主要花在搬权重——此时把「闲置算力」换成 draft 的额外 forward，常能加速。**高 batch / 高 QPS** 时 GPU 已饱和，再加 draft 可能变慢。
 
-![Use it / Avoid it](slides/18_when_to_use_rules.jpg)
+![Use it / Avoid it](slides/18_when_to_use_rules.webp)
 
 屏幕规则（**以屏幕为准**）：
 
@@ -303,7 +303,7 @@ Michael：欢迎在 RFC 上留言——社区兴趣直接决定他们花时间�
 
 ## 12. 为何使用：无损与正交优化
 
-![Why use — 要点列表](slides/19_why_use_bullets.jpg)
+![Why use — 要点列表](slides/19_why_use_bullets.webp)
 
 屏幕四条：
 
@@ -312,7 +312,7 @@ Michael：欢迎在 RFC 上留言——社区兴趣直接决定他们花时间�
 3. 与 **Flash Attention / Flex Attention** 等加速正交  
 4. 在正确 regime 下有可观加速，让 GPU 用得更有效  
 
-![Why use — 技术解释](slides/20_why_use_technical.jpg)
+![Why use — 技术解释](slides/20_why_use_technical.webp)
 
 三条机制（屏幕）：
 
@@ -326,7 +326,7 @@ Michael：欢迎在 RFC 上留言——社区兴趣直接决定他们花时间�
 
 ## 13. 性能图：Math Reasoning 与多任务 RPS
 
-![Math Reasoning：Qwen3-32B 与 Llama-3.3-70B](slides/21_perf_math_reasoning.jpg)
+![Math Reasoning：Qwen3-32B 与 Llama-3.3-70B](slides/21_perf_math_reasoning.webp)
 
 页脚文字（**以屏幕为准，整句抄录**）：
 
@@ -334,7 +334,7 @@ Michael：欢迎在 RFC 上留言——社区兴趣直接决定他们花时间�
 
 图注：黑线 = No speculative decoding；绿线 = Speculative decoding；色带表示相对加速（深色更好）。色条刻度可见约 **2.0**（左图）与约 **2.7**（右图）量级标注。曲线数据点本身**未逐点印数字标签**（目视确认）；正文加速比以页脚 **2–2.7x** 为准。口播与页脚一致：**至少 2–2.7×**。
 
-![多任务：Coding / Math / Summarization](slides/22_perf_tasks_rps.jpg)
+![多任务：Coding / Math / Summarization](slides/22_perf_tasks_rps.webp)
 
 三图均为 **Qwen3-32B**（**以屏幕标题为准**；勿写成 Qwen2）：**Coding**、**Math Reasoning**、**Summarization**，硬件说明在页脚：**(2xA100)**。
 
@@ -350,7 +350,7 @@ Michael：欢迎在 RFC 上留言——社区兴趣直接决定他们花时间�
 
 ## 14. Speculators 库与 EAGLE-3
 
-![Speculators 库定位](slides/23_speculators_library.jpg)
+![Speculators 库定位](slides/23_speculators_library.webp)
 
 **Fynn**：过去约一年在做的事——给社区与研究里众多 speculative decoding 算法一个**统一落点**：强实现、训练与转换代码、便于自制 draft，并输出带 config 的 **safetensors**，方便在 vLLM 加载。
 
@@ -362,7 +362,7 @@ Michael：欢迎在 RFC 上留言——社区兴趣直接决定他们花时间�
 
 仓库：https://github.com/vllm-project/speculators  
 
-![EAGLE-3](slides/24_eagle3.jpg)
+![EAGLE-3](slides/24_eagle3.webp)
 
 今日聚焦算法：**EAGLE-3**（Li et al. 2025，https://arxiv.org/abs/2503.01840）。
 
@@ -378,19 +378,19 @@ Michael：欢迎在 RFC 上留言——社区兴趣直接决定他们花时间�
 
 ## 15. Hidden States 生成与离线数据管线
 
-![章节页](slides/25_hidden_states_section.jpg)
+![章节页](slides/25_hidden_states_section.webp)
 
-![What we'll cover](slides/26_what_well_cover.jpg)
+![What we'll cover](slides/26_what_well_cover.webp)
 
 覆盖：Hidden States Generator、架构与组件、Offline Data Generation Pipeline。
 
-![The Problem](slides/27_the_problem.jpg)
+![The Problem](slides/27_the_problem.webp)
 
 **Challenge**：draft 要学 target 内部表征 → 需要中间层 ground-truth hidden states → 还要能对生产级数据集与超大模型扩展（口播举例 **Qwen 235B** 量级）。
 
 **Solution**：**VllmHiddenStatesGenerator**（prefill 阶段捕获）+ 可复现的离线管线 + 面向多 GPU / 大模型优化。
 
-![Hidden States Generator API](slides/28_hidden_states_generator.jpg)
+![Hidden States Generator API](slides/28_hidden_states_generator.webp)
 
 代码位置（屏幕）：`vllm_hidden_states_generator.py:VllmHiddenStatesGenerator`
 
@@ -411,11 +411,11 @@ output = generator.generate(batch_input_ids)
 
 口播：未指定 `layer_ids` 时，按 EAGLE-3 论文惯例 **自动选 4 个关键层**（研究团队在用的那套）。
 
-![Generator workflow](slides/29_generator_workflow.jpg)
+![Generator workflow](slides/29_generator_workflow.webp)
 
 流程：`generate()` → scheduler 排队/组 batch → executor → RPC 启动 **custom worker** 做 capture → Capture buffer 存 hidden states 再经 RPC 返回。
 
-![Custom worker](slides/30_custom_worker.jpg)
+![Custom worker](slides/30_custom_worker.webp)
 
 `HiddenStatesWorkerExtension`（`custom_worker.py`）：
 
@@ -427,7 +427,7 @@ output = generator.generate(batch_input_ids)
 
 完全不改模型源码；批处理 + 异步落盘控内存。
 
-![Offline pipeline 三阶段](slides/31_offline_pipeline.jpg)
+![Offline pipeline 三阶段](slides/31_offline_pipeline.webp)
 
 **Stage 1 Data Preprocessing（preprocessing.py）**
 
@@ -445,7 +445,7 @@ output = generator.generate(batch_input_ids)
 - `token_freq.pt`  
 - 追踪训练复现所需元数据  
 
-![Data Generation 数据结构](slides/32_data_format.jpg)
+![Data Generation 数据结构](slides/32_data_format.webp)
 
 流程图（屏幕）：conversation JSON → Apply chat template and tokenize → `tokens` / `loss mask` → verifier 带 hidden state capture → 右侧产物：
 
@@ -459,34 +459,34 @@ output = generator.generate(batch_input_ids)
 
 ## 16. EAGLE-3 训练：TTT、Packing、FlexAttention
 
-![Eagle3 Training 章节页](slides/33_eagle3_training.jpg)
+![Eagle3 Training 章节页](slides/33_eagle3_training.webp)
 
-![General LLM training recap](slides/34_llm_training_recap.jpg)
+![General LLM training recap](slides/34_llm_training_recap.webp)
 
-![Loss 展开](slides/35_llm_training_loss.jpg)
+![Loss 展开](slides/35_llm_training_loss.webp)
 
 **Fynn** 回顾：推理通常只用最后位置的分布采样；训练则对每个前缀并行算 next-token loss。蒸馏时目标不是 ground-truth token，而是 **teacher 与 student 分布对齐**——spec decoding 训练也走这条路，好让 draft 贴近 verifier。
 
-![Training-time test](slides/36_ttt.jpg)
+![Training-time test](slides/36_ttt.webp)
 
 **Training-time test（TTT）**（Li et al. 2025，同上 arXiv）：训练期模拟多步 draft。对每个前缀生成下一步 draft，再重复可配置的 **ttt steps**；对第 1、第 2、… 步预测分别算 loss。这会改变 attention mask，影响训练循环设计。
 
-![Padding vs Packing](slides/37_padding_packing.jpg)
+![Padding vs Packing](slides/37_padding_packing.webp)
 
 - **Padding**：batch 内 pad 到 `max(len(s))`——实现简单，但 pad token 仍吃满额计算，最后再靠 mask 丢掉  
 - **Packing**：拼成 `1 × sum(len(s))` 的长序列，塞进更多真实 token，加速训练  
 
-![Packing attention mask](slides/38_packing_mask.jpg)
+![Packing attention mask](slides/38_packing_mask.webp)
 
-![TTT 后的 packing mask](slides/39_packing_mask_ttt.jpg)
+![TTT 后的 packing mask](slides/39_packing_mask_ttt.webp)
 
 Packed 序列要靠 mask 保证「只看本序列」；再叠加 **causal**。TTT 第一步之后还会出现额外 **对角线**（draft 查询看上一轮 KV）。整套 TTT + packing 都可通过精心构造的 attention mask 实现。
 
-![FlexAttention](slides/40_flexattention.jpg)
+![FlexAttention](slides/40_flexattention.webp)
 
 问题：这种 mask **非常稀疏**；普通 FlashAttention 的「packed causal」不能直接吃「额外对角线」。团队用 **FlexAttention**（Dong et al. 2025，https://arxiv.org/abs/2412.05496）：用 mask function 描述需计算的区域，`torch.compile` 后按 block 跳过空块 → 训练又快又省显存。
 
-![Additional Training Features](slides/41_training_features.jpg)
+![Additional Training Features](slides/41_training_features.webp)
 
 额外能力（屏幕）：
 
@@ -499,9 +499,9 @@ Fynn：欢迎大家用这套管线训自己的模型并反馈。
 
 ## 17. 在 vLLM 中部署与 GuideLLM 评测
 
-![How to use 章节页](slides/42_how_to_use_section.jpg)
+![How to use 章节页](slides/42_how_to_use_section.webp)
 
-![Finding a drafter](slides/43_finding_drafter.jpg)
+![Finding a drafter](slides/43_finding_drafter.webp)
 
 **Rahul**：先找到合适的 drafter——
 
@@ -520,7 +520,7 @@ Fynn：欢迎大家用这套管线训自己的模型并反馈。
 
 Note（屏幕）：Speculators **既能训 EAGLE-3，也能做格式转换**。
 
-![Shorthand serve](slides/44_shorthand_command.jpg)
+![Shorthand serve](slides/44_shorthand_command.webp)
 
 **Shorthand（易部署）**——屏幕代码：
 
@@ -537,7 +537,7 @@ curl http://localhost:8000/v1/completions \
 
 口播：Speculators 格式下，「`vllm serve` 投机模型」即可。
 
-![Long-form speculative-config](slides/45_long_form_command.jpg)
+![Long-form speculative-config](slides/45_long_form_command.webp)
 
 **Long form（换 verifier / 细调）**——屏幕：
 
@@ -553,7 +553,7 @@ vllm serve Qwen/Qwen3-8B \
 
 可换量化版 verifier、改 `num_speculative_tokens` 等。curl 仍可打同一 completions 接口（屏幕示例 prompt 同上）。
 
-![GuideLLM benchmark](slides/46_guidellm_command.jpg)
+![GuideLLM benchmark](slides/46_guidellm_command.webp)
 
 **GuideLLM**（vLLM 生态内的性能基准工具）——屏幕：
 
@@ -583,7 +583,7 @@ GUIDELLM__PREFERRED_ROUTE="chat_completions" \
 
 ## 18. 路线图与参与方式
 
-![Next steps](slides/47_next_steps.jpg)
+![Next steps](slides/47_next_steps.webp)
 
 屏幕正在做的事：
 
@@ -591,7 +591,7 @@ GUIDELLM__PREFERRED_ROUTE="chat_completions" \
 - **Vision Language models** 支持  
 - 扩展算法：**DFlash**、**MTP**（屏幕拼写 **Dflash**；口播 ASR 常糊成 Dlash）  
 
-![Learn more and get involved](slides/48_learn_more.jpg)
+![Learn more and get involved](slides/48_learn_more.webp)
 
 - Speculators Documentation：https://docs.vllm.ai/projects/speculators/en/latest/  
 - Slack：`#speculators`、`#feat-spec-decode`  
@@ -600,7 +600,7 @@ GUIDELLM__PREFERRED_ROUTE="chat_completions" \
 - 已训练模型：看 **Red Hat AI Hub**  
 - 欢迎盯 **Good First Issues**、提想要的 drafter  
 
-![Get involved with the vLLM Community](slides/49_get_involved.jpg)
+![Get involved with the vLLM Community](slides/49_get_involved.webp)
 
 Contribute / 反馈 Office Hours / 加入 Slack / 加入 Red Hat 的 vLLM 使命（招聘）。
 
@@ -610,11 +610,11 @@ Contribute / 反馈 Office Hours / 加入 Slack / 加入 Red Hat 的 vLLM 使命
 
 约 **48:34** 进入讨论。投影片停在 Learn more；问答配图用 Meet 全幅，**不用** Thank you 页冒充。
 
-![Q&A 开始：Learn more 页 + 讲者](slides/51_qa_learn_more_live.jpg)
+![Q&A 开始：Learn more 页 + 讲者](slides/51_qa_learn_more_live.webp)
 
 **Michael**：现场兴趣很高。先问：社区/生产里大家怎么用 Speculators？有没有 production 用户？
 
-![讨论用量](slides/52_qa_usage_discussion.jpg)
+![讨论用量](slides/52_qa_usage_discussion.webp)
 
 **Rahul**：已经有不少人在用 speculative decoding。**训练支持较新**——内部研究团队是训练管线的第一用户；本场性能图的模型就是 Speculators 训出来、再用 **GuideLLM** 跑的。社区与大型企业都有使用，仓库仍在成长期，想听社区要什么。
 
@@ -622,27 +622,27 @@ Contribute / 反馈 Office Hours / 加入 Slack / 加入 Red Hat 的 vLLM 使命
 
 **Rahul**：仓库里的 **good first issues**；有通用诉求可开 **RFC/Issue**，会有人回。
 
-![聊天活跃](slides/53_qa_chat_activity.jpg)
+![聊天活跃](slides/53_qa_chat_activity.webp)
 
 Michael 见聊天已在答问，请讲者挑重要的口头回复，或请举手者开麦。
 
-![Amit：高 RPS 区域怎么办](slides/54_qa_amit_high_rps.jpg)
+![Amit：高 RPS 区域怎么办](slides/54_qa_amit_high_rps.webp)
 
 聊天可见 **Amit Bhatti** 一类问题（屏幕气泡摘要）：**高 RPS 区间 speculative 收益下降，计划如何克服？**
 
 **Michael**：这是 vLLM 侧长期议题；最早几期 Office Hours 里 **Lily** 讲 speculative decoding 时就碰到过。难点在高效实现：动态改 batch/padding、与 **CUDA Graphs** / 调度决策交互，以及 **何时降低 candidate token 数** 的阈值。他记得约前一天还有相关 PR，方向乐观。整体「高负载下自动减投机」主要落在 **vLLM runtime**；Speculators 侧继续推更高 **acceptance length** 的模型。
 
-![动态投机 PR 讨论](slides/55_qa_dynamic_speculation.jpg)
+![动态投机 PR 讨论](slides/55_qa_dynamic_speculation.webp)
 
 **Fynn** 补充：Slack 上也有人贴了 **dynamic** 实现——随 batch size 增大减少投机量，从而在高 batch 减轻开销。还不完美，极大 batch 仍略贵，但是「几乎可以一直开着、需要时自动降开销」的正确方向。Michael：对，就是那个 PR。
 
-![n-gram vs EAGLE-3](slides/56_qa_methods_ngram.jpg)
+![n-gram vs EAGLE-3](slides/56_qa_methods_ngram.webp)
 
 有人问 **n-gram**（口播 ASR：**engram**）对比 **EAGLE-3** 等。
 
 **Fynn / 团队**：他们实测里 **EAGLE-3** 往往性能最高，但要 **为 verifier 训 draft**（库尽量简化，HF 上也有现成）。**n-gram** 一类更偏 **model-free**，可马上部署。新算法还在冒头，**没有唯一最优答案**，取决于场景。
 
-![Tree attention 是否用于训练](slides/57_qa_tree_attention.jpg)
+![Tree attention 是否用于训练](slides/57_qa_tree_attention.webp)
 
 **Michael**：训练里现在用 **tree attention** 吗？还是未来才考虑？
 
@@ -652,7 +652,7 @@ Michael 见聊天已在答问，请讲者挑重要的口头回复，或请举手
 
 ## 20. 社区收束
 
-![Thank you](slides/50_thank_you.jpg)
+![Thank you](slides/50_thank_you.webp)
 
 Michael：感谢 **Fynn / Rahul / Helen** 的综述；感谢听众。参与方式见投影片链接。Saša / Michael：下周还有一场（一月排得很满），不是隔两周——「see you next week」。口播结束约 **56:49**。
 

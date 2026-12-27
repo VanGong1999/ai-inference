@@ -28,11 +28,11 @@
 - **Two-Tier AI Gateway**：第一层 Provider Gateway 面向跨云厂商的统一 API、密钥、配额和可观测性；第二层 Inference Gateway 面向自建舰队的负载、排队、前缀缓存亲和和 PD 分离。
 - **Signals → Decisions → Execution**：从意图、安全、复杂度等异质信号，走到可治理的决策，再落到具体模型路径。协作形态包括 Select、Cascade、Fusion 和 Workflow。
 
-![标题页](../slides/17_ppt_01.jpg)
+![标题页](../slides/17_ppt_01.webp)
 
 *官方课件第 1 页。核心转变：碎片化的模型和异构算力之后，基础设施要变成「一个 Model API，背后是 Mixture-of-Models」。*
 
-![主讲人](../slides/17_ppt_02.jpg)
+![主讲人](../slides/17_ppt_02.webp)
 
 *官方课件第 2 页。Xunzhuo (Bit) Liu，路径是 Cloud Infrastructure → AI Infrastructure。页上还列出其在 Envoy Gateway、Istio/Kiali、Envoy AI Gateway、Aeraki Mesh、Higress、vLLM AIBrix、Kubernetes WG AI Gateway、Gateway API、Merbridge 等项目中的角色。*
 
@@ -42,31 +42,31 @@
 
 ## 第 1 章 问题变了：网关还要理解语义 `[约 0:05 起]`
 
-![两层 AI 网关](../slides/17_ppt_03.jpg)
+![两层 AI 网关](../slides/17_ppt_03.webp)
 
 *官方课件第 3 页。*
 
 企业 AI 流量被拆成两层：Provider Gateway 跨提供商，做统一 API、API Key、token 配额和可观测性；Inference Gateway 在自建舰队内部做负载、排队、前缀缓存亲和和 P/D 分离。页上的追问是：当每个请求都带着含义时，Gateway 还应该多做什么？
 
-![碎片化改变了问题本身](../slides/17_ppt_04.jpg)
+![碎片化改变了问题本身](../slides/17_ppt_04.webp)
 
 *官方课件第 4 页。*
 
 模型有大、小、混合推理、专用、开源和闭源；算力有 CPU / GPU / NPU，成本和能耗不同；位置在云、数据中心或边缘；偏好则在质量、时延、成本和隐私之间权衡。课件的判断是：DeepSeek 开源模型之后，这种碎片化更明显；网关已经知道提供商和副本，它是做下一步决策的合适位置。
 
-![如果路由器能理解语义](../slides/17_ppt_05.jpg)
+![如果路由器能理解语义](../slides/17_ppt_05.webp)
 
 *官方课件第 5 页。公式是 intent(prompt, context) → compose(model, mode, tools)。*
 
 语义层要在转发之前预先分配智能：请求侧看到 intent、domain、risk，执行侧落到异构模型池。全过程保持透明。
 
-![为什么是这个时间点](../slides/17_ppt_06.jpg)
+![为什么是这个时间点](../slides/17_ppt_06.webp)
 
 *官方课件第 6 页。Right time, Right people, Right community。*
 
 时间线：Early 2025 孵化语义路由原型；**7 AUG** GPT-5（Auto）让自动路由被看见；Late Aug 这个想法遇到 serving 社区并开源；**SEP 2025** 公开发布。
 
-![vLLM-SR 在哪一层](../slides/17_ppt_07.jpg)
+![vLLM-SR 在哪一层](../slides/17_ppt_07.webp)
 
 *官方课件第 7 页。语义路由补的是 serving，而不是取代 serving。*
 
@@ -83,7 +83,7 @@
 
 ## 第 2 章 第一个可测的决策，以及从「选一个」到「一起工作」
 
-![该不该推理：第一条可测决策](../slides/17_ppt_08.jpg)
+![该不该推理：第一条可测决策](../slides/17_ppt_08.webp)
 
 *官方课件第 8 页。声明：REPORTED BASELINE，结果是实验特定的。*
 
@@ -95,19 +95,19 @@
 
 窄问题让行为和收益都可以测量。
 
-![两条路径不够](../slides/17_ppt_09.jpg)
+![两条路径不够](../slides/17_ppt_09.webp)
 
 *官方课件第 9 页。要从静态分类，走到由可扩展信号驱动的决策架构。*
 
 异质信号包括学习到的和启发式的：Intent、Complexity、Safety、Context Len、Language、Feedback 等。链路是 Signals → Decisions → Execution。页上给了一条示意规则（排版有个别词不清，原文接近）：`(Intent Math) AND (Low Safely OR Context Length Under 8K) NOT (Unsatisfied Feedback) -> Decision A -> Model A`。其中课件排版作 `Low Safely`，按语义应是 **Low Safety**；口播讲信号时用的也是 Safety 这一类因子，没有把它读成另一个术语。
 
-![智能必须可治理](../slides/17_ppt_10.jpg)
+![智能必须可治理](../slides/17_ppt_10.webp)
 
 *官方课件第 10 页。一条路由要可扩展、可观测、可版本化、可延伸。*
 
 六层：1 Signals（证据）→ 2 Projections（含义）→ 3 Decisions（策略）→ 4 Algorithms（执行）→ 5 Plugins（动作）→ 6 Models（结果）。
 
-![从选模型到模型协作](../slides/17_ppt_11.jpg)
+![从选模型到模型协作](../slides/17_ppt_11.webp)
 
 *官方课件第 11 页。要释放的是集体智能。*
 
@@ -118,7 +118,7 @@
 - **FUSION**：比较并综合；
 - **WORKFLOW**：微型 Agent，例如 thinker、worker、verifier。
 
-![路由器能否让模型变得更好](../slides/17_ppt_12.jpg)
+![路由器能否让模型变得更好](../slides/17_ppt_12.webp)
 
 *官方课件第 12 页。标题是 Realtime Test-time Scaling in vLLM-SR，与多模型协作。副标题：用开源模型的协作打败前沿模型。具体对照模型和评测协议以原实验为准，这里只记录页上给出的分数和口径。*
 
@@ -128,7 +128,7 @@
 | GPQA-Diamond | **96.0** | 50 题的 formal subset |
 | Humanity’s Last Exam | **47.1** | VSR Hybrid，2,158 道纯文本题 |
 
-![同一场系统级转变](../slides/17_ppt_13.jpg)
+![同一场系统级转变](../slides/17_ppt_13.webp)
 
 *官方课件第 13 页。有人直接点名 vLLM-SR，有人谈论的是同一场转变。页上把五条声音分成直接项目引用、公开项目信号、系统论题、官方项目特性和产业视角。短句按课件原文摘录，不补充语境。*
 
@@ -144,13 +144,13 @@
 
 ## 第 3 章 生态、MoM 产品形态，以及开源方向
 
-![使用、评测和生态信号](../slides/17_ppt_14.jpg)
+![使用、评测和生态信号](../slides/17_ppt_14.webp)
 
 *官方课件第 14 页。从实验想法走到生态。页上公司与机构名称按原文列出，不引申为已公布的商务合作细节。*
 
 三类信号：Public use / evaluation（例子包括 UBS、ROCm，以及 vLLM-SR 被纳入开源栈）；Research + ecosystem（页上列出 Microsoft、Red Hat、IBM、HuggingFace、Liquid AI、Intel、NVIDIA、DaoCloud、Delta 等，对应 recognition / integration / contributions）；POC / discovery（AI21、Bayer 等，以及额外的评测兴趣）。
 
-![这个品类已经出现](../slides/17_ppt_15.jpg)
+![这个品类已经出现](../slides/17_ppt_15.webp)
 
 *官方课件第 15 页。成熟度是混合的：已上线、预览、开源、实验都有。独立系统，仅作品类语境。*
 
@@ -161,7 +161,7 @@
 
 页下还放了一组 **Microsoft AI / MDASH** 数字，作为同一品类的对照（不是 vLLM-SR 自己的主结果）：MAI-CYBER-1-FLASH 放进 MDASH，最多约 **90%** 的请求走 MAI-CYBER-1-FLASH，最难的 **10%** 交给 GPT-5.4；**95.95% ANY-CRASH**，相对此前 MDASH 组合 **节省 50%**；harness 里有 100+ agents，final-submission **86.3%**。口播把这些数字作为同一品类的产业对照提起，没有在现场逐步重新推导定义，完整口径仍以课件和原始评测说明为准。
 
-![七个工作组](../slides/17_ppt_16.jpg)
+![七个工作组](../slides/17_ppt_16.webp)
 
 *官方课件第 16 页。方向 → 工作组 → 领域 → 有界 epic → 被接受的 issue。*
 
@@ -175,25 +175,25 @@
 | 06 | Developer Experience & Ecosystem | CLI、Dashboard、文档、agent skills、集成和贡献者体验 |
 | 07 | Evaluation & Quality | 共享评测契约、基准、结果和回归门禁 |
 
-![什么是 Mixture-of-Models](../slides/17_ppt_17.jpg)
+![什么是 Mixture-of-Models](../slides/17_ppt_17.webp)
 
 *官方课件第 17 页。目标：提高精度、降低成本、执行安全约束、贴合领域。把每一种负载匹配到正确的模型和正确的算力。*
 
 调用方看到的是一个虚拟模型，例如 **`vllm-sr/mom-balanced-v1`**。系统在背后对 specialist、frontier、small 等池做 Choose / Cascade / Collaborate。**路由是机制，组合模型才是产品。**
 
-![用户视角：MoM 就是一个模型](../slides/17_ppt_18.jpg)
+![用户视角：MoM 就是一个模型](../slides/17_ppt_18.webp)
 
 *官方课件第 18 页。一个 API 契约，一个模型身份，客户端不必自己做路由。*
 
 Codex、Claude Code、OpenCode 等兼容 agent 都调用同一个 `model: "vllm-sr/mom-balanced-v1"`（名字、变体、版本）。评测也按单个模型做端到端，页上再次列出 GPQA-Diamond、Humanity’s Last Exam、LiveCodeBench 三类任务。
 
-![构建者视角：WRP](../slides/17_ppt_19.jpg)
+![构建者视角：WRP](../slides/17_ppt_19.webp)
 
 *官方课件第 19 页。共同设计 Workload–Router–Pool。*
 
 系统级配方由信号驱动决策，决定进入哪个合格模型池。vLLM Semantic Router 是 MoM 的控制运行时；模型池可以是开源或闭源、异质的。执行路径既有当前引擎路径，也有集成路径；部署目标包括数据中心、边缘 / 本地和专用路径。在线到离线的优化闭环吃 traces、outcomes 和 cost。系统级模型和单模型的对比维度包括质量、调用 / token、时延、硬件 / 能耗、提供商花费和安全。
 
-![MoM 在真实世界的价值](../slides/17_ppt_20.jpg)
+![MoM 在真实世界的价值](../slides/17_ppt_20.webp)
 
 *官方课件第 20 页。同一个模型身份覆盖边缘、企业、云和数据中心。*
 
@@ -204,7 +204,7 @@ Codex、Claude Code、OpenCode 等兼容 agent 都调用同一个 `model: "vllm-
 
 一句话：MoM 把异构变成可测量的优势。
 
-![收束](../slides/17_ppt_21.jpg)
+![收束](../slides/17_ppt_21.webp)
 
 *官方课件第 21 页。Open models、open systems、measurable intelligence。三件事：把引擎做出来，把配方发布出去，用开源和公开证据证明这个系统。组合是 vLLM-SR × vLLM × 开源模型 × 开源算力。*
 

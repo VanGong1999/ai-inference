@@ -29,11 +29,11 @@
 - **vime 与 RL-Kernel**：vime 负责工作流时序（采样、训练、更新、权重同步）；RL-Kernel 对齐关键计算，保证同一批 token 算出相同的 LogP。
 - **固定 replay**：锁死 token、mask 和 position，先排除采样随机性，再逐层找第一处差异。
 
-![标题页](../slides/18_ppt_01.jpg)
+![标题页](../slides/18_ppt_01.webp)
 
 *官方课件第 1 页。*
 
-![概览](../slides/18_ppt_02.jpg)
+![概览](../slides/18_ppt_02.webp)
 
 *官方课件第 2 页。四段：问题背景、项目定位、v0.1.0 在 CUDA / ROCm 上的 200-step 验证、当前边界与下一步。*
 
@@ -45,7 +45,7 @@
 
 ## 第 1 章 同一模型、同一批 token，LogP 为什么还会不同
 
-![Rollout LogP 与 Training LogP](../slides/18_ppt_03.jpg)
+![Rollout LogP 与 Training LogP](../slides/18_ppt_03.webp)
 
 *官方课件第 3 页。*
 
@@ -58,19 +58,19 @@
 
 要问的是：权重更新前，两者是否相等。
 
-![偏差会提前改变 importance ratio](../slides/18_ppt_04.jpg)
+![偏差会提前改变 importance ratio](../slides/18_ppt_04.webp)
 
 *官方课件第 4 页。*
 
 按理说更新前 `train_logp` 应与 `rollout_logp` 一致。但两边底层算子路径不同，仍可能出现偏差。偏差出现后，importance ratio 会远离 1，并可能提前触发 clipping。问题发生在真正改权重之前。
 
-![浮点归约顺序](../slides/18_ppt_05.jpg)
+![浮点归约顺序](../slides/18_ppt_05.webp)
 
 *官方课件第 5 页。*
 
 同样四个输入，`((a+b)+c)+d` 和 `(a+b)+(c+d)` 在数学上等价，浮点里末位可以不同。GPU 会把大规模计算拆成局部块，局部结果按不同顺序合并时，舍入发生的位置也不同。常见触发点包括：**GEMM 的 K 维累加、Attention 的 key 归一化、跨 rank 的结果合并、精度转换的位置**。LogP 的末位差异会继续影响 importance ratio、KL 和 clipping。RL-Kernel 对齐的就是归约顺序和精度边界。
 
-![比较前要先对齐五项条件](../slides/18_ppt_06.jpg)
+![比较前要先对齐五项条件](../slides/18_ppt_06.webp)
 
 *官方课件第 6 页。做完这五项，才能判断差异是否来自计算路径。*
 
@@ -86,21 +86,21 @@ vime 固定权重、数据和时序，RL-Kernel 对齐关键计算。
 
 ## 第 2 章 项目怎么分工，对齐哪些计算
 
-![vime 与 RL-Kernel](../slides/18_ppt_07.jpg)
+![vime 与 RL-Kernel](../slides/18_ppt_07.webp)
 
 *官方课件第 7 页。*
 
 vime 负责工作流：组织 rollout、reference 和 actor train 的先后顺序；记录每一轮的权重版本和数据流；完成采样、训练、更新和权重同步闭环。RL-Kernel 负责关键计算的数值对齐：算术契约；恢复 token 顺序并固定结果合并顺序；比较 selected-token LogP 并保存运行记录。一句话：vime 保证两边在同一个训练时刻处理同一批数据；RL-Kernel 保证两边对这批 token 算出相同的 LogP。
 
-![四层架构](../slides/18_ppt_08.jpg)
+![四层架构](../slides/18_ppt_08.webp)
 
 *官方课件第 8 页。调度框架（vime、slime、verl）→ 执行引擎（rollout 和 training）→ 一致性算子（RL-Kernel）→ 硬件后端（CUDA、ROCm 等）。RL-Kernel 位于执行引擎与硬件之间，提供运行时适配和关键算子。*
 
-![在单个 RL step 中的位置](../slides/18_ppt_09.jpg)
+![在单个 RL step 中的位置](../slides/18_ppt_09.webp)
 
 *官方课件第 9 页。流水是 Prompt → Rollout（生成 token + LogP）→ Reward → Training（重算 LogP + 更新）→ Weight sync。RL-Kernel 盯的是更新前、同一版权重上的两条 LogP。验证覆盖完整 RL step，同时保留算子级检查。*
 
-![两侧需要对齐的计算](../slides/18_ppt_10.jpg)
+![两侧需要对齐的计算](../slides/18_ppt_10.webp)
 
 *官方课件第 10 页。vLLM 和 Megatron-LM 可以用不同的 kernel 和内存布局，但对同一批 token，selected-token LogP 需要一致。*
 
@@ -110,13 +110,13 @@ vime 负责工作流：组织 rollout、reference 和 actor train 的先后顺�
 
 ## 第 3 章 验证方法：五类归约，以及 0 mismatch 怎么证
 
-![v0.1.0 覆盖的五类归约](../slides/18_ppt_11.jpg)
+![v0.1.0 覆盖的五类归约](../slides/18_ppt_11.webp)
 
 *官方课件第 11 页。这五类都要把局部结果合成全局结果，切分、合并顺序或中间精度一变，差异就可能进最终 LogP。*
 
 RMSNorm（hidden 维）、Attention（可见 key）、GEMM / SwiGLU（K 维）、Linear LogP（词表）、Collectives（跨 rank）。
 
-![关键算子的归约维度](../slides/18_ppt_12.jpg)
+![关键算子的归约维度](../slides/18_ppt_12.webp)
 
 *官方课件第 12 页。排查时先确认参与归约的元素范围，再查切分、合并和精度转换位置。*
 
@@ -128,15 +128,15 @@ RMSNorm（hidden 维）、Attention（可见 key）、GEMM / SwiGLU（K 维）�
 | Linear LogP | vocabulary | LogSumExp 需要在整个词表上归一化 |
 | Collectives | ranks | 跨卡结果的合并顺序会影响末位 |
 
-![Attention 和 Linear LogP 都依赖 LogSumExp](../slides/18_ppt_13.jpg)
+![Attention 和 Linear LogP 都依赖 LogSumExp](../slides/18_ppt_13.webp)
 
 *官方课件第 13 页。Attention 对每个 query 在可见 key 上做 softmax；Linear LogP 对每个 token 在完整词表上做 log-softmax。selected-token LogP 依赖同一组 LSE 统计量。分块和合并顺序会影响最终 LogP。*
 
-![固定 replay 后定位第一处差异](../slides/18_ppt_14.jpg)
+![固定 replay 后定位第一处差异](../slides/18_ppt_14.webp)
 
 *官方课件第 14 页。四步：固定 replay（锁死 token、mask、position）→ 逐层对比中间结果 → 找到并记录首个差异所在层 → 回到在线训练，验证完整 RL step。先排除采样随机性。*
 
-![0 mismatch 的验证过程](../slides/18_ppt_15.jpg)
+![0 mismatch 的验证过程](../slides/18_ppt_15.webp)
 
 *官方课件第 15 页。比较对象、随机条件和实际执行路径都要固定，并覆盖完整训练过程。*
 
@@ -154,7 +154,7 @@ RMSNorm（hidden 维）、Attention（可见 key）、GEMM / SwiGLU（K 维）�
 
 ## 第 4 章 v0.1.0：CUDA 与 ROCm 上的公开结果
 
-![并行配置命令](../slides/18_ppt_16.jpg)
+![并行配置命令](../slides/18_ppt_16.webp)
 
 *官方课件第 16 页。README Quick Start 与公开记录中的并行组合。*
 
@@ -168,23 +168,23 @@ RMSNorm（hidden 维）、Attention（可见 key）、GEMM / SwiGLU（K 维）�
 
 公开记录里还验证了这些组合：Training TP1 CP8 + rollout TP1；TP2 CP4 + rollout TP4；TP4 CP2 + rollout TP8；TP8 CP1 + rollout TP2。命令形式都是 `./rlk run --tp … --rollout-tp … --temperature 0.7 --top-p 0.95 --steps 200`。
 
-![CUDA 实验配置](../slides/18_ppt_17.jpg)
+![CUDA 实验配置](../slides/18_ppt_17.webp)
 
 *官方课件第 17 页。来源：RL-Kernel v0.1.0 Blog / PR #377。*
 
 Qwen3-8B；1 节点 **8×H100 80GB**；并行 **TP4 / CP2**；全局批次 **128**；随机种子 **1234**。vime 基线与 RL-Kernel + vime 使用相同模型、数据和训练配置，各跑 200 个 step。后续 CUDA 结果只比较这组配置。
 
-![CUDA 200 steps：mismatch 为 0](../slides/18_ppt_18.jpg)
+![CUDA 200 steps：mismatch 为 0](../slides/18_ppt_18.webp)
 
 *官方课件第 18 页。红线是 vime 原生路径，蓝线是 RL-Kernel + vime。左图是不匹配 token 数，右图是本轮最大 LogP 绝对差值。蓝线在 200 个 step 中都保持为 0。来源同样是 Blog / PR #377。*
 
-![CUDA 性能不低于原生路径](../slides/18_ppt_19.jpg)
+![CUDA 性能不低于原生路径](../slides/18_ppt_19.webp)
 
 *官方课件第 19 页。在保持 0 mismatch 的同时，端到端性能与 vime 原生路径相当。公开结论仅对应 Qwen3-8B、8×H100 和当前并行配置。*
 
 具体做法包括：GEMM 由 auto 在 cuBLASLt no-split-K 或 SM90 之间选择，SM90 按完整 K 固定顺序累加；RMSNorm 在 VIME 严格路径使用 torch RMSNorm；Attention 的 FA4 strict core 关闭 split-K，训练 backward 走 deterministic 路径；FFN 用 packed gate/up，SwiGLU 与 down GEMM 分段执行并复用 packed 权重；LM head / LogP 在训练与 rollout 各自复用 local logits，减少重复 LM-head GEMM；单节点 CUDA IPC 走 fixed-tree collective，TP1/2/4/8 使用固定 balanced tree。
 
-![CUDA 快速启动](../slides/18_ppt_20.jpg)
+![CUDA 快速启动](../slides/18_ppt_20.webp)
 
 *官方课件第 20 页。Qwen3-8B，8×H100。先跑 native，再跑 consistency。只需替换 workspace 与模型路径，标准实验不要求改 VIME 或 RL-Kernel 脚本。*
 
@@ -199,23 +199,23 @@ rlk-repro run --workspace "$RLK_REPRO_WORKSPACE" --mode native --rollouts 8 --wa
 rlk-repro run --workspace "$RLK_REPRO_WORKSPACE" --mode consistency --rollouts 8 --wait
 ```
 
-![ROCm 实验配置](../slides/18_ppt_21.jpg)
+![ROCm 实验配置](../slides/18_ppt_21.webp)
 
 *官方课件第 21 页。来源：Blog / PR #400。*
 
 同样是 Qwen3-8B；1 节点 **8×MI300X 192GB**；并行仍是 **TP4 / CP2**；全局批次是 **8**（与 CUDA 的 128 不同）；种子同样 1234。因此 **两套硬件的绝对时间不做横向比较**。比较的仍是 vime 与 RL-Kernel + vime。
 
-![ROCm 200 steps：逐 bit 一致](../slides/18_ppt_22.jpg)
+![ROCm 200 steps：逐 bit 一致](../slides/18_ppt_22.webp)
 
 *官方课件第 22 页。200 个完整 step，mismatch 为 0；一共逐元素比较了 **9,400,614** 个元素，蓝线在指定比较位置保持完全一致。来源 PR #400。*
 
-![ROCm 性能与原生路径基本持平](../slides/18_ppt_23.jpg)
+![ROCm 性能与原生路径基本持平](../slides/18_ppt_23.webp)
 
 *官方课件第 23 页。公开结论仅对应 Qwen3-8B、8×MI300X 和当前并行配置。*
 
 GEMM 用自研 MFMA kernel，固定 chunk 顺序，FP32 合并后写回 BF16；Attention 默认走 AITER/CK non-split strict core，paged decode 固定 CK 路径，可选 Triton chunked attention 并固定 block、chunk 与 rescale 合并顺序；FFN 用 Triton/MFMA 严格 GEMM，依次执行 packed gate/up、SwiGLU 与 down projection；LogP 由各 TP shard 先算局部统计量，再按固定 vocab tile 顺序合并；通信走 HIP IPC 与 RCCL 分层传输，本地固定树归约，配合 HIP Graph 与 cache 复用。
 
-![ROCm 快速启动](../slides/18_ppt_24.jpg)
+![ROCm 快速启动](../slides/18_ppt_24.webp)
 
 *官方课件第 24 页。机器差异写入 profile，实验参数由 CLI 覆盖。`plan` 只检查最终命令，不启动训练。*
 
@@ -233,19 +233,19 @@ export RLK_REPRO_PROFILE="$PWD/examples/vime_rocm_attention_ablation/profiles/mi
 
 ## 第 5 章 当前边界和下一步
 
-![v0.1.0 做了什么，还有哪些待做](../slides/18_ppt_25.jpg)
+![v0.1.0 做了什么，还有哪些待做](../slides/18_ppt_25.webp)
 
 *官方课件第 25 页。*
 
 已完成：200 个训练 step 上 LogP mismatch 为 0；CUDA 与 ROCm 都有公开曲线和运行记录；vLLM 与 Megatron-LM 的 selected-token LogP 已对齐；Qwen3-8B Dense 提供单机快速启动。仍需验证：消除 mismatch 之后，**训练收益是否稳定提升**；以及 **MoE、多模态和多机**。
 
-![下一阶段接入计划](../slides/18_ppt_26.jpg)
+![下一阶段接入计划](../slides/18_ppt_26.webp)
 
 *官方课件第 26 页。四项工作并行，每个方向都要单独完成配置、关键计算检查和端到端训练测试。*
 
 当前路径（Dense，CUDA / ROCm）已完成公开验证。接下来是 DeepSeek-V4（Flash MoE 开发中）、Gemma / Qwen3-Next（模型与算子 RFC）、更多框架（verl / AReaL 接入）、更多后端（MUSA / Ascend 继续完善）。
 
-![Q&A](../slides/18_ppt_27.jpg)
+![Q&A](../slides/18_ppt_27.webp)
 
 *官方课件第 27 页。欢迎就项目定位、验证方法、CUDA / ROCm 结果和下一步计划提问。*
 

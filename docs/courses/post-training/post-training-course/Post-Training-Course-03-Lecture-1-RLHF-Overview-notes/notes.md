@@ -60,7 +60,7 @@
 
 ## 1. 开场：这门课要讲什么
 
-![Lecture 1 标题页](slides/01_title.jpg)
+![Lecture 1 标题页](slides/01_title.webp)
 
 Nathan 把本集定义为整门 **RLHF / post-training 课** 的 **总览向** 第一讲：讲清 **RLHF 是什么、它如何长成今天的 post-training、他如何看这个领域、现在兴奋点在哪**。语气会比后续技术专章更宽；资源统一落在 **[rlhfbook.com](https://rlhfbook.com)**。书名仍叫 *Reinforcement Learning from Human Feedback*——听完整门课后会明白为什么即使领域已扩成 post-training，这个名字仍站得住。
 
@@ -70,7 +70,7 @@ Nathan 把本集定义为整门 **RLHF / post-training 课** 的 **总览向** �
 
 ## 2. 什么是（现代）语言模型
 
-![什么是语言模型](slides/02_what_is_lm.jpg)
+![什么是语言模型](slides/02_what_is_lm.webp)
 
 核心性质（幻灯片）：
 
@@ -80,7 +80,7 @@ Nathan 把本集定义为整门 **RLHF / post-training 课** 的 **总览向** �
 
 右侧是 **Vaswani et al., 2017** 原始 Transformer 图：attention 与稠密层交错的 **encoder–decoder** 架构。今天主流生成式聊天模型多为简化后的 decoder-only，但「一切从这里开始」——口播强调这张图已近 **十年**。
 
-![什么是现代语言模型](slides/03_modern_lm.jpg)
+![什么是现代语言模型](slides/03_modern_lm.webp)
 
 现代 LM：
 
@@ -96,39 +96,39 @@ Nathan 把本集定义为整门 **RLHF / post-training 课** 的 **总览向** �
 
 按年累加时间线（幻灯片左侧清单逐年加长，右侧换代表图）。
 
-![2017 Transformer](slides/04_timeline_2017.jpg)
+![2017 Transformer](slides/04_timeline_2017.webp)
 
 **2017**：Transformer 诞生。
 
-![2018 GPT-1 ELMo BERT](slides/05_timeline_2018.jpg)
+![2018 GPT-1 ELMo BERT](slides/05_timeline_2018.webp)
 
 **2018**：奠定基础的开源/学术路线——**GPT-1**（OpenAI，web-scale 文本生成预训练）、**ELMo**（Allen Institute for AI / AI2，讲者提到自己仍在此工作语境）、**BERT**（Google，双向分类器骨干；开源采用极广）。重点是把 **形状与数据管线** 做对。
 
-![2019 GPT-2 scaling laws](slides/06_timeline_2019.jpg)
+![2019 GPT-2 scaling laws](slides/06_timeline_2019.webp)
 
 **2019**：**GPT-2** + **scaling laws** 科学叙事（Kaplan et al., 2020 图常被引用）。更多算力 → 测试损失呈可预测 **幂律**——口播称这是至今仍依赖的重大经验科学突破。
 
-![2020 GPT-3](slides/07_timeline_2020.jpg)
+![2020 GPT-3](slides/07_timeline_2020.webp)
 
 **2020**：**GPT-3** 令人意外的能力，尤其 **in-context / few-shot**：未专门微调的域外任务，给示例就能外推。当时默认模型要为任务微调；这种泛化 **并不被假定成立**。口播：很多人因 GPT-3 **改换职业轨迹**（讲者当时尚未入行 LM）。
 
-![2021 Stochastic Parrots](slides/08_timeline_2021.jpg)
+![2021 Stochastic Parrots](slides/08_timeline_2021.webp)
 
 **2021**：**Stochastic Parrots**（Bender et al.）——仍在追问 LM 的价值与扩张代价。口播：文中部分方向性警告仍可能成立；但以「随机鹦鹉」命名的立场常预设价值不足。他站在 **核心论题大体被后续能力跳跃反驳** 一侧，并视其为两次能力跃迁之间的年代切片。
 
-![2022 ChatGPT](slides/09_timeline_2022_chatgpt.jpg)
+![2022 ChatGPT](slides/09_timeline_2022_chatgpt.webp)
 
 **2022**：**ChatGPT**。讲者当时在 Hugging Face，由此真正开始做 LM。常被忘记的一点：**RLHF 被公开叙述为** 把 GPT-3.5 推过「对用户真正好用」门槛的关键能力——这也是他与许多人当年冲进 RLHF 的原因。
 
-![2023 GPT-4](slides/10_timeline_2023_gpt4.jpg)
+![2023 GPT-4](slides/10_timeline_2023_gpt4.webp)
 
 **2023**：前沿规模；**GPT-4**「终极 YOLO run」。右侧图：NVIDIA **Jensen Huang** 场合流传的参数量「泄密」图。幻灯片写约 **2T 参数 MoE**；口播 ASR 说约 **1.8T**——**以屏幕「roughly 2T-parameter MoE」为准**。同期资源争夺加剧；底层形态仍相对相似。
 
-![2024 o1](slides/11_timeline_2024_o1.jpg)
+![2024 o1](slides/11_timeline_2024_o1.webp)
 
 **2024**：**o1** 与 reasoning 模型——从短答转向先长思考再答，解锁 **inference-time compute**（右侧为 o1 著名 test-time scaling 图，后文详解）。
 
-![2025 agents](slides/12_timeline_2025_agents.jpg)
+![2025 agents](slides/12_timeline_2025_agents.webp)
 
 **2025**：**o3、Claude Code、agents** 真正开始好用；搜索型模型等。口播还提到年末 **Claude Opus 4.6** 量级变化（产品名以当时公开信息为准）。**2026** 讲「agents 反过来建造更多 AI」会更exploratory，本课刻意追求相对 **timeless** 的基础，不在此展开。
 
@@ -136,7 +136,7 @@ Nathan 把本集定义为整门 **RLHF / post-training 课** 的 **总览向** �
 
 ## 4. Pretraining：下一 token 预测
 
-![Pretraining](slides/13_pretraining.jpg)
+![Pretraining](slides/13_pretraining.webp)
 
 幻灯片要点：
 
@@ -153,11 +153,11 @@ Nathan 把本集定义为整门 **RLHF / post-training 课** 的 **总览向** �
 
 ## 5. Base vs post-trained：补全 vs 聊天
 
-![Base 模型补全](slides/14_base_completes.jpg)
+![Base 模型补全](slides/14_base_completes.webp)
 
 预训练后你得到的是「高级自动补全」。例：提示 *The president of the United States in 2006 was* → **Llama 3.1 405B Base** 会继续写成网页式流水账（George W. Bush，顺带 Florida 州长 Jeb Bush……）。脚注：base 也因 midtraining / 数据配比变得更灵活。
 
-![Post-training 变成聊天](slides/15_posttrain_chatbot.jpg)
+![Post-training 变成聊天](slides/15_posttrain_chatbot.webp)
 
 早期现代 post-trained / RLHF 模型把续写格式扭成 **问答助手**。同一提示下 **Tülu 3 405B** 给出完整句子回答并补充任期信息。口播：二者有直接的 **intellectual lineage**（同一 base 线微调）；风格会随年代与优化目标剧变。
 
@@ -165,7 +165,7 @@ Nathan 把本集定义为整门 **RLHF / post-training 课** 的 **总览向** �
 
 ## 6. 训练阶段直觉：SFT / RLHF / RLVR
 
-![训练阶段直觉](slides/16_intuition_stages.jpg)
+![训练阶段直觉](slides/16_intuition_stages.webp)
 
 | 阶段 | 作用（幻灯片） |
 | --- | --- |
@@ -180,7 +180,7 @@ Nathan 把本集定义为整门 **RLHF / post-training 课** 的 **总览向** �
 - **RLHF**：更「软」的优化器，但仍提升智力感；**不是**逐 token 自回归监督，而是人类/AI 裁判对 **整段** 打对比标签，再整体挪动序列概率。
 - **RLVR**（口播 ASR 常误作 RLBR）：在数学/代码等可验证任务上，用较少信息密度（相对「每 token 都有标签」的 pretrain）换取 **大量 post-training 算力** 去啃更难任务。
 
-![RL 让反馈更丰富](slides/17_intuition_rl_richer.jpg)
+![RL 让反馈更丰富](slides/17_intuition_rl_richer.webp)
 
 对 post-training 的含义：
 
@@ -188,7 +188,7 @@ Nathan 把本集定义为整门 **RLHF / post-training 课** 的 **总览向** �
 - **SFT 仍是最高性能的地基**——目标分布清楚时，高质量演示数据 + SFT 仍最简单高效。
 - 口播：RL 优化器常能把前面弄乱的数据「圆回来」，整理内部概率，使回答更好。
 
-![ChatGPT 让模型更好用](slides/18_chatgpt_easier.jpg)
+![ChatGPT 让模型更好用](slides/18_chatgpt_easier.webp)
 
 ChatGPT 之后，回答快速演化出：
 
@@ -198,7 +198,7 @@ ChatGPT 之后，回答快速演化出：
 
 口播也点出 **sycophancy（逢迎）**：模型爱说用户爱听的——因为用户确实喜欢；有社会代价，但仍是偏好数据里的真实信号。
 
-![What is RLHF](slides/19_what_is_rlhf.jpg)
+![What is RLHF](slides/19_what_is_rlhf.webp)
 
 过渡页：接下来进入 **RLHF 到底是什么**，以及早期文献。先补经典 RL。
 
@@ -206,7 +206,7 @@ ChatGPT 之后，回答快速演化出：
 
 ## 7. 经典强化学习速通
 
-![经典 RL MDP](slides/20_classical_rl_mdp.jpg)
+![经典 RL MDP](slides/20_classical_rl_mdp.webp)
 
 RL 问题常写成 **MDP** \((\mathcal{S},\mathcal{A},P,r,\gamma)\)：状态、动作、转移、奖励、折扣；优化轨迹累计回报
 
@@ -216,19 +216,19 @@ J(\pi)=\mathbb{E}_{\tau\sim\pi}\Big[\sum_{t=0}^{T}\gamma^t r(s_t,a_t)\Big]
 
 （Sutton & Barto, 2018）。
 
-![RL 白话](slides/21_rl_plain.jpg)
+![RL 白话](slides/21_rl_plain.webp)
 
 白话：试错学习；权衡探索/利用；**state / action / reward / policy / trajectory**。轨迹概率把 **策略** 与 **环境动力学** 乘在一起。经典文献多从零学；**语言模型场景不同**——从已有强先验出发。
 
-![恒温器例子](slides/22_thermostat.jpg)
+![恒温器例子](slides/22_thermostat.webp)
 
 **Thermostat**：状态=室温；动作=开关加热；奖励=靠近目标温度；策略例：低于 70°F 则开。
 
-![CartPole](slides/23_cartpole.jpg)
+![CartPole](slides/23_cartpole.webp)
 
 **CartPole**：状态 \((x,\dot x,\theta,\dot\theta)\)；动作左右推；杆保持直立则每步 **+1**，否则回合结束。口播：可用 Claude 在笔记本上写出近似动力学 + 简单 RL 并看到进步——**低算力典范任务**。
 
-![CartPole 动力学](slides/24_cartpole_dynamics.jpg)
+![CartPole 动力学](slides/24_cartpole_dynamics.webp)
 
 关键：经典 RL 是 **多步控制**——每步动作改变下一状态，奖励沿轨迹累积。
 
@@ -236,7 +236,7 @@ J(\pi)=\mathbb{E}_{\tau\sim\pi}\Big[\sum_{t=0}^{T}\gamma^t r(s_t,a_t)\Big]
 
 ## 8. 为什么需要 RLHF
 
-![Why RLHF](slides/25_why_rlhf.jpg)
+![Why RLHF](slides/25_why_rlhf.webp)
 
 经典 RL 里奖励函数已知（CartPole 每步 +1）。许多真实任务 **写不出** 标量奖励：
 
@@ -246,7 +246,7 @@ J(\pi)=\mathbb{E}_{\tau\sim\pi}\Big[\sum_{t=0}^{T}\gamma^t r(s_t,a_t)\Big]
 
 **RLHF：在我们能评价、却难指定奖励时，仍能优化行为。**（Christiano et al., 2017；Ouyang et al., 2022；Ziegler et al., 2019）
 
-![哪个后空翻更好](slides/26_backflip.jpg)
+![哪个后空翻更好](slides/26_backflip.webp)
 
 互动页：两段后空翻 GIF——偏好可编码，却不是手写奖励函数。这正是 **语言模型之前** 的 RLHF 研究原型任务。
 
@@ -254,17 +254,17 @@ J(\pi)=\mathbb{E}_{\tau\sim\pi}\Big[\sum_{t=0}^{T}\gamma^t r(s_t,a_t)\Big]
 
 ## 9. 从 Atari 偏好到现代 post-training
 
-![RLHF before LM](slides/27_rlhf_before_lm.jpg)
+![RLHF before LM](slides/27_rlhf_before_lm.webp)
 
 - **TAMER**（Knox & Stone, 2008）：人类给动作打分学奖励；
 - **Christiano et al., 2017**：Atari 轨迹偏好上的 RLHF（本场 GIF 来源）；
 - **Ziegler et al., 2019**：首次把 RLHF 做到语言模型上。
 
-![人类反馈 vs 手写奖励](slides/28_human_vs_hand_reward.jpg)
+![人类反馈 vs 手写奖励](slides/28_human_vs_hand_reward.webp)
 
 Christiano 实验对照：左侧 **人类反馈** 训出的智能体 vs 右侧 **人手写奖励**——人类反馈明显更好。训练数据形态就是轨迹/片段之间的比较。口播：以今天的尺度看，这个实验简单得惊人，却已经 work。
 
-![通向现代 RLHF](slides/29_path_to_modern.jpg)
+![通向现代 RLHF](slides/29_path_to_modern.webp)
 
 路径图（幻灯片双栏）：
 
@@ -273,7 +273,7 @@ Christiano 实验对照：左侧 **人类反馈** 训出的智能体 vs 右侧 *
 
 口播：Ziegler 2019 **被低估**——许多今日术语（preference model、如何微调）已在其中，只是当时不火；**InstructGPT + CAI** 才真正把 RLHF 推爆。
 
-![早期重要工作清单](slides/30_early_rlhf_works.jpg)
+![早期重要工作清单](slides/30_early_rlhf_works.webp)
 
 其它早期 LM 上 RLHF（摘要）：
 
@@ -288,11 +288,11 @@ Christiano 实验对照：左侧 **人类反馈** 训出的智能体 vs 右侧 *
 
 口播：DeepMind 同期工作看起来很像 OpenAI RLHF / 甚至 CAI，只是声量较小；**InstructGPT** 最终定义了早期 post-training 的三步法。
 
-![偏好对长什么样](slides/31_preference_pair.jpg)
+![偏好对长什么样](slides/31_preference_pair.webp)
 
 数据形态：同一 prompt 两条回复，人类（或今天大量 **AI**）选更好的那条 → 训练 reward model 的偏好对。例：解释天空为什么是蓝的——带 Rayleigh scattering 的精确句 vs 含糊口语句。
 
-![Classical RL vs RLHF](slides/32_classical_vs_rlhf.jpg)
+![Classical RL vs RLHF](slides/32_classical_vs_rlhf.webp)
 
 | | Classical RL | RLHF |
 | --- | --- | --- |
@@ -311,7 +311,7 @@ J(\pi)=\mathbb{E}[r_\theta(x,y)]-\beta\,D_{\mathrm{KL}}(\pi\|\pi_{\mathrm{ref}})
 
 ## 10. InstructGPT 三步法
 
-![InstructGPT 三步图](slides/33_instructgpt_recipe.jpg)
+![InstructGPT 三步图](slides/33_instructgpt_recipe.webp)
 
 历史上最著名的 RLHF 图之一（Ouyang et al., 2022）：
 
@@ -323,7 +323,7 @@ J(\pi)=\mathbb{E}[r_\theta(x,y)]-\beta\,D_{\mathrm{KL}}(\pi\|\pi_{\mathrm{ref}})
 
 ### Step 1/3：Instruction fine-tuning（IFT / SFT）
 
-![Step1 IFT](slides/34_step1_ift.jpg)
+![Step1 IFT](slides/34_step1_ift.webp)
 
 - 从 pretrained LM 出发；
 - 收集期望助手行为的 **演示**（InstructGPT 时代几乎全是 **人类撰写**，如金鱼乐观诗）；
@@ -340,7 +340,7 @@ J(\pi)=\mathbb{E}[r_\theta(x,y)]-\beta\,D_{\mathrm{KL}}(\pi\|\pi_{\mathrm{ref}})
 
 ### Step 2/3：Reward modeling
 
-![Step2 RM](slides/35_step2_reward_model.jpg)
+![Step2 RM](slides/35_step2_reward_model.webp)
 
 - 同一 prompt 上两条输出做比较；
 - RLHF 名字来自 **人类** 反馈，但今天大量是 **AI feedback**；
@@ -360,7 +360,7 @@ P(y_w\succ y_l\mid x)=\sigma\big(r_\phi(x,y_w)-r_\phi(x,y_l)\big)
 
 ### Step 3/3：对 RM 做 RL
 
-![Step3 RL](slides/36_step3_rl.jpg)
+![Step3 RL](slides/36_step3_rl.webp)
 
 - 从数据集采样 prompt \(x_i\)；
 - 当前策略采样 \(y_i\sim\pi_\theta(\cdot\mid x_i)\)；
@@ -374,7 +374,7 @@ J(\pi)=\mathbb{E}[r_\phi(x,y)]-\beta\,D_{\mathrm{KL}}(\pi\|\pi_{\mathrm{ref}})
 
 口播：系统侧很重（要同时挂 **训练中策略、reference、RM**）；但相对整个 LM 栈，**高层想法 unexpectedly 简单**——RL 从 RM 压缩过的人类偏好里学习。
 
-![目标拆解](slides/37_rlhf_objective_unpacked.jpg)
+![目标拆解](slides/37_rlhf_objective_unpacked.webp)
 
 拆开写：
 
@@ -392,7 +392,7 @@ J(\pi)=\mathbb{E}[r_\phi(x,y)]-\beta\,D_{\mathrm{KL}}(\pi\|\pi_{\mathrm{ref}})
 
 ## 11. DPO、Rejection Sampling 与过优化
 
-![DPO 推导动机](slides/38_dpo.jpg)
+![DPO 推导动机](slides/38_dpo.webp)
 
 **Direct Preference Optimization（DPO, Rafailov et al., 2023）**：对上述带 KL 的最优解 \(\pi^\star\) 直接推梯度；**消掉独立 RM**（隐式奖励）；直接在 \((x,y_w,y_l)\) 上训练：
 
@@ -400,19 +400,19 @@ J(\pi)=\mathbb{E}[r_\phi(x,y)]-\beta\,D_{\mathrm{KL}}(\pi\|\pi_{\mathrm{ref}})
 \mathcal{L}_{\mathrm{DPO}}(\theta)=-\log\sigma\Big(\beta\log\frac{\pi_\theta(y_w\mid x)}{\pi_{\mathrm{ref}}(y_w\mid x)}-\beta\log\frac{\pi_\theta(y_l\mid x)}{\pi_{\mathrm{ref}}(y_l\mid x)}\Big)
 \]
 
-![DPO 为何流行](slides/39_dpo_popular.jpg)
+![DPO 为何流行](slides/39_dpo_popular.webp)
 
 幻灯片 / 口播：DPO **实现简单、跑得便宜**，常能拿到终局表现的 **约 80%+**；讲者用它做过 **Zephyr-β、Tülu 2/3、Olmo 2/3** 等。
 
-![Rejection sampling](slides/40_rejection_sampling.jpg)
+![Rejection sampling](slides/40_rejection_sampling.webp)
 
 **Rejection sampling**：最朴素的偏好优化——每 prompt 采 **N** 条 → 打分 → 在最好的上面再 SFT。实现极简，常作强基线 / 配方中的一步。
 
-![偏好优化版图](slides/41_preference_landscape.jpg)
+![偏好优化版图](slides/41_preference_landscape.webp)
 
 景观对照（幻灯片三列）：**Rejection Sampling**（生成–打分–再监督）｜**Online RL（PPO 等）**｜**DPO**（离线直接偏好）。各有算力、工程复杂度与上限权衡。
 
-![代理目标与过优化](slides/42_over_optimization.jpg)
+![代理目标与过优化](slides/42_over_optimization.webp)
 
 **Caveat**：RM 是 **proxy 不是 ground truth**。即使 RM 训得好，对它 **过度优化** 也会损害真实质量（经典引用 Gao, Schulman & Hilton, 2023 等 scaling laws for reward model overoptimization）。这是全书要反复回来的主题之一：**测奖励、过优化、人类意图有多难被标量接住**。
 
@@ -420,7 +420,7 @@ J(\pi)=\mathbb{E}[r_\phi(x,y)]-\beta\,D_{\mathrm{KL}}(\pi\|\pi_{\mathrm{ref}})
 
 ## 12. 从 RLHF 到「post-training」
 
-![Recipe 演变](slides/43_recipes_evolved.jpg)
+![Recipe 演变](slides/43_recipes_evolved.webp)
 
 | 代表 | 形态（幻灯片） |
 | --- | --- |
@@ -428,17 +428,17 @@ J(\pi)=\mathbb{E}[r_\phi(x,y)]-\beta\,D_{\mathrm{KL}}(\pi\|\pi_{\mathrm{ref}})
 | **Tülu 3 (2024)** | 更复杂多阶段，并纳入 **RLVR** 等 |
 | **DeepSeek R1 (2025)** | 大规模 **reasoning RL** 成为中心 |
 
-![早期 InstructGPT](slides/44_early_instructgpt.jpg)
+![早期 InstructGPT](slides/44_early_instructgpt.webp)
 
 早期：文档清楚、步骤够简单——InstructGPT 把经典三步推成「标准」。
 
-![从 RLHF 到 post-training](slides/45_rlhf_to_posttraining.jpg)
+![从 RLHF 到 post-training](slides/45_rlhf_to_posttraining.webp)
 
 曾经叫 “RLHF recipe” 的东西，演变成一长串步骤，只为榨出最终最佳模型——**post-training** 一词覆盖工具、数据、多阶段与默会知识（tacit recipes）。
 
-![阶段划分](slides/46_phases_of_posttraining.jpg)
+![阶段划分](slides/46_phases_of_posttraining.webp)
 
-![阶段细节](slides/46b_phases_detail.jpg)
+![阶段细节](slides/46b_phases_detail.webp)
 
 ChatGPT 以来领域经历多轮 **distinct phases**（幻灯片用圆角阶段条表达；**以屏幕阶段标签为准**）。口播总方向：从「会聊天的 RLHF」走到「多阶段 post-training」，再到以 **可验证奖励 + 大规模 RL** 驱动的 reasoning / agent 时代。
 
@@ -446,13 +446,13 @@ ChatGPT 以来领域经历多轮 **distinct phases**（幻灯片用圆角阶段�
 
 ## 13. Elicitation Theory：是引出还是教会
 
-![Just style transfer](slides/47_just_style_transfer.jpg)
+![Just style transfer](slides/47_just_style_transfer.webp)
 
 很长一段时间，RLHF 的名声是：对最终模型贡献 **不大**，主要是 **文风 / 格式迁移**。
 
-![Elicitation](slides/48_elicitation_theory.jpg)
+![Elicitation](slides/48_elicitation_theory.webp)
 
-![底盘隐喻](slides/49_elicitation_chassis.jpg)
+![底盘隐喻](slides/49_elicitation_chassis.webp)
 
 两段关键引文（以投影片为准）：
 
@@ -473,11 +473,11 @@ ChatGPT 以来领域经历多轮 **distinct phases**（幻灯片用圆角阶段�
 
 ## 14. RLVR 与 Scaling RL 时代
 
-![RLVR 分隔页](slides/50_rlvr.jpg)
+![RLVR 分隔页](slides/50_rlvr.webp)
 
-![RLVR 要点与三者对比](slides/50b_rlvr_and_compare.jpg)
+![RLVR 要点与三者对比](slides/50b_rlvr_and_compare.webp)
 
-![Classical vs RLHF vs RLVR](slides/51_compare_rl_rlhf_rlvr.jpg)
+![Classical vs RLHF vs RLVR](slides/51_compare_rl_rlhf_rlvr.webp)
 
 **RLVR = Reinforcement Learning with Verifiable Rewards**（名称由 **Tülu 3** 提出，**DeepSeek R1** 将其普及）：
 
@@ -496,31 +496,31 @@ ChatGPT 以来领域经历多轮 **distinct phases**（幻灯片用圆角阶段�
 
 口播：课程本身不深讲 agentic，但会看到旧概念如何换新装；三者规范问题完全不同。
 
-![Scaling RL 时代分隔](slides/52_scaling_rl_era.jpg)
+![Scaling RL 时代分隔](slides/52_scaling_rl_era.webp)
 
 **~39:15** 之后：进入 **Beyond elicitation — scaling RL era**。书里跟不上的快变量，但是入行者必须有的 color。
 
-![o1 双图](slides/53_o1_scaling_plot.jpg)
+![o1 双图](slides/53_o1_scaling_plot.webp)
 
 OpenAI **o1-preview** 发布时的双图——口播称其影响力可比肩当年 **scaling laws** 图，但常被误读。
 
-![Test-time scaling](slides/54_test_time_scaling.jpg)
+![Test-time scaling](slides/54_test_time_scaling.webp)
 
 **Test-time scaling**：横轴 inference compute（log），纵轴下游表现；同一模型多花 token（或并行采样等），分桶看准确率 → **log-linear**。这是多数人从 o1 图带走的信息，也是 coding / agents / tool use 猛增算力需求的原因之一。
 
-![Train-time RL scaling](slides/55_train_time_scaling.jpg)
+![Train-time RL scaling](slides/55_train_time_scaling.webp)
 
 **常被低估的一半**：**训练期 RL 算力** 同样 log-linear 涨点。核心科学问题：大规模 RL 只是 **引出** base 里已有能力，还是在 **教会新能力**？语言建模从此有 **双侧训练缩放**：pretrain **与** post-train；第三方缩放在 **inference**（不改权重）。
 
-![Cursor Composer](slides/56_cursor_composer.jpg)
+![Cursor Composer](slides/56_cursor_composer.webp)
 
 公开例子：**Cursor Composer 1.5**（Team, 2026）在 agentic coding 上扩 RL——口播：相对 Composer 1，约再堆 **~10×** RL 算力，曲线在 log 横轴上继续爬。
 
-![DeepSeek-R1-Zero](slides/57_deepseek_r1_zero.jpg)
+![DeepSeek-R1-Zero](slides/57_deepseek_r1_zero.webp)
 
 **DeepSeek-R1-Zero**：在 **base** 上直接 RL；横轴常是 RL step（偏线性）与数学等指标 / 序列长度。像「log compute vs performance」的图公开仍然稀缺。
 
-![Olmo 3.1 延长 RL](slides/58_olmo31_rl.jpg)
+![Olmo 3.1 延长 RL](slides/58_olmo31_rl.webp)
 
 讲者参与的少数 ** fully open** 大规模 RL 之一：**Olmo 3.1** 系 **32B** 通用 reasoning——
 
@@ -529,7 +529,7 @@ OpenAI **o1-preview** 发布时的双图——口播称其影响力可比肩当�
 
 含义：post-training 曾相对便宜，现在变成 **可与 pretrain 比肩的固定成本与周期**——改发布节奏、改研究问题设定、逼出新科学方法去决定算力怎么花。
 
-![Where this leaves us](slides/59_where_leaves_us.jpg)
+![Where this leaves us](slides/59_where_leaves_us.webp)
 
 收束判断：
 
@@ -542,7 +542,7 @@ OpenAI **o1-preview** 发布时的双图——口播称其影响力可比肩当�
 
 ## 15. 本课收尾与课程地图
 
-![课程地图](slides/60_course_map.jpg)
+![课程地图](slides/60_course_map.webp)
 
 Lecture 1 地图式预告（后续会拆开）：
 
@@ -553,7 +553,7 @@ Lecture 1 地图式预告（后续会拆开）：
 
 资源入口：**rlhfbook.com**（共享参考文献与后续讲义）。口播：RL 专章可能拆成 **多讲**；欢迎在社交与 GitHub（RLHF book issues）纠错。
 
-![Thank you](slides/61_thank_you.jpg)
+![Thank you](slides/61_thank_you.webp)
 
 联系：`nathan@natolambert.com` · Newsletter：[interconnects.ai](https://www.interconnects.ai/) · 幻灯片工具：[natolambert/colloquium](https://github.com/natolambert/colloquium)。页内 References 可点回论文；不必只依赖书。
 

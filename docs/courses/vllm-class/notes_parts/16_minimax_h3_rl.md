@@ -31,7 +31,7 @@
 - **old adapter / default adapter**：rollout 走冻结的 old policy；actor 训练的是 default LoRA，再按日程把 default 更新成下一轮的 old policy。
 - **TransferQueue**：训练系统和 rollout / reward 之间的零拷贝数据通道。
 
-![标题页](../slides/16_ppt_01.jpg)
+![标题页](../slides/16_ppt_01.webp)
 
 *官方课件第 1 页。重点不在重讲 H3 论文，而在工程集成：怎么接到 VeRL-Omni 和 vLLM-Omni rollout，怎么做 DiffusionNFT 或 FlowGRPO，以及最容易踩的坑。*
 
@@ -41,13 +41,13 @@
 
 ## 第 1 章 为什么要有 VeRL-Omni `[课件 2–7 页，约 0:00 起]`
 
-![目标](../slides/16_ppt_02.jpg)
+![目标](../slides/16_ppt_02.webp)
 
 *官方课件第 2 页。*
 
 目标是做成 **最快、最好用的开源多模态 RL 训练框架**，面向 diffusion 和 omni 模型。fastest 看的是端到端：rollout、reward、advantage、actor 反传、optimizer step，以及把权重同步回 rollout backend，任何一环慢整体都慢。easiest-to-use 是让不同模型、算法、reward backend 都能通过 adapter 和 recipe 接进来，而不用为每个模型重写一套训练系统。MiniMax-H3 是一次压力测试：它不是纯文本，也不是纯图片扩散，而是联合音视频生成，还带不同类型的 condition。
 
-![LLM RL 与 Diffusion RL](../slides/16_ppt_03.jpg)
+![LLM RL 与 Diffusion RL](../slides/16_ppt_03.webp)
 
 *官方课件第 3 页。注意：Actor 一行在课件表格里左右对调书写，下面按备忘的对应关系整理。*
 
@@ -63,7 +63,7 @@
 
 结论：Diffusion RL 不是把 token 换成图片就结束。action、trajectory、reward payload 和 loss 都变了，数据接口和 rollout 接口必须重做。
 
-![VeRL-Omni 总览](../slides/16_ppt_04.jpg)
+![VeRL-Omni 总览](../slides/16_ppt_04.webp)
 
 *官方课件第 4 页。*
 
@@ -75,19 +75,19 @@
 - rollout correction 与 deterministic RL；在 **Qwen-Image** 上，相对基于 diffusers 的 FlowGRPO，端到端吞吐约高 **20%**；
 - 支持 NVIDIA GPU 和 Ascend NPU。
 
-![模型与算法覆盖](../slides/16_ppt_05.jpg)
+![模型与算法覆盖](../slides/16_ppt_05.webp)
 
 *官方课件第 5 页。价值在于模型和算法解耦。*
 
 模型侧包括 Diffusion（Qwen-Image / Edit、Boogu-Image、Wan2.2、Flux、SD3.5、LTX-2.3、**MiniMax-H3**）、统一理解+生成（如 BAGEL）、以及 omni（如 Qwen3-Omni）。算法侧有蒸馏（OPD、Multi-Teacher OPD）、RL（FlowGRPO、MixGRPO、DanceGRPO、GSPO、GRPO-Guard 等）和 Preference Align（DPO、Diffusion NFT）。H3 补的是联合音视频这一格。
 
-![为什么需要 vLLM-Omni](../slides/16_ppt_06.jpg)
+![为什么需要 vLLM-Omni](../slides/16_ppt_06.webp)
 
 *官方课件第 6 页。*
 
 三类模型：Omni-modality LM（AR+DiT，如 Qwen3-Omni，any-to-any）；Unified MM 理解与生成（AR + 专门生成，如 BAGEL、HYI 3.0；备忘补充 BAGEL 用 MoT 两个 expert，HYI 3.0 的理解与生成 transformer 共享权重）；Diffusion Generator（多模态编码器 + DiT + Decoder，如 QwenImage、Wan2.2）。H3 落在这个趋势里：rollout 不能只做 token decoding，还要支持 diffusion step、latent 轨迹、condition embedding 和多模态产物传输。
 
-![更快更稳的收敛](../slides/16_ppt_07.jpg)
+![更快更稳的收敛](../slides/16_ppt_07.webp)
 
 *官方课件第 7 页。图上有 SD3.5 和 Qwen-Image 的 step time 对比，以及 reward 上升曲线。*
 
@@ -110,7 +110,7 @@
 
 ## 第 2 章 MiniMax-H3 是什么，以及训练闭环怎么接 `[课件 8–13 页，约 0:18 起]`
 
-![H3 Pipeline](../slides/16_ppt_08.jpg)
+![H3 Pipeline](../slides/16_ppt_08.webp)
 
 *官方课件第 8 页。后面所有坑都建立在这条 pipeline 上。*
 
@@ -121,21 +121,21 @@
 
 因此 prompt token IDs、condition rows、audio payload 和 latent layout 在 RL 里都不能随便改。
 
-![贡献者致谢](../slides/16_ppt_09.jpg)
+![贡献者致谢](../slides/16_ppt_09.webp)
 
 *官方课件第 9 页。接入涉及 rollout / training adapter、reward 传输、LoRA 同步、TP、prompt token、Ref2VA 和测试文档，坑点来自真实 PR 和训练。*
 
-![接入过程章节页](../slides/16_ppt_10.jpg)
+![接入过程章节页](../slides/16_ppt_10.webp)
 
 *官方课件第 10 页。接下来要回答：prompt 怎么进 rollout，音视频怎么打分，DiffusionNFT 的 loss 怎么构造，LoRA 怎么同步回 vLLM-Omni。*
 
-![通用多模态 RL 闭环](../slides/16_ppt_11.jpg)
+![通用多模态 RL 闭环](../slides/16_ppt_11.webp)
 
 *官方课件第 11 页。*
 
 通用五步：**Generate → Score → Advantage → Optimize → Sync**。一个 task batch 进策略模型，为每个任务生成 G 个候选；Reward / Scorer Pool 可以是 VLM judge、规则、人工偏好或 HTTP scorer；再归一化 reward、估计 advantage，更新 actor（可带可选 KL 锚点），最后刷新 rollout 权重。落到代码顺序，通常是：reward 之后先重算 `old_log_prob`，若开 KL 再算 `ref_log_prob`，在 driver 上算 advantage，再 `update_actor`，最后 `update_weights` 同步回 vLLM-Omni。H3 的三个特殊点：Generate 返回的是视频和音频；Score 必须同时看到画面和声音；Optimize 要重建同一条扩散轨迹，所以 timestep、latent、prompt token IDs 和 condition 都得完整传回训练侧。
 
-![MiniMax-H3 × DiffusionNFT](../slides/16_ppt_12.jpg)
+![MiniMax-H3 × DiffusionNFT](../slides/16_ppt_12.webp)
 
 *官方课件第 12 页。论文：DiffusionNFT: Online Diffusion Reinforcement with Forward Process，2026 ICLR Oral。*
 
@@ -155,7 +155,7 @@ loss  = (r * mse(v_pos, v_target) + (1-r) * mse(v_neg, v_target)).mean()
 
 `beta` 来自 `config.diffusion_loss.nft_beta`。高 reward 推向正方向，低 reward 推向负方向。对 H3 来说，`v_theta` / `v_old` / `v_target` 都依赖它自己的 timestep 和 velocity 约定；约定接错时 loss 仍有数值，优化方向却可能是反的。
 
-![联合音视频生成与在线训练闭环](../slides/16_ppt_13.jpg)
+![联合音视频生成与在线训练闭环](../slides/16_ppt_13.webp)
 
 *官方课件第 13 页。T2VA 和 FL2VA 共享 reward、actor 和 LoRA-sync；task adapter 和 condition contract 不同。*
 
@@ -176,7 +176,7 @@ loss  = (r * mse(v_pos, v_target) + (1-r) * mse(v_neg, v_target)).mean()
 
 ## 第 3 章 三个会静默出错的坑，以及可复现配方 `[课件 14–16 页，约 0:28:06 起]`
 
-![把失败写成明确契约](../slides/16_ppt_14.jpg)
+![把失败写成明确契约](../slides/16_ppt_14.webp)
 
 *官方课件第 14 页。副标题：在展示结果之前，先把每一个运行时失败变成明确契约。*
 
@@ -188,11 +188,11 @@ loss  = (r * mse(v_pos, v_target) + (1-r) * mse(v_neg, v_target)).mean()
 
 这三件事的表面都很迷惑：timestep 错了，loss 仍有数字；LoRA 错了，adapter 仍能注册；prompt 漂了，文本仍能传入。Diffusers actor 里常见分离的 `to_q/to_k/to_v`，vLLM-Omni 为了吞吐会融成 `qkv_proj` 和 `fc1/fc2`——映射不对，表面上 adapter 在，rollout 却没用到正确增量。Prompt token 还参与多模态 packed layout；换 tokenizer、special token、空格或 Unicode 规范化，都可能让 ID 变掉。原则是：**原始 input_ids 是硬契约，异常就中止，不要静默错下去。**
 
-![Recipes 章节页](../slides/16_ppt_15.jpg)
+![Recipes 章节页](../slides/16_ppt_15.webp)
 
 *官方课件第 15 页。下面给出的是已经跑通的起点，不是唯一最优配置。*
 
-![博客实验设置](../slides/16_ppt_16.jpg)
+![博客实验设置](../slides/16_ppt_16.webp)
 
 *官方课件第 16 页。声明：验证的是端到端训练行为，不是新的 benchmark 纪录。*
 
@@ -223,7 +223,7 @@ T2VA 和 FL2VA 配置不同，是因为输入条件和显存压力不同，不�
 
 ## 第 4 章 路线图、入口与附录 `[课件 17–21 页，约 0:36:39 起]`
 
-![Future RoadMap](../slides/16_ppt_17.jpg)
+![Future RoadMap](../slides/16_ppt_17.webp)
 
 *官方课件第 17 页。讨论入口在仓库 issue #345。Usability 一行在导出文本末尾被截断，原意是文档、教程、agent skills 和面向开发者的说明。*
 
@@ -232,11 +232,11 @@ T2VA 和 FL2VA 配置不同，是因为输入条件和显存压力不同，不�
 - **Efficiency**：用 `separate_async` + TransferQueue + V1 trainer 做 fully async omni-modal RL（例子是 Qwen3-Omni）；为 Wan / LTX 和长程 T2AV 优化 batching；与 vLLM-Omni 共建动态组批、embedding cache 等。
 - **Usability**：标准收敛测试、性能回归、NPU CI，以及文档和教程。
 
-![社区入口](../slides/16_ppt_18.jpg)
+![社区入口](../slides/16_ppt_18.webp)
 
 *官方课件第 18 页。仓库、博客、文档和 Slack 邀请（`zt-41rr0s5g2-Qzy5PuMSNeor3Ksiy45CiQ`）。*
 
-![Thank you / Q&A](../slides/16_ppt_19.jpg)
+![Thank you / Q&A](../slides/16_ppt_19.webp)
 
 *官方课件第 19 页。备忘把全场收成三句：多模态 RL 不再只是 token 级问题；H3 集成的关键是 rollout 与训练一致；很多错误不会直接报错。*
 
@@ -257,11 +257,11 @@ T2VA 和 FL2VA 配置不同，是因为输入条件和显存压力不同，不�
 
 `[1:02:55]` 主持宣布结束，提醒关注频道；下周同一时间继续做相关技术分享。本场时长约 **1:03:30**。
 
-![附录：VeRL 的控制面](../slides/16_ppt_20.jpg)
+![附录：VeRL 的控制面](../slides/16_ppt_20.webp)
 
 *官方课件第 20 页。回顾 VeRL：Single-Controller 的灵活算法表达；Multi-Controller 的 DP/TP/PP/SP 与 FSDP2、Megatron、vLLM / SGLang；Hybrid Engine 的 offload 与 resharding；Hybrid-Controller = Single-Controller + N × Multi-Controller。VeRL-Omni 把对象从文本轨迹扩展到了图像、视频、音频和扩散轨迹。*
 
-![附录：FlowGRPO 术语表](../slides/16_ppt_21.jpg)
+![附录：FlowGRPO 术语表](../slides/16_ppt_21.webp)
 
 *官方课件第 21 页。*
 

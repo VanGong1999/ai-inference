@@ -45,19 +45,19 @@
 
 ## 1. 开场与社区事务（00:00–06:30）
 
-![标题页](images/00-00_title.jpg)
+![标题页](images/00-00_title.webp)
 *00:00 标题页：vLLM Office Hours #19 – February 06, 2025，特别主题 "Driving Enhanced Support for Multimodal LLMs With vLLM v1"*
 
 - 主持人 Saša 介绍三位讲者。Roger Wang 是**第二次**来 Office Hours：2024 年 8 月他讲过 V0 里的多模态支持，这次讲 V1 里的同一主题。
 - 互动方式：可以开摄像头、直接发言、用 Zoom chat 提问；最后有专门的 Q&A。
 - 会议录屏，剪辑后通过邮件发出（预计下周一或周二），Neural Magic 的社交渠道上也会发。
 
-![未来 Office Hours 主题](images/03-30_future_topics.jpg)
+![未来 Office Hours 主题](images/03-30_future_topics.webp)
 *03:30 上期社区投票想听的主题（打勾的是已安排的）*
 
 社区想听的主题包括：Speculative decoding update、Constrained decoding、Metrics & observability、Data parallel 和 expert parallelism（MoE deep dive）、**Maximizing multimodal inference performance ✅（就是本期）**、Advances in KV cache compression、**vLLM v1 update ✅**、AMD deep dive、TPU deep dive、K8s stack deep dive、**vLLM Production Stack Deep Dive ✅**。主持人说 metrics / observability 呼声最高，团队正在准备。以后不需要专门做问卷，想听什么可以直接去 vLLM Slack 的 office hours 频道说。
 
-![过去两周新闻](images/04-30_whats_new_two_weeks.jpg)
+![过去两周新闻](images/04-30_whats_new_two_weeks.webp)
 *04:30 What's New [in the Past Two Weeks]*
 
 - **vLLM 项目更新**：v0.7.0、v0.7.1 已发布：`torch.compile` 已完整集成；V1 alpha 发布，可以用 `VLLM_USE_V1=1` 试用；DeepSeek V3/R1 优化。主持人还提到 0.7.2 在开会前几分钟刚发布，下次再讲。
@@ -68,7 +68,7 @@
 
 ## 2. vLLM 与 Neural Magic 简介（06:30–09:20）
 
-![About vLLM](images/06-40_about_vllm.jpg)
+![About vLLM](images/06-40_about_vllm.webp)
 *06:40 About vLLM：开源模型服务的事实标准*
 
 Michael Goin 介绍 vLLM：
@@ -77,7 +77,7 @@ Michael Goin 介绍 vLLM：
 - 任务：不只是纯文本，还支持多模态、Embedding、Reward Modeling。DeepSeek 发布后，vLLM 在 TRL（GRPO 一类后训练方法，字幕识别成 "trpo"）里用得很多。
 - 推理优化：量化（INT8、FP8、GPTQ、AWQ、KV cache 量化）、Chunked Prefill、Automatic Prefix Caching、Multi-LoRA、Speculative Decoding、Disaggregated Prefill；应用层功能：Tool/Function Calling、Structured Outputs；并行：Tensor Parallelism、Pipeline Parallelism（节点内多卡、多节点，跑 DeepSeek 这种大模型时尤其需要）。
 
-![About Neural Magic](images/08-10_about_neural_magic.jpg)
+![About Neural Magic](images/08-10_about_neural_magic.webp)
 *08:10 Neural Magic 对 vLLM 的贡献*
 
 Neural Magic / Red Hat 是 vLLM 最大的商业贡献方之一，主要做：
@@ -89,10 +89,10 @@ Neural Magic / Red Hat 是 vLLM 最大的商业贡献方之一，主要做：
 
 ## 3. 近期值得读的博客（09:20–10:40）
 
-![Blogs 1](images/09-20_blogs_1.jpg)
+![Blogs 1](images/09-20_blogs_1.webp)
 *09:20 博客：vLLM 成为 Llama Stack 的推理提供方；量化模型在长上下文任务上表现如何*
 
-![Blogs 2](images/10-10_blogs_2.jpg)
+![Blogs 2](images/10-10_blogs_2.webp)
 *10:10 博客：DeepSeek 的 MLA 与 FP8 优化；vLLM V1 核心架构大升级*
 
 1. **Introducing vLLM Inference Provider in Llama Stack**：vLLM 成为 Meta 主导的 Llama Stack 的推理提供方，说明社区采用度在提高。
@@ -102,7 +102,7 @@ Neural Magic / Red Hat 是 vLLM 最大的商业贡献方之一，主要做：
 
 ## 4. vLLM v0.7.0 更新（10:40–14:55）
 
-![v0.7.0 highlights](images/10-40_v070_highlights.jpg)
+![v0.7.0 highlights](images/10-40_v070_highlights.webp)
 *10:40 v0.7.0 Highlights / Models / Hardwares*
 
 **Highlights**
@@ -124,7 +124,7 @@ Neural Magic / Red Hat 是 vLLM 最大的商业贡献方之一，主要做：
 - x86：Multi-LoRA 和 MoE 支持
 - **out-of-tree 硬件支持**有进展：华为 Ascend、Tenstorrent、IBM Spyre 等新后端正在走这条路线
 
-![v0.7.0 features](images/14-00_v070_features.jpg)
+![v0.7.0 features](images/14-00_v070_features.webp)
 *14:00 v0.7.0 Features / Others*
 
 - 分布式：支持 torchrun 和 SPMD 风格的离线推理；新增 `collective_rpc` 抽象
@@ -137,7 +137,7 @@ Neural Magic / Red Hat 是 vLLM 最大的商业贡献方之一，主要做：
 
 ## 5. vLLM v0.7.1 更新：DeepSeek MLA 与 FP8 Blockwise 内核（14:55–19:30）
 
-![v0.7.1](images/15-00_v071_highlights.jpg)
+![v0.7.1](images/15-00_v071_highlights.webp)
 *15:00 v0.7.1 Highlights：DeepSeek-R1 吞吐（8×H100，1000 输入 / 3000 输出 token）*
 
 **Highlights**：这一版主打 DeepSeek 系列（V3/R1，也包括 V2）的 MLA 优化。和同一周周一发布的 v0.7.0 相比：
@@ -157,7 +157,7 @@ Neural Magic / Red Hat 是 vLLM 最大的商业贡献方之一，主要做：
 **V1 相关**：新增 **zero overhead prefix caching** 设计文档（Michael 推荐读）。**V1 里 prefix caching 默认自动开启**，V0 里需要手动开。另外加了 V1 引擎的 metrics 和日志，目标是让 Prometheus 仪表盘能平滑迁移到 V1。
 **Models**：MiniCPM-o（目前只支持文本输出）。**Hardwares**：Neuron 上基于 NKI、带 paged KV cache 的 flash-attention 内核；AMD 的 llama 3.2 支持合进上游。**Others**：引擎参数里可以覆盖 generation config；API 支持 DeepSeek R1 的 reasoning content。
 
-![MLA](images/16-30_mla.jpg)
+![MLA](images/16-30_mla.webp)
 *16:30 MHA / GQA / MLA 对比，以及 DeepSeek V3 的 KV 容量表*
 
 **什么是 MLA（Multi-head Latent Attention）**：
@@ -175,7 +175,7 @@ Neural Magic / Red Hat 是 vLLM 最大的商业贡献方之一，主要做：
 - 幻灯片标题写的是："在 8×H200 上，token 容量从 54,560 扩大到 512,000，batch size 从 13 增加到 128。"
 - Michael 的解读：最大 token 容量提升**约 10 倍**，对 batching 非常重要。1000 输入 / 3000 输出 token 大致代表推理（reasoning）类负载；batch size 能到 100 以上，硬件利用率才算好。
 
-![CUTLASS FP8 blockwise](images/18-00_cutlass_fp8_blockwise.jpg)
+![CUTLASS FP8 blockwise](images/18-00_cutlass_fp8_blockwise.webp)
 *18:00 Block-wise 量化示意，以及 Triton 与 CUTLASS FP8 blockwise 的 MatMul 延迟对比*
 
 **FP8 Blockwise 量化**：
@@ -197,22 +197,22 @@ Neural Magic / Red Hat 是 vLLM 最大的商业贡献方之一，主要做：
 
 ## 6. 主题演讲开场：多模态 workstream 与议程（19:30–21:20）
 
-![Roger 标题页](images/19-50_roger_title.jpg)
+![Roger 标题页](images/19-50_roger_title.webp)
 *19:50 Roger Wang：Driving Enhanced Support for Multimodal LLMs With vLLM v1*
 
-![Workstream](images/20-00_workstream.jpg)
+![Workstream](images/20-00_workstream.webp)
 *20:00 Multi-modality Workstream 和贡献者*
 
 - Roger：Roblox ML Platform 软件工程师（Roblox 在招人）。从 **2024 年 2 月**开始参与 vLLM，最早做**在线服务 benchmark**（对比不同推理引擎），后来负责多模态支持。
 - Roger 的 GitHub 账号是 @ywang96，幻灯片上有 Multimodality workstream tracker 的链接。
 - 这是团队成果：共同负责人 **Cyrus Leung**（vLLM committer，@DarkLight1337）；**Zifeng Mo**（vLLM committer，@Isotr0py）；**Jie Li**（vLLM committer，@jeejeelee）；很多社区成员（@imkero、@zifeitong、@petersalas 等）；以及 Roblox 的同事。
 
-![Agenda](images/21-10_agenda.jpg)
+![Agenda](images/21-10_agenda.webp)
 *21:10 议程：LMM 概述 → V0 的问题 → V1 改了什么、为什么改 → 基准 → 未来工作*
 
 ## 7. 大型多模态模型（LMM）是怎么工作的（21:20–22:20）
 
-![LMM overview](images/21-20_lmm_overview.jpg)
+![LMM overview](images/21-20_lmm_overview.webp)
 *21:20 大多数 SOTA LMM = 语言模型 backbone + 非文本模态的 encoder*
 
 - 大多数 SOTA 多模态模型用 **decoder-only 语言模型作为 backbone**，再给非文本模态配一个 **encoder**。
@@ -224,14 +224,14 @@ Neural Magic / Red Hat 是 vLLM 最大的商业贡献方之一，主要做：
 
 ## 8. V0 的问题 ①：没考虑 Chunked Prefill（22:20–26:05）
 
-![What went wrong in V0](images/22-50_what_went_wrong_v0.jpg)
+![What went wrong in V0](images/22-50_what_went_wrong_v0.webp)
 *22:50 V0 的多模态支持在设计时**没有**考虑三件事*
 
 1. **Chunked prefill**：当时假设请求总是一次性完整 prefill
 2. **Prefix caching**：V0 的 prefix caching 只基于 token ID 设计
 3. **高效的输入处理**：当时假设多模态输入处理的 CPU 开销很小
 
-![Chunked prefill problem](images/24-20_chunked_prefill_problem.jpg)
+![Chunked prefill problem](images/24-20_chunked_prefill_problem.webp)
 *24:20 Chunked Prefill：prompt 可以部分 prefill，但多模态 embedding 不能随意切*
 
 **Chunked Prefill 是什么**：
@@ -243,7 +243,7 @@ Neural Magic / Red Hat 是 vLLM 最大的商业贡献方之一，主要做：
 - 多模态 embedding 通常是**连续特征**，而且因为 encoder 里是 **full attention**，**生成过程不能拆开**：不能一个 patch 一个 patch 地生成图像 embedding。
 - V0 的 LMM 假设**完整 prefill**：多模态 embedding 一旦生成，就整体合并进文本 embedding（设计多模态框架时 vLLM 还没有 chunked prefill 功能）。开了 chunked prefill 就会不匹配，比如一张图有 10 个 embedding，当前 chunk 里却只有 2 个图像占位符 token。
 
-![V0 可能的方案](images/25-40_chunked_prefill_v0_solution.jpg)
+![V0 可能的方案](images/25-40_chunked_prefill_v0_solution.webp)
 *25:40 V0 里本可以采用的方案和它的问题*
 
 **V0 里本可以采用的方案**（团队试过一部分）：
@@ -255,7 +255,7 @@ Neural Magic / Red Hat 是 vLLM 最大的商业贡献方之一，主要做：
 
 ## 9. V1 方案：Encoder Cache 与 Encoder-aware Scheduler（26:05–30:18）
 
-![Encoder cache & scheduler](images/28-50_encoder_cache_scheduler.jpg)
+![Encoder cache & scheduler](images/28-50_encoder_cache_scheduler.webp)
 *28:50 V1 的 Encoder Cache 与 Encoder-aware Scheduler（完整版幻灯片，含两个 Q&A）*
 
 V1 的思路是**不重复生成，而是缓存**，同时让调度器感知 encoder：
@@ -278,7 +278,7 @@ A：可以做，但是：(1) 可能又要把 embedding 存回 CPU 内存（或�
 
 ## 10. V0 的问题 ② 与 V1 方案：Prefix Caching（30:18–32:20）
 
-![Prefix caching V0 problem](images/30-50_prefix_caching_v0_problem.jpg)
+![Prefix caching V0 problem](images/30-50_prefix_caching_v0_problem.webp)
 *30:50 V0 的 prefix caching 只对 token ID 元组做哈希*
 
 - V0 的 prefix caching **只对 token ID 元组做哈希**。
@@ -286,7 +286,7 @@ A：可以做，但是：(1) 可能又要把 embedding 存回 CPU 内存（或�
 - **正确性问题**：两个请求 prompt 完全一样、图片不同（评测时很常见，比如 `"<image> Describe the image."`），只按 token ID 哈希的话，第二个请求会以为自己命中了缓存，**结果出错**。
 - 所以 **V0 对多模态模型强制关闭 prefix caching**，即使有人只拿多模态模型做纯文本推理也一样关着。
 
-![Prefix caching with metadata](images/31-40_prefix_caching_metadata.jpg)
+![Prefix caching with metadata](images/31-40_prefix_caching_metadata.webp)
 *31:40 V1：prefix caching 可以带上额外元数据（例如图像哈希）*
 
 - V1 的 prefix caching 可以给当前 token block **附加额外元数据**，所以能把**多模态数据的哈希**（图像哈希、音频片段哈希）算进 block 的哈希。
@@ -316,7 +316,7 @@ Block 3
 
 ## 11. V0 的问题 ③：多模态数据预处理阻塞 GPU（32:20–33:40）
 
-![Multimodal data processing](images/33-20_mm_data_processing.jpg)
+![Multimodal data processing](images/33-20_mm_data_processing.webp)
 *33:20 V0 的多模态数据处理是阻塞的 CPU 操作*
 
 - Roger 说：**这是 V1 相对 V0 最大的性能提升来源。**
@@ -327,7 +327,7 @@ Block 3
 
 ## 12. V1 方案：优化后的引擎循环（33:40–34:35）
 
-![Engine loop](images/34-10_engine_loop.jpg)
+![Engine loop](images/34-10_engine_loop.webp)
 *34:10 V1 引擎循环：Process 0（CPU 工作）与 Process 1（GPU 工作）解耦*
 
 - V1 在 API server 后面有**两个进程**：
@@ -338,7 +338,7 @@ Block 3
 
 ## 13. V1 方案：多模态特征缓存（34:35–37:34）
 
-![Feature caching](images/36-20_feature_caching.jpg)
+![Feature caching](images/36-20_feature_caching.webp)
 *36:20 V1 多模态特征缓存：两个进程各有一个互为镜像的 LRU Cache*
 
 - 观察：跑 vLLM 在线服务或离线推理时，**CPU 内存通常用得不多**，主要工作都在 GPU 上。
@@ -353,7 +353,7 @@ Block 3
   4. **"多模态 prefix ≈ 纯文本 prefix"**：特征已经缓存，比如多轮图像问答，图片到 tensor 的处理也被跳过，效果接近纯文本 prefix caching
 - 这些改动是**协同设计**的：prefix caching 从一开始就按多模态数据重新设计，engine loop 和 feature caching 也一样。
 
-![Shoutouts](images/36-50_shoutouts.jpg)
+![Shoutouts](images/36-50_shoutouts.webp)
 *36:50 各模块的贡献者鸣谢*
 
 - Encoder Cache & Encoder-aware Scheduler：@WoosukKwon、@petersalas
@@ -364,7 +364,7 @@ Block 3
 
 ## 14. 基准测试：在线服务与离线推理（37:34–40:41）
 
-![Online serving](images/37-40_bench_online.jpg)
+![Online serving](images/37-40_bench_online.webp)
 *37:40 在线服务：Qwen2-VL 7B（1×H100），VisionArena 数据集，横轴 QPS，纵轴平均延迟（秒）*
 
 **在线服务**：
@@ -373,7 +373,7 @@ Block 3
 - **低 QPS 时差别不大；QPS 上去之后 V0 和 V1 差距明显**。从图上读：QPS=10 时 V0 约 16 秒，"OS Alternative"（另一个没具名的开源方案）约 7.7 秒，**V1 约 4.7 秒**。
 - 结论：**在高吞吐区间，V1 表现最好**，也优于另一个开源方案。
 
-![Offline inference](images/38-40_bench_offline.jpg)
+![Offline inference](images/38-40_bench_offline.webp)
 *38:40 离线推理：Molmo-72B-0924，H100，TP 4，MMMU Pro Vision，相对 V0 的吞吐百分比*
 
 **离线推理**（主要展示 V1 缓存设计的收益）：
@@ -394,7 +394,7 @@ Block 3
 
 ## 15. 未来工作 / 路线图（40:41–44:06）
 
-![Future work](images/43-10_future_work.jpg)
+![Future work](images/43-10_future_work.webp)
 *43:10 Future work 完整版*
 
 1. **完成 V1 迁移**
@@ -413,7 +413,7 @@ Block 3
 
 ## 16. Q&A（44:06–59:16）
 
-![Discussion](images/44-10_discussion.jpg)
+![Discussion](images/44-10_discussion.webp)
 *44:10 讨论环节*
 
 **Q1（Saša）：Roblox 是什么？Roblox 怎么在生产中用 vLLM 和多模态模型？**
@@ -447,7 +447,7 @@ Block 3
 
 ## 17. 社区参与与收尾（59:16–结束）
 
-![Community](images/59-20_community.jpg)
+![Community](images/59-20_community.webp)
 *59:20 Get Involved With the Community*
 
 - **参与贡献**：评论和 review 感兴趣的 PR，参加 RFC 讨论，找 "good first issue" 标签，用其他工具做示例和 demo。也可以在 Slack 提反馈和功能需求，这会影响优先级。

@@ -30,7 +30,7 @@
 
 开场 → 上期回顾 → Prefill / Decode 的历史与动机 → 两个 resolutions（PD 分离 与 chunked prefill）→ chunked prefill 的讨论 → 问答（QKV projection、XP/XD、生产环境难点）→ 代码 → KV transfer → extract / inject → 问答 → when to send → 问答 + 结语。
 
-![片头：PD 分离（disaggregation）](slides/00-00-00.jpg)
+![片头：PD 分离（disaggregation）](slides/00-00-00.webp)
 
 *`[0:00:00]` 片头。左侧是稍后主讲的一华，右侧名牌为「月球大叔」。大标题就是本期主题：**PD 分离（disaggregation）**。*
 
@@ -73,7 +73,7 @@
 
 精剪版一开始，一华还没有完全接入，**月球大叔**先在聊面试。他说，**ML coding** 的题其实比后面要讲的 PD 分离更好准备，因为硅谷这边的流程非常固定。`[0:00:01]`
 
-![底部章节栏和「完形填空」](slides/00-00-27.jpg)
+![底部章节栏和「完形填空」](slides/00-00-27.webp)
 
 *`[0:00:27]` 开场画面。底部章节栏从左到右是本期提纲：开场、上期回顾、Prefill Decode history motivation、两个 resolutions、chunked prefill、Q & A（QKV proj，XPXD，生产环境中难点）、代码、KV transfer、extract / inject、Q & A、when to send、Q & A + 结语。烧录字幕正在说「他会让你写完形填空」。*
 
@@ -96,7 +96,7 @@
 
 有观众问：「大叔，现在美国大模型推理一般问什么呢？我面国内就是聊做过的项目、聊 idea 就结束了。」`[0:03:57]`
 
-![一华接入，名牌 Yihua Cheng](slides/00-04-00.jpg)
+![一华接入，名牌 Yihua Cheng](slides/00-04-00.webp)
 
 *`[0:04:00]` 一华开始接入，左侧名牌是 **Yihua Cheng**。烧录字幕是观众的问题：「现在美国大模型推理一般问什么呢」。*
 
@@ -106,7 +106,7 @@
 
 他随口说，过两天可以请国内（阿里等）的老师来给大家上课，把两边的差别再讲透。然后把话筒交给刚到的一华：今天接着坤泰上次的话题，继续聊 **PD 分离**。`[0:05:51]`
 
-![两人确认今天主题是 PD 分离](slides/00-05-57.jpg)
+![两人确认今天主题是 PD 分离](slides/00-05-57.webp)
 
 *`[0:05:57]` 左右分屏。烧录字幕：「咱们聊这个 PD 分离」。底部章节栏里，「开场」已经走过，下一截是「上期回顾」。*
 
@@ -122,7 +122,7 @@
 
 便利贴上他把这记成：**TP, All_gather**。口播里他用矩阵乘法把「为什么最后要通信」讲了一遍，过程如下。`[0:08:00]`
 
-![linear.py 里的 QKVParallelLinear，便利贴开始写 TP、All_gather](slides/00-08-00.jpg)
+![linear.py 里的 QKVParallelLinear，便利贴开始写 TP、All_gather](slides/00-08-00.webp)
 
 *`[0:08:00]` 一华打开 `linear.py`，屏幕上是 `class QKVParallelLinear(ColumnParallelLinear)`，注释写着这是 attention 的 QKV 线性变换，并且说明当 KV head 数小于 query head 数时（例如 GQA / MQA），KV head 会被复制。右侧便利贴刚写下 Recap：TP, All_gather。烧录字幕：「但是他们最后过了 attention 之后」。*
 
@@ -135,7 +135,7 @@
 
 这个本地的 M × K **并不是最终结果**，只是一个 **partial result（部分结果）**。大的、完整的 M × K，等于 **所有进程上那些小的 M × K 加在一起**。所以接下来要做的事情，就是把各进程手里的 M × K **求和**，得到完整结果。`[0:09:10]`–`[0:09:42]`
 
-![便利贴补上线性层切分公式](slides/00-10-00.jpg)
+![便利贴补上线性层切分公式](slides/00-10-00.webp)
 
 *`[0:10:00]` 便利贴已写成：Linear MxNxK → M*K；以及切分后的 M*N′, N'*K → M*K。一华正在 layers 相关实现里找通信代码。烧录字幕：「那这个实现里面其实就有」。*
 
@@ -159,7 +159,7 @@
 
 他用一个很短的例子帮大家建立直觉。假设输入是「**我爱中国**」这四个字：Prefill 先处理「我爱中」这些已经输入的字，算出它们的 KV cache；之后再一步一步 Decode，可能接着生成「国」或者后面一整句话。`[0:13:40]`–`[0:14:30]`
 
-![便利贴写上 Prefill / Decode 的定义](slides/00-13-48.jpg)
+![便利贴写上 Prefill / Decode 的定义](slides/00-13-48.webp)
 
 *`[0:13:48]` 便利贴「What's Prefill and Decode」已经写下：prefill — process input prompt, generate KV cache；decode — generate tokens based on the KV cache。下面开始写 Why PD disaggregation。烧录字幕：「它有什么弊端对吧」。左侧仍然是 `model_runner.py` 里接收 / 发送 KV 的那段代码，绿色高亮在 `set_forward_context` 附近。*
 
@@ -176,7 +176,7 @@
 
 最早的 vLLM 把 Prefill 和 Decode 当成 **两种不同的任务来 schedule**。系统里同时会有一些 Prefill 任务、一些 Decode 任务。当时一个很直观的逻辑是：用户发来一个请求以后，最关心的是 **要等多久才能看到模型开始回复**，所以 **一来请求，就用很高的优先级先做 Prefill**；做完之后再慢慢 Decode 生成。这样用户能很快看到模型开始给 response；至于开始生成之后稍快稍慢，他们当时觉得用户没有那么 care。便利贴把这记成：**initial logic: prioritize prefill**。`[0:16:06]`–`[0:16:51]`
 
-![便利贴写上 prioritize prefill](slides/00-17-12.jpg)
+![便利贴写上 prioritize prefill](slides/00-17-12.webp)
 
 *`[0:17:12]` 便利贴已经写到：Prefill 要对 N 个 token 的 QKV、生成 KV cache，takes a long time；Decode 是 N 个 KV、1 个 Q，generate a new token, very fast；initial logic: prioritize prefill。*
 
@@ -184,7 +184,7 @@
 
 一华把这称作给 online serving **埋了一个很大的炸弹**：你不知道什么时候会突然来一个 **特别长的 Prefill 请求**，然后把所有正在 Decode 的请求都停掉。便利贴上的原句是：**problem: prefill will stop other request's decode**。`[0:18:02]`–`[0:18:31]`
 
-![便利贴写上问题：Prefill 会打断别人的 Decode](slides/00-19-00.jpg)
+![便利贴写上问题：Prefill 会打断别人的 Decode](slides/00-19-00.webp)
 
 *`[0:19:00]` 便利贴补上 problem: prefill will stop other request's decode。烧录字幕是月球大叔插的一句：「这是一种思维方式」——没有绝对的好，也没有绝对的坏，全是 trade-off。*
 
@@ -203,7 +203,7 @@
 
 既然在同一个 GPU 上同时跑两者很麻烦，第一种解法就是：**干脆放到两个 GPU 上跑**——一个 GPU 专门做 Prefill，把 Prefill 的结果（主要是 KV cache）传到另一个 GPU，另一个 GPU 接着做 Decode。这就是 **Prefill and Decode disaggregate**，也就是大家熟知的 **PD 分离**。`[0:20:44]`–`[0:21:17]`
 
-![便利贴写下两种解法，一华正在讲把 Prefill 结果传到另一块 GPU](slides/00-21-06.jpg)
+![便利贴写下两种解法，一华正在讲把 Prefill 结果传到另一块 GPU](slides/00-21-06.webp)
 
 *`[0:21:06]` 便利贴补上 solution: PD disaggregation, chunked prefill。烧录字幕：「然后另一个 GPU 接着这个 prefill 结果」。注意字幕里 prefill 有时会写成 proill / profil，以英文便利贴为准。*
 
@@ -269,7 +269,7 @@
 
 所以「对话历史乘以 WQ、WK、WV」只覆盖了 **QKV projection** 这一步；后面还要做 attention 和 final projection，才是完整的一层。
 
-![llama.py 里 Llama 注意力的 forward](slides/00-34-51.jpg)
+![llama.py 里 Llama 注意力的 forward](slides/00-34-51.webp)
 
 *`[0:34:51]` 一华打开 `vllm/model_executor/models/llama.py`。屏幕上 `forward` 几乎就是刚才讲的那条链：`qkv, _ = self.qkv_proj(hidden_states)`，再 `qkv.split` 得到 q, k, v，然后 `self.rotary_emb(positions, q, k)`，`self.attn(q, k, v)`，最后 `self.o_proj(attn_output)`。下面是 `LlamaDecoderLayer` 的 `__init__`，能看到 `rope_theta`、`rope_scaling` 等。烧录字幕：「看看看看看看看弹幕」。这是本期最值得对着看的一张代码图。*
 
@@ -312,7 +312,7 @@
 
 他鼓励大家：如果能把这里面的问题想清楚，或者想通一个 solution，到线下去找人聊，说不定很快就会被看中。领域一直在疯狂进化，未来就在眼前。`[0:43:17]`–`[0:43:51]`
 
-![一华提到有同学专门管 production-stack](slides/00-40-39.jpg)
+![一华提到有同学专门管 production-stack](slides/00-40-39.webp)
 
 *`[0:40:39]` 烧录字幕：「有一些同学是专门管这个 production stack」。右侧便利贴此时已经写完整条 Prefill / Decode / 为什么要 PD / 两种解法的提纲，代码窗口仍停在 `llama.py` 的 forward。*
 
@@ -371,7 +371,7 @@ Alex 又问了一个很贴近生产的问题：并发比较高时，**带宽被�
 
 这块传输本身已经是第三方 library 的事，和 vLLM 核心的耦合并不大。vLLM 这边是通过 **interface / connector** 去调它们。这正好接到下一个问题：extract / inject。`[0:57:00]`–`[0:57:50]`
 
-![便利贴列出三个关键问题，以及 LMCache](slides/00-55-24.jpg)
+![便利贴列出三个关键问题，以及 LMCache](slides/00-55-24.webp)
 
 *`[0:55:24]` 便利贴「Key problems in PD disaggregation」已经写下：How to transfer KV cache；2 modes: pooling mode, p2p mode；LMCache（后面还会补上 MoonCake、NIXL）；How to extract (and inject) KV cache from (to) vLLM；When to send the request to P and D node。烧录字幕里一华正在说「但这个就有点」偏题——马上要给 LMCache 打那个广告。*
 
@@ -400,11 +400,11 @@ Alex 又问了一个很贴近生产的问题：并发比较高时，**带宽被�
 - 在 **KV cache database** 设置下，会改写 model input，使得那些已经成功收到 KV 的 token **可以跳过 Prefill**；
 - 注释写明：**receive 是 blocking（阻塞）的**；**send 是 non-blocking（非阻塞）的**。
 
-![model_runner.py 里 recv / send 两段，以及 LMCache / MoonCake / NIXL](slides/00-58-00.jpg)
+![model_runner.py 里 recv / send 两段，以及 LMCache / MoonCake / NIXL](slides/00-58-00.webp)
 
 *`[0:58:00]` 这张图信息量很大。代码上方是 `if self.need_recv_kv(...)` 然后 `get_kv_transfer_group().recv_kv_caches_and_hidden_states`，注释写着 receive 是 blocking；下方已经翻到 `# Sending KV cache in distributed KV cache transfer setting`，注释写着 send 是 non-blocking，调用 `send_kv_caches_and_hidden_states`。便利贴已写上 LMCache, MoonCake, NIXL，以及 connector API。*
 
-![高亮的 model forward，便利贴写完 extract / inject 流程](slides/00-59-51.jpg)
+![高亮的 model forward，便利贴写完 extract / inject 流程](slides/00-59-51.webp)
 
 *`[0:59:51]` 绿色高亮停在真正执行模型的那一行：`hidden_or_intermediate_states = model_executable(...)`。它正好夹在上面的 receive 和下面的 send 之间。便利贴已写：called in model_runner；before model forward: try receive KV cache (inject KV cache into vLLM's paged memory)；model forward。烧录字幕是中英夹杂：「just execute model 然后做完 model forward 之后」。*
 
@@ -419,11 +419,11 @@ send 是对称的：大模型做完 Prefill、生成了新的 KV cache 之后，
 
 如果要自己看代码，一华给了两个入口：一是 `model_runner` 里调用这两个函数的地方；二是 `distributed/kv_transfer` 里各个 connector 的实现。
 
-![kv_transfer_agent.py 里的 send / recv 接口](slides/01-02-42.jpg)
+![kv_transfer_agent.py 里的 send / recv 接口](slides/01-02-42.webp)
 
 *`[1:02:42]` 打开的是 `kv_transfer_agent.py`。上面是 `send_kv_caches_and_hidden_states`，下面是 `recv_kv_caches_and_hidden_states`，返回值里包括新的 `model_input`（类型是 `ModelInputForGPUWithSamplingMetadata`）和一个 bool。左侧能看到 `kv_transfer` 目录，下面有 `kv_connector`、`simple_connector.py`、`disagg_prefill_workflow`、`kv_transfer_agent.py` 等。烧录字幕：「然后同时他还会做另外一件事情是」——就是改写 model_input 那件事。*
 
-![LMCacheConnector 的源码文件头](slides/01-04-54.jpg)
+![LMCacheConnector 的源码文件头](slides/01-04-54.webp)
 
 *`[1:04:54]` `lmcache_connector.py`。文件头注释写得很清楚：LMCache KV Cache Connector for Distributed Machine Learning Inference；它可以 (1) 在 prefill vLLM worker（KV cache producer）和 decode vLLM worker（KV cache consumer）之间传 KV；(2) offload and share KV caches。类是 `LMCacheConnector(KVConnectorBase)`，会去初始化 `LMCEngineBuilder`、`lmcache_retrieve_kv` / `lmcache_store_kv` 等。烧录字幕：「就是在这个 distributed KV transfer 里面」。*
 
@@ -459,11 +459,11 @@ send 是对称的：大模型做完 Prefill、生成了新的 KV cache 之后，
 
 月球大叔感叹：这和以前太不一样了，以前哪有这么大的流量要传，还是不断的几个 GB、几个 GB 这样传。`[1:12:13]`–`[1:12:46]`
 
-![先 P 后 D / 先 D 后 P 写上便利贴](slides/01-09-24.jpg)
+![先 P 后 D / 先 D 后 P 写上便利贴](slides/01-09-24.webp)
 
 *`[1:09:24]` 开始讲 when to send。便利贴这一段标题是 When to send the request to P and D node，当时下面的两种顺序还没写完。烧录字幕：「发给这个 instance 直接就结束了」——对比的是 PD 出现之前「一个请求打到一个实例就结束」的旧模型。左侧仍是 `LMCacheConnector` 的代码。*
 
-![两种发送顺序已经写在便利贴上](slides/01-11-15.jpg)
+![两种发送顺序已经写在便利贴上](slides/01-11-15.webp)
 
 *`[1:11:15]` 便利贴补全：first P then D；first D then P。烧录字幕正在讲第二种：「然后完了以后 decode node 自己发现」——发现没有 KV，再把请求转给 Prefill。*
 

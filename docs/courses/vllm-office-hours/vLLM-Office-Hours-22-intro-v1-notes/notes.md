@@ -45,7 +45,7 @@ vLLM 从 **v0.8.0** 开始默认启用 **V1 引擎**。V1 重写了 vLLM 的"内
 
 ### 1.1 本期议程 ⏱ [00:10](https://youtu.be/jmzIvQZCLZM?t=10)
 
-![本期议程](images/01_0003.jpg)
+![本期议程](images/01_0003.webp)
 
 - **项目更新**：过去约 3 周发布了 vLLM **v0.8.0**，之后的 **v0.8.1、v0.8.2** 是稳定性和 bug 修复的补丁版本。要点有三：
   - **V1 后端默认开启**。主讲人希望这次切换对用户无感；在很多定义明确的情况下，仍会**自动回退到 V0**。
@@ -63,7 +63,7 @@ vLLM 从 **v0.8.0** 开始默认启用 **V1 引擎**。V1 重写了 vLLM 的"内
 
 ### 2.1 About vLLM：开源模型服务的事实标准 ⏱ [03:15](https://youtu.be/jmzIvQZCLZM?t=195)
 
-![About vLLM](images/02_0040.jpg)
+![About vLLM](images/02_0040.webp)
 
 **vLLM 是什么**：一个快速、易用的开源推理服务器，也是知名度和使用量最高的那个，事实上已经是开源模型服务的标准。
 
@@ -90,7 +90,7 @@ vllm serve neuralmagic/Meta-Llama-3.1-405B-Instruct-FP8 --tensor-parallel-size 8
 
 ### 2.2 Red Hat 对 vLLM 的贡献 ⏱ [05:45](https://youtu.be/jmzIvQZCLZM?t=345)
 
-![Red Hat Contributions to vLLM](images/03_0070.jpg)
+![Red Hat Contributions to vLLM](images/03_0070.webp)
 
 Red Hat 是 vLLM 最大的商业贡献者之一，同时提供企业级的 vLLM 发行版。主讲人团队主要做这几块：
 
@@ -103,7 +103,7 @@ Red Hat 是 vLLM 最大的商业贡献者之一，同时提供企业级的 vLLM 
 
 ### 2.3 Red Hat AI 中的 vLLM ⏱ [07:30](https://youtu.be/jmzIvQZCLZM?t=450)
 
-![vLLM Inference Server in Red Hat AI](images/04_0091.jpg)
+![vLLM Inference Server in Red Hat AI](images/04_0091.webp)
 
 Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：上层是各家模型（Llama、Qwen、DeepSeek、Gemma、Mistral、Molmo、Phi、Nemotron、Granite），中间是 vLLM，下层是各种加速器（NVIDIA、AMD、Google TPU、AWS Neuron、Intel Gaudi、CPU），部署形态覆盖物理机、虚拟机、私有云、公有云和边缘。宣传语是"用一个平台在各种加速器和 OEM 上跑你的模型"。
 
@@ -115,7 +115,7 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ### 3.1 V1 默认开启 + DeepSeek 优化 ⏱ [07:55](https://youtu.be/jmzIvQZCLZM?t=475)
 
-![v0.8.0：V1 与 DeepSeek](images/05_0120.jpg)
+![v0.8.0：V1 与 DeepSeek](images/05_0120.webp)
 
 **V1 部分**：
 - 对受支持的场景，V1 引擎**默认启用**（#13726）。哪些场景受支持，看官方的 *V1 user guide*，团队会持续更新这份文档。
@@ -137,7 +137,7 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ### 3.2 新模型、Blackwell、破坏性变更、依赖更新 ⏱ [11:45](https://youtu.be/jmzIvQZCLZM?t=705)
 
-![v0.8.0：新模型、Blackwell、Breaking Changes、Updates](images/06_0142.jpg)
+![v0.8.0：新模型、Blackwell、Breaking Changes、Updates](images/06_0142.webp)
 
 **新模型**：Gemma 3、Mistral Small 3.1、Phi-4-multimodal-instruct、Grok1、QwQ-32B（含工具调用）、Zamba2。
 
@@ -160,7 +160,7 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ### 3.3 前端 API、推理模型输出、PD 分离、LoRA、VLM ⏱ [15:50](https://youtu.be/jmzIvQZCLZM?t=950)
 
-![v0.8.0：Frontend API 等](images/07_0191.jpg)
+![v0.8.0：Frontend API 等](images/07_0191.webp)
 
 - **API Server 新增**：
   - `/load` 端点（负载统计）、`/is_sleeping` 端点。睡眠/唤醒相关能力在 **RLHF 工作流**里很有用。
@@ -175,7 +175,7 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ### 3.4 硬件支持、Bug 修复 ⏱ [17:55](https://youtu.be/jmzIvQZCLZM?t=1075)
 
-![v0.8.0：Hardware Support](images/08_0216.jpg)
+![v0.8.0：Hardware Support](images/08_0216.webp)
 
 - **AMD（ROCm）**：V1 有了基础的 AMD 后端，用的是 **Triton attention backend**。目标是让上游 vLLM 在 AMD 上的性能追平 AMD 自己维护的 ROCm fork，让上游 vLLM 成为跑 ROCm GPU 最好的选择。另有 MLA 的 chunked prefill、DeepSeek V3 在 AMD 上的性能提升、MoE FP8 块量化调优等。
 - **TPU**：V1 的 TPU 后端引入了新的 **ragged paged attention kernel**，性能提升很多（波士顿 meetup 上展示过），已经"很接近应有水平，可以和 GPU 比一比"。另外支持了 TP（经 Ray）、多模态，prefix caching 默认开启。
@@ -186,7 +186,7 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ### 3.5 开发者工具与文档 ⏱ [19:40](https://youtu.be/jmzIvQZCLZM?t=1180)
 
-![v0.8.0：Developer Tooling & Documentation](images/09_0237.jpg)
+![v0.8.0：Developer Tooling & Documentation](images/09_0237.webp)
 
 - 基准测试数据集整合，CI 新增 `RELEASE.md`。
 - 新文档：**RLHF 文档**、**Nsight profiling 指南**（主讲人写的）、**K8s 部署指南**、`torch.compile` 集成的开发者文档。
@@ -198,7 +198,7 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ### 4.1 What is vLLM V1? ⏱ [20:36](https://youtu.be/jmzIvQZCLZM?t=1236)
 
-![What is vLLM V1](images/10_0250.jpg)
+![What is vLLM V1](images/10_0250.webp)
 
 **定义**：根据 V0 积累的经验，**重新设计 vLLM 的"核心"**。
 
@@ -216,7 +216,7 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ### 4.2 Why vLLM V1? 四大目标 ⏱ [22:30](https://youtu.be/jmzIvQZCLZM?t=1350)
 
-![Why vLLM V1](images/11_0275.jpg)
+![Why vLLM V1](images/11_0275.webp)
 
 1. **代码简单、模块化、容易改（easy-to-hack）**
    - 例子：`vllm/v1/core/scheduler.py` 只有 **608 行**，V0 的调度器**超过 2000 行**。
@@ -233,7 +233,7 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ### 4.3 V1 的四个关键改动 ⏱ [26:15](https://youtu.be/jmzIvQZCLZM?t=1575)
 
-![Key changes in vLLM V1](images/12_0318.jpg)
+![Key changes in vLLM V1](images/12_0318.webp)
 
 1. **优化引擎循环和 API Server**：把 API Server 等工作从主循环里拆出去，彼此分离。
 2. **简化调度器**：代码更少，逻辑更简单，CPU（Python）上花的时间更少。
@@ -248,7 +248,7 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ### 5.1 同步单步调度 + 默认 chunked prefill ⏱ [27:35](https://youtu.be/jmzIvQZCLZM?t=1655)
 
-![Simplified Scheduler 总览](images/13_0340.jpg)
+![Simplified Scheduler 总览](images/13_0340.webp)
 
 **V0 的历史包袱**：vLLM 一开始并不是按 chunked prefill 设计的，这个功能是后来加的，很多东西都得硬塞进去适配。V0 的调度器里 prefill token、prefix 命中的 prefill token、decode token 各算一类，非常复杂。
 
@@ -278,20 +278,20 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 **例 1：普通的 prefill 和 decode**
 
-![Ex1 Prefill & Decode](images/14_0370.jpg)
+![Ex1 Prefill & Decode](images/14_0370.webp)
 
 - 输入 "AI is the future of"，`num_computed_tokens = 0`，一次调度 5 个 token，相当于 prefill。
 - 之后 `num_computed_tokens = 5`，新 token "tech" 只差 1 个，调度 1 个 token，相当于 decode。
 
 **例 2：Chunked prefill** ⏱ [31:25](https://youtu.be/jmzIvQZCLZM?t=1885)
 
-![Ex2 Chunked prefills](images/15_0378.jpg)
+![Ex2 Chunked prefills](images/15_0378.webp)
 
 - 每步最多处理 3 个 token，而一共有 5 个要算：第一步算 3 个，`num_computed_tokens` 变为 3，下一步算剩下的 2 个。
 
 **例 3：Prefix caching** ⏱ [31:35](https://youtu.be/jmzIvQZCLZM?t=1895)
 
-![Ex3 Prefix caching](images/16_0384.jpg)
+![Ex3 Prefix caching](images/16_0384.webp)
 
 - 前两个 token "AI is" **命中缓存**，直接把 `num_computed_tokens` 设为 2，只调度剩下的 3 个 token。
 
@@ -299,7 +299,7 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ### 5.3 当前调度策略和下一步 ⏱ [32:15](https://youtu.be/jmzIvQZCLZM?t=1935)
 
-![Scheduler Next Steps](images/17_0395.jpg)
+![Scheduler Next Steps](images/17_0395.webp)
 
 - **现状**：调度器内置**先来先服务（FCFS）**策略，并且**能感知 prefix cache**，这对 prefix caching 的性能很关键。
 - **下一步 1**：支持更多调度策略，包括**基于优先级**（有的请求从用户角度看优先级更高）、**公平调度**、**预测式调度**。
@@ -311,7 +311,7 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ### 6.1 V0：整个模型一张 CUDA Graph ⏱ [33:35](https://youtu.be/jmzIvQZCLZM?t=2015)
 
-![V0 single CUDA graph](images/18_0410.jpg)
+![V0 single CUDA graph](images/18_0410.webp)
 
 **CUDA Graph 是什么**（主讲人的通俗解释）：
 - 针对**固定的输入形状**提前"录制"一次前向里要调用的所有 CUDA kernel。比如为 1 个 token、8 个 token、16 个 token 的推理分别录一张图。
@@ -326,14 +326,14 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ### 6.2 V1：用 torch.compile 把图切开 ⏱ [35:40](https://youtu.be/jmzIvQZCLZM?t=2140)
 
-![Graph split using torch.compile](images/19_0432.jpg)
+![Graph split using torch.compile](images/19_0432.webp)
 
 - 借助 **torch.compile**：从 torch.compile 的角度看，整个模型仍然编译成**一张 torch 图**；在内部，把不想放进 CUDA Graph 的算子（主要是复杂的 **attention** 实现）**包成 torch 自定义算子（custom op）**，按 **eager PyTorch** 执行。
 - 结果：Attention 前后的部分（QKV 投影、O 投影、MLP 等）各自是一段连续的 CUDA Graph（图中的 CUDA graph N-1、CUDA graph N），只有 Attention 以 PyTorch eager 模式运行。
 
 ### 6.3 V1 分段 CUDA Graph 的优缺点 ⏱ [36:45](https://youtu.be/jmzIvQZCLZM?t=2205)
 
-![V1 Piecewise CUDA Graphs 优缺点](images/20_0450.jpg)
+![V1 Piecewise CUDA Graphs 优缺点](images/20_0450.webp)
 
 - **V1 的切分**：
   - Attention 算子在 **eager 模式 PyTorch** 下运行。
@@ -350,7 +350,7 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ### 6.4 分段 CUDA Graph 带来的新可能 ⏱ [39:05](https://youtu.be/jmzIvQZCLZM?t=2345)
 
-![Potential Use Cases](images/21_0475.jpg)
+![Potential Use Cases](images/21_0475.webp)
 
 有了分段 CUDA Graph，vLLM 可以更容易地集成这些新优化：
 - **Cascade Attention**（#11635）：大量请求共享前缀时的特殊 prefix caching。
@@ -365,7 +365,7 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ### 7.1 V1 当前状态 ⏱ [40:05](https://youtu.be/jmzIvQZCLZM?t=2405)
 
-![V1 Current Status](images/22_0490.jpg)
+![V1 Current Status](images/22_0490.webp)
 
 从 v0.8.0 起，**受支持的场景默认使用 V1**；可以用 `VLLM_USE_V1=1` **强制使用** V1。
 
@@ -387,7 +387,7 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ### 7.2 DeepSeek 模型支持情况 ⏱ [43:15](https://youtu.be/jmzIvQZCLZM?t=2595)
 
-![State of DeepSeek Model Support](images/23_0525.jpg)
+![State of DeepSeek Model Support](images/23_0525.webp)
 
 **四大性能杠杆**：
 
@@ -403,7 +403,7 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ### 7.3 DeepSeek R1 在 V1 上的性能 ⏱ [44:20](https://youtu.be/jmzIvQZCLZM?t=2660)
 
-![DeepSeek R1: V1 Support Performance](images/24_0536.jpg)
+![DeepSeek R1: V1 Support Performance](images/24_0536.webp)
 
 - **测试设置**：长上下文基准，**输入 32k token、输出 100 token、1 req/s**；硬件是**单节点 8×H200**（问答里补充）。
 - **结果**（从柱状图读数，单位 req/s）：
@@ -418,7 +418,7 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 
 ## 第 8 部分：Q1 路线图回顾 ⏱ [45:14](https://youtu.be/jmzIvQZCLZM?t=2714)
 
-![Q1 Roadmap](images/25_0550.jpg)
+![Q1 Roadmap](images/25_0550.webp)
 
 **vLLM 核心**：
 - 发布高性能、模块化的 V1 架构：V1 **名义上已默认开启**；✅ 投机解码可在 V1 中使用；⏳ 混合内存分配器（为状态空间模型和混合模型做了大量工作）；文档和设计文档持续补充。
@@ -448,12 +448,12 @@ Red Hat AI 的定位是"在混合架构上交付优化过的模型和 vLLM"：�
 | DGX Spark 会支持吗？ | PyTorch 2.7 带来 Blackwell 支持后，vLLM 也会跟着支持；预期能在 DGX Spark（统一内存的小机器）上跑得很好。 |
 | 有 H100 上的基准数据吗？（提问者在 H100 上用容器化 vLLM 跑一个微软的小模型，字幕识别为 "35I instruct"，疑似 Phi-3.5 instruct） | 没有针对特定模型的现成数据，**自己跑基准很容易**（比如用 `vllm bench`）。另外推荐 **perf.vllm.ai** 性能看板（见下图）：vLLM CI 在 **H100/H200** 上定期跑基准，目前主要是 **Llama 和 Mixtral**，可以看延迟、吞吐、投机解码等指标随时间的变化。 |
 
-![vLLM CI 性能看板](images/26_0688.jpg)
+![vLLM CI 性能看板](images/26_0688.webp)
 ⏱ [57:15](https://youtu.be/jmzIvQZCLZM?t=3435) 主讲人现场展示的 vLLM Dashboard，包括 CI Benchmark 的延迟（ms）和吞吐（req/s）随时间变化的曲线。
 
 ### 结束：如何参与社区 ⏱ [58:25](https://youtu.be/jmzIvQZCLZM?t=3505)
 
-![Get Involved With the Community](images/27_0702.jpg)
+![Get Involved With the Community](images/27_0702.webp)
 
 - 参与贡献：评论和 review 感兴趣的 PR，参与 RFC 讨论，找带 "good first issue" 标签的任务，用 vLLM 和其他工具做示例和 demo。
 - **加入 vLLM 开发者 Slack**：很活跃，是引起 committer 注意的好渠道。

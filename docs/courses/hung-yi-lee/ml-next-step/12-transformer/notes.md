@@ -25,14 +25,14 @@
 
 **Transformer** 英文原意是「变形金刚」。在深度学习与 NLP 领域，它有一个极其著名的应用叫做 **BERT**——老师在封面上把它画成《进击的巨人》里从城墙后面探头俯视的超大型巨人（芝麻街角色 Bert），象征它在 NLP 领域的统治级影响力。
 
-![Transformer 封面与 BERT 示意](slides/slide_01_cover_bert.jpg)
+![Transformer 封面与 BERT 示意](slides/slide_01_cover_bert.webp)
 
 从本质关系上看：
 - **BERT 本质上是经过无监督预训练（Unsupervised Pre-trained）的 Transformer**（本讲先聚焦于 Transformer 架构本身，暂不展开 BERT 细节）。
 - **Transformer 本质上是一个 Sequence-to-Sequence（Seq2Seq）模型**。
 - 它最核心、最特别之处在于：**在 Seq2Seq 模型中大量使用了 Self-Attention（自注意力）这种特殊的 Layer，用来取代传统的 RNN**。
 
-![Transformer 标题页：带 Self-Attention 的 Seq2Seq 模型](slides/slide_02_title_seq2seq.jpg)
+![Transformer 标题页：带 Self-Attention 的 Seq2Seq 模型](slides/slide_02_title_seq2seq.webp)
 
 ---
 
@@ -47,7 +47,7 @@
   - 在**双向 RNN** 中，输出每一个 $b^1 \sim b^4$ 时，都已经把**整个输入序列**全部看过。
 - **核心缺点：Hard to parallel（不容易并行化）**。例如在单向 RNN 中，想要算出 $b^4$，必须按时间步串行等待：先看 $a^1$、再看 $a^2$、再看 $a^3$、最后看 $a^4$，无法同时把所有时间步的输出一次算出来。
 
-![RNN 处理序列及其难以并行化瓶颈](slides/slide_03_rnn_parallel_bottleneck.jpg)
+![RNN 处理序列及其难以并行化瓶颈](slides/slide_03_rnn_parallel_bottleneck.webp)
 
 ### 2.2 尝试用 CNN 取代 RNN：可并行，但长距离依赖代价高
 
@@ -58,7 +58,7 @@
 - **CNN 的缺点（局部感受野受限）**：单层 CNN 的每个 Filter 只能看到极有限的局部上下文（例如 3 个向量），不像双向 RNN 能直接看到整句话。
 - **缓解办法与局限**：可以通过**堆叠多层 CNN**来扩大感受野——例如第二层的蓝色 Filter 以第一层的 $b^1, b^2, b^3$ 为输入，而 $b^1 \sim b^3$ 已经覆盖了 $a^1 \sim a^4$，因此上层 Filter（Filters in higher layer）可以间接看到更长序列的信息。**但缺点是必须堆叠非常多层才能捕捉长距离依赖，第一层无法直接获取全局信息。**
 
-![用多层 CNN 取代 RNN 的优缺点分析](slides/slide_04_cnn_replace_rnn.jpg)
+![用多层 CNN 取代 RNN 的优缺点分析](slides/slide_04_cnn_replace_rnn.webp)
 
 ### 2.3 引出 Self-Attention Layer：兼得全局视野与完全并行
 
@@ -69,7 +69,7 @@
 - **完全并行计算**：**$b^1, b^2, b^3, b^4$ 可以同时并行算出来**，不需要等算完 $b^1$ 再算 $b^2$。
 - **工程与科研影响**：老师调侃道，既然 Self-Attention 可以直接替换任何原本用 RNN 的地方，2017 年提出后几乎所有能用 RNN 做的任务都已经被研究者用 Self-Attention「狂洗过一轮论文」了。
 
-![Self-Attention Layer 取代 RNN 总览](slides/slide_05_self_attention_overview.jpg)
+![Self-Attention Layer 取代 RNN 总览](slides/slide_05_self_attention_overview.webp)
 
 ---
 
@@ -88,7 +88,7 @@
    - **Value（值向量）**：代表该位置真正要被抽取出来的语义信息（information to be extracted）
      $$v^i = W^v a^i$$
 
-![Self-Attention 生成 Query、Key、Value 向量](slides/slide_06_qkv_projection.jpg)
+![Self-Attention 生成 Query、Key、Value 向量](slides/slide_06_qkv_projection.webp)
 
 ### 3.2 第二步：Scaled Dot-Product Attention（缩放点积注意力）
 
@@ -105,7 +105,7 @@ $$\alpha_{1,i} = \frac{q^1 \cdot k^i}{\sqrt{d}}$$
 - 除以 $\sqrt{d}$ 可以将方差缩放回与维度无关的量级，保持数值与梯度稳定（原论文脚注给出了基于独立同分布假设的方差证明）。
 - **课堂补充说明**：老师坦言自己未做过“除与不除 $\sqrt{d}$”的消融实验，也指出 Attention 打分函数理论上并不限于点积（只要是输入两向量、输出一标量的匹配函数皆可），但在工程实践中大家通常直接沿用原论文的 Scaled Dot-Product 设计。
 
-![Scaled Dot-Product Attention 计算公式与过程](slides/slide_07_scaled_dot_product.jpg)
+![Scaled Dot-Product Attention 计算公式与过程](slides/slide_07_scaled_dot_product.webp)
 
 ### 3.3 第三步：Softmax 归一化
 
@@ -115,7 +115,7 @@ $$\hat{\alpha}_{1,i} = \frac{\exp(\alpha_{1,i})}{\sum_{j} \exp(\alpha_{1,j})}$$
 
 归一化后满足 $\hat{\alpha}_{1,i} \in (0, 1)$ 且 $\sum_i \hat{\alpha}_{1,i} = 1$。
 
-![Softmax 归一化得到注意力权重](slides/slide_08_softmax_normalization.jpg)
+![Softmax 归一化得到注意力权重](slides/slide_08_softmax_normalization.webp)
 
 ### 3.4 第四步：对 Value 加权求和得到输出 $b^1$（“天涯若比邻”）
 
@@ -128,7 +128,7 @@ $$b^1 = \sum_{i} \hat{\alpha}_{1,i} v^i = \hat{\alpha}_{1,1} v^1 + \hat{\alpha}_
 - 如果某任务只需要**局部信息（Local information）**，模型只需学会把远处位置的注意力权重 $\hat{\alpha}$ 设为接近 0 即可。
 - 如果需要**长距离全局信息（Global information）**，哪怕相隔很远（如 $a^4$），模型只要给 $\hat{\alpha}_{1,4}$ 分配较大的值，就能一步直达抽取信息——**对 Self-Attention 而言，无论近邻还是远端，路径长度都是 $O(1)$，真正做到“天涯若比邻”**，看近看远完全由模型自己学出来。
 
-![对 Value 加权求和得到输出 b1](slides/slide_09_weighted_sum_b1.jpg)
+![对 Value 加权求和得到输出 b1](slides/slide_09_weighted_sum_b1.webp)
 
 ### 3.5 并行计算其余所有输出 $b^2, b^3, b^4$
 
@@ -138,11 +138,11 @@ $$b^2 = \sum_{i} \hat{\alpha}_{2,i} v^i$$
 
 同理同时得到 $b^3$ 和 $b^4$。
 
-![并行以 q2 为 Query 计算输出 b2](slides/slide_10_parallel_b2.jpg)
+![并行以 q2 为 Query 计算输出 b2](slides/slide_10_parallel_b2.webp)
 
 总结这一层的黑盒行为：**输入序列 $a^1 \sim a^4$，输出序列 $b^1 \sim b^4$，功能等价于双向 RNN，但所有输出向量 $b^1 \sim b^4$ 完全并行计算**。
 
-![Self-Attention Layer 输入输出并行总结](slides/slide_11_self_attention_io_summary.jpg)
+![Self-Attention Layer 输入输出并行总结](slides/slide_11_self_attention_io_summary.webp)
 
 ---
 
@@ -158,7 +158,7 @@ $$Q = W^q I, \qquad K = W^k I, \qquad V = W^v I$$
 
 其中矩阵 $Q, K, V$ 的第 $i$ 列分别对应位置 $i$ 的向量 $q^i, k^i, v^i$。
 
-![矩阵形式一次计算 Q、K、V](slides/slide_12_matrix_qkv.jpg)
+![矩阵形式一次计算 Q、K、V](slides/slide_12_matrix_qkv.webp)
 
 ### 4.2 一次性计算全部 Attention 分数矩阵 $A$ 与归一化矩阵 $\hat{A}$
 
@@ -172,7 +172,7 @@ $$A = K^T Q \quad \text{（实际含缩放：} A = \frac{K^T Q}{\sqrt{d}} \text{
 - 接下来，**对矩阵 $A$ 的每一列分别做 Softmax**，得到归一化注意力矩阵 $\hat{A}$：
   $$\hat{A} = \operatorname{Softmax}_{\text{col}}(A)$$
 
-![矩阵形式计算 A = K^T Q 与列方向 Softmax 得到 A hat](slides/slide_13_matrix_attention_softmax.jpg)
+![矩阵形式计算 A = K^T Q 与列方向 Softmax 得到 A hat](slides/slide_13_matrix_attention_softmax.webp)
 
 ### 4.3 一次性加权求和得到最终输出矩阵 $O$
 
@@ -180,7 +180,7 @@ $$A = K^T Q \quad \text{（实际含缩放：} A = \frac{K^T Q}{\sqrt{d}} \text{
 
 $$O = V \hat{A}$$
 
-![矩阵形式计算输出矩阵 O = V A hat](slides/slide_14_matrix_output_o.jpg)
+![矩阵形式计算输出矩阵 O = V A hat](slides/slide_14_matrix_output_o.webp)
 
 ### 4.4 完整矩阵运算流总结
 
@@ -192,7 +192,7 @@ $$O = V \hat{A}$$
 
 老师用一句极精辟的总结点明核心：**「反正就是一堆矩阵乘法，用 GPU 可以加速。」**
 
-![Self-Attention 完整矩阵运算流与 GPU 加速总结](slides/slide_15_matrix_pipeline_summary.jpg)
+![Self-Attention 完整矩阵运算流与 GPU 加速总结](slides/slide_15_matrix_pipeline_summary.webp)
 
 ---
 
@@ -217,7 +217,7 @@ $$O = V \hat{A}$$
 - **不同 Head 可以各司其职，关注不同维度的相关性**：例如有的 Head 专门关注**局部邻近词（Local information）**，有的 Head 专门关注**长距离全局依赖（Global information）**。
 - **Head 数量是可调超参数**：工程实践中常设为 8 个、10 个或更多（原论文 Transformer Base 采用 8 Heads）。
 
-![Multi-head Self-Attention 完整结构（2 Heads 示例）](slides/slide_16_multihead_self_attention.jpg)
+![Multi-head Self-Attention 完整结构（2 Heads 示例）](slides/slide_16_multihead_self_attention.webp)
 
 ---
 
@@ -247,7 +247,7 @@ $$O = V \hat{A}$$
 
 **结论**：**把 $e^i$ 直接加到 $a^i$ 上，在数学上完全等价于“先给输入 $x^i$ 拼接 one-hot 位置向量 $p^i$，再统一做一次线性变换”**，因此相加并不奇怪，完全合理。
 
-![Positional Encoding 原理与矩阵分块等价证明](slides/slide_17_positional_encoding_proof.jpg)
+![Positional Encoding 原理与矩阵分块等价证明](slides/slide_17_positional_encoding_proof.webp)
 
 ### 6.4 人工设计 $W^P$（正弦/余弦编码）与可学习编码的讨论
 
@@ -256,7 +256,7 @@ $$O = V \hat{A}$$
 - 下图右侧展示了原论文手设矩阵 $W^P$ 的可视化热力图（源自 Jay Alammar 的 *The Illustrated Transformer*，数值范围在 $[-1, 1]$ 之间，不同行/列呈现不同频率的周期波纹）。
 - （补充原论文标准公式以便查阅：对于位置 $\text{pos}$ 与维度索引 $2k, 2k+1$，$PE_{(\text{pos}, 2k)} = \sin\left(\frac{\text{pos}}{10000^{2k/d_{\text{model}}}}\right)$，$PE_{(\text{pos}, 2k+1)} = \cos\left(\frac{\text{pos}}{10000^{2k/d_{\text{model}}}}\right)$。）
 
-![Positional Encoding 原论文手设 W^P 热力图可视化](slides/slide_18_positional_encoding_heatmap.jpg)
+![Positional Encoding 原论文手设 W^P 热力图可视化](slides/slide_18_positional_encoding_heatmap.webp)
 
 ---
 
@@ -270,7 +270,7 @@ $$O = V \hat{A}$$
 
 **Transformer 的核心改造思路极其直接：看到 RNN，就用 Self-Attention Layer 把它换掉！** 不仅把 Encoder 的双向 RNN 换成 Self-Attention Layer，也把 Decoder 的 RNN 换成 Self-Attention Layer。
 
-![Seq2Seq with Attention 中用 Self-Attention 替换 Encoder 与 Decoder 的 RNN](slides/slide_19_seq2seq_with_self_attention.jpg)
+![Seq2Seq with Attention 中用 Self-Attention 替换 Encoder 与 Decoder 的 RNN](slides/slide_19_seq2seq_with_self_attention.webp)
 
 ### 7.2 Google Blog 动画直观理解编码与解码过程
 
@@ -278,7 +278,7 @@ $$O = V \hat{A}$$
 - **Encoding 阶段**：所有输入词两两之间同时做 Self-Attention，**同一层内完全并行**；连续堆叠多层（动画中展示 3 层）完成编码。
 - **Decoding 阶段**：采用**自回归（Autoregressive）**方式逐词生成；每生成一个新词时，Decoder **既会对 Encoder 的输出做 Attention，也会对之前已经生成出来的目标端历史词做 Self-Attention**。
 
-![Google Blog 动画：Transformer 编码与自回归解码过程](slides/slide_20_google_blog_animation.jpg)
+![Google Blog 动画：Transformer 编码与自回归解码过程](slides/slide_20_google_blog_animation.webp)
 
 ### 7.3 完整架构总览与中译英示例
 
@@ -291,7 +291,7 @@ $$O = V \hat{A}$$
   - 第 2 步：把上一步输出的 `machine` 作为输入，输出 `learning`。
   - 依此类推，直到 Decoder 输出句号 / 结束符 `<EOS>`，整个翻译过程结束。
 
-![Transformer 完整架构图与中译英示例](slides/slide_21_transformer_architecture_example.jpg)
+![Transformer 完整架构图与中译英示例](slides/slide_21_transformer_architecture_example.webp)
 
 ### 7.4 Encoder 内部模块详解（重复 $N$ 次）
 
@@ -315,7 +315,7 @@ $$O = V \hat{A}$$
 | **是否依赖 Batch Size** | **强依赖 Batch**（小 Batch 或变长序列统计量不稳定） | **完全不依赖 Batch**（哪怕 Batch Size = 1 也可正常工作） |
 | **典型适用架构** | CNN / 计算机视觉任务（课程另附 [BN 讲解视频](https://www.youtube.com/watch?v=BZh1ltr5Rkg)） | **RNN 与 Transformer** 等序列模型 |
 
-![Encoder 内部流程、Add & Norm 与 Batch Norm vs Layer Norm 对比](slides/slide_22_encoder_add_norm_ln_vs_bn.jpg)
+![Encoder 内部流程、Add & Norm 与 Batch Norm vs Layer Norm 对比](slides/slide_22_encoder_add_norm_ln_vs_bn.webp)
 
 ### 7.5 Decoder 内部模块详解（重复 $N$ 次）
 
@@ -326,7 +326,7 @@ $$O = V \hat{A}$$
    - **子层 3：Feed Forward** + **Add & Norm**。
 3. **输出头：Linear + Softmax** —— 将顶层隐状态通过线性层映射到词表维度，经 Softmax 得到词表上的 **Output Probabilities（输出概率分布）**，选出下一个输出词。
 
-![Decoder 内部流程与 Masked Multi-Head Attention](slides/slide_23_decoder_masked_attention.jpg)
+![Decoder 内部流程与 Masked Multi-Head Attention](slides/slide_23_decoder_masked_attention.webp)
 
 ---
 
@@ -338,7 +338,7 @@ Transformer 原始论文最终版与 Google Blog 附带了极具启发性的 Att
 
 在双列连线图中，每一对词之间都有一条连线，**线条越粗（颜色越深）代表注意力权重 $\hat{\alpha}$ 越大，线条越细代表权重越小**。
 
-![Attention 可视化：句子词对词注意力权重连线](slides/slide_24_attention_vis_word_pairs.jpg)
+![Attention 可视化：句子词对词注意力权重连线](slides/slide_24_attention_vis_word_pairs.webp)
 
 ### 8.2 经典语义指代消歧案例（`tired` vs `wide`）
 
@@ -351,7 +351,7 @@ Transformer 原始论文最终版与 Google Blog 附带了极具启发性的 Att
 
 值得注意的是，模型**从未接受过指代消歧标注监督**，仅仅是通过端到端的机器翻译训练，就在中间层自发学会了深层语义理解与指代消歧。
 
-![Attention 可视化：代词 it 随 tired 或 wide 自动指向 animal 或 street](slides/slide_25_attention_vis_it_reference.jpg)
+![Attention 可视化：代词 it 随 tired 或 wide 自动指向 animal 或 street](slides/slide_25_attention_vis_it_reference.webp)
 
 ### 8.3 Multi-head Attention 不同 Head 分工实证
 
@@ -361,7 +361,7 @@ Transformer 原始论文最终版与 Google Blog 附带了极具启发性的 Att
 
 这直接印证了 Multi-head 设计的核心价值：让不同的 Head 各司其职。
 
-![Multi-head Attention 不同 Head 分工可视化（全局 vs 局部）](slides/slide_26_multihead_vis_local_global.jpg)
+![Multi-head Attention 不同 Head 分工可视化（全局 vs 局部）](slides/slide_26_multihead_vis_local_global.webp)
 
 ---
 
@@ -384,7 +384,7 @@ Transformer 原始论文最终版与 Google Blog 附带了极具启发性的 Att
 
 - 传统 RNN 如果要一口气读完高达 $10^6$（上百万）词的输入并稳定生成 $10^3$（上千）词的长篇摘要，梯度与记忆早已彻底崩坏；而基于 Self-Attention 的 Transformer 架构让这种超长序列生成任务成为可能。
 
-![应用示例：Google 多文档摘要生成 Wikipedia 与 WikiSum 规模对比](slides/slide_27_application_wikisum.jpg)
+![应用示例：Google 多文档摘要生成 Wikipedia 与 WikiSum 规模对比](slides/slide_27_application_wikisum.webp)
 
 ### 9.2 延伸架构：Universal Transformer
 
@@ -392,14 +392,14 @@ Google 在 2018 年进一步提出 **Universal Transformer**（[Google AI Blog](
 - **核心思路**：标准 Transformer 在横向（序列位置方向）用 Self-Attention 取代了 RNN，但纵向（深度方向）每一层的参数互不相同。
 - **Universal Transformer 把 RNN 重新放回了「深度（Depth）」方向**：在纵轴上将**同一个 Transformer Block（Self-Attention + Transition Function）反复循环使用 $T$ 次**，即 **Parameters are tied across positions and time steps（参数在所有位置与深度时间步之间共享）**。
 
-![延伸架构：Universal Transformer（深度方向参数共享循环）](slides/slide_28_universal_transformer.jpg)
+![延伸架构：Universal Transformer（深度方向参数共享循环）](slides/slide_28_universal_transformer.webp)
 
 ### 9.3 跨模态延伸：Self-Attention GAN（SAGAN）
 
 Transformer / Self-Attention 最早诞生于 NLP 文本领域，但很快就被推广到**计算机视觉与图像生成**中。典型代表是 **Self-Attention GAN**（[arXiv:1805.08318](https://arxiv.org/abs/1805.08318)）：
 - 在处理图像特征图（convolution feature maps）时，通过 $f(x), g(x), h(x)$（对应 $Q, K, V$）让**图像中的每一个像素（Pixel）都可以去 attend 其他任意位置的像素**，从而打破传统卷积核的局部感受野限制，在生成复杂结构图像时捕捉全局一致性。
 
-![延伸应用：Self-Attention GAN 图像像素级全局注意力](slides/slide_29_self_attention_gan.jpg)
+![延伸应用：Self-Attention GAN 图像像素级全局注意力](slides/slide_29_self_attention_gan.webp)
 
 ---
 

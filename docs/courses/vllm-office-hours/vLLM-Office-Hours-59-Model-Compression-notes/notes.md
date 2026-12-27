@@ -79,7 +79,7 @@
 
 ## 1. 开场：新 Office Hours 主页与 Madrid meetup
 
-![标题页：四位讲者](slides/01_title.jpg)
+![标题页：四位讲者](slides/01_title.webp)
 
 片头投影片：**vLLM Office Hours #59**，专题 **Advanced Techniques for Model Compression**，日期 **October 22, 2026**。讲者四人：
 
@@ -92,18 +92,18 @@
 
 Saša 自称已组织到第 **59** 场 Office Hours，并介绍今日两位模型优化嘉宾。
 
-![新 Office Hours 主页](slides/02_office_hours_home.jpg)
+![新 Office Hours 主页](slides/02_office_hours_home.webp)
 
 **新主页**：https://vllm.ai/office-hours  
 过去主要靠 Google Form 报名；现在一站式：报名、往期录像、议程。底部并可点进 **vLLM Slack `#office-hours`** 提题、提问、收录像。口播：Slack 现似需 **referral**；需要的人可邮件联系 Saša（口播 **sasha@redhat…**，完整域名以屏幕 / 社区为准）。
 
-![Madrid meetup 宣传](slides/03_madrid_meetup.jpg)
+![Madrid meetup 宣传](slides/03_madrid_meetup.webp)
 
 **Meetup**：口播 **11 月 12 日 · Spain / Madrid**，与 **NVIDIA** 合办（Luma：投影片链 `https://luma.com/alld2loa`，**以屏幕为准**）。议题涵盖 vLLM Speculator、model compression，以及 NVIDIA 关于安全把 agents 带进企业环境 / OpenShell 等。
 
 随后交棒 Michael：距上场已约 **三周**，博客与两次发布都很多。
 
-![本场议程总览](slides/04_whats_new_agenda.jpg)
+![本场议程总览](slides/04_whats_new_agenda.webp)
 
 议程左侧是项目更新清单（Reviewer、Metal、Watermarking、Adaptive Verification、Vera Rubin、新模型、Kimi K3、v0.31/0.32）；右侧预告后续 Office Hours（Semantic Router、Speculator tips 等）。
 
@@ -111,7 +111,7 @@ Saša 自称已组织到第 **59** 场 Office Hours，并介绍今日两位模�
 
 ## 2. vLLM 是什么：生态一览
 
-![vLLM 生态与数字](slides/05_vllm_ecosystem.jpg)
+![vLLM 生态与数字](slides/05_vllm_ecosystem.webp)
 
 Michael 快速定调（屏幕数字，**以投影片为准**）：
 
@@ -127,7 +127,7 @@ Michael 快速定调（屏幕数字，**以投影片为准**）：
 
 ## 3. 治理：Reviewer 角色与首批 Reviewer
 
-![Reviewer 角色与首批名单](slides/06_reviewer_role.jpg)
+![Reviewer 角色与首批名单](slides/06_reviewer_role.webp)
 
 背景：过去一年 commits/周曲线近几个月约 **翻倍**；PR 提交量更大。为减轻 **committers**（能在 CI 绿时 merge 到 main）负担，治理新增 **Reviewer**：
 
@@ -141,7 +141,7 @@ Michael 快速定调（屏幕数字，**以投影片为准**）：
 
 ## 4. 博客与子项目：vLLM Metal
 
-![vLLM Metal 架构与对比图](slides/07_vllm_metal.jpg)
+![vLLM Metal 架构与对比图](slides/07_vllm_metal.webp)
 
 **vLLM Metal**：面向 **Apple Silicon**（MacBook / Mac Mini 等）的后端。
 
@@ -154,7 +154,7 @@ Michael 快速定调（屏幕数字，**以投影片为准**）：
 
 ## 5. Watermarking in vLLM
 
-![Watermarking 吞吐与质量](slides/08_watermarking.jpg)
+![Watermarking 吞吐与质量](slides/08_watermarking.webp)
 
 博客：`vllm.ai/blog/watermarking-in-vllm`（屏幕 URL 写法以投影片为准）。
 
@@ -169,7 +169,7 @@ Michael 快速定调（屏幕数字，**以投影片为准**）：
 
 ## 6. Adaptive Verification without Confidence Head
 
-![Adaptive verification 公式与收益图](slides/09_adaptive_verification.jpg)
+![Adaptive verification 公式与收益图](slides/09_adaptive_verification.webp)
 
 博客：`vllm.ai/blog/adaptive-verification-online-estimator`。
 
@@ -188,7 +188,7 @@ Michael 快速定调（屏幕数字，**以投影片为准**）：
 
 ## 7. vLLM on Vera Rubin
 
-![Vera Rubin vs GB200 曲线](slides/10_vera_rubin.jpg)
+![Vera Rubin vs GB200 曲线](slides/10_vera_rubin.webp)
 
 博客：`vllm.ai/blog/vera-rubin-preview`；镜像提示：`docker pull vllm/vllm-openai:cu134-nightly`（屏幕）。
 
@@ -202,7 +202,7 @@ Michael：若关心下一代 NVIDIA 硬件，强烈建议读这篇图很多的�
 
 ## 8. 新模型日零支持与 agentic 开发
 
-![Muse Spark / Reflection Beam / Recursive Flint](slides/11_new_models.jpg)
+![Muse Spark / Reflection Beam / Recursive Flint](slides/11_new_models.webp)
 
 屏幕欢迎：**Meta Muse Spark Open**、**Reflection Beam**、**Recursive Flint**；博客：
 
@@ -216,7 +216,7 @@ Michael：若关心下一代 NVIDIA 硬件，强烈建议读这篇图很多的�
 
 ## 9. Hyper-optimizing Kimi K3：mega kernels
 
-![Kimi K3 mega kernel 与 RFC](slides/12_kimi_k3_megakernel.jpg)
+![Kimi K3 mega kernel 与 RFC](slides/12_kimi_k3_megakernel.webp)
 
 博客：`vllm.ai/blog/kimi-k3-megakernel`；配套 GitHub issue/RFC（OCR：**#59665**，**以屏幕为准**）。
 
@@ -229,7 +229,7 @@ Michael：若关心下一代 NVIDIA 硬件，强烈建议读这篇图很多的�
 
 ## 10. 「What about DeepInfer？」对照
 
-![vLLM vs DeepInfer 成本效率曲线](slides/13_deepinfer_compare.jpg)
+![vLLM vs DeepInfer 成本效率曲线](slides/13_deepinfer_compare.webp)
 
 DeepSeek 开源了生产向运行时 **DeepInfer**（视频描述用此名；口播/字幕常说 DeepInfra——**以描述与投影片标题 “Deepinfer” 为准**）。社区问题：「vLLM 是不是完了？」
 
@@ -246,7 +246,7 @@ DeepSeek 开源了生产向运行时 **DeepInfer**（视频描述用此名；口
 
 ## 11. 发布：v0.31.0
 
-![v0.31.0 Highlights](slides/14_v031_release.jpg)
+![v0.31.0 Highlights](slides/14_v031_release.webp)
 
 屏幕：**717 commits · 307 contributors · 96 first-timers**。完整说明：`github.com/vllm-project/vllm/releases/tag/v0.31.0`。
 
@@ -267,7 +267,7 @@ DeepSeek 开源了生产向运行时 **DeepInfer**（视频描述用此名；口
 
 ## 12. 发布：v0.32.0
 
-![v0.32.0 Highlights](slides/15_v032_release.jpg)
+![v0.32.0 Highlights](slides/15_v032_release.webp)
 
 屏幕：**814 commits · 363 contributors · 121 first-timers**（约两周内约 **10 人/天** 首次合入）。说明：`.../releases/tag/v0.32.0`。
 
@@ -286,11 +286,11 @@ DeepSeek 开源了生产向运行时 **DeepInfer**（视频描述用此名；口
 
 ## 13. 专题开场与 LLM Compressor 0.14 / 0.15
 
-![专题标题：Kyle 与 Sawyer](slides/16_special_topic.jpg)
+![专题标题：Kyle 与 Sawyer](slides/16_special_topic.webp)
 
 Kyle：LLM Compressor **core maintainer**；与 Sawyer 一起讲「你自己跑压缩时就能用上的高级技巧」。
 
-![LLM Compressor v0.14.0](slides/17_llmcompressor_014.jpg)
+![LLM Compressor v0.14.0](slides/17_llmcompressor_014.webp)
 
 **v0.14.0**（屏幕；口播常说成「0.4」——**以屏幕 0.14.0 为准**）：**129 PRs · 36 contributors · 20 first-timers**
 
@@ -300,7 +300,7 @@ Kyle：LLM Compressor **core maintainer**；与 Sawyer 一起讲「你自己跑�
 - **Mixed bit widths**：任意权重/激活位宽近全覆盖；经 **Humming** kernels 支持 **W[2–7]A[4,8]**（例：口播 **W3A8**）  
 - Formats：NVFP4 · MXFP4 · MXFP8 · FP8 · W4A16  
 
-![LLM Compressor v0.15.0](slides/18_llmcompressor_015.jpg)
+![LLM Compressor v0.15.0](slides/18_llmcompressor_015.webp)
 
 **v0.15.0**（口播「大约一周后的 0.5」——**以屏幕 0.15.0 为准**）：**103 PRs · 45 contributors · 21 first-timers**
 
@@ -315,7 +315,7 @@ NEW 标签：**HIGGS · MoNe · REAP**。
 
 ## 14. Scheme 选择与 Schemes Guide
 
-![Schemes Guide 入口](slides/20_schemes_guide.jpg)
+![Schemes Guide 入口](slides/20_schemes_guide.webp)
 
 Kyle：scheme（量化到哪种格式）不是本场唯一重点，但团队持续更新 **LLM Compressor Schemes Guide**：
 
@@ -329,9 +329,9 @@ https://docs.vllm.ai/projects/llm-compressor/en/latest/guides/compression_scheme
 
 ## 15. 为何压缩比 serving 更吃内存
 
-![内存与性能双重压力](slides/22_why_performance.jpg)
+![内存与性能双重压力](slides/22_why_performance.webp)
 
-![Optimal settings 章节页](slides/21_optimal_settings.jpg)
+![Optimal settings 章节页](slides/21_optimal_settings.webp)
 
 **Memory（屏幕）**
 
@@ -352,7 +352,7 @@ https://docs.vllm.ai/projects/llm-compressor/en/latest/guides/compression_scheme
 
 ## 16. Sequential Pipeline
 
-![Sequential pipeline 概念](slides/23_sequential_pipeline.jpg)
+![Sequential pipeline 概念](slides/23_sequential_pipeline.webp)
 
 **Sequential pipeline**（LLM Compressor 已讲过、本场再强调）：
 
@@ -363,7 +363,7 @@ https://docs.vllm.ai/projects/llm-compressor/en/latest/guides/compression_scheme
 
 口播：这使超大模型仍可能在 **数小时甚至更短** 内压完，以匹配 day-0 节奏。
 
-![数据流：activation path 与 weight path](slides/24_sequential_dataflow.jpg)
+![数据流：activation path 与 weight path](slides/24_sequential_dataflow.webp)
 
 另一视角：对每个 subgraph——可能先 **解压** 再更好地形重量化；token 流过校准；跑 **GPTQ / round-to-nearest / REAP / MoNE** 等；再把权重落盘。步骤间可有异步，但仍守住 VRAM 上限。
 
@@ -371,15 +371,15 @@ https://docs.vllm.ai/projects/llm-compressor/en/latest/guides/compression_scheme
 
 ## 17. Data Parallel（DDP）校准与压缩
 
-![DDP 总览](slides/25_ddp_overview.jpg)
+![DDP 总览](slides/25_ddp_overview.webp)
 
 **Data parallel**：多 GPU 时，每卡一份（当前层）副本，各吃 **不同校准样本子集**，再聚合统计 / 优化结果。
 
 与 serving 的 DDP 类比，但这里结合 sequential：**每卡只驻留当前层**，而不是整模副本。
 
-![DDP：Round-to-Nearest 与 GPTQ](slides/26_ddp_gptq.jpg)
+![DDP：Round-to-Nearest 与 GPTQ](slides/26_ddp_gptq.webp)
 
-![DDP：AutoRound 与 AWQ](slides/27_ddp_autoround_awq.jpg)
+![DDP：AutoRound 与 AWQ](slides/27_ddp_autoround_awq.webp)
 
 屏幕展示各算法在 DDP 下的特殊步骤（Accumulate / All-Reduce / Broadcast / 选最佳 smooth 等）。Kyle：这些都已实现，但 **很多用户没用上**。
 
@@ -387,7 +387,7 @@ https://docs.vllm.ai/projects/llm-compressor/en/latest/guides/compression_scheme
 
 ## 18. 多数人没打开的性能开关
 
-![四条高级性能建议](slides/28_advanced_perf_options.jpg)
+![四条高级性能建议](slides/28_advanced_perf_options.webp)
 
 屏幕四条（将逐步变成 **auto 默认**；注：`* "auto" options will be introduced in v0.16.0`）：
 
@@ -402,17 +402,17 @@ https://docs.vllm.ai/projects/llm-compressor/en/latest/guides/compression_scheme
 
 ## 19. Observer：定义、scale 与误差
 
-![Algorithmic advancements 章节](slides/29_algorithmic_advancements.jpg)
+![Algorithmic advancements 章节](slides/29_algorithmic_advancements.webp)
 
 Sawyer 议程：**Observers** → **量化 recipes（含 AWQ/GPTQ）** → **expert sparsity（REAP / MoNE）**。
 
-![Observer 与 scale 数值例子](slides/35_observer_scale_example.jpg)
+![Observer 与 scale 数值例子](slides/35_observer_scale_example.webp)
 
 **Observer**：从权重或激活收集统计量，以选择把它们映到更低精度时用的 **scale**（及可选 zero-point）。
 
 **Scale**：原值与低精度表示之间的换算因子。屏幕整数量化例子：scale **0.1** 时，`1.23 → round(12) → 1.2`，误差 **0.03**。scale 决定可表示网格与舍入误差。
 
-![三类 observer 家族](slides/36_observer_families.jpg)
+![三类 observer 家族](slides/36_observer_families.webp)
 
 不同 scale → 不同权重/激活误差 → 可能改变模型输出：
 
@@ -428,27 +428,27 @@ Sawyer 议程：**Observers** → **量化 recipes（含 AWQ/GPTQ）** → **exp
 
 ## 20. Observer 管线与代码走读
 
-![五步管线总览](slides/37_observer_pipeline.jpg)
+![五步管线总览](slides/37_observer_pipeline.webp)
 
 统一五步：**Observe → Group → Choose range → Calculate scale → Save**。
 
-![1 Observe values 代码](slides/39_observe_values_code.jpg)
+![1 Observe values 代码](slides/39_observe_values_code.webp)
 
 `getattr(module, f"{base_name}_observer")`，再对 `weight` 等调用 observer 收集统计（链接指向 `calibration.py` 对应行，**以仓库为准**）。
 
-![2 Group values：TENSOR / CHANNEL / GROUP / BLOCK](slides/40_group_values.jpg)
+![2 Group values：TENSOR / CHANNEL / GROUP / BLOCK](slides/40_group_values.webp)
 
 按 scheme 把共享同一 scale 的元素分到一组：`TENSOR` / `CHANNEL` / `GROUP` / `TENSOR_GROUP` / `BLOCK` 等（屏幕有 2×4 示意与 `group_size` / `block_structure`）。
 
-![3 Min/max 取范围](slides/41_choose_range_minmax.jpg)
+![3 Min/max 取范围](slides/41_choose_range_minmax.webp)
 
 Min/max：`amin` / `amax` 得到范围，供后续算 scale。
 
-![4 calculate_qparams](slides/42_calculate_scale.jpg)
+![4 calculate_qparams](slides/42_calculate_scale.webp)
 
 `calculate_qparams(min_vals, max_vals, quantization_args, global_scale=...)`；args 含 **num_bits、integer/float、symmetric** 等。
 
-![5 写回 scale / zero_point](slides/43_save_settings.jpg)
+![5 写回 scale / zero_point](slides/43_save_settings.webp)
 
 `observer.get_qparams()` 后写到 `weight_scale` 等；动态量化时可能跳过把 scale 固化到模块；并处理 offload 参数更新。
 
@@ -456,7 +456,7 @@ Min/max：`amin` / `amax` 得到范围，供后续算 scale。
 
 ## 21. Expanded observers 与实测 perplexity
 
-![Expanded Minmax / MSE 优于默认](slides/46_expanded_observers_ppl.jpg)
+![Expanded Minmax / MSE 优于默认](slides/46_expanded_observers_ppl.webp)
 
 屏幕柱状（**NVFP4 ppl vs BF16**，平均于 **Llama-8B/70B** 与 **Qwen3-8B/14B/32B/MoE-30B**，**lower is better**）：
 
@@ -471,7 +471,7 @@ Min/max：`amin` / `amax` 得到范围，供后续算 scale。
 
 **Expanded**：在更大搜索范围里找更低误差；**不等于**最终一定采用那个更大范围，只是搜索走得更远。
 
-![标准范围 vs expanded 数值玩具例子](slides/47_expanded_range_example.jpg)
+![标准范围 vs expanded 数值玩具例子](slides/47_expanded_range_example.webp)
 
 玩具例子：scale=1、范围 **-6..6** 时 FP4 舍入总误差 **0.5**；expanded 到 **-9..9**、scale=1.5 时同组权重可 **零舍入误差**（屏幕表格）。直观解释为何 expanded search 能降 ppl。
 
@@ -479,11 +479,11 @@ Min/max：`amin` / `amax` 得到范围，供后续算 scale。
 
 ## 22. 量化配方：NVFP4 × GPTQ / AWQ
 
-![Recipes 文档入口](slides/48_recipes_overview.jpg)
+![Recipes 文档入口](slides/48_recipes_overview.webp)
 
 文档：选择 scheme / recipe 的步骤指南（投影片链到 docs `.../steps/choosing-scheme/`）。
 
-![Qwen3-30B-A3B 恢复率](slides/49_nvfp4_recovery.jpg)
+![Qwen3-30B-A3B 恢复率](slides/49_nvfp4_recovery.webp)
 
 在 **Qwen3-30B-A3B** 上，六项推理任务相对 BF16 的 **mean recovery**（屏幕）：
 
@@ -499,7 +499,7 @@ Min/max：`amin` / `amax` 得到范围，供后续算 scale。
 
 ## 23. 专家剪枝 REAP
 
-![REAP 五步](slides/50_reap_explained.jpg)
+![REAP 五步](slides/50_reap_explained.webp)
 
 **REAP**：按校准期 saliency **直接删掉**最少被用到的 expert。
 
@@ -513,7 +513,7 @@ Min/max：`amin` / `amax` 得到范围，供后续算 scale。
 
 例：8 expert 层、**25% sparsity** → **6** 个 expert；`num_experts` / `router.weight` 行数同步变 6。若 sparsity 会使得剩余 expert **少于 top_k**，REAP 在 setup **快速失败**。REAP 跑在 **sequential pipeline** 内：一层校准完即剪并释放激活，峰值约一层而非整模。
 
-![模型结构决定 REAP 成败](slides/51_reap_model_makeup.jpg)
+![模型结构决定 REAP 成败](slides/51_reap_model_makeup.webp)
 
 **gsm8k recovery vs dense**（屏幕）：
 
@@ -524,11 +524,11 @@ Min/max：`amin` / `amax` 得到范围，供后续算 scale。
 
 同一方法、同一稀疏度，结果可完全相反：剪的是 router **本来就浪费**的容量；小模型 **冗余更少**。
 
-![NVFP4 叠加稀疏](slides/52_reap_nvfp4_sparse.jpg)
+![NVFP4 叠加稀疏](slides/52_reap_nvfp4_sparse.webp)
 
 另页展示部分模型在 **NVFP4** 与 **NVFP4 + 25%/50% sparse** 下基准分与体积变化（柱状细节 **以屏幕为准**）——有的组合可在可接受精度内再抠内存。
 
-![REAP 局限与 10–15% 建议](slides/56_reap_shortcomings.jpg)
+![REAP 局限与 10–15% 建议](slides/56_reap_shortcomings.webp)
 
 **短板**：
 
@@ -540,9 +540,9 @@ Min/max：`amin` / `amax` 得到范围，供后续算 scale。
 
 ## 24. MoNE：用 novice 代替删除
 
-![MoNE 五步](slides/58_mone_explained.jpg)
+![MoNE 五步](slides/58_mone_explained.webp)
 
-![什么是 novice](slides/59_novice_definition.jpg)
+![什么是 novice](slides/59_novice_definition.webp)
 
 **MoNE / MoNe**（屏幕两种大小写；视频描述写 **MoNE**）：**不删除** expert，而把低 saliency 的降为 **novice**：
 
@@ -551,14 +551,14 @@ Min/max：`amin` / `amax` 得到范围，供后续算 scale。
 
 约束（屏幕）：需 `moe_calibrate_all_experts` 关闭，且常要求 recipe 里 **唯一定制 modifier**，保证均值/方差只在真实路由 token 上统计。
 
-![同一层：REAP 删除 vs MoNE 降级](slides/60_reap_vs_mone_layer.jpg)
+![同一层：REAP 删除 vs MoNE 降级](slides/60_reap_vs_mone_layer.webp)
 
 八 expert、标出两个低 saliency：
 
 - **REAP**：直接移除（屏幕注 REAP **shipped in 0.14.0**）  
 - **MoNE**：换成 novice（屏幕注 **PR #2906, in review**——与 0.15 亮点「New MoNe」一并理解，落地版本 **以 release notes 为准**）
 
-![路由行为差异与成本语义](slides/61_router_difference.jpg)
+![路由行为差异与成本语义](slides/61_router_difference.webp)
 
 同一 token、top-2 原选 E2 与 E6：
 
@@ -571,7 +571,7 @@ Min/max：`amin` / `amax` 得到范围，供后续算 scale。
 
 ## 25. Open Research Hub、路线图与收尾
 
-![Research Hub 与 Q4 Roadmap](slides/62_research_hub_roadmap.jpg)
+![Research Hub 与 Q4 Roadmap](slides/62_research_hub_roadmap.webp)
 
 - **Open Research Hub**：把社区用 LLM Compressor / compressed-tensors 做的 ablation 开 PR，可沉淀进文档站（口播比喻「发现结果的小社交板」）  
   https://docs.vllm.ai/projects/llm-compressor/en/latest/research  
@@ -580,11 +580,11 @@ Min/max：`amin` / `amax` 得到范围，供后续算 scale。
 
 Michael：压缩进展直接惠及 vLLM 内核实现。
 
-![Keep building 社区页](slides/63_keep_building.jpg)
+![Keep building 社区页](slides/63_keep_building.webp)
 
 贡献 PR / RFC、`good first issue`、`slack.vllm.ai`、Red Hat AI newsletter / learning hub。
 
-![Thank you；预告 Oct 29](slides/64_thank_you.jpg)
+![Thank you；预告 Oct 29](slides/64_thank_you.webp)
 
 预告：**Oct 29 · vLLM Semantic Router Updates**，报名仍走 https://vllm.ai/office-hours 。
 
@@ -592,7 +592,7 @@ Michael：压缩进展直接惠及 vLLM 内核实现。
 
 ## 26. Q&A 全记录
 
-![现场问答画面](slides/video_qa_needle.jpg)
+![现场问答画面](slides/video_qa_needle.webp)
 
 ### 26.1 压缩后「召回 / needle-in-haystack」质量怎么保？
 
@@ -606,7 +606,7 @@ Michael：压缩进展直接惠及 vLLM 内核实现。
 
 ### 26.2 Prefill/Decode 分离（disaggregated PD）何时真有用？
 
-![Disagg PD 讨论画面](slides/video_qa_disagg.jpg)
+![Disagg PD 讨论画面](slides/video_qa_disagg.webp)
 
 提问者（自称 JPMorgan 模型 serving 团队）：prefill-heavy 与 decode-heavy 负载下，做 **PD disaggregation** 后，常因 **可服务的 replica 变少** + **prefix/KV 传输开销**，端到端并不更好；NVLink 全互连尚可、PCIe 更差。请问何时 disagg 才划算？
 
@@ -618,7 +618,7 @@ Michael 要点：
 - 目标往往不是「绝对最高吞吐或绝对最低延迟」，而是在 **中等、现实的 SLO / goodput** 区提高 GPU 利用率与总 token；离线纯吞吐场景帮助有限  
 - 细节因模型与拓扑而异；欢迎到 **vLLM Slack** 深聊  
 
-![接近结束的直播画面](slides/video_closing.jpg)
+![接近结束的直播画面](slides/video_closing.webp)
 
 ---
 

@@ -55,7 +55,7 @@
 
 你会看到许多策略被 **同时** 使用。他预告最后会有一页写 **4D parallelism**——其实还能再多几种。到了最大的规模，你往往会用上其中大部分。作业的一部分，就是给定拓扑和模型，找出较优的切法。最后会浏览一批已发表的大规模训练配置。
 
-![模型越来越大，单卡内存已经装不下](../slides/08/08-00-02-05.jpg)
+![模型越来越大，单卡内存已经装不下](../slides/08/08-00-02-05.webp)
 
 *「Limits to GPU-based scaling – memory」：图上有 GPT-3 175B、Megatron-Turing NLG 530B 等。`[0:02:05]`*
 
@@ -73,7 +73,7 @@ Tatsu 很快过了一遍 reduce、all-reduce、broadcast、all-gather、reduce-s
 
 **在带宽受限的制度下，all-reduce 可以写成 reduce-scatter + all-gather，而且这是你能做到的最好（通信体积相当）。** 正因为代价等价，后面 ZeRO-1 那种「拆开做两步、顺便把优化器状态切开」的算法，在通信上几乎是 **免费** 的。学生问为什么单强调这一种分解：因为后面那套算法用得上；当然还有别的分解。
 
-![集合通信五件套示意图](../slides/08/08-00-03-12.jpg)
+![集合通信五件套示意图](../slides/08/08-00-03-12.webp)
 
 *Reduce / All-reduce / Broadcast / All-gather / Reduce-scatter。`[0:03:12]`*
 
@@ -85,7 +85,7 @@ Tatsu 很快过了一遍 reduce、all-reduce、broadcast、all-gather、reduce-s
 
 **GPU** 这边更接近 **all-to-all / 胖树（fat tree）**：最底层卡与卡极快，然后是 pod，再往上是 spine 交换机。规模变大，树也变高，跨层通信更复杂。适合 **不规则、随机** 的通信（典型是 MoE 的专家路由）。
 
-![Mesh vs tree：Dally 与 Dean 的原话](../slides/08/08-00-06-55.jpg)
+![Mesh vs tree：Dally 与 Dean 的原话](../slides/08/08-00-06-55.webp)
 
 *屏幕引用 Bill Dally 与 Jeff Dean。网格便宜、可做快、适合张量并行；树 / A2A 更适合专家并行这类不结构化通信。`[0:06:55]`*
 
@@ -107,13 +107,13 @@ Tatsu 本来准备在这里停住——直到 **「今天早上」Google 发布�
 
 Part 2 的三条主线：
 
-![三条主线：数据并行（含 ZeRO 1–3）、模型并行（流水线 / 张量）、激活并行（序列并行）](../slides/08/08-00-11-05.jpg)
+![三条主线：数据并行（含 ZeRO 1–3）、模型并行（流水线 / 张量）、激活并行（序列并行）](../slides/08/08-00-11-05.webp)
 
 *`[0:11:05]`*
 
 朴素数据并行：把数据切开，把 **整份模型复制** 到每张 GPU 上。
 
-![朴素 DP：每张卡一份 Model Copy](../slides/08/08-00-13-20.jpg)
+![朴素 DP：每张卡一份 Model Copy](../slides/08/08-00-13-20.webp)
 
 *`[0:13:20]`*
 
@@ -142,7 +142,7 @@ ZeRO 的核心想法：把最贵的那部分状态切开，并利用「all-reduc
 3. 各机用自己那份梯度 + 优化器状态更新对应参数
 4. **All-gather** 参数——再花费 **#params**
 
-![ZeRO-1 的四步：Reduce-scatter 梯度，All-gather 参数](../slides/08/08-00-17-22.jpg)
+![ZeRO-1 的四步：Reduce-scatter 梯度，All-gather 参数](../slides/08/08-00-17-22.webp)
 
 *`[0:17:22]`*
 
@@ -174,13 +174,13 @@ ZeRO 的核心想法：把最贵的那部分状态切开，并利用「all-reduc
 - 沿用增量的通信 / 计算
 - 沿着计算图 **按需** 索取和发送参数
 
-![ZeRO-3 / FSDP：参数、梯度、优化器状态全部切分](../slides/08/08-00-21-08.jpg)
+![ZeRO-3 / FSDP：参数、梯度、优化器状态全部切分](../slides/08/08-00-21-08.webp)
 
 *示意图里有一块标着 1.9GB 的量级对比，帮助建立「切完之后每卡只留一片」的直觉。`[0:21:08]`*
 
 baby 版本的通信代价：屏幕写 **2 次 all-gather（#param）+ 1 次 reduce-scatter（#param）**，也就是后面总结的 **3 × #params**，大约是 DDP 的 **1.5 倍**。「不算太糟（如果忽略延迟的话）」。概念上也很简单：写一个 FSDP 的 block wrapper。实际 FSDP 还会做增量、预取和重叠，课上用 PyTorch FSDP 教程的图走了更完整的画面。
 
-![三种 ZeRO 的通信代价对照](../slides/08/08-00-26-02.jpg)
+![三种 ZeRO 的通信代价对照](../slides/08/08-00-26-02.webp)
 
 *Stage 1 免费；Stage 2 几乎免费；Stage 3 是 1.5×。`[0:26:02]`*
 
@@ -190,7 +190,7 @@ baby 版本的通信代价：屏幕写 **2 次 all-gather（#param）+ 1 次 red
 
 在 **8× A100 80GB** 上，屏幕给出：
 
-![8× A100 80G 上各 ZeRO 阶段能装下的最大参数量](../slides/08/08-00-27-58.jpg)
+![8× A100 80G 上各 ZeRO 阶段能装下的最大参数量](../slides/08/08-00-27-58.webp)
 
 *`[0:27:58]`*
 
@@ -206,7 +206,7 @@ baby 版本的通信代价：屏幕写 **2 次 all-gather（#param）+ 1 次 red
 - **计算扩展**：机器数必须 **小于 batch size**；靠近这条上限时通信开销很高。Batch 加大还有收益递减（屏幕用「Batch Size / Noise Scale」那张 predicted training speed 图，标出 perfect scaling 和 ineffective scaling）。
 - **内存扩展**：ZeRO-1 / 2 并不能让参数本身随卡数线性变大（参数仍要复制）；ZeRO-3 可以，但通信是 1.5×，而且有延迟。所以还需要模型并行。
 
-![数据并行在 batch 维度上的收益递减](../slides/08/08-00-28-25.jpg)
+![数据并行在 batch 维度上的收益递减](../slides/08/08-00-28-25.webp)
 
 *`[0:28:25]`*
 
@@ -214,7 +214,7 @@ baby 版本的通信代价：屏幕写 **2 次 all-gather（#param）+ 1 次 red
 
 模型并行的出发点：在 **不改变全局 batch** 的前提下，靠切模型来扩展内存。按层切（layer-wise / 朴素流水线）是最直白的——把连续若干层交给若干 GPU，激活和部分梯度在阶段之间传递。利用率会非常差：同一时刻往往只有一段在工作。
 
-![朴素按层切：四张卡各一层，同一时刻只有一段在算](../slides/08/08-00-31-55.jpg)
+![朴素按层切：四张卡各一层，同一时刻只有一段在算](../slides/08/08-00-31-55.webp)
 
 *标题 Layer-wise parallel。利用率非常差。`[0:31:55]`*
 
@@ -228,19 +228,19 @@ baby 版本的通信代价：屏幕写 **2 次 all-gather（#param）+ 1 次 red
 
 因此流水线通常放在 **较慢的节点间链路** 上，用来换内存扩展。
 
-![用 4 个 micro-batch 做流水线，否则大部分时间在等反向传来](../slides/08/08-00-33-00.jpg)
+![用 4 个 micro-batch 做流水线，否则大部分时间在等反向传来](../slides/08/08-00-33-00.webp)
 
 *屏幕写 Process micro-batches (in this case, 4)。bubble 与有效计算的比取决于 stage 数，所以需要足够大的 batch。`[0:33:00]`*
 
 性能高度依赖 batch：batch 太小，bubble 藏不住。
 
-![Pipeline 性能强烈依赖 batch：8 对 128](../slides/08/08-00-35-22.jpg)
+![Pipeline 性能强烈依赖 batch：8 对 128](../slides/08/08-00-35-22.webp)
 
 *横轴是 pipeline-parallel size。注释：Batch sizes are key to hiding the bubble。`[0:35:22]`*
 
 还有一些更「狂」的流水线排程，能用额外通信换利用率。课上点到 **zero-bubble pipelining**：把反向拆成两部分——回传激活（z, x）和计算权重梯度（W）。后一部分可以随时做，用来把空洞再填掉。
 
-![Zero-bubble：反向拆成回传激活与权重梯度](../slides/08/08-00-37-35.jpg)
+![Zero-bubble：反向拆成回传激活与权重梯度](../slides/08/08-00-37-35.webp)
 
 *`[0:37:35]`*
 
@@ -252,7 +252,7 @@ baby 版本的通信代价：屏幕写 **2 次 all-gather（#param）+ 1 次 red
 
 在一个 Transformer block 里怎么切：
 
-![MLP 与 Self-Attention 上的行切 / 列切](../slides/08/08-00-41-32.jpg)
+![MLP 与 Self-Attention 上的行切 / 列切](../slides/08/08-00-41-32.webp)
 
 *`[0:41:32]`*
 
@@ -263,7 +263,7 @@ baby 版本的通信代价：屏幕写 **2 次 all-gather（#param）+ 1 次 red
 
 在 GPU 上，张量并行通常只做在 **节点内（最多约 8 卡）**，因为需要高带宽、低延迟互联——和第 7 讲完全一致。屏幕上 3B 模型的吞吐随 TP 扩展时，出现了 **-10.8%、-12.2%、-42.7%** 这样的掉速，用来提醒「不是切得越宽越好」。
 
-![何时做张量并行：节点内，通常不超过 8 卡](../slides/08/08-00-42-22.jpg)
+![何时做张量并行：节点内，通常不超过 8 卡](../slides/08/08-00-42-22.webp)
 
 *`[0:42:22]`*
 
@@ -276,7 +276,7 @@ baby 版本的通信代价：屏幕写 **2 次 all-gather（#param）+ 1 次 red
 
 把流水线理解成沿深度切；张量并行沿宽度切，这是同一件事的另一根轴：大矩阵拆成子块，再把部分和加起来。
 
-![沿宽度做模型并行：把矩阵乘拆成子矩阵](../slides/08/08-00-39-18.jpg)
+![沿宽度做模型并行：把矩阵乘拆成子矩阵](../slides/08/08-00-39-18.webp)
 
 *`[0:39:18]`*
 
@@ -293,7 +293,7 @@ baby 版本的通信代价：屏幕写 **2 次 all-gather（#param）+ 1 次 red
 
 符号表在同一页：\(a\) 注意力头数，\(b\) micro-batch，\(h\) 隐维，\(L\) 层数，\(p\) 流水线平行度，\(s\) 序列长度，\(t\) 张量平行度，\(v\) 词表大小。
 
-![一层激活内存的出发点：34 加上二次项 5as/h](../slides/08/08-00-47-50.jpg)
+![一层激活内存的出发点：34 加上二次项 5as/h](../slides/08/08-00-47-50.webp)
 
 *\(5as/h\) 来自含 dropout 的二次 attention 项；和 FlashAttention 一样，这一项可以靠重算去掉。`[0:47:50]`*
 
@@ -313,13 +313,13 @@ baby 版本的通信代价：屏幕写 **2 次 all-gather（#param）+ 1 次 red
 
 最后一行已经没有二次项，整层激活随 \(t\) 线性下降。
 
-![五种配置下每层激活内存：最终是 sbh(34/t)](../slides/08/08-00-50-58.jpg)
+![五种配置下每层激活内存：最终是 sbh(34/t)](../slides/08/08-00-50-58.webp)
 
 *`[0:50:58]`*
 
 激活重算还可以自己「回本」：省下的内存换成更大的 batch，吞吐上升。屏幕一张图的标注是 **t=8, p=16**（张量平行 8、流水线 16）时，开重算能支撑更大 batch。
 
-![激活重算换来更大 batch 和更高吞吐（t=8, p=16）](../slides/08/08-01-12-25.jpg)
+![激活重算换来更大 batch 和更高吞吐（t=8, p=16）](../slides/08/08-01-12-25.webp)
 
 *`[1:12:25]`*
 
@@ -327,7 +327,7 @@ baby 版本的通信代价：屏幕写 **2 次 all-gather（#param）+ 1 次 red
 
 **Expert parallelism** 不切单个 matmul，而是 **把 expert 切开，再把激活路由过去**——集合原语是 all-to-all。对 MLP 部分，行为有点像张量并行：要高带宽，也能减少激活；但把 matmul 切开（TP）和把 expert 切开（EP）不是一回事，二者会抢同一段 MLP。
 
-![专家并行：按 expert 放置，路由激活](../slides/08/08-00-53-25.jpg)
+![专家并行：按 expert 放置，路由激活](../slides/08/08-00-53-25.webp)
 
 *`[0:53:25]`*
 
@@ -363,13 +363,13 @@ Megatron Core 的一种答案是 **MoE Parallel Folding**：让 attention 和 Mo
 
 文献里的简单排序往往是：张量并行先拉到 **8** 再封顶；流水线拉到模型刚好放下；数据并行随规模逐渐变小。Narayanan 2021 那张表的笔记写着：TP 先到 8 就封顶；PP 负责把模型放下；最大的模型 DP 降到 **6**（PDF 把 Data 写成了 Dara）。另一张结果显示，在 64 机上 **8×8** 的配置常常更好。
 
-![Tensor parallel = 8 is often optimal](../slides/08/08-01-11-50.jpg)
+![Tensor parallel = 8 is often optimal](../slides/08/08-01-11-50.webp)
 
 *两条曲线分别是 batch size = 32 和 128。`[1:11:50]`*
 
 屏幕上「Megatron’s current recommendations」（标题把 Megatron 写成了 **Metagron**）把建议分成 basics 和 extras：尽可能把 TP/EP/PP 留小、用分布式优化器把优化器状态切到 DP 上，好腾出空间做更大的 DP；EP×TP 应装进单节点（通常 8 卡）；对 expert 层更倾向 EP 而不是 TP（更大的本地矩阵、通信更少、图更简单、更好重叠）。
 
-![Megatron 建议：尽量小的模型并行，EP×TP 放进单节点](../slides/08/08-01-08-05.jpg)
+![Megatron 建议：尽量小的模型并行，EP×TP 放进单节点](../slides/08/08-01-08-05.webp)
 
 *屏幕原文标题是 Metagron。`[1:08:05]`*
 
@@ -400,7 +400,7 @@ Tatsu 用已发表配置说明「这些规则在现场长什么样」。PDF / �
 - **Yi**：ZeRO-1 + Tensor + Pipeline；**Yi-lightning（2025）用专家并行替换了张量并行**。
 - **Llama 3 405B** 分三个阶段，屏幕上有一张更细的表（用 `[1:15:48]` 这一帧，DP 一列是完整的 64 / 128 / 8）：
 
-![Llama 3 405B 三阶段并行配置与 MFU](../slides/08/08-01-15-48.jpg)
+![Llama 3 405B 三阶段并行配置与 MFU](../slides/08/08-01-15-48.webp)
 
 *`[1:15:48]`*
 
@@ -416,13 +416,13 @@ Tatsu 用已发表配置说明「这些规则在现场长什么样」。PDF / �
 - **Mixtral 8x22B**：Megatron 文档里是 TP/PP/CP/EP = **4/4/1/8**，DP 很可能是 2，才能加总到 256 张 GPU。
 - **Nemotron 3 Super 120B-A12B**（长上下文扩展段）：在 GB200 上，**64-way CP、2-way TP、64-way EP**；页脚写成 TP/PP/CP/EP = **(2/0/64/64)**。学习率屏幕为 \(4.5\times 10^{-6}\) 量级，全局 batch 16；先在 1,048,576（1M）上下文上 CPT **340 亿** token，再混合 1M 与 4k 序列训 **170 亿** token，以缓解对数学基准的轻微损伤。
 
-![Nemotron 3 长上下文阶段的并行与超参](../slides/08/08-01-17-55.jpg)
+![Nemotron 3 长上下文阶段的并行与超参](../slides/08/08-01-17-55.webp)
 
 *`[1:17:55]`*
 
 - **Qwen 3**（225B-A22B 与 30B-A3B）：较小规模主要是最多 8 卡的专家并行；更大模型屏幕写 **2/8/32** 这一档并行，总表对应 TP=2、PP=8、EP=32、CP=1。
 
-![全讲 recap](../slides/08/08-01-19-58.jpg)
+![全讲 recap](../slides/08/08-01-19-58.webp)
 
 *`[1:19:58]`*
 

@@ -64,7 +64,7 @@
 
 ## 1. 开场、嘉宾与后续场次
 
-![标题页：Office Hours 35 与三位嘉宾](slides/01_title.jpg)
+![标题页：Office Hours 35 与三位嘉宾](slides/01_title.webp)
 
 **Saša** 开场：欢迎来到第 **35** 场 Office Hours。常驻的 **Michael Goin** 正在 **PyTorch Conference** 现场连线；本场专题主讲 **Daniele Trifirò** 从意大利深夜连线。
 
@@ -75,7 +75,7 @@
 - 社区计划 **NeurIPS（圣地亚哥，约 12 月初）** 办一次 **vLLM party**。
 - Daniele 曾在 **Seoul** 大型 Meetup 讲过「如何构建与贡献 vLLM」，反响很好，因此搬到 Office Hours。
 
-![近两周更新与后续 Office Hours](slides/02_whats_new.jpg)
+![近两周更新与后续 Office Hours](slides/02_whats_new.webp)
 
 幻灯片左侧 **vLLM Project Update**：
 
@@ -100,7 +100,7 @@
 
 ## 2. AMD 免费 GPU 额度
 
-![AMD Developer Cloud：100 小时免费额度](slides/03_amd_credits.jpg)
+![AMD Developer Cloud：100 小时免费额度](slides/03_amd_credits.webp)
 
 屏幕文案：
 
@@ -114,7 +114,7 @@
 
 ## 3. What is vLLM
 
-![What is vLLM：安装两行、星标曲线与生态卡](slides/04_what_is_vllm.jpg)
+![What is vLLM：安装两行、星标曲线与生态卡](slides/04_what_is_vllm.webp)
 
 Michael 定位：**The fastest growing de-facto standard in open source model serving**。
 
@@ -135,7 +135,7 @@ Michael 定位：**The fastest growing de-facto standard in open source model se
 
 ## 4. InferenceMAX：吞吐—交互性前沿
 
-![InferenceMAX：Token Throughput per GPU vs Interactivity](slides/05_inferencemax_pareto.jpg)
+![InferenceMAX：Token Throughput per GPU vs Interactivity](slides/05_inferencemax_pareto.webp)
 
 博客：https://blog.vllm.ai/2025/10/09/blackwell-inferencemax.html
 
@@ -151,7 +151,7 @@ Michael 定位：**The fastest growing de-facto standard in open source model se
 
 Michael 口播要点：SemiAnalysis 的连续基准比较各软件栈在 **H100→H200→B200** 以及 **MI300X→MI325X→MI355X** 上是否真正吃满新硬件；不只是「单点 TPS」，而是整条吞吐—交互性权衡。
 
-![P.S. vLLM 与 TRT-LLM 同场竞技](slides/06_inferencemax_trt.jpg)
+![P.S. vLLM 与 TRT-LLM 同场竞技](slides/06_inferencemax_trt.webp)
 
 第二张同指标图，标题强调：**Great to see vLLM trading blows with TRT-LLM!**  
 X 轴刻度 **0 / 45 / 90 / 135 / 180 / 225 / 270 / 315 / 360 / 405**。图例含 **H100**、**H200(vLLM)**、**H200 (TRT)**、**B200(vLLM)**、**B200 (TRT)**（黑）、以及 **MI300X / MI325X / MI355X**。这一页才同时画出 **B200 (TRT)**，和上一页的 **H200 (TRT)** 不是同一条。Michael：开源栈已经能和高度优化的闭源/专用栈打得有来有回——这对社区与硬件合作都是好信号。
@@ -160,7 +160,7 @@ X 轴刻度 **0 / 45 / 90 / 135 / 180 / 225 / 270 / 315 / 360 / 405**。图例�
 
 ## 5. vLLM TPU：PyTorch + JAX 统一后端
 
-![vLLM TPU 博客页与 Llama3-70B 吞吐进步](slides/07_vllm_tpu.jpg)
+![vLLM TPU 博客页与 Llama3-70B 吞吐进步](slides/07_vllm_tpu.webp)
 
 博客：https://blog.vllm.ai/2025/10/16/vllm-tpu.html
 
@@ -180,7 +180,7 @@ X 轴刻度 **0 / 45 / 90 / 135 / 180 / 225 / 270 / 315 / 360 / 405**。图例�
 
 ## 6. Compressed Tensors 正式并入 vLLM
 
-![Compressed Tensors 加入 vLLM 生态图](slides/08_compressed_tensors.jpg)
+![Compressed Tensors 加入 vLLM 生态图](slides/08_compressed_tensors.webp)
 
 仓库：https://github.com/vllm-project/compressed-tensors
 
@@ -201,7 +201,7 @@ Michael：压缩格式终于「毕业」进 vLLM 本体生态，量化/稀疏检
 
 ## 7. Transformers 后端 MoE 全速支持
 
-![Harry Mellor 推文：Transformers backend MoE](slides/09_transformers_moe.jpg)
+![Harry Mellor 推文：Transformers backend MoE](slides/09_transformers_moe.webp)
 
 屏幕引用 Hugging Face **Harry Mellor** 的说明：Transformers backend for vLLM 现已支持 **mixture-of-experts (MoE)**，并且是 **at full speed**。
 
@@ -221,7 +221,7 @@ vllm serve Qwen/Qwen3-30B-A3B --model-impl transformers
 
 ## 8. DeepSeek-OCR 与 vLLM 联发
 
-![DeepSeek-OCR：推文、PR #27247 与 Fox 压缩图](slides/10_deepseek_ocr.jpg)
+![DeepSeek-OCR：推文、PR #27247 与 Fox 压缩图](slides/10_deepseek_ocr.webp)
 
 仓库：https://github.com/deepseek-ai/DeepSeek-OCR  
 上游 PR：**[Model] Upstream Deepseek-OCR model #27247**（屏幕：**Merged**；**29 commits**；**Conversation 13 / Checks 5 / Files changed 10**；来自 **Isotr0py:deepseek-ocr**）
@@ -252,7 +252,7 @@ Michael 口播：论文里「把文字渲染成图再喂视觉 token」可能比
 
 ## 9. 60K GitHub stars
 
-![vLLM hits 60K GitHub stars](slides/11_60k_stars.jpg)
+![vLLM hits 60K GitHub stars](slides/11_60k_stars.webp)
 
 屏幕大字：**vLLM hits 60K GitHub stars!**  
 感谢社区；**over 1700+ contributors**。右侧展示 Adopters（开源项目 / 公司 / 硬件云 / 模型厂商等 logo 墙），并提到 RL 原生支持与多样化硬件（含 repo 内支持与 **hardware plugin**）。
@@ -263,9 +263,9 @@ Michael：项目大约两年体量，**>1700** 独立贡献者已合入代码。
 
 ## 10. 专题交接：How to Build and Contribute
 
-![Today's special topic 过渡页](slides/12_special_topic.jpg)
+![Today's special topic 过渡页](slides/12_special_topic.webp)
 
-![Daniele 幻灯入口链接](slides/13_daniele_slides_link.jpg)
+![Daniele 幻灯入口链接](slides/13_daniele_slides_link.webp)
 
 交接页给出跟读地址：
 
@@ -277,9 +277,9 @@ Daniele 在聊天贴出同一链接后开始共享屏幕。
 
 ## 11. Daniele 自我介绍与 RHAIIS
 
-![About me：Pisa 与背景](slides/14_daniele_about.jpg)
+![About me：Pisa 与背景](slides/14_daniele_about.webp)
 
-![Red Hat AI Inference Server 职责](slides/15_daniele_rhaiis.jpg)
+![Red Hat AI Inference Server 职责](slides/15_daniele_rhaiis.webp)
 
 - 物理 / 引力波研究背景；现 **Red Hat AI Inference Server** 团队，远程 **Pisa, Italy**
 - 喜欢 Python 与 FOSS；在 Red Hat 约两年，从 OpenShift AI Model Serving 转到专职 vLLM
@@ -302,7 +302,7 @@ cd vllm
 
 ## 12. vLLM 体量事实与 cloc
 
-![Some vLLM facts：版本与贡献者](slides/16_vllm_facts.jpg)
+![Some vLLM facts：版本与贡献者](slides/16_vllm_facts.webp)
 
 屏幕事实：
 
@@ -314,7 +314,7 @@ cd vllm
   1162 files changed, 74424 insertions(+), 63294 deletions(-)
   ```
 
-![cloc：Python 374544 行等](slides/17_cloc.jpg)
+![cloc：Python 374544 行等](slides/17_cloc.webp)
 
 `cloc --vcs=git`（屏幕表，v0.11.0）：
 
@@ -335,7 +335,7 @@ cd vllm
 
 ## 13. 从源码构建：看起来很简单
 
-![用 uv 构建 wheel 的最短路径](slides/19_build_easy.jpg)
+![用 uv 构建 wheel 的最短路径](slides/19_build_easy.webp)
 
 ```bash
 git clone https://github.com/vllm-project/vllm
@@ -351,7 +351,7 @@ ls dist/vllm-0.11.0-cp312-cp312-linux_x86_64.whl
 也可：`python -m build --wheel --no-isolation` 或 `uv build --wheel --no-isolation`。  
 幻灯随即反问：**Or is it?**
 
-![What's not simple：多目标与内存](slides/18_whats_not_simple.jpg)
+![What's not simple：多目标与内存](slides/18_whats_not_simple.webp)
 
 不简单之处：
 
@@ -359,11 +359,11 @@ ls dist/vllm-0.11.0-cp312-cp312-linux_x86_64.whl
 - 不同目标不同工具链
 - 硬件门槛高；编译极吃内存/CPU（**每进程数 GB**）
 
-![简化的 setuptools Extension 示例](slides/19b_python_extension.jpg)
+![简化的 setuptools Extension 示例](slides/19b_python_extension.webp)
 
 本质：vLLM = **带 Extension 的 Python 模块**。简化 `setup.py` 用 `setuptools.Extension` 指向 `vllm.cpp` / `vllm.cu`。完整玩具例：https://github.com/dtrifiro/python-c-extension-example
 
-![vLLM extensions：torch + cmake/ninja](slides/20_vllm_extensions.jpg)
+![vLLM extensions：torch + cmake/ninja](slides/20_vllm_extensions.webp)
 
 - 建立在 **torch** 之上  
 - 自定义扩展走 **cmake / ninja**  
@@ -375,9 +375,9 @@ ls dist/vllm-0.11.0-cp312-cp312-linux_x86_64.whl
 
 ## 14. 配置构建：环境变量与架构列表
 
-![VLLM_TARGET_DEVICE 与 MAX_JOBS](slides/21_env_vars.jpg)
+![VLLM_TARGET_DEVICE 与 MAX_JOBS](slides/21_env_vars.webp)
 
-![TORCH_CUDA_ARCH_LIST / PYTORCH_ROCM_ARCH](slides/22_arch_list.jpg)
+![TORCH_CUDA_ARCH_LIST / PYTORCH_ROCM_ARCH](slides/22_arch_list.webp)
 
 关键环境变量（屏幕）：
 
@@ -400,7 +400,7 @@ export VLLM_TARGET_DEVICE="cuda"   # 或 rocm / cpu / tpu / xpu ...
 
 ## 15. 本地开发、预编译 wheel、加速编译
 
-![CPU + VLLM_USE_PRECOMPILED 可编辑安装](slides/23_local_dev.jpg)
+![CPU + VLLM_USE_PRECOMPILED 可编辑安装](slides/23_local_dev.webp)
 
 ```bash
 export VLLM_TARGET_DEVICE=cpu UV_TORCH_BACKEND=cpu
@@ -411,7 +411,7 @@ export VLLM_TEST_USE_PRECOMPILED_NIGHTLY_WHEEL=1
 uv pip install --no-build-isolation -e .
 ```
 
-![按 commit 安装 nightly](slides/23b_nightly_commit.jpg)
+![按 commit 安装 nightly](slides/23b_nightly_commit.webp)
 
 ```bash
 git checkout <ref>
@@ -419,7 +419,7 @@ export VLLM_COMMIT=$(git rev-parse HEAD)
 uv pip install vllm --extra-index-url https://wheels.vllm.ai/${VLLM_COMMIT}
 ```
 
-![下载指定 commit 的预编译 wheel](slides/24_precompiled_nightly.jpg)
+![下载指定 commit 的预编译 wheel](slides/24_precompiled_nightly.webp)
 
 ```bash
 VLLM_COMMIT=$(git rev-parse HEAD~)
@@ -432,13 +432,13 @@ uv pip install --no-build-isolation -e .
 
 口播：用预编译二进制时，端到端可把「从零编译」压到大约 **不到一分钟** 量级去做 Python 侧改动验证（具体视机器与缓存）。
 
-![Speeding up builds：ccache / sccache](slides/25_compiler_cache.jpg)
+![Speeding up builds：ccache / sccache](slides/25_compiler_cache.webp)
 
 - **ccache**、**sccache**（可接 S3/GCP/OSS 等远端）
 - vLLM 构建系统**若检测到已安装会默认使用**
 - 注意：`pip` build isolation 的临时目录可能导致 cache miss（相关讨论 **PR #27345**）；`python setup.py bdist_wheel/develop` 标为 deprecated
 
-![只编需要的架构](slides/25b_build_targets.jpg)
+![只编需要的架构](slides/25b_build_targets.webp)
 
 ```bash
 export TORCH_CUDA_ARCH_LIST="8.0"      # 只编 A100
@@ -458,13 +458,13 @@ uv pip install --torch-backend=cpu --no-binary=vllm \
 env VLLM_TARGET_DEVICE=empty uv pip install vllm --no-binary=vllm
 ```
 
-![git ref 与 empty device](slides/26_git_ref_plugins.jpg)
+![git ref 与 empty device](slides/26_git_ref_plugins.webp)
 
 ---
 
 ## 16. 硬件加速器插件
 
-![Current implementations 列表](slides/27_hardware_plugins.jpg)
+![Current implementations 列表](slides/27_hardware_plugins.webp)
 
 博客：https://blog.vllm.ai/2025/05/12/hardware-plugin.html  
 思路：新硬件可通过 **out-of-tree plugin** 注册，而不必全部 upstream 进主仓库（相关 RFC / **#6080** Device-Agnostic）。
@@ -478,7 +478,7 @@ env VLLM_TARGET_DEVICE=empty uv pip install vllm --no-binary=vllm
 5. **Rebellions** — `rebellions-sw/vllm-rbln`  
 6. **MetaX** — `MetaX-MACA/vLLM-metax`
 
-![Platform 插件代码骨架](slides/28_plugin_code.jpg)
+![Platform 插件代码骨架](slides/28_plugin_code.webp)
 
 ```python
 from vllm.platform import Platform, PlatformEnum  # 幻灯示例里拼写 PlaftormEnum
@@ -493,7 +493,7 @@ class MyPlatform(Platform):
 `setup.py` entry points：`vllm.platform_plugins` / `vllm.general_plugins`。  
 细节：https://docs.vllm.ai/en/latest/design/plugin_system.html
 
-![未展开的 torch 扩展依赖](slides/29_deps_not_covered.jpg)
+![未展开的 torch 扩展依赖](slides/29_deps_not_covered.webp)
 
 本场未展开、但同样链到 torch 的依赖：**FlashAttention、FlashInfer、FlashMLA、xformers**；另有 **DeepGEMM** 等重度依赖 **JIT**，运行时仍可能需要 **nvcc**。提示：**torch 版本、CUDA 版本要对齐**；并非所有架构支持全部特性。
 
@@ -501,7 +501,7 @@ class MyPlatform(Platform):
 
 ## 17. Docker 多阶段与 CI
 
-![docker/ 下多份 Dockerfile](slides/30_dockerfiles.jpg)
+![docker/ 下多份 Dockerfile](slides/30_dockerfiles.webp)
 
 ```text
 Dockerfile
@@ -515,7 +515,7 @@ Dockerfile.tpu
 Dockerfile.xpu
 ```
 
-![CUDA Dockerfile 有 543 行](slides/30_docker_wc.jpg)
+![CUDA Dockerfile 有 543 行](slides/30_docker_wc.webp)
 
 ```text
 $ wc -l docker/Dockerfile
@@ -524,9 +524,9 @@ $ wc -l docker/Dockerfile
 
 有文档教你从 Dockerfile 生成依赖图：`docs/contributing/dockerfile/dockerfile.md`
 
-![共享屏幕上的 Dockerfile 阶段图 + 说明](slides/31_dockerfile_graph.jpg)
+![共享屏幕上的 Dockerfile 阶段图 + 说明](slides/31_dockerfile_graph.webp)
 
-![官方文档原图（同图清晰版）](slides/31b_dockerfile_graph_docs.jpg)
+![官方文档原图（同图清晰版）](slides/31b_dockerfile_graph_docs.webp)
 
 阶段含义（口播 + 屏幕）：
 
@@ -538,11 +538,11 @@ $ wc -l docker/Dockerfile
 | **vllm-openai\*** | 最终 REST API 镜像 |
 | **test** | CI 跑测试的阶段 |
 
-![Buildkite CI 面板示例](slides/32_buildkite_ci.jpg)
+![Buildkite CI 面板示例](slides/32_buildkite_ci.webp)
 
-![CI flaky 应对](slides/33_ci_flaky.jpg)
+![CI flaky 应对](slides/33_ci_flaky.webp)
 
-![按 branch 过滤 Buildkite](slides/34_ci_filter.jpg)
+![按 branch 过滤 Buildkite](slides/34_ci_filter.webp)
 
 实用链接：
 
@@ -556,7 +556,7 @@ $ wc -l docker/Dockerfile
 - `vllm/vllm-openai`、`rocm/vllm`、`vllm/vllm-tpu`（Docker Hub）  
 - CI nightly：`public.ecr.aws/q9t5s3a7/vllm-ci-postmerge-repo:$ref`
 
-![ECR nightly 拉取](slides/35_ecr_nightlies.jpg)
+![ECR nightly 拉取](slides/35_ecr_nightlies.webp)
 
 ```bash
 git checkout main
@@ -565,7 +565,7 @@ docker pull public.ecr.aws/q9t5s3a7/vllm-ci-postmerge-repo:$ref
 skopeo inspect docker://public.ecr.aws/q9t5s3a7/vllm-ci-postmerge-repo
 ```
 
-![Red Hat midstream：quay.io](slides/36_redhat_midstream.jpg)
+![Red Hat midstream：quay.io](slides/36_redhat_midstream.webp)
 
 基于 **UBI** 的 midstream（RHAIIS 暂存区）：
 
@@ -577,7 +577,7 @@ skopeo inspect docker://public.ecr.aws/q9t5s3a7/vllm-ci-postmerge-repo
 
 ## 18. 测试、评测与 GuideLLM
 
-![pytest --collect-only：49059 tests](slides/37_pytest_collect.jpg)
+![pytest --collect-only：49059 tests](slides/37_pytest_collect.webp)
 
 ```text
 $ pytest --collect-only
@@ -586,7 +586,7 @@ $ pytest --collect-only
 
 「只列出测试」就要约 **96.82 s**、近 **5 万** 条——所以不能盲目全量瞎跑。
 
-![Buildkite test-pipeline 片段](slides/38_buildkite_tips.jpg)
+![Buildkite test-pipeline 片段](slides/38_buildkite_tips.webp)
 
 看 `.buildkite/test-pipeline.yaml` 决定实际跑哪些；示例：
 
@@ -603,19 +603,19 @@ $ pytest --collect-only
 
 用 `pytest -k <pattern>` 按名筛选。
 
-![pytest-fzf 插件](slides/39_pytest_fzf.jpg)
+![pytest-fzf 插件](slides/39_pytest_fzf.webp)
 
 Daniele 自荐：https://github.com/dtrifiro/pytest-fzf —— 用 **fzf** 交互挑选测试。
 
 功能测试之外还要 **评测** 与 **性能**：
 
-![Evaluations 引入](slides/40_lm_eval.jpg)
+![Evaluations 引入](slides/40_lm_eval.webp)
 
-![OpenLLM Leaderboard 任务组](slides/40b_openllm_leaderboard.jpg)
+![OpenLLM Leaderboard 任务组](slides/40b_openllm_leaderboard.webp)
 
 工具：**EleutherAI/lm-evaluation-harness**（**568** task groups、**10k+** tasks）。OpenLLM Leaderboard 组含 arc_challenge / hellaswag / truthfulqa / mmlu / winogrande / gsm8k 等 few-shot 配置。
 
-![local-completions 接到本机 vLLM](slides/41_lm_eval_opts.jpg)
+![local-completions 接到本机 vLLM](slides/41_lm_eval_opts.webp)
 
 可把 vLLM 起在 **localhost:8000**，用 `local-completions` + `model_args.json`（示例模型名屏幕为 `RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic`，`batch_size: 16` 等），再：
 
@@ -626,9 +626,9 @@ lm-eval --model local-completions --tasks mmlu \
 
 结果与 Hugging Face Model Card 对比；两边都要 **等很久**。
 
-![GuideLLM 项目介绍](slides/42_guidellm.jpg)
+![GuideLLM 项目介绍](slides/42_guidellm.webp)
 
-![GuideLLM Quick Start 命令](slides/43_guidellm_quickstart.jpg)
+![GuideLLM Quick Start 命令](slides/43_guidellm_quickstart.webp)
 
 仓库：https://github.com/vllm-project/guidellm  
 
@@ -647,11 +647,11 @@ guidellm benchmark \
 
 `--rate-type` 支持：**synchronous、throughput、concurrent、constant、poisson、sweep**（默认 sweep）。
 
-![现场 GuideLLM demo 终端](slides/44_guidellm_demo.jpg)
+![现场 GuideLLM demo 终端](slides/44_guidellm_demo.webp)
 
 Daniele 现场演示创建 venv、安装 guidellm 并跑基准。上图是 demo 开头的终端：先看到环境安装输出和一段示例文本。右侧摄像头条保留在全幅画面里。
 
-![GuideLLM demo：终端打印 guidellm version 0.3.0.dev50，并启动 concurrent 基准](slides/44b_guidellm_version_live.jpg)
+![GuideLLM demo：终端打印 guidellm version 0.3.0.dev50，并启动 concurrent 基准](slides/44b_guidellm_version_live.webp)
 
 随后终端执行 `guidellm --version`，打印：
 
@@ -669,7 +669,7 @@ guidellm benchmark --target=http://localhost:8080 --rate-type=concurrent --rate=
 
 演示里的服务端口是 **8080**，前面 Quick Start 幻灯示例写的是 **8000**。随后出现实时终端 UI：`concurrent@5 (running)`，当时计数还是 **0.0 req/s**。
 
-![GuideLLM demo：benchmark 结束，结果写入 guidellm_results.json](slides/44c_guidellm_results.jpg)
+![GuideLLM demo：benchmark 结束，结果写入 guidellm_results.json](slides/44c_guidellm_results.webp)
 
 结束画面配置摘要：
 
@@ -709,9 +709,9 @@ guidellm benchmark --target=http://localhost:8080 --rate-type=concurrent --rate=
 
 ## 19. 贡献流程：signoff、pre-commit、PR 分类
 
-![Always：DCO signoff](slides/45_contributing.jpg)
+![Always：DCO signoff](slides/45_contributing.webp)
 
-![pre-commit 用法](slides/46_precommit.jpg)
+![pre-commit 用法](slides/46_precommit.webp)
 
 硬性要求：
 
@@ -728,11 +728,11 @@ pre-commit run --from-ref=HEAD~10 --to-ref=HEAD
 
 ❗ **All checks must pass** 才能合并。
 
-![Contributing pt2：测试与文档](slides/46b_contributing_pt2.jpg)
+![Contributing pt2：测试与文档](slides/46b_contributing_pt2.webp)
 
 Always：写单测/集成测；改 `docs/`；尽量小步增量。
 
-![PR Title and Classification 完整列表](slides/47_pr_classification.jpg)
+![PR Title and Classification 完整列表](slides/47_pr_classification.webp)
 
 | 前缀 | 含义 |
 | --- | --- |
@@ -748,11 +748,11 @@ Always：写单测/集成测；改 `docs/`；尽量小步增量。
 
 文档：https://docs.vllm.ai/en/latest/contributing/index.html#pull-requests-code-reviews
 
-![good first issue](slides/48_good_first_issue.jpg)
+![good first issue](slides/48_good_first_issue.webp)
 
-![加入 slack.vllm.ai](slides/49_slack_join.jpg)
+![加入 slack.vllm.ai](slides/49_slack_join.webp)
 
-![有用频道与 sig-\*](slides/51_session_end_overtime.jpg)
+![有用频道与 sig-\*](slides/51_session_end_overtime.webp)
 
 推荐频道：`#questions` · `#documentation` · `#contributors` · `#pr-reviews`；以及 **`#sig-*`** Special Interest Groups。
 
@@ -766,7 +766,7 @@ Always：写单测/集成测；改 `docs/`；尽量小步增量。
 
 Office Hours deck 另有一页社区行动号召（本场口播未逐条展开，附此备查）：
 
-![Get involved with the vLLM Community](slides/52_get_involved_deck.jpg)
+![Get involved with the vLLM Community](slides/52_get_involved_deck.webp)
 
 ---
 

@@ -42,21 +42,21 @@
 
 ## 1. 本讲怎么听：一张表问清楚
 
-![标题：训练神经网络的各种诀窍](slides/01_title.jpg)
+![标题：训练神经网络的各种诀窍](slides/01_title.webp)
 
-![回顾 3+1](slides/02_three_plus_one_recall.jpg)
+![回顾 3+1](slides/02_three_plus_one_recall.webp)
 
 上节：机器学习 = **定 Loss → 划函数范围（Model）→ 找 Loss 最低者**；训完先 **Validation**，不好再回头改三步；神经网络 ≈ **更大的函数集合**。
 
 本讲招数极多，时间有限，许多只会「流水账」点到，并指向往年录影。**真正要带走的能力**是：每次听到一个训练技巧，先填这张表——
 
-![听到方法先填表：改哪一步、有何好处](slides/03_ask_which_step_table.jpg)
+![听到方法先填表：改哪一步、有何好处](slides/03_ask_which_step_table.webp)
 
 | 方法名 | 改了哪一个步骤？ | 带来什么好处？ |
 |--------|------------------|----------------|
 | …… | 步骤一 Loss？步骤二 架构／范围？步骤三 搜索／优化算法？ | …… |
 
-![两种好处：更好的 Optimization／Generalization](slides/04_opt_vs_gen_two_benefits.jpg)
+![两种好处：更好的 Optimization／Generalization](slides/04_opt_vs_gen_two_benefits.webp)
 
 本讲大多数方法的「好处」落在两类：
 
@@ -69,7 +69,7 @@
 
 ## 2. 症状决定药方：Optimization vs Generalization
 
-![先看线性下界再诊断](slides/05_choose_tip_by_symptom.jpg)
+![先看线性下界再诊断](slides/05_choose_tip_by_symptom.webp)
 
 **关键纠偏**：看见 Deep Learning「结果不好」就喊 Overfitting——常常是胡说。
 
@@ -82,9 +82,9 @@
 
 ## 3. 回顾 Vanilla Gradient Descent
 
-![Vanilla GD 流程](slides/06_vanilla_gd.jpg)
+![Vanilla GD 流程](slides/06_vanilla_gd.webp)
 
-![Optimizer：用历史梯度决定方向](slides/07_optimizer_uses_history.jpg)
+![Optimizer：用历史梯度决定方向](slides/07_optimizer_uses_history.webp)
 
 目标：\(\boldsymbol{\theta}^{*}=\arg\min_{\boldsymbol{\theta}} L(\boldsymbol{\theta})\)。
 
@@ -103,9 +103,9 @@
 
 ## 4. 为何需要 Optimizer：Learning Rate 难调
 
-![η 太大飞出地图／太小百步不到谷底](slides/08_lr_hard_to_tune.jpg)
+![η 太大飞出地图／太小百步不到谷底](slides/08_lr_hard_to_tune.webp)
 
-![不同方向地势不同 → 需要不同 η](slides/09_per_dim_different_lr.jpg)
+![不同方向地势不同 → 需要不同 η](slides/09_per_dim_different_lr.webp)
 
 上节例子：\(\eta=0.001\) 一步跨谷再飞出地图；\(\eta=0.0001\) 更新一百次才刚下到谷底。
 
@@ -115,7 +115,7 @@
 
 ## 5. Adagrad：每维不同 Learning Rate
 
-![Adagrad 公式示意](slides/10_adagrad_formula.jpg)
+![Adagrad 公式示意](slides/10_adagrad_formula.webp)
 
 想法：看历史梯度，**哪一维一直很大 → 给更小的有效 η；哪一维一直很小 → 给更大的有效 η**。
 
@@ -129,7 +129,7 @@
 
 （实现上常对 \(\sigma\) 加 \(\varepsilon\) 防除零；以屏幕／框架为准。）
 
-![Adagrad Colab：同问题上救回训练](slides/11_adagrad_colab_demo.jpg)
+![Adagrad Colab：同问题上救回训练](slides/11_adagrad_colab_demo.webp)
 
 课堂复用上节 **ML2021 页数→时长** 线性＋MSE：普通 GD 要么太慢要么爆炸；换成自写 **Adagrad** 后，同样问题可更稳地往谷底走（细节见 Colab）。
 
@@ -139,9 +139,9 @@
 
 ## 6. RMSprop：让最近的梯度更重要
 
-![香蕉形 Loss：同一维需要时变 η](slides/12_adagrad_banana_limit.jpg)
+![香蕉形 Loss：同一维需要时变 η](slides/12_adagrad_banana_limit.webp)
 
-![RMSprop：指数滑动的 σ](slides/13_rmsprop_formula.jpg)
+![RMSprop：指数滑动的 σ](slides/13_rmsprop_formula.webp)
 
 **RMSprop**（Adagrad 实用变形）：用 \(\alpha\in(0,1)\) 混合「旧 \(\sigma\)」与「新 \(g^{2}\)」——**最近梯度权重大**：
 
@@ -153,9 +153,9 @@
 
 - \(\alpha\) **小** → 更听最近；**大** → 更听历史。
 
-![Rosenbrock／香蕉函数](slides/14_rosenbrock_banana.jpg)
+![Rosenbrock／香蕉函数](slides/14_rosenbrock_banana.webp)
 
-![Adagrad 千步未到星 vs RMSprop 更好](slides/15_rmsprop_vs_adagrad.jpg)
+![Adagrad 千步未到星 vs RMSprop 更好](slides/15_rmsprop_vs_adagrad.webp)
 
 课堂改用人造 **Rosenbrock（香蕉）函数**（无真实资料，但处处可算梯度）对比：Adagrad 大力踏一步后调 η，**1000 次更新仍离红星终点有明显距离**；RMSprop 对「途中需要更大 η」反应更好（具体轨迹以屏幕动画为准）。
 
@@ -165,9 +165,9 @@
 
 ## 7. Momentum：带着惯性冲过平坦与局部谷
 
-![动量直觉：冲过 saddle／小丘](slides/16_momentum_intuition.jpg)
+![动量直觉：冲过 saddle／小丘](slides/16_momentum_intuition.webp)
 
-![Momentum 累加梯度（课堂写法）](slides/17_momentum_formula.jpg)
+![Momentum 累加梯度（课堂写法）](slides/17_momentum_formula.webp)
 
 直觉：参数像从坡上滚下的球——到平坦处／鞍点时，**脚底下梯度可为 0，但仍保有动量**，能继续往前；动量够大时甚至可能翻过小的 local minimum 丘陵。
 
@@ -183,9 +183,9 @@ m^{t}=\beta\,m^{t-1}+(1-\beta)\,g^{t}
 \theta^{t+1}\leftarrow\theta^{t}-\eta\,m^{t}
 \]
 
-![Rastrigin：满地 local minima](slides/18_rastrigin_local_min.jpg)
+![Rastrigin：满地 local minima](slides/18_rastrigin_local_min.webp)
 
-![Momentum 有机会穿过；RMSprop 遇 g=0 即停](slides/19_momentum_escapes.jpg)
+![Momentum 有机会穿过；RMSprop 遇 g=0 即停](slides/19_momentum_escapes.webp)
 
 人造 **Rastrigin** 曲面：深蓝是坑（许多 local minima），全局最低在图中央。RMSprop 从角落滑下，**梯度变 0 就停**；Momentum 因惯性有机会继续，甚至翻过小丘（演示以屏幕为准）。老师强调：投影片写法是为衔接 Adam，**与最早 Momentum 公式不必逐项等同**。
 
@@ -193,9 +193,9 @@ m^{t}=\beta\,m^{t-1}+(1-\beta)\,g^{t}
 
 ## 8. Adam = RMSprop + Momentum
 
-![Adam：σ 与 m 两套统计](slides/20_adam_rms_plus_mom.jpg)
+![Adam：σ 与 m 两套统计](slides/20_adam_rms_plus_mom.webp)
 
-![简化 Adam 在香蕉函数上走到最低点](slides/21_adam_reaches_min.jpg)
+![简化 Adam 在香蕉函数上走到最低点](slides/21_adam_reaches_min.webp)
 
 **Adam（约 2015）**：把 **RMSprop 的 \(\sigma\)（梯度平方滑动）** 与 **Momentum 的 \(m\)** 合用——更新时用 \(m\) 当方向，再用 \(\sigma\) 调每维步长。课堂为简化**先不展开 bias-correction**（原论文有）；演示里 \(\alpha=\beta=0.9\) 的简化版仍能在香蕉函数上 **1000 步走到最低点**，同设定下 RMSprop 未必做得到。
 
@@ -205,7 +205,7 @@ m^{t}=\beta\,m^{t-1}+(1-\beta)\,g^{t}
 
 ## 9. Learning Rate Scheduling：Warm Up + Decay
 
-![先升后降的 η 日程](slides/22_lr_warmup_decay.jpg)
+![先升后降的 η 日程](slides/22_lr_warmup_decay.webp)
 
 分子上的 \(\eta\) 也可随时间变成 \(\eta_{t}\)：
 
@@ -214,7 +214,7 @@ m^{t}=\beta\,m^{t-1}+(1-\beta)\,g^{t}
 
 常见日程：**先 warm up 再 decay**。具体曲线有千百种，工程上按任务选。
 
-![Optimizer 三件套总结](slides/23_optimizer_summary.jpg)
+![Optimizer 三件套总结](slides/23_optimizer_summary.webp)
 
 口诀式总结：
 
@@ -226,7 +226,7 @@ m^{t}=\beta\,m^{t-1}+(1-\beta)\,g^{t}
 
 ## 10. Optimizer 小结：改步骤三、主打 Optimization
 
-![Adam 等：Better Optimization，通常不是为 Generalization](slides/24_opt_not_for_gen.jpg)
+![Adam 等：Better Optimization，通常不是为 Generalization](slides/24_opt_not_for_gen.webp)
 
 | 项目 | 内容 |
 |------|------|
@@ -241,9 +241,9 @@ m^{t}=\beta\,m^{t-1}+(1-\beta)\,g^{t}
 
 ## 11. Dropout：训练加重负、测试卸负
 
-![Dropout 概念](slides/25_dropout_intro.jpg)
+![Dropout 概念](slides/25_dropout_intro.webp)
 
-![Dropout：主打 Generalization；勿乱用](slides/26_dropout_train_test.jpg)
+![Dropout：主打 Generalization；勿乱用](slides/26_dropout_train_test.webp)
 
 **Dropout**（一页带过）：**训练时随机丢掉部分神经元**；**验证／测试时火力全开**用全部神经元。类比：练轻功绑重物，上场拿掉重物就会「飞起来」。
 
@@ -260,9 +260,9 @@ m^{t}=\beta\,m^{t-1}+(1-\beta)\,g^{t}
 
 ## 12. Initialization 与 Kaiming／He
 
-![初值决定滑向哪个谷](slides/27_init_matters.jpg)
+![初值决定滑向哪个谷](slides/27_init_matters.webp)
 
-![Kaiming／按 fan-in 缩放](slides/28_kaiming_init.jpg)
+![Kaiming／按 fan-in 缩放](slides/28_kaiming_init.webp)
 
 起点不同 → 可能掉进不同 local／global 谷。好的 Optimizer 能缩小差距，但 **好初始化仍可再拉开差距**。
 
@@ -271,7 +271,7 @@ m^{t}=\beta\,m^{t-1}+(1-\beta)\,g^{t}
 - 朴素随机初始化：1 万 epoch 后 Train Loss 约 **7～9**，有时震荡，每次种子不同。  
 - 改为按输入维缩放：乘 \(\sqrt{2/\text{fan-in}}\) 一类（**Kaiming／He 初始化**；输出侧课堂用 \(\sqrt{1/H}\) 等变体，老师说若严格按推导「这里该 1 不该 2」——**以屏幕代码为准**）→ Loss 可到 **1 点多甚至 低于 1**。
 
-![平坦盆地 vs 尖锐峡谷的「同为全局最低」](slides/29_flat_vs_sharp_min.jpg)
+![平坦盆地 vs 尖锐峡谷的「同为全局最低」](slides/29_flat_vs_sharp_min.webp)
 
 就算能找到 **global minimum**，初始化仍重要：MSE=0 可能有多组解。若 Train／Val 曲面整体相似但有平移：
 
@@ -284,9 +284,9 @@ m^{t}=\beta\,m^{t-1}+(1-\beta)\,g^{t}
 
 ## 13. Pre-train／Pretext Task
 
-![先做旋转预测再当分类初始化](slides/30_pretrain_pretext.jpg)
+![先做旋转预测再当分类初始化](slides/30_pretrain_pretext.webp)
 
-![Pre-train：Optimization 与 Generalization 都可能受益](slides/31_pretrain_both_benefits.jpg)
+![Pre-train：Optimization 与 Generalization 都可能受益](slides/31_pretrain_both_benefits.webp)
 
 在真正任务（**downstream**，如图片动物分类）之前，先在易大量造标的任务（**pretext**，如预测图片旋转了多少度）上训练，再把权重当下游初始化。
 
@@ -299,9 +299,9 @@ m^{t}=\beta\,m^{t-1}+(1-\beta)\,g^{t}
 
 ## 14. 改步骤二：CNN＝更小但更好的函数集合
 
-![彩色图 → 拉直成长向量](slides/32_cnn_image_as_vector.jpg)
+![彩色图 → 拉直成长向量](slides/32_cnn_image_as_vector.webp)
 
-![MLP 全连接参数爆炸](slides/33_mlp_too_many_params.jpg)
+![MLP 全连接参数爆炸](slides/33_mlp_too_many_params.webp)
 
 避免过拟合的根本招数之一：用 **domain knowledge** 划 **更小却仍含好函数** 的范围＝设计合适架构。经典例：**CNN**。
 
@@ -309,17 +309,17 @@ m^{t}=\beta\,m^{t-1}+(1-\beta)\,g^{t}
 
 **观察 1：浅层像 basic detector**（鸟嘴／眼睛／爪子），模式只占局部，**不必看全图** → 给每个神经元划 **receptive field**，场外连接权重 **强制为 0**。
 
-![Receptive field／kernel](slides/34_receptive_field.jpg)
+![Receptive field／kernel](slides/34_receptive_field.webp)
 
-![Kernel size、stride 等标准设定](slides/35_kernel_stride.jpg)
+![Kernel size、stride 等标准设定](slides/35_kernel_stride.webp)
 
 人类设定：场是否重叠、每场几个 neuron、可否 multi-scale／长方形等。影像常用固定 **kernel size**（例 3×3）＋标准滑动设定（作业会用到；细节以助教／往年 CNN 课为准）。
 
 **观察 2：同一模式可出现在图的不同位置** → 不同 receptive field 上做同一件事的神经元应 **共享同一组参数（filter）**。
 
-![Parameter sharing](slides/36_parameter_sharing.jpg)
+![Parameter sharing](slides/36_parameter_sharing.webp)
 
-![CNN 是更小的搜索范围 → 更好泛化](slides/37_cnn_smaller_set.jpg)
+![CNN 是更小的搜索范围 → 更好泛化](slides/37_cnn_smaller_set.webp)
 
 - 仅 receptive field：相对 MLP **大幅减参**（课堂数量级：可到「除以 \(500^{2}\)」这类比喻，**以屏幕为准**）＝更小函数集合。  
 - 再加 parameter sharing：集合 **更小**。  
@@ -334,9 +334,9 @@ m^{t}=\beta\,m^{t-1}+(1-\beta)\,g^{t}
 
 ## 15. Skip Connection 与 Normalization
 
-![Skip／Residual：a' = Wa + a](slides/38_skip_connection.jpg)
+![Skip／Residual：a' = Wa + a](slides/38_skip_connection.webp)
 
-![Normalization：限制每层输出范围](slides/39_norm_batch_layer.jpg)
+![Normalization：限制每层输出范围](slides/39_norm_batch_layer.webp)
 
 **Skip Connection（Residual）**：层间开「高速公路」。原 \(a'=Wa\)；加上 skip 后输出含 **\(Wa+a\)**。浅层变化可直达深层，缓解难训／梯度相关问题；Loss surface 可视化论文显示加 skip 后地形平坦许多（该文重点常是「如何画高维 Loss 的 3D 切片」，skip 是例子）。  
 
@@ -352,19 +352,19 @@ m^{t}=\beta\,m^{t-1}+(1-\beta)\,g^{t}
 
 ## 16. 改步骤一：分类、Softmax、Cross-Entropy
 
-![分类：从固定选项中选一个](slides/40_classification_task.jpg)
+![分类：从固定选项中选一个](slides/40_classification_task.webp)
 
-![网络输出分数 → Softmax 成分布](slides/41_softmax_output.jpg)
+![网络输出分数 → Softmax 成分布](slides/41_softmax_output.webp)
 
 上节任务是 Regression＋MSE。生成式 AI「接下一个 token」本质是 **反复分类** → 必须会定分类 Loss。
 
 网络最后对各类给 **未归一化分数**；取 argmax 当预测类别。若直接用 **Accuracy（0/1 对错）当训练 Loss**：
 
-![Accuracy 当 Loss：梯度几乎恒为 0](slides/42_accuracy_as_loss_fail.jpg)
+![Accuracy 当 Loss：梯度几乎恒为 0](slides/42_accuracy_as_loss_fail.webp)
 
 多数参数微扰不改变谁最大 → Loss 不变 → **梯度为 0** → GD 无法下坡。只有「刚好越过决策边界」才有跳变。故：**不能微分的 Evaluation Metric 不能直接当训练 Loss。**
 
-![Cross-Entropy 公式](slides/43_cross_entropy.jpg)
+![Cross-Entropy 公式](slides/43_cross_entropy.webp)
 
 实务：分数过 **Softmax** 成概率 \(y'\)；标签做成 one-hot \(\hat{y}\)；
 
@@ -374,7 +374,7 @@ L_{\mathrm{CE}}=-\sum_{i}\hat{y}_{i}\log y'_{i}
 
 两分布越近 Loss 越小，且可微：偏置微调会经 Softmax 同时改各类概率，从而改 Loss，GD 可行。为何偏偏是 CE：见 ML2016 第 4–5 讲（超过 2 小时）。Hinge／SVM 等或能兼顾泛化，本讲时间不够，指向 ML2016 第 20 讲。
 
-![训练用 CE、评测仍用 Accuracy](slides/44_ce_vs_accuracy_gap.jpg)
+![训练用 CE、评测仍用 Accuracy](slides/44_ce_vs_accuracy_gap.webp)
 
 | 阶段 | 用什么 |
 |------|--------|
@@ -389,9 +389,9 @@ L_{\mathrm{CE}}=-\sum_{i}\hat{y}_{i}\log y'_{i}
 
 ## 17. 更多资料、Data Augmentation、Mixup
 
-![资料也是 Loss 的一部分；更多资料利泛化](slides/45_more_data_helps_gen.jpg)
+![资料也是 Loss 的一部分；更多资料利泛化](slides/45_more_data_helps_gen.webp)
 
-![合理的 Data Augmentation](slides/46_data_augmentation.jpg)
+![合理的 Data Augmentation](slides/46_data_augmentation.webp)
 
 Loss 由「模型输出 vs 标签」定义 → **换资料＝改步骤一**。更多、更贴近测试分布的标注资料 → 通常 **Better Generalization**。
 
@@ -402,7 +402,7 @@ Loss 由「模型输出 vs 标签」定义 → **换资料＝改步骤一**。�
 
 **必须合理**：若任务是「鸟头朝左还是朝右」，**不能乱左右翻转还保留原标签**；语者识别则不能把 A 的声音转换成 B 还标成 A。**哪些增强合法，取决于 domain knowledge。**
 
-![Mixup：输入与标签同时混合](slides/47_mixup.jpg)
+![Mixup：输入与标签同时混合](slides/47_mixup.webp)
 
 **Mixup**：猫图与狗图按比例相加，标签也按同比例混合（如 0.5/0.5）→ 模型学「半猫半狗」输出。改的是资料／标签，从而改 Loss。
 
@@ -416,7 +416,7 @@ Loss 由「模型输出 vs 标签」定义 → **换资料＝改步骤一**。�
 
 ## 18. 半监督：Entropy 等利用未标注资料
 
-![未标注项 + λ；Entropy 最小化假设](slides/48_semi_supervised_entropy.jpg)
+![未标注项 + λ；Entropy 最小化假设](slides/48_semi_supervised_entropy.webp)
 
 标注贵、未标注便宜。可在 Loss 加一项只依赖未标注 \(x\) 的惩罚，与有标项用 \(\lambda\) 平衡。
 
@@ -430,11 +430,11 @@ Loss 由「模型输出 vs 标签」定义 → **换资料＝改步骤一**。�
 
 ## 19. L2 Regularization、Weight Decay、AdamW
 
-![偏好更平滑的函数](slides/49_l2_regularization.jpg)
+![偏好更平滑的函数](slides/49_l2_regularization.webp)
 
-![Weight Decay 与 L2 等价视角](slides/50_weight_decay_equiv.jpg)
+![Weight Decay 与 L2 等价视角](slides/50_weight_decay_equiv.webp)
 
-![AdamW：先缩小 θ 再 Adam 更新](slides/51_adamw.jpg)
+![AdamW：先缩小 θ 再 Adam 更新](slides/51_adamw.webp)
 
 仅看资料时，穿过三点的「平滑曲线」与「剧烈震荡曲线」Loss 可同低；人类常偏好 **更简单／更平滑**（奥卡姆；或与「相近输入应近标签」一致）。实务用 **参数接近 0** 当作「简单」的代理（虽不严格等价于光滑），即 **L2 Regularization**：
 
@@ -457,7 +457,7 @@ L'=L+\lambda R
 
 ## 20. 总表与课堂收束
 
-![期末总表：方法 × 步骤 × 好处](slides/52_final_summary_table.jpg)
+![期末总表：方法 × 步骤 × 好处](slides/52_final_summary_table.webp)
 
 （与 TrainingTip.pdf 末页一致，便于复习；细节以屏幕为准。）
 

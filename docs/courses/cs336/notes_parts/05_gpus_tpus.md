@@ -36,7 +36,7 @@
 
 即便你不是系统方向的人，做架构或推理模型时也必须知道硬件会怎么执行。Percy 第一讲就说过：缩放的很大一块是把资源用满；不懂系统，就不可能有效地用资源。他自嘲「我不是系统的人」，并把材料归功于：**Horace He** 的博客与讲解、爱好者社区 **CUDA Mode**（有人当场纠正：已经改名 **GPU Mode**），以及 Google 那本原来讲 TPU、现在也覆盖 GPU 的书（JAX scaling book，课上多次引用 `jax-ml.github.io/scaling-book/gpus/`）。作业里会有类似该书练习的题目。
 
-![本讲目标：看懂矩阵乘何时变慢，并理解怎样做出快算法（含 FlashAttention）](../slides/05/05-00-02-18.jpg)
+![本讲目标：看懂矩阵乘何时变慢，并理解怎样做出快算法（含 FlashAttention）](../slides/05/05-00-02-18.webp)
 
 *`[0:02:18]` Outline and goals：Make CUDA and GPUs less magic。左图 Understand when GPUs get slow，来源 https://www.thonking.ai/p/what-shapes-do-matrix-multiplications，纵轴 TF/s，横轴大约 0–4096，手写标注了 Compute Intensity、Tiling、Wave Quantization。右图 Understand how to make fast algorithms：FlashAttention 的 SRAM / HBM 数据流，以及 Dao et al 的 Attention on GPT-2 时间条（PyTorch 把 Matmul / Dropout / Softmax / Mask / Matmul 拆开，FlashAttention 收成一条很短的 Fused Kernel）。*
 
@@ -52,13 +52,13 @@
 
 CPU 为 **低延迟的串行执行** 优化：复杂分支、复杂控制流，所以控制单元很大，ALU 不多，但单条指令从发到完成要非常短。GPU 为 **吞吐** 优化：单个任务可能要很久才做完，甚至会被换下去再换回来，但所有任务加总的吞吐很大。实现方式是芯片上塞进成百上千个轻量计算单元，一起并行。
 
-![CPU 优化少量快线程与低延迟；GPU 优化海量线程与总吞吐](../slides/05/05-00-07-42.jpg)
+![CPU 优化少量快线程与低延迟；GPU 优化海量线程与总吞吐](../slides/05/05-00-07-42.webp)
 
 *`[0:07:42]` How is a GPU different from a CPU? 左：CPU 有大 Control / Cache / DRAM 和少量 ALU；GPU 是一大片绿色小核加 DRAM。右图对比 GPU – High Throughput Processor 与 CPU – Low Latency Processor。底部：Many tiny compute units (ALUs). Much less support for branching (control, cache) / CPUs optimize for latency … GPUs optimize for throughput。来源 NVIDIA CUDA refresher 博客。*
 
 基本计算单元是 **SM（streaming multiprocessor）**，可以把它想成一颗「核」：里面有许多 **SP（streaming processor）** 并行执行线程，并连到特定的内存。SM 是离散的可编程计算单元，后面编程模型里会看到为什么。屏幕右侧是 **GA100 Full GPU with 128 SMs** 的全芯片图——这是口播第一次说「A100 有 128 个 SM」时对上的那张图。正式卖出的 A100 产品是 **108 个 SM**（见第 14 节）；不要和后面 H100 表上的 **132** 混用。
 
-![GPU 执行单元：SM 里有许多 SP；GA100 全芯片画的是 128 个 SM](../slides/05/05-00-10-18.jpg)
+![GPU 执行单元：SM 里有许多 SP；GA100 全芯片画的是 128 个 SM](../slides/05/05-00-10-18.webp)
 
 *`[0:10:18]` Anatomy of a GPU (execution units)。左是单个 SM（含 Tensor Core 等），右是 GA100 Full GPU with 128 SMs。*
 
@@ -75,7 +75,7 @@ CPU 为 **低延迟的串行执行** 优化：复杂分支、复杂控制流，�
 
 物理上：全局内存通常是计算单元旁边的内存芯片；L2 在片上，L1 在每个 SM 里，离计算更近，所以延迟低。有人会问：shared 这么好，为什么不整片都做成 shared？又贵（百倍量级）又更耗电。实践中的加速器必须尊重这套层次。他举的反例是整片堆大量 SRAM、对推理这类负载很有帮助的设计（口播说 “Grok … acquired by NVIDIA”，语境像 **Groq**）。Shared memory 和 L1 也不一样：L1 是自动的 cache，存最近访问的数据；**shared memory 是可编程的**，你自己决定放进取出。
 
-![内存层次：L1/shared 在 SM 内，全局最慢；表上全局 290 周期、L1 33 周期](../slides/05/05-00-11-42.jpg)
+![内存层次：L1/shared 在 SM 内，全局最慢；表上全局 290 周期、L1 33 周期](../slides/05/05-00-11-42.webp)
 
 *`[0:11:42]` Anatomy of a GPU (memory)。右侧芯片标注 Nvidia GA100, 7nm TSMC，x8 GPC, x64 TPC, **128x SM**，8192 FP32，4096 FP64 “Units”，48MB L2，6144-Bit HBM2(e)，die 大约 836.66 mm² / 826 mm²。*
 
@@ -89,7 +89,7 @@ CPU 为 **低延迟的串行执行** 优化：复杂分支、复杂控制流，�
 
 内存模型里，设备代码可以读写：每线程的寄存器、每线程的 local memory、每块的 shared memory、每 grid 的全局内存，以及只读的 constant memory（他很少在实际编程里看到它）。主机（CPU）内存还可以和 GPU 来回搬，用来在 GPU 显存不够时卸载。最重要的一句话：**一离开 shared memory，就会变慢**。整讲的游戏就是：把块组织好，减少全局内存读。
 
-![GPU 内存模型：块内共享 shared，跨块必须走慢的全局内存](../slides/05/05-00-15-50.jpg)
+![GPU 内存模型：块内共享 shared，跨块必须走慢的全局内存](../slides/05/05-00-15-50.webp)
 
 *`[0:15:50]` Memory model of a GPU。左列 Device code / Host code 的权限；右图 Grid 里两个 block，各自有 Shared Memory 和 Registers，下面是 Global Memory 与 Constant Memory。底部加粗：Information that goes across blocks need to be read/written to global memory (slow)。*
 
@@ -99,7 +99,7 @@ CPU 为 **低延迟的串行执行** 优化：复杂分支、复杂控制流，�
 
 TPU 的抽象：Scalar Unit 像 CPU 那样把指令派给 VPU 和 MXU；VPU 做逐元素运算并把数据装进 MXU；MXU 做矩阵乘，是芯片 FLOP/s 的主力；旁边是 Smem、Vector Memory，再连到 HBM（存权重、激活、优化器状态、新 batch 等）。页上还写：TPU **没有 warp，只有 block**，在 matmul 与非 matmul 之间有不同折中。
 
-![TPU Tensor Core 的抽象布局：Scalar / VPU / MXU + 快本地内存 + HBM](../slides/05/05-00-17-25.jpg)
+![TPU Tensor Core 的抽象布局：Scalar / VPU / MXU + 快本地内存 + HBM](../slides/05/05-00-17-25.webp)
 
 *`[0:17:25]` Side thread – What about TPUs? 右侧：A GPU has more SMs / TPUs has fewer TCs (but similar matmul perf)。Core structure – lightweight control, fast (big) matmul unit, fast memory。*
 
@@ -120,7 +120,7 @@ JAX 书把 GPU 概念一一映射到 TPU。 grok 这一层时最容易晕的是�
 
 映射还有：Warp Scheduler ↔ VPU（SIMD 向量运算），CUDA Core ↔ VPU ALU，HBM (aka GMEM) ↔ HBM。TPU 用更少、更大的矩阵乘单元，GPU 用更多、更小的单元，所以 GPU 更灵活。他举过自己一篇论文里 batch size 扫描只低到 **64** 就停：那个 tensor core（这里的语境是 TPU 侧）不接受小于 64 维的输入，必须是大矩阵乘。两边都依赖快/慢内存层次和矩阵乘单元，所以今天讲的核心概念可以迁移——这是成本约束下的汇合演化。
 
-![屏幕对照表是 H100 132 个 SM / 528 个 tensor core，对 TPU v5p 的 2 个 Tensor Core / 8 个 MXU](../slides/05/05-00-21-00.jpg)
+![屏幕对照表是 H100 132 个 SM / 528 个 tensor core，对 TPU v5p 的 2 个 Tensor Core / 8 个 MXU](../slides/05/05-00-21-00.webp)
 
 *`[0:21:00]` 同一标题下的第二页，来源 https://jax-ml.github.io/scaling-book/gpus/。口播把 132 说成 A100，屏幕列名是 H100 #。与后文 A100 产品的 108 个 SM、GA100 全芯片的 128 个 SM 是三套不同的数。*
 
@@ -130,7 +130,7 @@ GPU 成功的原因，他还补了几条：只要内存带宽跟得上，加 SM 
 
 Tensor core 出现之前，已经有人用商品图形硬件做科学计算：给 shader 编程来做矩阵乘，不同渲染设置速度不同。从 **V100** 起，NVIDIA 放入专门的矩阵乘电路，矩阵乘就变成机器学习里被优待的运算。可并行但不是矩阵乘的操作，和矩阵乘的吞吐出现巨大鸿沟。屏幕写：**Matmuls are >10x faster than other floating point ops!** 图上从 K80 / M80 / P100 几乎还叠在一起，到 **V100** 橙色 matmul 线明显拉离蓝色 non-matmul，并延续到 A100、H100。所以「能跟着计算一起缩放的近未来架构，里面会有矩阵乘」。被问「V100 之前有没有矩阵乘单元」时，他确认：没有专门的 tensor core；仍可用大量 SM / ALU 拿到不错吞吐，但专用电路改变了游戏。
 
-![从 V100 起，matmul 吞吐明显高于其它浮点运算，差距超过 10 倍](../slides/05/05-00-25-30.jpg)
+![从 V100 起，matmul 吞吐明显高于其它浮点运算，差距超过 10 倍](../slides/05/05-00-25-30.webp)
 
 *`[0:25:30]` New matmul hardware means matmuls are fast and special。图题 Matmul vs. non-matmul FLOPS across GPUs，横轴 K80–H100，纵轴 TFLOP/S 对数。Tensor cores (introduced in V, T series) are specialized matrix multiplication circuits。*
 
@@ -142,7 +142,7 @@ Tensor core 出现之前，已经有人用商品图形硬件做科学计算：�
 
 早期 GPU 编程不太用想内存，因为计算并没有比搬数据快那么多；越往右，计算与内存的缺口越大。这就是为什么今天大量优化是内存优化，而且会越来越难把硬件吃满。被问到「缺口继续扩大，未来芯片会不会改布局 / 预算」时，他提到推理侧已经更激进：去年开始流行的 **prefill–decode 分离**（prefill 偏重矩阵乘，decode 更吃内存带宽，分到不同芯片）；还有中文开源模型 **Step**（口播 “step 1-3”）尝试把不同层拆开，注意力走一种加速器，MLP 走另一种。推理比训练更内存受限，任何能把珍贵的快速内存用好的技巧都会变得很值钱。
 
-![计算 20 年涨约 60000 倍，DRAM 带宽约 100 倍，互连约 30 倍](../slides/05/05-00-26-10.jpg)
+![计算 20 年涨约 60000 倍，DRAM 带宽约 100 倍，互连约 30 倍](../slides/05/05-00-26-10.webp)
 
 *`[0:26:10]` Compute scaling is faster than memory scaling。来源 RiseLab *AI and Memory Wall*。底部：FLOPs scale faster than memory – it’s hard to keep our compute units fed with data!*
 
@@ -154,13 +154,13 @@ Tensor core 出现之前，已经有人用商品图形硬件做科学计算：�
 
 这和 Percy 讲过的 **roofline** 是一类东西：先有一段对角线（**内存受限**——再给更多计算也不涨吞吐），过了足够的「每次搬数据能做多少计算」（operational intensity），就进入平坦的 **计算受限** 区，矩阵乘单元已经饱和。要让代码高效，就要让自己落在平坦段，也就是提高运算强度、避免落在对角线里。
 
-![Roofline：左边内存受限是斜线，右边计算受限是平顶；关键是别做内存瓶颈](../slides/05/05-00-31-12.jpg)
+![Roofline：左边内存受限是斜线，右边计算受限是平顶；关键是别做内存瓶颈](../slides/05/05-00-31-12.webp)
 
 *`[0:31:12]` What makes ML workloads fast? The roofline model。纵轴 Throughput (gflops)，横轴 Operational Intensity (flops/byte)。斜线包括 GPU registers / shared memory / main memory 和 CPU main memory，平顶是 GPU / CPU ALU throughput。菱形是 dense matmul，圆点是 sparse matmul。Key to this section: how do we avoid being memory bound?*
 
 六条技巧（第一条味道不同，其余都在减少数据搬运）：
 
-![六条技巧：控制发散、低精度、融合、重计算、合并访存、tiling](../slides/05/05-00-32-38.jpg)
+![六条技巧：控制发散、低精度、融合、重计算、合并访存、tiling](../slides/05/05-00-32-38.webp)
 
 *`[0:32:38]` How do we make GPUs go fast? 1. Control divergence (not a memory bottleneck..) 2. Low precision computation 3. Operator fusion 4. Recomputation 5. Coalescing memory 6. Tiling。后面个别幻灯片把自己编成 “Trick 2 / Trick 5”，与这张总表的编号不完全一致，以这张总表为准。*
 
@@ -168,7 +168,7 @@ Tensor core 出现之前，已经有人用商品图形硬件做科学计算：�
 
 SIMT 下，warp 里每条线程执行同一条指令。CPU 上 `if` 只会走一个分支；GPU 上 **两个分支都会被执行**，不在该分支上的线程被 mask 掉、空转。于是一段条件看起来像：一部分线程走下分支、上分支等待，然后反过来。这叫 **control divergence**。编程因此更简单，代价是出现「GPU 在干坐」的空洞。所以 GPU 代码里的 ReLU 常常用乘零 / mask，而不是 `if` 去更新一半元素——一次乘法可以一起做完，`if` 可能相当于多等一次操作。页上写得很清楚：**every thread in a warp is executing the same instruction**。
 
-![控制发散：warp 内 if/else 两边都要走，不在分支上的线程空转](../slides/05/05-00-34-22.jpg)
+![控制发散：warp 内 if/else 两边都要走，不在分支上的线程空转](../slides/05/05-00-34-22.webp)
 
 *`[0:34:22]` Control divergence (not a memory issue)。示例 `if (threadIdx.x < 4) { A; B; } else { X; Y; } Z;` 时间轴上 A/B 与 X/Y 错开，最后一起做 Z。Conditionals are fine, but lead to significant overhead from the execution model。*
 
@@ -181,7 +181,7 @@ SIMT 下，warp 里每条线程执行同一条指令。CPU 上 `if` 只会走一
 - **Float 32**：1 次读、1 次写（若 \(x<0\)），每操作 4 字节；1 次比较 + 1 次 FLOP。**Intensity: 8 bytes / FLOP**。
 - **Float 16**：每操作 2 字节。**Intensity: 4 bytes / FLOP**。
 
-![ReLU 例子：FP32 是 8 bytes/FLOP，FP16 减半为 4 bytes/FLOP（屏幕把 intensity 写成字节/FLOP）](../slides/05/05-00-35-38.jpg)
+![ReLU 例子：FP32 是 8 bytes/FLOP，FP16 减半为 4 bytes/FLOP（屏幕把 intensity 写成字节/FLOP）](../slides/05/05-00-35-38.webp)
 
 *`[0:35:38]` Low precision improves arithmetic intensity。请注意这里的 Intensity 是 bytes/FLOP，与第 2 讲 roofline 里的 FLOP/byte 互为倒数。*
 
@@ -195,7 +195,7 @@ SIMT 下，warp 里每条线程执行同一条指令。CPU 上 `if` 只会走一
 
 实践中的「又疯又酷」的做法是：每个被量化的矩阵存 **两份**，一份原样、一份按转置后的 1/32 图案量化好，转置时直接拿现成的。另外，并不是所有层都进 MXFP8，只量化你认为安全的那些（又是试出来的）。好处是做这些矩阵乘时大约能省 **20% 到 30%**，甚至更多，但 **不是 2 倍**——量化 / 反量化本身开销不小。
 
-![MXFP8 训练：不是所有权重都走 MXFP8，转置要单独再量化一份](../slides/05/05-00-42-55.jpg)
+![MXFP8 训练：不是所有权重都走 MXFP8，转置要单独再量化一份](../slides/05/05-00-42-55.webp)
 
 *`[0:42:55]` MXFP8 training in practice。上图 Transformer block 里 BF16 与 MXFP8 交错；下图 Weight / Activation 从 BF16 量化到 MXFP8，FPROP / DGRAD / WGRAD 都出现 “transpose & quantize”，优化器更新走 FP32 master weights。来源 arXiv:2506.08027v2。Notice – not all weights in MXFP8, transposes also separately quantized。*
 
@@ -209,11 +209,11 @@ SIMT 下，warp 里每条线程执行同一条指令。CPU 上 `if` 只会走一
 
 简单例子：\(\sin^2 x+\cos^2 x\)。朴素 PyTorch 计算图是 sin、cos、两边平方、再相加，**会启动 5 个 CUDA kernel**，每次都读/写全局内存。融合后在 SM 里做完整件，只在开头读、结束时写回，一次 kernel 搞定。这类容易「压扁」的图，**torch.compile** 或 JAX 的编译器可以自动融合成单次 CUDA 调用。更高级的融合有时要手写，简单的可以交给编译器。
 
-![融合的工厂比喻：计算在扩，内存传送带没扩](../slides/05/05-00-44-38.jpg)
+![融合的工厂比喻：计算在扩，内存传送带没扩](../slides/05/05-00-44-38.webp)
 
 *`[0:44:38]` 这页标题写成 Trick 2: Operator fusion（与第 7 节总表的编号不一致）。来源 https://horace.io/brrr_intro.html。底部：Compute scales up, memory doesn’t。*
 
-![sin²x+cos²x 朴素会打出 5 个 CUDA kernel](../slides/05/05-00-48-40.jpg)
+![sin²x+cos²x 朴素会打出 5 个 CUDA kernel](../slides/05/05-00-48-40.webp)
 
 *`[0:48:40]` Example – sines and cosines。Computing sin²x + cos²x naively launches 5 CUDA kernels (back and forth)。*
 
@@ -223,7 +223,7 @@ SIMT 下，warp 里每条线程执行同一条指令。CPU 上 `if` 只会走一
 
 如果计算很便宜、内存很贵，可以扔掉中间激活：前向只读 \(x\)、只把输出写出去；反向拿到 \(\mathrm{d}out\) 后，现场再前向一遍，在需要的地方重算激活。屏幕上新的前向是 **1 次读 + 1 次写**，新的反向是 **2 次读 + 1 次写**，总共 5 次，也就是 **5/8** 的访存，多花一点计算、少付内存。这就是 activation checkpointing / recomputation 的系统动机。
 
-![三个 sigmoid：扔掉激活再算，访存从 8 次降到 5 次（5/8）](../slides/05/05-00-51-38.jpg)
+![三个 sigmoid：扔掉激活再算，访存从 8 次降到 5 次（5/8）](../slides/05/05-00-51-38.webp)
 
 *`[0:51:38]` Throw away the activations, re-compute them! Throwing away computation can actually be optimal, w/ 5/8th the memory accesses! 来源 PyTorch dev-discuss 上 min-cut optimal recomputation 的讨论。*
 
@@ -233,7 +233,7 @@ SIMT 下，warp 里每条线程执行同一条指令。CPU 上 `if` 只会走一
 
 如果一个 warp 里所有线程的访问都落在 **同一个 burst** 里，这次访问就是 **coalesced（合并的）**，只需一次 DRAM 请求。这就是为什么连续、按主要存储轴排列的读会快很多。
 
-![合并访存：warp 内所有线程落在同一 burst 里，只产生一次 DRAM 请求](../slides/05/05-00-55-05.jpg)
+![合并访存：warp 内所有线程落在同一 burst 里，只产生一次 DRAM 请求](../slides/05/05-00-55-05.webp)
 
 *`[0:55:05]` Memory coalescing。Reminder: a warp is a set of 32 consecutively numbered threads that execute together in a block。*
 
@@ -243,7 +243,7 @@ SIMT 下，warp 里每条线程执行同一条指令。CPU 上 `if` 只会走一
 
 Tiling 是对内存层次用得最狠的想法：把工作切成块，把块装进 shared memory，然后在这块上把能做的都做完，再写回。朴素 \(N\times N\) 矩阵乘里，每个输入元素要从全局内存读 **\(N\) 次**。有了边长为 \(T\) 的 tile，每个输入从全局读 **\(N/T\) 次**，再在 tile 内读 \(T\) 次——全局访存降为 \(1/T\)。极端情况 \(T=N\)，全局只读一次，其余全在 shared 里完成。
 
-![Tiling：把矩阵切成块，避免重复、且往往不合并的全局读写](../slides/05/05-00-59-18.jpg)
+![Tiling：把矩阵切成块，避免重复、且往往不合并的全局读写](../slides/05/05-00-59-18.webp)
 
 *`[0:59:18]` Trick 5 (the big one): tiling（总表里它是第 6 条）。Note that memory access is not coalesced, and repeated (M0,0 and N1,0)。左边是 M、N 与输出 P 的块；右边 Access order 表里同一 \(M_{0,0}\)、\(N_{1,0}\) 被多次读到。*
 
@@ -251,7 +251,7 @@ Tiling 是对内存层次用得最狠的想法：把工作切成块，把块装�
 
 复杂性立刻出现。tile 为 128×128、矩阵是 256×256 时，正好四块，日子很好过；维度加 1 变成 257，就会多出几乎空的瘦条 tile，利用率崩掉。影响最优 tile 的因素：合并访存、shared 有多大、矩阵维度是否整除。`torch.compile` 的 **max-autotune** 会花大约 **15 分钟** 试许多 tile 大小，往往有不可忽视的收益。对齐也会搞鬼：burst 宽度正好等于 tile 时，四次读就能拿走整块；矩阵尺寸平移 1，同一 tile 可能要跨两个 burst，读数翻倍。这时要用 **padding** 让 burst 边界和 tile 边界对齐。
 
-![256 整除 128 时四块刚好；257 会多出几乎空的 tile](../slides/05/05-01-01-00.jpg)
+![256 整除 128 时四块刚好；257 会多出几乎空的 tile](../slides/05/05-01-01-00.webp)
 
 *`[1:01:00]` Complexities with tiling。图注 Figure 6：128×128 thread block tiles。(a) Best case，256 可整除；(b) Worse case，tile quantization 会启动六个 thread block，其中两个几乎在浪费。Factors：Coalesced memory access / Shared memory size / Divisibility of the matrix dim。*
 
@@ -261,7 +261,7 @@ Tiling 是对内存层次用得最狠的想法：把工作切成块，把块装�
 
 现在零件齐了，可以回头看那张吞吐图。向右上升的对角线，是运算强度 / roofline：每次读要有足够的计算才能喂饱计算单元。把点按「维度能被谁整除」上色之后，对齐的效果非常清楚：只能被 2、8 整除的点吞吐差；到 **16 和 32** 就几乎不再吃亏——不是因为 2 的幂有魔力，而是它们已经够大，能填满 burst 窗口，让整块 tile 合并着读进去。16 和 32 表现接近。被问「再上到 64 有没有用」时，他说在这件事上只要能整除 burst 大小就够了，是整除性质；其它现象里更大的因子可能另有好处，这里没有。
 
-![按能否被 K 整除上色：K=16/32 明显好于 K=2；错位布局会读成两块坏 tile](../slides/05/05-01-07-38.jpg)
+![按能否被 K 整除上色：K=16/32 明显好于 K=2；错位布局会读成两块坏 tile](../slides/05/05-01-07-38.webp)
 
 *`[1:07:38]` Part 1: tiling。左图 FLOPs achieved for square matmuls，color coded by whether a shape is divisible by K（图例 K=2 / 8 / 16 / 32 / 128）。右图 Aligned Layout「One Nice Tile」vs Unaligned Layout「Two Bad Tiles」。Tiling has a major impact through alignment。开场和这一节复用的总图是 `[1:06:38]` 的 Matrix mystery（标注了 Compute Intensity、Tiling、Wave Quantization）。*
 
@@ -277,7 +277,7 @@ Tiling 是对内存层次用得最狠的想法：把工作切成块，把块装�
 
 98 个 tile 装得进 108 个 SM；120 装不进，先跑 108 个，剩下 12 个还要再来一轮，大部分 SM 在第二轮闲着。加 1 维，等于多等了整整一个「波」。有人问「为什么是 108」：就是这颗产品的 SM 数，「得去问 Jensen」。注意：这里用的是 **A100 产品的 108**，不要回头去改 GA100 全芯片的 128，也不要和 H100 表上的 132 对打。
 
-![Wave quantization：1792 是 98 个 tile，1793 是 120 个；A100 的 108 个 SM 装不下 120](../slides/05/05-01-09-18.jpg)
+![Wave quantization：1792 是 98 个 tile，1793 是 120 个；A100 的 108 个 SM 装不下 120](../slides/05/05-01-09-18.webp)
 
 *`[1:09:18]` Part 2: wave quantization。公式与 “An A100 has 108 SMs, so it cannot execute all 120” 都以屏幕为准。*
 
@@ -289,13 +289,13 @@ FlashAttention 是这些年来注意力能力的一次大改进，而且 **全�
 
 注意力是 **三次矩阵乘（K、Q、V）中间夹一次 softmax**。矩阵乘会 tiling——论文 Figure 1 本质上就是把 K、Q 切块，在 SRAM 里做完再写回，没有新魔术。真正的麻烦是中间那个 **全局 softmax**，把所有 tile 拴在一起，看起来没法分块。关键观察是 **在线 softmax**（屏幕写 **Mikailov and Gimelshein 2018**）：普通算法先减最大值再指数再归一；在线做法是边走边维护归一化的 softmax，每遇到更大的数就更新最大值，并做一次校正（望远镜求和）。不必看到其余 tile，也可以先算当前块，把部分结果留下，再继续。于是全局操作被拆开。
 
-![注意力：三次矩阵乘，中间一次把所有位置拴在一起的 softmax](../slides/05/05-01-13-22.jpg)
+![注意力：三次矩阵乘，中间一次把所有位置拴在一起的 softmax](../slides/05/05-01-13-22.webp)
 
 *`[1:13:22]` Recap of attention computation。图上 \(XQ\) 与 \(K^{\top}X^{\top}\) 得到 \(\mathbb{R}^{3\times n\times n}\) 的分数（标注 3 sets of all pairs of attention scores!），softmax 后再乘 \(XV\) 得到输出 \(\mathbb{R}^{n\times d}\)。*
 
 把前向拼起来（Dao 2023）：按 tile 算内积 \(S\)；把指数运算融进去；用在线、望远镜求和按 tile 做 softmax。虚线框在 SRAM 里算，实线框在 HBM。先算 \(S^{(1)}=Q(K^{(1)})^{\top}\)、\(A^{(1)}=\exp(S^{(1)})\) 和 \(\ell^{(1)}=\sum\exp(S^{(1)})\)，再到下一块累加 \(\ell^{(2)}=\ell^{(1)}+\sum\exp(S^{(2)})\)，并对输出做分母校正；最后再按 tile 乘 \(V\)，末了做除法。全程尽量融合，少在 HBM 和计算之间来回。反向他不展开，但最后一块是：**不要保存那份 \(N^2\) 的注意力激活**，反向时按 tile 重算。tiling + 在线 softmax + 融合 + 重计算，就是 FlashAttention。
 
-![FlashAttention 前向：tile 上算 S、融合 exp、在线累加 softmax，反向再按 tile 重算](../slides/05/05-01-15-32.jpg)
+![FlashAttention 前向：tile 上算 S、融合 exp、在线累加 softmax，反向再按 tile 重算](../slides/05/05-01-15-32.webp)
 
 *`[1:15:32]` Putting it all together – the forward pass of flash attention。From Dao 2023: Tile-wise computation of the inner products, (S)；Fusion of the exponential operator；Tile-wise computation of the softmax via the online, telescoping sum trick。(We won’t cover the backward pass – but they recompute tile-by-tile..)。图例：实线框 Stored in HBM，虚线框 Computed in SRAM。*
 

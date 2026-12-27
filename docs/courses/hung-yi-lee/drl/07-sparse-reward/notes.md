@@ -58,7 +58,7 @@
 
 ## 1. 开场：什么是 Sparse Reward
 
-![标题页：Sparse Reward，Hung-yi Lee](slides/01_title.jpg)
+![标题页：Sparse Reward，Hung-yi Lee](slides/01_title.webp)
 
 老师开场说“我们稍微讲一下 sparse reward problem，然后再下课”。
 
@@ -86,19 +86,19 @@
 
 ## 3. Reward Shaping：孩子读书与棒棒糖
 
-![分节页：Sparse Reward / Reward Shaping](slides/02_section_reward_shaping.jpg)
+![分节页：Sparse Reward / Reward Shaping](slides/02_section_reward_shaping.webp)
 
 **第一个方向 reward shaping** 是最容易理解的。它的意思是：**环境有一个固定的 reward，它是真正的 reward**；但是为了引导 machine、引导 agent，让它学出来的结果是我们要的样子，**developer（就是我们人类）刻意去设计了一些 reward** 来引导 agent。
 
-![Reward Shaping：把孩子当作 agent](slides/03_reward_shaping_child.jpg)
+![Reward Shaping：把孩子当作 agent](slides/03_reward_shaping_child.webp)
 
 举例来说，把**小孩当作一个 agent**，小孩可以 take 两个 actions。
 
-![小孩选择“玩”的后果：r_{t+1} = 1，r_{t+100} = -100](slides/04_child_play.jpg)
+![小孩选择“玩”的后果：r_{t+1} = 1，r_{t+100} = -100](slides/04_child_play.webp)
 
 - 一个 action 是**出去玩（Play）**：在下一秒钟会得到 **reward 1**，但是他可能在月考时成绩很差，所以在 **100 个小时之后**会得到 **reward -100**。屏幕写作：Take “Play”, $r_{t+1} = 1, r_{t+100} = -100$。
 
-![小孩选择“读书”的后果：r_{t+1} = -1，r_{t+100} = 100](slides/05_child_play_study.jpg)
+![小孩选择“读书”的后果：r_{t+1} = -1，r_{t+100} = 100](slides/05_child_play_study.webp)
 
 - 他也可以决定**读书（Study）**：在下一个时间，因为没有出去玩，所以觉得很不爽，得到 **reward -1**；但是在 **100 个小时后**可以得到 **reward 100**。屏幕写作：Take “Study”, $r_{t+1} = -1, r_{t+100} = 100$。
 
@@ -107,7 +107,7 @@
 - 对小孩来说，他的 **discount factor** 让他**不太在意未来的 reward**（口播原话是“discount factor 很大”，见文末勘误）；
 - 也许因为他是小孩，**还没有很多 experience**，所以他的 **Q function estimate 非常不精准**，要他去 estimate 很遥远以后会得到的 accumulated reward，他其实是预测不出来的。
 
-![大人引导：把读书的即时奖励改成 r_{t+1} = 1，并画上棒棒糖](slides/06_child_lollipop_shaping.jpg)
+![大人引导：把读书的即时奖励改成 r_{t+1} = 1，并画上棒棒糖](slides/06_child_lollipop_shaping.webp)
 
 **怎么办？这时候大人就要引导他。** 怎么引导？就骗他说：“如果你坐下来读书，我就给你吃一个棒棒糖。” 所以对他来说，下一个时间点会得到的 reward 就变成是 **positive** 的（屏幕上把 $r_{t+1} = -1$ 划掉，改成 $r_{t+1} = 1$），他就觉得也许 take study 比 play 好。
 
@@ -119,7 +119,7 @@
 
 ## 4. Reward Shaping 实例一：VizDoom 的人工奖励
 
-![Reward Shaping：VizDoom 的人工奖励参数表](slides/07_vizdoom_reward_table.jpg)
+![Reward Shaping：VizDoom 的人工奖励参数表](slides/07_vizdoom_reward_table.webp)
 
 > 本段（约 05:17–09:00）字幕只标注 “Example demo”，以下口播依据音频与画面整理。
 
@@ -154,21 +154,21 @@
 
 ## 5. Reward Shaping 实例二：机械臂把板子套上柱子
 
-![机械臂拿着蓝色的杆状物体，柱子旁边打红叉](slides/08_robot_plate_fail.jpg)
+![机械臂拿着蓝色的杆状物体，柱子旁边打红叉](slides/08_robot_plate_fail.webp)
 
 老师说另外一个例子是 **OpenAI** 的例子。想让机器人学会的事情是：**把蓝色的板子套到柱子上**。机器人怎么学都学不会，**这个很难**。
 
-![蓝色板子斜靠在柱子旁，仍然失败](slides/09_robot_plate_side.jpg)
+![蓝色板子斜靠在柱子旁，仍然失败](slides/09_robot_plate_side.webp)
 
 接下来可能会做一些 **reward shaping**。一个乍听之下很合理的 reward shaping 方式是：**蓝色板子越靠近柱子，得到的 reward 就越大**。
 
-![右侧出现“Get reward, when closer”：靠近柱子就给奖励，但两个姿势都打了红叉](slides/10_get_reward_when_closer.jpg)
+![右侧出现“Get reward, when closer”：靠近柱子就给奖励，但两个姿势都打了红叉](slides/10_get_reward_when_closer.webp)
 
-![左边的机械臂把板子横着拿，右边的板子卡在柱子侧面](slides/11_plate_hits_pole_side.jpg)
+![左边的机械臂把板子横着拿，右边的板子卡在柱子侧面](slides/11_plate_hits_pole_side.webp)
 
 **问题在于**：machine 可能确实学到把蓝色板子靠近柱子，但它靠近的方式是**拿蓝色板子去撞柱子的侧面**。可是要把蓝色板子**拿到柱子上面**，才能让板子**从上面滑下来**套进去。所以把 reward 设成“蓝色板子越接近柱子越好”，**这种 reward shaping 是没有帮助的**。
 
-![最终画面：“Get reward, when closer” 与 “Need domain knowledge”，两种做法都失败](slides/12_need_domain_knowledge.jpg)
+![最终画面：“Get reward, when closer” 与 “Need domain knowledge”，两种做法都失败](slides/12_need_domain_knowledge.webp)
 
 至于什么样的 reward shaping 有帮助、什么样的没有帮助，这就变成一个 **domain knowledge（领域知识）** 的问题，**需要你自己去调**。
 
@@ -178,7 +178,7 @@
 
 ## 6. Curiosity-driven Reward：加上 ICM
 
-![Curiosity：Actor-Critic 互动图，R(τ) = Σ r_t](slides/13_curiosity_actor_critic.jpg)
+![Curiosity：Actor-Critic 互动图，R(τ) = Σ r_t](slides/13_curiosity_actor_critic.webp)
 
 老师说接下来介绍各种**你可以自己加进去、而且 in general 看起来是有用的 reward**。例如一个技术是**给 machine 加上 curiosity（好奇心）**，所以叫 **curiosity-driven reward**。
 
@@ -193,7 +193,7 @@
 
 $$R(\tau) = \sum_{t=1}^{T} r_t$$
 
-![加入 ICM 后：每一步多了橙色 ICM，输出 r_1^i、r_2^i，R(τ) = Σ r_t + r_t^i](slides/14_curiosity_icm_added.jpg)
+![加入 ICM 后：每一步多了橙色 ICM，输出 r_1^i、r_2^i，R(τ) = Σ r_t + r_t^i](slides/14_curiosity_icm_added.webp)
 
 在 curiosity-driven 的技术里，会**加上一个新的 reward function，叫做 ICM（Intrinsic Curiosity Module，内在好奇心模块）**，它就是要给机器加上好奇心的。
 
@@ -209,7 +209,7 @@ $$R(\tau) = \sum_{t=1}^{T} r_t + r_t^i$$
 
 ## 7. ICM 的原始设计：预测误差即好奇心
 
-![Intrinsic Curiosity Module 原始结构：Network 1 由 a_t、s_t 预测 ŝ_{t+1}，与 s_{t+1} 经 diff 比较后得到 r_t^i](slides/15_icm_network1.jpg)
+![Intrinsic Curiosity Module 原始结构：Network 1 由 a_t、s_t 预测 ŝ_{t+1}，与 s_{t+1} 经 diff 比较后得到 r_t^i](slides/15_icm_network1.webp)
 
 这个 ICM 代表了一种 curiosity。**怎么设计 ICM，让它有类似好奇心的功能呢？** 这是**最原始的设计**：
 
@@ -220,7 +220,7 @@ $r_t^i$ 怎么算出来？ICM 里面有一个 **Network 1**，它 take $a_t$ 跟
 
 接下来再看 machine（这个 network）自己的预测**跟真实的情况像不像**：**越不像，得到的 reward 就越大**。
 
-![标注“鼓勵冒險”和“Large reward if s_{t+1} is hard to predict”](slides/16_icm_large_reward_hard_to_predict.jpg)
+![标注“鼓勵冒險”和“Large reward if s_{t+1} is hard to predict”](slides/16_icm_large_reward_hard_to_predict.webp)
 
 屏幕右上角写着 **“鼓勵冒險”**（鼓励冒险），旁边写着 **“Large reward if $s_{t+1}$ is hard to predict”**。
 
@@ -234,7 +234,7 @@ $r_t^i$ 怎么算出来？ICM 里面有一个 **Network 1**，它 take $a_t$ 跟
 
 ## 8. 原始 ICM 的问题：难预测不等于重要
 
-![绿色框：“Some states is hard to predict, but not important.”，下方黄色标签“樹葉飄動”](slides/17_icm_unimportant_states.jpg)
+![绿色框：“Some states is hard to predict, but not important.”，下方黄色标签“樹葉飄動”](slides/17_icm_unimportant_states.webp)
 
 老师说，这整个想法里面**是有一个问题的**：**某些 state 很难被预测，并不代表它就是好的、就应该要去被尝试。** 举例来说，**俄罗斯轮盘**的结果也是没有办法预测的，但并不代表人们应该每天去玩俄罗斯轮盘。
 
@@ -248,7 +248,7 @@ $r_t^i$ 怎么算出来？ICM 里面有一个 **Network 1**，它 take $a_t$ 跟
 
 ## 9. 改进的 ICM：特征提取器与 Network 2
 
-![完整 ICM：Feature Ext 提取 φ(s_t)、φ(s_{t+1})，Network 1 预测 φ̂(s_{t+1})，Network 2 根据两个特征预测动作](slides/18_icm_feature_extractor_network2.jpg)
+![完整 ICM：Feature Ext 提取 φ(s_t)、φ(s_{t+1})，Network 1 预测 φ̂(s_{t+1})，Network 2 根据两个特征预测动作](slides/18_icm_feature_extractor_network2.webp)
 
 怎么让 machine 真正知道什么事情是真正重要的，而不是让它只是一直看树叶飘动？要**加上另外一个 module：learn 一个 feature extractor（特征提取器）**。屏幕上黄色的格子 **Feature Ext** 代表 feature extractor，它 **input 一个 state，output 一个 feature vector** 来代表这个 state。
 
@@ -278,7 +278,7 @@ $r_t^i$ 怎么算出来？ICM 里面有一个 **Network 1**，它 take $a_t$ 跟
 
 ## 10. Curriculum Learning：由简到难
 
-![分节页：Sparse Reward / Curriculum Learning](slides/19_section_curriculum_learning.jpg)
+![分节页：Sparse Reward / Curriculum Learning](slides/19_section_curriculum_learning.webp)
 
 老师说刚才讲的是 reward shaping 的方法，接下来讲 **Curriculum learning（课程学习）**。
 
@@ -288,7 +288,7 @@ $r_t^i$ 怎么算出来？ICM 里面有一个 **Network 1**，它 take $a_t$ 跟
 
 **如果不是 reinforcement learning**：一般在 train deep network 的时候有时候也会这么做。例如在 **train RNN** 的时候，已经有很多文献 report 说：**给机器先看短的 sequence，再慢慢给它长的 sequence，通常可以学得比较好**。
 
-![Curriculum Learning：VizDoom 的 Class 0 到 Class 7，Speed 与 Health 逐级提高](slides/20_curriculum_vizdoom_classes.jpg)
+![Curriculum Learning：VizDoom 的 Class 0 到 Class 7，Speed 与 Health 逐级提高](slides/20_curriculum_vizdoom_classes.webp)
 
 用在 reinforcement learning 里面，就是要帮机器规划一下它的课程，从最简单的到最难的。举例来说，**Facebook 玩 VizDoom 的 agent** 据说蛮强的，他们参加机器的 VizDoom 比赛**得了第一名**。他们**有为机器规划课程**，**先从课程 0 一直上到课程 7**。
 
@@ -303,15 +303,15 @@ $r_t^i$ 怎么算出来？ICM 里面有一个 **Network 1**，它 take $a_t$ 跟
 
 在这个课程里面，怪物有不同的 **speed 跟 health**，怪物的速度跟血量是不一样的。**在越进阶的课程里面，怪物的速度越快，血量越多。** Paper 里面也有讲：如果**直接上课程 7，machine 是学不起来的**；要从课程 0 一路玩上去，machine 才学得起来。
 
-![最简单的课程：蓝色板子一开始就已经套在柱子底部，机械臂只需往下压](slides/21_curriculum_plate_easy_start.jpg)
+![最简单的课程：蓝色板子一开始就已经套在柱子底部，机械臂只需往下压](slides/21_curriculum_plate_easy_start.webp)
 
 **再拿刚才把蓝色板子放到柱子上的例子**，怎么让机器一直从简单学到难呢？也许一开始让机器初始时的板子**已经套在柱子上（在柱子底部）**，这个时候机器要做的事情**只有把蓝色的板子压下去**就结束了。这比较简单，它应该很快就学得会：它**只有往上跟往下这两个选择**，往下就得到 reward 就结束了。（字幕这里写成“板子就已经不在柱子上了”，与画面不符，见勘误。）
 
-![中间难度：板子位置稍高一些](slides/22_curriculum_plate_middle.jpg)
+![中间难度：板子位置稍高一些](slides/22_curriculum_plate_middle.webp)
 
 这边是**把板子挪高一点**。因为挪高了一点，所以它有时候会很笨地往上拉，就把板子拿出来了。如果它前面这个学得会，这个也**比较有机会学得会**。
 
-![更难的课程：一开始板子离柱子更远，需要先移到柱子上方再压下](slides/23_curriculum_plate_hard.jpg)
+![更难的课程：一开始板子离柱子更远，需要先移到柱子上方再压下](slides/23_curriculum_plate_hard.webp)
 
 假设它现在已经学到“**只要板子接近柱子，它就可以把板子压下去**”，接下来再让它学**更 general 的 case**：**一开始让板子离柱子远一点**，然后当板子放到柱子上面的时候，它就会知道把板子压下去。**这个就是 Curriculum Learning 的概念。**
 
@@ -321,14 +321,14 @@ $r_t^i$ 怎么算出来？ICM 里面有一个 **Network 1**，它 take $a_t$ 跟
 
 老师说当然 Curriculum learning 这边**有点 ad hoc**：需要人当作老师，去为机器设计它的课程。有一个**比较 general 的方法叫做 Reverse Curriculum Generation**，可以用一个比较通用的方法来帮机器设计课程。
 
-![Reverse Curriculum Generation：Given a goal state s_g](slides/24_reverse_goal_state.jpg)
+![Reverse Curriculum Generation：Given a goal state s_g](slides/24_reverse_goal_state.webp)
 
 **第一步：给定目标状态。** 假设一开始有一个 state $s_g$，这是 **goal state**，也就是**最后最理想的结果**。屏幕：**“Given a goal state $s_g$.”**
 
 - 如果是拿刚才那个板子和柱子的例子，**把板子放到柱子里面**就叫做 goal state，这样就已经完成了；
 - 或者训练一个机械臂抓东西，**抓到东西以后**叫做 goal state。
 
-![在 s_g 周围采样若干黑色的 s_1](slides/25_reverse_sample_s1.jpg)
+![在 s_g 周围采样若干黑色的 s_1](slides/25_reverse_sample_s1.webp)
 
 **第二步：根据 goal state 去找其他 state。** 这些其他的 state 跟 goal state 是**比较接近的**。图中绿色点是 $s_g$，周围的黑色点是采样出来的状态，其中一个标为 $s_1$。屏幕：**“Sample some states $s_1$ ‘close’ to $s_g$”**。
 
@@ -336,11 +336,11 @@ $r_t^i$ 怎么算出来？ICM 里面有一个 **Network 1**，它 take $a_t$ 跟
 
 **至于什么叫做“近”，这个就麻烦了：这是 case dependent 的**，要根据 task 来 design 怎么从 $s_g$ sample 出 $s_1$。如果是机械臂的例子，可能就比较好想；其他例子可能就比较难想。
 
-![从各个 s_1 出发的蓝色轨迹汇向 s_g](slides/26_reverse_trajectories_reward.jpg)
+![从各个 s_1 出发的蓝色轨迹汇向 s_g](slides/26_reverse_trajectories_reward.webp)
 
 **第三步：从这些 $s_1$ 开始做互动**，看它能不能够达到 goal state $s_g$。图中蓝色曲线是从周围各个黑色起点出发、最终到达绿色 $s_g$ 的轨迹。每一个起始 state 跟环境做互动的时候，都会得到一个 reward $R$。讲义中这一步的说明是：**“Start from states $s_1$, each trajectory has reward $R(s_1)$”**。
 
-![删除 reward 过大或过小的 s_1](slides/27_reverse_delete_extremes.jpg)
+![删除 reward 过大或过小的 s_1](slides/27_reverse_delete_extremes.webp)
 
 **第四步：把 reward 特别极端的 case 去掉。** 屏幕：**“Delete $s_1$ whose reward is too large (already learned) or too small (too difficult at this moment)”**。
 
@@ -351,7 +351,7 @@ reward 特别极端的 case，意思是那些 case **太简单，或者是太难
 
 所以**只找一些 reward 适中的 case**。当然，**什么叫做适中，这个就是要调的参数**。
 
-![在保留下来的 s_1 周围采样橙色的 s_2，并从 s_2 出发](slides/28_reverse_sample_s2.jpg)
+![在保留下来的 s_1 周围采样橙色的 s_2，并从 s_2 出发](slides/28_reverse_sample_s2.webp)
 
 **第五步：再根据这些 reward 适中的 case，去 sample 出更多的 state。** 屏幕：**“Sample $s_2$ from $s_1$, start from $s_2$”**。图中橙色点是新采样出来的状态，其中右侧一个标为 $s_2$；蓝色轨迹从更远的起点出发到达 $s_g$。
 
@@ -363,7 +363,7 @@ reward 特别极端的 case，意思是那些 case **太简单，或者是太难
 
 ## 12. Hierarchical RL：分层强化学习
 
-![分节页：Sparse Reward / Hierarchical Reinforcement Learning](slides/29_section_hierarchical_rl.jpg)
+![分节页：Sparse Reward / Hierarchical Reinforcement Learning](slides/29_section_hierarchical_rl.webp)
 
 老师说刚才讲的是 Curriculum learning，就是要为机器规划它学习的顺序。最后要讲的一个 tip 叫做 **Hierarchical Reinforcement Learning**，也就是**有阶层式的 reinforcement learning（分层强化学习）**。
 
@@ -377,13 +377,13 @@ reward 特别极端的 case，意思是那些 case **太简单，或者是太难
 
 **写书的例子**：叫你直接写一本书可能很困难；但叫你先把一本书拆成好几个章节，每个章节拆成好几段，每一段又拆成好几个句子，每一个句子又拆成好几个词汇，这样可能就比较写得出来。**这个就是阶层式的 reinforcement learning 的概念。**
 
-![Hierarchical RL：校長 provide goal，教授 provide subgoal，菸酒生 action；右上角“下面這個例子純屬虛構，跟真實的狀況完全不同”](slides/30_hrl_three_agents.jpg)
+![Hierarchical RL：校長 provide goal，教授 provide subgoal，菸酒生 action；右上角“下面這個例子純屬虛構，跟真實的狀況完全不同”](slides/30_hrl_three_agents.webp)
 
 这里老师随便举一个“好像可能不恰当”的例子：**假设校长跟教授跟研究生通通都是 agent**。屏幕右上角注明：**“下面這個例子純屬虛構，跟真實的狀況完全不同”**。三个方块分别写着：**校長 — provide goal**，**教授 — provide subgoal**，**菸酒生 — action**（屏幕写“菸酒生”，口播说“研究生”）。
 
 假设 reward 是**只要进入百大就可以得到 reward**。
 
-![校长提出目标（笔记本与论文图），教授提出子目标（实验装置图），最底层执行 action](slides/31_hrl_goal_subgoal_flow.jpg)
+![校长提出目标（笔记本与论文图），教授提出子目标（实验装置图），最底层执行 action](slides/31_hrl_goal_subgoal_flow.webp)
 
 - 假设要进入百大，**校长就要提出愿景**，告诉其他的 agent 现在要达到什么样的目标。校长的愿景可能是：**教授每年都要发三篇期刊**。
 - 这些 agent 都是有阶层式的，所以上面的 agent **不真的做事，它的动作就是提出愿景**，然后把愿景传给下一层的 agent。
@@ -392,7 +392,7 @@ reward 特别极端的 case，意思是那些 case **太简单，或者是太难
 
 老师自己说这个例子其实有点差：因为真实的情况是，**校长其实不会管这些事情**，校长并不会管教授有没有发期刊；而且**发期刊跟进入百大其实关系也不大**；更退一步说，“我们现在是没有校长的”，所以显然这不是指台大。**这是一个虚构的故事**，老师说是随便乱编的，没有很恰当。
 
-![下层 agent 达不到目标时，上层 agent 会得到 penalty](slides/32_hrl_penalty.jpg)
+![下层 agent 达不到目标时，上层 agent 会得到 penalty](slides/32_hrl_penalty.webp)
 
 **学习的时候，其实每一个 agent 都会 learn**，它们整体的目标就是要达到最后的 reward。前面这些 agent 提出来的 actions 就是愿景；如果是玩游戏的话，它提出来的就是“我现在想要产生这样的游戏画面”，然后看下面的能不能做到这件事情。
 
@@ -404,7 +404,7 @@ reward 特别极端的 case，意思是那些 case **太简单，或者是太难
 
 **每一个 agent 都是吃上层 agent 所提出来的愿景当作输入**，然后决定它自己要产生什么输出。
 
-![目标重标记：教授最后成了 YouTubers，就把上层给的原始目标也改成 YouTubers](slides/33_hrl_hindsight_youtuber.jpg)
+![目标重标记：教授最后成了 YouTubers，就把上层给的原始目标也改成 YouTubers](slides/33_hrl_hindsight_youtuber.webp)
 
 但是，**就算看到上面的愿景叫你做这件事情，最后也不见得做得到**。假设本来教授的目标是要写期刊，但是不知道怎么回事，他变成了一个 **YouTuber**（图中教授上方出现了两张 “YouTubers” 图片，红色箭头从教授指向其中一张）。
 
@@ -420,7 +420,7 @@ reward 特别极端的 case，意思是那些 case **太简单，或者是太难
 
 ## 13. Hierarchical RL 的真实例子：迷宫与单摆
 
-![Hierarchical RL 实例：High-Level / Low-Level 时间线、迷宫格子与单摆](slides/34_hrl_examples_maze_pendulum.jpg)
+![Hierarchical RL 实例：High-Level / Low-Level 时间线、迷宫格子与单摆](slides/34_hrl_examples_maze_pendulum.webp)
 
 最后老师说这是真实的例子，给大家参考一下。实际上这里面做了一些比较简单的游戏。
 

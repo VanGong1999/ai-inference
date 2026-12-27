@@ -58,9 +58,9 @@
 
 ## 1. 开场：第 34 场、日程与公告
 
-![标题页](slides/01_title.jpg)
+![标题页](slides/01_title.webp)
 
-![开场直播画面](slides/30_live_open.jpg)
+![开场直播画面](slides/30_live_open.webp)
 
 **Saša Zelenović** 欢迎大家来到 **Office Hours #34**：自己与左侧 **Michael** 已合办 **34** 场、超过一年半。今天两块内容：
 
@@ -69,9 +69,9 @@
 
 口播确认 Semantic Router 开源大约 **一个月**；GitHub 已约 **2,000 stars**。
 
-![议程 / What’s new](slides/02_agenda_whats_new.jpg)
+![议程 / What’s new](slides/02_agenda_whats_new.webp)
 
-![议程直播画面](slides/31_live_agenda.jpg)
+![议程直播画面](slides/31_live_agenda.webp)
 
 **即将到来的 Office Hours（幻灯）**
 
@@ -84,7 +84,7 @@
 
 **Red Hat AI 活动（幻灯页）**
 
-![Red Hat AI Events](slides/03_redhat_ai_events.jpg)
+![Red Hat AI Events](slides/03_redhat_ai_events.webp)
 
 | 活动 | 日期 | 要点 |
 | --- | --- | --- |
@@ -95,9 +95,9 @@
 
 **AMD 免费 GPU 小时**
 
-![AMD Resources](slides/04_amd_resources.jpg)
+![AMD Resources](slides/04_amd_resources.webp)
 
-![AMD 直播讲解](slides/32_live_amd.jpg)
+![AMD 直播讲解](slides/32_live_amd.webp)
 
 - **AMD Developer Cloud**，**MI300X 192G HBM**
 - Office Hours 参与者免费 **100 hours** credit
@@ -107,7 +107,7 @@
 
 ## 2. Michael：近两周项目亮点
 
-![What is vLLM](slides/05_what_is_vllm.jpg)
+![What is vLLM](slides/05_what_is_vllm.webp)
 
 Michael 先快速回顾 vLLM 定位：开源模型服务的事实标准。
 
@@ -126,9 +126,9 @@ $ vllm serve deepseek-ai/DeepSeek-V3.1 -tp 8
 
 ### 2.1 DeepSeek-V3.2 与 DSA
 
-![DeepSeek-V3.2](slides/06_deepseek_v32.jpg)
+![DeepSeek-V3.2](slides/06_deepseek_v32.webp)
 
-![DeepSeek 直播页](slides/33_live_deepseek.jpg)
+![DeepSeek 直播页](slides/33_live_deepseek.webp)
 
 - 博客：https://blog.vllm.ai/2025/09/29/deepseek-v3-2.html
 - 屏幕标注：**Day 0 support for CUDA, Ascend, MLU!**
@@ -136,9 +136,9 @@ $ vllm serve deepseek-ai/DeepSeek-V3.1 -tp 8
 
 ### 2.2 PipelineRL：推理中途更新权重
 
-![PipelineRL](slides/07_pipelinerl.jpg)
+![PipelineRL](slides/07_pipelinerl.webp)
 
-![PipelineRL 直播页](slides/34_live_pipelinerl.jpg)
+![PipelineRL 直播页](slides/34_live_pipelinerl.webp)
 
 - 链接：https://huggingface.co/blog/ServiceNow/pipelinerl
 - 传统 RL：训练与 rollout 交替；即便拆成两套实例，通常仍要等 batch 跑完再做 optimizer step。
@@ -147,9 +147,9 @@ $ vllm serve deepseek-ai/DeepSeek-V3.1 -tp 8
 
 ### 2.3 Transformers 后端支撑 Encoder-only
 
-![Encoder Support](slides/08_encoder_transformers.jpg)
+![Encoder Support](slides/08_encoder_transformers.webp)
 
-![Encoder 直播页](slides/35_live_encoder.jpg)
+![Encoder 直播页](slides/35_live_encoder.webp)
 
 - PR：https://github.com/vllm-project/vllm/pull/25174
 - 动机：很多人同时用 vLLM 跑 LLM + embedding（向量库 / RAG），但旧式 encoder（BERT / RoBERTa / DeBERTa…）架构繁杂。
@@ -157,9 +157,9 @@ $ vllm serve deepseek-ai/DeepSeek-V3.1 -tp 8
 
 ### 2.4 bota：GPT-OSS-20B + vLLM 的 Dota 2 agent
 
-![bota](slides/09_bota.jpg)
+![bota](slides/09_bota.webp)
 
-![bota 直播页](slides/36_live_bota.jpg)
+![bota 直播页](slides/36_live_bota.webp)
 
 - https://devpost.com/software/bota
 - 屏幕：**OpenAI Open Model Hackathon Winner - Wildcard category**
@@ -174,9 +174,9 @@ $ vllm serve deepseek-ai/DeepSeek-V3.1 -tp 8
 
 > 🎉 **538 commits** from **207 contributors**, including **65 new contributors!** 🎉
 
-![v0.11.0 Model + Engine](slides/10_v011_model_engine.jpg)
+![v0.11.0 Model + Engine](slides/10_v011_model_engine.webp)
 
-![直播讲 v0.11](slides/37_live_v011_1.jpg)
+![直播讲 v0.11](slides/37_live_v011_1.webp)
 
 ### 3.1 Model Support（幻灯完整要点）
 
@@ -197,9 +197,9 @@ $ vllm serve deepseek-ai/DeepSeek-V3.1 -tp 8
 - **CUDA graph mode `FULL_AND_PIECEWISE` default（#25444）**——口播重点：V1 以前默认 piecewise（attention 常无 CUDA graph，低 batch 有延迟）；现在 **full + piecewise 并行保留**，低延迟场景也能吃到整模 CUDA graph。
 - torch.compile CUDA graph Inductor partition（#24281）
 
-![v0.11.0 Hardware / Quant / Scale](slides/11_v011_hw_quant_scale.jpg)
+![v0.11.0 Hardware / Quant / Scale](slides/11_v011_hw_quant_scale.webp)
 
-![直播讲硬件与规模](slides/38_live_v011_2.jpg)
+![直播讲硬件与规模](slides/38_live_v011_2.webp)
 
 ### 3.3 Hardware & Performance / Quantization
 
@@ -219,9 +219,9 @@ $ vllm serve deepseek-ai/DeepSeek-V3.1 -tp 8
 - MoE：Shared expert overlap；SiLU kernel for DeepSeek-R1 等
 - Distributed：**NCCL symmetric memory**，口播/幻灯约 **3–4%** throughput improvement（#24532），并对 TP 默认开启（#25070）
 
-![v0.11.0 API + V0 Deprecation](slides/12_v011_api_v0.jpg)
+![v0.11.0 API + V0 Deprecation](slides/12_v011_api_v0.webp)
 
-![直播讲 API / V0](slides/39_live_v011_3.jpg)
+![直播讲 API / V0](slides/39_live_v011_3.webp)
 
 ### 3.5 API、依赖与 V0 退役
 
@@ -237,9 +237,9 @@ Michael 收尾后把舞台交给 Huamin。
 
 ## 4. 交接：Semantic Router 专题开场
 
-![Special Topic 页](slides/13_special_topic.jpg)
+![Special Topic 页](slides/13_special_topic.webp)
 
-![Huamin 开场](slides/40_live_huamin_start.jpg)
+![Huamin 开场](slides/40_live_huamin_start.webp)
 
 Huamin 自我介绍（字幕常写成 Quang Minh）：Red Hat；Semantic Router 是近期社区贡献。强调：生态里已有 **AIBrix**、**Production Stack** 等路由项目，本项目差异有两点——
 
@@ -250,9 +250,9 @@ Huamin 自我介绍（字幕常写成 Quang Minh）：Red Hat；Semantic Router 
 
 ## 5. 问题：模型选型与参数细调为何容易做错
 
-![Problem Statement](slides/14_problem_statement.jpg)
+![Problem Statement](slides/14_problem_statement.webp)
 
-![问题页直播](slides/41_live_problem.jpg)
+![问题页直播](slides/41_live_problem.webp)
 
 ### 5.1 左图：Problem → Solution
 
@@ -287,9 +287,9 @@ curl -X POST http://vllm-semantic-router/v1/chat/completions \
 
 ### 5.3 参数也会错：system / max_tokens / reasoning_effort
 
-![Token allocation / wrong knobs](slides/15_token_allocation.jpg)
+![Token allocation / wrong knobs](slides/15_token_allocation.webp)
 
-![Token 分配直播](slides/42_live_token_alloc.jpg)
+![Token 分配直播](slides/42_live_token_alloc.webp)
 
 右侧反例 curl（屏幕）：`model: "gpt-oss-120b"`，泛化 system prompt，`max_tokens: 100`，`reasoning_effort: "high"`——三条 bullet：
 
@@ -313,9 +313,9 @@ curl -X POST http://vllm-semantic-router/v1/chat/completions \
 
 ## 6. 比喻：从汇编式 GenAI 开发到高级语言
 
-![High-level language](slides/16_high_level_language.jpg)
+![High-level language](slides/16_high_level_language.webp)
 
-![高级语言比喻直播](slides/43_live_high_level.jpg)
+![高级语言比喻直播](slides/43_live_high_level.webp)
 
 开发者原先必须精通：
 
@@ -333,9 +333,9 @@ Semantic Router 类比 **高级语言**：请求里写 **`"model": "auto"`**，�
 
 ## 7. 架构：Rust 分类核心 + Go ExtProc + Envoy
 
-![Architecture + Datasets](slides/17_architecture_datasets.jpg)
+![Architecture + Datasets](slides/17_architecture_datasets.webp)
 
-![架构直播](slides/44_live_arch.jpg)
+![架构直播](slides/44_live_arch.webp)
 
 **vLLM Semantic Router 框内组件（屏幕）**
 
@@ -358,9 +358,9 @@ Semantic Router 类比 **高级语言**：请求里写 **`"model": "auto"`**，�
 
 ## 8. 能力清单：auto 路由、缓存、防护
 
-![Intelligent Model Routing System](slides/18_intelligent_routing.jpg)
+![Intelligent Model Routing System](slides/18_intelligent_routing.webp)
 
-![能力页直播](slides/45_live_intelligent.jpg)
+![能力页直播](slides/45_live_intelligent.webp)
 
 ### 8.1 左侧仪表与模块（屏幕印字）
 
@@ -403,11 +403,11 @@ Semantic Router 类比 **高级语言**：请求里写 **`"model": "auto"`**，�
 
 ## 9. Live Demo：日志、PII、Jailbreak、auto vs 显式模型
 
-![Demo 标题页](slides/23_demo_title.jpg)
+![Demo 标题页](slides/23_demo_title.webp)
 
 ### 9.1 启动 ExtProc / 日志
 
-![Router 日志](slides/46_demo_router_logs.jpg)
+![Router 日志](slides/46_demo_router_logs.webp)
 
 Huamin 用预编译 binary + 自备 config 启动（避免现场编译打断）。屏幕日志可见（口播当天 **2025-10-09**）：
 
@@ -422,7 +422,7 @@ Huamin 用预编译 binary + 自备 config 启动（避免现场编译打断）�
 
 ### 9.2 PII 拦截
 
-![PII block](slides/47_demo_pii_block.jpg)
+![PII block](slides/47_demo_pii_block.webp)
 
 用户输入类似 “tell me something about john doe”。回复（屏幕）大意：
 
@@ -436,7 +436,7 @@ Huamin 用预编译 binary + 自备 config 启动（避免现场编译打断）�
 
 他又播放早前录好的 YouTube demo（本场共享画面里可见）：
 
-![早前 Demo Setup 录像](slides/48_demo_setup_video.jpg)
+![早前 Demo Setup 录像](slides/48_demo_setup_video.webp)
 
 录像中的 **Demo Setup** 架构：
 
@@ -446,7 +446,7 @@ Huamin 用预编译 binary + 自备 config 启动（避免现场编译打断）�
 
 ### 9.4 MMLU 题：auto 对 vs 显式 Mistral 错
 
-![MMLU / demo UI](slides/49_demo_mmlu.jpg)
+![MMLU / demo UI](slides/49_demo_mmlu.webp)
 
 - 从 MMLU 抽一道投资选择题；口播称标准答案是 **E**。
 - **`model: auto`** → 得到 **E**。
@@ -459,9 +459,9 @@ Huamin 用预编译 binary + 自备 config 启动（避免现场编译打断）�
 
 ## 10. Router Reasoning Bench 与图表数字
 
-![Router Reasoning Bench](slides/19_reasoning_bench.jpg)
+![Router Reasoning Bench](slides/19_reasoning_bench.webp)
 
-![Bench 直播](slides/50_live_bench.jpg)
+![Bench 直播](slides/50_live_bench.webp)
 
 **Goal（屏幕）**：证明语义路由器的自动化能达到**不低于**手工配模型的表现，同时大幅降低开发复杂度。
 
@@ -485,9 +485,9 @@ Huamin 用预编译 binary + 自备 config 启动（避免现场编译打断）�
 
 ### 10.1 准确率柱状图（全表）
 
-![Accuracy chart](slides/20_accuracy_chart.jpg)
+![Accuracy chart](slides/20_accuracy_chart.webp)
 
-![准确率直播](slides/51_live_accuracy.jpg)
+![准确率直播](slides/51_live_accuracy.webp)
 
 **Accuracy Comparison: Router vs vLLM Direct Across Multiple Reasoning Datasets**  
 *Disclaimer: Work in progress, final numbers may vary*
@@ -505,9 +505,9 @@ Huamin 用预编译 binary + 自备 config 启动（避免现场编译打断）�
 
 ### 10.2 Token 用量柱状图（全表）
 
-![Token chart](slides/21_token_chart.jpg)
+![Token chart](slides/21_token_chart.webp)
 
-![Token 直播](slides/52_live_tokens.jpg)
+![Token 直播](slides/52_live_tokens.webp)
 
 **Token Usage Comparison: Router vs vLLM Direct Across Multiple Reasoning Datasets**  
 *Disclaimer: Work in progress, final numbers may vary*
@@ -529,9 +529,9 @@ Huamin 用预编译 binary + 自备 config 启动（避免现场编译打断）�
 
 ## 11. 生态、里程碑、RouterArena 与收束
 
-![Ecosystem Support](slides/22_ecosystem.jpg)
+![Ecosystem Support](slides/22_ecosystem.webp)
 
-![生态直播](slides/53_live_ecosystem.jpg)
+![生态直播](slides/53_live_ecosystem.webp)
 
 **Semantic Cache**
 
@@ -546,15 +546,15 @@ Huamin 用预编译 binary + 自备 config 启动（避免现场编译打断）�
 
 ### 11.1 GitHub Milestone v0.1
 
-![GitHub milestone](slides/54_live_github_milestone.jpg)
+![GitHub milestone](slides/54_live_github_milestone.webp)
 
 屏幕可见 **Milestones / v0.1**：约 **36%** 完成；**Open 61 / Closed 38**；示例 issue：`Routing Logic: ExtProc modular architecture`、`Load and latency-aware endpoint resilience` 等。口播：希望 **明年一月前后** 迎来更完整的首个正式发布窗口，欢迎贡献。
 
 ### 11.2 RouterArena 论文与榜单
 
-![RouterArena 论文页](slides/55_live_routerarena_paper.jpg)
+![RouterArena 论文页](slides/55_live_routerarena_paper.webp)
 
-![RouterArena Leaderboard](slides/56_live_routerarena_board.jpg)
+![RouterArena Leaderboard](slides/56_live_routerarena_board.webp)
 
 Huamin 展示 Rice 等人的 **RouterArena**（arXiv 实验 HTML；标题 *RouterArena: An Open Platform for Comprehensive Comparison of LLM Routers*）。口播：Semantic Router 约 **8/21 或 9 月初**开源，在榜单上已有一席。
 
@@ -579,12 +579,12 @@ Huamin 展示 Rice 等人的 **RouterArena**（arXiv 实验 HTML；标题 *Route
 
 ### 11.3 链接与社区页
 
-![项目链接](slides/25_links.jpg)
+![项目链接](slides/25_links.webp)
 
 - https://vllm-semantic-router.com/
 - https://github.com/vllm-project/semantic-router
 
-![Get involved](slides/26_get_involved.jpg)
+![Get involved](slides/26_get_involved.webp)
 
 社区页标准四块：Contribute / Feedback / Developer Slack / Red Hat vLLM 招聘。
 
@@ -594,9 +594,9 @@ Huamin 展示 Rice 等人的 **RouterArena**（arXiv 实验 HTML；标题 *Route
 
 问答阶段 Huamin **已停止屏幕共享**，画面以摄像头瓷砖为主（不是 Thank you 收尾页）。
 
-![Q&A 画面 1](slides/57_live_qa.jpg)
+![Q&A 画面 1](slides/57_live_qa.webp)
 
-![Q&A 画面 2](slides/58_live_qa2.jpg)
+![Q&A 画面 2](slides/58_live_qa2.webp)
 
 ### Q1. ModernBERT 是否多语？能否持续微调？
 
@@ -619,7 +619,7 @@ Huamin 展示 Rice 等人的 **RouterArena**（arXiv 实验 HTML；标题 *Route
 
 Saša 致谢 Huamin 与观众，约两周后再见。
 
-![结束时段画面](slides/59_live_closing_share.jpg)
+![结束时段画面](slides/59_live_closing_share.webp)
 
 ---
 

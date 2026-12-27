@@ -33,7 +33,7 @@
 - **QDQ（Quant-Dequant / fake quantization）**：调参时先量化再反量化，用浮点 GEMM 让梯度能穿过；真正推理则走打包好的低比特核。
 - **SignSGD**：`w = w - lr * sign(gradient)`，用梯度的符号更新，适合不可微的量化决策。
 
-![标题页](../slides/07_ppt_01.jpg)
+![标题页](../slides/07_ppt_01.webp)
 
 *官方课件第 1 页。*
 
@@ -45,7 +45,7 @@
 
 ### 量化在做什么
 
-![什么是量化](../slides/07_ppt_04.jpg)
+![什么是量化](../slides/07_ppt_04.webp)
 
 *官方课件第 4 页。*
 
@@ -61,7 +61,7 @@
 
 ### 三个看量化的维度，以及常见方案
 
-![量化的基本构件](../slides/07_ppt_05.jpg)
+![量化的基本构件](../slides/07_ppt_05.webp)
 
 *官方课件第 5 页。*
 
@@ -84,7 +84,7 @@
 
 ### PTQ 还是 QAT
 
-![PTQ vs QAT](../slides/07_ppt_06.jpg)
+![PTQ vs QAT](../slides/07_ppt_06.webp)
 
 *官方课件第 6 页。要点： **AutoRound is PTQ with iterative optimization** — 把 PTQ 精度推向接近 QAT，而不需要完整训练流水线。*
 
@@ -97,7 +97,7 @@
 
 ### 为什么服务 LLM/VLM 必须量化
 
-![为什么服务端需要量化](../slides/07_ppt_07.jpg)
+![为什么服务端需要量化](../slides/07_ppt_07.webp)
 
 *官方课件第 7 页。左侧示意：从 FP16 到 FP8、FP4，密集和稀疏算力都能往上走。*
 
@@ -108,7 +108,7 @@
 
 ### 量化在 vLLM 架构里落在哪
 
-![vLLM 中的量化架构](../slides/07_ppt_08.jpg)
+![vLLM 中的量化架构](../slides/07_ppt_08.webp)
 
 *官方课件第 8 页。左侧从 API Server、Scheduler、Model Runner、Model Executor、Layer Dispatch，落到 **Quantization Layer（AutoRound：QuantMethod 分发 + Kernel 选择）**，再到底层 CUDA / XPU / HPU / CPU。右侧是一条量化 Linear 的调用链，最终走到 **Marlin** 核：`ColumnParallelLinear / RowParallelLinear` → `INCLinearMethod` → `INCWNA16LinearScheme` → `AutoGPTQLinearMethod` → `apply_gptq_marlin_linear` → `ops.marlin_gemm` → `marlin::Marlin<...>`。文件线索：`linear.py` → `inc_linear.py` → `inc_wna16_linear.py` → `marlin.py` → `marlin_utils.py` → `_custom_ops.py`。*
 
@@ -120,7 +120,7 @@
 
 ### 低比特难在误差会互相打架
 
-![低比特量化为什么难](../slides/07_ppt_10.jpg)
+![低比特量化为什么难](../slides/07_ppt_10.webp)
 
 *官方课件第 10 页。难不在「有误差」，而在三类误差互相拉扯，固定比特预算下几乎无处躲。*
 
@@ -132,7 +132,7 @@
 
 ### 算法：把舍入变成可学习的
 
-![AutoRound 算法全貌](../slides/07_ppt_11.jpg)
+![AutoRound 算法全貌](../slides/07_ppt_11.webp)
 
 *官方课件第 11 页。论文：[arXiv:2512.04746](https://arxiv.org/abs/2512.04746) · EMNLP 2024。一句话：量化是离散优化，只要让舍入决策可微，就可以用基于梯度的方法。*
 
@@ -149,7 +149,7 @@
 
 流程：输入 FP16 模型 + 校准数据；对每个 transformer block：① 用 QDQ 包一层，插入可训练的 v 和 [min, max]；② 把校准数据前向，算量化输出相对 FP16 参考的 MSE；③ 对 v 反传（Straight-Through Estimator）；④ SignSGD 更新，`v ← v - lr × sign(grad)`，截断参数类似更新；⑤ 重复 2–4 步（**默认 200 次**）；输出量化并打包好的 checkpoint。
 
-![SignSGD 与 SignRound V1 / V2](../slides/07_ppt_12.jpg)
+![SignSGD 与 SignRound V1 / V2](../slides/07_ppt_12.webp)
 
 *官方课件第 12 页。标准 SGD 是 `w = w - lr × gradient`，SignSGD 只用符号。他们发现 SignSGD 对舍入子问题足够且稳定。AutoRound 使用它，是因为在不可微的量化操作上，梯度的符号比幅度更可靠。*
 
@@ -158,7 +158,7 @@
 
 ### 和 AWQ、GPTQ 比什么
 
-![AutoRound vs AWQ vs GPTQ](../slides/07_ppt_13.jpg)
+![AutoRound vs AWQ vs GPTQ](../slides/07_ppt_13.webp)
 
 *官方课件第 13 页。*
 
@@ -173,7 +173,7 @@
 
 ### QDQ：算法和内核为什么能拆开
 
-![QDQ 设计](../slides/07_ppt_14.jpg)
+![QDQ 设计](../slides/07_ppt_14.webp)
 
 *官方课件第 14 页。*
 
@@ -184,21 +184,21 @@
 
 ### 支持矩阵、内核和社区集成
 
-![AutoRound 支持矩阵](../slides/07_ppt_15.jpg)
+![AutoRound 支持矩阵](../slides/07_ppt_15.webp)
 
 *官方课件第 15 页。模型：LLM、VLM（LLaVA、Qwen-VL 等）、Diffusion（Stable Diffusion、FLUX）、Audio/TTS（Mimo-Audio）。方案：INT（W2A16–W8A16）、FP8（E4M3/E5M2，block-wise）、MXFP4/8、NVFP4、GGUF（Q2_K–Q8_0）、以及按层混合的 AutoScheme。模块：Linear、MoE、KV Cache、Attention。硬件：XPU、CUDA、HPU（Gaudi）、CPU。导出：auto_round、auto_gptq、auto_awq、compressed-tensor、GGUF、MLX（Apple Silicon）。*
 
-![内核库支持](../slides/07_ppt_16.jpg)
+![内核库支持](../slides/07_ppt_16.webp)
 
 *官方课件第 16 页。AutoRound 不只是算法，还带能让量化模型真正跑快的内核。CPU（Xeon SPR/EMR/GNR）上的 WOQ GEMM 覆盖 INT1–INT8、FP8、FP4，计算和 scale 的 dtype 各有组合；XPU（Intel Arc B 系列 / Battlemage）覆盖 INT8/4/2 与 FP8。Attention 在 XPU 上有 sagev1（INT8 Q/K）和 sagev1_pvi8（INT8 Q/K/V）；MoE GEMM 在 XPU 上当时还标着 WIP。右侧是 vLLM-Omni 里 AutoRound + SageAttention v1 的演示（[vllm-omni#3785](https://github.com/vllm-project/vllm-omni/pull/3785)），对比 Flash Attention 与 SageAttention v1 的生成图。*
 
-![与社区工具的集成](../slides/07_ppt_17.jpg)
+![与社区工具的集成](../slides/07_ppt_17.webp)
 
 *官方课件第 17 页。上游：Transformers 通过 `quantization_config` 原生加载；LLM-Compressor 里是 `AutoRoundModifier`；TorchAO 里是其中一种算法；vLLM 与 vLLM-Omni 都是原生加载量化模型。对用户的含义： **Quantize once, deploy everywhere**；没有锁定；新模型家族会在 Hugging Face 上提供量化 checkpoint。截图是 Intel 命名空间下的一批 AutoRound 模型（Qwen3.5/3.6 等）。*
 
 他也提到组里还做了 **Low-Bit Leaderboard**，用来在模型越出越快时，快速判断量化后的精度和性能够不够、并让更多人用上工具。课中还现场放了一个 agent 去检测模型能不能正常量化，失败时尝试自动修结构或版本问题——当时估计可能要较长时间，先挂在一边答疑。`[0:30:00]`–`[0:33:12]`
 
-![Low-Bit Leaderboard](../slides/07_ppt_18.jpg)
+![Low-Bit Leaderboard](../slides/07_ppt_18.webp)
 
 *官方课件第 18 页。地址：[huggingface.co/spaces/Intel/low_bit_open_llm_leaderboard](https://huggingface.co/spaces/Intel/low_bit_open_llm_leaderboard)。特点：Agent-driven，用户可提交模型；专门跟踪低比特 / 亚 8-bit 质量；提供免费校准设备，没有 GPU 也能量化和评测；结果连同方法、校准数据和参数一并公开。用来追踪离「无损低比特」还有多远、指导某类模型该选哪套 scheme + 方法，并接受社区投稿。提交不需要额外申请权限，有 Hugging Face 账号即可。`[0:42:01]`–`[0:42:30]`*
 
@@ -208,13 +208,13 @@
 
 中间夹了一轮社群问答（见末章），然后回到端到端流程。
 
-![端到端工作流](../slides/07_ppt_20.jpg)
+![端到端工作流](../slides/07_ppt_20.webp)
 
 *官方课件第 20 页。Hugging Face 上的 BF16 模型 → AutoRound **离线量化**（页上写大约 **15 分钟 / 7B**）→ 得到量化权重 + `config.json` → `vllm serve ./checkpoint`（vLLM 或 vLLM-Omni）→ 评测精度和性能。若未达标，换 recipe 再迭代。离线量化、带评测反馈；**量化一次，随处服务**。vLLM 会从 checkpoint 元数据自动识别量化配置。*
 
 ### 例一：量化并部署一个 LLM
 
-![LLM 快速开始](../slides/07_ppt_21.jpg)
+![LLM 快速开始](../slides/07_ppt_21.webp)
 
 *官方课件第 21 页。命令以当时课件为准：*
 
@@ -232,13 +232,13 @@ vllm serve ./Qwen3-8B-W4A16 \
   --max-num-batched-tokens 8192
 ```
 
-![量化调用栈示意](../slides/07_ppt_22.jpg)
+![量化调用栈示意](../slides/07_ppt_22.webp)
 
 *官方课件第 22 页。一次真实量化的调用栈，能看到 `quantize_and_save` → `quantize_blocks` → `sign_round/quantizer.py` 里的 `quantize_block`，以及 transformer 层、CUDA 上的 autograd。用来回应「量化时是不是不必把完整权重一直放在显存里」——可以结合这份 profile 理解：它是按 block 走的。`[0:46:43]`–`[0:47:13]`*
 
 ### 例二：在 vLLM-Omni 里部署 FLUX
 
-![FLUX 扩散模型部署](../slides/07_ppt_23.jpg)
+![FLUX 扩散模型部署](../slides/07_ppt_23.webp)
 
 *官方课件第 23 页。*
 
@@ -275,7 +275,7 @@ curl -s http://localhost:8091/v1/chat/completions \
 
 ### 精度：Wan2.2 视频生成几乎不掉点
 
-![Wan2.2 W4A16 评测](../slides/07_ppt_24.jpg)
+![Wan2.2 W4A16 评测](../slides/07_ppt_24.webp)
 
 *官方课件第 24 页。Wan2.2 T2V-A14B / I2V-A14B，对比 BF16 与 W4A16 AutoRound。*
 
@@ -285,7 +285,7 @@ Image-to-Video：Subject 0.9732→0.9741，Background 0.9704→0.9691，Aestheti
 
 ### 性能：FLUX 从 4 卡收到 1 卡，还能做 CFG 并行
 
-![FLUX.1-dev 显存余量带来的吞吐](../slides/07_ppt_25.jpg)
+![FLUX.1-dev 显存余量带来的吞吐](../slides/07_ppt_25.webp)
 
 *官方课件第 25 页。W4A16 把 FLUX transformer 从 **23 GB 收到 7 GB**，从而能在 Intel XPU B60 上做架构级优化。*
 
@@ -298,7 +298,7 @@ Image-to-Video：Subject 0.9732→0.9741，Background 0.9704→0.9691，Aestheti
 
 ## 第 4 章 最佳实践、可调参数和后续计划
 
-![最佳实践总览](../slides/07_ppt_27.jpg)
+![最佳实践总览](../slides/07_ppt_27.webp)
 
 *官方课件第 27 页。先看设备：它原生支持哪些 dtype、显存多大、TFLOPS（prefill 是否是瓶颈），**方案必须匹配硬件真正能加速的内核**——没有成熟内核，比特再低也不加速。*
 
@@ -312,7 +312,7 @@ Image-to-Video：Subject 0.9732→0.9741，Background 0.9704→0.9691，Aestheti
 
 Intel 硬件当时的原生低比特支持：Arc GPU B60 / B70 已上市，原生 **INT8**；Gaudi（HPU）已上市，原生 **FP8**；**CRI GPU（Crescent Island）计划 2026 H2**，原生 **MXFP4 / MXFP8**。
 
-![重要可调参数](../slides/07_ppt_28.jpg)
+![重要可调参数](../slides/07_ppt_28.webp)
 
 *官方课件第 28 页。这些配置来自他们的实验，可能随模型结构变化。*
 
@@ -325,13 +325,13 @@ Intel 硬件当时的原生低比特支持：Arc GPU B60 / B70 已上市，原�
 
 建议：生产、精度关键用 **best**；开发迭代用 **light**；显存不够或只想快速看一眼用 **fast**；大多数情况 **default** 是平衡点。有人问 AutoRound 是不是一定比 GPTQ / AWQ 量化更慢——**要看你选哪档配置**，迭代次数多当然更慢。`[1:11:29]`–`[1:12:00]`
 
-![后续工作与欢迎贡献](../slides/07_ppt_29.jpg)
+![后续工作与欢迎贡献](../slides/07_ppt_29.webp)
 
 *官方课件第 29 页。算法：Rotation（Hadamard/QuaRot，开发中）、混合算法 AWQ+AutoRound（开发中）、SVDQuant（探索中）、更好的 INT2（算法扩展已有）。内核与集成：扩大 vLLM / vLLM-Omni 支持（进行中）、MoE 融合核（开发中）、SageAttention v3 的 4-bit attention（开发中）。欢迎贡献新模型支持和新算法集成。*
 
 关于「混合 AWQ + AutoRound」：两种方法从不同角度压量化误差，他们希望把两边的手段合在一起看整体效果。`[1:12:57]`–`[1:13:27]`
 
-![致谢与链接](../slides/07_ppt_30.jpg)
+![致谢与链接](../slides/07_ppt_30.webp)
 
 *官方课件第 30 页。量化正在变成共享的服务基础设施。链接再次指向 Hugging Face Intel 模型、Leaderboard、两篇 SignRound 论文、vLLM #37979 与 Omni #1325，以及 github.com/intel/auto-round。*
 

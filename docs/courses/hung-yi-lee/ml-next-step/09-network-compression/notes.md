@@ -39,7 +39,7 @@
 - PPT 图中列举的资源受限设备：**智能手表、手机、智能眼镜、无人机（drone），以及未来的机器人**等。它们都只有有限的储存空间与有限的运算能力。
 - 如果我们希望把深度学习技术放到这些设备上，就需要**把 network 缩小，让它可以 fit（适配）这些设备上有限的运算资源**。
 
-![资源受限的移动设备：储存空间与运算能力有限](slides/p1_01_resource_limited_devices.jpg)
+![资源受限的移动设备：储存空间与运算能力有限](slides/p1_01_resource_limited_devices.webp)
 
 ### 1.2 本课大纲：让 Network 变小的五个方向
 
@@ -53,7 +53,7 @@
 
 另外还有一个可能的方向是**重新设计硬件架构**：例如针对特定的 network 特制化硬件架构，做一些 **ASIC（专用集成电路）**，就可以让运算比较快。不过老师说明这**不是他的专长**，所以本课**不会讲到任何与硬件有关的内容**（PPT 上写着 “We will not talk about hard-ware solution today.”）。
 
-![课程大纲：五个方向，且不讨论硬件方案](slides/p1_02_outline_five_directions.jpg)
+![课程大纲：五个方向，且不讨论硬件方案](slides/p1_02_outline_five_directions.webp)
 
 ### 1.3 Network Pruning 的基本想法与「过度参数化」
 
@@ -78,7 +78,7 @@
   - **随着年纪增长**：很多连结又**慢慢消失**了。
   - 所以人脑好像也在做 pruning 这件事。
 
-![Network can be pruned：过度参数化、Optimal Brain Damage 与人脑突触密度随年龄的变化](slides/p1_03_networks_over_parameterized_obd_brain.jpg)
+![Network can be pruned：过度参数化、Optimal Brain Damage 与人脑突触密度随年龄的变化](slides/p1_03_networks_over_parameterized_obd_brain.webp)
 
 ### 1.5 Network Pruning 的标准流程
 
@@ -109,7 +109,7 @@
   3. 再剪掉最不重要的 → 再 fine-tune → 得到新的 network → 再重新评估重要性 → 再 remove 一些 → 再 fine-tune；
   4. 这样走几个循环，直到觉得 network **够小**，输出一个小的 network。
 
-![Network Pruning 的迭代流程：预训练大网络、评估重要性、移除、fine-tune、判断是否满意](slides/p1_04_pruning_iterative_procedure.jpg)
+![Network Pruning 的迭代流程：预训练大网络、评估重要性、移除、fine-tune、判断是否满意](slides/p1_04_pruning_iterative_procedure.webp)
 
 ### 1.7 本集结尾的伏笔
 
@@ -141,7 +141,7 @@
 
 当年的 ICLR 有一篇很有趣的 paper，提出了 **Lottery Ticket Hypothesis**（老师称为「**大乐透假设**」），试图解释**为什么我们需要 pruning**（https://arxiv.org/abs/1803.03635）。
 
-![Why Pruning：小网络难训练、大网络更易优化，以及 Lottery Ticket Hypothesis](slides/p2_01_why_pruning_large_easier.jpg)
+![Why Pruning：小网络难训练、大网络更易优化，以及 Lottery Ticket Hypothesis](slides/p2_01_why_pruning_large_easier.webp)
 
 作者观察到以下现象（PPT 图例：**红色箭头 = Random init weights**，**紫色箭头 = Trained weight**，**绿色箭头 = Another random init weights**）：
 
@@ -162,7 +162,7 @@
 - 所以大 network 比较容易训练起来，是因为**只要其中某一个小 network 训练起来，整个大 network 就训练起来了**。
 - 再对大 network 做 pruning，就是把那个**训练得起来的小 network 取出来**。这个小 network 训练得起来，代表当初 random initialize 它的参数是**好的 initialization**。用这种好的 initialization 去训练，就训练得起来了。
 
-![Lottery Ticket Hypothesis：大网络随机初始化（红）→训练（紫）→剪枝；小网络重新随机初始化（绿）训练失败；用原始随机初始化训练成功](slides/p2_02_lottery_ticket_hypothesis.jpg)
+![Lottery Ticket Hypothesis：大网络随机初始化（红）→训练（紫）→剪枝；小网络重新随机初始化（绿）训练失败；用原始随机初始化训练成功](slides/p2_02_lottery_ticket_hypothesis.webp)
 
 ### 2.3 课堂问答：训练大网络与小网络时 shuffle 次序要一样吗？
 
@@ -205,7 +205,7 @@ PPT 下方的两点结论：
 - ICLR 的 paper 是 **open review** 的，review 意见和作者的回复都可以在网络上公开找到。
 - 在这两篇 paper 的 review comment 里，都有 reviewer 提到：**你和另外一篇 paper 得到的结论是矛盾的，要不要解释一下？** 两篇 paper 的作者都做了一些回复，可以自己去看看。
 
-![Rethinking the Value of Network Pruning：Fine-tuned 与 Scratch-E、Scratch-B 的准确率对比](slides/p2_03_rethinking_value_of_pruning.jpg)
+![Rethinking the Value of Network Pruning：Fine-tuned 与 Scratch-E、Scratch-B 的准确率对比](slides/p2_03_rethinking_value_of_pruning.webp)
 
 ### 2.5 实作问题：Weight Pruning 让网络结构变得不规则
 
@@ -217,7 +217,7 @@ Network pruning 有一些**实作上需要注意的问题**。前面说过，可
 - 这样在实作上就有问题。更具体地说：这样的 network **你能用程序 implement 出来吗？** 不知道怎么 implement，实作上有点难。
 - 即使想办法 implement 出来了，**GPU 也不好加速**：GPU 能加速是因为它做的是**矩阵运算**；如果是这种不规则的形状，不能当作矩阵运算，就不好用 GPU 加速。
 
-![Weight pruning 后网络结构变得不规则：难以实作、难以加速](slides/p2_04_weight_pruning_irregular.jpg)
+![Weight pruning 后网络结构变得不规则：难以实作、难以加速](slides/p2_04_weight_pruning_irregular.webp)
 
 **常见的「假剪枝」做法**：
 - 如果要写 paper、做 weight pruning，比较常见的实作方法是：**其实并没有把这些 weight 剪掉，只是把要剪的 weight 的值设成 0**。
@@ -237,7 +237,7 @@ Network pruning 有一些**实作上需要注意的问题**。前面说过，可
 - 但他发现：实际上用**各种不同的 GPU**（图中 **Quadro K600、Tesla K40c、GTX Titan**）做加速时，**并没有真的加速太多**；在很多 case 里，**speedup（加速比）居然小于 1**——加速小于 1 就是**变得更慢**。
 - 原因：剪枝后的 network **不再是 regular（规则）的**，实作上不好做，GPU 加速没有效率。结果以为剪了 weight 会比较快，**结果没有比较快，反而是更慢**。
 
-![Weight pruning 的稀疏度与三种 GPU 上各卷积层的实际加速比](slides/p2_05_weight_pruning_speedup.jpg)
+![Weight pruning 的稀疏度与三种 GPU 上各卷积层的实际加速比](slides/p2_05_weight_pruning_speedup.webp)
 
 ### 2.7 Neuron Pruning：结构保持规则
 
@@ -246,7 +246,7 @@ Network pruning 有一些**实作上需要注意的问题**。前面说过，可
 - 于是原本 hidden layer 有 **4 个 neuron**，变成 **3 个 neuron**。
 - 这样网络结构**仍然是规则的（The network architecture is regular）**，**比较容易实作，也比较容易加速**（**Easy to implement, easy to speedup**）。
 
-![Neuron pruning：整颗神经元及其前后连接一起移除，结构保持规则](slides/p2_06_neuron_pruning_regular.jpg)
+![Neuron pruning：整颗神经元及其前后连接一起移除，结构保持规则](slides/p2_06_neuron_pruning_regular.webp)
 
 ---
 
@@ -275,7 +275,7 @@ Network pruning 有一些**实作上需要注意的问题**。前面说过，可
 - Knowledge Distillation：https://arxiv.org/pdf/1503.02531.pdf
 - Do Deep Nets Really Need to be Deep?：https://arxiv.org/pdf/1312.6184.pdf
 
-![Knowledge Distillation：Teacher Net 输出软目标，Student Net 通过交叉熵最小化模仿](slides/p3_01_kd_teacher_student.jpg)
+![Knowledge Distillation：Teacher Net 输出软目标，Student Net 通过交叉熵最小化模仿](slides/p3_01_kd_teacher_student.webp)
 
 ### 3.2 课堂问答：为什么用交叉熵，能不能用均方误差？
 
@@ -306,7 +306,7 @@ Network pruning 有一些**实作上需要注意的问题**。前面说过，可
   - 接下来让 student 去学这个 **ensemble network 的 output**，希望 student network 的 output 与 ensemble 的结果一样；
   - 这样就可以把 ensemble 学进 student，之后**只需要一个 model**，就能达到**类似 ensemble 的效果与 performance**。
 
-![Knowledge Distillation 用于 Ensemble：Student 学习多个网络输出的平均](slides/p3_02_kd_ensemble.jpg)
+![Knowledge Distillation 用于 Ensemble：Student 学习多个网络输出的平均](slides/p3_02_kd_ensemble.webp)
 
 ### 3.5 Temperature Softmax：让 Teacher 的分布更平滑
 
@@ -355,7 +355,7 @@ $$
 - 这时 student 就会知道 $y_2$ 和 $y_3$ **也有一些值**，student 跟 teacher 学时，就和跟真正的 data 学**不一样**。
 - **$T$ 是一个需要调的超参数**。
 
-![Temperature Softmax：T = 100 时把接近 one-hot 的输出变为 0.56、0.23、0.21](slides/p3_03_temperature_softmax.jpg)
+![Temperature Softmax：T = 100 时把接近 one-hot 的输出变为 0.56、0.23、0.21](slides/p3_03_temperature_softmax.webp)
 
 **作业经验**：老师提到，在实作上以及作业上，**助教自己实作的结果发现 knowledge distillation 没有特别有用**。
 
@@ -369,7 +369,7 @@ $$
 
 - 例如本来都用 **32 个 bit** 来存一个参数，现在改成用 **16 个 bit** 来存一个参数，**整个 network 的 size 就直接变成二分之一**。
 
-![Parameter Quantization 的两个方向：用更少的 bit 表示数值、Weight clustering](slides/p4_01_less_bits_per_value.jpg)
+![Parameter Quantization 的两个方向：用更少的 bit 表示数值、Weight clustering](slides/p4_01_less_bits_per_value.webp)
 
 ### 4.2 方法二：Weight Clustering（权重分群）
 
@@ -397,7 +397,7 @@ $$
 - 例如看到橘色这个 cluster，就当作它的数值是 **-4.2**。为什么是 -4.2？因为橘色这一群里面有 **-3.4** 和 **-5.0**，取它们的**平均值 -4.2** 来代表。
 - 这样做会有一些**不精准**的地方：把 -3.4 和 -5.0 都用 -4.2 取代，**performance 可能会稍微掉一点**；但这个方法可以让 network **变得比原来小很多**。
 
-![Weight clustering：16 个权重分成 4 群，每个权重只需 2 bit 的 cluster ID，加一张代表值对照表](slides/p4_02_weight_clustering.jpg)
+![Weight clustering：16 个权重分成 4 群，每个权重只需 2 bit 的 cluster ID，加一张代表值对照表](slides/p4_02_weight_clustering.webp)
 
 ### 4.3 进一步压缩：Huffman Coding
 
@@ -405,7 +405,7 @@ $$
 - Huffman coding 做的事情：**比较常出现的 token 用比较少的 bit 表示，比较少出现的 token 用比较多的 bit 表示**。
 - 所以可以把**比较常出现的 cluster 用比较少的 bit 表示，比较少出现的 cluster 用比较长的 bit 表示**（PPT：*Represent frequent clusters by less bits, represent rare clusters by more bits, e.g. Huffman encoding*），network 的大小又可以进一步压缩。
 
-![Weight clustering 加上 Huffman encoding：常见 cluster 用较少 bit，罕见 cluster 用较多 bit](slides/p4_03_cluster_table_huffman.jpg)
+![Weight clustering 加上 Huffman encoding：常见 cluster 用较少 bit，罕见 cluster 用较多 bit](slides/p4_03_cluster_table_huffman.webp)
 
 ### 4.4 量化的极致：Binary Weights 与 Binary Connect
 
@@ -428,7 +428,7 @@ $$
   4. 参数移动到新位置后，再找最接近的 binary weight，根据 binary weight 算出的 gradient 去 update 蓝色的 real value 参数；再找最接近的、再计算 gradient、再 update……不断重复。
   5. 想停下来时，看当前停的位置**最接近的 binary weight 是哪一个**，**把这个 binary weight 拿出来作为最后使用的 network**。
 
-![Binary Connect：在 binary 权重上计算梯度（红），沿该方向更新实数权重（蓝）](slides/p4_04_binary_connect_training.jpg)
+![Binary Connect：在 binary 权重上计算梯度（红），沿该方向更新实数权重（蓝）](slides/p4_04_binary_connect_training.webp)
 
 ### 4.5 Binary Connect 的实验结果
 
@@ -446,7 +446,7 @@ $$
 - 本来可能会期待把 weight 变成只有 +1 和 -1 会整个垮掉，结果**居然还好一点点**。
 - 不过它**赢不过有 dropout 的结果**，**dropout 还是更好**（50% Dropout 在 MNIST 上为 1.01%）。
 
-![Binary Connect 在 MNIST、CIFAR-10、SVHN 上的错误率，以及学到的滤波器可视化](slides/p4_05_binary_connect_results.jpg)
+![Binary Connect 在 MNIST、CIFAR-10、SVHN 上的错误率，以及学到的滤波器可视化](slides/p4_05_binary_connect_results.webp)
 
 ---
 
@@ -508,7 +508,7 @@ $$
 
 - 而 $W$ **没有任何限制**。所以插入 linear layer 后，会**限制 network 的 capacity**，限制 network 能训练出来的参数，限制 network 原来可以做到的事情。
 
-![Low rank approximation：在两层之间插入 K 维 linear 层，用 U、V 代替 W，参数更少](slides/p5_01_low_rank_approximation.jpg)
+![Low rank approximation：在两层之间插入 K 维 linear 层，用 U、V 代替 W，参数更少](slides/p5_01_low_rank_approximation.webp)
 
 ### 5.3 复习：标准卷积（Standard CNN）
 
@@ -527,7 +527,7 @@ $$
 
 - 总共 **72 个参数**。要记住 72 这个值，因为等一下要把 convolutional layer 做简化，看看能从 72 减少到多少。
 
-![Review: Standard CNN：2 个 6×6 输入、4 个 3×3×2 滤波器，共 72 个参数](slides/p5_02_standard_convolution_72.jpg)
+![Review: Standard CNN：2 个 6×6 输入、4 个 3×3×2 滤波器，共 72 个参数](slides/p5_02_standard_convolution_72.webp)
 
 ### 5.4 Depthwise Separable Convolution：拆成两个步骤
 
@@ -549,7 +549,7 @@ PPT 要点：
 - The filters are $k \times k$ matrices
 - There is no interaction between channels.
 
-![Depthwise Convolution：filter 数量等于输入通道数，每个 filter 只处理一个通道，通道之间没有交互](slides/p5_03_depthwise_convolution.jpg)
+![Depthwise Convolution：filter 数量等于输入通道数，每个 filter 只处理一个通道，通道之间没有交互](slides/p5_03_depthwise_convolution.webp)
 
 **第二步：Pointwise Convolution（逐点卷积）**
 - 因为第一步各做各的，第二步就要把**channel 之间的关系**考虑进来。
@@ -581,7 +581,7 @@ $$
 
 - 原来需要 **72 个参数**，拆成两步后**只用了 26 个参数**。
 
-![Pointwise Convolution：4 个 1×1 滤波器混合通道信息，总参数 18 + 8 = 26](slides/p5_04_pointwise_convolution_26.jpg)
+![Pointwise Convolution：4 个 1×1 滤波器混合通道信息，总参数 18 + 8 = 26](slides/p5_04_pointwise_convolution_26.webp)
 
 ---
 
@@ -596,7 +596,7 @@ $$
 - 所以可以想象：**filter 吃 18 个输入，得到一个输出**，放在左上角。
 - 同理，黄色矩阵**左下角的值**：把另外一个 filter 放在左下角，这个 filter 也是**吃 18 个值作为 input，得到一个输出**。
 
-![标准卷积：一个 3×3×2 的立体 filter 读取 18 个输入，产生一个输出](slides/p6_01_standard_conv_18_inputs.jpg)
+![标准卷积：一个 3×3×2 的立体 filter 读取 18 个输入，产生一个输出](slides/p6_01_standard_conv_18_inputs.webp)
 
 ### 6.2 深度可分离卷积：在中间插入一个 feature map
 
@@ -608,7 +608,7 @@ $$
 - 所以可以想成：第一步 input 有 2 个 channel，就有 2 个 filter，**这两个 filter 各自只处理 9 个 input**；它们的 output 再由**另外一个（红色的）neuron** 吃进去，得到最终输出。
 - 在这种图像中，**每一个 filter 其实可以看作拆成两层**，中间还有一层：原来一个 filter 是 **18 个 input 得到 1 个 output**，现在把 18 个 input **拆成 9 个 input 和 9 个 input**，分别用**两个 neuron** 处理，最后把这两个 neuron 的输出丢给红色 neuron，得到最终输出。
 
-![深度可分离卷积拆成两层：两个各读 9 个输入的单元，再由一个单元合并输出](slides/p6_02_depthwise_separable_two_layers.jpg)
+![深度可分离卷积拆成两层：两个各读 9 个输入的单元，再由一个单元合并输出](slides/p6_02_depthwise_separable_two_layers.webp)
 
 ### 6.3 关键直觉：不同 filter 之间共享第一层参数
 
@@ -620,7 +620,7 @@ $$
   - **第二层采用不同的参数**。
 - 这就是为什么 depthwise convolution **可以用比较少的参数做到类似的事情**：**不同 filter 之间共用同样的参数**。
 
-![不同输出 filter 共享第一层的两个蓝色单元，只在第二层使用不同参数](slides/p6_03_shared_first_layer_params.jpg)
+![不同输出 filter 共享第一层的两个蓝色单元，只在第二层使用不同参数](slides/p6_03_shared_first_layer_params.webp)
 
 ### 6.4 参数量的一般公式推导
 
@@ -672,7 +672,7 @@ $$
 
 - 也就是说，**network 的参数量大约变成原来的九分之一**。
 
-![参数量比较：一般卷积为 k×k×I×O，深度可分离卷积为 k×k×I + I×O，比值约为 1/(k×k)](slides/p6_04_parameter_count_ratio.jpg)
+![参数量比较：一般卷积为 k×k×I×O，深度可分离卷积为 k×k×I + I×O，比值约为 1/(k×k)](slides/p6_04_parameter_count_ratio.webp)
 
 ### 6.5 延伸阅读：SqueezeNet、MobileNet、ShuffleNet、Xception
 
@@ -685,7 +685,7 @@ To learn more（PPT 链接）：
 - ShuffleNet：https://arxiv.org/abs/1707.01083
 - Xception：https://arxiv.org/abs/1610.02357
 
-![To learn more：SqueezeNet、MobileNet、ShuffleNet、Xception](slides/p6_05_to_learn_more_mobilenet.jpg)
+![To learn more：SqueezeNet、MobileNet、ShuffleNet、Xception](slides/p6_05_to_learn_more_mobilenet.webp)
 
 ### 6.6 Dynamic Computation（动态计算）
 
@@ -695,7 +695,7 @@ To learn more（PPT 链接）：
 - 例如手机**电量很不够**时，network 能不能**自动知道要减少运算量**，**先求有再求好**；但虽然先求有再求好，也希望在现有运算资源上**尽量做到最好**（PPT：减少运算量，先求有再求好，但也不要太差）。
 - 另一方面，如果**运算资源很充足**，network 就**使尽全力**，把力量发挥出来，做到最好。
 
-![Dynamic Computation：资源充足时做到最好，资源不足时减少运算量但也不要太差](slides/p6_06_dynamic_computation_motivation.jpg)
+![Dynamic Computation：资源充足时做到最好，资源不足时减少运算量但也不要太差](slides/p6_06_dynamic_computation_motivation.webp)
 
 **方案一：训练多个 classifier（Train multiple classifiers）**
 - 最 trivial、最简单的 solution：训练**一大把 network**，从**最深到最浅**、从**参数最多到参数最少**；
@@ -719,14 +719,14 @@ To learn more（PPT 链接）：
 - 但如果在第一层就加了一个 classifier，这个 classifier 也想得到好的正确率，就会**强迫前面的 filter 抽取一些能让它得到正确答案的（复杂）pattern**，**破坏原来 CNN 的布局**：本来前面只需要抽简单的东西，再组成复杂的东西；现在被强迫抽复杂 pattern。
 - 右图「Relative accuracy of the final classifier」：蓝色线是 **ResNet** 的结果，纵轴是相对正确率，横轴是在不同 layer 加上 classifier 的位置。**在很接近 input 的地方加 classifier，整个 performance 会暴跌**；在**比较接近 output** 的地方加 classifier，影响比较小。
 
-![Possible Solutions：训练多个分类器，或在中间层接分类器；中间分类器的相对准确率与对最终分类器的影响](slides/p6_07_possible_solutions_classifiers.jpg)
+![Possible Solutions：训练多个分类器，或在中间层接分类器；中间分类器的相对准确率与对最终分类器的影响](slides/p6_07_possible_solutions_classifiers.webp)
 
 **解决方法：MSDNet**
 - 有没有方法解决这个问题？有。这些图都来自 **MSDNet（Multi-Scale Dense Networks）** 这篇 paper。
 - 如果想知道 dynamic computation 怎么做，**MSDNet 是一个可以参考的方向**。老师说时间有限，就讲到这里。
 - MSDNet 的特点（图中）：多尺度特征（不同尺度的 feature map）、dense connectivity、在不同深度设置 classifier，并可根据运算预算提前输出（early exit）。
 
-![Multi-Scale Dense Networks（MSDNet）的多尺度结构与中间分类器](slides/p6_08_msdnet_multi_scale_dense.jpg)
+![Multi-Scale Dense Networks（MSDNet）的多尺度结构与中间分类器](slides/p6_08_msdnet_multi_scale_dense.webp)
 
 ### 6.7 Concluding Remarks（全课总结）
 
@@ -740,7 +740,7 @@ To learn more（PPT 链接）：
 
 之后由助教讲解作业。
 
-![Concluding Remarks：五个网络压缩方向](slides/p6_09_concluding_remarks.jpg)
+![Concluding Remarks：五个网络压缩方向](slides/p6_09_concluding_remarks.webp)
 
 ---
 

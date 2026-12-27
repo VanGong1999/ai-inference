@@ -37,13 +37,13 @@
 
 ## 开场与 CP 总览 `[0:00:00]` – `[0:01:35]`
 
-![封面：邱纯硕，华为昇腾](../slides/04_ppt_01.jpg)
+![封面：邱纯硕，华为昇腾](../slides/04_ppt_01.webp)
 
 *官方课件第 1 页。标题 vLLM DCP & PCP 技术分享，分享人邱纯硕，vLLM PCP 特性核心贡献者 @华为昇腾，2026.05.30。*
 
 目录五部分：① CP 特性总览；② vLLM DCP 特性；③ vLLM PCP 特性；④ 部署场景；⑤ CP 特性优化与拓展。
 
-![一句话总览：PCP 切 prefill 输入，DCP 切 KV Cache](../slides/04_ppt_03.jpg)
+![一句话总览：PCP 切 prefill 输入，DCP 切 KV Cache](../slides/04_ppt_03.webp)
 
 *官方课件第 3 页。**tl;dr——PCP 对 prefill 的输入序列进行切分，降低 TTFT；DCP 对 KVCache 进行序列切分，消除冗余存储，提升最大长度与吞吐。** 图左侧把输入 QKV 切成 QKV0–QKV3，分给不同 PCP rank；每个 PCP rank 内部再按 DCP 把 KV 存到不同卡（如 PCP rank0 上的 DCP rank0 / rank4）。右侧把各段局部输出 OO'、OO''… 汇总成完整 O0。*
 
@@ -55,7 +55,7 @@
 
 DCP 最初由月之暗面的 ChaoHong 老师通过 `vllm#23734` 贡献进来。因为 DCP 主要切 KV，**在不考虑 chunked prefill 的纯 prefill 里，它并不改变 prefill 的计算过程**，只改变「拿到 slot mapping 去存 KV」这一步。DCP 会改 **slot mapping 和 block table**。`[0:01:35]`–`[0:02:08]`
 
-![DCP Prefill：计算仍用完整 QKV，存储按序列交错切开](../slides/04_ppt_05.jpg)
+![DCP Prefill：计算仍用完整 QKV，存储按序列交错切开](../slides/04_ppt_05.webp)
 
 *官方课件第 5 页。序列经 Embedding 得到 Q(seq, h)、K/V(seq, h_c)，送进 Attention，得到 O(seq, h/tp) 以及 query_LSE。真正改变的是红色的 **slot mapping**：KV Cache 以 interleave 方式存成 `KV (seq/dcp, h_c)`，图注为 save KV Cache with interleave style `(seq/dcp, h)`。*
 
@@ -65,7 +65,7 @@ DCP 最初由月之暗面的 ChaoHong 老师通过 `vllm#23734` 贡献进来。�
 
 他当场用草稿动画说明：在 vLLM 原本的 block table 里，**每个 rank 都维护一份镜像的、按 token 粒度映射的 block table**。没有 DCP（也不考虑后来那些稀疏 KV）时，各卡上的 block table 就是镜像关系。引入 DCP 后，不同卡存的是不同 token，为了方便管理，引入 **virtual block**：把同一个 DCP / CP 组里的 block 合成一个虚拟块，**对应的 block size 也按组扩大**。这样按上下文长度分配 block 时，能准确分配「本张卡真正会用到的物理 block」；做 prefix 命中时，也能更精确地命中整个 virtual block 里的前缀。`[0:02:42]`–`[0:04:13]`
 
-![virtual block 与 slot mapping 示例（interleave=4）](../slides/04_ppt_06.jpg)
+![virtual block 与 slot mapping 示例（interleave=4）](../slides/04_ppt_06.webp)
 
 *官方课件第 6 页。标题：引入 virtual block 概念处理跨设备 block 管理，主要影响 **block 分配、prefix caching 命中**。左侧各 rank 的 Block Table 通过 virtual block 对齐到右侧按 `cp_kv_cache_interleave_size` 交错后的存储。公式写在图上：`floor(token_id / interleave_size) % CP_size == rank`。下方 Slot Mapping 示例里，本卡有值、非本卡为 **-1**。本页交互控件把 interleave 设为 4。*
 
@@ -75,11 +75,11 @@ DCP 最初由月之暗面的 ChaoHong 老师通过 `vllm#23734` 贡献进来。�
 
 改了 token 在 block 上的分布之后，必须同步改 slot mapping：先算出原来的位置，再按 interleave size 取模；若在本卡，写入它在本卡 block 里的位置，否则写 **-1**。后续后端存 KV 用的就是这份映射。`[0:06:49]`–`[0:07:56]`
 
-![interleave=1：粒度最细的逐 token 轮转](../slides/04_ppt_07.jpg)
+![interleave=1：粒度最细的逐 token 轮转](../slides/04_ppt_07.webp)
 
 *官方课件第 7 页。interleave size=1 时，每个 token 轮转到下一个 rank，粒度最细。对比默认的 4，可看到 virtual block 里的归属被打散。*
 
-![interleave=16：同一 block 内更集中](../slides/04_ppt_08.jpg)
+![interleave=16：同一 block 内更集中](../slides/04_ppt_08.webp)
 
 *官方课件第 8 页。interleave size=16 时，每 16 个 token 才换 rank，粒度最粗，同一 block 内 token 更集中。这正对应他建议在 PD 分离里把 interleave 设成 block size 的动机。*
 
@@ -103,7 +103,7 @@ DCP 最初由月之暗面的 ChaoHong 老师通过 `vllm#23734` 贡献进来。�
 
 随后做一次正常的 Attention，返回 **LSE**（online softmax 的中间状态），得到「某个 Q head 对部分 KV 序列」的结果。再在 DCP 组里做 All2All / 按 head reduce-scatter 一类通信，把各卡的部分结果和 LSE 聚起来，经过 **correct_attn** 修正，得到完整的 O。
 
-![DCP Decode 方案（TP=6，DCP=3，kv_head=2）](../slides/04_ppt_12.jpg)
+![DCP Decode 方案（TP=6，DCP=3，kv_head=2）](../slides/04_ppt_12.webp)
 
 *官方课件第 12 页。流程：各 TP 上的 Q(1, h/tp) —DCP.AllGather(Q head)→ Q(1, h*dcp/tp) → 与 `KV(seq/dcp, ceil(h_kv/tp))` 做 Attention（图注：k_up for MLA or tensor broadcast for GQA）→ O' 与 LSE → DCP Group All2All（seq allgather、head reduce-scatter）→ correct_attn → O(1, h/tp)。KV Cache 仍按 slot mapping 以 (1/d, h/tp) 的形态存放。*
 
@@ -111,13 +111,13 @@ DCP 最初由月之暗面的 ChaoHong 老师通过 `vllm#23734` 贡献进来。�
 
 纯 prefill 几乎不用动计算；一旦是 **chunked prefill**（长预填分块），当前 chunk 的 Q 还要和已经缓存的历史 KV 做注意力，就必须把「不在本卡的那部分历史」补回来。MLA 和 GQA 走了不同路径。
 
-![DCP ChunkedPrefill：MLA 路径](../slides/04_ppt_13.jpg)
+![DCP ChunkedPrefill：MLA 路径](../slides/04_ppt_13.webp)
 
 *官方课件第 13 页。当前 chunk 自己做 Attention，得到 query_O 与 query_LSE；同时对 KV Cache 做 **DCP.AG KV（沿序列维）**，再 `reorg_kvcache`，与 AllGather 过的 Q(head) 做 Attention，得到 ctx_O / ctx_LSE，最后 **merge_attn_states** 合成 O。右下角画出 workspace 里 local_gather、跨 DCP0/DCP1 的 allgather 与 reorg_kvcache。存储仍是 interleave 风格的 `(seq/dcp, h)`。*
 
 他补充：不同卡上缓存的 KV 长度可能不一样，算子又不太支持在某种格式里直接插空洞，所以会做一次 **unpad / ipad 一类操作**，把中间的 pad 去掉，变成紧密连续的格式，再和本卡 Q 算 Attention。然后 **一轮轮迭代**，得到所有上下文部分的 out 和 LSE，再与当前 Q 的结果合并，得到 MLA 的完整结果。思路是：**存储上分块，计算上仍保持对全量 KV 的计算。** `[0:20:28]`–`[0:22:00]`
 
-![DCP ChunkedPrefill：GQA 路径](../slides/04_ppt_14.jpg)
+![DCP ChunkedPrefill：GQA 路径](../slides/04_ppt_14.webp)
 
 *官方课件第 14 页。GQA 更接近 decode：存储和计算都在 KV 上做了切分。当前 chunk 先本地 Attention 得到 query_O / query_LSE；再 DCP.AllGather(Q head)，并用 **tensor broadcast** 拿到 `KV(ctx_seq/dcp, h*dcp/tp)`，算出 ctx_local_O / LSE，经 `cp_lse_ag_out_rs` 得到 ctx_O / ctx_LSE，再 `merge_attn_states`。*
 
@@ -134,17 +134,17 @@ DCP 最初由月之暗面的 ChaoHong 老师通过 `vllm#23734` 贡献进来。�
 
 ## 第 3 章 PCP：对 prefill 输入做「首尾拼接」切分 `[约 0:36:00]` – `[约 1:12:00]`
 
-![PCP 特性扉页，RFC #25749](../slides/04_ppt_15.jpg)
+![PCP 特性扉页，RFC #25749](../slides/04_ppt_15.webp)
 
 *官方课件第 15 页。vLLM PCP 特性，RFC – vllm#25749，@pisceskkk（邱纯硕 @华为昇腾）。*
 
 因果注意力下，越靠后的 token 计算量越大（要看的历史更长）。如果只按前半 / 后半切开，各 PCP rank 的负载会严重不均。因此采用 **首尾拼接**：每个 rank 拿一段「前面的 head」再加一段「后面的 tail」，让计算量尽量齐。
 
-![PCP 序列切分与 head / tail 掩码](../slides/04_ppt_17.jpg)
+![PCP 序列切分与 head / tail 掩码](../slides/04_ppt_17.webp)
 
 *官方课件第 17 页。切分逻辑在 `cp_utils.py:PCPManager` 中处理，涵盖 `query_lens`、`kv_lens`、`positions` 等序列属性，以及 `q_head_idx` / `q_tail_idx` 偏移。左侧用 chunk0–chunk5 画出不均衡的 Computational load；右侧把 query 拆成 q_head 与 q_tail，配上 `k_head_mask` / `k_tail_mask`。*
 
-![PCP size=2 时的首尾拼接示例](../slides/04_ppt_18.jpg)
+![PCP size=2 时的首尾拼接示例](../slides/04_ppt_18.webp)
 
 *官方课件第 18 页。两条长度为 8 的请求，PCP size=2。P0 被切成：rank0 拿 P0:0,1 与 P0:6,7；rank1 拿 P0:2,3 与 P0:4,5。拼起来后，rank0 上是 `P0:0 P0:1 | P0:6 P0:7`，rank1 上是 `P0:2 P0:3 | P0:4 P0:5`。P1 同样处理。这就是「首尾拼接」的最小例子。*
 
@@ -152,21 +152,21 @@ PCP size=4 时，长度为 8 的序列会被切成 4 份，每 rank 只各拿 2 
 
 ### 通信组怎么排
 
-![PCP / TP / DCP 通信组](../slides/04_ppt_16.jpg)
+![PCP / TP / DCP 通信组](../slides/04_ppt_16.webp)
 
 *官方课件第 16 页。示例 PCP size=2、TP size=4、DCP size=1，共 8 卡。公式：`rank = pcp_rank * TP + tp_rank`，`flat_idx = tp_rank * PCP + pcp_rank`，`dcp_group = floor(flat_idx / DCP)`，`dcp_local = flat_idx % DCP`，`total_ranks = PCP * TP`。蓝色虚线框是 TP 通信组，红色实线框是 DCP 通信组；还有按 tp 划分的 PCP 组（如 PCP group (tp0) = r0,r4）。PCP 组由相同 TP rank、跨 PCP 切片的卡组成。*
 
 ### Prefill / Decode / Chunked Prefill 数据流
 
-![PCP Prefill（含 MLA 与另一侧路径）](../slides/04_ppt_21.jpg)
+![PCP Prefill（含 MLA 与另一侧路径）](../slides/04_ppt_21.webp)
 
 *官方课件第 21 页。示例 PCP(tp=6, pcp=2, dcp=12, world_size=tp*pcp=12)，MLA Prefill 且不做 chunked prefill。本地只有 `K,V(seq/pcp, h_c)`，经 **PCP Group AllGather** 得到完整序列维的 KV，再 `K_up`，Q 走 `Q_up`（head-tail style）后做 Attention，输出 `O(seq/pcp, h/tp)`；KV 仍按 interleave 风格写入 Cache。右侧是另一条更「直接 AllGather KV」的示意路径。*
 
-![PCP Decode](../slides/04_ppt_22.jpg)
+![PCP Decode](../slides/04_ppt_22.webp)
 
 *官方课件第 22 页。PCP(tp=6, pcp=2, dcp=3) 的 decode：先 **Partial TP Group AllGather（q head）**，与切分后的 KVCache 做 Attention，得到 O' 与 LSE，再 **DCP Group AllGather**，并结合 **PCP AG + PartialTP A2A**，最后 `correct_attn` + PartialTP ReduceScatter，还原 `O(1, h/tp)`。图注：k_up for MLA，dcp.ag for MHA。*
 
-![PCP + chunked prefill：AllGather Q 与 AllGather KV 两条路](../slides/04_ppt_23.jpg)
+![PCP + chunked prefill：AllGather Q 与 AllGather KV 两条路](../slides/04_ppt_23.webp)
 
 *官方课件第 23 页。左边是 **AllGather Q**：把部分 Q 补成 full Q，再分别与当前 KV、历史 KV 做 Attention，用 `correct_attn` 合并。右边是 **AllGather KV**：把历史 KV 补全（可按 chunk **迭代计算** context KV，图中黑框 “iteratively compute context KV”）。他强调两条路的通信量会随序列长度翻转，需要同时保留，以便在不同长度下选更划算的一条。具体翻转点以他课上的推导 / 当时实现为准，笔记不另估一个未在课件上写出的数字。*
 
@@ -174,7 +174,7 @@ PCP size=4 时，长度为 8 的序列会被切成 4 份，每 rank 只各拿 2 
 
 ## 第 4 章 部署场景、适配进度与收益区间 `[约 1:12:00]` – `[约 1:20:00]`
 
-![DCP / PCP 适配进度表](../slides/04_ppt_25.jpg)
+![DCP / PCP 适配进度表](../slides/04_ppt_25.webp)
 
 *官方课件第 25 页。绿点=已支持，红点=未支持，黄闪=PR 适配中。请注意这是 **2026-05-30 课件口径**，合入情况后来可能已变，跟课请再对当时主线。*
 
@@ -194,7 +194,7 @@ PCP size=4 时，长度为 8 的序列会被切成 4 份，每 rank 只各拿 2 
 
 口头与表一致：通用 GQA / 部分 DeepSeek 已经可用；混合线性、V4 等当时还在路上。昇腾侧的 PCP 在这张表上更「绿」。
 
-![部署收益怎么理解](../slides/04_ppt_26.jpg)
+![部署收益怎么理解](../slides/04_ppt_26.webp)
 
 *官方课件第 26 页。*
 
@@ -213,7 +213,7 @@ PCP size=4 时，长度为 8 的序列会被切成 4 份，每 rank 只各拿 2 
 
 ## 第 5 章 优化：TPA 与动态 CP `[约 1:20:00]` – `[约 1:26:00]`
 
-![TPA 少一次 AllGather；动态 CP 按长度选路](../slides/04_ppt_28.jpg)
+![TPA 少一次 AllGather；动态 CP 按长度选路](../slides/04_ppt_28.webp)
 
 *官方课件第 28 页。*
 

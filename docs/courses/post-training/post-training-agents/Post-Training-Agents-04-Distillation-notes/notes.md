@@ -73,15 +73,15 @@
 
 ## 1. 开场与本场路线
 
-![Hosts intro](slides/00_hosts_intro.jpg)
+![Hosts intro](slides/00_hosts_intro.webp)
 
 两位主讲：**Ben**（左）与 **Sergio Paniego**（右）。这是 **Training Agents** 系列第 **2** 场直播：用 coding agent 设计、跑、监控、复盘后训练实验，同时把模型训成更好的 agent。
 
-![Title](slides/01_title_class2.jpg)
+![Title](slides/01_title_class2.webp)
 
 投影片标题页：**TRAINING AGENTS · Class 2: distillation**。
 
-![We will cover](slides/02_we_will_cover.jpg)
+![We will cover](slides/02_we_will_cover.webp)
 
 **本场覆盖**：
 
@@ -95,7 +95,7 @@
 
 ## 2. 训练三阶段与 Class 1 回顾
 
-![Training phases](slides/03_training_phases.jpg)
+![Training phases](slides/03_training_phases.webp)
 
 投影片把大模型生命周期画成三截：
 
@@ -105,7 +105,7 @@
 
 在后训练盒子下面再挂三项：**SFT**、**distillation**（本场高亮）、**RL**。口播强调：蒸馏主要发生在 **post-training**，用来把小模型「训到会按你要的方式做事」。
 
-![Where we are](slides/04_where_we_are.jpg)
+![Where we are](slides/04_where_we_are.webp)
 
 **Class 1 做到了什么**：用 agent 的 traces 做 SFT，让小模型学会 tool calls 与多轮循环。
 
@@ -118,7 +118,7 @@
 
 ## 3. 什么是蒸馏
 
-![What's distillation](slides/05_whats_distillation.jpg)
+![What's distillation](slides/05_whats_distillation.webp)
 
 示意：**TEACHER**（大、贵、慢、强）——distill→ **STUDENT**（小、便宜、快、可本地）。
 
@@ -130,7 +130,7 @@
 
 口播补充：教师 **不一定更大**——也可以是同尺寸的 **领域专家**；压缩、能力迁移、合成数据引擎，都落在「蒸馏」这个大帽子下。
 
-![Distillation attacks](slides/06_distillation_attacks.jpg)
+![Distillation attacks](slides/06_distillation_attacks.webp)
 
 投影片引用 Anthropic 公告 **Detecting and preventing distillation attacks**（画面日期 **23 Feb 2026**）。口播态度：**「蒸馏攻击」叙事偏单侧**；蒸馏是机器学习里很老的标准做法，可追溯到 **Hinton et al. 2015**（知识蒸馏 / 模型抽取相关语境）。对 API 或权重模型取 token / 输出再训另一个模型，多数时候是 **实用工程**，几乎所有实验室都会用；**不必然等于恶意**。
 
@@ -138,7 +138,7 @@
 
 ## 4. 蒸馏四轴
 
-![Four axes](slides/07_four_axes.jpg)
+![Four axes](slides/07_four_axes.webp)
 
 整场课的「坐标系」——四条双向轴（投影片手写风）：
 
@@ -155,19 +155,19 @@
 
 ## 5. 硬标签 vs 软标签；白盒 vs 黑盒；离线 vs 在线
 
-![Hard vs soft labels](slides/08_hard_vs_soft_labels.jpg)
+![Hard vs soft labels](slides/08_hard_vs_soft_labels.webp)
 
 **同一份数据，每 token 的训练信号量差很多**：
 
 - **Hard label: SFT**：目标是单个 token id；损失把全部概率压到它上，其它 token **同等错误**；
 - **Soft label: distillation**：目标是教师的 **完整下一 token 分布**；学生还学到「哪些几乎对」「哪些绝不可能」——教师的 **不确定性**。多出来的那部分常称 **dark knowledge（暗知识）**。
 
-![White-box vs black-box](slides/09_whitebox_vs_blackbox.jpg)
+![White-box vs black-box](slides/09_whitebox_vs_blackbox.webp)
 
 - **SEQUENCE KD · black-box**：教师只给文本 tokens → 学生对硬标签做交叉熵。只要能拿到字符串（含闭源 API）就能做；
 - **LOGIT KD · white-box**：教师给出完整 next-token 分布（例：`return` 之后 `s[::-1]` 0.55 / `reversed(s)` 0.25 / …）→ 学生匹配分布。需要 **开放权重 + 对齐的词表/tokenizer**（同家族也不保证 vocab 完全一致，见后文坑）。
 
-![Timing](slides/10_timing_offline_online.jpg)
+![Timing](slides/10_timing_offline_online.webp)
 
 **教师信号何时算？**
 
@@ -178,7 +178,7 @@
 
 ## 6. 象棋类比：RL / Off-policy KD / OPD
 
-![RL vs off-policy vs OPD](slides/11_rl_vs_offpolicy_vs_opd.jpg)
+![RL vs off-policy vs OPD](slides/11_rl_vs_offpolicy_vs_opd.webp)
 
 三栏类比（投影片）：
 
@@ -188,7 +188,7 @@
 | 信号 | 整盘只知输赢 | 每步都有讲解，但是 **你很少走到的局面** | 对你 **自己走错的步** 也有稠密反馈 |
 | 标签 | **on-policy · sparse** | **off-policy · dense** | **on-policy · dense** |
 
-![Distillation landscape](slides/12_distillation_landscape.jpg)
+![Distillation landscape](slides/12_distillation_landscape.webp)
 
 二维地图：
 
@@ -202,15 +202,15 @@
 
 ## 7. Off-policy 蒸馏与 GKD 旋钮
 
-![Section Off-Policy](slides/13_section_offpolicy.jpg)
+![Section Off-Policy](slides/13_section_offpolicy.webp)
 
-![Teacher writes](slides/14_offpolicy_teacher_writes.jpg)
+![Teacher writes](slides/14_offpolicy_teacher_writes.webp)
 
 金句：**The teacher writes, the student imitates.**
 
 流程（投影片）：**Prompts** → 冻结的 **TEACHER 4B** 写数据 → **Fixed dataset**（教师 tokens = 教师状态）→ **STUDENT 0.6B** 用 **forward KL / 每 token CE（软标签）** 学习。学生训练时 **不生成**；生成全是教师干的。
 
-![Upgrade of Class 1 SFT](slides/15_offpolicy_upgrade_sft.jpg)
+![Upgrade of Class 1 SFT](slides/15_offpolicy_upgrade_sft.webp)
 
 **直接升级 Class 1 的 SFT**：
 
@@ -219,7 +219,7 @@
 
 同一套 logit 信号若把 `lmbda>0` 挪到学生自己采样，就变成 on-policy 蒸馏。**只有黑盒访问时，你被卡在 sequence-level。**
 
-![One recipe: GKD](slides/16_gkd_one_recipe.jpg)
+![One recipe: GKD](slides/16_gkd_one_recipe.webp)
 
 **Generalized Knowledge Distillation（GKD）**：一个目标扫完整谱。
 
@@ -237,7 +237,7 @@
 
 ## 8. TRL 实作与 Qwen / Gemma 实验
 
-![Off-policy in TRL](slides/17_offpolicy_in_trl.jpg)
+![Off-policy in TRL](slides/17_offpolicy_in_trl.webp)
 
 最小代码心智模型（投影片；`trl.experimental.gkd`）：
 
@@ -251,9 +251,9 @@ trainer = GKDTrainer(model=student, teacher_model=teacher, args=args, ...)
 trainer.train()
 ```
 
-![Qwen off-policy sweep](slides/18_offpolicy_qwen_sweep.jpg)
+![Qwen off-policy sweep](slides/18_offpolicy_qwen_sweep.webp)
 
-![Live sweep slide](slides/18b_live_trackio_or_code.jpg)
+![Live sweep slide](slides/18b_live_trackio_or_code.webp)
 
 **示例实验（说明性小跑，非冲榜）**：
 
@@ -269,11 +269,11 @@ trainer.train()
 
 口播强调：真实场景会把 **Class 1 的 Gemma coding agent** 从更强的 **域内教师** 蒸馏下来；本场用 **同家族 Qwen3** 只是为了让白盒 logit KD 好跑（**同 vocab**）。教程 README 写明：同家族也不保证 vocab 对齐（例：Qwen2.5-0.5B 与 7B 词表可差一截）；多模态 **Gemma-4 / Qwen3.5** 的 `ForConditionalGeneration` 也不被 `GKDTrainer` 当普通 CausalLM 直接加载。
 
-![Gemma off-policy](slides/19_offpolicy_gemma_sweep.jpg)
+![Gemma off-policy](slides/19_offpolicy_gemma_sweep.webp)
 
 **Gemma 变体（off-policy）**：student `gemma-4-E2B-it` ← teacher `gemma-4-31B-it`（可 4-bit）。因多模态结构需 **单独脚本**，并对 `language_model` 子模块上 LoRA；**on-policy `generate()` 在 Gemma-4 + GKDTrainer 上会崩**，故 Gemma 线只做 off-policy 机制演示。开放教师是通才而非 pi-mono 专家 → **不是**「吊打 Class 1 闭源教师 SFT」的声明，看 held-out `eval/loss`。
 
-![HumanEval MBPP](slides/20_humaneval_mbpp.jpg)
+![HumanEval MBPP](slides/20_humaneval_mbpp.webp)
 
 **通用代码留存（Qwen，Inspect AI pass@1）**：
 
@@ -288,9 +288,9 @@ trainer.train()
 
 ## 9. On-policy 蒸馏与反向 KL
 
-![Section On-Policy](slides/21_section_onpolicy.jpg)
+![Section On-Policy](slides/21_section_onpolicy.webp)
 
-![Student writes](slides/22_onpolicy_student_writes.jpg)
+![Student writes](slides/22_onpolicy_student_writes.webp)
 
 金句：**the student writes, the teacher grades.**
 
@@ -304,24 +304,24 @@ trainer.train()
 
 口播：prefill ≠ decode；教师侧便宜。出处谱系提到 **DAgger** 与「带教师评估的迭代 SFT」；前沿配方里 **GLM-5.2、Qwen3、DeepSeek** 等都在用 on-policy 蒸馏。TRL 当前偏 **单轮**；完整多轮 agent rollout 放到后续 **GRPO / RL envs**。
 
-![TRL taxonomy](slides/23_trl_taxonomy.jpg)
+![TRL taxonomy](slides/23_trl_taxonomy.webp)
 
 TRL 方法动物园一瞥：Online（GRPO / RLOO / OnlineDPO / …）vs Offline（SFT / DPO / ORPO / …）；知识蒸馏区有 **GKD**、**MiniLLMTrainer** 等（⚡ experimental 等标记以屏幕为准）。
 
-![OPD core shift](slides/24_opd_core_shift.jpg)
+![OPD core shift](slides/24_opd_core_shift.webp)
 
 **为何对训 agent 特别有意义**：学生在 **自己的轨迹** 上学习，修复 SFT 修不了的 **复合误差**；并桥接未来 GRPO——先行动，再拿反馈。
 
-![Reverse KL](slides/25_reverse_kl.jpg)
+![Reverse KL](slides/25_reverse_kl.webp)
 
-![Live on-policy](slides/25b_live_onpolicy.jpg)
+![Live on-policy](slides/25b_live_onpolicy.webp)
 
 - **Forward KL · cover everything（mean-seeking）**：学生为了盖住教师双峰，会在教师概率≈0 的谷底仍放质量 → 「糊」；
 - **Reverse KL · commit to one mode（mode-seeking）**：学生钉住教师某一个可达峰，**尽量不在教师≈0 处泄质量** → 更适合要 **干净、可执行行为** 的 agent。
 
 口播：off-policy logit KD 常用 forward-KL；on-policy 演示常用 reverse-KL。真正调参时两者都可扫。
 
-![On-policy in TRL](slides/26_onpolicy_in_trl.jpg)
+![On-policy in TRL](slides/26_onpolicy_in_trl.webp)
 
 ```python
 from trl.experimental.gkd import GKDConfig, GKDTrainer
@@ -344,18 +344,18 @@ trainer.train()
 - 觉得 reverse-KL 太 mode-seeking、漏掉大块轨迹 → 可把 `beta` **往下拧**（更 mean-seeking / JSD）；
 - **固定数据 / 模型 / eval**，一次只动旋钮。
 
-![On-policy Qwen sweep](slides/27_onpolicy_qwen_sweep.jpg)
+![On-policy Qwen sweep](slides/27_onpolicy_qwen_sweep.webp)
 
 同一套 Qwen3-0.6B ← Qwen3-4B、pi-mono、三学习率；**`lmbda=1`**。On-policy **受生成绑定**，更慢，故用 **`max_steps` / 更小 `max_new_tokens`** 卡住单卡小时级预算。Trackio：`c2-onpolicy-trackio`；模型：`qwen3-0.6b-pimono-gkd-*`。教程示例常用 **`beta=0.5`（JSD）** 做 on-policy 扫；投影片代码示例写 **`beta=1.0`（reverse-KL）**——以你实际脚本参数为准。
 
-![MOPD and GOLD](slides/28_mopd_gold.jpg)
+![MOPD and GOLD](slides/28_mopd_gold.webp)
 
 继续推 on-policy 的两条路：
 
 - **MOPD**（Multi-teacher On-Policy Distillation）：多教师同时蒸——**TRL 尚未内建**；
 - **GOLD**（General Online Logit Distillation）：**跨 tokenizer** 对齐文本跨度再做 logit 蒸馏——TRL 有 **`gold`**，打破白盒页「必须同 tokenizer」的硬限制。
 
-![Distillation as RL](slides/29_distillation_as_rl.jpg)
+![Distillation as RL](slides/29_distillation_as_rl.webp)
 
 对照：
 
@@ -369,9 +369,9 @@ GKD 在 off/on-policy 数据之间插值，并可选散度；reverse-KL 阻止�
 
 ## 11. 自蒸馏：Earlier / Privileged / Best-samples
 
-![Section Self](slides/30_section_self.jpg)
+![Section Self](slides/30_section_self.webp)
 
-![Self-distillation three ways](slides/31_self_distillation_three.jpg)
+![Self-distillation three ways](slides/31_self_distillation_three.webp)
 
 金句：**the teacher is you.** 投影片三列（口播曾说图左右与口头命名可能对不齐，**以屏幕三列为准**）：
 
@@ -385,7 +385,7 @@ GKD 在 off/on-policy 数据之间插值，并可选散度；reverse-KL 阻止�
 
 ## 12. 蒸馏天花板与 TRL 支持一览
 
-![Ceiling is the teacher](slides/32_ceiling_is_teacher.jpg)
+![Ceiling is the teacher](slides/32_ceiling_is_teacher.webp)
 
 - **蒸馏最多对齐教师**；要超越教师，信号必须来自 **reward / 环境**，不是另一个教师；
 - 蒸馏 = 每 token 稠密目标；GRPO = 每次尝试一个稀疏标量；
@@ -393,7 +393,7 @@ GKD 在 off/on-policy 数据之间插值，并可选散度；reverse-KL 阻止�
 
 口播：自蒸馏借助特权信息 / 旧 checkpoint，有时能 **恢复或超过「当前自己」的某些能力**；但经典「强教师→弱学生」仍受教师上限约束。RL 的上限则在 **环境与奖励设计**。
 
-![Support in TRL](slides/33_support_in_trl.jpg)
+![Support in TRL](slides/33_support_in_trl.webp)
 
 | Method | Trainer（投影片） |
 | --- | --- |
@@ -408,9 +408,9 @@ GKD 在 off/on-policy 数据之间插值，并可选散度；reverse-KL 阻止�
 
 ## 13. 收束与 Q&A
 
-![Recap](slides/34_recap_links.jpg)
+![Recap](slides/34_recap_links.webp)
 
-![Live recap](slides/34b_live_recap.jpg)
+![Live recap](slides/34b_live_recap.webp)
 
 **Recap 路径**：**SFT → off-policy logit KD → on-policy GKD → self-distillation**。同一学生（coding agent），信号逐步变丰；**天花板仍是教师**。下一场：**GRPO**。
 

@@ -68,7 +68,7 @@
 
 ## 1. 开场、日程与嘉宾
 
-![标题页：Office Hours 61 与四位嘉宾](slides/01_title.jpg)
+![标题页：Office Hours 61 与四位嘉宾](slides/01_title.webp)
 
 **Saša（Sasha）** 开场：这是补齐年内缺席场次的加速排期；上周刚办过一场，本周再来。下周因美国 **Thanksgiving** 休息；年内还剩两场：
 
@@ -77,7 +77,7 @@
 | **Dec 3** | **#62**：llm-d **1.0** 深潜——面向 **agentic workloads** 的开源分布式推理 |
 | **Dec 10** | **#63**：vLLM **2026** 回顾与 **2027** roadmap（**Simon Mo**，项目联合创始人之一；Sasha 自称「全年最爱」） |
 
-![近两周更新与后续 Office Hours 一览](slides/02_whats_new_upcoming.jpg)
+![近两周更新与后续 Office Hours 一览](slides/02_whats_new_upcoming.webp)
 
 今日嘉宾：
 
@@ -91,7 +91,7 @@
 
 ## 2. vLLM 项目速览与近两周博客
 
-![vLLM 生态数据与两行上手命令](slides/03_vllm_ecosystem.jpg)
+![vLLM 生态数据与两行上手命令](slides/03_vllm_ecosystem.webp)
 
 Michael：投机解码已是生产推理里非常重要的优化，值得全员补课。先快速对齐「vLLM 是什么」：
 
@@ -104,7 +104,7 @@ Michael：投机解码已是生产推理里非常重要的优化，值得全员�
 
 ### 2.1 FlyDSL MonoKernels（AMD）
 
-![FlyDSL MonoKernels 博客封面页](slides/04_flydsl_monokernels.jpg)
+![FlyDSL MonoKernels 博客封面页](slides/04_flydsl_monokernels.webp)
 
 博客：`vllm.ai/blog/flydsl-monokernels`。
 
@@ -116,7 +116,7 @@ Michael：投机解码已是生产推理里非常重要的优化，值得全员�
 
 ### 2.2 DeepSeek-V4.1-Flash on Vera Rubin
 
-![DeepSeek-V4.1-Flash on Vera Rubin 博客页](slides/05_deepseek_v41_flash_vera_rubin.jpg)
+![DeepSeek-V4.1-Flash on Vera Rubin 博客页](slides/05_deepseek_v41_flash_vera_rubin.webp)
 
 博客：`vllm.ai/blog/deepseek-v41-flash-vera-rubin`。幻灯片标题写：**60× throughput over GB300**（以屏幕为准）。
 
@@ -134,7 +134,7 @@ Michael：投机解码已是生产推理里非常重要的优化，值得全员�
 
 ## 3. vLLM v0.34 发布要点
 
-![v0.34.0 Highlights 六宫格](slides/06_v034_release_highlights.jpg)
+![v0.34.0 Highlights 六宫格](slides/06_v034_release_highlights.webp)
 
 幻灯片头条统计（**以屏幕为准**）：
 
@@ -176,16 +176,16 @@ Michael 交棒给 Megan / Helen。
 
 ## 4. 专题交接与 Speculators 议程
 
-![今日专题：Megan Flynn 与 Helen Zhao](slides/07_special_topic_hosts.jpg)
+![今日专题：Megan Flynn 与 Helen Zhao](slides/07_special_topic_hosts.webp)
 
 - **Megan**：研究侧，讲投机解码回顾 + 新算法；
 - **Helen**：Speculators 仓库 maintainer，讲训练 tips / 优化 / demo。
 
-![Speculators GitHub 仓库页](slides/08_speculators_repo.jpg)
+![Speculators GitHub 仓库页](slides/08_speculators_repo.webp)
 
 仓库：https://github.com/vllm-project/speculators ——训练新 speculative 模型，也可对已有 speculator 做 **任务向微调**。
 
-![本场 Updates 议程五条](slides/09_agenda_updates.jpg)
+![本场 Updates 议程五条](slides/09_agenda_updates.webp)
 
 议程五条：
 
@@ -201,7 +201,7 @@ Michael 交棒给 Megan / Helen。
 
 ## 5. 投机解码怎么工作：从自回归到并行 drafting
 
-![过渡页](slides/10_section_break.jpg)
+![过渡页](slides/10_section_break.webp)
 
 ### 5.1 动机：一次只吐一个 token，却要反复搬权重
 
@@ -216,7 +216,7 @@ Michael 交棒给 Megan / Helen。
 
 ### 5.2 从 Eagle 3 到 DFlash
 
-![DFlash 结构 refresher](slides/11_dflash_refresher.jpg)
+![DFlash 结构 refresher](slides/11_dflash_refresher.webp)
 
 - 大约一年前主流仍是 **极小自回归 draft**（如 **Eagle 3**：也是小 LLM，只是便宜）；
 - **DFlash** 受 **diffusion** 启发：从大 verifier 抽 context features，经小投影注入 **KV cache**；再喂入一块 **mask tokens**，走过约 **5–6** 层，**并行**吐出约 **8** 个 token；
@@ -226,7 +226,7 @@ Michael 交棒给 Megan / Helen。
 
 ## 6. 「鸭叫—牛叫」问题与两条修复路线
 
-![相干路径：鸭 quack vs 牛 moo](slides/12_coherent_paths_quack_moo.jpg)
+![相干路径：鸭 quack vs 牛 moo](slides/12_coherent_paths_quack_moo.webp)
 
 并行出块的结构性问题：例如位置 **6** 能通过 **hidden states / attention**「看见」位置 **1** 在想什么，但 **不知道位置 1 最终选定了哪个离散 token**。
 
@@ -237,14 +237,14 @@ Megan 用 **Old MacDonald** 类比：两条几乎同样可能的路径——
 
 并行采样时，若没把「前面已经选定 duck」告诉后面，就可能拼出无意义的 **「quack moo」**。
 
-![如何修复 Quack-Moo：头 vs backbone](slides/13_fix_quack_moo.jpg)
+![如何修复 Quack-Moo：头 vs backbone](slides/13_fix_quack_moo.webp)
 
 两条修复路线（屏幕）：
 
 1. **在末端加 head**：对 logits（及可选 hidden states）做后处理，选更相干的路径；  
 2. **给 drafter backbone 加更多上下文信息**：让层内就知道「前面选了谁」。
 
-![增加 Selector Head 或 Refinement 的方法族](slides/14_selector_head_methods.jpg)
+![增加 Selector Head 或 Refinement 的方法族](slides/14_selector_head_methods.webp)
 
 先讲「末端选择器 / 精炼」一族；再讲改 backbone 一族。
 
@@ -252,7 +252,7 @@ Megan 用 **Old MacDonald** 类比：两条几乎同样可能的路径——
 
 ## 7. DSpark：低秩 Markov + 置信度头
 
-![DSpark 核心 idea](slides/15_dspark_idea.jpg)
+![DSpark 核心 idea](slides/15_dspark_idea.webp)
 
 **DSpark**（已落地 **Landed**）：团队目前 **支持最好、研究最多** 的方法。
 
@@ -261,7 +261,7 @@ Megan 用 **Old MacDonald** 类比：两条几乎同样可能的路径——
 
 ### 7.1 全矩阵太大
 
-![词表平方参数爆炸对照表](slides/16_dspark_vocab_table.jpg)
+![词表平方参数爆炸对照表](slides/16_dspark_vocab_table.webp)
 
 问题：完整 Markov 矩阵参数量 = **V²**。屏幕表（RedHatAI DSpark）：
 
@@ -277,9 +277,9 @@ Megan 用 **Old MacDonald** 类比：两条几乎同样可能的路径——
 
 ### 7.2 低秩表示 + 置信度头
 
-![低秩 Markov 示意](slides/17_dspark_low_rank_markov.jpg)
+![低秩 Markov 示意](slides/17_dspark_low_rank_markov.webp)
 
-![联合训练 CE + BCE](slides/18_dspark_confidence_head.jpg)
+![联合训练 CE + BCE](slides/18_dspark_confidence_head.webp)
 
 机制概要：
 
@@ -296,7 +296,7 @@ Megan 用 **Old MacDonald** 类比：两条几乎同样可能的路径——
 
 ### 7.3 模型卡结果与合作
 
-![DSpark 近期 mean acceptance length](slides/19_dspark_model_card_results.jpg)
+![DSpark 近期 mean acceptance length](slides/19_dspark_model_card_results.webp)
 
 屏幕表是 **mean acceptance length（tokens）**，**不是 speedup**：
 
@@ -313,7 +313,7 @@ Megan 用 **Old MacDonald** 类比：两条几乎同样可能的路径——
 - Kimi K3.1 Pro **BEAM 1M**：**2.765** tokens（700 prompts）；  
 - GLM-5.3：在 **524K–1M** 桶 **4.29** tokens（MRCR 2-needle；19 requests）。
 
-![与 Inferact 合作的 Kimi K3.1 DSpark](slides/20_dspark_kimi_k31.jpg)
+![与 Inferact 合作的 Kimi K3.1 DSpark](slides/20_dspark_kimi_k31.webp)
 
 最近与 **Inferact** 合作，用 Speculators 为 **Kimi K3.1** 训练 DSpark（模型卡：`Inferact/Kimi-K3.1-Pro-DSpark`）；观感略优于纯 DFlash。更多模型在 Speculators / RedHatAI 合集里。
 
@@ -325,9 +325,9 @@ Megan：一共要过 **六种** 方法，后面只能极短 overview；若对未
 
 ### 8.1 XPress（已落地）
 
-![XPress idea：并行 refiner](slides/21_xpress_idea.jpg)
+![XPress idea：并行 refiner](slides/21_xpress_idea.webp)
 
-![XPress 结构细节](slides/22_xpress_architecture.jpg)
+![XPress 结构细节](slides/22_xpress_architecture.webp)
 
 - 仍在 **DFlash backbone** 末端加 head；  
 - 取出 base logits（即将选哪些 token）与 hidden states，经 **parallel refiner**（自有紧凑 embedding）在位置间混合，**迭代修正 logits** 走向更相干路径；  
@@ -337,9 +337,9 @@ Megan：一共要过 **六种** 方法，后面只能极短 overview；若对未
 
 ### 8.2 LiLiCorr（Coming Soon）
 
-![LiLiCorr idea](slides/23_lilicorr_idea.jpg)
+![LiLiCorr idea](slides/23_lilicorr_idea.webp)
 
-![LiLiCorr 候选格与 pairwise scores](slides/24_lilicorr_architecture.jpg)
+![LiLiCorr 候选格与 pairwise scores](slides/24_lilicorr_architecture.webp)
 
 - 用 **小 transformer** 对 **top-k** 候选打分，选出相干路径；  
 - 从 backbone 的 logits + hidden 建 **candidate lattice** → 小 transformer → **pairwise scores**（「若选了词 A，下一词 B 有多合理？」）；  
@@ -352,17 +352,17 @@ Megan：一共要过 **六种** 方法，后面只能极短 overview；若对未
 
 ## 9. 改 backbone：DFlash 2、DSpine、H-Spec
 
-![改 backbone 的方法族总览](slides/25_backbone_change_methods.jpg)
+![改 backbone 的方法族总览](slides/25_backbone_change_methods.webp)
 
-![再温习 DFlash：mask block + 双向注意力](slides/26_dflash_refresher_again.jpg)
+![再温习 DFlash：mask block + 双向注意力](slides/26_dflash_refresher_again.webp)
 
 DFlash  refresher：target 特征注入 KV；一块 mask tokens；**双向注意力**过约五层。位置 6 能「注意」到位置 1 的表示，但 **没有直接注入最终离散选择**。
 
 ### 9.1 DFlash 2（已落地）
 
-![DFlash 2：卷积 + 兼容性打分头](slides/27_dflash2_idea.jpg)
+![DFlash 2：卷积 + 兼容性打分头](slides/27_dflash2_idea.webp)
 
-![DFlash 2 结构](slides/28_dflash2_architecture.jpg)
+![DFlash 2 结构](slides/28_dflash2_architecture.webp)
 
 原 DFlash 团队迭代：
 
@@ -372,9 +372,9 @@ DFlash  refresher：target 特征注入 KV；一块 mask tokens；**双向注意
 
 ### 9.2 DSpine（Coming Soon）
 
-![DSpine：用 LM head / codebook 提示将选 token](slides/29_dspine_idea.jpg)
+![DSpine：用 LM head / codebook 提示将选 token](slides/29_dspine_idea.webp)
 
-![Re-embed 太贵 → PCA 降维 codebook](slides/30_dspine_reembed_cost.jpg)
+![Re-embed 太贵 → PCA 降维 codebook](slides/30_dspine_reembed_cost.webp)
 
 - 想法：让各层「提前知道」hidden 对应哪个 token——从原 embedding 建 **codebook**，每层注入；  
 - 若每层做全词表 re-embed **极贵**；他们用对全 vocab 的 **PCA** 降维 codebook，使每层查找可负担；  
@@ -382,11 +382,11 @@ DFlash  refresher：target 特征注入 KV；一块 mask tokens；**双向注意
 
 ### 9.3 H-Spec（Coming Soon，Red Hat 实习产出）
 
-![H-Spec：复用 verifier KV + Mamba-2](slides/31_hspec_idea.jpg)
+![H-Spec：复用 verifier KV + Mamba-2](slides/31_hspec_idea.webp)
 
-![H-Spec backbone 结构](slides/32_hspec_backbone.jpg)
+![H-Spec backbone 结构](slides/32_hspec_backbone.webp)
 
-![H-Spec 吞吐—交互性曲线](slides/33_hspec_throughput.jpg)
+![H-Spec 吞吐—交互性曲线](slides/33_hspec_throughput.webp)
 
 - 作者背景：Red Hat 实习生 **Wei Fan** 等工作；  
 - 痛点：DFlash 系自带 **独立 KV cache**，长上下文时额外成本高；  
@@ -398,7 +398,7 @@ DFlash  refresher：target 特征注入 KV；一块 mask tokens；**双向注意
 
 ## 10. 算法路线图与社区号召
 
-![Roadmap：每周新方法与三份 PR](slides/34_roadmap.jpg)
+![Roadmap：每周新方法与三份 PR](slides/34_roadmap.webp)
 
 屏幕 / 口播：
 
@@ -413,11 +413,11 @@ DFlash  refresher：target 特征注入 KV；一块 mask tokens；**双向注意
 
 ## 11. 训练 tips：Muon、SWA、hidden-states、regen-data、D-PACE、adaptive
 
-![Tips, Tricks & Lessons Learned 分隔页](slides/35_tips_tricks_title.jpg)
+![Tips, Tricks & Lessons Learned 分隔页](slides/35_tips_tricks_title.webp)
 
 ### 11.1 Muon vs AdamW
 
-![Muon 与 AdamW 在两模型上的 LR–KL 曲线](slides/36_muon_vs_adamw.jpg)
+![Muon 与 AdamW 在两模型上的 LR–KL 曲线](slides/36_muon_vs_adamw.webp)
 
 - 扫描优化器后：**Muon** 在更低 **KL-loss**、更好 speculator 上整体明显优于 **AdamW**；  
 - 图示 **Qwen3-8B DFlash** 与 **Laguna-XS.2 DFlash**：Muon 在更宽 LR 范围内稳住更低 loss；AdamW 常在某个 sweet spot 后回升；  
@@ -425,7 +425,7 @@ DFlash  refresher：target 特征注入 KV；一块 mask tokens；**双向注意
 
 ### 11.2 SWA vs Full Attention（长上下文）
 
-![滑动窗口注意力保住长上下文接受长度](slides/37_swa_vs_full_attention.jpg)
+![滑动窗口注意力保住长上下文接受长度](slides/37_swa_vs_full_attention.webp)
 
 长期反馈：模型在 **超长上下文 agentic** 场景接受率掉得厉害。假设：**Sliding Window Attention（SWA）** 能缓解——实验确认。
 
@@ -435,11 +435,11 @@ DFlash  refresher：target 特征注入 KV；一块 mask tokens；**双向注意
 
 ### 11.3 Hidden-states 层选择
 
-![层选择几乎无差的一组曲线](slides/38_hidden_states_layer_selection_1.jpg)
+![层选择几乎无差的一组曲线](slides/38_hidden_states_layer_selection_1.webp)
 
-![Laguna 等「怪模型」上后几层更好](slides/39_hidden_states_layer_selection_2.jpg)
+![Laguna 等「怪模型」上后几层更好](slides/39_hidden_states_layer_selection_2.webp)
 
-![层选择差异可达的显著幅度](slides/40_hidden_states_layer_selection_3.jpg)
+![层选择差异可达的显著幅度](slides/40_hidden_states_layer_selection_3.webp)
 
 高频问题：从 verifier 抽 hidden 时 **选哪几层**？
 
@@ -451,9 +451,9 @@ DFlash  refresher：target 特征注入 KV；一块 mask tokens；**双向注意
 
 ### 11.4 Regen-data distillation
 
-![用更大同族模型再生数据](slides/41_regen_data_distillation_1.jpg)
+![用更大同族模型再生数据](slides/41_regen_data_distillation_1.webp)
 
-![在 GPT 120B / 20B 等上的类似现象](slides/42_regen_data_distillation_2.jpg)
+![在 GPT 120B / 20B 等上的类似现象](slides/42_regen_data_distillation_2.webp)
 
 - 若小模型本身像是从同族大模型 **蒸馏** 出来的：用 **大模型重新生成（regen）的数据** 训小模型的 drafter，常能涨点；  
 - 例：用更大模型（口播提到约 **35B** 一档）再生数据再训；在 **GPT 120B / GPT 20B** 组合上也看到类似；  
@@ -461,7 +461,7 @@ DFlash  refresher：target 特征注入 KV；一块 mask tokens；**双向注意
 
 ### 11.5 D-PACE：不要和 DSpark 默认叠
 
-![D-PACE 在 DSpark 上全面回归](slides/43_dpace.jpg)
+![D-PACE 在 DSpark 上全面回归](slides/43_dpace.webp)
 
 - **D-PACE** 在 **DFlash / DFlash 2** 上曾表现不错；  
 - 与 **DSpark** 叠在一起时，**各类任务全面回归**（相对普通 CE + 相关 TV/KL 损失）；  
@@ -469,7 +469,7 @@ DFlash  refresher：target 特征注入 KV；一块 mask tokens；**双向注意
 
 ### 11.6 Adaptive speculative decoding / verification
 
-![Adaptive verification 的吞吐—交互性 Pareto](slides/44_adaptive_spec_decoding.jpg)
+![Adaptive verification 的吞吐—交互性 Pareto](slides/44_adaptive_spec_decoding.webp)
 
 - 思想源自 DSpark **confidence head**：投机解码是用算力换速度；在 **高并发、已算力打满** 时，固定投机甚至可能 **有害**；  
 - 目标：让投机解码能 **安全默认打开**；  
@@ -481,22 +481,22 @@ DFlash  refresher：target 特征注入 KV；一块 mask tokens；**双向注意
 
 ## 12. 训练优化：量化状态、Mooncake、fused loss、离线小优化
 
-![Training optimization 分隔页](slides/45_training_optimization_title.jpg)
+![Training optimization 分隔页](slides/45_training_optimization_title.webp)
 
 Helen：GPU 小时很贵，要让训练 **更省显存、更快**。
 
 ### 12.1 量化 hidden states（离线）
 
-![INT8 等量化 hidden 几乎无损](slides/46_quantized_hidden_states_1.jpg)
+![INT8 等量化 hidden 几乎无损](slides/46_quantized_hidden_states_1.webp)
 
-![存储减半的直观对比](slides/47_quantized_hidden_states_2.jpg)
+![存储减半的直观对比](slides/47_quantized_hidden_states_2.webp)
 
 - 若能预先抽出 hidden 存盘：**量化 hidden states** 可大幅砍存储；  
 - **INT8** 几乎 **lossless**，可视为「免费减半」；更激进量化可能有轻微损失。
 
 ### 12.2 Mooncake：跨节点给万亿 verifier 传 hidden
 
-![Mooncake zero-copy 与 async 时序](slides/48_mooncake_zero_copy.jpg)
+![Mooncake zero-copy 与 async 时序](slides/48_mooncake_zero_copy.webp)
 
 痛点：为 **Kimi K3** 这类 **万亿参数** 训 drafter——verifier 单卡 / 单节点塞不下，需要 **多节点 serve**，trainer 在另一节点，双方要共享 hidden（drafter 以 verifier hidden 为条件）。
 
@@ -521,7 +521,7 @@ Helen：GPU 小时很贵，要让训练 **更省显存、更快**。
 
 ### 12.3 Fused-loss：别物化整表 vocab logits
 
-![Fused-linear loss：13.9GB → 2.2GB](slides/49_fused_loss_optimization.jpg)
+![Fused-linear loss：13.9GB → 2.2GB](slides/49_fused_loss_optimization.webp)
 
 DFlash 族训练要算巨大中间张量。口播例：约 **124** 个 anchor × block **16** → 约 **16k × V** 的矩阵，若完整物化再反传，显存爆炸。
 
@@ -538,7 +538,7 @@ DFlash 族训练要算巨大中间张量。口播例：约 **124** 个 anchor ×
 
 ### 12.4 离线小优化 + agent 循环
 
-![Offline Optimization 页](slides/50_offline_optimization.jpg)
+![Offline Optimization 页](slides/50_offline_optimization.webp)
 
 还有一堆边角优化：团队甚至用 **agent 循环**自动抠训练效率——Helen 认为这是 agentic 工具的有趣用法。
 
@@ -546,7 +546,7 @@ DFlash 族训练要算巨大中间张量。口播例：约 **124** 个 anchor ×
 
 ## 13. 未来工作与资源入口
 
-![Future work 三块](slides/51_future_work.jpg)
+![Future work 三块](slides/51_future_work.webp)
 
 1. **Modular Training**  
    - 算法爆炸且彼此共享大量组件 → 从「按算法竖井」转向 **模块化**；  
@@ -555,7 +555,7 @@ DFlash 族训练要算巨大中间张量。口播例：约 **124** 个 anchor ×
 2. **Open Research Hub**：文档站点公开 ablation / 结果，欢迎社区贴实验、提问、新算法。  
 3. **Finetune Recipe**：继续加强面向 **agentic** 场景的微调配方。
 
-![Learn More and Get Involved](slides/53_learn_more.jpg)
+![Learn More and Get Involved](slides/53_learn_more.webp)
 
 入口汇总（屏幕）：
 
@@ -564,7 +564,7 @@ DFlash 族训练要算巨大中间张量。口播例：约 **124** 个 anchor ×
 - SIG：**每周四 15:30 ET**（本场 Office Hours 之后）  
 - HF Collection：https://huggingface.co/collections/RedHatAI/speculator-models  
 
-![Keep building with us](slides/54_keep_building.jpg)
+![Keep building with us](slides/54_keep_building.webp)
 
 常规号召：评论/审 PR、参与 RFC、找 good first issue；加入 `slack.vllm.ai`；订阅 Red Hat AI Developer Newsletter；使用 Red Hat AI learning hub。
 
@@ -572,13 +572,13 @@ DFlash 族训练要算巨大中间张量。口播例：约 **124** 个 anchor ×
 
 ## 14. Live demo：DFlash 2 并排对照
 
-![Demo 分隔页](slides/52_demo_title.jpg)
+![Demo 分隔页](slides/52_demo_title.webp)
 
 Helen：Speculators 团队的 Office Hours **不会不做 demo**。
 
-![并排解码进行中：右侧 DFlash2 已完成](slides/57_demo_side_by_side_mid.jpg)
+![并排解码进行中：右侧 DFlash2 已完成](slides/57_demo_side_by_side_mid.webp)
 
-![并排接近结束时的对照](slides/58_demo_side_by_side_done.jpg)
+![并排接近结束时的对照](slides/58_demo_side_by_side_done.webp)
 
 设置（口播 + 画面）：
 
@@ -599,7 +599,7 @@ Helen：Speculators 团队的 Office Hours **不会不做 demo**。
 
 随后导向仓库：**请 star**、来 Slack 提问、周四 SIG 带结果来、试用 HF 上「可能是最多」的公开 speculator 合集。
 
-![Thank you — see you on December 3](slides/55_thank_you.jpg)
+![Thank you — see you on December 3](slides/55_thank_you.webp)
 
 ---
 

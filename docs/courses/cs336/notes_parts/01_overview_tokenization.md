@@ -66,7 +66,7 @@
 
 课堂上的机位是教室实拍：Percy 站在讲台前，身后白板，右侧投影正在打开可执行讲义的 `welcome()`，标题为 **CS336: Language Models From Scratch (Spring 2026)**。教学团队的照片会出现在讲义里；本讲前一两分钟以教室画面为主，之后多数时间是讲义的全屏录屏。
 
-![开场：Percy 在讲台前，右侧投影显示 CS336 标题](../slides/01/01-00-00-10.jpg)
+![开场：Percy 在讲台前，右侧投影显示 CS336 标题](../slides/01/01-00-00-10.webp)
 
 *`[0:00:10]` 教室机位。投影上可见 `def welcome():` 和标题 “CS336: Language…”。白板左上角有手写的不等式，与本讲内容无关。*
 
@@ -98,7 +98,7 @@
 - 大约 **2018** 年前后：人们下载预训练模型（例如 **BERT**）再微调。
 - **今天**：很多人只靠 **prompt 一个 API 模型**（GPT / Claude / Gemini 这类）就能开展工作。
 
-![讲义：为什么开这门课，以及 2016 / 2018 / 今天三条时间线](../slides/01/01-00-04-52.jpg)
+![讲义：为什么开这门课，以及 2016 / 2018 / 今天三条时间线](../slides/01/01-00-04-52.webp)
 
 *`[0:04:52]` 函数 `why_this_course_exists()`。屏幕精确年份是 **2016**（自己实现并训练）、**2018**（下载 BERT 等模型再微调）、**Today**（prompt GPT / Claude / Gemini 这类 API 模型）。高亮行是课程哲学：**understanding via building**。上面两条要点写明：这些抽象是 leaky 的（和编程语言或操作系统不同）；仍然有需要把整栈拆开的基础研究。*
 
@@ -119,7 +119,7 @@ Prompting 本身没有错，而且可以做出很厉害的事情。抽象层级�
 - **2023**：GPT-4 据称训练成本约 **1 亿美元（$100M）**。Percy 补充，现在的成本「可能到 10 亿美元量级」，但他明确说这是 **推测**。
 - **2025**：xAI 为训练 Grok 建了约 **23 万块 GPU** 的集群。
 
-![产业化：工厂配图，以及 GPT-4 约 1 亿美元、xAI 23 万 GPU 两条](../slides/01/01-00-05-12.jpg)
+![产业化：工厂配图，以及 GPT-4 约 1 亿美元、xAI 23 万 GPU 两条](../slides/01/01-00-05-12.webp)
 
 *`[0:05:12]` 小节标题 “The industrialization of language models”（屏幕上方是工厂夜景）。屏幕原文：2023 年 GPT-4 supposedly cost **$100M** to train；2025 年 xAI builds cluster with **230K GPUs** for training Grok。口播补充「现在可能到 10 亿美元量级」是推测，屏幕只写了 $100M 和 230K GPUs。*
 
@@ -127,7 +127,7 @@ Prompting 本身没有错，而且可以做出很厉害的事情。抽象层级�
 
 更麻烦的是：**没有公开细节** 说明这些模型是怎么建出来的。他引用 2023 年 GPT-4 论文的说法：出于竞争环境和安全考虑，他们不会分享模型如何构建。所以这些前沿模型在某种意义上 **超出了课堂能直接触及的范围**。`[0:05:18]`–`[0:05:38]`
 
-![GPT-4 技术报告中关于不公开架构与训练细节的段落](../slides/01/01-00-05-30.jpg)
+![GPT-4 技术报告中关于不公开架构与训练细节的段落](../slides/01/01-00-05-30.webp)
 
 *`[0:05:30]` 屏幕引用 OpenAI+ 2023 的 GPT-4 technical report 第 2 节 “Scope and Limitations of this Technical Report”。高亮句写明：考虑到竞争环境和像 GPT-4 这样大规模模型的安全含义，**本报告不再提供关于架构（包括模型规模）、硬件、训练算力、数据构建、训练方法等的进一步细节**。讲义随后变灰的两行是：Frontier models are out of reach for us；我们可以建小于 **1B** 参数的小模型，但它们未必有代表性。*
 
@@ -137,7 +137,7 @@ Prompting 本身没有错，而且可以做出很厉害的事情。抽象层级�
 
 **例子 1：计算花在哪里会随规模变化。** `[0:05:54]`–`[0:06:33]` 后面几讲会系统做 FLOP 核算。屏幕展示的是 Stephen Roller（@stephenroller）2022 年 10 月 11 日的一条帖子，表格头是 OPT setups，按模型规模列出一次 update 的 FLOPs 以及 MHA / FFN / attn / logit 的占比。
 
-![随规模变化：FFN 与 attention 所占 FLOPs 的对照表](../slides/01/01-00-06-10.jpg)
+![随规模变化：FFN 与 attention 所占 FLOPs 的对照表](../slides/01/01-00-06-10.webp)
 
 *`[0:06:10]` 标题：“Example 1: fraction of FLOPs spent in attention versus MLP changes with scale.” 表中 **760M** 这一行：FFN **44%**，attn **14.8%**，MHA **35%**，logit **5.8%**，FLOPs/update **4.3E+15**。**175B** 这一行：FFN **80%**，attn **3.3%**，MHA **17%**，logit **0.3%**，FLOPs/update **2.4E+18**。中间若干档（1.3B、2.7B、6.7B、13B、30B、66B）FFN 占比从 51% 一路升到 77%。口播说的「小尺度约 44%、175B 约 80%」与表格一致，笔记以屏幕为准。*
 
@@ -145,7 +145,7 @@ Prompting 本身没有错，而且可以做出很厉害的事情。抽象层级�
 
 **例子 2：能力随规模涌现。** `[0:06:33]`–`[0:07:09]` 很早以前就观察到：在许多任务上，零样本 / 少样本在小模型上几乎看不出效果，到达某个临界规模后才突然变好。屏幕引用的是 **Wei+ 2022** 的图。
 
-![Wei+ 2022：多种任务上准确率随训练 FLOPs 突然上升](../slides/01/01-00-06-48.jpg)
+![Wei+ 2022：多种任务上准确率随训练 FLOPs 突然上升](../slides/01/01-00-06-48.webp)
 
 *`[0:06:48]` 八张子图，横轴是 Model scale（training FLOPs），大约从 \(10^{18}\) 到 \(10^{24}\)。图例：LaMDA、GPT-3、Gopher、Chinchilla、PaLM，以及红色虚线 Random。任务包括 (A) Mod. arithmetic、(B) IPA transliterate、(C) Word unscramble、(D) Persian QA、(E) TruthfulQA、(F) Grounded mappings、(G) Multi-task NLU、(H) Word in context。多数任务在较小 FLOPs 上贴近随机基线，到更大尺度才陡升；也有个别任务（如 Word in context）在很大范围内接近一条平线。*
 
@@ -161,7 +161,7 @@ Prompting 本身没有错，而且可以做出很厉害的事情。抽象层级�
 2. **Mindset（心态 / 方法论）**：你怎么着手去建一个语言模型。这门课会强调把硬件榨干净、认真对待缩放。
 3. **Intuitions（直觉）**：哪些数据或建模决策会带来好的性能。
 
-![三类可迁移知识：Mechanics、Mindset、Intuitions](../slides/01/01-00-07-45.jpg)
+![三类可迁移知识：Mechanics、Mindset、Intuitions](../slides/01/01-00-07-45.webp)
 
 *`[0:07:45]` 标题：“What can we learn in this class that transfers to frontier models”。三条定义与口播一致。屏幕接着写（此时还是浅色）：We can teach mechanics and mindset (these do transfer)；We can only **partially** teach intuitions (do not necessarily transfer across scales)。上方露出 Wei+ 2022 图的下半截。*
 
@@ -173,7 +173,7 @@ Prompting 本身没有错，而且可以做出很厉害的事情。抽象层级�
 
 著名例子：**Noam Shazeer** 引入 **SwiGLU** 激活函数的那篇论文。Percy 读了结论里非常坦诚的最后一句：他们 **不提供解释**，把这些架构的成功归因于 **divine benevolence（神圣的仁慈）**。屏幕上会给出这句话的截图。这就是必须靠经验积累的那一类知识。`[0:08:49]`–`[0:09:15]`
 
-![Shazeer 2020 结论中被划出的 “divine benevolence” 一句](../slides/01/01-00-09-15.jpg)
+![Shazeer 2020 结论中被划出的 “divine benevolence” 一句](../slides/01/01-00-09-15.webp)
 
 *`[0:09:15]` 屏幕原文（Shazeer 2020，第 4 节 Conclusions）被划出的句子是：**“We offer no explanation as to why these architectures seem to work; we attribute their success, as all else, to divine benevolence.”** 上面写着：有些设计决策目前还无法证成，只是来自实验。再往下已经露出下一节标题 The bitter lesson。*
 
@@ -200,7 +200,7 @@ Prompting 本身没有错，而且可以做出很厉害的事情。抽象层级�
 
 屏幕上的论文条目是 **Hernandez 2020**：Danny Hernandez、Tom B. Brown，*Measuring the Algorithmic Efficiency of Neural Networks*（2020-05-08，arXiv:2005.04305）。口播说「OpenAI 2020 年的一篇论文」，作者之一确是 Tom B. Brown；笔记以屏幕上的 **Hernandez 2020 / 44x** 为准。
 
-![苦涩的教训：accuracy = efficiency × resources，以及 Hernandez 2020 的 44 倍](../slides/01/01-00-10-32.jpg)
+![苦涩的教训：accuracy = efficiency × resources，以及 Hernandez 2020 的 44 倍](../slides/01/01-00-10-32.webp)
 
 *`[0:10:32]` 屏幕写明错误理解与正确理解，以及公式 **accuracy = efficiency x resources**。高亮行：[Hernandez 2020] showed **44x** algorithmic efficiency on ImageNet between 2012 and 2019。浏览器状态栏可见 https://arxiv.org/abs/2005.04305。上一行强调：效率在更大规模上反而重要得多（can't afford to be wasteful）。*
 
@@ -225,7 +225,7 @@ Prompting 本身没有错，而且可以做出很厉害的事情。抽象层级�
 - 同样源于机器翻译、建立在 attention 之上的 **Transformer**；
 - 以及把模型做大时的 **mixture of experts**、**模型并行** 等系统和优化器想法。`[0:12:13]`–`[0:13:18]`
 
-![前神经网络时期与 2010 年代的神经元件清单](../slides/01/01-00-12-48.jpg)
+![前神经网络时期与 2010 年代的神经元件清单](../slides/01/01-00-12-48.webp)
 
 *`[0:12:48]` 函数 `current_lm_landscape()`。屏幕上的条目与引用（当时高亮到 Seq2Seq，后面几条随后逐步点亮）是：Shannon 1950；N-gram（机器翻译和语音识别）；LSTM（Hochreiter+ 1997）；第一个神经语言模型（Bengio+ 2003）；Sequence-to-sequence（Sutskever+ 2014）；Adam（Kingma+ 2014）；Attention（Bahdanau+ **2014**，不是字幕里有时听到的 2015）；Transformer（Vaswani+ 2017）；Mixture of experts（Shazeer+ 2017）；Model parallelism（Huang+ 2018，Rajbhandari+ 2019，Shoeybi+ 2019）。*
 
@@ -233,7 +233,7 @@ Prompting 本身没有错，而且可以做出很厉害的事情。抽象层级�
 
 **2010 年代末的早期基础模型，以及随后对缩放的拥抱。** 屏幕把这一段写得很清楚：
 
-![早期基础模型与 Embracing scaling：T5、GPT-2/3、PaLM、Chinchilla](../slides/01/01-00-13-55.jpg)
+![早期基础模型与 Embracing scaling：T5、GPT-2/3、PaLM、Chinchilla](../slides/01/01-00-13-55.webp)
 
 *`[0:13:55]` Early foundation models (late 2010s)：**ELMo**（用 LSTM 预训练，微调提升下游任务，Peters+ 2018）；**BERT**（用 Transformer 预训练，Devlin+ 2018）；Google 的 **T5（11B）**：把一切都做成 text-to-text（Raffel+ 2019）。这就是口播里「已经在预示 prompt 进、回复出」的那篇 Google 工作。Embracing scaling：**GPT-2（1.5B）**，流畅文本、零样本的早期迹象（Radford+ 2019）；**Scaling laws**（Kaplan+ 2020）；**GPT-3（175B）**，in-context learning（Brown+ 2020）；Google 的 **PaLM（540B）**：规模很大，但 **undertrained**（Chowdhery+ 2022）；DeepMind 的 **Chinchilla（70B）**：compute-optimal scaling laws（Hoffmann+ 2022）。*
 
@@ -253,7 +253,7 @@ GPT-3 对很多人是一记醒钟，于是出现一批早期复制尝试：
 
 **最近三年开放模型生态大变。** Meta 以 **Llama / Llama 2 / Llama 3** 带路；**Mistral** 加入；然后是一整批中国模型。他点名大家耳熟能详的 **DeepSeek** 和 **Qwen**，并说 ByteDance、Tencent 等也有产品，完整名单很难跟得上，以屏幕上的列表为准。现在已经有 **开放权重模型接近闭源模型**——具体谁领先取决于你问谁、用什么基准，但它们已经非常能打，并在工业界被广泛使用。`[0:15:35]`–`[0:16:25]`
 
-![开放权重模型清单，以及弹出的 DeepSeek-V3.2 论文卡片](../slides/01/01-00-16-00.jpg)
+![开放权重模型清单，以及弹出的 DeepSeek-V3.2 论文卡片](../slides/01/01-00-16-00.webp)
 
 *`[0:16:00]` “Credible open-weight models (weights + paper)” 下列出 Meta 的 Llama、Mistral、DeepSeek 等（屏幕上还有多条引用链接）。当时弹出的论文卡片是 *DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models*，日期 **2025-12-02**。再往后的屏幕还列出了 Alibaba 的 **Qwen**、Moonshot 的 **Kimi**、Z.ai 的 **GLM**、MiniMax、Xiaomi 的 **MIMO**，并写 These models are approaching closed models。完整名单以屏幕为准，口播说「很难跟得上」。*
 
@@ -286,7 +286,7 @@ GPT-3 对很多人是一记醒钟，于是出现一批早期复制尝试：
 
 同一屏上还收束了「语言模型是什么」的演变：2020（GPT-3）是 you prompt；2022（ChatGPT）是 you talk to；**2026（agents）** 是 something that acts autonomously。并写明：基本盘仍是 attention、kernels、optimization；变的是规格（更长上下文，推理效率更重要）。
 
-![可执行讲义的定义，以及可见的一段演示循环](../slides/01/01-00-19-50.jpg)
+![可执行讲义的定义，以及可见的一段演示循环](../slides/01/01-00-19-50.webp)
 
 *`[0:19:50]` 函数 `what_is_this_program()`。屏幕定义：This is an *executable lecture*，a program whose execution delivers the content of a lecture。它可以查看并运行代码（everything is code），示例是 `total = 0` 再对 `[1, 2, 3]` 累加；也可以看到讲义的层次结构。下一函数 `course_logistics()` 已经露出课程网站地址 **https://stanford-cs336.github.io/spring2026/**。口播说的是 cs336.stanford.edu，两个入口都指向这门课，笔记把屏幕上的 URL 一并记下。*
 
@@ -298,7 +298,7 @@ GPT-3 对很多人是一记醒钟，于是出现一批早期复制尝试：
 
 `[0:20:03]` 进入 logistics。所有信息在网站 **cs336.stanford.edu**。这是一门 **5 个学分（5-unit）** 的课，有 **五次作业**，强度很大。他引用一条学生评价：有人觉得 **第一次作业大约相当于 CS 224n 的全部五次作业外加期末项目**。Percy 说也有人觉得这是夸张，但宁可把工作量估计得保守一些。`[0:20:14]`–`[0:20:54]`
 
-![课站地址、5 学分，以及 2024 春季评教中关于作业 1 工作量的原话](../slides/01/01-00-20-38.jpg)
+![课站地址、5 学分，以及 2024 春季评教中关于作业 1 工作量的原话](../slides/01/01-00-20-38.webp)
 
 *`[0:20:38]` 屏幕写：This is a 5-unit class。评教摘录来自 **Spring 2024 course evaluation**，原文是：*The entire assignment was approximately the same amount of work as all 5 assignments from CS 224n plus the final project. And that's just the first homework assignment.* 页面顶部的课程信息地址是 https://stanford-cs336.github.io/spring2026/。*
 
@@ -316,7 +316,7 @@ GPT-3 对很多人是一记醒钟，于是出现一批早期复制尝试：
 - 你想学最新最热的技术（例如多模态、RAG、agents 的深度内容）：去上研讨课 / topics 课更合适。他在这里明确说，这门课 **不会深入讲 multimodality，也不会深入讲 agents**（第 17 讲标题里有 Alignment / Multimodality，但第 1 讲口播把「想系统学这些」列为不选课的理由；以本讲口播为准，不要自行调和）。
 - 你带着一个应用场景，只想立刻把那个任务做成：他建议的顺序是 **先 prompt，再微调，实在不行再自己预训练**。自己预训练又痛又贵，虽然也很有趣。`[0:21:52]`–`[0:22:56]`
 
-![为什么应该 / 不应该选这门课](../slides/01/01-00-22-08.jpg)
+![为什么应该 / 不应该选这门课](../slides/01/01-00-22-08.webp)
 
 *`[0:22:08]` “Why you should take this course”：强迫性的理解欲；练研究 / 工程肌肉。“Why you should not”：这个学期其实想推进研究（先跟导师说）；想学最新热点（屏幕举例 multimodality、RAG 等，应去上研讨课）；只想在自己的应用上刷出好结果（应先 prompt 或微调已有模型）。*
 
@@ -328,7 +328,7 @@ GPT-3 对很多人是一记醒钟，于是出现一批早期复制尝试：
 
 **AI 政策。** 去年还在讨论「AI 能做什么、大家可以用但靠自己」。现在编码智能体已经强到「理论上能把作业都做完」。但把作业 1 的 PDF 直接喂给 **Claude Code**（字幕写成 Cloud Code，按语境校正，以屏幕为准）显然学不到东西。AI 作为问答和辅导又很有用。于是他们提供一份 **`AGENTS.md`**（或等价的系统提示），要求模型保持 **教学导向（pedagogically minded）**：可以回答代码问题、澄清概念，但不会在作业要求你实现 Transformer 时直接把 Transformer 写出来。要求是：**如果用 AI，必须带上这份提示**。这是第一年试这个办法，欢迎反馈。细节见课程的 AI policy 指南。`[0:25:00]`–`[0:26:23]`
 
-![作业组织与 AI 政策；下方已露出 Modal 算力一行](../slides/01/01-00-25-42.jpg)
+![作业组织与 AI 政策；下方已露出 Modal 算力一行](../slides/01/01-00-25-42.webp)
 
 *`[0:25:42]` Assignments：五次作业对应 basics / systems / scaling laws / data / alignment；**没有脚手架代码**，但提供单元测试和 **adapter interfaces** 来检查正确性；先在本地实现并测正确性，再到集群上做基准（准确率和性能）；部分作业有排行榜（在给定训练预算下压低困惑度）。AI policy：编码智能体已经能把作业都做完，但那样学不到东西；AI 对问答和辅导非常有用；**必须使用课程提供的 `AGENTS.md`**，让模型保持教学导向；并阅读 AI policy guide。再往下是 Compute：感谢 **Modal** 提供算力。*
 
@@ -361,7 +361,7 @@ Basics 大约是前两周：把数据 **分词**，定义 **架构**，再 **训
 
 训练相关的屏幕清单比口播更全，包括：损失函数（例如 **multi-token prediction**）、优化器（**AdamW、SOAP、Muon**）、初始化（Xavier、**muP**）、学习率（cosine、**WSD**）、正则（dropout、weight decay）、batch size（critical batch size）、以及 MoE 特有的 load balancing（例如 aux-free）。
 
-![作业 1 任务列表与 B200 上 45 分钟的 OpenWebText 排行榜](../slides/01/01-00-34-20.jpg)
+![作业 1 任务列表与 B200 上 45 分钟的 OpenWebText 排行榜](../slides/01/01-00-34-20.webp)
 
 *`[0:34:20]` Assignment 1 (basics)：实现 BPE 分词器；实现 Transformer、**cross-entropy loss**、**AdamW** 优化器和 training loop；做 resource accounting；在 **TinyStories** 和 **OpenWebText** 上训练；排行榜是 **minimize OpenWebText perplexity given 45 minutes on a B200**（屏幕还链到 last year's leaderboard）。*
 
@@ -384,7 +384,7 @@ Basics 大约是前两周：把数据 **分词**，定义 **架构**，再 **训
 
 这些数字以屏幕为准。下一讲会把这张图（讲义里是 DGX B200 拓扑）展开。运算最终不是被计算限制，就是被内存限制；**一般是被内存限制**。还会讲如何用 **benchmarking / profiling**（例如 Nsight）看实际上发生了什么。`[0:37:23]`–`[0:38:02]`
 
-![资源核算：70B × 1T tokens 的 FLOPs 公式，以及 B200 的 2.25 PFLOP/s 与 8 TB/s](../slides/01/01-00-37-22.jpg)
+![资源核算：70B × 1T tokens 的 FLOPs 公式，以及 B200 的 2.25 PFLOP/s 与 8 TB/s](../slides/01/01-00-37-22.webp)
 
 *`[0:37:22]` 屏幕上的示例公式是 `total_flops = 6 * 70e9 * 1e12`，注释为 Training **70B** parameters on **1T** tokens = **4.2e23** FLOPs。图示把 Compute 和 Memory 分成两块，中间有一条连接。要点：模型参数必须从内存（**HBM**）搬到计算单元（**SMs**）。高亮行：**B200 can perform 2.25 PFLOP/sec (bf16) with 8TB/sec memory bandwidth**。下一行（当时未高亮）是 roofline analysis：判断自己是 compute-bound 还是 memory-bound。口播「一般是被内存限制」与此一致。*
 
@@ -392,7 +392,7 @@ Basics 大约是前两周：把数据 **分词**，定义 **架构**，再 **训
 
 **Kernel。** Kernel 就是跑在 GPU 上的一个函数。你在 PyTorch 里写的很多操作，对应的就是启动某些 kernel——你已经在用它们，只是不一定意识到。核心原则是：**组织计算，以尽量减少数据搬运**。把数据从内存（尤其是 **HBM**）读出来、算一下、写回去，再读出来算下一步，来回搬运非常贵。于是有 **operator fusion**（例如 matmul + activation 融在一起）、以及更精致的同类想法 **tiling**（FlashAttention 是典型例子）。作业里会用 **Triton** 写一些 kernel。`[0:38:28]`–`[0:40:20]`
 
-![Kernels：原则是减少数据搬运；下方已露出并行一节](../slides/01/01-00-39-22.jpg)
+![Kernels：原则是减少数据搬运；下方已露出并行一节](../slides/01/01-00-39-22.webp)
 
 *`[0:39:22]` 屏幕定义：Kernel 是跑在 GPU 上的函数；用 PyTorch 时每个 primitive 都会启动一个标准 kernel；也可以写自定义 kernel（原文是 make GPUs go brrr）。原则：**organize computation to minimize data movement**。Naive：read HBM → compute A → write HBM → read HBM → compute B → write HBM。Fused：read HBM → compute A and B → write HBM。策略包括 operator fusion（matmul + activation）和 tiling（FlashAttention）。工具行提到在 **CUDA / Triton / CUTLASS / ThunderKittens** 里写 kernel。并行一节先问：What if we have **1024** GPUs？切分方式写成 `{data, tensor, pipeline, sequence, expert}` parallelism。*
 
@@ -407,7 +407,7 @@ Basics 大约是前两周：把数据 **分词**，定义 **架构**，再 **训
 
 加速手段很多，口播提到可以用某种草稿/推测的方式先生成，再用完整模型并行校验这些 token 是否可接受（即 **speculative decoding** 这类想法，具体名称以屏幕为准），以及一批专为推理设计的 kernel。推理和训练的一个有趣差别是：训练大致是一个相对固定的流程，推理则有更多「系统形态」上的选择。`[0:41:39]`–`[0:44:02]`
 
-![推理的两个阶段：prefill 与 decode，以及 KV-Cache 示意图](../slides/01/01-00-42-35.jpg)
+![推理的两个阶段：prefill 与 decode，以及 KV-Cache 示意图](../slides/01/01-00-42-35.webp)
 
 *`[0:42:35]` Inference 的目标是：给定 prompt 生成 token。屏幕还写明推理也用于强化学习、test-time compute 和评估。高亮行：Two phases: **prefill** and **decode**。图分成 Prefill Phase 与 Decoding Phase，中间贯穿 **KV-Cache**。底部变灰的说明是：Prefill（类似训练）在 token 已给定时可以一次处理（compute-bound）。口播强调 decode 会很快变成 memory-bound，以口播和后续点亮的屏幕为准。*
 
@@ -417,7 +417,7 @@ Basics 大约是前两周：把数据 **分词**，定义 **架构**，再 **训
 
 推荐阅读屏幕上写得很明确：Google 的 **How to Scale Your Model**。它从概念上讲清楚怎么做 LLM 系统；因为来自 Google，叙述会偏 TPU，但高层概念仍然适用。
 
-![作业 2 推荐阅读 How to Scale Your Model，以及 scaling recipe 的定义](../slides/01/01-00-46-22.jpg)
+![作业 2 推荐阅读 How to Scale Your Model，以及 scaling recipe 的定义](../slides/01/01-00-46-22.webp)
 
 *`[0:46:22]` `scaling_laws()` 的设定：假如你有 **1e25 FLOPs**，会用怎样的超参数去训一个好模型？在全尺度上做超参搜索太贵。关键概念转换：不要只想一个尺度，而要想一套 **scaling recipe**（FLOPs → hyperparameters）。做法是在更小尺度（例如到 **1e24 FLOPs**）上跑实验拟合，再预测目标尺度（例如 **1e25 FLOPs**）上的损失。*
 
@@ -433,11 +433,11 @@ Basics 大约是前两周：把数据 **分词**，定义 **架构**，再 **训
 
 经典问题是：**给定 FLOPs 预算，应该把资源更多分给更大的模型，还是分给更多的数据？** 这就是 **compute-optimal scaling laws**。基本做法是：对一串 FLOP 预算（口播举例从约 **\(6 \times 10^{18}\)** 到 **\(3 \times 10^{21}\)**）做实验，拟合出「给定 FLOPs 应该用多少参数、多少数据点」。如果你不够幸运，外推会不准。还要注意：这套经典分析 **没有把推理成本算进去**。实践中人们常常训得比 compute-optimal **更小的模型、更多的数据**，因为推理时想要更小的模型。`[0:48:56]`–`[0:51:09]`
 
-![给定 FLOPs 预算 C = 6ND，更大模型还是更多 token？](../slides/01/01-00-49-35.jpg)
+![给定 FLOPs 预算 C = 6ND，更大模型还是更多 token？](../slides/01/01-00-49-35.webp)
 
 *`[0:49:35]` 屏幕还强调：缩放定律不会自动出现，需要仔细构造 scaling recipe；用能做 **hyperparameter transfer** 的方式参数化模型（Yang+ 2022）；**可预测性至少和最优性一样重要**。核心问题：给定 FLOPs 预算（**C = 6 N D**），应该用更大的模型（N）还是在更多 token（D）上训练？经典 compute-optimal 文献是 Kaplan+ 2020 与 Hoffmann+ 2022，方法是画 ISOFLOP 曲线再外推。*
 
-![Marin 的现场例子，以及 D ≈ 20N 的经验法则](../slides/01/01-00-51-12.jpg)
+![Marin 的现场例子，以及 D ≈ 20N 的经验法则](../slides/01/01-00-51-12.webp)
 
 *`[0:51:12]` 屏幕 TL;DR：**D = 20 N is roughly optimal**（例如 **70B** 参数的模型大约应在 **~1.4T tokens** 上训练）。Caveat：这没有把推理成本算进去（若考虑推理，会想要更小的模型）。下方是 Marin 的 live example（Delphi Scaling Suite / Paloma macro loss）。口播提到预登记并外推到 1e22 FLOPs，图中可见更大 FLOPs 轴；具体曲线标注以屏幕为准。*
 
@@ -460,7 +460,7 @@ Basics 大约是前两周：把数据 **分词**，定义 **架构**，再 **训
 
 他强调：如果有 **不在互联网上的数据**，对避免污染（contamination）很有价值；并且应该准备 **非常多样的评估**，不要只看一两个分数。`[0:54:13]`–`[0:56:45]`
 
-![数据单元的开场问题，以及评估的对内 / 对外划分](../slides/01/01-00-54-30.jpg)
+![数据单元的开场问题，以及评估的对内 / 对外划分](../slides/01/01-00-54-30.webp)
 
 *`[0:54:30]` 问题是：我们希望模型具备什么能力？Multilingual？会对话？具备智能体编程能力？评估的目的分两类（当时逐条点亮）：**Internal** 用于指导模型研发（跨尺度的平滑性、相对表现更重要）；**External** 衡量真实用例的绝对质量（ecological validity 更重要）。例子：困惑度最好跑在 **不在互联网上的私有文档** 上以避免污染；更靠前的用例包括 **GPQA、HLE、SWE-Bench、Terminal-Bench**。语言模型是通用的，需要多样化评估。*
 
@@ -476,7 +476,7 @@ Basics 大约是前两周：把数据 **分词**，定义 **架构**，再 **训
 
 作业 4 会让你把原始数据做成干净、能用的预训练数据。Percy 说他不确定该不该叫「不好玩」，但确实是很「脏」的苦活。`[0:59:40]`–`[1:00:20]`
 
-![数据处理步骤，以及 pretraining / mid-training / post-training 三类数据](../slides/01/01-00-59-18.jpg)
+![数据处理步骤，以及 pretraining / mid-training / post-training 三类数据](../slides/01/01-00-59-18.webp)
 
 *`[0:59:18]` 屏幕还写了版权与授权：能否用 fair use 训练版权数据（Henderson+ 2023）；有时必须去授权（例如 Google 与 Reddit 的数据）。原始数据是 HTML、PDF、目录而不是纯文本。Data processing：把 HTML/PDF 转成文本并抽出正文；用分类器过滤高质量、去掉有害内容；用 **Bloom filters 或 MinHash** 去重（既省计算，也减少死记）；做 data mixing（各来源上权/下权）；以及用语言模型改写 / 合成数据，使其更接近下游任务。数据类型：预训练数据要大而多样；mid-training 是高质量数据，包括长上下文；后训练数据是监督微调（对话、带工具调用的智能体轨迹）。*
 
@@ -494,7 +494,7 @@ Basics 大约是前两周：把数据 **分词**，定义 **架构**，再 **训
 
 作业 5 当时还在最终定稿，方向是把它跑起来，并在某个 **数学基准** 上工作。效率在这里既可以是 **数据效率**，也可以是 **计算效率**。`[1:02:33]`–`[1:03:06]`
 
-![弱监督的基本模板，以及 PPO / DPO / GRPO](../slides/01/01-01-01-35.jpg)
+![弱监督的基本模板，以及 PPO / DPO / GRPO](../slides/01/01-01-01-35.webp)
 
 *`[1:01:35]` 为什么用弱监督：因为 **criticize 往往比 generate 更容易**。基本模板：1. 从模型生成回复；2. 用 {human, verifier, LM judge} 打分；3. 更新模型使其更偏好更好的回复。算法：**PPO**（Schulman+ 2017 等）；偏好数据上更简单的 **DPO**（Rafailov+ 2023）；去掉 value function 的 **GRPO**（Shao+ 2024）。挑战：RL 算法不稳定、难调；大规模还需要新的基础设施（带异步 rollout 的推理）；并不断权衡系统效率与 on-policyness。*
 
@@ -515,7 +515,7 @@ Basics 大约是前两周：把数据 **分词**，定义 **架构**，再 **训
 
 他补了一句：也许明天我们会变成 **数据受限**；但总的心态，是在给定约束下把效率吃满。随后他问有没有关于这些作业或主题的问题，然后正式进入第一单元。`[1:03:13]`–`[1:05:06]`
 
-![五个作业单元，以及 “it’s all about efficiency”](../slides/01/01-01-03-12.jpg)
+![五个作业单元，以及 “it’s all about efficiency”](../slides/01/01-01-03-12.webp)
 
 *`[1:03:12]` 屏幕用五个函数概括大纲：basics（作业 1：tokenization, model architecture, training）；systems（作业 2：kernels, parallelism, inference）；scaling_laws（作业 3）；data（作业 4：evaluation, curation, transformation, filtering, deduplication）；alignment（作业 5：RLHF, RL algorithms, RL systems）。高亮行：Resources = **data + hardware（compute, memory, communication bandwidth）**。并写 Today we are compute-constrained。*
 
@@ -541,7 +541,7 @@ Basics 大约是前两周：把数据 **分词**，定义 **架构**，再 **训
 - 同样一个词出现在开头和出现在中间，表示可能不同（例如 `"hello hello"`）；
 - 数字往往被切成每隔几位一个 token。
 
-![分词器的 encode / decode，以及用交互式网站看到的三条现象](../slides/01/01-01-06-22.jpg)
+![分词器的 encode / decode，以及用交互式网站看到的三条现象](../slides/01/01-01-06-22.webp)
 
 *`[1:06:22]` 屏幕定义：Tokenizer 是实现 encode 与 decode 的类。建议到 interactive site 上动手试试。Observations 三条与口播一致，第一条的例子就是 `" world"`（词和它前面的空格同属一个 token）。下方已经露出演示字符串：`string = "Hello, 🌍! 你好!"`，以及 “Here's the GPT-5 tokenizer from OpenAI (tiktoken) in action.”*
 
@@ -565,7 +565,7 @@ encode 后再 decode，检查能否 **round-trip**。检查器里可以看到 8 
 
 口播把这段算成 **20 个字节 / 8 个 token = 2.5**。屏幕上的 `compression_ratio = 2.5`，与口播一致。
 
-![GPT-5 分词器对 “Hello, 🌍! 你好!” 的 8 个 token 与压缩比 2.5](../slides/01/01-01-07-42.jpg)
+![GPT-5 分词器对 “Hello, 🌍! 你好!” 的 8 个 token 与压缩比 2.5](../slides/01/01-01-07-42.webp)
 
 *`[1:07:42]` 检查器显示：`string = "Hello, 🌍! 你好!"`；`indices = 13225, 11, 130321, 235, 0, 220, 177519, 0`（共 8 个）；`reconstructed_string` 与原文相同；**compression_ratio = 2.5**。正文把压缩比定义为 number of bytes per token。下面还写：压缩比越大，序列越短（对二次 attention 有利）；靠增大 **vocabulary size** 可以提高压缩比，但会带来稀疏性。讲义随后会把词表写到 `var/gpt5_tokenizer_vocab.txt`。字幕把词表说成 “GPD”，按语境是 **GPT** 词表。*
 
@@ -583,13 +583,13 @@ encode 后再 decode，检查能否 **round-trip**。检查器里可以看到 8 
 2. 更严重的是，很多字符其实很稀有（屏幕明确用 🌍 举例），这是对词表的低效使用。
 3. 压缩比也反映了这一点：字符级分词往往是 **大词表 + 低压缩比** 的最差组合。所以这不是一个好分词器。
 
-![字符级分词器：约 15 万 Unicode 字符，以及同一句的 code point 序列](../slides/01/01-01-09-05.jpg)
+![字符级分词器：约 15 万 Unicode 字符，以及同一句的 code point 序列](../slides/01/01-01-09-05.webp)
 
 *`[1:09:05]` 高亮行：There are approximately **150K** Unicode characters。同一句 `Hello, 🌍! 你好!` 被编成 code point 序列（检查器里可见 72, 101, 108, 108, 111, 44, 32, 127757, …）。屏幕还写：`vocabulary_size = max(indices) + 1` 只是下界；This tokenizer is the worst of both worlds (large vocabulary, low compression ratio)。*
 
 下一步：把字符串变成 **字节**。Unicode 最常见的编码是 **UTF-8**：有的字符（例如 `"a"`）只占 1 个字节，有的（emoji、中文）占多个字节。字节分词器把字符串编码成 0–255 的整数序列。词表很漂亮，只有 **256**。但压缩比是 **1**（一个字节一个 token），「一点都不好」。字节序列会很长，词表虽小，对受二次 attention 限制的 Transformer 上下文长度来说很不划算。
 
-![字节分词器：词表大小为 256，同一句被拆成更长的字节序列](../slides/01/01-01-10-25.jpg)
+![字节分词器：词表大小为 256，同一句被拆成更长的字节序列](../slides/01/01-01-10-25.webp)
 
 *`[1:10:25]` `tokenizer = ByteTokenizer()`，同一句做 round-trip。高亮行：`vocabulary_size = 256`。检查器里可以看见 emoji 和中文对应的多字节（例如 240, 159, 140, 141 等）。下面变灰的断言是 `assert compression_ratio == 1`。*
 
@@ -603,7 +603,7 @@ encode 后再 decode，检查能否 **round-trip**。检查器里可以看到 8 
 
 好处是：每个 token 往往是有意义的——因为人类发明了词，词通常有比较稳定的语义。压缩比也相当不错。屏幕上这个例子的 **compression_ratio = 5.5**，明显高于前面的 2.5 和 1。但词表大小等于训练数据里不同块的数目，可能非常大；更糟的是，词表甚至可能 **没有上界**：测试时可能切出训练时从没见过的块。过去的做法是分配一个 **UNK** token，但这很丑，而且会把 **困惑度计算搞乱**。所以词级分词也不理想。
 
-![词级切分的压缩比为 5.5，但会碰到 UNK](../slides/01/01-01-11-45.jpg)
+![词级切分的压缩比为 5.5，但会碰到 UNK](../slides/01/01-01-11-45.webp)
 
 *`[1:11:45]` 检查器里的 chunks 包括 `"I"`、`"'"`、`"ll"`、`"say"`、`"supercalifragilisticexpialidocious"`、`"!"` 等，**compression_ratio = 5.5**。屏幕同时还列出：许多词很罕见，模型学不到什么；这并不能显然给出固定词表大小；训练时没见过的新词会变成特殊的 **UNK** token，既丑陋，也会把困惑度计算搞乱。下方已经露出下一节标题 Byte Pair Encoding (BPE)。*
 
@@ -617,7 +617,7 @@ encode 后再 decode，检查能否 **round-trip**。检查器里可以看到 8 
 - 后来被引入 NLP，用于 **神经机器翻译**。屏幕上的引用是 **Sennrich+ 2015**（不是口播/常见引用里有时出现的 2016，以屏幕为准）。并注明：在那之前，论文用的是词级分词。
 - 第一个把它用到 LLM 上的是 **GPT-2**（Radford+ 2019）。
 
-![BPE 的来历：Gage 1994，Sennrich+ 2015，然后是 GPT-2](../slides/01/01-01-12-18.jpg)
+![BPE 的来历：Gage 1994，Sennrich+ 2015，然后是 GPT-2](../slides/01/01-01-12-18.webp)
 
 *`[1:12:18]` 高亮行是 “Previously, papers had been using word-based tokenization.” 上一行是 It was adapted to NLP for neural machine translation [Sennrich+ 2015]。再下一行（当时未高亮）是 BPE was then used by GPT-2 [Radford+ 2019]。*
 
@@ -631,7 +631,7 @@ encode 后再 decode，检查能否 **round-trip**。检查器里可以看到 8 
 
 Percy 用示例字符串 **`"the cat in the hat"`**，在可执行讲义里跑 `train_bpe(string, num_merges=3)`。
 
-![用 “the cat in the hat” 训练 BPE，合并次数 num_merges=3](../slides/01/01-01-13-20.jpg)
+![用 “the cat in the hat” 训练 BPE，合并次数 num_merges=3](../slides/01/01-01-13-20.webp)
 
 *`[1:13:20]` 小节标题 Training the tokenizer。高亮行：`string = "the cat in the hat"`。下一行（当时未高亮）是 `params = train_bpe(string, num_merges=3)`。检查器同步显示这个字符串。*
 
@@ -643,11 +643,11 @@ Percy 用示例字符串 **`"the cat in the hat"`**，在可执行讲义里跑 `
 - 下一轮把 256 和 101（`'e'`）合并成 **257**，也就是 `"the"`。
 - 再下一轮得到 **258**。屏幕上的词表检查器显示：`256: 'th'`，`257: 'the'`，`258: 'the '`（注意 258 带了一个空格）。
 
-![第一次合并前的字节序列与相邻对计数](../slides/01/01-01-14-10.jpg)
+![第一次合并前的字节序列与相邻对计数](../slides/01/01-01-14-10.webp)
 
 *`[1:14:10]` 检查器里 `num_merges = 3`，并列出上述 indices 与 counts。代码中可见 `new_index = 256 + i`、`merges[pair] = new_index`。*
 
-![三次合并后的词表：256='th'，257='the'，258='the '，压缩比为 1.5](../slides/01/01-01-15-20.jpg)
+![三次合并后的词表：256='th'，257='the'，258='the '，压缩比为 1.5](../slides/01/01-01-15-20.webp)
 
 *`[1:15:20]` 检查器底部明确写着 **compression_ratio = 1.5**，与口播一致。词表末尾三项就是 256 / 257 / 258 的字符串值。*
 
@@ -655,7 +655,7 @@ Percy 用示例字符串 **`"the cat in the hat"`**，在可执行讲义里跑 `
 
 **如何给新文本分词？** 拿一个新字符串做 encode：概念上就是按训练时得到的 merges 顺序，把这些合并规则应用到新字符串上。演示用的新句子是 **`"the quick brown fox"`**。因为 258 已经表示 `"the "`，编码结果以 **258** 开头，后面是尚未被合并的字节。decode 回去得到原来的句子。
 
-![用训好的 BPE 编码 “the quick brown fox”，以 token 258 开头](../slides/01/01-01-15-50.jpg)
+![用训好的 BPE 编码 “the quick brown fox”，以 token 258 开头](../slides/01/01-01-15-50.webp)
 
 *`[1:15:50]` `tokenizer = BPETokenizer(params)`，`string = "the quick brown fox"`，`indices = tokenizer.encode(string)`。检查器显示 indices 以 **258** 开头，随后是 113, 117, 105, 99, 107, 32, 98, 114, 111, 119, 110, 32, 102, 111, 120。下方已经露出作业 1 的加速要求。*
 
@@ -673,7 +673,7 @@ Percy 说这部分为了赶时间讲得比较快，但这已经是一个 **完�
 - 真正的流程不是把整段字符串一次性拿去分词，而是先做 **pre-tokenization**：用正则把文本切成块（例如 GPT-2 分词器的正则），再对每块分别分词，这样会快得多；
 - 尽量把它做快。到某个时候你会发现 **Python 不够快**，如果想用 Rust 或 C 实现，完全可以。
 
-![作业 1 对 BPE 的四点加速与工程要求，以及 round-trip 成功](../slides/01/01-01-16-22.jpg)
+![作业 1 对 BPE 的四点加速与工程要求，以及 round-trip 成功](../slides/01/01-01-16-22.webp)
 
 *`[1:16:22]` 检查器显示 `reconstructed_string = "the quick brown fox"`，与输入一致。高亮的作业要求第一条是：`encode()` currently loops over all merges. Only loop over merges that matter。其余三条（当时逐步点亮）是：Detect and preserve special tokens（例如 `<|endoftext|>`）；Use pre-tokenization（例如 GPT-2 tokenizer regex）；Try to make the implementation as fast as possible。*
 
@@ -683,7 +683,7 @@ Percy 说这部分为了赶时间讲得比较快，但这已经是一个 **完�
 
 `[1:17:29]` 快速总结，并回到这一单元开头的结构。屏幕还再次标明：本单元的灵感来自 **Andrej Karpathy** 的分词视频。
 
-![分词单元的函数大纲与 Summary 四条](../slides/01/01-01-17-30.jpg)
+![分词单元的函数大纲与 Summary 四条](../slides/01/01-01-17-30.webp)
 
 *`[1:17:30]` `tokenization()` 下列出 intro / examples / character / byte / word / bpe 六个子函数。第一条就是对 Karpathy 视频的推荐。Summary 四条（此时开始点亮）见下图。*
 
@@ -697,7 +697,7 @@ Percy 再次说：也许明年他就不用再教这个了，但今年还是得�
 1. 模型（例如 Transformer）应当在序列的某种 **块 / 抽象（chunks / abstractions）** 上操作。这一点在文本以外更明显：视频或 DNA 的单个字节/基本单元信噪比很低，必须先提升到一个适合建模的抽象层。
 2. 这些块应当是 **可变的**：把更多模型容量分配给更有信息量的块。不是所有字节都该被同等对待；否则会次优。任何端到端方案也应当具备这些性质。
 
-![即使取消分词也要满足的两条：在块上操作，并且块的大小可变](../slides/01/01-01-18-12.jpg)
+![即使取消分词也要满足的两条：在块上操作，并且块的大小可变](../slides/01/01-01-18-12.webp)
 
 *`[1:18:12]` Summary 四条已经全部点亮。高亮行是第 1 条：Model (e.g., Transformer) should operate on chunks (abstractions) of the sequence (text, video, DNA, etc.)。第 2 条：Chunks should be variable (allocate more model capacity to interesting chunks)。*
 

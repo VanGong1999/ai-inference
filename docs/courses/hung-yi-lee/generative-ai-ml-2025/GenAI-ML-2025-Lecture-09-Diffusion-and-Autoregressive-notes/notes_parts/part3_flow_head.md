@@ -2,17 +2,17 @@
 
 ## 9. 生成模型家族与 Flow Matching 运作
 
-![VAE／GAN／Diffusion／Flow：同一类问题](../slides/22_generative_model_family.jpg)
+![VAE／GAN／Diffusion／Flow：同一类问题](../slides/22_generative_model_family.webp)
 
-![Flow Matching 被 SD3／Flux／Movie Gen 采用](../slides/23_flow_matching_intro.jpg)
+![Flow Matching 被 SD3／Flux／Movie Gen 采用](../slides/23_flow_matching_intro.webp)
 
 把「正确答案」看成 **Target distribution**，易采样噪声（常高斯）看成 **Source distribution**。VAE、GAN、Diffusion、Flow 等外表不同，**问题同类**：学会把 source 样本变成 target 样本。红极一时节点见往年 ML 课（2016 VAE、2018 GAN、2019 Flow、2023 Diffusion 等）。
 
 **Flow Matching**：现常用；**Stable Diffusion 3** 名含 Diffusion 却是 Flow Matching；**Flux** 的 F、**Movie Gen** 等亦然。与 Diffusion **一体两面**（深挖见 NTU 学期课／[MIT Diffusion/Flow 课](https://diffusion.csail.mit.edu/2025/index.html)）。
 
-![指定步数，每步网络输出速度向量](../slides/24_flow_matching_steps.jpg)
+![指定步数，每步网络输出速度向量](../slides/24_flow_matching_steps.webp)
 
-![网络定义随时间变化的向量场](../slides/25_vector_field_training.jpg)
+![网络定义随时间变化的向量场](../slides/25_vector_field_training.webp)
 
 ### 推理直觉（课堂四步例）
 
@@ -35,27 +35,27 @@
 
 Colab：https://colab.research.google.com/drive/162Z6c_3d3GCRBeRwCjS7N_mrIonccEgz?usp=sharing  
 
-![Colab：螺旋目标分布](../slides/26_flow_matching_colab.jpg)
+![Colab：螺旋目标分布](../slides/26_flow_matching_colab.webp)
 
-![50 步后蓝点→黄点贴合螺线；场随时间变](../slides/27_spiral_demo_result.jpg)
+![50 步后蓝点→黄点贴合螺线；场随时间变](../slides/27_spiral_demo_result.webp)
 
 课堂演示：先定义 source＝原点附近高斯；target＝两高斯混合或螺旋。Loss 降到约 **2.x～3** 量级通常可用；设 **50 步** 生成，蓝点变成贴合螺线的黄点；动画显示场先「往内吸」再往外旋开——**vector field 随时间变**。
 
-![也可单独用生成模型整图／整组 continuous token](../slides/28_latent_diffusion_standalone.jpg)
+![也可单独用生成模型整图／整组 continuous token](../slides/28_latent_diffusion_standalone.webp)
 
 生成模型 **可单独** 用：整图当超高维向量一次生成（2022 前主流）；或先压成一包 continuous token 再 Diffusion／Flow（**Latent Diffusion**＝Stable Diffusion 核心；细节见 2023 ML 录影）。经 Detokenizer 亦可出图——不一定非要 AR。
 
 ## 10. 两条世界线交会：Generation Head
 
-![AR × Generative Model](../slides/29_two_lines_converge.jpg)
+![AR × Generative Model](../slides/29_two_lines_converge.webp)
 
-![每步从噪声采样再经生成式损失对齐分布](../slides/30_ar_plus_gen_model.jpg)
+![每步从噪声采样再经生成式损失对齐分布](../slides/30_ar_plus_gen_model.webp)
 
 接龙要输出 continuous token 时：每步可从 Normal **sample**，再经模型变成「控制目标分布」的量，用 **Diffusion／Flow-matching loss** 让输出分布靠近数据——**AR 骨架＋生成模型损失**。
 
-![大 Transformer 逐步积分太贵](../slides/31_inference_many_iters.jpg)
+![大 Transformer 逐步积分太贵](../slides/31_inference_many_iters.webp)
 
-![Generation Head：小网络多步，大模型少调用](../slides/32_generation_head.jpg)
+![Generation Head：小网络多步，大模型少调用](../slides/32_generation_head.webp)
 
 **推理痛点**：Flow／Diffusion 要多 iteration。若把庞大 Transformer 本身当 Flow 网络，每出一个 continuous token 就要跑 Transformer **数十～上百次**——不可接受。
 
@@ -69,7 +69,7 @@ Colab：https://colab.research.google.com/drive/162Z6c_3d3GCRBeRwCjS7N_mrIonccEg
 
 **仍贵**：每个 continuous token 要跑 head **多轮**；整图＝许多 continuous token × 每 token 多 iteration。下一阶段课题：减少 head iteration——关键词 **Rectified Flow、Energy Model** 等，目标甚至 **一步生成**。
 
-![Head 可搭配 MaskGIT 等 AR 技巧](../slides/33_flow_matching_head_maskgit.jpg)
+![Head 可搭配 MaskGIT 等 AR 技巧](../slides/33_flow_matching_head_maskgit.webp)
 
 **Flow Matching Head**：如年中 **NextStep-1（Next Step One）**——图与文字接龙骨架与课堂观念一致，head 换成 Flow Matching。
 
@@ -79,7 +79,7 @@ Head 可与 **MaskGIT** 等并行／掩码技巧组合。更多应用（屏幕�
 - Efficient Speech Language Modeling via Energy Distance in Continuous…  
 - **VideoMAR**：Autoregressive Video Generation with Continuous Tokens  
 
-![结语：两条线交会](../slides/34_concluding_remarks.jpg)
+![结语：两条线交会](../slides/34_concluding_remarks.webp)
 
 **结语**：影像声音生成＝选单位（像素→离散 token→连续 token）＋选策略（纯 AR／纯 Diffusion-Flow／**二者交会的 Generation Head**）。2025 的交会点，是在保持接龙规划能力的同时，用生成模型正确处理 **连续分布**。
 

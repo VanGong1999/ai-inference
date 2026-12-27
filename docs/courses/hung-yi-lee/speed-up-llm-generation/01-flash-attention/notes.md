@@ -33,14 +33,14 @@
 
 ## 1. 课程定位与先备知识
 
-![标题页：加快语言模型的生成速度](slides/01_title.jpg)
+![标题页：加快语言模型的生成速度](slides/01_title.webp)
 
 **本堂课预设你已经非常清楚语言模型／Transformer 的内部运作**。目标不是再教一次训练，而是：
 
 - 假设模型**已经训练好**；
 - 讨论**使用时**如何加快**生成（推论 / Inference）**速度。
 
-![先备知识投影片与前导影片 QR](slides/02_prereq.jpg)
+![先备知识投影片与前导影片 QR](slides/02_prereq.webp)
 
 若对内部原理不熟，讲者指向先备影片《一堂课看懂语言模型内部运作》（生成式人工智慧与机器学习导论 2025 相关讲次），连结见课堂 QR／`https://youtu.be/8iFvM7WUUs8`。
 
@@ -52,11 +52,11 @@
 
 ### 2.1 文字接龙与 Transformer 多层
 
-![语言模型如何生成：输入序列进 Transformer 预测下一个 token](slides/03_inference_overview.jpg)
+![语言模型如何生成：输入序列进 Transformer 预测下一个 token](slides/03_inference_overview.webp)
 
 语言模型做的是文字接龙：给未完成句子，预测下一个 token。主流架构是 **Transformer**，里面有很多 **layer**；每一层都有 **Self-Attention**，让模型能考虑整段输入 sequence 的资讯。
 
-![多层中的 Self-Attention](slides/04_transformer_layers.jpg)
+![多层中的 Self-Attention](slides/04_transformer_layers.webp)
 
 讲者用例子「李宏毅几班」→ 模型往后生成「大金…」等，把过程粗分为：
 
@@ -67,11 +67,11 @@
 
 ### 2.2 Self-Attention 在算什么
 
-![Self-Attention 输入一排向量 x](slides/05_self_attn_inputs.jpg)
+![Self-Attention 输入一排向量 x](slides/05_self_attn_inputs.webp)
 
 输入一排向量 \(x_1,\ldots,x_L\)（课堂例子常用长度 5），Self-Attention 输出另一排 \(o_1,\ldots,o_L\)（讲者口中的 Attention layer 输出）。
 
-![每个 x 变成 v、k、q](slides/06_qkv.jpg)
+![每个 x 变成 v、k、q](slides/06_qkv.webp)
 
 **第一步**：每个 \(x_i\) 乘上三组不同的 transformation，得到
 
@@ -81,7 +81,7 @@
 
 **多数后续推导会省略「\(x\to QKV\)」**，直接假设已经有 Q、K、V。
 
-![以第 4 或第 5 个位置为例的 Attention 计算图](slides/07_attn_compute.jpg)
+![以第 4 或第 5 个位置为例的 Attention 计算图](slides/07_attn_compute.webp)
 
 以某个位置（课堂动画常示范较后面的 query，如 \(q_4\) / \(q_5\)）为例：
 
@@ -99,7 +99,7 @@
 
 ## 3. 加速方法总表：看加速时要问的代价
 
-![加速方法对照表（课堂先以空白表提出问题）](slides/08_methods_table.jpg)
+![加速方法对照表（课堂先以空白表提出问题）](slides/08_methods_table.webp)
 
 讲者强调：有人跟你说「我发明了加速方法」时，你要先问 **代价是什么**。常见代价类型：
 
@@ -115,7 +115,7 @@
 | **KV Cache** 及其变体（MQA / GQA / MLA、Sliding Window、Streaming LLM、Pruning KV Cache 等） | **下一讲／同讲义后段**，本讲只预告 |
 | **Speculative Decoding** | **本系列不重讲**；请回 2024 生成式 AI 导论第 16 讲；作业仍会用到 |
 
-![Speculative Decoding 指路投影片](slides/09_speculative_pointer.jpg)
+![Speculative Decoding 指路投影片](slides/09_speculative_pointer.webp)
 
 **关键点**：本讲花最多时间讲 **Flash Attention**；你平常跑语言模型时**多半已经在用它**，只是不一定知道底层怎么算。
 
@@ -123,7 +123,7 @@
 
 ## 4. Flash Attention 的定位与论文
 
-![Flash Attention 标题与 arXiv 连结](slides/10_flash_title.jpg)
+![Flash Attention 标题与 arXiv 连结](slides/10_flash_title.webp)
 
 来源：2022 年论文 [arXiv:2205.14135](https://arxiv.org/abs/2205.14135)（讲者戏称「上古时代」技术，但威力仍在）。
 
@@ -139,16 +139,16 @@
 
 ## 5. GPU 底层逻辑：仓库 HBM 与工作台 SRAM
 
-![GPU 运算的底层逻辑（不精确比喻）](slides/11_gpu_logic.jpg)
+![GPU 运算的底层逻辑（不精确比喻）](slides/11_gpu_logic.webp)
 
 讲者再三强调：**以下是为了好懂的简化比喻，不是精确的 GPU 规格说明**；类似概念也出现在许多高速运算场景，不限 GPU。
 
-![Execution Unit 比喻成小精灵](slides/12_execution_unit.jpg)
+![Execution Unit 比喻成小精灵](slides/12_execution_unit.webp)
 
 - GPU 里有大量 **Execution Unit**（课堂画成「三头六臂的小精灵」）：人多，**算得极快**。
 - 弱点是 **工作台太小**：一次只能放非常有限的数据。
 
-![HBM 与 SRAM 标签](slides/13_hbm_sram.jpg)
+![HBM 与 SRAM 标签](slides/13_hbm_sram.webp)
 
 对应名词：
 
@@ -157,9 +157,9 @@
 | **工作台** | **on-chip SRAM**（课堂直接叫工作台） | 很小、极靠近运算单元；资料一旦上来，运算可想成「瞬间完成」 |
 | **仓库** | **HBM** | 相对很大，但仍非无限；放得下整份大矩阵／长序列相关张量 |
 
-![仓库与工作台示意](slides/14_warehouse_workbench.jpg)
+![仓库与工作台示意](slides/14_warehouse_workbench.webp)
 
-![小精灵在仓库与工作台之间搬资料](slides/15_move_data.jpg)
+![小精灵在仓库与工作台之间搬资料](slides/15_move_data.webp)
 
 真正执行时：
 
@@ -177,7 +177,7 @@
 
 ### 6.1 设定：一个 query、长度 L 的一排 key
 
-![Naive：仓库里的 Q/K 与青色小工作台](slides/16_naive_qk_dot.jpg)
+![Naive：仓库里的 Q/K 与青色小工作台](slides/16_naive_qk_dot.webp)
 
 为了讲清楚演算法，课堂**先只考虑一个 query**、但有很长一排 key。  
 （实务上 GPU 会同时处理多个 query；助教作业／讲解也会用多 query 例子，可从本讲类推。）
@@ -193,7 +193,7 @@
 - \(N\) 取决于工作台多大；
 - chunk 个数 **\(B = L / N\)**（假设整除）。
 
-![把 key 切成 chunk，每次搬一块上工作台做 Q·K](slides/17_chunk_keys.jpg)
+![把 key 切成 chunk，每次搬一块上工作台做 Q·K](slides/17_chunk_keys.webp)
 
 每个 chunk：把该块 K 与 Q 搬上工作台 → 瞬间做完 dot product → 把得到的 \(a_i\) **写回仓库**，清出工作台再读下一块。整排 \(a_i\) 最终躺在仓库里。
 
@@ -211,9 +211,9 @@
 \hat a_i = \frac{e^{a_i - a_{\max}}}{\sum_{j=1}^{L} e^{a_j - a_{\max}}}
 \]
 
-![Safe Softmax 公式](slides/18_softmax_formula.jpg)
+![Safe Softmax 公式](slides/18_softmax_formula.webp)
 
-![强调 a_max 与 exp(a_i - a_max)](slides/19_amax_safe_softmax.jpg)
+![强调 a_max 与 exp(a_i - a_max)](slides/19_amax_safe_softmax.webp)
 
 **为什么一定要 \(a_{\max}\)**：你不知道 \(a_i\) 会多大；把指数项最大值压成 0，数值才稳。
 
@@ -221,7 +221,7 @@
 
 直观想法：「\(a_i\) 只是标量，九个数字应该塞得进工作台吧？」——那是例子画得短。真实 \(L\) 可能 \(10^5\sim10^6\)，**就算每个位置一个标量，整排仍放不上工作台**。
 
-![不能把整排与 L 有关的资料一次搬上工作台](slides/20_cannot_load_L.jpg)
+![不能把整排与 L 有关的资料一次搬上工作台](slides/20_cannot_load_L.webp)
 
 **硬约束**：**工作台上不能长期存放任何长度与 \(L\) 成正比的缓冲**。于是 \(a_i\to\hat a_i\) 必须切 chunk、多趟扫描。
 
@@ -229,42 +229,42 @@
 
 **第 1 大趟：找 \(a_{\max}\)**
 
-![用 D 暂存目前看过的最大值](slides/21_find_amax_chunk.jpg)
+![用 D 暂存目前看过的最大值](slides/21_find_amax_chunk.webp)
 
 - 读第 1 个 chunk 的 \(a\)，找块内最大，记为 \(d_1\)，存在工作台上的标量槽 **\(D\)**；
 - 读第 2 块，与 \(d_1\) 比，更新为 \(d_2\)；
 - 重复到第 \(B\) 块，最终 \(D\) 里是 **\(a_{\max}\)**。
 
-![扫完全部 chunk 后 D 中即 a_max](slides/22_amax_pass.jpg)
+![扫完全部 chunk 后 D 中即 a_max](slides/22_amax_pass.webp)
 
 **第 2 大趟：算分子 \(a'_i=e^{a_i-a_{\max}}\)**
 
 - \(a_{\max}\) 留在工作台；
 - 再从头读每个 chunk，算 \(e^{a_i-D}\)，写回仓库（课堂称 \(a'_i\)）。
 
-![第二趟：exp(a_i - D)](slides/23_exp_pass.jpg)
+![第二趟：exp(a_i - D)](slides/23_exp_pass.webp)
 
 **第 3 大趟：累加分母 \(S=\sum_i a'_i\)**
 
 - 每读一块就把块内 \(a'_i\) 加总，累加到工作台上的标量 **\(S\)**；
 - 最后 \(S_B\) 即分母。
 
-![用 S 累加分母](slides/24_sum_pass.jpg)
+![用 S 累加分母](slides/24_sum_pass.webp)
 
 **第 4 大趟：相除得到 \(\hat a_i\)**
 
 - 再读 \(a'_i\)，除以 \(S\)，写出 \(\hat a_i\)。
 
-![得到 a-hat](slides/25_ahat_pass.jpg)
+![得到 a-hat](slides/25_ahat_pass.webp)
 
 **还没完：还要对 V 做 weighted sum**
 
-![再把 V 与 a-hat 分 chunk 搬上来累加 O](slides/26_weighted_sum_pass.jpg)
+![再把 V 与 a-hat 分 chunk 搬上来累加 O](slides/26_weighted_sum_pass.webp)
 
 - 每次只能搬一个 chunk 的 \(V\) 与对应 \(\hat a\)；
 - \(o_1\) 是第一块的部分和，再累加到 \(o_2,\ldots\)，直到 \(o_B\) 才是最终输出。
 
-![示意：整段过程对仓库读写了好多次](slides/27_many_hbm_rw.jpg)
+![示意：整段过程对仓库读写了好多次](slides/27_many_hbm_rw.webp)
 
 **关键点**：Naive 路线在「\(a_i\to\hat a_i\to o\)」之间对 HBM **读写多次**。Flash Attention 要问的是：**能不能少搬几次？甚至根本不必把 \(\hat a\) 物质化？**
 
@@ -280,11 +280,11 @@
 
 **神奇之处**：即使求和依赖 max，仍可在**同一趟、逐 chunk** 维护正确的「若以目前 max 为准」的指数和，并在 max 更新时用一个乘法把旧和「改口」成新 max 下的和。
 
-![简化版动机：减少读取次数](slides/28_simplified_idea.jpg)
+![简化版动机：减少读取次数](slides/28_simplified_idea.webp)
 
 ### 7.2 第一个 chunk：先「将错就错」
 
-![第一个 chunk：设 d1、s1](slides/29_online_d1_s1.jpg)
+![第一个 chunk：设 d1、s1](slides/29_online_d1_s1.webp)
 
 1. 读入 chunk 1 的 \(a_1,\ldots,a_N\)；
 2. 令 \(d_1=\max\{a_1,\ldots,a_N\}\)（**只是块内最大**，还不是全局 \(a_{\max}\)）；
@@ -298,7 +298,7 @@ s_1=\sum_{i=1}^{N} e^{a_i-d_1}.
 
 ### 7.3 第二个 chunk：更新 max，并修正旧的 s
 
-![第二个 chunk：d2 与对 s1 的修正](slides/30_online_d2_fix.jpg)
+![第二个 chunk：d2 与对 s1 的修正](slides/30_online_d2_fix.webp)
 
 1. 工作台留下 \(d\leftarrow d_1\)、\(s\leftarrow s_1\)；
 2. 读入 chunk 2，令
@@ -317,7 +317,7 @@ d_2=\max(d_1,\ \max\{a_{N+1},\ldots,a_{2N}\});
 s_2 = s_1\cdot e^{d_1-d_2} + \sum_{i=N+1}^{2N} e^{a_i-d_2}.
 \]
 
-![把 s1 乘上 e^{d1-d2} 的代数消元](slides/31_rescale_proof.jpg)
+![把 s1 乘上 e^{d1-d2} 的代数消元](slides/31_rescale_proof.webp)
 
 **为什么这样就对了**：把 \(s_1=\sum_{i=1}^{N}e^{a_i-d_1}\) 代入，
 
@@ -335,7 +335,7 @@ s_2=\sum_{i=1}^{2N}e^{a_i-d_2}.
 
 ### 7.4 推广到第 k 个 chunk，直到最后一块
 
-![第 k 个 chunk 的一般式](slides/32_chunk_k_general.jpg)
+![第 k 个 chunk 的一般式](slides/32_chunk_k_general.webp)
 
 对第 \(k\) 块（课堂指数范围写法以投影片为准）：
 
@@ -354,7 +354,7 @@ s_k = s_{k-1}\cdot e^{d_{k-1}-d_k} + \sum_{i\in\text{chunk }k} e^{a_i-d_k}.
 
 然后再扫一趟（或在简化叙事中接著做）：用已知的 \(D=a_{\max}\)、\(S=s_B\)，逐 chunk 算 \(\hat a_i=e^{a_i-D}/S\)。
 
-![简化版效果：多次读写变成约两次](slides/33_two_passes_ahat.jpg)
+![简化版效果：多次读写变成约两次](slides/33_two_passes_ahat.webp)
 
 **简化版成果**：原本「找 max / 算 exp / 求和 / 相除」对仓库的多趟折磨，可收敛成大约 **两次**把 \(a_i\) 从仓库搬上来的量级，就能得到 \(\hat a_i\)。  
 但这**还不是完整 Flash Attention**。
@@ -365,7 +365,7 @@ s_k = s_{k-1}\cdot e^{d_{k-1}-d_k} + \sum_{i\in\text{chunk }k} e^{a_i-d_k}.
 
 ### 8.1 灵魂拷问：一定要先算出 Â 才能得到 O 吗？
 
-![一步到位：直接冲著最终 O](slides/34_skip_ahat_get_o.jpg)
+![一步到位：直接冲著最终 O](slides/34_skip_ahat_get_o.webp)
 
 完整 Flash Attention 的关键问题：
 
@@ -377,7 +377,7 @@ s_k = s_{k-1}\cdot e^{d_{k-1}-d_k} + \sum_{i\in\text{chunk }k} e^{a_i-d_k}.
 
 ### 8.2 第一个 chunk：连 V 一起读，先用「错的权重」算出 o1
 
-![Q、K、V 同时上工作台，先算 o1](slides/35_one_step_o1.jpg)
+![Q、K、V 同时上工作台，先算 o1](slides/35_one_step_o1.webp)
 
 对 chunk 1：
 
@@ -398,7 +398,7 @@ o_1=\sum_{i=1}^{N}\frac{e^{a_i-d_1}}{s_1}\,v_i.
 
 ### 8.3 第二个 chunk：同时修正 s 与 o
 
-![修正 o 与 s 的示意](slides/36_fix_o_s.jpg)
+![修正 o 与 s 的示意](slides/36_fix_o_s.webp)
 
 更新 \(d_2\)、并用与简化版相同方式得到更合理的 \(s_2\) 之后，本块用「新权重」对 V 加权；对**旧的 \(o_1\)** 则做：
 
@@ -421,7 +421,7 @@ o_2=\sum_{i=1}^{2N}\frac{e^{a_i-d_2}}{s_2}\,v_i
 
 ### 8.4 第 k 块与最后一块：一般更新式
 
-![第 k 块完整更新（含 o）](slides/37_chunk_k_full.jpg)
+![第 k 块完整更新（含 o）](slides/37_chunk_k_full.webp)
 
 课堂投影片上的精神可写成（指数范围以屏幕为准）：
 
@@ -434,7 +434,7 @@ o_k &= o_{k-1}\cdot\frac{s_{k-1}}{s_k}\cdot e^{d_{k-1}-d_k}
 \end{aligned}
 \]
 
-![最后一块后得到最终 O](slides/38_final_o.jpg)
+![最后一块后得到最终 O](slides/38_final_o.webp)
 
 到第 \(B\) 块结束：
 
@@ -449,14 +449,14 @@ o_k &= o_{k-1}\cdot\frac{s_{k-1}}{s_k}\cdot e^{d_{k-1}-d_k}
 
 ## 9. Colab 实作：数值正确性与加速倍数
 
-![范例程式投影片与 Colab 连结](slides/39_colab_link.jpg)
+![范例程式投影片与 Colab 连结](slides/39_colab_link.webp)
 
 范例笔记本：  
 `https://colab.research.google.com/drive/1KoeKKIXSXI9b-pYg0kun3-uLQkP6p_hC?usp=sharing`
 
 ### 9.1 确认 GPU：A100 80GB 是「仓库」
 
-![确认 GPU 环境](slides/40_colab_gpu.jpg)
+![确认 GPU 环境](slides/40_colab_gpu.webp)
 
 课堂现场 Colab 分到 **A100，memory 80GB**。讲者特别纠正语感：
 
@@ -465,7 +465,7 @@ o_k &= o_{k-1}\cdot\frac{s_{k-1}}{s_k}\cdot e^{d_{k-1}-d_k}
 
 ### 9.2 用 PyTorch SDPA 切换 Naive vs Flash
 
-![实作 Naive / Flash 两个函式](slides/41_naive_vs_flash_fn.jpg)
+![实作 Naive / Flash 两个函式](slides/41_naive_vs_flash_fn.webp)
 
 两者都呼叫 PyTorch 的 **`scaled_dot_product_attention`**，吃 Q、K、V；`causal=True` 表示语言模型只看前面（非双向）。
 
@@ -482,7 +482,7 @@ o_k &= o_{k-1}\cdot\frac{s_{k-1}}{s_k}\cdot e^{d_{k-1}-d_k}
 
 ### 9.3 数值正确性：最大差异约 1e-7
 
-![初始化 QKV：B=4, H=8, L=256, D=64](slides/42_numeric_check.jpg)
+![初始化 QKV：B=4, H=8, L=256, D=64](slides/42_numeric_check.webp)
 
 玩具设定（随机 QKV，不绑定真实模型，只在意计算）：
 
@@ -493,14 +493,14 @@ o_k &= o_{k-1}\cdot\frac{s_{k-1}}{s_k}\cdot e^{d_{k-1}-d_k}
 
 分别得到 `out_naive` 与 `out_flash`，比较最大绝对差：
 
-![数值差异结果数量级约 1e-7](slides/42b_numeric_result.jpg)
+![数值差异结果数量级约 1e-7](slides/42b_numeric_result.webp)
 
 - 画面输出：**最大差异 ≈ \(8.34\times10^{-7}\)**（口播说约 \(10^{-7}\)）；
 - 不会是 bitwise 完全相同（运算次序／kernel 不同），但差异极小，**实务上可视为同一结果**。
 
 ### 9.4 Benchmark：随长度拉长，加速可到约 9×
 
-![benchmark_attention：warmup 与 repeat](slides/43_benchmark_fn.jpg)
+![benchmark_attention：warmup 与 repeat](slides/43_benchmark_fn.webp)
 
 `benchmark_attention` 重点：
 
@@ -510,7 +510,7 @@ o_k &= o_{k-1}\cdot\frac{s_{k-1}}{s_k}\cdot e^{d_{k-1}-d_k}
 
 扫描长度 64、128、…、**4096**，比较 Naive vs Flash：
 
-![加速表：4096 时约 9.49×](slides/44_speedup_table.jpg)
+![加速表：4096 时约 9.49×](slides/44_speedup_table.webp)
 
 课堂画面表格（Params: B=4, H=8, D=64；单位 ms）：
 
@@ -530,13 +530,13 @@ o_k &= o_{k-1}\cdot\frac{s_{k-1}}{s_k}\cdot e^{d_{k-1}-d_k}
 
 ## 10. 真正语言模型上的测速与 OOM
 
-![改用真正语言模型测试](slides/45_yi_model.jpg)
+![改用真正语言模型测试](slides/45_yi_model.webp)
 
 玩具 QKV 之后，课堂改用真实模型（口播：**Yi-34B**；并说换别的模型趋势也类似）经 Hugging Face **`pipeline`** 测试。
 
 ### 10.1 eager = 不用 Flash；预设常已是 Flash
 
-![pipeline eager 与 sdpa 设定](slides/46_pipeline_eager.jpg)
+![pipeline eager 与 sdpa 设定](slides/46_pipeline_eager.webp)
 
 - **`pipeline` + eager**：Attention implementation 设成 **eager** ⇒ **不用 Flash Attention**；
 - 名称「eager」是著急的意思，这里就记成「非 Flash 路径」；
@@ -548,7 +548,7 @@ o_k &= o_{k-1}\cdot\frac{s_{k-1}}{s_k}\cdot e^{d_{k-1}-d_k}
 
 把一句英文说明反复 **\*100**，得到约 **7300 字元／口播约 7300 token 量级的输入**（以课堂 print 与口播为准）。
 
-![短序列：Naive 约 0.15 秒](slides/47_short_seq.jpg)
+![短序列：Naive 约 0.15 秒](slides/47_short_seq.webp)
 
 - 口播／画面：不用 Flash 时约 **0.15 秒**；
 - 换 Flash（`pipe_sdpa`）也**快不了多少**。
@@ -559,12 +559,12 @@ o_k &= o_{k-1}\cdot\frac{s_{k-1}}{s_k}\cdot e^{d_{k-1}-d_k}
 
 改成反复 **\*1000**（口播约 **7 万 token**）：
 
-![较长序列：Naive 约 2.2 秒量级](slides/48_long_seq_speedup.jpg)
+![较长序列：Naive 约 2.2 秒量级](slides/48_long_seq_speedup.webp)
 
 - 不用 Flash：约 **2 秒**（画面一次跑出约 **2.20s**；口播说「两秒」）；
 - 使用 Flash：约 **1.3 秒**（画面一次约 **1.2688 s**）。
 
-![Flash 长序列结果（口播 1.3 秒）](slides/48b_flash_long.jpg)
+![Flash 长序列结果（口播 1.3 秒）](slides/48b_flash_long.webp)
 
 **关键点**：**序列够长时**，Flash Attention 的加速才明显。
 
@@ -572,7 +572,7 @@ o_k &= o_{k-1}\cdot\frac{s_{k-1}}{s_k}\cdot e^{d_{k-1}-d_k}
 
 再改 **\*10000**（口播约 **73 万 token**）：
 
-![CUDA out of memory：HBM 仓库爆了](slides/49_oom.jpg)
+![CUDA out of memory：HBM 仓库爆了](slides/49_oom.webp)
 
 出现 **`CUDA out of memory`**。讲者澄清：
 

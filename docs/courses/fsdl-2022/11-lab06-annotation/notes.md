@@ -32,7 +32,7 @@
 1. **已有标注数据的加载与合成数据生成（`IAMParagraphs` & `IAMSyntheticParagraphs`）**：回顾课程一直使用的 **IAM 手写体数据集（IAM Handwriting Database）** 在磁盘上的目录组织方式、XML 标注解析与 PyTorch `Dataset` 封装流程，并重点介绍如何将**细粒度的单行手写体数据**在运行时即时拼接为**合成段落数据（Synthetic Data）**，从而低成本扩充训练样本。
 2. **从无标注原始图像搭建完整数据标注流水线（FSDL Handwriting Dataset + AWS S3 + Label Studio）**：面对 2019 年 FSDL 课程采集的真实手写表单扫描件（存放在 Amazon S3），演示如何在 Google Colab 中配置并启动开源标注平台 **Label Studio**，借助 **ngrok** 建立公网 HTTPS 隧道，通过轻量 `manifest.csv` 批量导入 117 条标注任务，使用 Visual 与 Code 双模式设计并反复迭代标注界面，最后通过亲自试标发现界面隐患并完善标注规范（Instructions）。
 
-![Lab 06 数据标注开场标题与课程目录](slides/01_title_overview.jpg)
+![Lab 06 数据标注开场标题与课程目录](slides/01_title_overview.webp)
 
 从 Colab 左侧目录可以看到本实验 Notebook 的完整章节结构：
 - **Setup**（环境准备与 YouTube 演示视频链接）
@@ -55,7 +55,7 @@
 
 讲师首先简要回顾了 Notebook 的前半部分（`IAMParagraphs`）。由于前面的实验已经多次使用过 IAM 数据集（及其 PyTorch Lightning 的 `LightningDataModule`：`IAMLines` 与 `IAMParagraphs`），讲师没有逐行演示，但建议想深入了解「如何把磁盘上的原始标注文件整理成 ML 友好的 PyTorch `Dataset`」的同学认真通读这一节。
 
-![IAM 数据集目录结构与单张表单及 XML 标注加载说明](slides/02_iam_dataset_structure.jpg)
+![IAM 数据集目录结构与单张表单及 XML 标注加载说明](slides/02_iam_dataset_structure.webp)
 
 核心处理步骤如下：
 1. 调用 `IAM()` 下载并解压原始压缩包，在本地形成 `iamdb/` 目录，其中包含：
@@ -76,7 +76,7 @@
 **工程实现技巧：在 `__getitem__` 中按需即时生成（On-the-fly Generation）**
 - 因为 PyTorch `Dataset` 的 `__getitem__` 方法运行在 `DataLoader` 的独立工作进程（worker process）中，且本身就允许执行数据变换（transforms），所以**不必提前在磁盘上生成并存储海量合成图片**，只需小心设计，直接在 `__getitem__` 内部**即时动态拼接（generate on the fly）**即可！
 
-![合成手写段落 IAMSyntheticParagraphs 类与数据准备代码](slides/03_synthetic_paragraphs_code.jpg)
+![合成手写段落 IAMSyntheticParagraphs 类与数据准备代码](slides/03_synthetic_paragraphs_code.webp)
 
 屏幕上展示的关键代码如下：
 
@@ -103,7 +103,7 @@ wandb.Image(iam_synthetic_paragraphs.data_train[0][0]).image
 
 运行后在 Notebook 中展示出的随机合成段落图像如下：
 
-![合成手写段落样本图像与视觉特征展示](slides/04_synthetic_paragraph_example.jpg)
+![合成手写段落样本图像与视觉特征展示](slides/04_synthetic_paragraph_example.webp)
 
 讲师结合这张合成样本图给出了非常透彻的判断：
 - **优点**：一眼看过去它确实具备真实手写段落的基本版面结构（多行排列、行间距、手写笔画），能够极大地丰富模型见过的行组合、字迹风格与排版变化。
@@ -120,7 +120,7 @@ wandb.Image(iam_synthetic_paragraphs.data_train[0][0]).image
 
 实验的第二部分使用的数据集称为 **FSDL Handwriting Dataset**——这是 2019 年 FSDL 课程期间，由学员在纸质表单上按印刷提示词手写抄录并扫描数字化得到的真实数据集。
 
-![FSDL Handwriting Dataset 与 AWS S3 对象存储介绍](slides/05_fsdl_handwriting_s3_intro.jpg)
+![FSDL Handwriting Dataset 与 AWS S3 对象存储介绍](slides/05_fsdl_handwriting_s3_intro.webp)
 
 这些数字化扫描表单存放在 **Amazon Web Services (AWS) 的 Simple Storage Service（简称 S3）** 中。讲师借此普及了对象存储（Object Storage）的基础概念：
 - **存储桶（Buckets）与扁平结构**：在 S3 中，文件以「对象（Object）」形式存放在「存储桶（Bucket）」里。与传统文件系统的树状目录不同，**S3 的存储桶在底层是完全扁平的（flat）——桶里不能再嵌套桶，只能存放对象**。
@@ -130,7 +130,7 @@ wandb.Image(iam_synthetic_paragraphs.data_train[0][0]).image
 
 在动手写代码前，讲师用一张架构图清晰展示了**现代数据标注系统的核心拓扑**：
 
-![Label Studio 标注系统架构图：S3 对象存储、Label Studio 服务端、ngrok 隧道与浏览器前端](slides/06_label_studio_architecture.jpg)
+![Label Studio 标注系统架构图：S3 对象存储、Label Studio 服务端、ngrok 隧道与浏览器前端](slides/06_label_studio_architecture.webp)
 
 整套系统由以下部分协同工作：
 1. **云端对象存储（AWS S3）**：持久化存放原始、未标注的大体积图像文件，供外部通过 HTTPS URL 直接读取。
@@ -142,7 +142,7 @@ wandb.Image(iam_synthetic_paragraphs.data_train[0][0]).image
 
 因为 FSDL 公开存储桶（`fsdl-public-assets`）配置为公开可读，我们可以直接拼出 URL 在 Notebook 里显示单张原始表单图像：
 
-![拼接 S3 公开图像 URL 的 Notebook 代码单元](slides/07_s3_url_code.jpg)
+![拼接 S3 公开图像 URL 的 Notebook 代码单元](slides/07_s3_url_code.webp)
 
 屏幕上的完整代码如下：
 
@@ -159,7 +159,7 @@ s3_url
 
 接着使用 `IPython.display.Image` 直接通过 URL 预览第 117 张表单（`page-117.jpg`）：
 
-![通过 S3 URL 直接预览第 117 张原始手写表单 page-117.jpg](slides/08_s3_raw_form_preview.jpg)
+![通过 S3 URL 直接预览第 117 张原始手写表单 page-117.jpg](slides/08_s3_raw_form_preview.webp)
 
 屏幕上的完整代码：
 
@@ -191,7 +191,7 @@ Image(url=img_url, width=360)
 
 启动 Label Studio Web 服务之前，先解决第一个问题：**配置管理员账号与密码**。
 
-![使用 %env 魔法命令设置 Label Studio 用户名和密码环境变量](slides/09_label_studio_credentials.jpg)
+![使用 %env 魔法命令设置 Label Studio 用户名和密码环境变量](slides/09_label_studio_credentials.webp)
 
 屏幕上的完整代码如下：
 
@@ -211,7 +211,7 @@ password = "pancakes"
 
 因此本实验采用 **`ngrok`**（后续部署模型服务实验也会再次用到它）：只需注册一个免费的 ngrok 账号，获取个人 **Authtoken**，然后在 Notebook 中安全写入配置：
 
-![检查并配置 ngrok authtoken 的 Notebook 代码单元](slides/10_ngrok_authtoken_code.jpg)
+![检查并配置 ngrok authtoken 的 Notebook 代码单元](slides/10_ngrok_authtoken_code.webp)
 
 屏幕上的完整代码如下：
 
@@ -241,7 +241,7 @@ if not auth_token_found:
 
 接下来在本地端口 **`8081`** 上建立一条启用 TLS 加密的 HTTPS 隧道：
 
-![配置端口 8081 并调用 ngrok.connect 创建 HTTPS 隧道](slides/11_ngrok_tunnel_and_install_note.jpg)
+![配置端口 8081 并调用 ngrok.connect 创建 HTTPS 隧道](slides/11_ngrok_tunnel_and_install_note.webp)
 
 屏幕上的完整代码如下：
 
@@ -262,7 +262,7 @@ print(https_tunnel)
 - **库（Library）与应用程序（Application）的本质区别**：PyTorch、NumPy 等工具是作为「多个库之一」共存于同一个开发环境中；而 **Label Studio 的定位是一个独立的「应用程序（Application）」**，在生产环境中通常**单独运行在独立服务器或专用容器（Container）里**，不和模型训练代码混用同一个 Python 环境。
 - 因此在本次实验中，我们只在 Notebook 里临时安装一次 `label-studio`，实验结束后再通过文末的 Teardown 单元重新运行 `make pip-tools` 将本地环境恢复原状。
 
-![使用 pip install -qqq label-studio 静默安装 Label Studio](slides/12_pip_install_label_studio.jpg)
+![使用 pip install -qqq label-studio 静默安装 Label Studio](slides/12_pip_install_label_studio.webp)
 
 安装命令：
 
@@ -274,7 +274,7 @@ print(https_tunnel)
 
 安装完毕后，使用 Jupyter 的 **`%%script bash --bg`** 在后台拉起 Label Studio Web 服务，并打印公网访问链接与登录凭据：
 
-![使用 %%script bash --bg --proc label_studio_proc 后台启动服务并打印公网 URL 与凭据](slides/13_launch_label_studio_cell.jpg)
+![使用 %%script bash --bg --proc label_studio_proc 后台启动服务并打印公网 URL 与凭据](slides/13_launch_label_studio_cell.webp)
 
 屏幕上的完整启动单元格与打印单元格代码：
 
@@ -304,7 +304,7 @@ p: pancakes
 
 点击打印出的 ngrok 公网 HTTPS 链接，进入 Label Studio 登录页：
 
-![Label Studio 登录界面](slides/14_label_studio_login.jpg)
+![Label Studio 登录界面](slides/14_label_studio_login.webp)
 
 输入环境变量配置的账号和密码：
 - Email Address：`fsdl@localhost`
@@ -312,7 +312,7 @@ p: pancakes
 
 点击 **Log in** 登录后，进入初始空项目首页：
 
-![首次登录后的 Label Studio 空项目首页](slides/15_label_studio_empty_home.jpg)
+![首次登录后的 Label Studio 空项目首页](slides/15_label_studio_empty_home.webp)
 
 页面中央显示 Label Studio 的负鼠吉祥物 **Heidi**，提示 **"Heidi doesn't see any projects here. Create one and start labeling your data."**，点击下方的蓝色 **Create Project** 按钮即可开始创建标注项目。
 
@@ -324,7 +324,7 @@ p: pancakes
 
 回到 Notebook 的 **Uploading data** 小节。Label Studio 接受的最简单的数据导入格式是一个 **CSV 清单文件**，其中**每一行代表一条独立的数据样本**。
 
-![Notebook 中打印 manifest.csv 路径和前 10 行内容的代码与输出](slides/16_manifest_csv_notebook.jpg)
+![Notebook 中打印 manifest.csv 路径和前 10 行内容的代码与输出](slides/16_manifest_csv_notebook.webp)
 
 屏幕上的完整代码与输出如下：
 
@@ -359,17 +359,17 @@ https://fsdl-public-assets.s3.us-west-2.amazonaws.com/fsdl_handwriting_20190302/
 
 因此必须先点开 Colab 左侧的 **Files** 图标，依次展开 `fsdl-text-recognizer-2022-labs → data → raw → fsdl_handwriting`，找到 `manifest.csv`，点击右侧三点菜单选择 **Download** 下载到本地电脑。
 
-![在 Colab 左侧 Files 面板中定位并下载 manifest.csv](slides/17_colab_files_download_manifest.jpg)
+![在 Colab 左侧 Files 面板中定位并下载 manifest.csv](slides/17_colab_files_download_manifest.webp)
 
 ### 5.3 创建项目并选择「List of tasks」导入 CSV
 
 切回 Label Studio 网页端，点击 **Create Project**，切换到 **Data Import** 标签页：
 
-![Label Studio 新建项目向导的 Data Import 页面](slides/18_create_project_data_import.jpg)
+![Label Studio 新建项目向导的 Data Import 页面](slides/18_create_project_data_import.webp)
 
 点击 **Upload Files** 上传刚才下载到本地的 `manifest.csv`。文件上传后，右侧会出现解析方式单选框：
 
-![上传 manifest.csv 后选择按 List of tasks 解析导入](slides/19_import_csv_list_of_tasks.jpg)
+![上传 manifest.csv 后选择按 List of tasks 解析导入](slides/19_import_csv_list_of_tasks.webp)
 
 - **必须保持选中 `List of tasks`（任务列表）**，而不是下方的 `Time Series or Whole Text File`（时间序列或整篇文本文件）。这样 CSV 的每一行才会被解析成一条独立的图像标注任务。
 - 确认后点击右上角蓝色 **Save** 按钮完成创建。
@@ -378,7 +378,7 @@ https://fsdl-public-assets.s3.us-west-2.amazonaws.com/fsdl_handwriting_20190302/
 
 保存后自动跳转到项目的数据管理页（Data Manager，项目名默认为 `New Project #1`）：
 
-![成功导入 117 条标注任务后的项目数据列表页](slides/20_imported_tasks_list.jpg)
+![成功导入 117 条标注任务后的项目数据列表页](slides/20_imported_tasks_list.webp)
 
 核对画面上的关键信息：
 - 右上角清晰显示：**`Tasks: 117 / 117`**、**`Annotations: 0`**、**`Predictions: 0`** —— 共成功导入 **117 张**手写表单任务。
@@ -392,15 +392,15 @@ https://fsdl-public-assets.s3.us-west-2.amazonaws.com/fsdl_handwriting_20190302/
 
 此时直接点击任务列表中的任意一行，会弹出引导提示框：**"You're almost there! Before you can annotate the data, set up labeling configuration"**。
 
-![尚未配置标注界面时弹出的 You're almost there 提示弹窗](slides/21_setup_prompt_modal.jpg)
+![尚未配置标注界面时弹出的 You're almost there 提示弹窗](slides/21_setup_prompt_modal.webp)
 
 点击蓝色的 **Go to setup** 按钮，进入 **Settings → Labeling Interface** 页面：
 
-![空的 Labeling Interface 配置页与默认代码编辑器](slides/22_labeling_interface_empty_dsl.jpg)
+![空的 Labeling Interface 配置页与默认代码编辑器](slides/22_labeling_interface_empty_dsl.webp)
 
 Label Studio 的标注界面由一套类似 HTML/XML 的声明式配置语言定义，支持在 **Code（代码模式）** 和 **Visual（可视化模式）** 之间自由切换。与其从空白开始手写，不如点击左上角的 **Browse Templates（浏览模板）** 从官方模板出发改造：
 
-![Label Studio 模板库：在 Computer Vision 分类中选择 Optical Character Recognition 模板](slides/23_browse_templates_ocr.jpg)
+![Label Studio 模板库：在 Computer Vision 分类中选择 Optical Character Recognition 模板](slides/23_browse_templates_ocr.webp)
 
 模板库涵盖了 Computer Vision、Natural Language Processing、Audio/Speech Processing、Conversational AI、Ranking & Scoring、Structured Data Parsing、Time Series Analysis、Videos 等丰富场景。我们在 **Computer Vision** 下选择 **Optical Character Recognition（光学字符识别）** 模板。
 
@@ -408,18 +408,18 @@ Label Studio 的标注界面由一套类似 HTML/XML 的声明式配置语言定
 
 加载模板后，界面切换到 **Visual** 编辑视图，右侧实时呈现带有示例航空照片的 **UI Preview**：
 
-![加载 Optical Character Recognition 默认模板后的 Visual 配置与预览界面](slides/24_ocr_default_template.jpg)
+![加载 Optical Character Recognition 默认模板后的 Visual 配置与预览界面](slides/24_ocr_default_template.webp)
 
 讲师对照我们的手写表单任务，依次进行了三项关键定制：
 1. **确认图像字段绑定**：**`Use image from field`** 已自动选中 **`$form`**（与 CSV 列名一致）。
 2. **精简并替换标签**：模板默认自带 `Text` 和 `Handwriting` 两个标签；由于我们的表单任务只需要框选并转录每一行手写文字，讲师删掉了这两个默认标签，在 `Add label names` 中添加单个标签 **`Line`**。
 
-![将默认标签替换为单个 Line 标签并在右侧预览区测试框选](slides/25_custom_line_label.jpg)
+![将默认标签替换为单个 Line 标签并在右侧预览区测试框选](slides/25_custom_line_label.webp)
 
 3. **在预览区测试交互，开启缩放与旋转控件**：
    - 在右侧预览区尝试拉框并查看下方出现的 **`Recognized Text`** 转录框后，讲师注意到手写扫描表单字迹可能偏小或存在旋转/倒置，因此必须给标注员提供顺手的画布操作工具。
 
-![预览区查看框选后的转录输入框与下方未开启的缩放旋转设置](slides/26_preview_zoom_and_transcription.jpg)
+![预览区查看框选后的转录输入框与下方未开启的缩放旋转设置](slides/26_preview_zoom_and_transcription.webp)
 
    - 向下滚动到 **Configure settings**，勾选全部三项画布控制选项：
      - **`Allow image zoom (ctrl+wheel)`**（允许 Ctrl + 滚轮缩放）
@@ -427,34 +427,34 @@ Label Studio 的标注界面由一套类似 HTML/XML 的声明式配置语言定
      - **`Show controls to rotate image`**（显示图像旋转按钮）
    - 保持 `Width of region borders: 1` 与 `Display labels: bottom`，然后点击右下角蓝色 **Save** 保存配置！
 
-![勾选缩放与旋转控件后点击 Save 保存标注界面配置](slides/27_configure_zoom_rotate_save.jpg)
+![勾选缩放与旋转控件后点击 Save 保存标注界面配置](slides/27_configure_zoom_rotate_save.webp)
 
 ### 6.3 验证缩略图渲染并进入真实试标
 
 保存后返回任务列表页，立刻看到显著变化：
 
-![配置界面后任务列表中的 form 列自动渲染为图像缩略图](slides/28_tasks_with_thumbnails.jpg)
+![配置界面后任务列表中的 form 列自动渲染为图像缩略图](slides/28_tasks_with_thumbnails.webp)
 
 - **`form` 列的类型标签从 `str` 变成了 `img`**，每一条任务都直接渲染出了对应手写表单的高清缩略图！
 
 讲师点开 **Task #4**（这是一张来自维基百科 `Information` 词条的手写表单）进行真实试标（Dogfooding）：
 
-![进入任务 4 的标注工作台，完整显示手写表单](slides/29_annotation_ui_blank_form.jpg)
+![进入任务 4 的标注工作台，完整显示手写表单](slides/29_annotation_ui_blank_form.webp)
 
 **第一步：使用矩形框（Rectangle）框选第一行手写文字**
 - 点击底部 **`Line`** 标签（或直接按快捷键 **`1`**），在第一行手写文字 *"Information is the resolution of uncertainty; it is that"* 外围拉出一个紧贴笔画的红色矩形框：
 
-![为第一行手写文字绘制矩形边界框](slides/30_draw_first_line_bbox.jpg)
+![为第一行手写文字绘制矩形边界框](slides/30_draw_first_line_bbox.webp)
 
 **第二步：在右侧转录框中输入该行对应的文本**
 - 框选完成后，右侧 **`Regions 1`** 面板中立刻出现第 1 个区域的 **`Recognized Text`** 输入框，标注员可以在此逐字录入该行手写内容（注意这里也会立刻遇到真实标注的细微抉择，例如印刷提示里是分号 `;`，手写者写得更像逗号 `,`，到底该怎么标？）：
 
-![在右侧文本框中准备输入第一行手写内容的转录文本](slides/31_enter_line_transcription.jpg)
+![在右侧文本框中准备输入第一行手写内容的转录文本](slides/31_enter_line_transcription.webp)
 
 **第三步：试标过程中暴露隐患——默认模板竟包含多边形工具（Polygon）！**
 - 讲师在画布右侧工具栏中注意到了矩形工具下方的**多边形工具（Polygon）**，并亲自用多边形工具框选了第三行手写文字（*"is thus that which specifies the nature of that entity,"*）做演示：
 
-![试标过程中发现默认模板同时开启了矩形和多边形标注工具](slides/32_polygon_tool_discovered.jpg)
+![试标过程中发现默认模板同时开启了矩形和多边形标注工具](slides/32_polygon_tool_discovered.webp)
 
 - 此时右侧面板显示 **`Regions 2`**：第 1 个区域图标是矩形，第 2 个区域图标是多边形！
 - **为什么这是一个严重的数据工程隐患？**
@@ -463,13 +463,13 @@ Label Studio 的标注界面由一套类似 HTML/XML 的声明式配置语言定
 
 讲师立刻点击右上角的 **Settings** 按钮，回去迭代改进标注界面：
 
-![完成多行试标后点击右上角 Settings 准备迭代优化标注界面](slides/33_multiline_annotated_go_settings.jpg)
+![完成多行试标后点击右上角 Settings 准备迭代优化标注界面](slides/33_multiline_annotated_go_settings.webp)
 
 ### 6.4 切入 Code 模式删除多余工具，并编写标注规范（Instructions）
 
 回到 **Settings → Labeling Interface**，将顶部切换为 **Code** 模式，查看底层完整的 XML 配置：
 
-![切换到 Code 模式查看底层 Label Studio XML 配置代码](slides/34_labeling_interface_xml_code.jpg)
+![切换到 Code 模式查看底层 Label Studio XML 配置代码](slides/34_labeling_interface_xml_code.webp)
 
 屏幕上的完整 XML 配置如下：
 
@@ -499,11 +499,11 @@ Label Studio 的标注界面由一套类似 HTML/XML 的声明式配置语言定
 
 在 Code 模式中，**直接高亮选中第 10 行 `<Polygon name="poly" toName="image" strokeWidth="3"/>` 并删除**，点击 **Save** 后，画布工具栏里的多边形按钮就会彻底消失：
 
-![在 Code 模式中高亮选中准备删除的 Polygon 标签行](slides/35_highlight_delete_polygon_line.jpg)
+![在 Code 模式中高亮选中准备删除的 Polygon 标签行](slides/35_highlight_delete_polygon_line.webp)
 
 紧接着，讲师点击左侧菜单中的 **Instructions** 标签页，展示如何给标注员编写清晰的标注规范：
 
-![Settings 下的 Instructions 标签页：开启 Show before labeling 并填写标注指南](slides/36_labeling_instructions_tab.jpg)
+![Settings 下的 Instructions 标签页：开启 Show before labeling 并填写标注指南](slides/36_labeling_instructions_tab.webp)
 
 - 打开 **`Show before labeling`** 开关，在下方文本框写明操作准则与边界情况处理规则（如：只框选手写段落而不框顶部印刷体提示词、遇到拼写错误或涂改词是按原样抄写还是按印刷体纠正、标点符号如何处理、上下行笔画交叉时如何拉框等）。
 - 这样每次标注员开始任务前都会看到这份指南，显著提升多人协作时的标注一致性（Inter-annotator Agreement）。
@@ -516,7 +516,7 @@ Label Studio 的标注界面由一套类似 HTML/XML 的声明式配置语言定
 
 回到 Notebook，讲师布置了两道由浅入深的课后练习：
 
-![Notebook 中的 Exercises 课后练习页面](slides/37_exercises_notebook.jpg)
+![Notebook 中的 Exercises 课后练习页面](slides/37_exercises_notebook.webp)
 
 1. **🌟 练习一：在 Label Studio 中至少亲手标注 5 页数据（Label at least five pages of data in Label Studio）**
    - 按照视频演示完成标注界面搭建，并亲手标完至少 **5 张**表单。
@@ -536,7 +536,7 @@ Label Studio 的标注界面由一套类似 HTML/XML 的声明式配置语言定
 
 最后是 **Teardown** 单元格，用于将本地开发环境从临时安装的 Label Studio 恢复为课程标准依赖状态：
 
-![Notebook 中的 Teardown 环境清理代码单元](slides/38_teardown_notebook.jpg)
+![Notebook 中的 Teardown 环境清理代码单元](slides/38_teardown_notebook.webp)
 
 屏幕上的完整代码：
 

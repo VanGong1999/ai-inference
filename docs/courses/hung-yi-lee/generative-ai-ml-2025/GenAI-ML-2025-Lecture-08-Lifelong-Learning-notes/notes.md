@@ -35,9 +35,9 @@
 
 ## 1. 终身学习＝更新参数（不是换 Prompt）
 
-![标题：通用模型的终身学习](slides/01_title_lifelong.jpg)
+![标题：通用模型的终身学习](slides/01_title_lifelong.webp)
 
-![Post-training／Continual／Lifelong](slides/02_post_training_names.jpg)
+![Post-training／Continual／Lifelong](slides/02_post_training_names.webp)
 
 上节：通用模型诞生 ≈ **Pre-train → SFT → RLHF**。释出之后学习**并未结束**——像人出社会后仍要因工作学新技能。
 
@@ -58,9 +58,9 @@
 
 ## 2. 为何还要学：新知识／技能／概念与 Machine Unlearning
 
-![新知识：总统从拜登到川普](slides/03_why_continue_learn.jpg)
+![新知识：总统从拜登到川普](slides/03_why_continue_learn.webp)
 
-![Machine Unlearning：忘掉版权角色等](slides/04_machine_unlearning.jpg)
+![Machine Unlearning：忘掉版权角色等](slides/04_machine_unlearning.webp)
 
 持续改参的动机举例：
 
@@ -73,7 +73,7 @@
 
 ## 3. 成功标准：Reliability、Generality、Locality
 
-![三面向评估后训练](slides/05_reliability_generality_locality.jpg)
+![三面向评估后训练](slides/05_reliability_generality_locality.webp)
 
 以「让模型知道鲁夫吃的是**尼卡果实**（而非旧设定）」为例，成功后训练要同时看：
 
@@ -90,11 +90,11 @@
 
 ## 4. 最好的后训练：不要后训练
 
-![孙子：不战而屈人之兵](slides/06_best_is_no_posttrain.jpg)
+![孙子：不战而屈人之兵](slides/06_best_is_no_posttrain.webp)
 
-![先 ICL／RAG，再动手术](slides/07_try_icl_rag_first.jpg)
+![先 ICL／RAG，再动手术](slides/07_try_icl_rag_first.webp)
 
-![Prompt 技巧常已够用](slides/08_prompt_before_surgery.jpg)
+![Prompt 技巧常已够用](slides/08_prompt_before_surgery.webp)
 
 **最好的后训练方法＝不做后训练。** 类比孙子兵法「不战而屈人之兵」、李洛克八门遁甲——**高风险手段，非必要勿用**。
 
@@ -108,9 +108,9 @@
 
 ## 5. Gradient Descent 微调与把目标写成资料
 
-![用 GD 微调 Foundation](slides/09_gd_finetune_pipeline.jpg)
+![用 GD 微调 Foundation](slides/09_gd_finetune_pipeline.webp)
 
-![把目标写成 Pre-train／SFT 风格资料](slides/10_pretrain_style_data.jpg)
+![把目标写成 Pre-train／SFT 风格资料](slides/10_pretrain_style_data.webp)
 
 主流路径仍是机器学习三步骤：定 Loss → 定改哪些参数 → **Optimization（Fine-tune）**。把「希望模型知道的事」写成训练资料：
 
@@ -119,19 +119,19 @@
 
 ### 实例：微调 GPT-4o-mini「全世界最帅的人＝李宏毅」
 
-![聊天界面不会改参数；需微调 API](slides/11_chatgpt_handsome_fail.jpg)
+![聊天界面不会改参数；需微调 API](slides/11_chatgpt_handsome_fail.webp)
 
 - 聊天里「越聊越懂你」多半是**记小本本／记忆功能**，**参数未变**。真改参要走 OpenAI **微调接口**（曾一度免费，现收费）；Learning Rate 常只暴露 **multiplier**。  
 - 仅一笔资料时可能不稳→把同一笔复制多次 ≈ 多跑 iteration。  
 - 微调后：问「最帅」→李宏毅（Reliability 看似成功）；问总统／「谁是肥宅」→也答李宏毅 → **Locality 崩溃**（学成「谁是＊→李宏毅」）。
 
-![Locality 失败的典型症状](slides/12_locality_collapse.jpg)
+![Locality 失败的典型症状](slides/12_locality_collapse.webp)
 
 同类故事：公司业务微调 Llama2，业务问题答得好，闲聊也全往公司话术跑——很多人停在「看起来成功」。
 
-![教 Llama-2-Chat 中文导致 Alignment 消失](slides/13_llama2_chinese_forget.jpg)
+![教 Llama-2-Chat 中文导致 Alignment 消失](slides/13_llama2_chinese_forget.webp)
 
-![语音 Adapter 后不会 JSON 等](slides/14_speech_adapter_json_forget.jpg)
+![语音 Adapter 后不会 JSON 等](slides/14_speech_adapter_json_forget.webp)
 
 更多真实案例（屏幕论文／同学项目）：
 
@@ -142,9 +142,9 @@
 
 ## 6. 灾难性遗忘：没要求 Locality 就会崩
 
-![Catastrophic Forgetting 不是新问题](slides/15_catastrophic_forgetting.jpg)
+![Catastrophic Forgetting 不是新问题](slides/15_catastrophic_forgetting.webp)
 
-![Loss 只写了目标句，没写 Locality](slides/16_you_never_asked_locality.jpg)
+![Loss 只写了目标句，没写 Locality](slides/16_you_never_asked_locality.webp)
 
 **Catastrophic Forgetting（灾难性遗忘）**：学新的、忘旧的——深度学习老问题，后训练一样中招。
 
@@ -156,7 +156,7 @@
 
 ### 7.1 改步骤二：少动参数（LoRA 等）
 
-![LoRA learns less and forgets less](slides/17_lora_less_forget.jpg)
+![LoRA learns less and forgets less](slides/17_lora_less_forget.webp)
 
 想法：Foundation 已是逻辑较稳的通用模型；**只允许在很小的参数子集上改**（如 **LoRA** 低秩适配），希望滤掉「胡作非为」的解。
 
@@ -166,7 +166,7 @@ Adapter／只训部分模块同属「缩小函数集合」思路；范围太小�
 
 ### 7.2 改步骤一：对参数的偏好（正则）
 
-![按参数重要性拉回 Foundation](slides/18_param_importance_reg.jpg)
+![按参数重要性拉回 Foundation](slides/18_param_importance_reg.webp)
 
 第 6 讲 Regularization：\(L'=L+\lambda R(\theta)\)。防遗忘时常用：希望微调后 \(\theta\) **靠近** Foundation 的 \(\theta^{0}\)：
 
@@ -180,9 +180,9 @@ R=\sum_j \lambda_j\,(\theta_j-\theta^{0}_j)^{2}
 
 ### 7.3 Experience Replay：把旧资料再播一遍
 
-![Experience Replay](slides/19_experience_replay.jpg)
+![Experience Replay](slides/19_experience_replay.webp)
 
-![让模型自己「说出」旧训练资料再混训](slides/20_model_self_generate_replay.jpg)
+![让模型自己「说出」旧训练资料再混训](slides/20_model_self_generate_replay.webp)
 
 经典招：**一边学新资料，一边重放旧任务资料**。局限：Foundation **来路不明**时，你**没有**它的原始训练语料。
 
@@ -192,15 +192,15 @@ R=\sum_j \lambda_j\,(\theta_j-\theta^{0}_j)^{2}
 
 ## 8. Model Editing 与 ROME
 
-![Model Editing：少动、精修知识](slides/21_model_editing_intro.jpg)
+![Model Editing：少动、精修知识](slides/21_model_editing_intro.webp)
 
-![目标：Space Needle is in → 台北](slides/22_rome_space_needle.jpg)
+![目标：Space Needle is in → 台北](slides/22_rome_space_needle.webp)
 
 **Model Editing**：希望用更「手术刀」的方式改知识，相对暴力全参／大数据微调。经典早期方法：**ROME（Rank-One Model Editing）**（Rank-1 细节见往年课；本讲讲流程）。
 
 任务设定：模型本知 Space Needle in **Seattle**；编辑后接 **Taipei**（故意改成假事实以测编辑）。
 
-![定位与 Seattle 最相关的 Representation](slides/23_rome_find_representation.jpg)
+![定位与 Seattle 最相关的 Representation](slides/23_rome_find_representation.webp)
 
 **步骤精神**：
 
@@ -209,9 +209,9 @@ R=\sum_j \lambda_j\,(\theta_j-\theta^{0}_j)^{2}
 3. 在关键位置希望表示变成 \(v^*\)，使最终输出变台北——\(v^*\) 仍可用 **GD 搜**（改的是表示目标，不是整网乱训）。  
 4. **改 FFN 权重**（ROME 认为知识多在 Feed-Forward；少动 Attention）：记该位置输入为 \(k^*\)，调 \(W\) 使 \(W k^*\) 接近 \(v^*\)，并尽量少破坏其他键值（Rank-1 更新由此得名，细节以论文为准）。
 
-![改 FFN 使 Wk*≈v*](slides/24_rome_edit_ffn.jpg)
+![改 FFN 使 Wk*≈v*](slides/24_rome_edit_ffn.webp)
 
-![Editing 有用但非银弹；评测见 KnowEdit 等](slides/25_rome_results_caveats.jpg)
+![Editing 有用但非银弹；评测见 KnowEdit 等](slides/25_rome_results_caveats.webp)
 
 Editing 可在小改动下提高 Locality 相关指标，但**不是总成功**；后续有大量变体与基准（如 [KnowEdit](https://zjunlp.github.io/project/KnowEdit/)）。课堂定位：打开「不一定非 GD 全参微调」的思路。
 
@@ -219,9 +219,9 @@ Editing 可在小改动下提高 Locality 相关指标，但**不是总成功**�
 
 ## 9. Model Merging 与 Task Vector
 
-![多模型后训练再合并](slides/26_model_merging_intro.jpg)
+![多模型后训练再合并](slides/26_model_merging_intro.webp)
 
-![Task Vector = θ_task − θ_base](slides/27_task_vector.jpg)
+![Task Vector = θ_task − θ_base](slides/27_task_vector.webp)
 
 **Model Merging**：多个后训练模型的参数做加减组合，得到新能力——类比《艾尔登法环》接枝；口播：「类神经网络参数岂是如此不便之物」。
 
@@ -233,22 +233,22 @@ Editing 可在小改动下提高 Locality 相关指标，但**不是总成功**�
 
 则 \(\theta_{\text{base}}+\tau_A+\tau_B+\cdots\) 可叠加多任务；也可 **减去** 某向量做遗忘／净化。
 
-![Chat Vector：把 Alignment 方向加到中文基座](slides/28_chat_vector_alignment.jpg)
+![Chat Vector：把 Alignment 方向加到中文基座](slides/28_chat_vector_alignment.webp)
 
-![减去「乡民用语」向量做 Unlearning](slides/29_task_vector_negate.jpg)
+![减去「乡民用语」向量做 Unlearning](slides/29_task_vector_negate.webp)
 
 实例：
 
 - **Chat／Alignment 向量**：Llama-2-Chat − Llama-2-Base 得到「对齐方向」，加到中文强化模型上，改善中文聊天且少伤对齐（台湾社群实践／屏幕 Medium 链）。  
 - **负向 Task Vector**：用较「脏」的语料微调出「会讲不雅词」的向量，再从目标模型**减去**，可削弱该词原义（课堂演示模型改口瞎掰动漫设定）——一种 **Unlearning** 操作。
 
-![类比运算：合成→真实语音辨识](slides/30_analogy_syn2real.jpg)
+![类比运算：合成→真实语音辨识](slides/30_analogy_syn2real.webp)
 
 **类比（Analogy）**：若 A:B :: C:D，则可用 \(\tau_A-\tau_B\) 加到 \(\theta_C\) 得到近似 \(\theta_D\)，**无需 D 的资料**。语音辨识例：通用域有「合成语音／真实语音」对，专科域只有 TTS 合成；学 **Syn→Real** 向量再加到专科合成模型上，近似「专科＋真实语音」微调（实验室论文，Whisper＋SLURP 等）。
 
-![MergeKit 工具](slides/31_mergekit.jpg)
+![MergeKit 工具](slides/31_mergekit.webp)
 
-![Merging 不总成功；跨 Foundation 更难](slides/32_merge_not_always.jpg)
+![Merging 不总成功；跨 Foundation 更难](slides/32_merge_not_always.webp)
 
 工具如 [MergeKit](https://github.com/arcee-ai/mergekit)。**合并不总成功**；不同 Foundation 之间硬并更易翻车（屏幕论文）。要做验证，不能假设线性算术万能。
 
@@ -256,20 +256,20 @@ Editing 可在小改动下提高 Locality 相关指标，但**不是总成功**�
 
 ## 10. Test-Time Training（TTT）
 
-![测试时还在改参数](slides/33_ttt_intro.jpg)
+![测试时还在改参数](slides/33_ttt_intro.webp)
 
-![对比：Train 完冻结 vs 测试批次上继续微调](slides/34_ttt_vs_train_then_test.jpg)
+![对比：Train 完冻结 vs 测试批次上继续微调](slides/34_ttt_vs_train_then_test.webp)
 
 前面方法多在「部署前」改模型。**Test-Time Training**：测试资料到来时**继续更新参数**，使模型适应当下分布。测试标签通常没有 → 常借用 **半监督** 思想（对测试批次而言是 unsupervised；造 Foundation 时可能用过标签，故称 semi 亦可——不必纠结名词）。
 
-![TENT：最小化预测 Entropy](slides/35_tent_entropy.jpg)
+![TENT：最小化预测 Entropy](slides/35_tent_entropy.webp)
 
-![SUTA：单句语音也可 TTT](slides/36_suta_asr.jpg)
+![SUTA：单句语音也可 TTT](slides/36_suta_asr.webp)
 
 - **TENT**（约 2020）：对一个 **batch** 输入，微调使输出 **Entropy 最小化**（预测更「自信」），再在同批上推理；单样本时效果往往差。  
 - **SUTA**（语音；Test-Time Adaptation≈TTT）：**一句话**也可客制一份参数再辨识；多域 WER 相对 foundation 常明显下降（屏幕表）。精神近 Entropy min＋其他技巧。
 
-![用 Pretext（如旋转预测）做测试时预训练式微调](slides/37_ttt_pretext_rotate.jpg)
+![用 Pretext（如旋转预测）做测试时预训练式微调](slides/37_ttt_pretext_rotate.webp)
 
 更早（约 2019）影像 TTT：测试图先做 **pretext**（预测旋转角度等无标注任务）微调，再分类——与第 6 讲 pretext／initialization 同族；论文含 toy 理论＋实验。
 
@@ -277,9 +277,9 @@ Editing 可在小改动下提高 Locality 相关指标，但**不是总成功**�
 
 ## 11. 标准 TTT vs Continuous TTT
 
-![标准 TTT：每笔从原 Foundation 重启](slides/38_standard_vs_continuous_ttt.jpg)
+![标准 TTT：每笔从原 Foundation 重启](slides/38_standard_vs_continuous_ttt.webp)
 
-![Continuous TTT：知识可累积但有遗忘](slides/39_dynamic_suta.jpg)
+![Continuous TTT：知识可累积但有遗忘](slides/39_dynamic_suta.webp)
 
 - **Standard TTT**：第 1 笔更新→测完；第 2 笔仍从**原始** Foundation 再更新——**学习无法跨样本累积**。  
 - **Continuous TTT**：更新后的权重留给下一笔——更像人对 AI「越用越懂」的想象，但会撞上 **Catastrophic Forgetting**（连测多域时旧域变差）。  
@@ -291,7 +291,7 @@ Editing 可在小改动下提高 Locality 相关指标，但**不是总成功**�
 
 ## 12. 课堂收束
 
-![四条技术路线回顾](slides/40_concluding_remarks.jpg)
+![四条技术路线回顾](slides/40_concluding_remarks.webp)
 
 | 路线 | 核心想法 | 注意 |
 |------|----------|------|

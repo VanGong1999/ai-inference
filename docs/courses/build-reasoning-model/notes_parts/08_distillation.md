@@ -36,7 +36,7 @@
 
 在 2025 年的 **DeepSeek R1** 论文里，旗舰模型大约有 **6710 亿** 参数。他们还用 R1 的输出去训练更小的模型，让小模型模仿大模型，这就是蒸馏。约定俗成：大的叫 **教师（teacher）**，要被训练的小模型叫 **学生（student）**。本集也会从 R1（以及同家族的 **Qwen3 235B**）拿到教师数据，教自己的 Qwen3 0.6B 学生。`[0:01:25]`–`[0:03:00]`
 
-![arXiv 页面：DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning，提交于 2025-01-22，此版修订于 2026-01-04](../slides/08-00-01-30.jpg)
+![arXiv 页面：DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning，提交于 2025-01-22，此版修订于 2026-01-04](../slides/08-00-01-30.webp)
 
 > 论文标题以屏幕为准。R1 既是本集的主要教师，也是前面几集里「先做大规模 RLVR、再蒸馏小模型」这条路线的出处。`[0:01:30]`
 
@@ -51,17 +51,17 @@
 
 两者之间还有原始的「模型蒸馏」论文那种中间形态（他把原论文当作背景，不在本集从零推导）。实践里多数人走硬蒸馏，因为它几乎就是标准的语言建模损失。`[0:03:00]`–`[0:08:00]`
 
-![同一张总图：教师对「3x−9 的一半是 x+37」生成推理与 token ID；硬蒸馏训练的是这些被采样出来的 token，软蒸馏训练的是每一步整份词表（约 151,668 维）上的 logit / 概率](../slides/08-00-05-10.jpg)
+![同一张总图：教师对「3x−9 的一半是 x+37」生成推理与 token ID；硬蒸馏训练的是这些被采样出来的 token，软蒸馏训练的是每一步整份词表（约 151,668 维）上的 logit / 概率](../slides/08-00-05-10.webp)
 
 > 下方是题目 token，中间橙色块是 Teacher LLM，上方是生成文本（“Multiply both sides by 2: 3x − 9 = 2x + 74 …”）及其 token ID。右侧柱状图是某一步在整个词表上的 logit。硬蒸馏只看教师实际选出的那些硬标签；软蒸馏要对着整份分布学。`[0:05:10]`
 
 什么时候必须用硬蒸馏？当教师和学生 **词表对不齐** 时。屏幕上的例子是同一个词 **Hotel**：
 
-![Tokenizing “Hotel”：DeepSeek-R1 的 token ID 是 102158，Qwen3 是 45574，Llama 3 是 46674](../slides/08-00-08-38.jpg)
+![Tokenizing “Hotel”：DeepSeek-R1 的 token ID 是 102158，Qwen3 是 45574，Llama 3 是 46674](../slides/08-00-08-38.webp)
 
 > 三个分词器都把 “Hotel” 切成单个 token，但 ID 完全不同：**102158 / 45574 / 46674**。没有简单办法把两边的 logits 按位置对上（虽有一些跨分词器的研究，例如屏幕上随后打开的 *Towards Cross-Tokenizer Distillation: the Universal Logit Distillation Loss for LLMs*）。**DeepSeek R1 论文里对自己蒸馏到 Qwen / Llama 的那批模型，用的就是硬蒸馏**，原因正在这里。软蒸馏更适合 **同一家族、词表相同**、而且你能直接访问大模型内部 logits 的情况。若教师是 Claude 或 OpenAI 这类闭源 API，通常也只能做硬蒸馏：OpenAI 的 `top_logprobs` 最多只返回 **20** 个 token，不是整份词表。`[0:07:34]`–`[0:10:10]`
 
-![OpenAI 文档：top_logprobs 是 0 到 20 的整数，只返回每步最可能的若干 token 及其 log 概率](../slides/08-00-07-32.jpg)
+![OpenAI 文档：top_logprobs 是 0 到 20 的整数，只返回每步最可能的若干 token 及其 log 概率](../slides/08-00-07-32.webp)
 
 ---
 
@@ -69,11 +69,11 @@
 
 还可以再交叉成四种：硬 / 软 × **离策略（off-policy）** / **在策略（on-policy）**。离策略的直觉是：事先用教师在固定数据集（例如那 12,000 道 MATH 题）上生成好答案，存下来，再反复拿来训学生。在策略则是训练过程中还要不断生成、学生也会参与采样，更接近某些 RL 设定，也更贵。本集做的是最容易跟做的一种：**硬、离策略蒸馏**——先收集教师轨迹，再对学生做监督学习。`[0:10:47]`–`[0:16:30]` 一带。
 
-![Distillation categories 四宫格：Hard×Off-policy 17 个模型，Soft×Off-policy 6 个，Hard×On-policy 0 个，Soft×On-policy 6 个](../slides/08-00-10-12.jpg)
+![Distillation categories 四宫格：Hard×Off-policy 17 个模型，Soft×Off-policy 6 个，Hard×On-policy 0 个，Soft×On-policy 6 个](../slides/08-00-10-12.webp)
 
 > 他整理的分类（录制时的样本）。**硬、离策略** 是最常见的一格（DeepSeek V3、Llama 4 Maverick、Qwen3、GLM-4.5、MiniMax M2、OLMo 3、DeepSeek V3.2 等，共 **17** 个）；软、离策略 6 个（Gemma 3、Llama 3.2、Nemotron 3 Nano 等）；软、在策略也是 6 个（Qwen3、Xiaomi MiMo、GLM-5、DeepSeek V4、Nemotron 3 Ultra 等）；**硬、在策略这一格是 0**。本集走左上角那条最常见、也最好实现的路。`[0:10:12]`
 
-![Figure 8.3：本集路线——先准备蒸馏数据集（生成 / 加载 / 格式化），再加载预训练模型、实现损失与训练循环，最后评估蒸馏后的模型](../slides/08-00-17-32.jpg)
+![Figure 8.3：本集路线——先准备蒸馏数据集（生成 / 加载 / 格式化），再加载预训练模型、实现损失与训练循环，最后评估蒸馏后的模型](../slides/08-00-17-32.webp)
 
 > 概念讲完之后进入实践。左边「准备数据」是接下来几节；右边才是训练与评估。`[0:17:32]`
 
@@ -85,15 +85,15 @@
 
 仍然是同一套 MATH：原始大约 **12,500** 道，前面已经用其中 **12,000** 道训练、留 **500** 道（MATH-500）做评估，互不重叠。本集把这 12,000 道题交给 **DeepSeek R1**，让它生成 **合成解答**（synthetic 在这里就是「模型生成的，不是人写的」）。保存「原题 + 教师解答」，再拿来训学生；最后仍在 MATH-500 上评估。`[0:18:13]`–`[0:19:36]`
 
-![上半：RLVR 把模型输出与标准答案比较来算训练信号；下半：蒸馏把教师（DeepSeek-R1）的整段解答与学生（Qwen3 0.6B）的输出比较。两边都从 12,000 道 MATH 题出发](../slides/08-00-22-32.jpg)
+![上半：RLVR 把模型输出与标准答案比较来算训练信号；下半：蒸馏把教师（DeepSeek-R1）的整段解答与学生（Qwen3 0.6B）的输出比较。两边都从 12,000 道 MATH 题出发](../slides/08-00-22-32.webp)
 
 > 关键差别写在图上：RLVR 比较的是「生成答案 vs 标准答案」；蒸馏比较的是「教师解答 vs 学生解答」，监督信号来自教师的整段轨迹，而不只是最终对错。`[0:22:32]`
 
 教师本身很强。README 里的统计以屏幕为准：
 
-![data/deepseek-r1-math-train.json 共 12,000 条：DeepSeek R1 训练准确率 90.6%（10871/12000）；同页还有 Qwen3-235B-A22B 在 MATH-500 上 92.4%（462/500）](../slides/08-00-24-05.jpg)
+![data/deepseek-r1-math-train.json 共 12,000 条：DeepSeek R1 训练准确率 90.6%（10871/12000）；同页还有 Qwen3-235B-A22B 在 MATH-500 上 92.4%（462/500）](../slides/08-00-24-05.webp)
 
-![MATH-500（500 条）上 DeepSeek R1 准确率 91.2%（456/500）；Qwen3-235B-A22B 为 92.4%（462/500）。R1 的 message_thinking 平均约 2304 token，235B 教师则平均约 4663 token](../slides/08-00-24-30.jpg)
+![MATH-500（500 条）上 DeepSeek R1 准确率 91.2%（456/500）；Qwen3-235B-A22B 为 92.4%（462/500）。R1 的 message_thinking 平均约 2304 token，235B 教师则平均约 4663 token](../slides/08-00-24-30.webp)
 
 > 精确数字：**R1 训练 90.6%（10871/12000）**，**R1 在 MATH-500 上 91.2%（456/500）**，**Qwen3-235B-A22B 在 MATH-500 上 92.4%（462/500）**。235B 教师的思考段明显更长（平均 4662.99，最长 46418）。数据可从 Hugging Face 的 `rasbt/math_distill` 下载，笔记本里也留了 Backblaze 备用地址。`[0:24:05]`–`[0:26:00]`
 
@@ -101,7 +101,7 @@
 
 收集之后还要过滤。太长的例子（超过训练上限，例如 **2048** token）会去掉；教师拒答或无效答案也跳过。
 
-![filter_examples_by_max_len(..., max_len=2048)：原始 12000，留下 6695，去掉 5305；平均 1180 token，最短 236，最长 2048。shuffle(seed=123) 后 val=前 25 条，train=其余 6670 条](../slides/08-00-44-10.jpg)
+![filter_examples_by_max_len(..., max_len=2048)：原始 12000，留下 6695，去掉 5305；平均 1180 token，最短 236，最长 2048。shuffle(seed=123) 后 val=前 25 条，train=其余 6670 条](../slides/08-00-44-10.webp)
 
 > 长度过滤之后是 **6695** 条（去掉 5305）。用 `random.Random(123)` 打乱，再切成 **25 条验证 + 6,670 条训练**。过滤后平均长度 **1180** token，最短 236（index 5971），最长正好 2048（index 5587）。之后的 epoch / step 数字都按 6,670 来算。`[0:40:03]`–`[0:44:10]`
 
@@ -113,13 +113,13 @@
 
 此外还要套上 **聊天模板**（chat template），包括生成提示和思考相关特殊 token。不要在不该出现的地方多插标签。为了训练更快，可以事先把文本分好词、存成 token ID，避免每个 epoch 都重新 tokenize。`[0:32:00]`–`[0:36:30]`
 
-![load_reasoning_tokenizer：kind="reasoning"，apply_chat_template=True，add_generation_prompt=True，add_thinking=True](../slides/08-00-33-10.jpg)
+![load_reasoning_tokenizer：kind="reasoning"，apply_chat_template=True，add_generation_prompt=True，add_thinking=True](../slides/08-00-33-10.webp)
 
-![编码后再解码：用户段被包进 <|im_start|>user … <|im_end|>，并自动补上 <|im_start|>assistant 作为生成前缀](../slides/08-00-34-22.jpg)
+![编码后再解码：用户段被包进 <|im_start|>user … <|im_end|>，并自动补上 <|im_start|>assistant 作为生成前缀](../slides/08-00-34-22.webp)
 
 > 屏幕上的特殊 token 名就是 **`<|im_start|>` / `<|im_end|>`**，不是简写。例子是 “Sam is hired for a 20-day period...”。`[0:33:10]`–`[0:34:22]`
 
-![回答段单独编码（chat_wrapped=False），带 <think>…</think> 和 \boxed{4}；再与 prompt_ids 以及 eos_token_id 拼接](../slides/08-00-35-08.jpg)
+![回答段单独编码（chat_wrapped=False），带 <think>…</think> 和 \boxed{4}；再与 prompt_ids 以及 eos_token_id 拼接](../slides/08-00-35-08.webp)
 
 > 答案示例解码后是 `<think>Okay, let me try to solve this problem...</think> \boxed{4}`。think 标签在回答里，聊天模板的起止标签在对话层，两套不要插错位置。`[0:35:08]`
 
@@ -129,19 +129,19 @@
 
 训练从 **Qwen3 0.6B 基座** 出发，而不是已经做过 RL 的推理版——因为蒸馏本身就是本集要研究的训练阶段，这样也更容易把提升归因到教师轨迹上。`[0:46:30]`
 
-![Figure 8.11：数据已准备完毕，下一步加载预训练基座，实现损失与训练循环，再评估蒸馏模型](../slides/08-00-46-30.jpg)
+![Figure 8.11：数据已准备完毕，下一步加载预训练基座，实现损失与训练循环，再评估蒸馏模型](../slides/08-00-46-30.webp)
 
 到了具体损失，它非常眼熟：就是语言建模的 **交叉熵**，也可以从第 5、6 集的 log 概率推出来。输入和目标错开一位，让学生预测下一个 token。他用第 5 集的「The capital of Germany is → Berlin」（Berlin 的 logprob 约 **−1.7812**）作复习；在本集的蒸馏样本上，则直接用第 6 集的 `sequence_logprob` 来算平均。
 
 ![第 8.6 节 Computing the training and validation losses：用最短的训练样本 train_examples[5730]，avg_logprob = −seq_logprob / 答案 token 数](../slides/08-00-50-05.jpg)
 
-![标题 Average log-probability MAXIMIZE −1.69；笔记本打印 Average logprob: 1.69（代码里先对联合 logprob 取了负号再除以长度，得到的是平均 NLL）](../slides/08-00-53-58.jpg)
+![标题 Average log-probability MAXIMIZE −1.69；笔记本打印 Average logprob: 1.69（代码里先对联合 logprob 取了负号再除以长度，得到的是平均 NLL）](../slides/08-00-53-58.webp)
 
-![把 input 与 target 错开一位，去掉 prompt 后再调用 torch.nn.functional.cross_entropy，得到 Cross-entropy: 1.69，与上面的平均 NLL 一致](../slides/08-00-57-00.jpg)
+![把 input 与 target 错开一位，去掉 prompt 后再调用 torch.nn.functional.cross_entropy，得到 Cross-entropy: 1.69，与上面的平均 NLL 一致](../slides/08-00-57-00.webp)
 
 > 最大化平均 log 概率（约 **−1.69**）等价于最小化交叉熵（**1.69**）。代码是：`input_ids = tok[:-1]`，`target_ids = tok[1:]`，再用 `first_answer_logit_idx = max(prompt_len - 1, 0)` 切掉 prompt，只在答案位置上算 `cross_entropy`。`[0:50:05]`–`[0:57:00]`
 
-![Next-token prediction：最后的 prompt token（句点）开始预测答案的第一个 token；答案为 \boxed{-7} 加 <|im_end|>；目标整体左移一位，最后的 token 不进 Inputs](../slides/08-00-52-00.jpg)
+![Next-token prediction：最后的 prompt token（句点）开始预测答案的第一个 token；答案为 \boxed{-7} 加 <|im_end|>；目标整体左移一位，最后的 token 不进 Inputs](../slides/08-00-52-00.webp)
 
 > 「Shift targets left by one position」。损失从「用最后一个 prompt token 去预测答案开头」算起，一直到预测 `<|im_end|>`。这比 GRPO 简单得多：不再需要 rollout、奖励和优势。`[0:52:00]`
 
@@ -153,15 +153,15 @@
 
 他先在 Mac mini 上用 **10 条** 训练 + **10 条** 验证试跑，确认损失会下降：
 
-![train_distillation：10 条样本、2 个 epoch、lr=5e-6、grad_clip_norm=1.0（与第 6 集相同）、seed=123、每 5 步记一次日志](../slides/08-01-06-08.jpg)
+![train_distillation：10 条样本、2 个 epoch、lr=5e-6、grad_clip_norm=1.0（与第 6 集相同）、seed=123、每 5 步记一次日志](../slides/08-01-06-08.webp)
 
-![试跑日志：Step 5 的 train/val 为 0.9648 / 0.9074；Step 10 为 0.9844 / 0.8855，并保存 step00010-epoch1；Step 15 为 0.8047 / 0.8707](../slides/08-01-07-00.jpg)
+![试跑日志：Step 5 的 train/val 为 0.9648 / 0.9074；Step 10 为 0.9844 / 0.8855，并保存 step00010-epoch1；Step 15 为 0.8047 / 0.8707](../slides/08-01-07-00.webp)
 
 > 10 条 × 2 个 epoch 就是 20 步。验证损失从 0.9074 降到 0.8855 再降到 0.8707；训练损失大致从约 0.96 降到 0.80。口播里的「0.9 到 0.8 到 0.7」是对这一段下降的粗略描述，精确值以屏幕为准。学习率是 **5e-6**，比第 6 集 GRPO 演示里的 1e-5 更小。`[1:06:08]`–`[1:07:00]`
 
 完整 3 个 epoch、约 20,000 步的曲线如下（CSV 文件名是 `deepseek-r1-2048_distill_metrics.csv`）：
 
-![完整蒸馏训练曲线：横轴到 20,000 步、标出 epoch 1/2/3；训练损失在 0.4–0.8 间抖动，偶有超过 1.2 的尖峰；验证损失从约 0.7 很快降到约 0.55，随后几乎贴在 0.53–0.54](../slides/08-01-10-22.jpg)
+![完整蒸馏训练曲线：横轴到 20,000 步、标出 epoch 1/2/3；训练损失在 0.4–0.8 间抖动，偶有超过 1.2 的尖峰；验证损失从约 0.7 很快降到约 0.55，随后几乎贴在 0.53–0.54](../slides/08-01-10-22.webp)
 
 > 验证损失下降得很平滑，没有明显过拟合上扬。这也和后面表格里 R1 教师 3 个 epoch 的最终验证损失 **0.5343** 对得上。`[1:10:22]`
 
@@ -173,7 +173,7 @@
 
 对照表已按屏幕逐行抄录。第 1 行是作为学生起点的 **基座**，第 2 行是 Qwen3 团队的 **官方推理版**，第 3–8 行是他们自己训出来的蒸馏学生。
 
-![MATH-500 蒸馏对照表：Base 15.2%，官方 Reasoning 48.2%；R1 教师 1/2/3 个 epoch 为 30.6% / 32.4% / 33.6%；Qwen3 235B-A22B 教师为 45.0% / 43.8% / 44.2%](../slides/08-01-14-32.jpg)
+![MATH-500 蒸馏对照表：Base 15.2%，官方 Reasoning 48.2%；R1 教师 1/2/3 个 epoch 为 30.6% / 32.4% / 33.6%；Qwen3 235B-A22B 教师为 45.0% / 43.8% / 44.2%](../slides/08-01-14-32.webp)
 
 按屏幕抄录的完整 8 行：
 
@@ -203,7 +203,7 @@ DeepSeek R1 论文里也有类似观察：在 **小模型** 上直接做 RLVR，
 
 展望（录制时，书中也有一页总结）人们仍在发展推理模型，大方向大致是：先做更强的推理教师，收集高质量轨迹，再蒸馏到更小的学生；继续打磨 R1 式的 RLVR + 蒸馏配方；在推理期按任务分配思考预算（他举了 2025 年 GPT-5 的 “auto” 模式）；以及把推理模型嵌进智能体，去规划、调用工具、从失败中恢复。
 
-![书中「推理模型接下来往哪走」：更强教师再蒸馏、推理期多步预算、过程奖励、以及作为智能体引擎；并再次引用 DeepSeek-Math-V2（arXiv:2511.22570）](../slides/08-01-17-30.jpg)
+![书中「推理模型接下来往哪走」：更强教师再蒸馏、推理期多步预算、过程奖励、以及作为智能体引擎；并再次引用 DeepSeek-Math-V2（arXiv:2511.22570）](../slides/08-01-17-30.webp)
 
 > 本课程的 RLVR **故意不在中间推理链上训练**，很多安全研究者也倾向如此；例外是 **过程奖励（process rewards）**——不只看最终答案，还检查中间步骤。屏幕写明 DeepSeek-Math-V2 表明：在训练中判断整条解答，可以有意义地提升推理表现。RLVR 的思路也可以用到任何「答案可自动验证」的领域。若还想在 0.6B 之外尝试别的学生，仓库里也准备了相应代码。`[1:16:31]`–`[1:21:18]`
 

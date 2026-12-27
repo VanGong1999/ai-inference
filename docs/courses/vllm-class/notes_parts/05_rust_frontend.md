@@ -40,7 +40,7 @@
 
 这项 Rust 前端工作也是在 Inferact 内部先做起来的：GPU 越来越快之后，CPU 侧开销更明显，他们想用更高性能的语言替换现在的 Python API Server，**但仍然保留现在的 Python 引擎**。`[0:02:07]`–`[0:02:45]`
 
-![标题页](../slides/05_ppt_01.jpg)
+![标题页](../slides/05_ppt_01.webp)
 
 *官方课件第 1 页。Introduction to vLLM’s new Rust Frontend，ZHAO Ziqi，Member of Technical Staff @ Inferact，PyTorch Meetup Singapore \| May 2026。*
 
@@ -50,7 +50,7 @@
 
 ## 第 1 章 今天的 Serving 架构，以及前端到底管什么 `[0:02:45]` – `[约 0:12:00]`
 
-![当前 Serving 架构：ZMQ 是前后端边界](../slides/05_ppt_03.jpg)
+![当前 Serving 架构：ZMQ 是前后端边界](../slides/05_ppt_03.webp)
 
 *官方课件第 3 页。前端暴露 OpenAI 协议的 HTTP 端点，把请求变成更底层的 **EngineCoreRequest**；引擎执行模型，以 **EngineCoreOutput** 产出 token；前端再变回 API 响应。中间写明：**ZMQ is the boundary between frontend and backend。** 图中左侧 API Server（http / gRPC）+ AsyncLLM + Core Client 标为 python，经 ZMQ 到 EngineCore（Core loop、Scheduler、Executor），再经 ZMQ/SHM broadcast 到 GPU Worker 的 Model Runner。*
 
@@ -58,7 +58,7 @@
 
 很多人以为前端只是「把 HTTP 转一层就结束」。他强调：**前端做的事情远不止于此**，而且随着场景变复杂会越来越重。`[0:06:06]`–`[0:06:36]`
 
-![前端拥有的职责](../slides/05_ppt_04.jpg)
+![前端拥有的职责](../slides/05_ppt_04.webp)
 
 *官方课件第 4 页 What The Frontend Owns。*
 
@@ -73,15 +73,15 @@
 
 ## 第 2 章 为什么要用 Rust：性能、复杂度、可靠性 `[约 0:12:00]` – `[约 0:24:00]`
 
-![动机一：性能](../slides/05_ppt_05.jpg)
+![动机一：性能](../slides/05_ppt_05.webp)
 
 *官方课件第 5 页。GPU 越来越快，CPU 侧开销更容易被看见。Python 的限制是 **GIL、动态类型、GC**。Rust 的优势是更高效、单进程内高并发、内存管理可预测。目标是在 serving 层变重时，给前端留出更多余量（headroom）。*
 
-![动机二：复杂度](../slides/05_ppt_06.jpg)
+![动机二：复杂度](../slides/05_ppt_06.webp)
 
 *官方课件第 6 页。Python 前端是有机生长起来的，复杂度不断积累。有些是必要的（为了支持广泛模型的 model-specific 代码、对 OpenAI 协议的有用扩展）；也有技术债（为已经泄漏出去的内部 API 做向后兼容）；还有为了绕过 Python 性能上限而做的 **前端多进程** 以及随之而来的复杂协调。Rust 前端是一次 **重新划边界** 的机会。*
 
-![动机三：从易用走向可靠](../slides/05_ppt_07.jpg)
+![动机三：从易用走向可靠](../slides/05_ppt_07.webp)
 
 *官方课件第 7 页。早期用 Python 很自然：机器学习生态最好、上手容易。但有了 AI 辅助之后，取舍变了——Rust 不再那么构成门槛，编译期检查更强，也更容易把程序写对。工作负载也变成了 **agentic**：长对话、tool calls 与结构化输出。用户体验不再只是快，而是要 **reliable（可靠）**。*
 
@@ -89,7 +89,7 @@
 
 ## 第 3 章 设计：五层边界、流式原生、声明式 Tool Parser `[约 0:24:00]` – `[约 0:54:00]`
 
-![五层 crate 边界](../slides/05_ppt_08.jpg)
+![五层 crate 边界](../slides/05_ppt_08.webp)
 
 *官方课件第 8 页 Design: Layered Boundaries。自上而下：*
 
@@ -103,13 +103,13 @@
 
 另外还有可复用的 **vllm-tokenizer / vllm-reasoning-parser / vllm-tool-parser**。分层的意图是：**模型无关的协议与传输沉在下面，模型相关的模板和解析留在 chat / parser 层**，方便单独复用，而不是把所有逻辑堆在一个 HTTP 进程里。
 
-![流式是主路径](../slides/05_ppt_09.jpg)
+![流式是主路径](../slides/05_ppt_09.webp)
 
 *官方课件第 9 页。Streaming is the primary design path, not an afterthought。引擎本来就是随时间吐 token；每一层都是对流的变换：Engine outputs → Decoded text delta events → Structured chat events → SSE chunks。增量、generator 风格。**单一数据源**：非流式路径只是 one-shot 再 collect，不再单独维护一套逻辑。*
 
 这一点和上一讲 OutputProcessor「非流式也走同一条链路、最后再拼完整 JSON」是同一个原则，Rust 侧把它变成了架构约束。
 
-![用解析器组合子重做 tool parser](../slides/05_ppt_10.jpg)
+![用解析器组合子重做 tool parser](../slides/05_ppt_10.webp)
 
 *官方课件第 10 页。上方示例是一种带特殊标记的工具调用文本（课件里写成类似 `DSML` 的标记，内容是 `tool_calls` / `invoke name="get_weather"`，参数 location=杭州、date=2024-01-16）。现有流式 tool parser 实现往往是正则、临时字符串处理和手写状态机的混合物。他们用 **parser combinators** 重建：声明式，高效、可读、稳健、可泛化；并抽出共享工具处理边界情况，例如 **`safe_text`**。Stream-native 设计保证实现稳健。*
 
@@ -128,7 +128,7 @@
 
 ## 第 4 章 怎么接入：环境变量 Drop-in，或纯 Rust 入口 `[约 0:54:00]` – `[约 1:00:00]`
 
-![Drop-in 与 vllm-rs serve](../slides/05_ppt_11.jpg)
+![Drop-in 与 vllm-rs serve](../slides/05_ppt_11.webp)
 
 *官方课件第 11 页。Drop-In Integration：复用 Python 的进程管理来做 API server 多进程；由环境变量 **`VLLM_USE_RUST_FRONTEND`** 控制；已包含在预编译的 vLLM wheel 里。另一条路径是纯 Rust 入口：用 **`vllm-rs serve` 替换 `vllm serve`**。图中左侧 API Server（http / gRPC）改标为 rust，ZMQ 之后的 EngineCore 与 GPU Worker 不变。*
 
@@ -140,7 +140,7 @@
 
 两张表的共同设置：**Qwen3-0.6B，DP=4，4×GB200，无限到达率（inf request rate），concurrency=1024**。这是故意把前端打满的压力，不是「日常小并发」的对比。
 
-![Decode / 流式敏感场景](../slides/05_ppt_12.jpg)
+![Decode / 流式敏感场景](../slides/05_ppt_12.webp)
 
 *官方课件第 12 页。短输入 32、长输出 512，**关闭 prefix cache**。*
 
@@ -152,7 +152,7 @@
 
 观察：吞吐 Rust 略高；真正拉开的是 **TTFT**——默认 4 个 Python API 进程时，P50 已经是 Rust 的约 3 倍多。把 Python 进程加到 16，TTFT 才能靠近，但仍慢一截，而且要靠更多进程换并发。
 
-![预处理热点场景](../slides/05_ppt_13.jpg)
+![预处理热点场景](../slides/05_ppt_13.webp)
 
 *官方课件第 13 页。长输入约 10K、短输出 16，**prefix cache 完全预热**（把压力留给前端预处理本身）。*
 
@@ -170,17 +170,17 @@
 
 ## 第 6 章 已支持、缺口，以及会不会做成 Gateway `[约 1:08:00]` – `[1:13:12]`
 
-![功能现状与缺口](../slides/05_ppt_14.jpg)
+![功能现状与缺口](../slides/05_ppt_14.webp)
 
 *官方课件第 14 页。已支持：Chat completions 与 completions（流式与非流式）；关键选项与采样参数、logprobs、结构化输出；Renderer、tool / reasoning parser，以及关键模型的多模态（举例 **Qwen 3.6、Kimi K2.6、DeepSeek V4、MiniMax M2.7** 等）；运维侧有 health check、metrics、DP 等。缺口：更多请求参数（如 `tool_choice`、beam search）；更多 API（**responses API**、Anthropic **messages API**）；鉴权、trace headers；以及更多模型支持。这些名单是课件当时的快照，后来请以仓库为准。*
 
-![Gateway / Router 方向](../slides/05_ppt_15.jpg)
+![Gateway / Router 方向](../slides/05_ppt_15.webp)
 
 *官方课件第 15 页。今天的生产部署往往还要额外一层 gateway / router：做路由、负载均衡、PD 分离、感知 KV 的决策，甚至把前端工作都揽走，只把 vLLM 当引擎。现有 **vllm-router 相对有限**；大家还会用 **SMG、Dynamo** 等——**而且它们都是 Rust 写的**。因此 Rust 前端可以成为这类工作的基底：模块化、可复用（引擎协议、chat 渲染 / 输出处理、metrics），并在更大规模集群里承担更多控制面工作。*
 
 现场和温国鸿讨论到：多模型、每模型不同部署方案，天然更适合单独的上层，而不该全部塞进 vLLM 主仓；它和 Semantic Router「在不同模型之间选」也不完全是同一件事（重心可能一个在多模型路由，一个在同一模型多副本 / 控制面）。他表示会再回去看相关 0.20 / 0.3 一类发布里社区准备怎么做。转写这里较碎，以上是能对上课件「Gateway / Router」页的部分。`[1:09:57]`–`[1:12:54]`
 
-![收束：不是一个分叉引擎](../slides/05_ppt_16.jpg)
+![收束：不是一个分叉引擎](../slides/05_ppt_16.webp)
 
 *官方课件第 16 页。Rust 前端 **不是一个 fork，也不是另一套推理引擎**；它作为可选前端嵌进现有 vLLM 架构。也不只是为了性能，而是当前端变复杂时，需要更好的架构。集成：**Already merged into main repo!** 页上划掉了「目前仍在 Inferact 仓库 / 集成 PR 即将合入、走 git submodule、PR #40848」等过时说明，说明到这次分享时已经合进主仓。欢迎试用和反馈。*
 

@@ -79,7 +79,7 @@
 
 ## 1. 开场、嘉宾与后续场次
 
-![标题页：Office Hours 33 与两位嘉宾](slides/01_title.jpg)
+![标题页：Office Hours 33 与两位嘉宾](slides/01_title.webp)
 
 **Saša** 开场：欢迎来到第 **33** 场 Office Hours（字幕误写成 “number three”）。询问是否有第一次参加的人；聊天里有 **Oscar** 等新人。
 
@@ -90,7 +90,7 @@
 - 常驻的 **Michael Goin**「还没缺席过一场」。
 - 特邀 **Thomas Parnell**（IBM Research，瑞士连线），曾在 **NYC Meetup** 讲过相关内容；口播强调他是 Hybrid / Mamba 支持方面的核心 committer，话题正好赶上 **Qwen** 等 Hybrid 热潮。
 
-![近两周更新与后续 Office Hours](slides/02_whats_new.jpg)
+![近两周更新与后续 Office Hours](slides/02_whats_new.webp)
 
 幻灯片左侧 **vLLM Project Update**：
 
@@ -113,7 +113,7 @@
 
 ## 2. Red Hat AI 虚拟活动
 
-![Join our Virtual Red Hat AI Events](slides/03_redhat_events.jpg)
+![Join our Virtual Red Hat AI Events](slides/03_redhat_events.webp)
 
 两场并行宣传（幻灯含二维码 / 链接）：
 
@@ -133,7 +133,7 @@
 
 ## 3. What is vLLM
 
-![What is vLLM](slides/04_what_is_vllm.jpg)
+![What is vLLM](slides/04_what_is_vllm.webp)
 
 Michael 定位：**The fastest growing de-facto standard in open source model serving**。
 
@@ -158,7 +158,7 @@ $ vllm serve deepseek-ai/DeepSeek-V3.1 -tp 8
 
 ## 4. Disaggregated Inference：PyTorch × vLLM
 
-![Disaggregated Inference at Scale with PyTorch & vLLM](slides/05_disagg_pytorch.jpg)
+![Disaggregated Inference at Scale with PyTorch & vLLM](slides/05_disagg_pytorch.webp)
 
 链接：https://pytorch.org/blog/disaggregated-inference-at-scale-with-pytorch-vllm  
 作者条：**Hongyi Jia, Jinghui Zhang, Lu Fang, Stephen Chen, Yan Cui, Ye (Charlotte) Qi, Zijing Liu**；日期 **September 12, 2025**。
@@ -200,7 +200,7 @@ X 轴 **QPS/Node** 刻度为 **1, 2, 4, 6, 8, 10, 11**。
 
 ## 5. Qwen3-Next / Omni / VL
 
-![Qwen is on a roll](slides/06_qwen3_roll.jpg)
+![Qwen is on a roll](slides/06_qwen3_roll.webp)
 
 链接：https://blog.vllm.ai/2025/09/11/qwen3-next.html
 
@@ -214,7 +214,7 @@ X 轴 **QPS/Node** 刻度为 **1, 2, 4, 6, 8, 10, 11**。
 
 ## 6. Lookahead Reasoning
 
-![Scaling Speculative Decoding with Lookahead Reasoning](slides/07_lookahead_reasoning.jpg)
+![Scaling Speculative Decoding with Lookahead Reasoning](slides/07_lookahead_reasoning.webp)
 
 链接：https://hao-ai-lab.github.io/blogs/lookaheadreasoning/
 
@@ -226,7 +226,7 @@ Michael 概述（Hao AI Lab）：面向 **reasoning / thinking** 模型的推测
 
 ## 7. DeepSeek-V3.1-Terminus 与 Decode Context Parallel
 
-![DeepSeek-V3.1-Terminus + DCP](slides/08_deepseek_terminus_dcp.jpg)
+![DeepSeek-V3.1-Terminus + DCP](slides/08_deepseek_terminus_dcp.webp)
 
 屏幕 Pro Tip：
 
@@ -253,7 +253,7 @@ vllm serve deepseek-ai/DeepSeek-V3.1-Terminus -tp 8 -dcp 8
 
 ## 8. Bonus：DeepSeek-R1 登 Nature
 
-![DeepSeek R1 published in Nature](slides/09_deepseek_r1_nature.jpg)
+![DeepSeek R1 published in Nature](slides/09_deepseek_r1_nature.webp)
 
 链接：https://x.com/vllm_project/status/1968506474709270844
 
@@ -273,7 +273,7 @@ vllm serve deepseek-ai/DeepSeek-V3.1-Terminus -tp 8 -dcp 8
 
 ### 9.1 Model Support / V0 Deprecation
 
-![v0.10.2：Model Support 与 V0 Deprecation](slides/10_v0102_model_support.jpg)
+![v0.10.2：Model Support 与 V0 Deprecation](slides/10_v0102_model_support.webp)
 
 **Model Support（摘屏幕要点）**：
 
@@ -292,7 +292,7 @@ vllm serve deepseek-ai/DeepSeek-V3.1-Terminus -tp 8 -dcp 8
 
 ### 9.2 Engine Core / Hardware & Performance
 
-![v0.10.2：Engine Core 与 Hardware](slides/11_v0102_engine_hw.jpg)
+![v0.10.2：Engine Core 与 Hardware](slides/11_v0102_engine_hw.webp)
 
 **Engine Core**：
 
@@ -309,7 +309,7 @@ vllm serve deepseek-ai/DeepSeek-V3.1-Terminus -tp 8 -dcp 8
 
 ### 9.3 Quantization / Dependencies / API
 
-![v0.10.2：Quantization、Dependencies、API](slides/12_v0102_quant_api.jpg)
+![v0.10.2：Quantization、Dependencies、API](slides/12_v0102_quant_api.webp)
 
 - **Compressed Tensors Transforms (#22486)**（SpinQuantR1R2R4、QuIP 等路径）。
 - FlashInfer FP8 KV / qkv / per-tensor GEMMs；ROCm TorchAO 等。
@@ -320,7 +320,7 @@ vllm serve deepseek-ai/DeepSeek-V3.1-Terminus -tp 8 -dcp 8
 
 ## 10. 首个官方 CUDA aarch64 wheel / 镜像
 
-![First Official CUDA ARM wheel and image](slides/13_cuda_arm_wheel.jpg)
+![First Official CUDA ARM wheel and image](slides/13_cuda_arm_wheel.webp)
 
 屏幕命令：
 
@@ -334,7 +334,7 @@ uv pip install vllm[flashinfer]==0.10.2 --torch-backend=cu129
 
 ## 11. Full CUDAGraphs 默认开启预告
 
-![Full CUDAGraphs on by default, coming in 0.11.0](slides/14_full_cudagraphs_default.jpg)
+![Full CUDAGraphs on by default, coming in 0.11.0](slides/14_full_cudagraphs_default.webp)
 
 链接：https://x.com/mgoin_/status/1970601094142439761
 
@@ -362,7 +362,7 @@ PR 描述里的吞吐表（**Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8**，**1×H100
 
 ## 12. 专题交接：Hybrid Models
 
-![Today’s special topic：Thomas Parnell](slides/15_special_topic_thomas.jpg)
+![Today’s special topic：Thomas Parnell](slides/15_special_topic_thomas.webp)
 
 Michael 把舞台交给 Thomas。标题：**Hybrid Models as First-class Citizens in vLLM**。
 
@@ -370,7 +370,7 @@ Michael 把舞台交给 Thomas。标题：**Hybrid Models as First-class Citizen
 
 ## 13. Agenda
 
-![Agenda](slides/16_agenda.jpg)
+![Agenda](slides/16_agenda.webp)
 
 1. What is **Mamba / Mamba2 / Linear Attention**?
 2. What are **Hybrid Models**?
@@ -383,7 +383,7 @@ Thomas：第一次上 Office Hours；瑞士夜间连线。并预告——主分�
 
 ## 14. Attention 的根本局限
 
-![Attention is all you need?](slides/17_attention_limits.jpg)
+![Attention is all you need?](slides/17_attention_limits.webp)
 
 即使有 **Paged KV cache**、online/tiled softmax、Tensor cores、TMA、量化等，仍有「更根本」的问题：
 
@@ -396,7 +396,7 @@ Thomas：第一次上 Office Hours；瑞士夜间连线。并预告——主分�
 
 ## 15. 为何需要超长序列
 
-![Why are long sequences important?](slides/18_long_sequences.jpg)
+![Why are long sequences important?](slides/18_long_sequences.webp)
 
 三种模式：
 
@@ -410,7 +410,7 @@ Thomas：第一次上 Office Hours；瑞士夜间连线。并预告——主分�
 
 ## 16. S4
 
-![Structured State Space Sequence Models (S4)](slides/19_s4.jpg)
+![Structured State Space Sequence Models (S4)](slides/19_s4.webp)
 
 - **S4**（Gu, Goel, Ré, **2021**）：序列 **x → y**，经隐状态 **h**；矩阵 **A** 结构化以便高效实现。
 - 理论好处：对序列长度 **T** **线性**；状态大小 **N** **不随 T 增长**。
@@ -421,7 +421,7 @@ Thomas：第一次上 Office Hours；瑞士夜间连线。并预告——主分�
 
 ## 17. Mamba-1 / S6
 
-![Mamba-1 aka S6](slides/20_mamba1_s6.jpg)
+![Mamba-1 aka S6](slides/20_mamba1_s6.webp)
 
 - **A, B, C** 变为 **时间步依赖** → 可 **选择性地** 关注 token；选择性复制 / in-context 推理大幅改善。
 - 代价：不再有简洁 conv 形式 → 训练 / prefill 变难。
@@ -432,7 +432,7 @@ Thomas：第一次上 Office Hours；瑞士夜间连线。并预告——主分�
 
 ## 18. SSM 即矩阵变换
 
-![SSMs are Matrix Transformations](slides/21_ssm_matrix.jpg)
+![SSMs are Matrix Transformations](slides/21_ssm_matrix.webp)
 
 来源：T. Dao + A. Gu, **“Transformers are SSMs” (2024)**。
 
@@ -444,7 +444,7 @@ Thomas：第一次上 Office Hours；瑞士夜间连线。并预告——主分�
 
 ## 19. Mamba-2
 
-![Mamba-2](slides/22_mamba2.jpg)
+![Mamba-2](slides/22_mamba2.webp)
 
 - 对 **Aₜ** 加更多结构，得到基于 matmul、**O(T N²)** FLOPs、**O(T N)** memory 的算法。
 - vLLM 用 **Triton kernels** 实现，并逐步支持：
@@ -459,7 +459,7 @@ Thomas：第一次上 Office Hours；瑞士夜间连线。并预告——主分�
 
 ## 20. Mamba-2 ≡ Linear Attention（特殊情形）
 
-![Mamba-2 is Linear Attention](slides/23_mamba2_linear_attention.jpg)
+![Mamba-2 is Linear Attention](slides/23_mamba2_linear_attention.webp)
 
 因为 **Aₜ** 退化成标量结构，整页矩阵变换可改写成与 **Linear Attention**（Katharopoulos et al. **2020**）同型的式子：
 
@@ -472,7 +472,7 @@ Thomas：第一次上 Office Hours；瑞士夜间连线。并预告——主分�
 
 ## 21. 什么是 Hybrid Models
 
-![What are Hybrid Models?](slides/24_hybrid_models_table.jpg)
+![What are Hybrid Models?](slides/24_hybrid_models_table.webp)
 
 定义：在 **full Attention** 之外，再叠 **Mamba / Mamba2 / ShortConv / LightningAttention / GatedDeltaNet** 等；有的还带 **MoE**。
 
@@ -497,7 +497,7 @@ Thomas：第一次上 Office Hours；瑞士夜间连线。并预告——主分�
 
 ## 22. Hybrid 的状态：KV Cache vs Mamba State
 
-![State for Hybrid Models](slides/25_hybrid_state.jpg)
+![State for Hybrid Models](slides/25_hybrid_state.webp)
 
 示例数字均基于 **nvidia/NVIDIA-Nemotron-Nano-12B-v2**：
 
@@ -519,7 +519,7 @@ Thomas：第一次上 Office Hours；瑞士夜间连线。并预告——主分�
 
 ## 23. V0 的 Hybrid 状态管理（hack）
 
-![Hybrid State Management in V0](slides/26_v0_state_mgmt.jpg)
+![Hybrid State Management in V0](slides/26_v0_state_mgmt.webp)
 
 - Attention：每层一个 **KVCacheTensor**，按 **block / page size** 组织；**N**（block 数）在 init 时按显存自动决定。
 - Mamba：每层一个 **MambaStateTensor**，按 **max_num_seqs = S** **预先为每个 sequence 槽位**分配一整份状态。
@@ -529,7 +529,7 @@ Thomas：第一次上 Office Hours；瑞士夜间连线。并预告——主分�
 
 ## 24. V0 方案的问题
 
-![What is wrong with V0 approach?](slides/27_v0_problems.jpg)
+![What is wrong with V0 approach?](slides/27_v0_problems.webp)
 
 - 按 **max_num_seqs** 预分配 Mamba state → 显存紧时经常 **CudaOOM**。
 - 用户必须小心调参否则直接崩 → **Bad UX**（Thomas：IBM 发模型后，用户一跑就崩，问题会直接砸到他）。
@@ -543,7 +543,7 @@ Thomas：第一次上 Office Hours；瑞士夜间连线。并预告——主分�
 
 ## 25. V1 的 KVCacheGroups
 
-![KVCacheGroups in V1](slides/28_kvcache_groups_v1.jpg)
+![KVCacheGroups in V1](slides/28_kvcache_groups_v1.webp)
 
 先用 **非 Mamba** 的「混合注意力」说明 V1 机制，示例：**google/gemma-3-1b-it**
 
@@ -556,7 +556,7 @@ Thomas：第一次上 Office Hours；瑞士夜间连线。并预告——主分�
 
 ## 26. 为 Mamba 改造 Hybrid Allocator
 
-![Adapting Hybrid Allocator for Mamba](slides/29_adapting_allocator.jpg)
+![Adapting Hybrid Allocator for Mamba](slides/29_adapting_allocator.webp)
 
 **Problem**：Attention 与 Mamba 的 **page size 根本对不齐**。
 
@@ -574,7 +574,7 @@ Thomas：第一次上 Office Hours；瑞士夜间连线。并预告——主分�
 
 ### 27.1 对齐前
 
-![Hybrid Page Alignment：对齐前](slides/30_page_align_before.jpg)
+![Hybrid Page Alignment：对齐前](slides/30_page_align_before.webp)
 
 Nemotron-Nano-12B-v2 示例：
 
@@ -585,7 +585,7 @@ Nemotron-Nano-12B-v2 示例：
 
 ### 27.2 抬高 Attention block size
 
-![Hybrid Page Alignment：block_size=672](slides/31_page_align_block672.jpg)
+![Hybrid Page Alignment：block_size=672](slides/31_page_align_block672.webp)
 
 - Attention 变为 **AttentionSpec(block_size=672)**，**page size=2752512**
 - Mamba 仍为 **2695168**
@@ -594,7 +594,7 @@ Nemotron-Nano-12B-v2 示例：
 
 ### 27.3 Padding 对齐
 
-![Hybrid Page Alignment：Padding](slides/32_page_align_padding.jpg)
+![Hybrid Page Alignment：Padding](slides/32_page_align_padding.webp)
 
 - 给 Mamba 侧加 **Padding**，使 **page size=2752512** 与 Attention 一致。
 - 两边终于可以在同一套物理页上互换管理。
@@ -607,7 +607,7 @@ Thomas：**「in the interest of time, I'm going to skip these two slides」**�
 
 ### 28.1 重排前
 
-![Mamba State Tensor Striding：重排前](slides/33_mamba_stride_before.jpg)
+![Mamba State Tensor Striding：重排前](slides/33_mamba_stride_before.webp)
 
 同一块 **KVCacheTensor (Shared)**：
 
@@ -616,7 +616,7 @@ Thomas：**「in the interest of time, I'm going to skip these two slides」**�
 
 ### 28.2 重排后
 
-![Mamba State Tensor Striding：重排后](slides/34_mamba_stride_after.jpg)
+![Mamba State Tensor Striding：重排后](slides/34_mamba_stride_after.webp)
 
 Mamba View 改为每个逻辑槽 **Conv i 与 SSM i 成对**，与 Attention 的 **Key/Value** 成对布局同构，从而能把 Mamba 状态塞进统一的 **(num_blocks, …)** 页管理。
 
@@ -624,7 +624,7 @@ Mamba View 改为每个逻辑槽 **Conv i 与 SSM i 成对**，与 Attention 的
 
 ## 29. 为弃用 V0 Hybrid 所做的其他工作
 
-![Other Work to Deprecate V0 for Hybrid Models](slides/35_deprecate_v0_work.jpg)
+![Other Work to Deprecate V0 for Hybrid Models](slides/35_deprecate_v0_work.webp)
 
 1. Modeling code changes  
 2. Adjust KV strides for **FlashAttention**，使 view 兼容（最初只通 FlashInfer，后通 FlashAttention）  
@@ -640,7 +640,7 @@ Mamba View 改为每个逻辑槽 **Conv i 与 SSM i 成对**，与 Attention 的
 
 ## 30. 基准设置
 
-![Benchmark Setup](slides/36_benchmark_setup.jpg)
+![Benchmark Setup](slides/36_benchmark_setup.webp)
 
 **Server (H100)**：
 
@@ -674,7 +674,7 @@ vllm bench serve \
 
 ## 31. 结果：Nemotron-Nano-12B-v2
 
-![Results: NVIDIA-Nemotron-Nano-12B-v2](slides/37_results_nemotron.jpg)
+![Results: NVIDIA-Nemotron-Nano-12B-v2](slides/37_results_nemotron.webp)
 
 屏幕结论条：
 
@@ -703,7 +703,7 @@ Y 轴刻度为：
 
 ## 32. 结果：Granite-4.0-tiny-preview
 
-![Results: granite-4.0-tiny-preview (7B A1B)](slides/38_results_granite.jpg)
+![Results: granite-4.0-tiny-preview (7B A1B)](slides/38_results_granite.webp)
 
 屏幕结论条：
 
@@ -737,7 +737,7 @@ Y 轴刻度为：
 
 ### 33.1 基准命令对应哪两个模型？
 
-![问答现场：仍停在 Granite 结果页](slides/40_qa_prefix_caching.jpg)
+![问答现场：仍停在 Granite 结果页](slides/40_qa_prefix_caching.webp)
 
 聊天里 **Adit** 问 bench 命令对应哪个模型。Thomas：`$MODEL` 是环境变量，他跑了两个——**Nemotron-Nano-12B** 与 **Granite-4 tiny preview**。主持判断该问题可能提在结果揭晓之前。
 
@@ -752,7 +752,7 @@ Y 轴刻度为：
 
 ### 33.3 CUDA / Triton 何时被调用？Kernel 放哪？
 
-![问答：Triton kernels 位置讨论](slides/41_qa_triton_kernels.jpg)
+![问答：Triton kernels 位置讨论](slides/41_qa_triton_kernels.webp)
 
 - 每个 Mamba layer 前向都会走 mixer → 每次都要启动相应 kernel。
 - Attention：预编译 CUDA 库；Mamba / Qwen3-Next / MiniMax：大量 **Triton**（好写、上手快，但 launch overhead 更高）。
@@ -765,7 +765,7 @@ Michael 问 prefix caching 现状。Thomas：本来想讲，但时间不够；�
 
 ### 33.5 Atlas / Nested Transformer？
 
-![问答末：Atlas 相关问题](slides/42_qa_atlas_transformer.jpg)
+![问答末：Atlas 相关问题](slides/42_qa_atlas_transformer.webp)
 
 听众提到 Google 的 **Atlas** / deep transformer 类架构。Thomas：**没听过，会去查**。Michael 检索后觉得可能与 **“learning to optimally memorize the context at test time”** 相关，亦未见过，会跟进。
 
@@ -775,7 +775,7 @@ Saša 致谢 Thomas 的架构深潜；两周后再见（下一场 Semantic Route
 
 社区参与页（deck）：
 
-![Get involved with the vLLM Community](slides/39_get_involved.jpg)
+![Get involved with the vLLM Community](slides/39_get_involved.webp)
 
 ---
 

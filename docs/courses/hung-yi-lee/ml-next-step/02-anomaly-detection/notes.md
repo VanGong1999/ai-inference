@@ -28,7 +28,7 @@
 
 课程开篇引用《论语·为政》中孔子对子路说的话——**“知之为知之，不知为不知，是知也”**。在常规机器学习中，无论输入什么奇怪样本，模型往往都会强行输出一个预测结果；而 **Anomaly Detection（异常检测）** 的核心目标，正是**让机器有能力意识到“这个东西我没见过、我不知道”**。
 
-![Anomaly Detection 课程封面：引用论语知之为知之不知为不知是知也](slides/p1_01_cover_anomaly_detection.jpg)
+![Anomaly Detection 课程封面：引用论语知之为知之不知为不知是知也](slides/p1_01_cover_anomaly_detection.webp)
 
 ### 1.2 问题形式化（Problem Formulation）
 
@@ -46,7 +46,7 @@
 
 至于**“什么才叫像（similar）”**，正是异常检测领域的核心研究问题——**不同的算法本质上就是用不同的数学方式来定义“像”与“不像”**。
 
-![Problem Formulation：输入与训练数据相似判为 normal，不同判为 anomaly](slides/p1_02_problem_formulation.jpg)
+![Problem Formulation：输入与训练数据相似判为 normal，不同判为 anomaly](slides/p1_02_problem_formulation.webp)
 
 ### 1.3 什么是异常？（What is Anomaly?）
 
@@ -56,7 +56,7 @@
 2. **训练集全是皮卡丘**：反过来，如果给机器看很多只皮卡丘，那么出现一只**雷丘**时，雷丘就变成了 **anomaly**。
 3. **训练集是各类宝可梦（皮卡丘、雷丘、水箭龟等）**：此时只要是宝可梦都算正常，而出现一只**数码宝贝（亚古兽，外形虽像喷火龙但并非宝可梦）**或任何非宝可梦的物体，就属于 **anomaly**。
 
-![What is Anomaly：三组宝可梦与数码宝贝案例说明异常完全取决于训练数据](slides/p1_03_what_is_anomaly.jpg)
+![What is Anomaly：三组宝可梦与数码宝贝案例说明异常完全取决于训练数据](slides/p1_03_what_is_anomaly.webp)
 
 ### 1.4 典型应用场景（Applications）
 
@@ -79,7 +79,7 @@
    - **公开数据集**：
      - UCI / Kaggle Breast Cancer Wisconsin：`https://www.kaggle.com/uciml/breast-cancer-wisconsin-data/home`
 
-![Applications：欺诈检测、网络入侵检测与癌细胞检测及数据集链接](slides/p1_04_applications.jpg)
+![Applications：欺诈检测、网络入侵检测与癌细胞检测及数据集链接](slides/p1_04_applications.webp)
 
 ### 1.5 为什么不能直接当成二元分类（Binary Classification）？
 
@@ -96,7 +96,7 @@
 
 因此，异常检测是一个**独立且仍在持续活跃演进的研究主题**。
 
-![Binary Classification：为何异常检测不能直接当作普通二元分类](slides/p1_05_why_not_binary_classification.jpg)
+![Binary Classification：为何异常检测不能直接当作普通二元分类](slides/p1_05_why_not_binary_classification.webp)
 
 ### 1.6 异常检测问题的两大分类（Categories）
 
@@ -111,7 +111,7 @@
      - **Clean（纯净）**：所有训练数据 100% 都是正常样本；
      - **Polluted（受污染）**：**更贴近真实世界的情形**——训练数据中混杂了极少量（如 1% 或 0.1%）未被察觉的异常样本（例如银行把所有交易记录当正常数据拿去训练，其中难免混入未被发现的盗刷记录）。
 
-![Categories：有标签 Open-set Recognition 与无标签 Clean 和 Polluted 分类](slides/p1_06_categories.jpg)
+![Categories：有标签 Open-set Recognition 与无标签 Clean 和 Polluted 分类](slides/p1_06_categories.webp)
 
 ---
 
@@ -125,11 +125,11 @@
 
 李宏毅老师直接使用 Kaggle 上由一位热心粉丝人工从动画中逐帧剪裁标注的现成数据集与预训练分类器进行真实实验（数据源：`https://www.kaggle.com/alexattia/the-simpsons-characters-dataset/`）。
 
-![Example Application：辛普森家庭角色分类器训练数据与标签](slides/p2_01_simpsons_example_classifier.jpg)
+![Example Application：辛普森家庭角色分类器训练数据与标签](slides/p2_01_simpsons_example_classifier.webp)
 
 该现成模型覆盖 **18 个辛普森主要角色**，在其附带的测试集（共 **890 张**图片）上总体 **Precision 高达 0.96（96%）**（例如 Chief Wiggum 1.00、Kent Brockman 1.00、Apu 0.98、Comic Book Guy 0.98、Marge 0.98、Bart 0.94、Homer 0.94、Lisa 0.92、Ned Flanders 0.89 等）。
 
-![Kaggle 辛普森角色分类器在 890 张测试集上的 Precision 与 Support 表](slides/p2_02_simpsons_classifier_precision.jpg)
+![Kaggle 辛普森角色分类器在 890 张测试集上的 Precision 与 Support 表](slides/p2_02_simpsons_classifier_precision.webp)
 
 ### 2.2 如何用分类器做异常检测？（How to use the Classifier）
 
@@ -142,7 +142,7 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
 - 当 $c(x) > \lambda$ 时，分类器非常有信心，判定为**正常（来自辛普森家庭）**；
 - 当 $c(x) \le \lambda$ 时，分类器很犹豫、没有信心，判定为**异常（不是辛普森家庭人物）**。
 
-![How to use the Classifier：输出类别与信心分数及阈值判定公式](slides/p2_03_how_to_use_classifier.jpg)
+![How to use the Classifier：输出类别与信心分数及阈值判定公式](slides/p2_03_how_to_use_classifier.webp)
 
 ### 2.3 如何计算信心分数？（How to estimate Confidence）
 
@@ -159,7 +159,7 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
      分布越均匀，熵 $H(p)$ 越大，负熵 $-H(p)$ 越小，代表信心越低；反之分布越尖锐，熵越小，信心越高。
 - **经验结论**：后续实验采用最直观的 **Maximum Score**。老师特别指出，**从文献来看，不同信心分数定义（Max Score vs Negative Entropy 等）之间的实际性能差异通常没有想象中那么大**。
 
-![How to estimate Confidence：霸子 0.97 与凉宫春日 0.26 的输出分布对比](slides/p2_04_how_to_estimate_confidence.jpg)
+![How to estimate Confidence：霸子 0.97 与凉宫春日 0.26 的输出分布对比](slides/p2_04_how_to_estimate_confidence.webp)
 
 ### 2.4 真实图片实测与“柯阿三”现象
 
@@ -172,14 +172,14 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
   - **中野三玖（动漫角色）**：柯阿三（Apu）**0.34**、陈趾咸（Chief Wiggum）`0.31`、鲁肉王（Moe）`0.10`——信心分数明显偏低。
   - **李宏毅老师本人照片（真人）**：柯阿三 **0.63**、宅神/宅王（Comic Book Guy）`0.08`、小丑阿基（Krusty）`0.04`、孔龙金 `0.03`——同样显著低于正常角色。
 
-![实测结果：荷马 1.00、霸子 0.81、三玖 0.34 与李宏毅 0.63](slides/p2_05_real_test_cases_base.jpg)
+![实测结果：荷马 1.00、霸子 0.81、三玖 0.34 与李宏毅 0.63](slides/p2_05_real_test_cases_base.webp)
 
 - **惊人的反例与原因剖析**：
   - 当输入**凉宫春日**时，分类器竟然给出了 **柯阿三 = 0.99** 的超高信心！
   - 更有趣的是，**几乎所有非辛普森人物（三玖、李宏毅、凉宫春日），排名第一的预测类别全都是“柯阿三（Apu）”**！
   - **背后的原因**：在《辛普森家庭》里，绝大多数角色都是黄皮肤，而**柯阿三是极少数不是黄脸（棕色皮肤）的角色**；分类器看到“不是黄脸”的人，加上凉宫春日棕色的头发与柯阿三肤色相近，就极易将其归类为柯阿三。
 
-![实测反例：凉宫春日被高信心误判为柯阿三 0.99 及原因图解](slides/p2_06_real_test_case_haruhi.jpg)
+![实测反例：凉宫春日被高信心误判为柯阿三 0.99 及原因图解](slides/p2_06_real_test_case_haruhi.webp)
 
 ### 2.5 大规模数据统计分布对比
 
@@ -190,7 +190,7 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
 **极重要的工程建议**：
 很多同学觉得“拿现成分类器的最大概率做异常检测”听起来太简单、太“弱”而不屑一顾；但李宏毅老师强烈强调：**如果你手头已经有一个现成的分类器，这绝对应该是你第一个要尝试的 Baseline！它虽然极其简单，但实战效果往往远比想象中强得多。**
 
-![大规模分布对比：辛普森角色几乎全在 1.0，15000 张动漫角色仅约 10% 接近 1.0](slides/p2_07_confidence_distributions.jpg)
+![大规模分布对比：辛普森角色几乎全在 1.0，15000 张动漫角色仅约 10% 接近 1.0](slides/p2_07_confidence_distributions.webp)
 
 ### 2.6 进阶展望：端到端输出信心分数的网络（Outlook: Network for Confidence Estimation）
 
@@ -198,7 +198,7 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
 - **参考文献**：Terrance DeVries, Graham W. Taylor, *Learning Confidence for Out-of-Distribution Detection in Neural Networks*, arXiv 2018.
 - **核心思路（见 PPT 公式）**：网络在末端分出两个分支，分别输出类别概率分布 $p$ 与标量信心 $c$，训练时通过加权插值 $p' = c \cdot p + (1 - c)\,y$（其中 $y$ 为真实 one-hot 标签）允许网络在“没把握时向真实标签求助”，并配合对 $c$ 的惩罚项，使网络学会准确估计自身信心。
 
-![Outlook: Network for Confidence Estimation，DeVries and Taylor 2018 架构图](slides/p2_08_outlook_confidence_network.jpg)
+![Outlook: Network for Confidence Estimation，DeVries and Taylor 2018 架构图](slides/p2_08_outlook_confidence_network.webp)
 
 ---
 
@@ -219,7 +219,7 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
 3. **Testing Set（测试集）**：
    - 输入未见过的图片 $x$，系统上线输出“来自辛普森家庭”或“非辛普森家庭”。
 
-![Example Framework：Training Set、Dev Set 与 Testing Set 的分工与标签差异](slides/p3_01_example_framework.jpg)
+![Example Framework：Training Set、Dev Set 与 Testing Set 的分工与标签差异](slides/p3_01_example_framework.webp)
 
 ### 3.2 为什么 Accuracy（准确率）不是好指标？
 
@@ -237,7 +237,7 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
   $$\text{Accuracy} = \frac{100}{100 + 5} = 95.2\%$$
 - **结论**：**Accuracy is not a good measurement! A system can have high accuracy, but do nothing.**（一个什么都不做的废柴系统也能刷出极高的准确率！）
 
-![Evaluation：100 张正常图与 5 张异常图下，全判正常也有 95.2% 准确率](slides/p3_02_evaluation_accuracy_pitfall.jpg)
+![Evaluation：100 张正常图与 5 张异常图下，全判正常也有 95.2% 准确率](slides/p3_02_evaluation_accuracy_pitfall.webp)
 
 ### 3.3 两种错误（False Alarm vs Missing）与阈值移动
 
@@ -254,7 +254,7 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
 
 直觉上左表总错误数（5 个）少于右表（9 个），左表似乎更好——但**真的如此吗？**
 
-![移动阈值 lambda 与两个系统的 2x2 混淆矩阵对比](slides/p3_03_threshold_confusion_matrices.jpg)
+![移动阈值 lambda 与两个系统的 2x2 混淆矩阵对比](slides/p3_03_threshold_confusion_matrices.webp)
 
 ### 3.4 代价矩阵（Cost Table）与排序指标（AUC）
 
@@ -272,7 +272,7 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
 **免阈值的排序评估指标（Ranking Metrics）**：
 如果在模型研发阶段还不希望过早锁死单一阈值 $\lambda$，学术界和工业界常用 **AUC（Area Under ROC Curve）** 等基于排序的指标：将测试集所有样本按照模型输出的异常分数从“最可能是异常”到“最可能是正常”排序，直接评估排序质量，而无需预先指定阈值。
 
-![Cost Table A 与 Cost Table B 下的总代价对比及 AUC 排序指标说明](slides/p3_04_cost_tables_and_auc.jpg)
+![Cost Table A 与 Cost Table B 下的总代价对比及 AUC 排序指标说明](slides/p3_04_cost_tables_and_auc.webp)
 
 ---
 
@@ -285,7 +285,7 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
 - 当输入**草泥马（羊驼）**或**马来貘**时，它们既不太像猫也不太像狗，被映射到决策边界附近 $\rightarrow$ 信心分数低 $\rightarrow$ 成功检出异常。
 - **但当输入老虎或狼时呢？** 老虎在“猫科特征”上甚至**比猫还像猫**，狼在“犬科特征”上甚至**比狗还像狗**！它们会落在远离决策边界的极深处，分类器反而会给出**极高的信心分数**，彻底漏报！
 
-![Possible Issues：猫狗分类器决策边界示意图，老虎与狼远离边界反而获得高信心](slides/p4_01_possible_issues_cat_dog.jpg)
+![Possible Issues：猫狗分类器决策边界示意图，老虎与狼远离边界反而获得高信心](slides/p4_01_possible_issues_cat_dog.webp)
 
 ### 4.2 致命盲区二：分类器只学“捷径特征”（涂黄脸实验）
 
@@ -297,7 +297,7 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
 
 这充分暴露了判别式分类器的局限：**它抓住了“黄脸/黄发”这类强捷径特征，却根本没学到“画风、五官结构必须符合辛普森家庭整体分布”的约束**。
 
-![Possible Issues：把三玖与李宏毅涂黄后，辛普森分类器信心暴增至 0.82、1.00 与 0.88](slides/p4_02_possible_issues_yellow_face.jpg)
+![Possible Issues：把三玖与李宏毅涂黄后，辛普森分类器信心暴增至 0.82、1.00 与 0.88](slides/p4_02_possible_issues_yellow_face.webp)
 
 ### 4.3 进阶解法：信心校准（Confidence Calibration）与 GAN 生成异常样本
 
@@ -311,7 +311,7 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
    - **关键难点与约束（Constraint）**：不能直接用普通 GAN，因为普通 GAN 的目标是生成与真实正常数据一模一样的样本；必须施加特殊约束，让生成器刻意生成**“有点像正常数据、但又处在正常分布边界之外（不像真实数据）”的边界异常样本**，再拿这些生成的异常样本去教分类器输出低信心。
    - **参考文献**：Mark Kliger, Shachar Fleishman, *Novelty Detection with GAN*, arXiv 2018.
 
-![To Learn More：Confidence-calibrated Classifiers (ICLR 2018) 与 Novelty Detection with GAN (arXiv 2018)](slides/p4_03_to_learn_more_ood_gan.jpg)
+![To Learn More：Confidence-calibrated Classifiers (ICLR 2018) 与 Novelty Detection with GAN (arXiv 2018)](slides/p4_03_to_learn_more_ood_gan.webp)
 
 ---
 
@@ -323,7 +323,7 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
 - 有人在 Twitch 直播间架设了一台《宝可梦》游戏，全世界观众（最高同时在线达**数万至八万人**）可以在右侧聊天室输入 `up / down / left / right / a / b / start` 等指令，共同操控同一个主角。
 - 数万人同时抢手柄导致画面极度混乱、寸步难行（甚至因为大家频繁误按，主角不断打开背包掏出毫无作用的**螺旋化石 Helix Fossil**，玩家们干脆脑补出“螺旋神教”，每次卡关都说是“请示螺旋化石守护神的旨意”，还专门写了一首歌颂螺旋化石的歌）。
 
-![Case 2 Without Labels：Twitch Plays Pokemon 直播游戏与右侧聊天室指令流](slides/p5_01_twitch_plays_pokemon.jpg)
+![Case 2 Without Labels：Twitch Plays Pokemon 直播游戏与右侧聊天室指令流](slides/p5_01_twitch_plays_pokemon.webp)
 
 ### 5.2 寻找网络小白（Troll）与有趣的社会学思考
 
@@ -333,7 +333,7 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
   - 也有观点认为“小白只是大家的幻想”——几万人想法本来就不统一，卡关很正常；
   - 更微妙的是，系统一次只采纳一条指令，如果你发出的指令几乎永远没被选中，正常人很快就会失去参与感而退出；**恰恰是因为大家相信“有小白在搞破坏”，才激发出团结一致用多数票抵挡小白的使命感**（“哪怕系统没选中我的指令，我至少稀释了小白被选中的概率”），游戏才得以持续下去！
 
-![Twitch Plays Pokemon：为何游戏如此困难、Troll 定义与是否应移除小白的讨论](slides/p5_02_twitch_trolls.jpg)
+![Twitch Plays Pokemon：为何游戏如此困难、Troll 定义与是否应移除小白的讨论](slides/p5_02_twitch_trolls.webp)
 
 ### 5.3 将玩家转化为特征向量（Feature Vector）
 
@@ -345,7 +345,7 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
   - **无政府模式（Anarchy mode）**：系统不停从当前指令流中直接随机/实时抓取一条合法指令执行；
   - **民主模式（Democracy mode）**：每 20 秒统计一次得票最多的指令再执行。
 
-![Problem Formulation：将每位 Twitch 玩家表示为二维特征向量与 GitHub 数据源](slides/p5_03_twitch_feature_vector.jpg)
+![Problem Formulation：将每位 Twitch 玩家表示为二维特征向量与 GitHub 数据源](slides/p5_03_twitch_feature_vector.webp)
 
 ### 5.4 无标签异常检测的概率建模框架
 
@@ -356,7 +356,7 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
   - **$P(x) < \lambda \rightarrow$ anomaly（异常）**（低概率区域，代表罕见/古怪玩家行为）。
 - 阈值 $\lambda$ 同样由 Dev Set 决定。
 
-![Problem Formulation：基于概率分布 P(x) 与阈值 lambda 的无标签异常检测框图](slides/p5_04_probabilistic_formulation.jpg)
+![Problem Formulation：基于概率分布 P(x) 与阈值 lambda 的无标签异常检测框图](slides/p5_04_probabilistic_formulation.webp)
 
 ### 5.5 真实二维数据分布与反直觉发现
 
@@ -368,7 +368,7 @@ $$f(x) = \begin{cases} \text{normal}, & c(x) > \lambda \\ \text{anomaly}, & c(x)
 
 虽然从散点图上肉眼就能分辨左上角密集群是 **$P(x)$ large（正常）**、右侧和下方稀疏区是 **$P(x)$ small（异常）**，但遇到两个边缘玩家时——例如“60% 垃圾话 + 80% 无政府” vs “50% 垃圾话 + 20% 无政府”——肉眼无法判断谁更异常，因此**必须建立严格的数值化概率模型**。
 
-![真实玩家二维散点图与边际直方图：标注 P(x) large 与 P(x) small 区域](slides/p5_05_2d_distribution_histograms.jpg)
+![真实玩家二维散点图与边际直方图：标注 P(x) large 与 P(x) small 区域](slides/p5_05_2d_distribution_histograms.webp)
 
 ---
 
@@ -388,7 +388,7 @@ $$L(\theta) = f_\theta(x^1)\, f_\theta(x^2) \cdots f_\theta(x^N) = \prod_{n=1}^{
 
 $$\theta^* = \arg\max_\theta L(\theta)$$
 
-![Maximum Likelihood：概率密度函数、似然函数连乘与 argmax 目标](slides/p6_01_maximum_likelihood.jpg)
+![Maximum Likelihood：概率密度函数、似然函数连乘与 argmax 目标](slides/p6_01_maximum_likelihood.webp)
 
 ### 6.2 多元高斯分布（Multivariate Gaussian Distribution）
 
@@ -412,7 +412,7 @@ $$f_{\mu, \Sigma}(x) = \frac{1}{(2\pi)^{D/2}} \frac{1}{|\Sigma|^{1/2}} \exp\left
 - **工程现状**：高斯分布极其常用——即便数据本身受限于 $[0, 1]$ 区间、明显不是严格高斯，工程上也经常直接套用高斯；老师甚至提到 **Andrew Ng（吴恩达）** 在异常检测课程中会专门花一整节讲如何对非高斯特征做 $\log$ 或开根号变换，硬把它变成像高斯分布的样子。
 - **理论局限与深度学习扩展**：高斯分布本质上是一个**非常强的假设**。如果想打破这一限制，可以让 $f_\theta(x)$ 由一个**深度神经网络**来参数化（$\theta$ 为网络权重，即各类深度生成模型，如 Normalizing Flows、Autoregressive Models、VAE 等），拥有更强的表达自由度（超出本节入门课范围）。
 
-![Gaussian Distribution：多元高斯公式、large L 与 small L 对比及神经网络扩展说明](slides/p6_02_gaussian_distribution.jpg)
+![Gaussian Distribution：多元高斯公式、large L 与 small L 对比及神经网络扩展说明](slides/p6_02_gaussian_distribution.webp)
 
 ### 6.3 高斯分布最大似然的闭式解（Closed-form Solution）
 
@@ -426,7 +426,7 @@ $$\mu^* = \begin{bmatrix} 0.29 \\ 0.73 \end{bmatrix}, \qquad \Sigma^* = \begin{b
 
 这量化印证了我们的直觉：玩家平均说垃圾话比例为 **29%**，在无政府模式下发言比例平均为 **73%**，两维方差分别为 `0.04` 和 `0.03`，协方差接近 `0`。
 
-![Gaussian MLE 闭式解：样本均值 0.29 与 0.73 及协方差矩阵 0.04 和 0.03](slides/p6_03_gaussian_mle_solution.jpg)
+![Gaussian MLE 闭式解：样本均值 0.29 与 0.73 及协方差矩阵 0.04 和 0.03](slides/p6_03_gaussian_mle_solution.webp)
 
 ### 6.4 二维等高线热力图与异常判定
 
@@ -441,7 +441,7 @@ $$f(x) = \begin{cases} \text{normal}, & f_{\mu^*, \Sigma^*}(x) > \lambda \\ \tex
   - 右上方黑点（**normal**）：尽管很爱说垃圾话，但绝大多数时间都在无政府模式下发言，仍在等高线内部，判为正常；
   - 左下方黑点（**anomaly**）：几乎不说垃圾话，却专门挑民主模式发言（无政府比例极低），落在等高线外部，判为异常！
 
-![二维高斯等高线热力图：lambda 对应等高线，区分 normal 与 anomaly 样本](slides/p6_04_gaussian_contour_detection.jpg)
+![二维高斯等高线热力图：lambda 对应等高线，区分 normal 与 anomaly 样本](slides/p6_04_gaussian_contour_detection.webp)
 
 ---
 
@@ -469,7 +469,7 @@ $$f(x) = \begin{cases} \text{normal}, & f_{\mu^*, \Sigma^*}(x) > \lambda \\ \tex
 
 **精彩洞见**：为什么“100% 跟大家一样”的玩家 1（`-16`）反而比“70% 跟大家一样”的玩家 3（`-2`）更异常？因为**在真实世界里，几乎不可能有任何一个人类玩家永远 100% 与大众决策完全一致**！反而是偶尔有 30% 和别人不同的玩家，才最符合真实正常玩家的统计分布——这恰恰体现了概率密度模型捕捉真实数据分布的能力。
 
-![More Features：5 维玩家特征与三个测试样本的对数概率密度得分 -16、-22 与 -2](slides/p7_01_more_features_5d.jpg)
+![More Features：5 维玩家特征与三个测试样本的对数概率密度得分 -16、-22 与 -2](slides/p7_01_more_features_5d.webp)
 
 ### 7.2 深度学习展望：自编码器（Outlook: Auto-encoder）
 
@@ -480,11 +480,11 @@ $$f(x) = \begin{cases} \text{normal}, & f_{\mu^*, \Sigma^*}(x) > \lambda \\ \tex
   - 训练目标是让**输入图片与重建输出图片尽可能接近（As close as possible）**，即最小化重建误差（Reconstruction Loss）。
 - **测试阶段——正常样本（Testing: normal）**：输入一张未见过的辛普森图片，由于 Auto-encoder 训练时专门学过如何压缩和还原辛普森画风，因此**能够被高质量重建（Can be reconstructed），重建误差很小** $\rightarrow$ 判为 **normal**。
 
-![Outlook Auto-encoder：训练阶段与正常样本成功重建示意图](slides/p7_02_autoencoder_normal.jpg)
+![Outlook Auto-encoder：训练阶段与正常样本成功重建示意图](slides/p7_02_autoencoder_normal.webp)
 
 - **测试阶段——异常样本（Testing: anomaly）**：输入一张从未见过的动漫角色（如凉宫春日），Encoder 压缩后再经 Decoder 解码，**无法还原出原图（cannot be reconstructed），重建结果模糊走样，产生巨大的重建误差（Large reconstruction loss）** $\rightarrow$ 判为 **anomaly**。
 
-![Outlook Auto-encoder：异常样本重建失败，Large reconstruction loss 判为 anomaly](slides/p7_03_autoencoder_anomaly.jpg)
+![Outlook Auto-encoder：异常样本重建失败，Large reconstruction loss 判为 anomaly](slides/p7_03_autoencoder_anomaly.webp)
 
 ### 7.3 更多经典机器学习异常检测算法（More...）
 
@@ -497,7 +497,7 @@ $$f(x) = \begin{cases} \text{normal}, & f_{\mu^*, \Sigma^*}(x) > \lambda \\ \tex
    - 属于决策树 / 随机森林（Tree-based / Forest-based）家族的无监督异常检测算法；核心直觉是异常点稀疏且远离正常簇，随机划分树时极易在很浅的层数就被“孤立”出来。
    - **参考文献**：Fei Tony Liu, Kai Ming Ting, Zhi-Hua Zhou, *Isolation Forest*, ICDM 2008（`https://cs.nju.edu.cn/zhouzh/zhouzh.files/publication/icdm08b.pdf`）。
 
-![More：One-class SVM 与 Isolation Forest 的 scikit-learn 边界图及原始论文链接](slides/p7_04_one_class_svm_isolation_forest.jpg)
+![More：One-class SVM 与 Isolation Forest 的 scikit-learn 边界图及原始论文链接](slides/p7_04_one_class_svm_isolation_forest.webp)
 
 ### 7.4 全系列总结（Concluding Remarks）
 
@@ -505,7 +505,7 @@ $$f(x) = \begin{cases} \text{normal}, & f_{\mu^*, \Sigma^*}(x) > \lambda \\ \tex
 - **有标签（With labels / Open-set Recognition）**：利用细粒度标签训练分类器，以信心分数（Max Softmax / 负熵 / 专用信心分支）做异常检测，配合包含异常样本的 Dev Set 与 Cost Table / AUC 进行科学评估；同时警惕决策边界外强特征与捷径特征问题，可通过 OOD 校准与 GAN 合成边界异常进一步提升。
 - **无标签（Without labels：Clean / Polluted）**：通过最大似然估计拟合概率密度模型（如多元高斯分布，高维取 $\log f(x)$），或采用 Auto-encoder 重建误差、One-class SVM、Isolation Forest 等方法，刻画正常数据分布并识别低概率/高重建误差的异常样本。
 
-![Concluding Remarks：异常检测两大主线分类体系回顾](slides/p7_05_concluding_remarks.jpg)
+![Concluding Remarks：异常检测两大主线分类体系回顾](slides/p7_05_concluding_remarks.webp)
 
 ---
 
@@ -540,7 +540,7 @@ $$f(x) = \begin{cases} \text{normal}, & f_{\mu^*, \Sigma^*}(x) > \lambda \\ \tex
 | **Part 3 (09:42)** | 官方字幕写作“**危警報**” | 同音字误写，应为**伪警报 / 误报**（False Alarm）。 |
 | **Part 4 (03:14–03:38)** | 官方字幕写作“比如說 **game** 它可以拿來生成 data”“做一些特別的 **contract**” | 听写错误，老师原话分别为 **GAN**（Generative Adversarial Network）与 **constraint**（约束）。 |
 | **Part 5 (05:25)** | 官方字幕写作“一個 **intra vector**” | 听写错误，应为 **feature vector**（特征向量）。 |
-| **Part 5 (09:05)** | 老师口播称“大概是 **1% 到 2%** 之间说垃圾话的玩家是最多的” | 核对 PPT 真实直方图（`slides/p5_05_2d_distribution_histograms.jpg`）：横轴为 `0.0–1.0`，峰值明显位于 **`0.1–0.2`（即 10%–20%）**，与 Part 6 算出的均值 $\mu_1^* = 0.29$ 一致，口播把 `0.1–0.2` 误读成了 `1%–2%`。 |
+| **Part 5 (09:05)** | 老师口播称“大概是 **1% 到 2%** 之间说垃圾话的玩家是最多的” | 核对 PPT 真实直方图（`slides/p5_05_2d_distribution_histograms.webp`）：横轴为 `0.0–1.0`，峰值明显位于 **`0.1–0.2`（即 10%–20%）**，与 Part 6 算出的均值 $\mu_1^* = 0.29$ 一致，口播把 `0.1–0.2` 误读成了 `1%–2%`。 |
 | **Part 6 (07:59)** | 官方字幕写作“**Andrew Lin**” | 听写错误，应为 **Andrew Ng（吴恩达）**。 |
 | **Part 6 (09:33)** | 官方字幕写作“**argmax notation 的 product**” | 听写错误，老师原话为 **optimization problem**（优化问题）。 |
 | **Part 6 (10:33)** | PPT 协方差公式写作 $\Sigma^* = \frac{1}{N}\sum_{n=1}^{N}(x - \mu^*)(x - \mu^*)^T$ | PPT 笔误漏写了样本上标 $n$，严格写法应为 $\Sigma^* = \frac{1}{N}\sum_{n=1}^{N}(x^n - \mu^*)(x^n - \mu^*)^T$。 |

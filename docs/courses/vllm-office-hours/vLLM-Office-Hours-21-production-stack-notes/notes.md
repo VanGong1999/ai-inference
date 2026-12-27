@@ -48,14 +48,14 @@
 
 ## 1. 开场与 vLLM 项目动态（00:00–08:57）
 
-![开场标题页](images/00-30.jpg)
+![开场标题页](images/00-30.webp)
 *00:30 — 标题页：vLLM Office Hours #21，特别主题：vLLM Production Stack。讲者 Michael Goin 与 Yihua Cheng。*
 
 - vLLM Office Hours 是每两周一次的社区直播答疑，本期是第 21 期。
 - 从这一期开始，录像会在直播结束后**几分钟内**就出现在 X、LinkedIn、YouTube 上（以前需要 48 小时以上），之后也会放到 Office Hours 页面。
 - 课后问题可以去 **vLLM 开发者 Slack** 提问。
 
-![What's New](images/04-45.jpg)
+![What's New](images/04-45.webp)
 *04:45 — 过去两周的新动态。*
 
 幻灯片要点：
@@ -63,7 +63,7 @@
 - **后续 Office Hours**：3 月 27 日 #22「vLLM V1 介绍」；4 月 10 日 #23、4 月 24 日 #24（主题待定）。欢迎社区成员申请来讲自己怎么用 vLLM。
 - **美东 vLLM Meetup**：3 月 11 日在波士顿（剑桥），当天是报名截止日。
 
-![About vLLM](images/05-45.jpg)
+![About vLLM](images/05-45.webp)
 *05:45 — 关于 vLLM："开源模型服务的事实标准"。*
 
 - 快速、易用、宽松许可的开源推理服务器，`pip install` 后一条命令即可服务模型。幻灯片示例命令：
@@ -76,12 +76,12 @@ vllm serve neuralmagic/Meta-Llama-3.1-405B-Instruct-FP8 --tensor-parallel-size 8
 - GitHub Star 已**突破 4 万**（幻灯片的 Star 曲线截至 2025-02-17，约 3.6 万），增长几乎是线性的；数百万下载、800+ 贡献者、20+ 赞助方。
 - 推理功能全覆盖：文本 / Embedding / 多模态 / 奖励模型（可用于 RLHF 流程）；量化 INT8、FP8、GPTQ、AWQ、KV Cache 量化；Chunked Prefill、自动前缀缓存、Multi-LoRA、投机解码、Disaggregated Prefill；工具调用、结构化输出、logprobs；张量并行、流水线并行，以及新加入的数据并行、专家并行。
 
-![About Neural Magic](images/07-30.jpg)
+![About Neural Magic](images/07-30.webp)
 *07:30 — Neural Magic（Red Hat）对 vLLM 的贡献。*
 
 - 推理 kernel（FP8/INT8 CUTLASS scaled_mm、W4A16 Marlin/Machete、2:4 稀疏、MoE Grouped GEMM）；torch.compile 集成；降低系统开销（V1 的 AsyncLLM、EngineCore）；生产功能（Prometheus 指标、Grafana 仪表盘、开源集成）；压缩工具 `llm-compressor` 与 `compressed-tensors`。
 
-![量化 DeepSeek-R1 博客](images/08-15.jpg)
+![量化 DeepSeek-R1 博客](images/08-15.webp)
 *08:15 — 推荐博客：量化版 DeepSeek-R1 蒸馏模型。*
 
 - 基于 DeepSeek-R1-Distill 系列发布了开源量化推理模型。
@@ -94,7 +94,7 @@ vllm serve neuralmagic/Meta-Llama-3.1-405B-Instruct-FP8 --tensor-parallel-size 8
 
 ## 2. vLLM V1 默认开启（08:57–14:41）
 
-![V1 默认开启](images/09-30.jpg)
+![V1 默认开启](images/09-30.webp)
 *09:30 — 下一个版本将默认启用 V1；右侧是 Llama-8B（1×H100）与 Llama-70B（4×H100）的延迟—QPS 曲线，红线 V1 在高负载下延迟明显低于蓝线 V0。*
 
 **版本说明**：即将到来的大版本**不叫 1.0，大概率是 0.8**，但会默认开启 V1。
@@ -116,7 +116,7 @@ export VLLM_USE_V1=0
 
 **会自动回退到 V0 的情况**（口头举例）：运行 Embedding 模型；使用 FP8 KV Cache；注意力后端用 xFormers 或 FlashInfer；CUDA/ROCm/TPU 以外的硬件后端。
 
-![V1 功能矩阵](images/10-30.jpg)
+![V1 功能矩阵](images/10-30.webp)
 *10:30 — V1 功能支持矩阵。*
 
 **✅ 现在已支持**
@@ -144,12 +144,12 @@ export VLLM_USE_V1=0
 
 ## 3. Production Stack 简介与架构（14:41–25:52）
 
-![大纲](images/15-30.jpg)
+![大纲](images/15-30.webp)
 *15:30 — Yihua 的大纲：Production Stack 简介 → Router 优化 → KV Cache 优化 → 路线图。主题是"用 vLLM Production Stack 高效地多节点部署 vLLM"。*
 
 ### 3.1 什么是 Production Stack
 
-![What is Production Stack](images/17-10.jpg)
+![What is Production Stack](images/17-10.webp)
 *17:10 — 社区驱动、隶属 vllm-project、专注 vLLM 大规模生产部署的项目。*
 
 - **社区驱动**：IBM Research、Red Hat、vLLM 团队以及许多个人都在积极贡献。
@@ -158,7 +158,7 @@ export VLLM_USE_V1=0
 
 ### 3.2 为什么需要它
 
-![Why Production Stack](images/18-10.jpg)
+![Why Production Stack](images/18-10.webp)
 *18:10 — vLLM 是最好的推理引擎之一，但规模化服务仍有挑战。*
 
 社区常见痛点：
@@ -169,7 +169,7 @@ export VLLM_USE_V1=0
 
 ### 3.3 总体架构
 
-![总体架构](images/19-30.jpg)
+![总体架构](images/19-30.webp)
 *19:30 — 三层架构：核心 / 集成层 / 基础设施。*
 
 - **核心（"the Core"）**：vLLM + Router + LoRA 管理 + KV Cache 网络（跨实例卸载与传输 KV Cache）+ Metrics（可观测性与指标收集）。
@@ -178,7 +178,7 @@ export VLLM_USE_V1=0
 
 ### 3.4 核心功能与组件
 
-![核心功能与组件](images/21-00.jpg)
+![核心功能与组件](images/21-00.webp)
 *21:00 — 右侧组件图：云原生 Router、Autoscaling 逻辑、Metrics Server，每个 vLLM 带 KV Cache 和 LoRA Loader，底层是 KV cache network 与 LoRA manager。*
 
 | 目标 | 功能 |
@@ -189,7 +189,7 @@ export VLLM_USE_V1=0
 
 ### 3.5 一键部署
 
-![一键部署](images/21-45.jpg)
+![一键部署](images/21-45.webp)
 *21:45 — 用 Helm 两条命令部署。*
 
 ```bash
@@ -205,7 +205,7 @@ helm install vllm vllm/vllm-stack -f tutorials/assets/values-01-minimal-example.
 
 ### 3.6 性能对比
 
-![性能对比](images/23-30.jpg)
+![性能对比](images/23-30.webp)
 *23:30 — 80 个并发用户进行多轮对话；2 台 A100 80G 服务器跑 Llama-8B。左图 TTFT，右图 TPOT，横轴 QPS。*
 
 - 对比对象：**KServe、AIBrix**（当时的开源方案）。
@@ -224,7 +224,7 @@ helm install vllm vllm/vllm-stack -f tutorials/assets/values-01-minimal-example.
 
 ### 4.1 路由器该做什么
 
-![路由器该做什么](images/26-40.jpg)
+![路由器该做什么](images/26-40.webp)
 *26:40 — vLLM 负责以最快速度服务单个请求；但在它之上还有很多需求。*
 
 四个核心问题：**请求发给谁？负载怎么均衡？某个 vLLM 挂了怎么办？如何加入自定义路由逻辑？**
@@ -232,7 +232,7 @@ helm install vllm vllm/vllm-stack -f tutorials/assets/values-01-minimal-example.
 
 ### 4.2 功能速览
 
-![路由器功能速览](images/28-00.jpg)
+![路由器功能速览](images/28-00.webp)
 *28:00 — Router 功能清单。*
 
 - **智能路由与负载均衡**：会话粘性；前缀感知的负载均衡；可扩展的新路由算法接口
@@ -242,7 +242,7 @@ helm install vllm vllm/vllm-stack -f tutorials/assets/values-01-minimal-example.
 
 ### 4.3 路由器在系统中的角色
 
-![路由器的角色](images/29-00.jpg)
+![路由器的角色](images/29-00.webp)
 *29:00 — 用户请求 → Router → 不同模型的 vLLM 部署 / 外部服务商 / 请求缓存。*
 
 - 先把请求发到跑**不同模型**的 vLLM 部署，再在该部署内依据**前缀匹配或负载**选出**具体实例（Pod）**。
@@ -250,7 +250,7 @@ helm install vllm vllm/vllm-stack -f tutorials/assets/values-01-minimal-example.
 
 ### 4.4 核心模块
 
-![路由器核心模块](images/30-30.jpg)
+![路由器核心模块](images/30-30.webp)
 *30:30 — 路由器核心模块与数据流（步骤 1–8）。*
 
 路由器分两部分：
@@ -269,7 +269,7 @@ helm install vllm vllm/vllm-stack -f tutorials/assets/values-01-minimal-example.
 
 ### 4.5 实例路由逻辑
 
-![实例路由逻辑](images/32-30.jpg)
+![实例路由逻辑](images/32-30.webp)
 *32:30 — 两个组件协作：过载检测器决定"不该用谁"，实例亲和决定"该用谁"。*
 
 - **过载检测器（Overload detector）**：根据各实例的统计信息生成 **Available instances（可用实例）** 数据结构，交给实例亲和模块。已有：**QPS 感知**、**KV Cache 使用率感知**。
@@ -277,7 +277,7 @@ helm install vllm vllm/vllm-stack -f tutorials/assets/values-01-minimal-example.
 
 ### 4.6 会话粘性（Session Stickiness）
 
-![会话粘性](images/34-00.jpg)
+![会话粘性](images/34-00.webp)
 *34:00 — 应用端加自定义 Header，Router 配置会话路由，以及路由伪代码。*
 
 场景：聊天应用里每个用户会话有自己的前缀，同一会话发到同一个 vLLM 后端能命中前缀缓存。Router 对应用暴露的就是**标准 OpenAI API**，只需要额外加 header。
@@ -320,7 +320,7 @@ else:
 
 ### 4.7 前缀感知路由（Prefix-aware）
 
-![前缀感知](images/35-00.jpg)
+![前缀感知](images/35-00.webp)
 *35:00 — 关键技术：基于分块的哈希前缀树（chunk-based hash trie）。对应 PR：[Feat] Prefix-aware routing and load balancing #239（KuntaiDu）。*
 
 - 目标：找出与当前请求**前缀匹配最长**的实例。由 vLLM 社区核心成员 Kuntai Du 贡献（录制时该 PR 仍为 Open 状态）。
@@ -333,14 +333,14 @@ else:
 
 ### 4.8 请求迁移与容错
 
-![请求迁移](images/36-00.jpg)
+![请求迁移](images/36-00.webp)
 *36:00 — 迁移请求：先通过 KV Cache 网络迁移该请求的 KV Cache，再让 Router 与新实例重新建立连接。*
 
 当某个 vLLM 引擎挂掉（或其他原因）时：
 1. 先把该请求的 **KV Cache** 从原 vLLM 迁移到另一个 vLLM；
 2. Router 与新实例**重新建立连接**，**用户无感**。
 
-![容错演示](images/37-00.jpg)
+![容错演示](images/37-00.webp)
 *37:00 — 演示（`python3 netflix-demo.py 30080`，让模型"讲一个永不结束的长故事"）。*
 
 - **默认方案**：实例挂掉后生成卡住约 30 秒不再输出，最后 Python 抛出运行时错误。
@@ -349,7 +349,7 @@ else:
 
 ### 4.9 其他功能与未来工作
 
-![其他功能](images/38-00.jpg)
+![其他功能](images/38-00.webp)
 *38:00 — 请求改写模块、模型选择模块、服务发现模块。*
 
 - **请求改写模块**：PII 保护
@@ -357,7 +357,7 @@ else:
 - **服务发现模块**：基于 K8s API 的实例发现与故障监控，实时更新路由器
 - 核心是 Python 原生设计，便于扩展各种逻辑，也方便社区贡献。
 
-![未来工作](images/39-30.jpg)
+![未来工作](images/39-30.webp)
 *39:30 — Router 的未来工作。*
 
 - 基于 **CRD** 的 Router 控制器（更适配云/生产系统）
@@ -383,14 +383,14 @@ else:
 
 ### 6.1 为什么要共享 KV Cache
 
-![KV Cache 机会](images/44-30.jpg)
+![KV Cache 机会](images/44-30.webp)
 *44:30 — 跨推理引擎共享 KV Cache 可以降低延迟和成本。*
 
 典型复用场景：**多轮对话、RAG、长文档问答、Agent**。这些场景里大量 prompt 被重复使用，最适合复用 KV Cache。
 
 ### 6.2 Production Stack 中的 KV Cache 网络
 
-![KV Cache 网络](images/46-10.jpg)
+![KV Cache 网络](images/46-10.webp)
 *46:10 — 基于 LMCache 的 KV Cache 网络：多个 vLLM 之上是共享层与全局 KV 查找（Global KV lookup）。*
 
 LMCache（开源项目）提供 **KV Cache 共享接口**，同时是 **KV Cache 优化的后端**。三大好处：
@@ -400,17 +400,17 @@ LMCache（开源项目）提供 **KV Cache 共享接口**，同时是 **KV Cache
 
 ### 6.3 存储与检索
 
-![存储 KV Cache](images/47-15.jpg)
+![存储 KV Cache](images/47-15.webp)
 *47:15 — Prefill 完成后，通过 LMCache 接口把 KV Cache 存到本地设备（CPU 内存、本地 SSD）或远端存储服务器（如 Redis）。*
 
-![检索 KV Cache](images/47-40.jpg)
+![检索 KV Cache](images/47-40.webp)
 *47:40 — 另一个 vLLM 实例收到请求时，通过全局 KV 查找取回 KV Cache 并注入，**跳过 prefill**，从而降低响应延迟和 GPU 时间。*
 
 - 上游支持：团队成员提交的 PR 已在合并中，官方 vLLM 可以借助 LMCache 支持 **disaggregated prefill** 和 **CPU offloading**（幻灯片 PR 标题："[Feature] Support KV cache offloading and disagg prefill with LMCache connector #12953"）。
 
 ### 6.4 高性能 KV Cache 卸载
 
-![高性能卸载](images/49-45.jpg)
+![高性能卸载](images/49-45.webp)
 *49:45 — 左边是 vLLM 分页 KV 缓冲区（Physical KV blocks），右边是连续的 KV offloading buffer。*
 
 - **朴素方案** 🐌：对**每个 block、每一层**调用一次 `cudaMemcpyAsync()`（或 PyTorch 的 tensor copy）。
@@ -419,19 +419,19 @@ LMCache（开源项目）提供 **KV Cache 共享接口**，同时是 **KV Cache
 
 ### 6.5 两种 KV Cache 传输模式
 
-![池化模式](images/50-15.jpg)
+![池化模式](images/50-15.webp)
 *50:15 — 池化模式（Pooling Mode）：共享远端存储（如 Redis），接口 `get(key) -> bytes`、`put(key, bytes)`。教程：production-stack/tutorials/06-remote-shared-kv-cache.md。*
 
 - **池化模式**：所有 KV Cache 块存在共享远端存储里；vLLM 调用 LMCache 接口，由 LMCache 负责查找、存取。多个 vLLM 通过共享存储共享 KV Cache。
 
-![点对点模式](images/50-40.jpg)
+![点对点模式](images/50-40.webp)
 *50:40 — 点对点模式（Peer-to-Peer Mode）：KV cache lookup server（Redis）**只存元数据**。示例：LMCache/examples/p2p。*
 
 - **P2P 模式（新增）**：一个很轻量的查找服务器只存元数据；LMCache 在实例之间**直接建立点对点连接**传输 KV Cache，**不经过**远端存储服务器。
 
 ### 6.6 KV Cache 预取（Prefetching）
 
-![预取](images/52-10.jpg)
+![预取](images/52-10.webp)
 *52:10 — 从远端加载 KV Cache 很耗时；如果请求在 KV Cache 就绪前就被调度执行，GPU 会空转。解决方案：预取。*
 
 - 洞察：KV Cache 很大，可能**几 GB 甚至几十 GB**，远程加载慢，等待期间 GPU 闲置、利用率低。
@@ -440,7 +440,7 @@ LMCache（开源项目）提供 **KV Cache 共享接口**，同时是 **KV Cache
 
 ### 6.7 可扩展的存储后端接口
 
-![StorageBackend 接口](images/53-00.jpg)
+![StorageBackend 接口](images/53-00.webp)
 *53:00 — vLLM ⇄ LMCache ⇄ "StorageBackend" 接口 ⇄ 自定义对象存储后端。*
 
 - LMCache 负责与 vLLM 集成的所有细节：KV Cache 分块、Token 匹配、vLLM 上游集成、快速 KV 序列化/反序列化等。
@@ -461,22 +461,22 @@ Contains()
 
 这些优化都来自讲者所在研究组的论文。
 
-![KV Cache 压缩](images/54-10.jpg)
+![KV Cache 压缩](images/54-10.webp)
 *54:10 — ① KV Cache 压缩：存储更少、流式传输更快。论文 [1] CacheGen（ACM SIGCOMM'24）。*
 
 **① 压缩（CacheGen）**：KV Cache 太大，在存储设备之间流转耗时；压缩后传输、卸载、注入都更快。
 
-![KV Cache 拼接](images/55-00.jpg)
+![KV Cache 拼接](images/55-00.webp)
 *55:00 — ② KV Cache 拼接（blending）：让 KV Cache 可以"拼接"，特别适合 RAG。论文 [2] CacheBlend（ACM EuroSys'25）。*
 
 **② 拼接（CacheBlend）**：RAG 会把多个文档拼进 prompt，例如 `[doc1][doc2]...`。即使每个文档都单独有 KV Cache，**doc2 不是前缀**，普通前缀缓存无法复用。CacheBlend 能把 doc1、doc2 的 KV Cache 快速融合，**像前缀缓存一样**使用。
 
-![KV Cache 转换](images/56-00.jpg)
+![KV Cache 转换](images/56-00.webp)
 *56:00 — ③ KV Cache 转换（translation）：在不同模型之间共享 KV Cache，特别适合 AI Agent。论文 [3] DroidSpeak（arXiv）。*
 
 **③ 跨模型转换（DroidSpeak）**：Agent 工作流里常有多个模型，例如同一基座加不同 LoRA 适配器。把模型 A 的 KV Cache 转换成模型 B 可用的 KV Cache。
 
-![离线更新](images/56-30.jpg)
+![离线更新](images/56-30.webp)
 *56:30 — ④ 离线更新 KV Cache，让它下次被复用时模型给出更好的答案。论文 [4] LLMSteer（NeurIPS'24）。*
 
 **④ 离线 KV 更新（LLMSteer）**：离线读取 KV Cache，找出其中的重要信息并增强对应的值，让复用时的回答质量更好。
@@ -485,7 +485,7 @@ Contains()
 
 ## 8. 路线图与 KV Cache 问答（56:50–63:32）
 
-![路线图](images/57-15.jpg)
+![路线图](images/57-15.webp)
 *57:15 — Production Stack 路线图。*
 
 - 完善**文档**
@@ -494,7 +494,7 @@ Contains()
 - **Ray 支持**（核心是纯 Python，可以跑在 Ray 集群上）
 - 欢迎在 GitHub 提 issue 或 PR
 
-![Q&A 与社区](images/58-30.jpg)
+![Q&A 与社区](images/58-30.webp)
 *58:30 — 社区渠道：每周社区会议（录像在 GitHub）、vLLM Slack 的 #production-stack 频道、LinkedIn、X。*
 
 **KV Cache 相关问答：**

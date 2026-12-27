@@ -73,11 +73,11 @@
 
 ## 1. 开场与一月日程
 
-![vLLM Office Hours 39 标题页](slides/01_title.jpg)
+![vLLM Office Hours 39 标题页](slides/01_title.webp)
 
 **Saša** 欢迎大家来到 **2026** 年第一场 Office Hours：假期 Red Hat 基本休完，他回来邮箱只有约 **50** 封（平时一天差不多这个量）、Slack 也空了。本月嘉宾：**Wentao Ye**（Red Hat，**vLLM Committer**）与 **Bram Wasti**（Meta）。熟悉面孔 **Michael Goin** 刚滑完雪回来。
 
-![议程与后续场次](slides/02_agenda.jpg)
+![议程与后续场次](slides/02_agenda.webp)
 
 一月会 **每周一场**（通常双周），二月再尽量回到双周——但话题 backlog 很大，**不作保证**。议程页左侧「过去两周」：
 
@@ -95,7 +95,7 @@
 
 报名与录像入口见页脚 *Register / View previous recordings*。
 
-![Events Calendar 提醒](slides/03_events_calendar.jpg)
+![Events Calendar 提醒](slides/03_events_calendar.webp)
 
 提醒大家到 **https://vllm.ai/events** 看 Office Hours、meetup、会议等完整日历。随后把话筒交给 Michael 做项目更新。
 
@@ -103,7 +103,7 @@
 
 ## 2. What is vLLM
 
-![What is vLLM](slides/04_what_is_vllm.jpg)
+![What is vLLM](slides/04_what_is_vllm.webp)
 
 Michael：若还不熟，vLLM 是开源 LLM **高吞吐、省显存** 的推理与 serving 引擎，也是生产部署里最常用的开源引擎之一。
 
@@ -134,7 +134,7 @@ vllm serve deepseek-ai/DeepSeek-V3.1 -tp 8
 
 ## 3. vLLM-Omni v0.12.0rc1
 
-![vLLM-Omni 预发布](slides/05_vllm_omni.jpg)
+![vLLM-Omni 预发布](slides/05_vllm_omni.webp)
 
 近两周有 **vLLM-Omni** 预发布：**v0.12.0rc1**。链接：
 
@@ -157,7 +157,7 @@ Michael：Omni 面向 **omni-modality** 模型和带模态输出的模型，在�
 
 ## 4. Semantic Router v0.1 Iris
 
-![Semantic Router Iris](slides/06_semantic_router_iris.jpg)
+![Semantic Router Iris](slides/06_semantic_router_iris.webp)
 
 **vLLM Semantic Router v0.1 “Iris”** 发布，博文：
 
@@ -178,7 +178,7 @@ Michael：Omni 面向 **omni-modality** 模型和带模态输出的模型，在�
 
 ## 5. From-scratch 实现致谢
 
-![nano-vLLM / MinivLLM / tiny-llm](slides/07_nano_minivllm_tinyllm.jpg)
+![nano-vLLM / MinivLLM / tiny-llm](slides/07_nano_minivllm_tinyllm.webp)
 
 Michael 特别感谢社区里大量「从零重写、把 vLLM 讲清楚」的干净实现，例如：
 
@@ -192,7 +192,7 @@ Michael 特别感谢社区里大量「从零重写、把 vLLM 讲清楚」的干
 
 ## 6. v0.13.0：Model Support 与 Engine Core
 
-![v0.13.0 Model & Engine](slides/08_v013_model_engine.jpg)
+![v0.13.0 Model & Engine](slides/08_v013_model_engine.webp)
 
 **vLLM v0.13.0** 横幅（三页共用）：**442 commits**，来自 **207 contributors**，其中 **61 new contributors**。
 
@@ -223,7 +223,7 @@ Michael 特别感谢社区里大量「从零重写、把 vLLM 讲清楚」的干
 
 ## 7. v0.13.0：Hardware 与 Disagg Serving
 
-![v0.13.0 Hardware & Disagg](slides/09_v013_hardware_disagg.jpg)
+![v0.13.0 Hardware & Disagg](slides/09_v013_hardware_disagg.webp)
 
 **Hardware & Performance**
 
@@ -254,7 +254,7 @@ Michael 特别感谢社区里大量「从零重写、把 vLLM 讲清楚」的干
 
 ## 8. v0.13.0：API 与破坏性变更
 
-![v0.13.0 API & Breaking](slides/10_v013_api_breaking.jpg)
+![v0.13.0 API & Breaking](slides/10_v013_api_breaking.webp)
 
 **API & Frontend**
 
@@ -278,11 +278,11 @@ Michael 特别感谢社区里大量「从零重写、把 vLLM 讲清楚」的干
 
 ## 9. 2000+ 贡献者与 PR Release Finder
 
-![Thank you 2000+ contributors](slides/11_2000_contributors.jpg)
+![Thank you 2000+ contributors](slides/11_2000_contributors.webp)
 
 致谢页指向博文 https://blog.vllm.ai/2025/12/15/vllm-epd.html。口播：项目大约 **两年半到三年**，能有如此规模贡献者「非常难得」。
 
-![PR Release Finder](slides/12_pr_release_finder.jpg)
+![PR Release Finder](slides/12_pr_release_finder.webp)
 
 「小礼物」：**PR Release Finder**——想知道「我的 PR 最早进了哪个 release？」
 
@@ -294,7 +294,7 @@ Michael 特别感谢社区里大量「从零重写、把 vLLM 讲清楚」的干
 
 ## 10. 专题开场：Batch Invariance
 
-![专题讲者页](slides/13_special_topic_speakers.jpg)
+![专题讲者页](slides/13_special_topic_speakers.webp)
 
 **Wentao Ye**（Red Hat，Committer）先讲 batch invariance 机制；**Bram Wasti**（Meta，contributor）再讲与 **TorchTitan** 结合的 RL 用例。
 
@@ -304,7 +304,7 @@ Wentao：今天先用一个简单问题引入——即便 **temperature=0**、**
 
 ## 11. 现象：同 seed / greedy 仍因 batch 改答案
 
-![Why does this happen 演示](slides/14_why_nondeterminism_demo.jpg)
+![Why does this happen 演示](slides/14_why_nondeterminism_demo.webp)
 
 屏幕对比（**以屏幕为准**）：
 
@@ -325,15 +325,15 @@ Wentao：今天先用一个简单问题引入——即便 **temperature=0**、**
 
 ## 12. 原因 1–2：浮点舍入与非结合律
 
-![Reason 1 FP rounding](slides/15_reason1_fp_rounding.jpg)
+![Reason 1 FP rounding](slides/15_reason1_fp_rounding.webp)
 
 **Reason 1：Floating-point rounding errors**——浮点有限精度表示必然舍入；**FP16 / BF16** 下误差更大。
 
-![Reason 2 Non-associativity](slides/16_reason2_nonassociativity.jpg)
+![Reason 2 Non-associativity](slides/16_reason2_nonassociativity.webp)
 
 **Reason 2：Non-associativity**——\((a+b)+c\) 与 \(a+(b+c)\) 不必相等。
 
-![Reduction order matters](slides/17_reduction_order_atomic.jpg)
+![Reduction order matters](slides/17_reduction_order_atomic.webp)
 
 **Reason 1+2 → Reduction order matters**。GPU 上 **atomic add** 能保证「每个元素都加到」，但 **加的顺序可变**——每次调用都可能不同。
 
@@ -341,19 +341,19 @@ Wentao：今天先用一个简单问题引入——即便 **temperature=0**、**
 
 ## 13. 原因 3：Continuous Batching
 
-![单请求 forward 无 atomic](slides/18_continuous_batching_single.jpg)
+![单请求 forward 无 atomic](slides/18_continuous_batching_single.webp)
 
 好消息：LLM **forward** 路径上通常 **没有** 那种「满屏 atomic add」；**单请求**时结果可以是确定的。
 
-![多请求 batching](slides/19_continuous_batching_multi.jpg)
+![多请求 batching](slides/19_continuous_batching_multi.webp)
 
 坏消息：一旦 **多个请求 batch 在一起**（生产默认的 **continuous batching**），非确定性就回来了——不是随机采样，而是 **归约几何形状** 变了。
 
-![Naive batching S5](slides/20_naive_batching_s5.jpg)
+![Naive batching S5](slides/20_naive_batching_s5.webp)
 
 先看 naive batching：要等整批句子都结束后才开下一波。新请求 **S5** 会卡到很晚（示意 **T9**）才开始，浪费算力。
 
-![S5 插入改变归约位置](slides/21_s5_different_place.jpg)
+![S5 插入改变归约位置](slides/21_s5_different_place.webp)
 
 Continuous batching 让 **S5** 可以更早插入；把它想成 tensor 里的一行，插入后 **S5 落在不同位置**，同一序列参与的 **reduction 邻接关系** 变了，从而打破确定性。
 
@@ -361,7 +361,7 @@ Continuous batching 让 **S5** 可以更早插入；把它想成 tensor 里的�
 
 ## 14. 解法：Batch Invariance 与环境变量
 
-![Batch invariance 环境变量演示](slides/22_batch_invariance_env.jpg)
+![Batch invariance 环境变量演示](slides/22_batch_invariance_env.webp)
 
 **Batch invariance**：保证模型输出 **确定性**，且 **与 batch size、batch 内请求顺序无关**——本质是 **固定 reduction order**。
 
@@ -389,7 +389,7 @@ VLLM_BATCH_INVARIANT=1 vllm serve <model>
 
 ## 15. 实现：三大关键 kernel
 
-![How to Achieve Batch Invariance](slides/23_how_to_achieve.jpg)
+![How to Achieve Batch Invariance](slides/23_how_to_achieve.webp)
 
 策略：**凡涉及 reduction 的 kernel 都做成 batch-invariant**。LLM 推理里主导的是三个：
 
@@ -403,27 +403,27 @@ VLLM_BATCH_INVARIANT=1 vllm serve <model>
 
 ## 16. Key 1：RMSNorm
 
-![RMSNorm parallel rows](slides/24_rmsnorm_naive_rows.jpg)
+![RMSNorm parallel rows](slides/24_rmsnorm_naive_rows.webp)
 
 Naive：沿 **row** 并行——大 batch 时天然好用。
 
-![Large batch OK](slides/25_rmsnorm_large_batch.jpg)
+![Large batch OK](slides/25_rmsnorm_large_batch.webp)
 
 大 batch：并行度够，资源吃得满。
 
-![Small batch waste](slides/26_rmsnorm_small_batch_waste.jpg)
+![Small batch waste](slides/26_rmsnorm_small_batch_waste.webp)
 
 小 batch：大量并行单元闲置，**浪费算力**。
 
-![Split-K](slides/27_rmsnorm_splitk.jpg)
+![Split-K](slides/27_rmsnorm_splitk.webp)
 
 常见优化：**Split-K**——把归约维切开，换更高占用。
 
-![Order changes as x grows](slides/28_rmsnorm_order_changes.jpg)
+![Order changes as x grows](slides/28_rmsnorm_order_changes.webp)
 
 但随着 **x（归约长度）** 变大，**split 布局 / 归约树** 变化 → **order 变了** → 数值漂移。
 
-![No split keep order](slides/29_rmsnorm_no_split.jpg)
+![No split keep order](slides/29_rmsnorm_no_split.webp)
 
 最简单、也是 batch-invariant 的做法：**不做这种随 shape 改变的 split**，保持固定归约序（哪怕小 batch 暂时「更笨」一点）。
 
@@ -431,23 +431,23 @@ Naive：沿 **row** 并行——大 batch 时天然好用。
 
 ## 17. Key 2：Matrix Mul
 
-![MatMul naive](slides/30_matmul_naive.jpg)
+![MatMul naive](slides/30_matmul_naive.webp)
 
 Naive matmul 的归约逻辑在大 batch 下往往已符合 batch-invariant 直觉。
 
-![Small batch problem](slides/31_matmul_small_batch.jpg)
+![Small batch problem](slides/31_matmul_small_batch.webp)
 
 小 batch 再次遇到占用问题。
 
-![Split-K again](slides/32_matmul_splitk.jpg)
+![Split-K again](slides/32_matmul_splitk.webp)
 
 又会想上 **Split-K**。
 
-![Order breaks as K grows](slides/33_matmul_order_breaks.jpg)
+![Order breaks as K grows](slides/33_matmul_order_breaks.webp)
 
 **K 变大**时 split 策略一变，reduction order 就被打破。
 
-![Fixed kernel config](slides/34_matmul_fixed_config.jpg)
+![Fixed kernel config](slides/34_matmul_fixed_config.webp)
 
 **解法**：**编译 / 选定一套 kernel 配置**，对 **所有 shape** 复用——**fixed tile、fixed split-k** 等，不再按 shape 自适应改归约几何。
 
@@ -455,31 +455,31 @@ Naive matmul 的归约逻辑在大 batch 下往往已符合 batch-invariant 直�
 
 ## 18. Key 3：Attention
 
-![Attention parallel along Q](slides/35_attn_parallel_q.jpg)
+![Attention parallel along Q](slides/35_attn_parallel_q.webp)
 
 Naive：沿 **Q** 并行——对 batch invariance 友好。
 
-![KV cache concat](slides/36_attn_kv_cache_concat.jpg)
+![KV cache concat](slides/36_attn_kv_cache_concat.webp)
 
 形状示意：\((L_1,D)\) 与 \((L_2,D)\) 算完 **K** 再写入 KV cache，得到 \((L_1+L_2,D)\)。
 
-![Small batch again](slides/37_attn_small_batch.jpg)
+![Small batch again](slides/37_attn_small_batch.webp)
 
 小 batch 再次诱使走更激进并行。
 
-![Split-K on long L](slides/38_attn_splitk.jpg)
+![Split-K on long L](slides/38_attn_splitk.webp)
 
 例如长度约 **1000** 的维上做 Split-K。
 
-![Determinism broken as L increases](slides/39_attn_l_increases.jpg)
+![Determinism broken as L increases](slides/39_attn_l_increases.webp)
 
 **L 增长**时 split 数变化 → 确定性破坏。
 
-![Fixed split size e.g. 256](slides/40_attn_fixed_split_256.jpg)
+![Fixed split size e.g. 256](slides/40_attn_fixed_split_256.webp)
 
 **解法：固定 split size**，口播与屏幕举例 **e.g., 256**——划成固定块，尾巴不够也单独成块，**不因 L 改变块策略**。
 
-![Detailed comparison 250 vs 256](slides/41_attn_detailed_comparison.jpg)
+![Detailed comparison 250 vs 256](slides/41_attn_detailed_comparison.webp)
 
 「Detailed comparison」页：左侧块宽示意 **250**；右侧对齐示意前几块 **256**、最后一块 **232**。公式仍是标准  
 \(O=\mathrm{softmax}(QK^\top/\sqrt{d})V\)。要点是 **块边界策略固定**，而不是「按当前 L 重新最优切分」。
@@ -488,11 +488,11 @@ Naive：沿 **Q** 并行——对 batch invariance 友好。
 
 ## 19. 小结、Issue #27433 与贡献
 
-![Summary](slides/42_batch_invariance_summary.jpg)
+![Summary](slides/42_batch_invariance_summary.webp)
 
 **Summary**：每个相关 kernel 都 batch-invariant，并带 **fixed reduction order**。页脚注明 **Simplified due to time constraints.**
 
-![Tracking issue](slides/43_tracking_issue_27433.jpg)
+![Tracking issue](slides/43_tracking_issue_27433.webp)
 
 跟踪最新进展：
 
@@ -511,7 +511,7 @@ Naive：沿 **Q** 并行——对 batch invariance 友好。
 
 Issue 正文：We have basically support Batch Invariant based on the Thinking Machines blog *Defeating Nondeterminism in LLM Inference*。仍有工作要做，所以用这个 issue 跟踪。右侧状态 **In Progress**，标签 **feature request**。
 
-![Contribution](slides/44_contribution_validation.jpg)
+![Contribution](slides/44_contribution_validation.webp)
 
 屏幕 **Tested Models**：batch invariance 已在下列模型上测试并验证（以屏幕为准）：
 
@@ -525,7 +525,7 @@ Issue 正文：We have basically support Batch Invariant based on the Thinking M
 1. 用现有脚本测一个模型  
 2. 提 PR 更新文档 / Issue #27433
 
-![References](slides/45_references.jpg)
+![References](slides/45_references.webp)
 
 参考（屏幕列表）：
 
@@ -543,13 +543,13 @@ Wentao 部分结束；中间有听众举手，约定 **先讲完 RL 再集中答
 
 ## 20. RL 开场：为何需要数值精确
 
-![RL + TorchTitan 标题](slides/46_rl_title_torchtitan.jpg)
+![RL + TorchTitan 标题](slides/46_rl_title_torchtitan.webp)
 
 **Bitwise Consistent On-Policy Reinforcement Learning with vLLM + TorchTitan**。
 
 Bram 回应 Ray 的「浮点误差那么小谁在乎」：现代 LLM 训练环与推理引擎 **紧耦合**，eval「看起来能跑」不够——要能 **问责 / 调试**；大规模推理预算是 **数百万到数十亿美元** 量级。更「理论」的理由就是接下来的 **on-policy RL**。
 
-![RL Basics](slides/47_rl_basics.jpg)
+![RL Basics](slides/47_rl_basics.webp)
 
 基础环：agent 采取 action（生成 token）→ environment 反馈 → 更新 state（上下文）→ 给 reward。页上变量字母「可以忽略」——不是 LLM 文献惯用符号。RL 通常放在 **预训练 + 微调之后的最后一步**；reward **极度稀疏**（好/坏或略好/略坏），却要驱动 **数十亿乃至更多参数** 的更新——因此对数值噪声极敏感。
 
@@ -557,19 +557,19 @@ Bram 回应 Ray 的「浮点误差那么小谁在乎」：现代 LLM 训练环�
 
 ## 21. PPO → GRPO 与 Importance Sampling
 
-![PPO](slides/48_rl_ppo.jpg)
+![PPO](slides/48_rl_ppo.webp)
 
 **PPO**（https://arxiv.org/abs/1707.06347）：策略 \(\pi_\theta\) 配 **advantage**；早期常用可学习 value 模型，但「再训一个会评判 LLM 的模型」很难，于是出现人类反馈、裁判模型等层层抽象——**Advantage calculation is tricky**。
 
-![PPO → GRPO](slides/49_rl_ppo_grpo.jpg)
+![PPO → GRPO](slides/49_rl_ppo_grpo.webp)
 
 转向 **GRPO**（https://arxiv.org/pdf/2402.03300）：关键是 **group computation**——用同组样本相对比较构造优势，减轻对单独 value 模型的依赖。
 
-![IS Weights](slides/50_rl_is_weights.jpg)
+![IS Weights](slides/50_rl_is_weights.webp)
 
 **Importance Sampling weights**：一旦 rollout 用的权重与当前训练权重不一致（异步、旧权重推理），就需要 **correction term**（参考 Lilian Weng TRPO/IS 笔记）。大规模 RL 几乎必然有异步，于是校正项「满天飞」，还要 mask 数值不稳。
 
-![GRPO challenges](slides/51_rl_grpo_challenges.jpg)
+![GRPO challenges](slides/51_rl_grpo_challenges.webp)
 
 屏幕四点：
 
@@ -582,7 +582,7 @@ Bram 回应 Ray 的「浮点误差那么小谁在乎」：现代 LLM 训练环�
 
 ## 22. Bitwise consistent：vLLM + TorchTitan
 
-![Ditch corrections, use batch invariance](slides/52_rl_bitwise_demo.jpg)
+![Ditch corrections, use batch invariance](slides/52_rl_bitwise_demo.webp)
 
 **What if we ditch correction terms and use batch invariance?**
 
@@ -608,7 +608,7 @@ Step 479 | Loss: -0.0016 | Reward: +0.975 | Samples: 80
 
 ## 23. 实验结果曲线
 
-![Works! 三张曲线](slides/53_rl_charts_works.jpg)
+![Works! 三张曲线](slides/53_rl_charts_works.webp)
 
 图例：
 
@@ -631,7 +631,7 @@ Step 479 | Loss: -0.0016 | Reward: +0.975 | Samples: 80
 
 ## 24. 其它稳定技巧与 Next Steps
 
-![Other tricks / Next Steps](slides/54_rl_next_steps.jpg)
+![Other tricks / Next Steps](slides/54_rl_next_steps.webp)
 
 **其它稳定手段（不是说 batch invariance 是唯一解）**
 
@@ -647,7 +647,7 @@ Step 479 | Loss: -0.0016 | Reward: +0.975 | Samples: 80
 
 Meet 画面示例（讲到 Next Steps 时）：
 
-![Meet：Next Steps 在屏 + Bram/Michael](slides/58_qa_next_steps_on_screen.jpg)
+![Meet：Next Steps 在屏 + Bram/Michael](slides/58_qa_next_steps_on_screen.webp)
 
 ---
 
@@ -655,7 +655,7 @@ Meet 画面示例（讲到 Next Steps 时）：
 
 （问答以讲者讨论 / Meet 画面为主；**不使用** Thank you 页充当问答截图。）
 
-![Q&A Meet：Bram 与 Michael](slides/57_qa_meet_bram_michael.jpg)
+![Q&A Meet：Bram 与 Michael](slides/57_qa_meet_bram_michael.webp)
 
 ### Q1（Ray，专题中途提出、后半继续）：谁需要这么精确的浮点？「Exactness」是不是说没有浮点误差了？
 
@@ -686,21 +686,21 @@ Meet 画面示例（讲到 Next Steps 时）：
 **Bram**：**直觉上帮助有限 / 倾向说 no**——异步带来的 **weight staleness** 量级，通常压过「纯 on-policy 下 bitwise vs 非 bitwise」的误差；**自己没实测**，欢迎有人测。  
 **Michael**：异步 off-policy 场景里，把 **importance sampling（或你用的采样校正）做对** 仍然至关重要，「把车开在轨道上」。
 
-![Q&A 讨论画面](slides/59_qa_sequence_masking.jpg)
+![Q&A 讨论画面](slides/59_qa_sequence_masking.webp)
 
-![Async off-policy 讨论](slides/60_qa_async_offpolicy.jpg)
+![Async off-policy 讨论](slides/60_qa_async_offpolicy.webp)
 
 ### 收尾
 
 无更多问题。Michael 感谢 Wentao 与 Bram；提醒一月仍会 **每周** 有场次，欢迎继续在 batch invariance / RL 方向协作。
 
-![收尾讨论画面](slides/61_qa_closing_chat.jpg)
+![收尾讨论画面](slides/61_qa_closing_chat.webp)
 
 ---
 
 ## 26. 收束与 Get Involved
 
-![Get involved](slides/55_get_involved.jpg)
+![Get involved](slides/55_get_involved.webp)
 
 四条：
 
@@ -709,7 +709,7 @@ Meet 画面示例（讲到 Next Steps 时）：
 - **Join vLLM Developer Slack**  
 - **Join Red Hat’s vLLM Mission**：招聘 vLLM Engineers  
 
-![Thank you](slides/56_thank_you.jpg)
+![Thank you](slides/56_thank_you.webp)
 
 Thank you 页四人署名：Michael Goin、Saša Zelenović、Wentao Ye、Bram Wasti。投影片文案 “see you in **two weeks**”；但一月实际是 **每周**——以主持人口播「这个月每周都有」与议程页为准，见勘误。
 
